@@ -1,12 +1,13 @@
 /* Adoption page — cross-platform AI usage & applicability comparison.
    Reads data/adoption/adoption.json and renders Sections 01 (What the data covers),
    02 (Adoption by occupation), 03 (Adoption by geography), and 04 (Time series planned). */
+import { renderExposureVsUsage } from "./exposure_usage.js";
+import { renderExposureComparison } from "./exposure_compare.js";
 
 const PLATFORMS = [
-  { key: "anth",  label: "Anthropic (AEI)",     short: "Anthropic", unit: "%",     color: "var(--c2)", deep: "var(--c2d)", fmt: v => `${v.toFixed(1)}%`,  fmt2: v => `${v.toFixed(2)}%`,  colTitle: "Anthropic R6 (US %)" },
-  { key: "oai",   label: "OpenAI (Signals)",    short: "OpenAI",    unit: "%",     color: "var(--c6)", deep: "var(--c6d)", fmt: v => `${v.toFixed(1)}%`,  fmt2: v => `${v.toFixed(2)}%`,  colTitle: "OpenAI R2 (IWA→SOC %)" },
-  { key: "atlas", label: "Google ATLAS (v1)",   short: "ATLAS",     unit: "%",     color: "var(--c1)", deep: "var(--c1d)", fmt: v => `${v.toFixed(1)}%`,  fmt2: v => `${v.toFixed(2)}%`,  colTitle: "Google ATLAS v1 (US %)" },
-  { key: "ms",    label: "Microsoft (Tomlinson)", short: "Microsoft", unit: "score", color: "var(--c3)", deep: "var(--c3d)", fmt: v => v.toFixed(3),       fmt2: v => v.toFixed(3),       colTitle: "Microsoft (0–1 score)" },
+  { key: "anth",  label: "Anthropic (AEI)",   short: "Anthropic", unit: "%", color: "var(--c2)", deep: "var(--c2d)", fmt: v => `${v.toFixed(1)}%`, fmt2: v => `${v.toFixed(2)}%`, colTitle: "Anthropic R6 (US %)" },
+  { key: "oai",   label: "OpenAI (Signals)",  short: "OpenAI",    unit: "%", color: "var(--c6)", deep: "var(--c6d)", fmt: v => `${v.toFixed(1)}%`, fmt2: v => `${v.toFixed(2)}%`, colTitle: "OpenAI R2 (IWA→SOC %)" },
+  { key: "atlas", label: "Google ATLAS (v1)", short: "ATLAS",     unit: "%", color: "var(--c1)", deep: "var(--c1d)", fmt: v => `${v.toFixed(1)}%`, fmt2: v => `${v.toFixed(2)}%`, colTitle: "Google ATLAS v1 (US %)" },
 ];
 
 /* Compact coverage table: dimensions as columns, platforms split into US vs. Outside US.
@@ -47,7 +48,7 @@ const COVERAGE_PLATFORMS = [
       {
         region: "US", cls: "us",
         geo: ["National + 51 states", "Monthly US national series plus quarterly US state/DC usage rankings and state-by-topic shares."],
-        occDet: ["438 broad (crosswalked)", "No native SOC column; derived by crosswalking 165 quarterly O*NET IWAs to 438 broad SOCs via O*NET 30.2."],
+        occDet: ["796 detailed (crosswalked)", "No native SOC column; derived by crosswalking 165 quarterly O*NET IWAs directly to 796 detailed 6-digit SOCs (rolling up to 438 broad SOCs) via O*NET DWA/IWA tables."],
         occMaj: ["22 major (crosswalked)", "Aggregated to 22 civilian 2-digit SOC major groups from the 438 crosswalked broad SOCs."],
         tasks: ["165 O*NET IWAs", "Quarterly work-related message shares across 165 O*NET Intermediate Work Activities (US national; no state-level IWA split)."],
         usage: ["Ask, Do & Express", "Classifies ChatGPT messages by user intent: Ask (seeking information or advice to inform decisions), Do (producing outputs such as drafting, coding, or editing), and Express (personal reflection, play, or creative expression). Reported monthly by work status, plus plan type."],
@@ -58,7 +59,7 @@ const COVERAGE_PLATFORMS = [
       {
         region: "Outside US", cls: "nonus",
         geo: ["159 countries (93 w/ work activities)", "All 159 non-US countries have monthly topics, work/non-work, and broad demographics; 93 of them (94 including the US) also have quarterly O*NET work activities (IWAs) used to map occupations."],
-        occDet: ["438 broad (93 countries)", "Derived via O*NET IWA→SOC crosswalk for the 93 non-US countries with IWA data (94 including US). The other 66 countries have topics & demographics only."],
+        occDet: ["796 detailed (93 countries)", "Derived via O*NET IWA→6-digit SOC crosswalk for the 93 non-US countries with IWA data (94 including US). The other 66 countries have topics & demographics only."],
         occMaj: ["22 major (93 countries)", "Aggregated to 22 SOC major groups for the 93 non-US countries with IWA data."],
         tasks: ["165 O*NET IWAs (93 countries)", "Quarterly work-related message shares across 165 O*NET Intermediate Work Activities in 93 non-US countries (94 incl. US)."],
         usage: ["Ask, Do & Express", "Monthly intent shares across countries: Ask (information/advice), Do (generating outputs like writing or code), and Express (personal reflection or creative expression)."],
@@ -92,46 +93,18 @@ const COVERAGE_PLATFORMS = [
         usage: ["Global full automation", "Estimated share of work interactions requesting end-to-end task execution rather than iterative co-piloting — published at Global major-group level only."],
         leisure: ["Global household & leisure", "Maps personal/non-work interactions to the 3-tier American Time Use Survey (ATUS) household & leisure taxonomy across 10 weekly time blocks — Global aggregate only."],
         demo: ["Top 3 languages (shares)", "Publishes the top 3 languages and their percentage shares for each of the 217 non-US countries/territories; no user age or gender."],
-        time: ["Apr 2026 (1 snapshot)", "Single 1-month snapshot from April 2026."],
-      },
-    ],
-  },
-  {
-    platform: "Microsoft (Tomlinson)",
-    color: "var(--c3)",
-    rows: [
-      {
-        region: "US", cls: "us",
-        geo: ["National only", "US national sample of Bing Copilot conversations; no state or regional breakdown."],
-        occDet: ["785 detailed", "785 detailed 6-digit SOCs (roll up to 440 broad SOCs). Reports AI applicability score rather than usage share."],
-        occMaj: ["22 major (rolled up)", "Unweighted mean of 6-digit SOC applicability scores across the 22 civilian major groups."],
-        tasks: ["—", "Mapped via O*NET IWAs internally, but the public CSV publishes 6-digit SOC scores only."],
-        usage: ["AI applicability score", "0–1 composite score from US Bing Copilot conversations combining how often Copilot successfully completes an occupation's work activities with how much of the occupation's overall scope those activities cover. Measures applicability, not a usage share summing to 100%."],
-        leisure: ["—", "Workplace task applicability only; no leisure or personal use."],
-        demo: ["—", "No user demographics."],
-        time: ["Jan – Sep 2024 (1 snapshot)", "Single 9-month pooled snapshot of US Bing Copilot conversations (Jan–Sep 2024)."],
-      },
-      {
-        region: "Outside US", cls: "nonus",
-        geo: ["—", "No data outside the United States."],
-        occDet: ["—", ""],
-        occMaj: ["—", ""],
-        tasks: ["—", ""],
-        usage: ["—", ""],
-        leisure: ["—", ""],
-        demo: ["—", ""],
-        time: ["—", ""],
+        time: ["Apr 2026 (1 snapshot)", "Single 1-month snapshot from April 2026."]
       },
     ],
   },
 ];
 
 const state = {
-  sortMajor: "mean_pctile", // "mean_pctile" | "anth" | "oai" | "atlas" | "ms"
+  sortMajor: "mean_pctile", // "mean_pctile" | "anth" | "oai" | "atlas"
   scaleMode: "max",         // "max" | "shared"
   selectedMajor: null,      // e.g. "15-0000" or null
   broadGeo: "us",           // "us" | "global"
-  broadSort: "mean_pctile", // "mean_pctile" | "anth" | "oai" | "atlas" | "ms"
+  broadSort: "mean_pctile", // "mean_pctile" | "anth" | "oai" | "atlas"
   broadQuery: "",
   broadShowAll: false,
   selectedCountry: "US",
@@ -303,16 +276,6 @@ function drawTimeSeries() {
 
   // Month index: 0 = Jan 2024, 12 = Jan 2025, 24 = Jan 2026, 33 = Oct 2026
   const rows = [
-    {
-      label: "Microsoft (Tomlinson)",
-      color: "var(--c3)",
-      hatchId: "hatch-ms",
-      cadence: "Single 9-month pooled snapshot",
-      dates: "Jan – Sep 2024",
-      segments: [
-        { start: 0, end: 9, kind: "snapshot", detail: "Jan–Sep 2024 pooled sample of US Bing Copilot conversations. Not a monthly series." },
-      ],
-    },
     {
       label: "OpenAI (Signals)",
       color: "var(--c6)",
@@ -1109,8 +1072,7 @@ const NET_METRICS = [
   // General usage
   { key: "anth",       group: "Usage",   label: "Anthropic usage (%)",           levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#faf3e3", "var(--c2)", "var(--c7)", "var(--c2d)", "#b07b28"], desc: "Anthropic R6 (May 2026, Global) share of work conversations by occupation." },
   { key: "atlas",      group: "Usage",   label: "Google ATLAS usage (%)",        levels: ["broad"],             unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e6f2ff", "var(--blue)", "var(--blue-deep)", "var(--c1d)", "var(--blue-text)"], desc: "Google ATLAS v1 (Apr 2026, Global) share of work volume across broad occupations." },
-  { key: "oai",        group: "Usage",   label: "OpenAI usage (%)",              levels: ["broad"],             unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "OpenAI Signals R2 (Global mean, crosswalked from O*NET IWAs to broad SOCs)." },
-  { key: "ms",         group: "Usage",   label: "Microsoft applicability",       levels: ["broad", "detailed"], unit: "",    fmt: v => v.toFixed(3),       palette: ["#efeff8", "var(--c9)", "var(--c3)", "var(--c3d)", "#4f5aa8"], desc: "Microsoft Tomlinson (2024, US) Bing Copilot AI applicability score (0–1)." },
+  { key: "oai",        group: "Usage",   label: "OpenAI usage (%)",              levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "OpenAI Signals R2 (Global mean, crosswalked from 165 O*NET IWAs to detailed 6-digit and broad SOCs)." },
   // Specialized splits
   { key: "anth_auto",  group: "Special", label: "Anthropic: Automation (%)",     levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(1)}%`, palette: ["#fdf1f4", "var(--c4)", "var(--c5)", "var(--c5d)", "#a8385c"], desc: "Anthropic R6 (Global) share of conversations classified as automation (AI executes task directly)." },
   { key: "anth_aug",   group: "Special", label: "Anthropic: Augmentation (%)",   levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(1)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "Anthropic R6 (Global) share of conversations classified as augmentation (iterative human-AI collaboration)." },
@@ -1169,7 +1131,7 @@ function drawOccNetwork(netData) {
   lvlCtrl.style.margin = "0";
   for (const [k, label] of [
     ["broad", `Broad occupations (${netData.broad.nodes.length} · incl. Google ATLAS)`],
-    ["detailed", `Detailed 6-digit (${netData.detailed.nodes.length} · Anthropic, Microsoft)`],
+    ["detailed", `Detailed 6-digit (${netData.detailed.nodes.length} · Anthropic, OpenAI)`],
   ]) {
     const b = document.createElement("button");
     b.type = "button";
@@ -1318,7 +1280,6 @@ function drawOccNetwork(netData) {
         d.anth != null ? `Anthropic: ${d.anth.toFixed(2)}%${d.anth_auto != null ? ` (${d.anth_auto.toFixed(0)}% auto / ${d.anth_aug.toFixed(0)}% aug)` : ""}` : null,
         d.atlas != null ? `ATLAS: ${d.atlas.toFixed(2)}%${d.atlas_sat != null ? ` · task sat. ${d.atlas_sat.toFixed(0)}%` : ""}` : null,
         d.oai != null ? `OpenAI: ${d.oai.toFixed(2)}%` : null,
-        d.ms != null ? `Microsoft score: ${d.ms.toFixed(3)}` : null,
       ].filter(Boolean);
 
       showTip(ev, `
@@ -1382,9 +1343,9 @@ function drawTiles(data) {
   const el = document.getElementById("adopt-tiles");
   el.innerHTML = `
     <div class="tile blue"><div class="v">${data.meta.major_group_count}</div><div class="l">Civilian SOC major groups (2-digit)</div></div>
-    <div class="tile"><div class="v">${data.meta.shared_broad_soc_count}</div><div class="l">Shared broad occupations (all 4 sources)</div></div>
+    <div class="tile"><div class="v">${data.meta.shared_broad_soc_count}</div><div class="l">Shared broad occupations (all 3 sources)</div></div>
     <div class="tile green"><div class="v">${c.anth.oai.toFixed(2)}</div><div class="l">Spearman ρ: Anthropic vs OpenAI</div></div>
-    <div class="tile"><div class="v">${c.oai.ms.toFixed(2)}</div><div class="l">Spearman ρ: OpenAI vs Microsoft</div></div>
+    <div class="tile"><div class="v">${c.anth.atlas.toFixed(2)}</div><div class="l">Spearman ρ: Anthropic vs ATLAS</div></div>
   `;
 }
 
@@ -1398,7 +1359,7 @@ function drawMajorGroups(data) {
 
   const cap = document.createElement("p");
   cap.className = "caption";
-  cap.textContent = "Anthropic R6 (Apr–May 2026 US %), OpenAI R2 (Q2 2026 US IWAs crosswalked to SOC %), Google ATLAS v1 (Apr 2026 US broad SOCs summed), and Microsoft Tomlinson (mean 6-digit AI applicability score, 0–1). Click any row to filter the broad occupation explorer below.";
+  cap.textContent = "Anthropic R6 (Apr–May 2026 US %), OpenAI R2 (Q2 2026 US IWAs crosswalked to SOC %), and Google ATLAS v1 (Apr 2026 US broad SOCs summed). Click any row to filter the broad occupation explorer below.";
   host.appendChild(cap);
 
   const ctrl = document.createElement("div");
@@ -1408,7 +1369,6 @@ function drawMajorGroups(data) {
     ["anth", "Anthropic"],
     ["oai", "OpenAI"],
     ["atlas", "ATLAS"],
-    ["ms", "Microsoft"],
   ]) {
     const b = document.createElement("button");
     b.type = "button";
@@ -1447,7 +1407,6 @@ function drawMajorGroups(data) {
   const maxVals = {};
   for (const p of PLATFORMS) {
     if (state.scaleMode === "shared" && p.unit === "%") maxVals[p.key] = 30;
-    else if (state.scaleMode === "shared" && p.key === "ms") maxVals[p.key] = 0.35;
     else maxVals[p.key] = d3.max(rows, r => r[p.key]) || 1;
   }
 
@@ -1523,7 +1482,6 @@ function drawMajorGroups(data) {
         <span><span class="ml-slot">Anthropic:</span> ${r.anth.toFixed(2)}% (#${r.anth_rank})</span>
         <span><span class="ml-slot">OpenAI:</span> ${r.oai.toFixed(2)}% (#${r.oai_rank})</span>
         <span><span class="ml-slot">ATLAS:</span> ${r.atlas.toFixed(2)}% (#${r.atlas_rank})</span>
-        <span><span class="ml-slot">Microsoft:</span> ${r.ms.toFixed(3)} (#${r.ms_rank})</span>
       </div>
       <div class="ml-hint">Click to filter the broad occupation explorer below</div>
     `;
@@ -1549,21 +1507,20 @@ function drawMajorGroups(data) {
   const count = document.createElement("p");
   count.className = "count";
   const tot = data.meta.major_group_totals;
-  count.textContent = `22 civilian SOC major groups (Military 55-0000 excluded). Column sums: Anthropic ${tot.anth.toFixed(1)}%, OpenAI ${tot.oai.toFixed(1)}%, Google ATLAS ${tot.atlas.toFixed(1)}%. Microsoft is an unweighted mean of 6-digit SOC applicability scores.`;
+  count.textContent = `22 civilian SOC major groups (Military 55-0000 excluded). Column sums: Anthropic ${tot.anth.toFixed(1)}%, OpenAI ${tot.oai.toFixed(1)}%, Google ATLAS ${tot.atlas.toFixed(1)}%.`;
   host.appendChild(count);
 
   const det = document.createElement("details");
   det.className = "table";
   det.innerHTML = `<summary>Show data table (22 SOC major groups)</summary>
     <div class="tablewrap"><table>
-      <thead><tr><th>SOC</th><th>Major group</th><th style="text-align:right">Anthropic US %</th><th style="text-align:right">OpenAI US %</th><th style="text-align:right">ATLAS US %</th><th style="text-align:right">Microsoft score</th></tr></thead>
+      <thead><tr><th>SOC</th><th>Major group</th><th style="text-align:right">Anthropic US %</th><th style="text-align:right">OpenAI US %</th><th style="text-align:right">ATLAS US %</th></tr></thead>
       <tbody>${rows.map(r => `<tr>
         <td><code>${esc(r.major_group)}</code></td>
         <td>${esc(r.title)}</td>
         <td class="n">${r.anth.toFixed(2)}%</td>
         <td class="n">${r.oai.toFixed(2)}%</td>
         <td class="n">${r.atlas.toFixed(2)}%</td>
-        <td class="n">${r.ms.toFixed(4)}</td>
       </tr>`).join("")}</tbody>
     </table></div>`;
   host.appendChild(det);
@@ -1575,7 +1532,7 @@ function drawCorrelations(data) {
   const cls = v => (v >= 0.999 ? "corr-diag" : v >= 0.45 ? "corr-hi" : v >= 0.30 ? "corr-mid" : "corr-lo");
   host.innerHTML = `
     <h3>Cross-platform agreement (Spearman ρ, 302 shared US broad occupations)</h3>
-    <p class="caption">Rank correlation across the 302 broad SOC occupations (<code>XX-XXX0</code>) present in all four US datasets. Moderate positive correlations (ρ = 0.34–0.50 among usage platforms; 0.19–0.46 with Microsoft's applicability score) reflect both shared concentration in knowledge work and distinct user bases and classification pipelines.</p>
+    <p class="caption">Rank correlation across the 302 broad SOC occupations (<code>XX-XXX0</code>) present in all three US usage datasets. Moderate positive correlations (ρ = 0.35–0.51) reflect both shared concentration in knowledge work and distinct user bases and classification pipelines.</p>
     <div class="tablewrap">
       <table class="corr-table">
         <thead>
@@ -1605,7 +1562,7 @@ function drawBroadExplorer(data) {
 
   const cap = document.createElement("p");
   cap.className = "caption";
-  cap.textContent = "Drill down into the 302 broad occupations covered by all four datasets. Switch between US and Global shares (Microsoft Tomlinson is US-only).";
+  cap.textContent = "Drill down into the 302 broad occupations covered by all three datasets. Switch between US and Global shares.";
   host.appendChild(cap);
 
   if (state.selectedMajor) {
@@ -1661,7 +1618,6 @@ function drawBroadExplorer(data) {
     ["anth", "Anthropic"],
     ["oai", "OpenAI"],
     ["atlas", "ATLAS"],
-    ["ms", "Microsoft"],
   ]) {
     const b = document.createElement("button");
     b.type = "button";
@@ -1685,7 +1641,6 @@ function drawBroadExplorer(data) {
         <th style="text-align:right">Anthropic (${geoLabel})</th>
         <th style="text-align:right">OpenAI (${geoLabel})</th>
         <th style="text-align:right">ATLAS (${geoLabel})</th>
-        <th style="text-align:right">Microsoft (US score)</th>
       </tr>
     </thead>
     <tbody></tbody>
@@ -1730,14 +1685,12 @@ function renderBroadTable(data, tbody, countEl, moreBtn) {
     if (state.broadSort === "anth") return getA(b) - getA(a);
     if (state.broadSort === "oai") return getO(b) - getO(a);
     if (state.broadSort === "atlas") return getG(b) - getG(a);
-    if (state.broadSort === "ms") return b.ms - a.ms;
     return b.mean_pctile - a.mean_pctile;
   });
 
   const maxA = d3.max(data.occupations, getA) || 1;
   const maxO = d3.max(data.occupations, getO) || 1;
   const maxG = d3.max(data.occupations, getG) || 1;
-  const maxM = d3.max(data.occupations, r => r.ms) || 1;
 
   const limit = state.broadShowAll ? rows.length : 25;
   const shown = rows.slice(0, limit);
@@ -1753,7 +1706,6 @@ function renderBroadTable(data, tbody, countEl, moreBtn) {
     ${cell(getA(r), maxA, "var(--c2)", v => `${v.toFixed(2)}%`)}
     ${cell(getO(r), maxO, "var(--c6)", v => `${v.toFixed(2)}%`)}
     ${cell(getG(r), maxG, "var(--c1)", v => `${v.toFixed(2)}%`)}
-    ${cell(r.ms,    maxM, "var(--c3)", v => v.toFixed(3))}
   </tr>`).join("");
 
   countEl.textContent = `Showing ${shown.length} of ${rows.length} matching broad occupations.`;
@@ -2000,7 +1952,7 @@ function drawRegionOccBars(geoData) {
   const cap = document.createElement("p");
   cap.className = "caption";
   cap.textContent = isMajor
-    ? "Unweighted mean share across countries in each region at the 2-digit SOC major-group level, comparing Anthropic (May 2026) and OpenAI (Q3 2026, crosswalked from O*NET IWAs). Google ATLAS and Microsoft do not publish per-country occupation distributions outside the US."
+    ? "Unweighted mean share across countries in each region at the 2-digit SOC major-group level, comparing Anthropic (May 2026) and OpenAI (Q3 2026, crosswalked from O*NET IWAs). Google ATLAS does not publish per-country occupation distributions outside the US."
     : "Unweighted mean share across countries in each region at the detailed 6-digit SOC level (Anthropic AEI R6, May 2026 — the only dataset publishing detailed per-country SOC shares; all 8-digit O*NET-SOC sub-occupations are summed into each 6-digit SOC).";
   host.appendChild(cap);
 
@@ -2663,7 +2615,7 @@ async function init() {
   try {
     drawCoverageMatrix();
     drawTimeSeries();
-    const [res, worldRes, profRes, netRes, demoRes, geoRes, trendRes] = await Promise.all([
+    const [res, worldRes, profRes, netRes, demoRes, geoRes, trendRes, expRes, iscoNetRes] = await Promise.all([
       fetch("data/adoption/adoption.json", { cache: "no-store" }),
       fetch("data/adoption/world-110m.json", { cache: "no-store" }),
       fetch("data/adoption/country_profiles.json", { cache: "no-store" }),
@@ -2671,6 +2623,8 @@ async function init() {
       fetch("data/adoption/demographics.json", { cache: "no-store" }),
       fetch("data/adoption/geo_analytics.json", { cache: "no-store" }),
       fetch("data/adoption/trends.json", { cache: "no-store" }),
+      fetch("data/adoption/exposure_panel.json", { cache: "no-store" }),
+      fetch("data/adoption/network_isco08.json", { cache: "no-store" }),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
@@ -2688,13 +2642,19 @@ async function init() {
       drawRegionOccBars(geoData);
     }
     drawTiles(data);
-    if (netRes.ok) {
-      const netData = await netRes.json();
+    const netData = netRes.ok ? await netRes.json() : null;
+    if (netData) {
       drawOccNetwork(netData);
     }
     drawMajorGroups(data);
     drawCorrelations(data);
     drawBroadExplorer(data);
+    if (expRes.ok) {
+      const expData = await expRes.json();
+      const iscoNetData = iscoNetRes.ok ? await iscoNetRes.json() : null;
+      renderExposureComparison(expData, netData, iscoNetData);
+      renderExposureVsUsage(expData, data, netData);
+    }
     if (worldRes.ok && profRes.ok) {
       const [world, profiles] = await Promise.all([worldRes.json(), profRes.json()]);
       world.features.forEach(f => { if (f.id === "CN-TW") f.id = "TW"; });   // the map keys Taiwan as CN-TW, the data as TW

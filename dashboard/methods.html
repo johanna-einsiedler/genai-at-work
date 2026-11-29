@@ -23,9 +23,16 @@
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="suggest.html">Feedback</a><a href="#screening" class="sub">Screening</a><a href="#extraction" class="sub">Extraction</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="suggest.html">Feedback</a><a href="#screening" class="sub">Screening</a><a href="#extraction" class="sub">Extraction</a><a href="#adoption-exposure" class="sub">Adoption &amp; Exposure</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
+  <div class="wrap jump-bar">
+    <span class="meta">Jump to:</span>
+    <div class="jump-pills" aria-label="Jump to methodology section">
+      <a class="jump-pill p1" href="#search"><span class="jump-num">1</span>Literature review &amp; extraction</a>
+      <a class="jump-pill p2" href="#adoption-exposure"><span class="jump-num">2</span>Adoption &amp; exposure standardization</a>
+    </div>
+  </div>
   <section id="search"><div class="wrap">
     <h2>Search</h2>
     <p class="lead">Nine sources are searched for records from 1 January 2022 on: arXiv, Semantic Scholar, OpenAlex, the NBER, IMF, Brookings, ILO and CEPR working-paper series, SSRN through OpenAlex, and Scopus and Web of Science by hand. A record must match four groups of terms: generative AI, a working population, a performance outcome, and an experimental or quasi-experimental design. The searches are re-run on a schedule; each update goes through the same steps below.</p>
@@ -151,6 +158,41 @@
   <section id="release"><div class="wrap">
     <h2>What the figures show</h2>
     <p class="lead">The figures derive percent changes against each study's reference arm from the release; the pooled estimates on the Analysis page combine studies one kind of measure at a time. Arms in which no person did the work, such as an AI's output scored on its own, are left out: every comparison shown is people working with the AI against people working without it. The criteria text, the codebook and the evaluation of each step are in the paper.</p>
+  </div></section>
+
+  <section id="adoption-exposure"><div class="wrap">
+    <h2>Adoption &amp; exposure standardization</h2>
+    <p class="lead">Unlike the experimental literature review above—which relies on systematic search and screening—the <a href="adoption.html">Adoption &amp; Exposure</a> page is curated directly by the authors. For real-world usage, we include the three private frontier-model providers that currently publish structured occupational telemetry (Anthropic Economic Index R1–R6, OpenAI Signals R1–R2, and Google ATLAS v1). For occupational exposure, we curated 18 theoretical indices from the labor-economics and AI literature, grouped into <strong>Post-GenAI</strong> (10), <strong>Pre-GenAI</strong> (6), and <strong>Robotics</strong> (2). Hybrid indices that blend observed platform telemetry with theoretical capability (such as Anthropic's Observed Exposure) are excluded from the theoretical exposure comparisons to avoid circularity.</p>
+
+    <div class="card">
+      <h3>1. Reconciling occupational granularity across usage providers</h3>
+      <p class="caption">The three usage releases report work activity at different levels of the O*NET–SOC hierarchy and with different geographic coverage. We never broadcast a coarse group's value onto finer child occupations.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.55">
+        <li><strong>Anthropic (AEI R6):</strong> Publishes usage shares and collaboration metrics at the 8-digit O*NET-SOC level (<code>XX-XXXX.XX</code>). We sum all constituent sub-occupations into each 6-digit SOC 2018 code (<code>XX-XXXX</code>) and compute share-weighted means for automation, augmentation, and autonomy. Broad-group shares are summed across every sub-occupation in the underlying CSV, not only those plotted in a network.</li>
+        <li><strong>OpenAI (Signals R2):</strong> Does not publish a native occupation column; instead, it releases quarterly work-related message shares across <strong>165 O*NET Intermediate Work Activities (IWAs)</strong> for 94 countries. Using O*NET's official <code>DWA_Reference</code> and <code>Tasks_to_DWAs</code> tables, we map each IWA to its constituent 6-digit SOC 2018 occupations and split each IWA's share evenly across its matched occupations—yielding <strong>796 detailed 6-digit SOCs</strong> (summing to 98.0% US and 98.2% Global) without inflating totals.</li>
+        <li><strong>Google ATLAS (v1):</strong> Publishes occupational work shares only at the <strong>Broad SOC (<code>XX-XXX0</code>)</strong> level (335 US / 375 Global broad occupations; outside the US, full occupation tables are Global-only). Entries flagged as quintile 1 with <code>0.0%</code> work share reflect privacy-suppression thresholds and are treated as missing (<code>null</code>), not zero.</li>
+        <li><strong>Cross-platform comparisons:</strong> Combined multi-provider ranks use the <strong>302 shared US Broad SOCs</strong> present across all three providers, while exposure-vs.-usage correlations evaluate each provider at its finest available granularity (6-digit SOC for Anthropic and OpenAI; Broad SOC for Google ATLAS).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. Exposure crosswalks, split weights, and US employment bias</h3>
+      <p class="caption">Published exposure indices span multiple taxonomies and vintages (SOC 2010, O*NET-SOC 2010/2019/30.0, SOC 2018, and ISCO-08). Our modular pipeline (<code>scripts/exposure/</code>) projects every measure onto two canonical spines—<strong>SOC 2018</strong> (867 detailed, 460 broad, 23 major) and <strong>ISCO-08</strong> (436 4-digit, 43 2-digit, 10 major)—without inner-joining across measures.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.55">
+        <li><strong>Native-first mapping:</strong> Measures published natively in ISCO-08 (ILO 2023 &amp; 2025; DAIOE 2025) are kept directly at ISCO-08 rather than round-tripped through SOC.</li>
+        <li><strong>Split-weighted many-to-many crosswalks:</strong> When a source code <i>a</i> maps to <i>k<sub>a</sub></i> target codes, its weight is divided across its targets so high-multiplicity occupations do not dominate averages. Historical/O*NET ingestion steps (<code>SOC 2010 → SOC 2018</code> and <code>O*NET → SOC 2018</code>) use unweighted split weights (<code>1 / k<sub>a</sub></code>), whereas <code>SOC 2018 → Broad / Major / ISCO-08</code> projections use employment-weighted splits (<code>Emp(a) / k<sub>a</sub></code>).</li>
+        <li><strong>Employment weighting &amp; US bias:</strong> Rollups from 6-digit SOC to Broad SOC and Major Group—as well as SOC-to-ISCO projections—are weighted by <strong>US BLS OEWS employment</strong> (2023 state-summed OEWS with May 2021 national fallback; BLS OEWS combined/hybrid codes such as <code>31-1128</code> Home Health &amp; Personal Care Aides are distributed onto their official SOC 2018 children using BLS split weights so no major civilian occupations receive zero weight). <strong>Important caveat:</strong> we have not yet integrated non-US regional employment weights (e.g., ILOSTAT ISCO-08 weights for Latin America, Africa, MENA, Asia, or Europe). Aggregated major-group and ISCO-08 summaries therefore currently reflect the <strong>US labor-market employment structure</strong>; the pipeline's weight registry is designed to accept regional ISCO-08 weight tables in future releases.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. Occupation similarity networks (Jobspace) &amp; ISCO-08 construction</h3>
+      <p class="caption">Both the SOC and ISCO-08 networks follow the occupational similarity backbone approach of <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3182071" target="_blank" rel="noopener">Mealy, del Rio-Chanona &amp; Farmer (2018)</a>.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.55">
+        <li><strong>SOC networks (Broad &amp; Detailed 6-digit):</strong> Built from O*NET task and work-activity similarity, extracting the Maximum Spanning Tree (MST) backbone plus top similarity edges so every occupation sits in a connected jobspace while preserving local occupational clusters.</li>
+        <li><strong>Native ESCO → ISCO-08 network:</strong> Rather than projecting the US O*NET graph onto ISCO-08, we construct the ISCO-08 jobspace natively from <strong>ESCO v1.1.1</strong> (3,007 occupations and 123,788 essential/optional skill relations). ESCO skill vectors are aggregated to <strong>423 civilian 4-digit ISCO-08 unit groups</strong> (essential = 1.0, optional = 0.5, normalized by ESCO occupation count), weighted by inverse document frequency (TF-IDF), and linked via pairwise cosine similarity into a 422-edge MST plus top local similarity edges (817 edges total).</li>
+      </ul>
+    </div>
   </div></section>
 </main>
 <script type="module" src="js/methods.js"></script>
