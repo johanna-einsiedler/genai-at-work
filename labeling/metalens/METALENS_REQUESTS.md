@@ -259,3 +259,35 @@ still has the old 18 labels and no type.
 - **Datasets:** a coder dataset on v20 keeps the old labels; a new schema means new datasets for the next validation round.
 - The project's own presets built from the taxonomy (the evidence, labels and values variants, and the judgment preset v5 with a
   task-type column) carry the new fields already.
+
+## 15. A passage behind every "mapped to" in the check template (the user, 30 Nov 2026)
+
+In the check template each cited cell is "mapped to" a task, a pair of arms, a timing, an outcome and a subgroup, shown as
+chips over the table and under each column. The user wants every one of them to open its own passage: the sentence that
+says the column is for users without an affiliation, not only the row the number was copied from.
+
+What the pipeline holds today, per unit, from the estimand pass (`labeling/split/<rid>/estimands.json`):
+
+| mapped to | its own sentence today | from prompt f4f0947559 on |
+|---|---|---|
+| task | yes (`tasks[].quote`: what the participants did) | unchanged |
+| arm, reference arm | yes (`arms[].quote`: what the condition got) | unchanged |
+| outcome | yes (`outcomes[].quote`: how it was measured) | unchanged |
+| subgroup | no: only the estimand's one sentence, which names the subgroup in 40% of 2,860 subgroup estimands | `subgroups[]`: label, definition, quote, page |
+| timing (horizon) | no: the estimand's sentence names it in 36% of 1,010 | `horizons[]`: label, definition, quote, page |
+| the cell's place in the exhibit | no; the transcribed caption, headers and notes name the subgroup for 76% of the subgroup estimands | `estimates[].placement_quote`, `placement_page`: the panel title, column group, caption, note or sentence that says what the cell is for |
+
+Asked of Metalens:
+
+- **Contract:** `exhibit_cells` takes evidence per row with a `source` that names what the passage is for: `task`, `arm`,
+  `reference arm`, `outcome`, `subgroup`, `horizon`, `placement`, beside today's `estimate`. Several evidence rows per
+  cell row, one per source. (v20 says the drawn exhibit's cells need no evidence; this replaces that.)
+- **Template:** a click on a chip opens the evidence row of its source for that cell (or, for the chips over the table,
+  for the exhibit's first cell); a chip with no evidence row is not a link. The subgroup chip prefers `placement` when
+  both exist, since it is the passage that ties this exhibit to the group.
+- Nothing else changes: the cells, their values and the verdict columns stay as they are.
+
+From this side, once the contract takes it, `pilot_fields` adds the rows from the files above; the task, arm and outcome
+passages can be sent for the papers as they are, the other three need the estimand and estimates passes rerun under the
+new prompt.
+

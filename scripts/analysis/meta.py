@@ -445,6 +445,8 @@ def write_check_list(folder, rows, res):
             check.append("the coefficient's units are not stated: confirm it is in the outcome's units")
         if r["ref_from"] == "pass":
             check.append("the reference mean was read by the targeted pass: confirm it is the reference arm's mean of this outcome, in the same units and period")
+        if r["ref_from"] == "baseline":
+            check.append("the reference mean is the outcome before the treatment, not the reference arm's outcome mean")
         if "log outcome" in r["how"]:
             check.append("read as a log ratio: confirm the outcome is in logs")
         if r["var_how"] not in REPORTED:

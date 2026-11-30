@@ -248,8 +248,14 @@ ESTIMANDS_SCHEMA = {"type": "object", "properties": {
         "horizon": {"type": ["string", "null"]}, "contrast_type": {"type": "string"}, "contrast_type_proposed": {"type": ["string", "null"]},
         "exhibits": {"type": "array", "items": {"type": "string"}}, "statement": {"type": "string"}}),
         "required": ["estimand_id", "task_id", "arm_id", "vs_arm_id", "outcome_id", "subgroup", "horizon", "contrast_type",
-                     "contrast_type_proposed", "exhibits", "statement", "quote", "page"]}}},
-    "required": ["tasks", "arms", "outcomes", "estimands"]}
+                     "contrast_type_proposed", "exhibits", "statement", "quote", "page"]}},
+    "subgroups": {"type": "array", "items": {"type": "object", "properties": _q({
+        "label": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "definition": {"type": "string"}}),
+        "required": ["label", "task_ids", "definition", "quote", "page"]}},
+    "horizons": {"type": "array", "items": {"type": "object", "properties": _q({
+        "label": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "definition": {"type": "string"}}),
+        "required": ["label", "task_ids", "definition", "quote", "page"]}}},
+    "required": ["tasks", "arms", "outcomes", "estimands", "subgroups", "horizons"]}
 
 
 def estimands_prompt():
@@ -327,6 +333,15 @@ Units:
   <outcome>[, for <subgroup>][, at <horizon>]". `exhibits`: the ids of the tables and figures
   that hold its estimates (from the headers given; empty when the estimate is only in the
   text).
+- A **subgroup** and a **horizon** are units of their own, so that each has its sentence.
+  `subgroups` lists every subgroup an estimand names, once: `label` exactly as the estimands'
+  `subgroup` writes it, the tasks it is used in (`task_ids`), and `definition`, the variable
+  and the cut that make the group ("accounts with no organisation in their profile", "below
+  the median score on the pre-test"); for an interaction ("low skill vs high skill"), the two
+  groups it compares. "full sample" is not listed. `horizons` lists every horizon an estimand
+  names, once: `label` exactly as the estimands' `horizon`, the tasks, and `definition`, when
+  the measurement was taken relative to the start of the treatment. Both lists are empty when
+  the paper reports the full sample at one point of measurement only.
 
 Every unit carries `quote`: the verbatim sentence (10 to 40 words, from one page, no
 paraphrase, no ellipsis) that establishes it, and its `page`. What the sentence must say
@@ -334,8 +349,10 @@ depends on the unit: for a task, what the participants did (the work, not who th
 how many); for an arm, what this condition got or did without (the sentence that names its
 treatment, never a sentence shared with another arm, never the sentence that introduces the
 analysis); for an outcome, how it was measured; for an estimand, that this comparison is
-made or reported. Two units never carry the same sentence unless the paper has only one
-sentence about them.
+made or reported; for a subgroup, who is in the group (the sentence, table note or caption
+that defines it or says which results are for it); for a horizon, when the measurement was
+taken. Two units never carry the same sentence unless the paper has only one sentence about
+them.
 
 Codes, exactly as written. Where a code list allows `other`, use it only when no code fits,
 and put the paper's own term in the `_proposed` field beside it (`contrast_type_proposed` on
@@ -385,7 +402,7 @@ def derive_contrast(es):
 
 
 def verify_estimands(es, pages, rpages):
-    for key in ("tasks", "arms", "outcomes", "estimands"):
+    for key in ("tasks", "arms", "outcomes", "estimands", "subgroups", "horizons"):
         for o in es.get(key) or []:
             check_passage(o, pages, rpages)
             if key == "arms" and o.get("n_quote"):
@@ -440,12 +457,15 @@ ESTIMATES_SCHEMA = {"type": "object", "properties": {
         "effect_reported": _STR, "effect_value": _NUM, "effect_type": _STR, "effect_units": _STR,
         "se": _NUM, "ci_low": _NUM, "ci_high": _NUM, "p_value": _NUM, "p_reported": _STR, "statistic": _STR, "cluster_level": _STR,
         "estimand_type": {"type": "string"}, "effect_type_proposed": _STR, "cell_as_printed": _STR, "se_cell_as_printed": _STR,
-        "sign_as_printed": _STR,
+        "sign_as_printed": _STR, "effect_scale": _STR, "regressor": _STR,
+        "mean_ref_kind": _STR, "mean_ref_where": _STR, "mean_ref_quote": _STR, "mean_ref_page": _INT,
+        "placement_quote": _STR, "placement_page": _INT,
         "quote": {"type": "string"}, "page": {"type": "integer"}, "text_quote": _STR, "text_page": _INT},
         "required": ["estimate_id", "estimand_id", "role", "why_role", "source", "specification", "n_ref", "mean_ref", "sd_ref",
                      "n_treat", "mean_treat", "sd_treat", "n_obs", "effect_reported", "effect_value", "effect_type", "effect_units",
                      "se", "ci_low", "ci_high", "p_value", "p_reported", "statistic", "cluster_level", "estimand_type", "effect_type_proposed",
-                     "cell_as_printed", "se_cell_as_printed", "sign_as_printed", "quote", "page", "text_quote", "text_page"]}},
+                     "cell_as_printed", "se_cell_as_printed", "sign_as_printed", "effect_scale", "regressor", "mean_ref_kind", "mean_ref_where",
+                     "mean_ref_quote", "mean_ref_page", "placement_quote", "placement_page", "quote", "page", "text_quote", "text_page"]}},
     "unmatched_estimands": {"type": "array", "items": {"type": "object", "properties": {
         "estimand_id": {"type": "string"}, "reason": {"type": "string"}, "why": {"type": "string"}}, "required": ["estimand_id", "reason", "why"]}},
     "orphan_numbers": {"type": "array", "items": {"type": "object", "properties": {
@@ -461,7 +481,9 @@ You are given (1) the list of what one paper estimates — its tasks, arms, outc
 estimands, from pass a; (2) the paper's exhibits transcribed as printed — tables, figures and
 the sentences that state numbers, from pass b; and (3) the paper's text, for one purpose only:
 to decide which estimate the authors treat as the main one. Every number you return is copied
-from (2) exactly as printed; nothing is computed, converted, rounded or taken from (3).
+from (2) exactly as printed; nothing is computed, converted or rounded, and nothing is taken
+from (3) but the two things named below: a reference arm's mean that no exhibit prints, and
+the sentence that places a cell.
 
 For each estimand, list every estimate the paper reports of it: one estimate per
 specification — the raw difference and the regression with controls are two estimates; an
@@ -499,10 +521,26 @@ sentence and `text_quote` null.
   `panel`, `column` and `row` as printed (the column header, the row label), null where there
   is none; `page`.
 - The numbers, each as printed: `n_ref`, `mean_ref`, `sd_ref` for the reference arm and
-  `n_treat`, `mean_treat`, `sd_treat` for the treatment arm when the exhibit gives them — the
-  reference arm's mean is the control mean, the dependent-variable mean or the pre-period
-  mean printed for the same column or panel, never one taken from another specification, and
-  `n_ref` and `n_treat` are filled only when the exhibit prints a count per arm. When the
+  `n_treat`, `mean_treat`, `sd_treat` for the treatment arm when the exhibit gives them, and
+  `n_ref` and `n_treat` are filled only when the exhibit prints a count per arm.
+  The reference arm's mean matters most where the effect is a difference in the outcome's own
+  units (a mean difference, a regression coefficient, a difference-in-differences): without
+  it the effect cannot be read as a relative change, so look for it in this order and say
+  which you found in `mean_ref_kind`. (1) `outcome_mean`: the reference arm's mean of this
+  outcome in the sample and period of the estimate — the "control mean" row of the same
+  column or panel, the constant of a regression with no covariates, the control group's row
+  of the descriptive table, or the sentence that states it. (2) `baseline`: the same variable
+  measured before the treatment, for the reference arm or for everyone (a balance table, a
+  pre-period mean) — only when (1) is printed nowhere. (3) `pooled`: a mean of the dependent
+  variable over both arms together — only when neither (1) nor (2) is printed. Never a mean
+  from another specification, another sample or another outcome; null, with `mean_ref_kind`
+  null, when the paper prints none. `mean_ref_where`: "same" when the mean sits in the
+  estimate's own exhibit, column or panel; else the exhibit, row and column it was copied
+  from ("Table 1, row Minutes on task, column Control"), or "text" — and then `mean_ref_quote`
+  holds the row or sentence it was copied from, with `mean_ref_page` (both null for "same").
+  The mean is in the same units as `effect_value`: when the effect is in percentage points
+  and the mean is printed as a proportion (or the reverse), copy both as printed and say so
+  in `specification`. When the
   exhibit prints a column or row per arm (a mean, SD and n per condition), every estimate
   copied from it carries both arms' numbers, the reference arm's included: a control mean
   the table prints and the estimate leaves null is a transcription error, not a missing
@@ -515,7 +553,7 @@ sentence and `text_quote` null.
   printed (stars included) and `effect_value` as a number; `effect_type` (codes below; a raw
   difference of means is mean_difference; `other` only with the paper's own term in
   `effect_type_proposed`, null otherwise) and `effect_units` (minutes, SDs,
-  percent, log points, percentage points); `se`, `ci_low`, `ci_high`, `p_value`, and
+  percent, log points, percentage points), never null when there is an effect; `se`, `ci_low`, `ci_high`, `p_value`, and
   `p_reported` for what is printed when it is an inequality or stars ("<0.01", "***");
   `statistic` the test statistic as printed ("t = 3.2"); `cluster_level` what the standard
   errors are clustered on when the notes say. A value the exhibit does not print is null —
@@ -535,6 +573,35 @@ sentence and `text_quote` null.
   AI, effect_of_removal when the paper's coefficient is the effect of losing it (a ban, an
   outage, an indicator for the period without the tool); null when the comparison is not with
   a no-AI arm. The sign is never changed here.
+- `effect_scale`: what the effect is measured in, one code, never null when there is an
+  effect. `outcome_units`: the outcome's own units (minutes, a count, points of its scale; a
+  coefficient on a 0/1 outcome in a linear model is in units of the proportion).
+  `percentage_points`: a difference between two percentages or shares, printed in points.
+  `percent`: a relative change in percent of the reference level. `log_points`: a difference
+  in the log of the outcome — the dependent variable is ln(y), ln(1 + y) or the inverse
+  hyperbolic sine; say which in `specification`. `sd_units`: in standard deviations of the
+  outcome (a standardised outcome, Cohen's d, Hedges' g). `logit_or_probit`: the coefficient
+  of a logit, probit or other index model, not converted to a probability. `ratio`: a ratio
+  whose null is one, with its name in `effect_type_proposed` when the codes have none (odds
+  ratio, hazard ratio, incidence rate ratio, risk ratio, ratio of means) — copied as printed:
+  0.94 stays 0.94, never its distance from one, never with a changed sign. `other`: none of
+  these, with the paper's term in `effect_units`. The table's note, the dependent variable's
+  name and the text say which: a column headed "log(time)" is log_points whatever the row.
+- `regressor`: what the effect is the coefficient or the difference of. `assignment`: the
+  two arms compared, or an indicator for being assigned to or in the treatment arm (also
+  treated × post in a difference-in-differences). `use_intensity`: a count or continuous
+  measure of use or exposure (prompts sent, share of tasks done with the tool, hours of
+  access), so that the coefficient is per unit of it. `interaction`: a product of the
+  treatment with a characteristic. `other`. An estimate whose regressor is not `assignment`
+  is never `main` when its estimand also has one that is.
+- `placement_quote`: the words on the page that say what the cell is an estimate of, where
+  its row and column labels alone do not: the panel title, the column group heading, the
+  table's caption or its note ("Columns 1–3 restrict the sample to accounts without an
+  organisational affiliation"), or the sentence of the text that says which sample, subgroup,
+  period or arm the exhibit, panel or column is for; with `placement_page`. Give it for every
+  estimate of an estimand whose subgroup is not the full sample or whose horizon is not null,
+  verbatim, from one page; null when the row and column labels in `source` already name the
+  subgroup, the horizon and the arm.
 
 Then `unmatched_estimands`: estimands for which the exhibits hold no number, each with `why`
 and a `reason` code — figure_no_numbers (a figure that prints no number for it; a bar without
@@ -554,6 +621,10 @@ def verify_estimates(em, pages, rpages):
         check_passage(e, pages, rpages)
         if e.get("text_quote"):
             check_passage(e, pages, rpages, "text_quote", "text_page", "text_check")
+        if e.get("placement_quote"):                                  # what places the cell under its subgroup, horizon or arm
+            check_passage(e, pages, rpages, "placement_quote", "placement_page", "placement_check")
+        if e.get("mean_ref_quote"):                                   # a reference mean copied from another exhibit or the text
+            check_passage(e, pages, rpages, "mean_ref_quote", "mean_ref_page", "mean_ref_check")
     return em
 
 
@@ -774,6 +845,10 @@ def derive_roles(em):
     return n
 
 
+# pass c's effect_scale, written as the record's effect units where the code names the scale outright
+SCALE_UNITS = {"log_points": "log points", "sd_units": "SDs", "logit_or_probit": "log odds", "percentage_points": "percentage points", "percent": "percent"}
+
+
 def assemble(es, em, de, ex=None):
     """The usual record from the passes: the study from d; each task of a with its fields from
     d and its arms (a's label, reference flag, control type, n and what it got over d's sample
@@ -829,7 +904,9 @@ def assemble(es, em, de, ex=None):
                     "statistic": None, "cluster_level": est.get("cluster_level"), "estimated": False, "source": _source(est.get("source")),
                     "outcome": e.get("outcome_id"), "estimate": est.get("estimate_id"), "estimand_id": e["estimand_id"], "confidence": {"results": {"level": "medium", "notes": f"{role}; mapped from {(est.get('source') or {}).get('exhibit')}"}}}
             key = (e.get("vs_arm_id"), e.get("outcome_id"), e.get("subgroup"), e.get("horizon"))
-            has_ref = any(est.get(k) is not None for k in ("n_ref", "mean_ref", "sd_ref"))
+            ref_kind, ref_where = est.get("mean_ref_kind"), est.get("mean_ref_where")
+            ref_mean = None if ref_kind == "pooled" else est.get("mean_ref")      # a mean over both arms is no reference arm's mean
+            has_ref = ref_mean is not None or any(est.get(k) is not None for k in ("n_ref", "sd_ref"))
             fq, fpg = figure_quote(ex or {}, est.get("source"), est)   # a figure's numbers as the quote of what was read off it
             exq, expg = (fq, fpg or est.get("page")) if fq else (est.get("quote"), est.get("page"))
             parts = [(exq, expg)] + group_quotes(ex or {}, est) + ([(est["text_quote"], est.get("text_page"))] if est.get("text_quote") else [])
@@ -837,12 +914,19 @@ def assemble(es, em, de, ex=None):
             if key not in ref_done and (role == "main" or has_ref):
                 ref_done.add(key)
                 q, pg = (est.get("quote"), est.get("page")) if has_ref else arm_quote.get(e.get("vs_arm_id"), (None, None))
+                ref_note = "reference arm" + ("" if has_ref else "; no reference statistics printed")
+                if ref_mean is not None and ref_where and ref_where != "same":      # the mean copied from another exhibit or the text
+                    ref_note += f"; mean from {ref_where}"
+                    if est.get("mean_ref_quote"):
+                        q, pg = est["mean_ref_quote"], est.get("mean_ref_page")
+                if ref_mean is not None and ref_kind == "baseline":
+                    ref_note += "; the mean is the outcome measured before the treatment"
                 ref = dict(base)
                 ref.update({"arm": e.get("vs_arm_id"), "vs_arm": None, "contrast_type": cell("result", "contrast_type", None),
-                            "estimand_type": None, "n": est.get("n_ref"), "n_obs": None, "mean": est.get("mean_ref"), "sd": est.get("sd_ref"),
+                            "estimand_type": None, "n": est.get("n_ref"), "n_obs": None, "mean": ref_mean, "sd": est.get("sd_ref"),
                             "effect_reported": None, "effect_value": None, "effect_type": cell("result", "effect_type", None), "effect_units": None,
                             "se": None, "ci_low": None, "ci_high": None, "p_value": None, "p_reported": None, "is_main": role == "main",
-                            "result_notes": "reference arm" + ("" if has_ref else "; no reference statistics printed"),
+                            "result_notes": ref_note,
                             "stats_quote": q, "stats_page": pg, "effect_quote": None, "effect_page": None, "estimate_id": est.get("estimate_id"), "role": "reference",
                             "_quote_parts": est.get("_parts") if has_ref else []})
                 t["results"].append(ref)
@@ -854,6 +938,10 @@ def assemble(es, em, de, ex=None):
                                                                            else "not_applicable" if ct in ("association", "vs_benchmark") else None)
             ev, lo, hi = est.get("effect_value"), est.get("ci_low"), est.get("ci_high")
             notes = f"{role}: {est.get('specification') or ''}".strip() + (f" — {est['why_role']}" if role == "main" and est.get("why_role") else "")
+            if est.get("regressor") in ("use_intensity", "interaction", "other"):     # not the contrast of the two arms: no percent change downstream
+                notes += f" — regressor: {est['regressor'].replace('_', ' ')}"
+            # the effect's scale as its units, so that the release says in one place what a difference is measured in
+            units = SCALE_UNITS.get(est.get("effect_scale")) or est.get("effect_units") or (o.get("unit") if est.get("effect_scale") == "outcome_units" else None)
             reversed_sign = ref_type.get(e.get("vs_arm_id")) == "no_ai_after" and est.get("sign_as_printed") == "effect_of_removal"
             se = est.get("se")
             if reversed_sign:                                   # the paper reports the effect of losing the AI: the row carries the effect of having it
@@ -883,10 +971,11 @@ def assemble(es, em, de, ex=None):
             row.update({"arm": e.get("arm_id"), "vs_arm": e.get("vs_arm_id"), "contrast_type": cell("result", "contrast_type", ct, proposed=e.get("contrast_type_proposed")),
                         "estimand_type": etype, "n": est.get("n_treat"), "n_obs": est.get("n_obs"), "mean": est.get("mean_treat"),
                         "sd": est.get("sd_treat"), "effect_reported": est.get("effect_reported"), "effect_value": ev,
-                        "effect_type": cell("result", "effect_type", est.get("effect_type"), proposed=est.get("effect_type_proposed")), "effect_units": est.get("effect_units"),
+                        "effect_type": cell("result", "effect_type", est.get("effect_type"), proposed=est.get("effect_type_proposed")), "effect_units": units,
                         "se": se, "ci_low": lo, "ci_high": hi, "p_value": p_value,
                         "p_reported": p_reported, "is_main": role == "main", "estimated": estimated,
                         "_cell_as_printed": est.get("cell_as_printed"), "_se_cell_as_printed": est.get("se_cell_as_printed"),
+                        "_placement_quote": est.get("placement_quote"), "_placement_page": est.get("placement_page"),
                         "result_notes": notes,
                         "stats_quote": est.get("quote"), "stats_page": est.get("page"), "effect_quote": est.get("quote"), "effect_page": est.get("page"),
                         "estimate_id": est.get("estimate_id"), "role": role, "_quote_parts": est.get("_parts")})

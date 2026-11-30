@@ -593,11 +593,76 @@ def stats_consistency(em, resolved):
     return issues
 
 
+RATIO_TYPE = re.compile(r"\bratio\b|\brelative risk\b", re.I)
+DIFFERENCES = ("mean_difference", "regression_coefficient", "difference_in_differences")
+FULL_SAMPLE = re.compile(r"^(|full sample|all|overall|pooled|whole sample|entire sample|all participants|total)$", re.I)
+
+
+def scale_checks(es, em):
+    """What an effect cannot be, and what the later reading of it needs (30 Nov 2026). A ratio at or below zero and a fall of
+    more than 100% are impossible; a difference larger than the reference mean it is set against is a mismatch of units; a
+    change beyond a factor of ten is checked by a person; two main estimates of one comparison cannot both be the treatment
+    effect. For pass files that carry the fields (prompt f4f0947559 on): an effect without a scale, a main estimate that is not
+    the contrast of the two arms, a reference mean that is not the reference arm's outcome mean, and an estimate for a subgroup
+    or a horizon with nothing that places its cell."""
+    issues = []
+    estimand = {x.get("estimand_id"): x for x in es.get("estimands") or []}
+    mains = defaultdict(list)
+    by_estimand = defaultdict(list)
+    for e in em.get("estimates") or []:
+        by_estimand[e.get("estimand_id")].append(e)
+    for e in em.get("estimates") or []:
+        path, ev, mr = f"estimates[{e.get('estimate_id')}]", num(e.get("effect_value")), num(e.get("mean_ref"))
+        et = f"{e.get('effect_type') or ''} {e.get('effect_type_proposed') or ''}"
+        scale, x = e.get("effect_scale"), estimand.get(e.get("estimand_id")) or {}
+        is_ratio = bool(RATIO_TYPE.search(et)) or scale == "ratio"
+        ratio = None                                                   # the response ratio the effect stands for, where it has one
+        if ev is not None:
+            if is_ratio:
+                if ev <= 0:
+                    issues.append(issue("fail", path, "ratio_not_positive", f"a ratio printed as {ev:g}: a ratio is positive, and its null is one"))
+                elif not re.search(r"odds|hazard", et, re.I):
+                    ratio = ev
+            elif e.get("effect_type") == "percent_change":
+                if ev < -100:
+                    issues.append(issue("fail", path, "change_below_minus_100", f"a percent change of {ev:g}: an outcome cannot fall by more than 100%"))
+                else:
+                    ratio = 1 + ev / 100
+            elif e.get("effect_type") in DIFFERENCES:
+                if scale == "log_points" or re.search(r"\blogs?\b", str(e.get("effect_units") or ""), re.I):
+                    ratio = math.exp(ev) if abs(ev) < 50 else float("inf")
+                elif mr is not None and mr > 0 and scale in (None, "outcome_units", "percentage_points"):
+                    if ev < -mr:
+                        issues.append(issue("warn", path, "difference_exceeds_reference_mean", f"effect {ev:g} against a reference mean of {mr:g}: the two are not in the same units, or the mean is not this outcome's"))
+                    else:
+                        ratio = 1 + ev / mr
+            if ratio is not None and ratio > 0 and not 0.1 <= ratio <= 10:
+                issues.append(issue("warn", path, "implausible_ratio", f"the effect amounts to a factor of {ratio:.3g} against the reference arm: check the units, the reference mean and whether a person did the work in both arms"))
+        if e.get("role") == "main" and x:
+            mains[(x.get("task_id"), x.get("arm_id"), x.get("vs_arm_id"), x.get("outcome_id"), x.get("subgroup") or "", x.get("horizon") or "")].append(e)
+        if "effect_scale" in e:                                        # the fields of prompt f4f0947559
+            if ev is not None and not scale:
+                issues.append(issue("warn", path, "effect_scale_missing", "an effect without its scale: outcome units, percentage points, percent, log points, SD units, a ratio"))
+            if e.get("role") == "main" and e.get("regressor") not in (None, "assignment") and any(o.get("regressor") == "assignment" for o in by_estimand[e.get("estimand_id")]):
+                issues.append(issue("warn", path, "main_not_assignment", f"the main estimate is a coefficient on {e.get('regressor')} while the estimand has a contrast of the two arms"))
+            if mr is not None and e.get("mean_ref_kind") in ("baseline", "pooled"):
+                issues.append(issue("info", path, "mean_ref_not_outcome_mean", f"the reference mean is a {e['mean_ref_kind']} mean"))
+            if e.get("effect_type") in DIFFERENCES and scale in ("outcome_units", "percentage_points") and mr is None and ev is not None:
+                issues.append(issue("info", path, "no_reference_mean", "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"))
+            if x and (not FULL_SAMPLE.match(str(x.get("subgroup") or "").strip()) or x.get("horizon")) and not e.get("placement_quote"):
+                issues.append(issue("info", path, "placement_missing", "an estimate for a subgroup or a horizon with no words that place its cell there"))
+    for key, ests in mains.items():
+        if len(ests) > 1:
+            issues.append(issue("warn", f"estimates[{ests[0].get('estimate_id')}]", "several_main_for_one_contrast",
+                                f"{len(ests)} main estimates for one task, arm pair, outcome, subgroup and horizon ({', '.join(str(e.get('estimate_id')) for e in ests)}): one of them is not the treatment effect"))
+    return issues
+
+
 def run_all(ex, es, em):
     """Every check; returns (issues, summary)."""
     issues, resolved = check_sources(ex, em)
     cov_issues, cov = exhibit_coverage(ex, em, resolved)
-    issues += cov_issues + grid_gaps(es, em) + duplicates(em, resolved) + stats_consistency(em, resolved)
+    issues += cov_issues + grid_gaps(es, em) + duplicates(em, resolved) + stats_consistency(em, resolved) + scale_checks(es, em)
     return issues, {"exhibit_coverage": cov, "codes": dict(Counter(i["code"] for i in issues))}
 
 

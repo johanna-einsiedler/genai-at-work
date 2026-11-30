@@ -9,8 +9,8 @@ with a reference arm) it gives:
 
   role, vs, full   the row's role (main, supporting, robustness); whether it compares people with the AI against people
                    without it; whether it is for the full sample
-  ref              the reference arm's mean, SD and n: from the record's reference row, else from the targeted pass
-                   (ref_means.json), and which of the two
+  ref              the reference arm's mean, SD and n: from the record's reference row (marked where it is the outcome
+                   before the treatment), else from the targeted pass (ref_means.json), and which
   native           the reported effect in the paper's units, signed so that positive means the AI arm did better
   sig, dir         whether the paper's test rejects at 5% (p, else the printed bound or stars, else the interval, else
                    effect / SE), and the direction: improved, worse, null (no clear effect), notest
@@ -273,13 +273,17 @@ def derive(g, ref, side, test):
     mean, sd, n = num(g("mean")), num(g("sd")), num(g("n"))
     rm, rsd, rn = (num(ref["get"]("mean")), num(ref["get"]("sd")), num(ref["get"]("n"))) if ref else (None, None, None)
     ref_from = "record" if rm is not None else ""
+    if rm is not None and re.search(r"measured before the treatment", str(ref["get"]("result_notes") or ""), re.I):
+        ref_from = "baseline"                                           # the record's mean is the outcome before the treatment
     if rm is None and side:
         rm, rsd, rn, ref_from = float(side["mean"]), num(side.get("sd")), num(side.get("n")), "pass"
     unit, measure, eff_units = str(g("measure_unit") or ""), str(g("measure") or ""), str(g("effect_units") or "")
     countable = not NOT_RATIO.search(LOG_UNITS.sub(" ", unit)) and not NOT_RATIO.search(LOG_UNITS.sub(" ", measure))
     ratio_scale = rm is not None and rm > 0 and countable and not LOG_UNITS.search(unit) and not LOG_UNITS.search(measure)
-    sign_ok = not re.search(r"sign unverified", str(g("result_notes") or ""), re.I)
-    scale = difference_scale(eff_units, unit) if et in DIFFERENCE else None
+    notes = str(g("result_notes") or "")
+    sign_ok = not re.search(r"sign unverified", notes, re.I)
+    # a coefficient per unit of use, or an interaction term, is not the contrast of the two arms: no percent change
+    scale = difference_scale(eff_units, unit) if et in DIFFERENCE and not re.search(r"regressor: (use intensity|interaction|other)", notes) else None
     is_ratio = bool(RATIO_TYPE.search(et))
     if is_ratio and ev is not None and ev < 0 and re.search(r"sign reversed", str(g("result_notes") or ""), re.I):
         # the paper reports the effect of losing the AI, and the record turned the printed ratio round by negating it (records
@@ -304,7 +308,7 @@ def derive(g, ref, side, test):
     # the scale its standard error is on, and var_of, which turns that standard error into the variance of ln(rr)
     pct = rr = b = var_of = None
     how = via = ""
-    passed = " (read from the paper's text by the targeted pass)" if ref_from == "pass" else ""
+    passed = " (read from the paper's text by the targeted pass)" if ref_from == "pass" else " (the outcome before the treatment)" if ref_from == "baseline" else ""
     cols, ref_cols = ["effect_value", "ci_low", "ci_high"], None
     at = lambda f, x: None if x is None else f(x)
     if et == "percent_change" and ev is not None and sign_ok and ev >= -100:
