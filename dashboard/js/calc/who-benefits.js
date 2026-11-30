@@ -13,9 +13,10 @@ const subKind = (d, subgroups) => { const m = entry(d, subgroups); return m ? m.
 const isSkill = (d, subgroups) => { const c = subCat(d, subgroups); return c === "skill_prior_performance" || c === "experience_tenure"; };
 
 // which side of a skill or experience split a subgroup's label names
-const LOW_RE = /\b(low|below|novice|junior|never coded|bottom|q1|q25|pgy1)\b|less experienced|after 2016|<=|≤|<\s*10/i;
-const HIGH_RE = /\b(high|above|advanced|senior|competent|top|q4|q75|pgy3)\b|prior 2016|>/i;
-const LOW_FIRST_VS = /\b(low\s*skill|low|below|novice|junior|inexperienced|less experienced|never coded|bottom)\b[^]*?\bvs\.?\b/i;
+// (plurals and run-together names count: "novices", "LowSkill producers"; "inexperienced" and "less than six months" are low)
+const LOW_RE = /\b(low|lower|below|novices?|juniors?|inexperienced|never coded|bottom|q1|q25|pgy1)\b|\blow[- ]?skill|less (experienced|skilled)|less than|after 2016|<=|≤|<\s*\d/i;
+const HIGH_RE = /\b(high|higher|above|advanced|seniors?|competent|top|q4|q75|pgy3)\b|\bhigh[- ]?skill|more (experienced|skilled)|more than|prior 2016|>/i;
+const LOW_FIRST_VS = /\b(low[- ]?skill\w*|low|lower|below|novices?|juniors?|inexperienced|less (experienced|skilled)|never coded|bottom|q1)\b[^]*?\bvs\.?\b/i;
 function skillSide(label) {
   const s = String(label || "").trim();
   const isLow = LOW_RE.test(s);
@@ -100,7 +101,9 @@ export function skillComparisons(model, rows, subgroups, knownKinds) {
   const headMeasures = new Set(model.rows.filter((d) => d.headline === true && d.role !== "reference").map((d) => `${d.rec.id}|${d.measure}`));
   const drawable = (u) => u.source === "paired" && u.sameUnit;      // both sides in one unit
   const rank = (u) => [drawable(u) ? 0 : 1, headMeasures.has(`${u.rec}|${u.measure}`) ? 0 : 1, u.role === "main" ? 0 : 1, u.source === "paired" && u.bothPct ? 0 : 1];
-  const cmp = (a, b) => { const ra = rank(a), rb = rank(b); for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i]; return String(a.measure).localeCompare(String(b.measure)); };
+  // after the rank: the measure's name, then the order of the rows in the release, so that which comparison stands for a study
+  // never depends on which way it points (the list above is sorted by direction)
+  const cmp = (a, b) => { const ra = rank(a), rb = rank(b); for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i]; return String(a.measure).localeCompare(String(b.measure)) || a.d.i - b.d.i; };
   const units = d3.groups(unified, (u) => `${u.study}|${fold(u.kind)}`).map(([, us]) => us.slice().sort(cmp)[0]);
   for (const u of units) {
     u.kindFolded = fold(u.kind);

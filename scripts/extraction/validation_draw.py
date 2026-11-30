@@ -45,13 +45,16 @@ def has_cited_exhibit(rid):
     return bool(loaded and VI.cited_exhibits(loaded[0], loaded[1]))
 
 
-def draw(n=20, batch="r1", exclude=()):
+def draw(n=20, batch="r1", exclude=(), drawn=None):
+    """drawn: {workflow: the ids earlier batches drew for it}; a later batch draws among the papers its workflow has not had."""
     pool = [r for r in included() if r not in set(exclude)]
+    drawn = drawn or {}
     titles = {k: (v.get("title") or "") for k, v in load_pool().items()}
     rows = []
     for wf in ("judgment", "check"):
         seed = f"{SEED}:{batch}:{wf}"
-        wf_pool = [r for r in pool if has_cited_exhibit(r)] if wf == "check" else pool
+        wf_pool = [r for r in pool if r not in drawn.get(wf, ())]
+        wf_pool = [r for r in wf_pool if has_cited_exhibit(r)] if wf == "check" else wf_pool
         picks = random.Random(seed).sample(wf_pool, min(n, len(wf_pool)))
         for i, rid in enumerate(sorted(picks)):
             coders = "coder1,coder2" if wf == "judgment" else ("coder1" if i % 2 == 0 else "coder2")
@@ -69,10 +72,11 @@ def main() -> int:
         print(f"included papers: {len(included())}; drawn: {len(rows)} rows" + (f" ({', '.join(sorted({r['workflow'] for r in rows}))})" if rows else ""))
         return 0
     exclude = [x for x in Path(a.exclude).read_text().split() if x] if a.exclude else []
-    rows = draw(a.n, a.batch, exclude)
     old = [r for r in csv.DictReader(DRAW.open(encoding="utf-8"))] if DRAW.exists() else []
     if any(r["batch"] == a.batch for r in old):
         print(f"batch {a.batch} already drawn; choose another --batch"); return 1
+    drawn = {wf: {r["record_id"] for r in old if r["workflow"] == wf} for wf in ("judgment", "check")}     # a paper is drawn once per workflow
+    rows = draw(a.n, a.batch, exclude, drawn)
     for wf in ("judgment", "check"):
         ids = [r["record_id"] for r in rows if r["workflow"] == wf]
         print(f"{wf}: {len(ids)} papers" + ("" if a.dry else f" -> {T.EXTRACTION / 'metalens' / f'draw_{wf}_ids.txt'}"))

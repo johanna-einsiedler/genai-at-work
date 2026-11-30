@@ -250,8 +250,9 @@ ESTIMANDS_SCHEMA = {"type": "object", "properties": {
         "required": ["estimand_id", "task_id", "arm_id", "vs_arm_id", "outcome_id", "subgroup", "horizon", "contrast_type",
                      "contrast_type_proposed", "exhibits", "statement", "quote", "page"]}},
     "subgroups": {"type": "array", "items": {"type": "object", "properties": _q({
-        "label": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "definition": {"type": "string"}}),
-        "required": ["label", "task_ids", "definition", "quote", "page"]}},
+        "label": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "definition": {"type": "string"},
+        "ordered_by": {"type": ["string", "null"]}, "position": {"type": ["string", "null"]}}),
+        "required": ["label", "task_ids", "definition", "ordered_by", "position", "quote", "page"]}},
     "horizons": {"type": "array", "items": {"type": "object", "properties": _q({
         "label": {"type": "string"}, "task_ids": {"type": "array", "items": {"type": "string"}}, "definition": {"type": "string"}}),
         "required": ["label", "task_ids", "definition", "quote", "page"]}}},
@@ -338,7 +339,12 @@ Units:
   `subgroup` writes it, the tasks it is used in (`task_ids`), and `definition`, the variable
   and the cut that make the group ("accounts with no organisation in their profile", "below
   the median score on the pre-test"); for an interaction ("low skill vs high skill"), the two
-  groups it compares. "full sample" is not listed. `horizons` lists every horizon an estimand
+  groups it compares. Where the split is by a level of something ordered — skill, prior
+  performance, experience, tenure, education, seniority — `ordered_by` names it and `position`
+  says where the group stands: `low`, `middle` or `high` (the bottom quintile and "novices" are
+  low, "PGY3" and "above the median" are high); for an interaction, the position of the
+  first-named group, the one the coefficient is for. Both are null for a split that has no
+  order (gender, country, firm). "full sample" is not listed. `horizons` lists every horizon an estimand
   names, once: `label` exactly as the estimands' `horizon`, the tasks, and `definition`, when
   the measurement was taken relative to the start of the treatment. Both lists are empty when
   the paper reports the full sample at one point of measurement only.
@@ -928,7 +934,8 @@ def assemble(es, em, de, ex=None):
                             "se": None, "ci_low": None, "ci_high": None, "p_value": None, "p_reported": None, "is_main": role == "main",
                             "result_notes": ref_note,
                             "stats_quote": q, "stats_page": pg, "effect_quote": None, "effect_page": None, "estimate_id": est.get("estimate_id"), "role": "reference",
-                            "_quote_parts": est.get("_parts") if has_ref else []})
+                            "_quote_parts": ([(q, pg)] if ref_mean is not None and ref_where and ref_where != "same" and est.get("mean_ref_quote")
+                                             else est.get("_parts") if has_ref else [])})
                 t["results"].append(ref)
             p_value, p_reported = est.get("p_value"), est.get("p_reported")
             if p_reported and re.search(r"[<>≤≥*]", str(p_reported)):            # printed as an inequality or stars: no number
@@ -945,8 +952,14 @@ def assemble(es, em, de, ex=None):
             reversed_sign = ref_type.get(e.get("vs_arm_id")) == "no_ai_after" and est.get("sign_as_printed") == "effect_of_removal"
             se = est.get("se")
             if reversed_sign:                                   # the paper reports the effect of losing the AI: the row carries the effect of having it
-                is_ratio = bool(re.search(r"\bratio\b|\brelative risk\b", f"{est.get('effect_type') or ''} {est.get('effect_type_proposed') or ''}", re.I))
-                if is_ratio and isinstance(ev, (int, float)) and ev > 0:     # a ratio is turned round by its reciprocal, not its negative (30 Nov 2026)
+                is_ratio = est.get("effect_scale") == "ratio" or bool(re.search(r"\bratio\b|\brelative risk\b", f"{est.get('effect_type') or ''} {est.get('effect_type_proposed') or ''}", re.I))
+                is_pct = est.get("effect_type") == "percent_change" or est.get("effect_scale") == "percent"
+                if is_pct and isinstance(ev, (int, float)) and ev > -100:    # a percent change the other way round: −20% on removal is +25% with the AI
+                    turn = lambda v: -100 * v / (100 + v) if isinstance(v, (int, float)) and v > -100 else None
+                    se = se * 100 ** 2 / (100 + ev) ** 2 if isinstance(se, (int, float)) else se
+                    ev, lo, hi = turn(ev), turn(hi), turn(lo)
+                    notes += " — sign reversed: the paper reports the effect of removal (a percent change: turned round on the ratio)"
+                elif is_ratio and isinstance(ev, (int, float)) and ev > 0:   # a ratio is turned round by its reciprocal, not its negative (30 Nov 2026)
                     printed = ev
                     ev = 1 / printed
                     lo, hi = (1 / hi if isinstance(hi, (int, float)) and hi > 0 else None), (1 / lo if isinstance(lo, (int, float)) and lo > 0 else None)

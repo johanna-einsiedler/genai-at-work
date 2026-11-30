@@ -44,8 +44,12 @@ export function taskEffects(model, tasks, { outcome, as }) {
   return { units, leftOut };
 }
 
-// Spearman's rank correlation (ranks by order, ties not averaged)
-const rankOf = (xs) => { const o = xs.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]); const r = new Array(xs.length); o.forEach(([, i], k) => { r[i] = k; }); return r; };
+// Spearman's rank correlation: tied values share the average of their ranks
+const rankOf = (xs) => {
+  const o = xs.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]), r = new Array(xs.length);
+  for (let k = 0; k < o.length;) { let j = k; while (j + 1 < o.length && o[j + 1][0] === o[k][0]) j++; for (let m = k; m <= j; m++) r[o[m][1]] = (k + j) / 2; k = j + 1; }
+  return r;
+};
 export function spearman(a, b) {
   const ra = rankOf(a), rb = rankOf(b), ma = d3.mean(ra), mb = d3.mean(rb);
   return d3.sum(ra, (v, i) => (v - ma) * (rb[i] - mb)) / Math.sqrt(d3.sum(ra, (v) => (v - ma) ** 2) * d3.sum(rb, (v) => (v - mb) ** 2)) || 0;

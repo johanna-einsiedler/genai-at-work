@@ -158,7 +158,7 @@ def reml_fit(y, X, blocks, start=(-4.0, -4.0), tau0=False):
 def sym_pow(S, power):
     """A symmetric PSD matrix to a power through its eigendecomposition (pseudo-inverse where singular)."""
     w, U = np.linalg.eigh((S + S.T) / 2)
-    w = np.where(w > 1e-10 * max(1.0, w.max()), w, 0.0)
+    w = np.where(w > 1e-12 * w.max(), w, 0.0) if w.max() > 0 else np.zeros_like(w)
     wp = np.zeros_like(w)
     mask = w > 0
     wp[mask] = w[mask] ** power
@@ -387,6 +387,7 @@ def analyse(rows, rho, min_studies=5):
             entry["by_task"] = [{"task_label": k, "studies": len({r["study"] for r in withv if (r["task_label"] if r["task_label"] in labels else "other") == k}),
                                  "estimates": int(Xm[:, i].sum()), **sm["coef"][i], **pct_ci(sm["coef"][i], d)}
                                 for i, k in enumerate(keys)]
+            entry["by_task"] = [t for t in entry["by_task"] if t["studies"] >= 2]      # one study's mean has no between-study interval (and its df is undefined)
         # the Bayesian check (29 Nov 2026): Rubin's model on one estimate per study, Meager's setting
         one_rows = headline_per_study(withv)
         if len(one_rows) >= 3:
@@ -409,7 +410,7 @@ def analyse(rows, rho, min_studies=5):
         if len(one) >= 3:
             s1 = summarise(one, np.ones((len(one), 1)), che_blocks(one, rho), rho)
             c1 = s1["coef"][0]
-            entry["one_per_study"] = {"studies": len(one), **pct_ci(c1, d), "tau": math.sqrt(s1["tau2"])}
+            entry["one_per_study"] = {"studies": len(one), **pct_ci(c1, d), "tau": math.sqrt(s1["tau2"] + s1["omega2"])}   # one estimate a study: only the sum of the two components is identified
         entry["influence"] = influence(withv, rho, d, c)
         # every pooled row, for the forest plot: the estimate and its 95% interval in the better direction
         entry["rows"] = sorted(({"study": r["label"] or r["study"], "title": r["study"], "task": r["task_name"] or str(r["task"]), "measure": r["measure"],

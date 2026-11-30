@@ -43,9 +43,16 @@ LARGE, PACK = 14_000, 16_000                  # tokens: a file above LARGE is a 
 GENERATED = {"dashboard/taxonomy.html"}
 # files that implement one thing together are read together
 TOGETHER = [
-    ["scripts/dashboard/estimates.py", "scripts/analysis/meta.py"],
-    ["dashboard/js/derive.js", "dashboard/js/load.js", "dashboard/js/calc/common.js", "dashboard/js/calc/direction.js", "dashboard/js/calc/percent.js",
+    ["scripts/dashboard/estimates.py"],
+    ["scripts/analysis/meta.py"],
+    ["dashboard/js/derive.js", "dashboard/js/load.js"],
+    ["dashboard/js/calc/common.js", "dashboard/js/calc/direction.js", "dashboard/js/calc/percent.js",
      "dashboard/js/calc/over-time.js", "dashboard/js/calc/who-benefits.js", "dashboard/js/calc/corpus.js", "dashboard/js/calc/complexity.js"],
+    ["scripts/extraction/pass_checks.py#1/2"],
+    ["scripts/extraction/pass_checks.py#2/2"],
+    ["scripts/extraction/split.py#1/3"],
+    ["scripts/extraction/split.py#2/3"],
+    ["scripts/extraction/split.py#3/3"],
     ["dashboard/js/main.js", "dashboard/js/charts/shared.js", "dashboard/js/charts/direction.js", "dashboard/js/charts/percent.js", "dashboard/js/charts/forest.js"],
     ["dashboard/js/charts/who-benefits.js", "dashboard/js/charts/over-time.js", "dashboard/js/charts/corpus.js", "dashboard/js/charts/complexity.js"],
     ["dashboard/js/charts/pooled.js", "dashboard/js/charts/belief.js", "dashboard/js/charts/other-comparisons.js", "dashboard/js/synthesis.js"],
@@ -169,12 +176,13 @@ def imports_of(f, t, all_files):
 
 
 def bundles(files, texts):
-    """Related files together: the declared groups, then each large file alone, then the rest packed by folder."""
+    """Related files together: the declared groups (a file too long for one call as "path#k/n", its k-th part), then each large
+    file alone, then the rest packed by folder."""
     used, out = set(), []
     for g in TOGETHER:
-        g = [f for f in g if f in texts]
+        g = [f for f in g if f.split("#")[0] in texts]
         if g:
-            out.append(g); used |= set(g)
+            out.append(g); used |= {f.split("#")[0] for f in g}
     by_dir = defaultdict(list)
     for f in files:
         if f in used:
@@ -196,28 +204,35 @@ def bundles(files, texts):
 
 
 def user_text(bundle, texts, repo_map, all_files):
-    inside = set(bundle)
-    needed = sorted({i for f in bundle for i in imports_of(f, texts[f], all_files)} - inside)
+    inside = {f.split("#")[0] for f in bundle}
+    needed = sorted({i for f in inside for i in imports_of(f, texts[f], all_files)} - inside)
     ctx = []
     for i in needed:
         sig = signatures(i, texts[i])
         if sig:
             ctx.append(f"{i}\n" + "\n".join(sig))
     body = []
-    for f in bundle:
+    for unit in bundle:
+        f, _, part = unit.partition("#")
         lines = texts[f].split("\n")
-        body.append(f"===== FILE {f} ({len(lines)} lines) =====\n" + "\n".join(f"{k + 1}| {ln}" for k, ln in enumerate(lines)))
+        lo, hi, note = 0, len(lines), ""
+        if part:                                                   # the k-th of n parts, cut at line boundaries, numbered as in the file
+            k, n = (int(x) for x in part.split("/"))
+            lo, hi = (k - 1) * len(lines) // n, k * len(lines) // n
+            note = f"; this is part {k} of {n}, lines {lo + 1} to {hi}: the rest of the file is audited in another call, so do not report what you cannot see as missing"
+        body.append(f"===== FILE {f} ({len(lines)} lines{note}) =====\n" + "\n".join(f"{i + 1}| {lines[i]}" for i in range(lo, hi)))
     return ("# 1. The repository, one line per file\n" + "\n".join(repo_map)
             + "\n\n# 2. Signatures of the project modules this bundle imports\n" + ("\n\n".join(ctx) if ctx else "(none)")
             + "\n\n# 3. The bundle\n" + "\n\n".join(body))
 
 
-def ask(cl, user, thinking, max_tokens=64000, tries=5):
-    """One call with a cap on the model's thinking, so that the answer has room: (answer | None, error | None, usage).
-    Without the cap the model spent 26k to 45k thinking tokens a bundle and five bundles ran out of output."""
+def ask(cl, user, max_tokens=48000, tries=5):
+    """One call: (answer | None, error | None, usage). The model's thinking counts against max_tokens and grows with it (26k to
+    45k thinking tokens at 48k, 55k and more at 64k, a thinking budget notwithstanding), so the way to an answer that fits is
+    a smaller bundle, not a larger cap."""
     from google.genai import types
     cfg = types.GenerateContentConfig(system_instruction=SYSTEM, response_mime_type="application/json", response_json_schema=SCHEMA,
-                                      max_output_tokens=max_tokens, thinking_config=types.ThinkingConfig(thinking_budget=thinking))
+                                      max_output_tokens=max_tokens)
     for attempt in range(tries):
         try:
             r = cl.models.generate_content(model=MODEL, contents=user, config=cfg)
@@ -261,11 +276,12 @@ def locate(quote, text, line):
 
 
 def collect(bs, texts, cache):
+    """Every stored answer's findings: an answer stays in the report when later edits change how the files are packed."""
     findings, summaries, usage = [], [], Counter()
-    for b in bs:
-        key = "bundle:" + hashlib.sha256("|".join(b).encode()).hexdigest()[:12]
-        hit = cache.get(key)
-        if not hit:
+    named = {"bundle:" + hashlib.sha256("|".join(b).encode()).hexdigest()[:12]: b for b in bs}
+    for key, hit in cache.calls.items():
+        b = [f.split("#")[0] for f in (hit.get("files") or named.get(key) or [])] or sorted({x.get("file") for x in hit["answer"].get("findings") or [] if x.get("file") in texts})
+        if not b:
             continue
         u = hit.get("usage") or {}
         usage["input"] += u.get("input_tokens", 0); usage["output"] += u.get("output_tokens", 0) + u.get("thinking_tokens", 0); usage["calls"] += 1
@@ -277,6 +293,12 @@ def collect(bs, texts, cache):
             found, line = locate(x.get("quote"), texts[f], x.get("line"))
             sev = str(x.get("severity") or "").lower()
             findings.append({**x, "file": f, "line": line, "severity": sev if sev in ("high", "medium", "low") else "low", "quote_found": found})
+    seen, uniq = set(), []                                           # a file read in two bundles: the same finding once
+    for x in findings:
+        k = (x["file"], x["line"], re.sub(r"\W+", " ", x.get("title") or "").lower()[:50])
+        if k not in seen:
+            seen.add(k); uniq.append(x)
+    findings = uniq
     order = {"high": 0, "medium": 1, "low": 2}
     findings.sort(key=lambda x: (order[x["severity"]], not x["quote_found"], -(x.get("confidence") or 0), x["file"], x["line"] or 0))
     return findings, summaries, usage
@@ -317,7 +339,7 @@ def main() -> int:
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--yes", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--thinking", type=int, default=30000, help="the cap on the model's thinking tokens per bundle")
+    ap.add_argument("--only", help="run only the bundles with a file whose path contains this (comma-separated alternatives)")
     a = ap.parse_args()
     files, texts, bs, users = plan()
     tin = sum(tokens(SYSTEM) + tokens(u) for u in users)
@@ -341,15 +363,16 @@ def main() -> int:
             if cache.get(key):
                 return None
             try:
-                ans, err, usage = ask(cl, u, a.thinking)
+                ans, err, usage = ask(cl, u)
             except Exception as e:                                    # noqa: BLE001
                 return f"{b[0]}: {str(e)[:160]}"
             if ans is None:
                 return f"{b[0]}: {err}"
-            cache.put(key, {"key": key, "answer": ans, "usage": usage, "model": MODEL, "thinking_budget": a.thinking, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+            cache.put(key, {"key": key, "files": b, "answer": ans, "usage": usage, "model": MODEL, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
             return None
+        jobs = [(b, u) for b, u in zip(bs, users) if not a.only or any(w in f for w in a.only.split(",") for f in b)]
         with ThreadPoolExecutor(max_workers=a.workers) as pool:
-            failed = [r for r in pool.map(one, zip(bs, users)) if r]
+            failed = [r for r in pool.map(one, jobs) if r]
         for f in failed:
             print("  failed:", f)
     if a.run or a.report:
