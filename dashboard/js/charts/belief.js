@@ -52,31 +52,31 @@ export async function drawBelief(root, ctx) {
     const P0 = iv(m0, s0), P1 = iv(m1, s1), P2 = iv(m2, s2);
     const share = w1 / (w0 + w1);
     out.innerHTML = `You expected <b>${pctText(P0[1])}</b> (${pctText(P0[0])} to ${pctText(P0[2])}). The studies say <b>${pctText(P1[1])}</b> (${pctText(P1[0])} to ${pctText(P1[2])}) for ${esc(name)}${state.target === "new" ? " in a new study of this kind" : " on average"}, from ${b.studies} studies. `
-      + `Together: <b>${pctText(P2[1])}</b> (${pctText(P2[0])} to ${pctText(P2[2])}). The evidence carries ${Math.round(share * 100)}% of the weight in that answer and moves your guess by ${pctText(P2[1] - P0[1]).replace("+", "+")} points`
+      + `Together: <b>${pctText(P2[1])}</b> (${pctText(P2[0])} to ${pctText(P2[2])}). The evidence carries ${Math.round(share * 100)}% of the weight in that answer and moves your guess by ${pctText(P2[1] - P0[1]).replace("%", "")} points`
       + (Math.abs(P2[2] - P2[0]) < Math.abs(P0[2] - P0[0]) ? `, narrowing your range from ${Math.round(P0[2] - P0[0])} to ${Math.round(P2[2] - P2[0])} points.` : ".")
       + (state.target === "new" ? ` The wide range for a new study is the heterogeneity between studies (τ ≈ ${b.tau.median.toFixed(2)} on the log scale), not the pooled estimate's own uncertainty.` : "");
     // the three curves on the percent scale
-    fig.innerHTML = "";
+    // the three curves named above the plot, with their line as the key (drawn at the peaks they ran into each other and the curves)
+    fig.innerHTML = `<div class="legend belief-legend"><span><i class="ln prior"></i>your prior</span><span><i class="ln evidence"></i>the studies</span><span><i class="ln updated"></i>updated</span></div>`;
     const W = Math.min(980, widthOf(fig)), H = 230, left = 40, right = 20, top = 16, bottom = 36;
-    const lo = Math.max(-80, Math.min(P0[0], P1[0], P2[0]) - 5), hi = Math.min(250, Math.max(P0[2], P1[2], P2[2]) + 5);
+    // a saving cannot reach 100%, a fall cannot pass −100%: the axis stops short of the bound (at the bound the density's change of scale is infinite)
+    const lo = Math.max(d === "down" ? -250 : -80, Math.min(P0[0], P1[0], P2[0]) - 5), hi = Math.min(d === "down" ? 99.5 : 250, Math.max(P0[2], P1[2], P2[2]) + 5);
     const x = d3.scaleLinear().domain([lo, hi]).range([left, W - right]);
     const svg = svgIn(fig, W, H, "Prior, evidence and the updated belief");
     const curves = [["prior", m0, s0, "var(--grey)", "var(--muted)"], ["evidence", m1, s1, "var(--blue)", "var(--blue-text)"], ["updated", m2, s2, "none", "var(--ink)"]];
     const grid = d3.range(0, 1.0001, 1 / 400).map((t) => lo + t * (hi - lo));
-    const dens = (m, s) => grid.map((p) => { const bb = betaOf(Math.max(-99, Math.min(d === "down" ? 99 : 1e9, p)), d); const db = d === "down" ? 1 / (100 - p) : 1 / (100 + p); return Math.exp(-0.5 * ((bb - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI)) * db; });
+    const dens = (m, s) => grid.map((p) => { if (d === "down" ? p >= 100 : p <= -100) return 0; const bb = betaOf(p, d); const db = d === "down" ? 1 / (100 - p) : 1 / (100 + p); return Math.exp(-0.5 * ((bb - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI)) * db; });
     const series = curves.map(([k, m, s, fill, stroke]) => ({ k, fill, stroke, ys: dens(m, s) }));
     const ymax = d3.max(series, (s) => d3.max(s.ys)) || 1;
     const y = d3.scaleLinear().domain([0, ymax]).range([H - bottom, top]);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(8).tickFormat((t) => `${t > 0 ? "+" : ""}${t}%`).tickSize(4));
-    svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom).attr("stroke", "var(--muted)").attr("stroke-dasharray", "3 3");
+    if (lo <= 0 && hi >= 0) svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom).attr("stroke", "var(--muted)").attr("stroke-dasharray", "3 3");
     const area = d3.area().x((_, i) => x(grid[i])).y0(H - bottom).y1((v_) => y(v_)).curve(d3.curveBasis);
     const line = d3.line().x((_, i) => x(grid[i])).y((v_) => y(v_)).curve(d3.curveBasis);
     for (const s of series) {
       if (s.fill !== "none") svg.append("path").attr("d", area(s.ys)).attr("fill", s.fill).attr("fill-opacity", .45);
       svg.append("path").attr("d", line(s.ys)).attr("fill", "none").attr("stroke", s.stroke).attr("stroke-width", s.k === "updated" ? 2.2 : 1.4).attr("stroke-dasharray", s.k === "prior" ? "4 3" : null);
     }
-    const lab = (text, px, color, dy) => svg.append("text").attr("x", x(px)).attr("y", top + dy).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", color).text(text);
-    lab("your prior", P0[1], "var(--muted)", 2); lab("the studies", P1[1], "var(--blue-text)", 14); lab("updated", P2[1], "var(--ink)", 26);
     svg.append("text").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "var(--text-secondary)").text(`${name}, percent in the better direction →`);
   }
   controls(); render();

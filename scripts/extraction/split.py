@@ -752,7 +752,8 @@ def design_hash():
 
 # ------------------------------------------------------------------ assembly
 
-ALIASES = {"effect_type": {"difference": "mean_difference", "mean difference": "mean_difference", "difference in means": "mean_difference",
+ALIASES = {"outcome_class": {"behavior": "behaviour", "behavioral": "behaviour", "behavioural": "behaviour", "labor market": "labour_market", "labour market": "labour_market"},
+           "effect_type": {"difference": "mean_difference", "mean difference": "mean_difference", "difference in means": "mean_difference",
                            "raw difference": "mean_difference", "coefficient": "regression_coefficient", "ols coefficient": "regression_coefficient",
                            "did": "difference_in_differences", "diff-in-diff": "difference_in_differences", "percent": "percent_change",
                            "percentage change": "percent_change", "odds ratio": "ratio", "risk ratio": "ratio", "cohen's d": "standardized_difference",
@@ -1201,6 +1202,8 @@ def finish(rid, title, ex, es, em, de, out, *, h, model=MODEL, run_tag=None, rer
     _, pages = load_text(rid)
     _, rpages = raw_pages(rid)
     derive_findings(es); derive_contrast(es); derive_roles(em)   # idempotent on files that were derived already
+    for o in es.get("outcomes") or []:                         # the class as the taxonomy spells it ("behavior": 78 rows of one paper failed on the spelling)
+        o["outcome_class"] = normalise_code("result", "outcome_class", o.get("outcome_class"))[0]
     canon_ids(es, em, de)
     rec = assemble(es, em, de, ex)
     quotes = C.verify_quotes(rec, pages, rpages)
