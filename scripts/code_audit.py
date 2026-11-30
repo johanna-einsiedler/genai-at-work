@@ -310,10 +310,27 @@ def report(bs, texts, cache):
     (OUT / "findings.json").write_text(json.dumps({"model": MODEL, "prompt": prompt_hash(), "at": time.strftime("%Y-%m-%d"), "bundles": summaries,
                                                    "findings": findings}, indent=1, ensure_ascii=False), encoding="utf-8")
     n = Counter(x["severity"] for x in findings)
+    # the verdicts of the check against the code and the data (verdicts.json, written on 30 Nov 2026), by file and title
+    vf = OUT / "verdicts.json"
+    checked = {(v["file"], v["title"]): v for v in json.loads(vf.read_text(encoding="utf-8")).get("verdicts", [])} if vf.exists() else {}
+    WORD = {"affects_results": "real, a stored result is affected", "real_latent": "real, nothing stored is affected", "not_a_defect": "no defect",
+            "already_fixed": "already fixed", "cannot_tell": "cannot be told"}
+
+    def verdict_lines(x):
+        v = checked.get((x["file"], x["title"]))
+        if not v:
+            return []
+        return [f"**Checked:** {WORD.get(v['verdict'], v['verdict'])}" + (f" ({v['affected']})" if v.get("affected") else "") + (f". **Status:** {v['status']}" if v.get("status") else "") + ".", "",
+                f"{v.get('evidence', '').strip()}", ""]
     out = [f"# Code audit by {MODEL}", "",
            f"{len(findings)} findings over {usage['calls']} bundles of {sum(len(b) for b in bs)} files ({time.strftime('%d %b %Y')}; prompt {prompt_hash()}): "
            f"{n['high']} high, {n['medium']} medium, {n['low']} low. {sum(1 for x in findings if not x['quote_found'])} quote code that is not in the file and are listed last.",
            "", "These are a model's leads, not established defects: each has to be checked against the code. `scripts/code_audit.py` wrote this file.", ""]
+    if checked:
+        cv = Counter(v["verdict"] for v in checked.values())
+        out += [f"Checked against the code and the stored data so far: {len(checked)} of the high findings ({cv['affects_results']} change a stored result, {cv['real_latent']} are real and "
+                f"touch nothing stored, {cv['not_a_defect']} are no defect, {cv['cannot_tell']} cannot be told); each carries its verdict below. `verdicts.json` holds them, with a review of "
+                "`scripts/dashboard/estimates.py`, `js/derive.js` and `js/load.js`, which the audit did not cover.", ""]
     for sev in ("high", "medium", "low"):
         rows = [x for x in findings if x["severity"] == sev and x["quote_found"]]
         if not rows:
@@ -321,10 +338,13 @@ def report(bs, texts, cache):
         out += [f"## {sev.capitalize()} ({len(rows)})", ""]
         for x in rows:
             out += [f"### {x['title']}", "", f"`{x['file']}:{x['line']}` · {x['category']} · confidence {x.get('confidence', 0):.2f}", "",
-                    "```", (x.get("quote") or "").strip()[:400], "```", "", x.get("problem", "").strip(), "", f"**Fix:** {x.get('fix', '').strip()}", ""]
+                    "```", (x.get("quote") or "").strip()[:400], "```", "", x.get("problem", "").strip(), "", f"**Fix:** {x.get('fix', '').strip()}", ""] + verdict_lines(x)
     lost = [x for x in findings if not x["quote_found"]]
     if lost:
-        out += [f"## Quoted code not found in the file ({len(lost)})", ""] + [f"- `{x['file']}:{x['line']}` ({x['severity']}) {x['title']}" for x in lost] + [""]
+        def short(x):                                                  # a finding whose code was changed since (a fix among them) keeps its verdict here
+            v = checked.get((x["file"], x["title"]))
+            return f" — checked: {WORD.get(v['verdict'], v['verdict'])}" + (f"; {v['status']}" if v.get("status") else "") if v else ""
+        out += [f"## Quoted code not found in the file ({len(lost)})", ""] + [f"- `{x['file']}:{x['line']}` ({x['severity']}) {x['title']}{short(x)}" for x in lost] + [""]
     (OUT / "report.md").write_text("\n".join(out), encoding="utf-8")
     spent = cost(usage["input"], usage["output"], MODEL)
     print(f"{len(findings)} findings ({n['high']} high, {n['medium']} medium, {n['low']} low) from {usage['calls']} of {len(bs)} bundles; "

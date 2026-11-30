@@ -75,6 +75,8 @@ DELAY = 3.2        # arXiv asks for 3 s between requests
 
 # ---------------------------------------------------------------- 1. search
 
+SETTLE_DAYS = 4        # days after a slice's last day before a pull of it counts as complete
+
 def broad_query(terms):
     """OR of the anchor block over all fields. Deliberately loose: a superset."""
     parts = []
@@ -220,11 +222,22 @@ def harvest(terms, d0, d1, refresh=False, offline=False, log=print):
 
         in_win = {k: v for k, v in man.items()
                   if k.split("_")[0] >= str(d0) and k.split("_")[1] <= str(d1)}
-        # Offline: use whatever is on disk. Online: only complete, fully-past
-        # slices count as cached; the running month is still growing.
+        # Offline: use whatever is on disk. Online: only complete slices that were
+        # pulled SETTLE_DAYS or more after their last day count as cached. arXiv
+        # announces a submission one to three days after it is made, so a slice
+        # pulled on its own last day lacks that day's and the days' before it
+        # (until 30 Nov 2026 the test was against today's date: slices ending
+        # 19-20 Sept and 4 Oct 2026 were pulled on or just after their last day
+        # and then reused, about 510 records of five days short; the code audit).
+        def settled(k, v):
+            try:
+                pulled = date.fromisoformat(str(v.get("harvested_at") or "")[:10])
+            except ValueError:
+                return False
+            return (pulled - date.fromisoformat(k.split("_")[1])).days >= SETTLE_DAYS
         cached = in_win if offline else {
             k: v for k, v in in_win.items()
-            if v["retrieved"] >= v["expected"] and k.split("_")[1] < str(today)}
+            if v["retrieved"] >= v["expected"] and k.split("_")[1] < str(today) and settled(k, v)}
         covered = set()
         for k in cached:
             a, b = (date.fromisoformat(x) for x in k.split("_"))

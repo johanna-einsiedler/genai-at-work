@@ -120,7 +120,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function go(i){idx=Math.max(0,Math.min(RECS.length-1,i));focusIdx=0;render();window.scrollTo(0,0)}
 function nextUnlabelled(){for(let k=1;k<=RECS.length;k++){const j=(idx+k)%RECS.length;if(!complete(load(RECS[j].id),RECS[j])){go(j);return}}status('all records labelled')}
 function setFocused(v){const r=RECS[idx];const shown=crits(r);const c=shown[focusIdx];if(!c)return;const cur=load(r.id);cur.labels[c.name]=v;save(r,cur);focusIdx=Math.min(shown.length-1,focusIdx+1);render()}
-document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName;if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT'){if(e.key==='Escape')document.activeElement.blur();return}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tag=document.activeElement.tagName;if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT'){if(e.key==='Escape')document.activeElement.blur();return}
  const k=e.key;if(k==='j'||k==='ArrowRight'){go(idx+1)}else if(k==='k'||k==='ArrowLeft'){go(idx-1)}else if(k==='n'){nextUnlabelled()}
  else if(k==='t'){setFocused('true')}else if(k==='f'){setFocused('false')}else if(k==='u'){setFocused('unclear')}
  else{const p=DATA.keys.indexOf(k);if(p>=0){focusIdx=p;render()}}});

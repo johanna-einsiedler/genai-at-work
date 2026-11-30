@@ -579,30 +579,6 @@
  ],
  "findings": [
   {
-   "file": "scripts/extraction/checks.py",
-   "line": 131,
-   "severity": "high",
-   "category": "bug",
-   "title": "_renderings rounds numbers to fewer decimals, causing false matches and wrong decimal counts",
-   "quote": "        out |= {f\"{x}\", f\"{x:g}\", f\"{x:.1f}\", f\"{x:.2f}\", f\"{x:.3f}\", f\"{x:.4f}\", f\"{x:,}\", f\"{x:,.1f}\", f\"{x:,.2f}\",",
-   "problem": "Contrary to its docstring ('with more decimals (0.090)'), unconditional :.1f..:.4f formatting rounds numbers with more decimal places to coarser values. For v=0.004, _renderings produces \"0.0\" and \"0.00\" so number_in_quote(0.004, \"effect 0.0\") returns True; for v=0.14 or v=0.05 (IEEE 754 rounds 0.05 to 0.1), it produces \"0.1\" so number_in_quote(0.14, \"mean 0.1\") returns True. In _decimals(v, text) (lines 364-366), iterating _renderings sorted by length causes shorter rounded or scaled forms to match first (e.g., _decimals(3.37, \"mean 3.37 (SD 3.4)\") matches \"3.4\" before \"3.37\" and returns 1 instead of 2, silently disabling GRIM for n >= 10).",
-   "fix": "Only add fixed-decimal renderings when they preserve the value exactly (e.g., abs(float(s.replace(',', '')) - x) <= 1e-12 for direct formats and abs(float(s) - x * 100) <= 1e-12 for percentage formats). In _decimals, restrict candidates to unscaled exact renderings of v (plus leading-zero-dropped forms) rather than *100 or /100 variants.",
-   "confidence": 1.0,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/checks.py",
-   "line": 146,
-   "severity": "high",
-   "category": "bug",
-   "title": "number_in_quote matches integers against decimal and comma-separated numbers",
-   "quote": "        pat = r\"(?<![\\d.,])\" + re.escape(s) + r\"(?![\\d])\"",
-   "problem": "The trailing negative lookahead (?![\\d]) permits a following '.' or ',', so any integer rendering in _renderings(v) matches the leading digits of a decimal or thousands-separated number. For example, number_in_quote(4.0, \"mean 4.1\"), number_in_quote(0, \"effect 0.87\"), number_in_quote(10, \"by 10.45\"), and number_in_quote(1, \"n = 1,475\") all return True. Even _selftest() line 585 (mean=4.0 with stats_quote=\"mean 4.1\") passes this check undetected, masked only because n=70 and p_value=1.5 also fail. This suppresses number_not_in_quote failures (which route papers to human review) and weakens the snap_quote number-preservation guard on line 108.",
-   "fix": "Use r\"(?![\\d]|[.,]\\d)\" instead of r\"(?![\\d])\" on lines 146, 151, 153, and 365 so sentence-ending periods (\"n = 4.\") and list commas (\"4, 5\") still match while decimals (\"4.1\") and thousands separators (\"1,475\") do not.",
-   "confidence": 1.0,
-   "quote_found": true
-  },
-  {
    "file": "scripts/extraction/extract.py",
    "line": 71,
    "severity": "high",
@@ -647,18 +623,6 @@
    "quote": "                row = next(x for t in rec[\"tasks\"] for x in t[\"results\"] if x.get(\"estimate_id\") == f[\"estimate_id\"] and x.get(\"role\") == f.get(\"role\"))",
    "problem": "apply_row at line 58 allows a fix to omit 'role' (matching any role via f.get('role', r.get('role'))) and allows f['set'] to change 'role'. After apply_row succeeds, line 97 re-searches rec['tasks'] with strict x.get('role') == f.get('role'). If a fix with a 'quote' either omits 'role' (so f.get('role') is None while x.get('role') is e.g. 'main') or updates 'role' via f['set'], next(...) raises an uncaught StopIteration before p.write_text at line 101 runs, losing all applied fixes for that paper and aborting before subsequent papers are processed. (It also uses t['results'] instead of t.get('results') or [].) ",
    "fix": "Have apply_row return the modified row or (status, fix_check) directly instead of re-searching rec['tasks'] after applying the fix.",
-   "confidence": 1.0,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/merge.py",
-   "line": 110,
-   "severity": "high",
-   "category": "bug",
-   "title": "Substring check against PREPRINT_VENUES misclassifies peer-reviewed 'Organization' journals as preprints",
-   "quote": "    if any(v in venue for v in PREPRINT_VENUES) or not venue:",
-   "problem": "PREPRINT_VENUES (lines 47-49) includes short acronyms such as 'iza' and 'osf', and peer_reviewed() checks them with raw substring containment (`v in venue`). Because 'iza' is a substring of 'organization', 'organizational', 'optimization', and 'visualization', major peer-reviewed journals in this review's exact domain (e.g., Organization Science, Organizational Behavior and Human Decision Processes, Journal of Economic Behavior & Organization, Journal of Organizational Behavior) are silently labelled peer_reviewed = 'no' in study.csv and dataset.json.",
-   "fix": "Match short preprint tokens in PREPRINT_VENUES on word boundaries using a compiled regex (e.g., re.search(r'\\b(?:' + '|'.join(re.escape(v) for v in PREPRINT_VENUES) + r')\\b', venue)) rather than plain substring membership.",
    "confidence": 1.0,
    "quote_found": true
   },
@@ -712,7 +676,7 @@
   },
   {
    "file": "scripts/extraction/route.py",
-   "line": 167,
+   "line": 169,
    "severity": "high",
    "category": "data-safety",
    "title": "--rid combined with --write overwrites the entire routed.csv",
@@ -832,7 +796,7 @@
   },
   {
    "file": "scripts/screening/fulltext_judge.py",
-   "line": 324,
+   "line": 326,
    "severity": "high",
    "category": "bug",
    "title": "_near() computes similarity against an un-trimmed padded window, breaking near-match quote verification",
@@ -903,18 +867,6 @@
    "quote_found": true
   },
   {
-   "file": "labeling/headline_plan/trial_plan.py",
-   "line": 140,
-   "severity": "high",
-   "category": "data-safety",
-   "title": "Cache key for task_chunks omits tasks_arms_text(es) and title",
-   "quote": "tev = call(f\"task_chunks:{h8(TASK_EVIDENCE_PROMPT + chunks_text)}\", TASK_EVIDENCE_PROMPT,",
-   "problem": "The cache key hashes only TASK_EVIDENCE_PROMPT + chunks_text (which depends only on the prompt and PDF text) and omits tasks_arms_text(es) and title, even though the call assigns chunks to each task_id from es. If estimands.json is updated (tasks added, split, renamed, or renumbered after re-extraction or fixes), re-running trial_plan.py hits the stale cache entry with old task IDs and descriptions, silently dropping task evidence and feeding wrong passages into Layer 1b.",
-   "fix": "Construct the full user message user1 first and compute the cache key as f\"task_chunks:{h8(TASK_EVIDENCE_PROMPT + user1)}\", matching lines 201, 284, 309, and 389.",
-   "confidence": 0.98,
-   "quote_found": true
-  },
-  {
    "file": "scripts/analysis/meta.py",
    "line": 193,
    "severity": "high",
@@ -947,18 +899,6 @@
    "quote": "runs[r] = cached_call(cache, client, f\"card:{c['id']}:run={r}\", prompt(), card_text(c), SCHEMA, model=model, max_tokens=20000)",
    "problem": "The cache folder (complexity_binary_{phash()}_{a.model}) hashes only prompt() and SCHEMA, and the cache key f\"card:{c['id']}:run={r}\" includes only the card ID and run label. Neither includes a hash of card_text(c) (unlike complexity.py, which hashes the four task descriptions). Whenever a task's neutral card is corrected or regenerated under the same task ID, cached_call silently returns the stale complexity scores from the old card text. In addition, --thinking is omitted from the cache path and key, and is silently ignored in non-batch mode on line 102.",
    "fix": "Include a content hash of card_text(c) in the cache key (e.g. f\"card:{c['id']}:{card_hash}:run={r}\"), include a.thinking in the cache directory or key, and either pass thinking_budget in non-batch mode or reject --thinking without --batch.",
-   "confidence": 0.98,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/pairwise.py",
-   "line": 221,
-   "severity": "high",
-   "category": "methods",
-   "title": "Bradley-Terry standard errors invert only the Hessian diagonal",
-   "quote": "    Hd = ((W + W.T) * p * (1 - p)).sum(axis=1) + 2 * ridge",
-   "problem": "Line 221-222 computes standard errors as 1 / sqrt(H_ii) from the diagonal of the Hessian rather than sqrt((H^{-1})_ii) from the full inverse Hessian (projected onto the zero-mean subspace after centering th = res.x - res.x.mean()). Using 1 / sqrt(H_ii) gives the conditional SE assuming all opponents' strengths are known without error; for any connected comparison graph, ignoring off-diagonal covariance terms -(W_ij + W_ji) p_ij (1 - p_ij) systematically underestimates SEs in scores.json and ranking.csv, especially for extreme-ranked or sparsely linked tasks.",
-   "fix": "Form the full n x n Hessian H = -M with M = (W + W.T) * p * (1 - p), zero diagonal on M, and diag(H) = M.sum(axis=1) + 2 * ridge; invert H to get cov = np.linalg.inv(H), project for mean-centering via cov = cov - cov.mean(axis=0, keepdims=True) - cov.mean(axis=1, keepdims=True) + cov.mean(), and set se = np.sqrt(np.maximum(np.diag(cov), 0.0)).",
    "confidence": 0.98,
    "quote_found": true
   },
@@ -1007,18 +947,6 @@
    "quote": "            state = \"keep\" if starts[i] in KEEP else \"drop\"",
    "problem": "When only one of methods or results is recognised in a paper, cut() sets report['mode'] to 'from the first kept heading' and the module docstring promises that 'the text from that heading to the references is kept'. However, the loop runs the exact same state machine as the two-heading mode, switching state to 'drop' on any heading outside KEEP (such as intro, literature, or discussion). For example, if a paper has '2. Experimental Setup' (methods), '3. Hypotheses' (literature), and an unrecognised results heading like '4. Effect of AI on Output', state flips to 'drop' at section 3 and silently discards the entire results section.",
    "fix": "When report['mode'] == 'from the first kept heading', once the first heading in KEEP is reached, keep all subsequent lines until a 'references' heading is encountered (and resume keeping on 'appendix' headings after references) rather than dropping on intro, literature, or discussion headings.",
-   "confidence": 0.98,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/subgroups.py",
-   "line": 107,
-   "severity": "high",
-   "category": "bug",
-   "title": "Model-classified full_sample subgroups are overwritten with category other",
-   "quote": "                    done[it[\"string\"]] = {\"category\": it[\"category\"] if it[\"category\"] in codes else \"other\", \"kind\": it[\"kind\"], \"note\": it[\"note\"]}",
-   "problem": "Hardcoded full-sample strings in FULL receive category 'full_sample' and kind 'full_sample' on line 89. However, any other full-sample variant sent to the model (such as 'all workers', 'full sample (N=500)', or 'combined sample') cannot be assigned category 'full_sample' because 'full_sample' is not in SUBGROUP_CATEGORIES or codes (line 95), so line 107 forces its category to 'other'. This splits full-sample estimates inconsistently between 'full_sample' and 'other' in labeling/taxonomy/subgroups.json. In addition, it['kind'] is not validated against {'level', 'contrast', 'full_sample'}, and checking it['string'] in counts (line 106) rather than in the current chunk allows a perturbed model string to overwrite an already-mapped entry.",
-   "fix": "Set category to 'full_sample' whenever it['kind'] == 'full_sample' (or include 'full_sample' in codes), validate it['kind'] against {'level', 'contrast', 'full_sample'}, and guard writes with it['string'] in set(chunk).",
    "confidence": 0.98,
    "quote_found": true
   },
@@ -1072,7 +1000,7 @@
   },
   {
    "file": "scripts/screening/fulltext_judge.py",
-   "line": 641,
+   "line": 650,
    "severity": "high",
    "category": "data-safety",
    "title": "Unconditional append of all scanned records overwrites --ids-scored papers and pollutes partial/pass-2 summaries",
@@ -1155,18 +1083,6 @@
    "quote_found": true
   },
   {
-   "file": "scripts/screening/label_ui.py",
-   "line": 123,
-   "severity": "high",
-   "category": "bug",
-   "title": "Keyboard shortcuts ignore modifier keys, so Ctrl+F/Cmd+F silently marks a criterion false",
-   "quote": "document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName;if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT'){if(e.key==='Escape')document.activeElement.blur();return} ",
-   "problem": "The global keydown listener does not check e.ctrlKey, e.metaKey, or e.altKey. Whenever a coder uses standard browser shortcuts while no input is focused — most notably Ctrl+F or Cmd+F to search for a term in an abstract — e.key is 'f', which calls setFocused('false') (line 125). Under the stop rule, marking a criterion false immediately completes and excludes that tier, silently recording a wrong screening decision; similarly Ctrl+T/Cmd+T sets 'true', Ctrl+N/Cmd+N jumps records, and Cmd+1..9 changes focus.",
-   "fix": "Return early when any modifier key is held: add `if(e.ctrlKey||e.metaKey||e.altKey)return;` at the start of the keydown listener.",
-   "confidence": 0.98,
-   "quote_found": true
-  },
-  {
    "file": "scripts/screening/llm_screen.py",
    "line": 453,
    "severity": "high",
@@ -1203,18 +1119,6 @@
    "quote_found": true
   },
   {
-   "file": "scripts/search/arxiv_search.py",
-   "line": 227,
-   "severity": "high",
-   "category": "data-safety",
-   "title": "Partial arXiv end-of-day slices are permanently frozen as complete in cache",
-   "quote": "            if v[\"retrieved\"] >= v[\"expected\"] and k.split(\"_\")[1] < str(today)}",
-   "problem": "Cache reuse compares the slice end date against the current run date (today) rather than the date the slice was harvested (v[\"harvested_at\"]). If a harvest runs on day D with the default --date-to (today = D), the trailing slice lo_D is pulled mid-day before all of day D's submissions have arrived or been indexed by arXiv, and saved with retrieved == expected. On day D+1 or any later living-review update, k.split(\"_\")[1] < str(today) becomes True, so the incomplete slice is reused forever and papers submitted/indexed on day D after the earlier harvest are permanently missed unless --refresh is passed. This also contradicts the docstring and comment (lines 204-205, 223-224), which claim the running month is always re-pulled.",
-   "fix": "Require the slice end date to be strictly earlier than the harvest date plus an indexing-lag buffer (for example, date.fromisoformat(k.split(\"_\")[1]) <= date.fromisoformat(v[\"harvested_at\"][:10]) - timedelta(days=3), or re-pull any slice intersecting the running month as documented) instead of comparing against str(today).",
-   "confidence": 0.98,
-   "quote_found": true
-  },
-  {
    "file": "scripts/search/import_manual.py",
    "line": 123,
    "severity": "high",
@@ -1228,7 +1132,7 @@
   },
   {
    "file": "scripts/search/localfilter.py",
-   "line": 97,
+   "line": 99,
    "severity": "high",
    "category": "bug",
    "title": "in_window ignores the month for YYYY-MM dates and keeps post-cutoff records",
@@ -1360,7 +1264,7 @@
   },
   {
    "file": "labeling/complexity/pairwise/full_neon/audit.py",
-   "line": 151,
+   "line": 66,
    "severity": "high",
    "category": "methods",
    "title": "Dropping ties biases longer-card win share above Bradley-Terry predictions",
@@ -1372,7 +1276,7 @@
   },
   {
    "file": "labeling/complexity/pairwise/full_neon/audit.py",
-   "line": 153,
+   "line": 156,
    "severity": "high",
    "category": "methods",
    "title": "Circular length-confound test absorbs judge length bias into fitted theta",
@@ -1384,37 +1288,13 @@
   },
   {
    "file": "labeling/headline_plan/trial_plan.py",
-   "line": 370,
-   "severity": "high",
-   "category": "bug",
-   "title": "Duplicate claim_id when a restatement sentence contains multiple numbers",
-   "quote": "numeric_claims.append({\"claim_id\": f\"{a['id']}/{s['id']}\", \"number\": tok, \"unit_id\": a[\"unit_id\"], \"from\": s[\"id\"], \"statement\": s[\"text\"]})",
-   "problem": "Every number extracted from the same restatement sentence s for claim a receives the exact same claim_id f\"{a['id']}/{s['id']}\". Multiple claims in the CHAIN_PROMPT request then collide on claim_id, which can cause the model to collapse them and makes d[\"chain\"] (lines 495 and 520) and any downstream lookup keyed by claim_id ambiguous or silently overwritten.",
-   "fix": "Append a per-sentence index to claim_id, e.g., enumerate(numbers_in(s[\"text\"]), 1) with claim_id f\"{a['id']}/{s['id']}#{idx}\", which keeps the existing startswith(a[\"id\"] + \"/\") and \"/\" checks working.",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
-   "file": "labeling/headline_plan/trial_plan.py",
-   "line": 434,
+   "line": 436,
    "severity": "high",
    "category": "methods",
    "title": "Unconditional 100x scaling falsely verifies non-percentage claims",
    "quote": "ch[\"verified\"] = val is not None and v is not None and (abs(val - v) < 1e-9 or abs(round(val, dec) - v) < 1e-9 or abs(round(val * 100, dec) - v) < 1e-9)",
    "problem": "For printed_in claims (line 434), round(val * 100, dec) == v is accepted unconditionally even when the claimed number is not a percentage; for formula claims (line 448), abs(out) * 100 is accepted whenever is_pct or v > 1. As a result, non-percentage claims such as 0.5 SD, 12 minutes, 12 points, or 2 times are falsely marked verified = True whenever a cell or formula equals 1/100 of the claimed number (e.g., p_value = 0.005 matching 0.5 SD, or effect_value = 0.12 matching 12 minutes). Falsely verified chains are then preferred by pick() and reported as verified downstream.",
    "fix": "Only include the * 100 candidate when the claimed token actually denotes a percentage or percentage points (checked case-insensitively, e.g., \"%\" in tok or re.search(r\"\\b(percent|percentage|pp)\\b\", tok, re.I)), removing the unconditional val * 100 check on line 434 and the v > 1 clause on line 448.",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
-   "file": "labeling/headline_plan/trial_plan.py",
-   "line": 490,
-   "severity": "high",
-   "category": "bug",
-   "title": "Direct numeric claim branches drop to empty main list and skip unit estimate validation",
-   "quote": "d[\"main\"], d[\"chain\"] = (ch[\"estimate_ids\"] if ch else []), (ch[\"claim_id\"] if ch else None)",
-   "problem": "Unlike the restatement branches (lines 492 and 517), the direct numeric claim branches (lines 487-490, 501-504, and 506-515) never filter chains through placed(). First, when a unit has a single numeric claim whose number cannot be traced to any printed value (for example a task count or number about another unit, where CHAIN_PROMPT explicitly asks for null formula and empty estimate_ids, or when the model omits the claim), d[\"main\"] becomes [] instead of falling back to mains (the results-section lead), leaving the unit with no headline estimate. Second, if the model returns estimate_ids from another unit, hallucinated IDs, or an unlinked chain, lines 490, 504, and 509-514 write invalid estimate IDs into d[\"main\"].",
-   "fix": "Filter direct numeric chains through placed() before selecting or counting mentions so only chains with printed_in or formula and set(ch[\"estimate_ids\"]) <= set(u[\"estimates\"]) are used; fall back to mains whenever no placed chain is found in lines 487-490 and 501-504.",
    "confidence": 0.95,
    "quote_found": true
   },
@@ -1528,7 +1408,7 @@
   },
   {
    "file": "scripts/extraction/batch.py",
-   "line": 68,
+   "line": 81,
    "severity": "high",
    "category": "bug",
    "title": "typed_schema drops nullable and breaks on JSON Schema type unions",
@@ -1540,19 +1420,7 @@
   },
   {
    "file": "scripts/extraction/checks.py",
-   "line": 164,
-   "severity": "high",
-   "category": "bug",
-   "title": "number_on_page matches unanchored digit substrings in stripped text, suppressing failures for SE, CI, and p-value",
-   "quote": "        if body and any(norm(s) and norm(s) in body for s in _renderings(float(v))):",
-   "problem": "pages maps page numbers to norm(text) with all whitespace and punctuation removed, and number_on_page checks whether norm(s) appears anywhere as a raw substring across three pages. Combined with _renderings generating scaled forms (x * 100:g turns se=0.02 into \"2\" and p_value=0.05 into \"5\") and rounded forms (\"0.0\" -> \"00\", \"0.1\" -> \"01\"), norm(s) in body is almost always True on any quantitative paper. In numbers_in_quotes (lines 178-180), this downgrades missing or hallucinated se, ci_low, ci_high, and p_value from fail (human routing) to warn.",
-   "fix": "Pass unnormalized page text (rpages) to number_on_page and check number_in_quote(v, rpages.get(p, '')) with proper token boundaries (after fixing _renderings and the lookahead in number_in_quote).",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/checks.py",
-   "line": 466,
+   "line": 490,
    "severity": "high",
    "category": "bug",
    "title": "plausibility skips sign_disagrees failure on percent_change when magnitude also differs from raw means",
@@ -1660,7 +1528,7 @@
   },
   {
    "file": "scripts/extraction/pairwise_round.py",
-   "line": 225,
+   "line": 232,
    "severity": "high",
    "category": "methods",
    "title": "Krippendorff's alpha depends on arbitrary canonical A/B orientation",
@@ -1672,7 +1540,7 @@
   },
   {
    "file": "scripts/extraction/pairwise_round.py",
-   "line": 245,
+   "line": 257,
    "severity": "high",
    "category": "data-safety",
    "title": "Export collector fails to verify card pair identity and overwrites duplicate coders",
@@ -1684,7 +1552,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 159,
+   "line": 178,
    "severity": "high",
    "category": "bug",
    "title": "continuation_rows includes unlabelled SE rows, letting SE-as-effect errors bypass source_cell_mismatch",
@@ -1731,20 +1599,8 @@
    "quote_found": true
   },
   {
-   "file": "scripts/extraction/relabel.py",
-   "line": 67,
-   "severity": "high",
-   "category": "bug",
-   "title": "apply_to_split drops new proposed terms from wrapped cells and keeps stale ones",
-   "quote": "            node[field] = {**cur, \"value\": c[\"value\"], \"source\": \"relabel\"} if isinstance(cur, dict) and \"value\" in cur else c[\"value\"]",
-   "problem": "In split/model records, wrapped cells store their proposed term inside the cell dict (cell['proposed']), which is where pull.plain() (pull.py lines 58-59) and taxonomy.mapped(field, cell) read it. When apply_to_split relabels a wrapped cell from a canonical code to 'other', line 67 never sets 'proposed' on node[field] and line 71 instead writes to node['_proposed'][field], which pull.plain() ignores and overwrites; the proposed term is lost. Conversely, when relabeling from 'other' to a canonical code, {**cur, ...} retains the stale 'proposed' key inside node[field]. Also, if old and c['value'] are both 'other' with a changed proposed term, line 65 skips the update.",
-   "fix": "For wrapped cells, update or remove 'proposed' inside node[field] directly (set 'proposed': c['proposed'] when c['value'] == 'other' and c.get('proposed'), otherwise pop 'proposed'), remove stale node['_proposed'][field] when c['value'] != 'other', and compare proposed terms alongside values before skipping on line 65.",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
    "file": "scripts/extraction/split.py",
-   "line": 920,
+   "line": 949,
    "severity": "high",
    "category": "bug",
    "title": "Order-dependent ref_done lets non-main or empty estimates shadow the main reference statistics",
@@ -1756,7 +1612,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 969,
+   "line": 998,
    "severity": "high",
    "category": "methods",
    "title": "Reversing a percent-change effect of removal uses negation instead of -100*ev/(100+ev)",
@@ -1768,7 +1624,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 1282,
+   "line": 1311,
    "severity": "high",
    "category": "bug",
    "title": "In-place mutation in merge_estimates produces duplicate estimate_ids on completion pass",
@@ -1876,18 +1732,6 @@
   },
   {
    "file": "scripts/extraction/task_label.py",
-   "line": 114,
-   "severity": "high",
-   "category": "bug",
-   "title": "key_of() includes task_label for non-single_task entries",
-   "quote": "    return (a.get(\"entry_type\"), (a.get(\"task_label\") or \"\").strip() or None)",
-   "problem": "Despite its docstring ('the kind of entry and, for a single task, the label') and the prompt rule ('only a single task gets a label'), key_of() always includes task_label regardless of entry_type. If two runs agree on entry_type='bundle' (or 'general_work'/non-work) but one emits a stray task_label, label_paper() treats them as disagreeing and runs a third pass (or leaves the entry unsettled); if two runs both emit the same stray task_label on a bundle, adopted is set to that label and annotate() writes it into record.json as t['task_label'].",
-   "fix": "Normalize entry_type first and mask task_label to None whenever entry_type != 'single_task': et = (a.get('entry_type') or '').strip() or None; return (et, ((a.get('task_label') or '').strip() or None) if et == 'single_task' else None).",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/task_label.py",
    "line": 129,
    "severity": "high",
    "category": "data-safety",
@@ -1924,7 +1768,7 @@
   },
   {
    "file": "scripts/extraction/validation_report.py",
-   "line": 47,
+   "line": 56,
    "severity": "high",
    "category": "bug",
    "title": "norm() maps empty lists to empty tuple instead of None and skips case/whitespace normalization",
@@ -1936,37 +1780,13 @@
   },
   {
    "file": "scripts/extraction/validation_report.py",
-   "line": 117,
-   "severity": "high",
-   "category": "bug",
-   "title": "Arms and outcomes collide across tasks when keyed only by first line",
-   "quote": "        by_arm = {mask(VP.arm_head(x)): x for x in es.get(\"arms\") or []}",
-   "problem": "Lines 117-118 key by_arm and by_out solely by the first line (arm label or outcome measure+unit) without the task, and line 169 keys coder-coder dicts ra and rb the same way. For any paper with multiple tasks that share arm labels (e.g., \"Control (reference arm)\", \"ChatGPT\") or outcome names (e.g., \"Time (minutes)\"), earlier tasks' entries are silently overwritten by the last task's entry: coder-model agreement compares earlier tasks' rows against the last task's model arm/outcome, and coder-coder agreement drops all earlier tasks' rows. (Similarly, if arm_id is scoped per task, line 121 also collides across tasks.)",
-   "fix": "Key model lookup tables and coder-coder maps by the full masked text cell (which includes the task line for multi-task papers, matching lines 148-151) or by row position against the import table m.get(name), and key record arms by (task_id, arm_id) rather than arm_id alone.",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/validation_report.py",
-   "line": 132,
+   "line": 161,
    "severity": "high",
    "category": "bug",
    "title": "j_arms silently drops allow_other disagreements and misroutes cross-side arm verdicts",
    "quote": "            side, code = VP.arm_side(r.get(\"category\"))",
    "problem": "j_arms.category has allow_other=True (validation_presets.py line 159), so a coder can enter a free term when no standard option fits. VP.arm_side() returns (None, free_term) for free terms, which matches neither side == \"ref\" nor side == \"ai\" on lines 133-136, silently excluding those disagreements and inflating arm agreement. Furthermore, if a coder picks an ai:... option on a reference arm or a ref:... option on a treatment arm, routing by side tallies the comparison under the wrong arm-type metric instead of recording a disagreement under the arm's actual role. code is also not normalized via norm() before comparison.",
    "fix": "Skip only when norm(r.get(\"category\")) is None; branch on VP.is_reference_row(r) (or bool(x.get(\"is_reference\"))) rather than side, tallying hit = (side == \"ref\" and norm(code) == norm(a.get(\"control_type\"))) for reference arms and hit = (side == \"ai\" and norm(code) == norm(a.get(\"ai_role\"))) for treatment arms.",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/validation_report.py",
-   "line": 154,
-   "severity": "high",
-   "category": "methods",
-   "title": "Unit recall counts coder-rejected false-positive model rows as true positives",
-   "quote": "            t.add((\"unit recall (model rows ÷ model + added)\", name), True, len(kept)); t.add((\"unit recall (model rows ÷ model + added)\", name), False, len(added))",
-   "problem": "In judgment(), kept contains every model row still present in the table regardless of verdict, including rows the coder rejected as not_an_arm, not_an_outcome, duplicate, not_in_paper, wrong, or split_or_merge. Counting len(kept) as hits computes (TP + FP) / (TP + FP + FN) instead of TP / (TP + FN), so every hallucinated unit inflates reported recall (e.g., 4 bogus plus 1 real subgroup with 1 missed gives 5/6 = 0.83 instead of 1/2 = 0.50). The same issue occurs in check() at line 188 where cells with value_ok or mapping_ok == \"no\" count toward recall, and in check() line 182 where an added row with a non-empty estimate_id is silently dropped from both kept and added. Also, in judgment(), editing a model row's text misclassifies it as added.",
-   "fix": "In judgment(), count only confirmed model rows (r.get(\"verdict\") in OK) as recall hits: tp = sum(1 for r in kept if r.get(\"verdict\") in OK), and tally True for tp and False for len(added). In check(), define added as rows with estimate_id not in model_ids and count only cells with confirmed mapping/value as recall hits.",
    "confidence": 0.95,
    "quote_found": true
   },
@@ -2092,7 +1912,7 @@
   },
   {
    "file": "scripts/screening/evaluate.py",
-   "line": 286,
+   "line": 288,
    "severity": "high",
    "category": "methods",
    "title": "elusion() compares T1-only misses against all-tier kept counts, PPV, and exclusions",
@@ -2104,7 +1924,7 @@
   },
   {
    "file": "scripts/screening/evaluate.py",
-   "line": 307,
+   "line": 309,
    "severity": "high",
    "category": "methods",
    "title": "elusion() silently treats an unfilled audit stratum as zero misses in total misses and recall",
@@ -2403,18 +2223,6 @@
    "quote_found": true
   },
   {
-   "file": "labeling/headline_plan/trial_plan.py",
-   "line": 493,
-   "severity": "high",
-   "category": "methods",
-   "title": "Restatement rule counts all number strings instead of distinct estimates, discarding valid headlines",
-   "quote": "nums = {ch[\"number\"] for ch in sub}",
-   "problem": "For non-numeric abstract or discussion claims, lines 368-370 send every number in each restatement sentence to CHAIN_PROMPT alongside all NUMFIELDS (including n_obs, n_ref, n_treat, mean_ref, mean_treat, se, ci_low, ci_high, p_value). When a restatement sentence reports a single headline effect together with its sample size, p-value, CI, or arm means (e.g., \"Across 400 workers, AI raised quality by 19% (p = 0.002)\"), all three numbers trace to the same estimate E1 and pass placed(), yielding len(nums) == 3 and triggering the \"several numbers -> results lead\" fallback (lines 499 and 522). Conversely, if two restatements state the same number string for two different estimates, len(nums) == 1 treats them as unambiguous and arbitrarily picks the first.",
-   "fix": "Restrict restatement chains to effect quantities (excluding auxiliary printed fields like n_obs, n_ref, n_treat, sd_ref, sd_treat, se, ci_low, ci_high, p_value) and test whether all placed chains agree on a single estimate set ({tuple(sorted(ch[\"estimate_ids\"])) for ch in sub}) rather than counting raw ch[\"number\"] strings.",
-   "confidence": 0.9,
-   "quote_found": true
-  },
-  {
    "file": "screening/abstract/T1/compare.py",
    "line": 210,
    "severity": "high",
@@ -2464,7 +2272,7 @@
   },
   {
    "file": "scripts/extraction/pairwise.py",
-   "line": 253,
+   "line": 258,
    "severity": "high",
    "category": "methods",
    "title": "Both orderings of the same pair are weighted as independent observations",
@@ -2476,7 +2284,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 400,
+   "line": 405,
    "severity": "high",
    "category": "bug",
    "title": "derive_contrast keys reference arms only by arm_id, colliding across tasks",
@@ -2488,7 +2296,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 1356,
+   "line": 1419,
    "severity": "high",
    "category": "data-safety",
    "title": "Split extraction cache has no PDF text-change guard or text hash",
@@ -2507,18 +2315,6 @@
    "quote": "    for p in sorted(MODEL_DIR.glob(\"*.json\")):",
    "problem": "Both collect() (line 81) and counts() (line 119) scan only flat JSON files in extract.MODEL_DIR via extract.load_model, whereas the four-pass extractor stores records at labeling/split/<rid>/record.json and records.all_records() reads both folders with the split record winning. Any paper extracted only by the split pipeline (or re-extracted there) has its 'other' proposals omitted from taxonomy updates and its category usage omitted from the prompt counts.",
    "fix": "Load records via records.all_records() (filtering by want if ids is given) instead of globbing extract.MODEL_DIR and calling extract.load_model.",
-   "confidence": 0.9,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/validation_report.py",
-   "line": 112,
-   "severity": "high",
-   "category": "methods",
-   "title": "Skipping blank design fields hides model hallucinations and one-sided coder disagreements",
-   "quote": "            if hv is not None:",
-   "problem": "The judgment preset instructs coders that \"a field the paper does not state stays empty\" (validation_presets.py line 197), and load() already restricts to reviewed=True papers. On line 112, skipping whenever hv is None means that whenever a paper does not state a design field (coder leaves it blank) and the model hallucinates a value (mv is not None), the error is silently omitted from coder-model agreement. Likewise, on line 166 (if av is not None and bv is not None), every case where one coder extracts a value and the other judges the field not stated is silently discarded, systematically inflating coder-coder agreement.",
-   "fix": "Include comparisons whenever at least one side is non-None (if hv is not None or mv is not None in coder-model, and if av is not None or bv is not None in coder-coder), or include all reviewed papers treating None as \"not stated\".",
    "confidence": 0.9,
    "quote_found": true
   },
@@ -2579,18 +2375,6 @@
    "quote": "               if prior_abstract.get(e[\"record_id\"]) and e.get(\"abstract\")",
    "problem": "Line 431 initializes prior_abstract[rid] = e.get(\"abstract\") or \"\". For a record that existed in the previous pool.jsonl without an abstract (e.g. screened from title alone when --drop-no-abstract was not used), prior_abstract[rid] is \"\", which is falsy. When a subsequent build supplies an abstract via --backfill or manual_abstracts.csv, prior_abstract.get(e[\"record_id\"]) evaluates to False, so the record is omitted from rescreen.csv and never re-screened with its newly obtained abstract.",
    "fix": "Check e[\"record_id\"] in prior_abstract and e.get(\"abstract\") and (not prior_abstract[e[\"record_id\"]] or jaccard(tokens(prior_abstract[e[\"record_id\"]]), tokens(e[\"abstract\"])) < RESCREEN_BELOW).",
-   "confidence": 0.9,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/screening/evaluate.py",
-   "line": 136,
-   "severity": "high",
-   "category": "bug",
-   "title": "metrics() omits n_gate_applied, evaluating a different decision rule than record_decision() and pool_decisions()",
-   "quote": "    mod_dec = {rid: decide(decisions[rid][\"agg\"], assessed[rid]) for rid in ids}",
-   "problem": "record_decision() (line 78) passes n_gate=applied to decide(), excluding T1 when all runs report t1_n <= N_GATE_ABSTRACT on or after N_GATE_SINCE. metrics() recomputes mod_dec without passing n_gate=decisions[rid][\"n_gate_applied\"], so n_gate defaults to False. For any run dated on or after N_GATE_SINCE, metrics() fails to count exclusions caused by the abstract sample-size gate, skewing lost_total, lost_records, sensitivity, and specificity relative to pool_decisions(). Line 188 also pulls exclusion reasons from decisions[r][\"decision\"][\"reasons\"] (computed with n_gate=applied) rather than mod_dec[r][\"reasons\"].",
-   "fix": "Pass n_gate=decisions[rid][\"n_gate_applied\"] when computing mod_dec on line 136, and read criteria on line 188 from mod_dec[r][\"reasons\"].get(t).",
    "confidence": 0.9,
    "quote_found": true
   },
@@ -2811,18 +2595,6 @@
    "quote_found": true
   },
   {
-   "file": "scripts/extraction/taxonomy.py",
-   "line": 1191,
-   "severity": "high",
-   "category": "methods",
-   "title": "ai_alone_arm() does not check ai_role == 'ai_only'",
-   "quote": "    return _val(arm.get(\"control_type\")) == \"ai_alone\" or mapped(\"sample_population_type\", arm.get(\"sample_population_type\")) == \"ai_alone\"",
-   "problem": "ai_alone_arm() is used to exclude arms in which no human did the work from the headline rule, dashboard, and pooled meta-analysis. However, it only checks control_type == 'ai_alone' (null on treatment arms) and sample_population_type == 'ai_alone' (not a built-in option in VARIABLES), ignoring ai_role == 'ai_only' (defined on line 1072 as 'no person did the work in this arm: the AI's own output was produced and scored'). Any AI-alone treatment arm whose sample_population_type is null, copied from the baseline arm, or an unmapped 'other' string returns False and can leak into the with-versus-without-AI analysis. Inspecting labeling/taxonomy/mapping.csv, scripts/extraction/headlines.py, and the extracted records would settle whether any AI-alone treatment arm lacks sample_population_type == 'ai_alone' or whether older records ever assigned ai_only to human-assisted arms.",
-   "fix": "Verify against the extracted records and mapping.csv; if ai_role == 'ai_only' exclusively denotes no-human arms, add `or mapped(\"ai_role\", arm.get(\"ai_role\")) == \"ai_only\"` to ai_alone_arm().",
-   "confidence": 0.45,
-   "quote_found": true
-  },
-  {
    "file": "dashboard/js/papers-page.js",
    "line": 4,
    "severity": "high",
@@ -2871,6 +2643,30 @@
    "quote_found": false
   },
   {
+   "file": "scripts/extraction/checks.py",
+   "line": 131,
+   "severity": "high",
+   "category": "bug",
+   "title": "_renderings rounds numbers to fewer decimals, causing false matches and wrong decimal counts",
+   "quote": "        out |= {f\"{x}\", f\"{x:g}\", f\"{x:.1f}\", f\"{x:.2f}\", f\"{x:.3f}\", f\"{x:.4f}\", f\"{x:,}\", f\"{x:,.1f}\", f\"{x:,.2f}\",",
+   "problem": "Contrary to its docstring ('with more decimals (0.090)'), unconditional :.1f..:.4f formatting rounds numbers with more decimal places to coarser values. For v=0.004, _renderings produces \"0.0\" and \"0.00\" so number_in_quote(0.004, \"effect 0.0\") returns True; for v=0.14 or v=0.05 (IEEE 754 rounds 0.05 to 0.1), it produces \"0.1\" so number_in_quote(0.14, \"mean 0.1\") returns True. In _decimals(v, text) (lines 364-366), iterating _renderings sorted by length causes shorter rounded or scaled forms to match first (e.g., _decimals(3.37, \"mean 3.37 (SD 3.4)\") matches \"3.4\" before \"3.37\" and returns 1 instead of 2, silently disabling GRIM for n >= 10).",
+   "fix": "Only add fixed-decimal renderings when they preserve the value exactly (e.g., abs(float(s.replace(',', '')) - x) <= 1e-12 for direct formats and abs(float(s) - x * 100) <= 1e-12 for percentage formats). In _decimals, restrict candidates to unscaled exact renderings of v (plus leading-zero-dropped forms) rather than *100 or /100 variants.",
+   "confidence": 1.0,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/checks.py",
+   "line": 146,
+   "severity": "high",
+   "category": "bug",
+   "title": "number_in_quote matches integers against decimal and comma-separated numbers",
+   "quote": "        pat = r\"(?<![\\d.,])\" + re.escape(s) + r\"(?![\\d])\"",
+   "problem": "The trailing negative lookahead (?![\\d]) permits a following '.' or ',', so any integer rendering in _renderings(v) matches the leading digits of a decimal or thousands-separated number. For example, number_in_quote(4.0, \"mean 4.1\"), number_in_quote(0, \"effect 0.87\"), number_in_quote(10, \"by 10.45\"), and number_in_quote(1, \"n = 1,475\") all return True. Even _selftest() line 585 (mean=4.0 with stats_quote=\"mean 4.1\") passes this check undetected, masked only because n=70 and p_value=1.5 also fail. This suppresses number_not_in_quote failures (which route papers to human review) and weakens the snap_quote number-preservation guard on line 108.",
+   "fix": "Use r\"(?![\\d]|[.,]\\d)\" instead of r\"(?![\\d])\" on lines 146, 151, 153, and 365 so sentence-ending periods (\"n = 4.\") and list commas (\"4, 5\") still match while decimals (\"4.1\") and thousands separators (\"1,475\") do not.",
+   "confidence": 1.0,
+   "quote_found": false
+  },
+  {
    "file": "scripts/extraction/dashboard.py",
    "line": 144,
    "severity": "high",
@@ -2879,6 +2675,18 @@
    "quote": "function render(q){q=(q||'').toLowerCase();pt.innerHTML=D.papers.filter(p=>!q||JSON.stringify(p).toLowerCase().includes(q)).map(p=>`<tr><td><b>${p.title}</b><div class=\"mut small\">${p.record_id} · ${p.year} · ${p.population}${p.summary?`<details><summary>summary</summary><pre>${p.summary}</pre></details>`:''}</div></td><td>${p.stage}${p.stratum?` <span class=\"badge\">${p.stratum}</span>`:''}${p.routed?` <span class=\"badge bad\" title=\"${p.why}\">routed</span>`:''}</td><td>${p.design}</td><td class=\"num\">${p.n}</td><td class=\"small\">${p.tasks.map(t=>`${t.task_id} ${t.name} <span class=\"mut\">(${t.label}; ${t.design}${t.complex==='1'||t.complex==='True'?'; complex':''})</span>`).join('<br>')}</td><td class=\"small\">${p.main.map(m=>`${m.task}/${m.arm} ${m.measure}${m.subgroup&&m.subgroup!=='full sample'?` [${m.subgroup}]`:''}: ${m.effect||''}${m.g!=null?` <span class=\"mut\">g=${f(m.g)}</span>`:''}${m.cls&&m.cls!=='performance'?` <span class=\"badge\">${m.cls}</span>`:''}`).join('<br>')}</td><td>${p.fails?`<span class=\"badge bad\">${p.fails} checks</span>`:''}</td></tr>`).join('');}`",
    "problem": "Lines 140, 142, 144, and 146 interpolate unescaped paper metadata, extracted text, routing reasons, category values, and synthesis drafts directly into innerHTML. Because the dashboard is built from external paper text and LLM outputs and is intended to be published/shared, any HTML or script payload executes in the viewer's browser (XSS). Even on benign statistical text, values containing '<' followed by a letter (e.g. 'AI<human') are swallowed as HTML tags, and double quotes in p.why break the title attribute.",
    "fix": "Add a JS HTML-escaping helper (escaping &, <, >, \", and ') and wrap every interpolated string in lines 140, 142, 144, and 146, or build DOM nodes with textContent/setAttribute.",
+   "confidence": 1.0,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/merge.py",
+   "line": 110,
+   "severity": "high",
+   "category": "bug",
+   "title": "Substring check against PREPRINT_VENUES misclassifies peer-reviewed 'Organization' journals as preprints",
+   "quote": "    if any(v in venue for v in PREPRINT_VENUES) or not venue:",
+   "problem": "PREPRINT_VENUES (lines 47-49) includes short acronyms such as 'iza' and 'osf', and peer_reviewed() checks them with raw substring containment (`v in venue`). Because 'iza' is a substring of 'organization', 'organizational', 'optimization', and 'visualization', major peer-reviewed journals in this review's exact domain (e.g., Organization Science, Organizational Behavior and Human Decision Processes, Journal of Economic Behavior & Organization, Journal of Organizational Behavior) are silently labelled peer_reviewed = 'no' in study.csv and dataset.json.",
+   "fix": "Match short preprint tokens in PREPRINT_VENUES on word boundaries using a compiled regex (e.g., re.search(r'\\b(?:' + '|'.join(re.escape(v) for v in PREPRINT_VENUES) + r')\\b', venue)) rather than plain substring membership.",
    "confidence": 1.0,
    "quote_found": false
   },
@@ -2907,6 +2715,30 @@
    "quote_found": false
   },
   {
+   "file": "labeling/headline_plan/trial_plan.py",
+   "line": 140,
+   "severity": "high",
+   "category": "data-safety",
+   "title": "Cache key for task_chunks omits tasks_arms_text(es) and title",
+   "quote": "tev = call(f\"task_chunks:{h8(TASK_EVIDENCE_PROMPT + chunks_text)}\", TASK_EVIDENCE_PROMPT,",
+   "problem": "The cache key hashes only TASK_EVIDENCE_PROMPT + chunks_text (which depends only on the prompt and PDF text) and omits tasks_arms_text(es) and title, even though the call assigns chunks to each task_id from es. If estimands.json is updated (tasks added, split, renamed, or renumbered after re-extraction or fixes), re-running trial_plan.py hits the stale cache entry with old task IDs and descriptions, silently dropping task evidence and feeding wrong passages into Layer 1b.",
+   "fix": "Construct the full user message user1 first and compute the cache key as f\"task_chunks:{h8(TASK_EVIDENCE_PROMPT + user1)}\", matching lines 201, 284, 309, and 389.",
+   "confidence": 0.98,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/pairwise.py",
+   "line": 221,
+   "severity": "high",
+   "category": "methods",
+   "title": "Bradley-Terry standard errors invert only the Hessian diagonal",
+   "quote": "    Hd = ((W + W.T) * p * (1 - p)).sum(axis=1) + 2 * ridge",
+   "problem": "Line 221-222 computes standard errors as 1 / sqrt(H_ii) from the diagonal of the Hessian rather than sqrt((H^{-1})_ii) from the full inverse Hessian (projected onto the zero-mean subspace after centering th = res.x - res.x.mean()). Using 1 / sqrt(H_ii) gives the conditional SE assuming all opponents' strengths are known without error; for any connected comparison graph, ignoring off-diagonal covariance terms -(W_ij + W_ji) p_ij (1 - p_ij) systematically underestimates SEs in scores.json and ranking.csv, especially for extreme-ranked or sparsely linked tasks.",
+   "fix": "Form the full n x n Hessian H = -M with M = (W + W.T) * p * (1 - p), zero diagonal on M, and diag(H) = M.sum(axis=1) + 2 * ridge; invert H to get cov = np.linalg.inv(H), project for mean-centering via cov = cov - cov.mean(axis=0, keepdims=True) - cov.mean(axis=1, keepdims=True) + cov.mean(), and set se = np.sqrt(np.maximum(np.diag(cov), 0.0)).",
+   "confidence": 0.98,
+   "quote_found": false
+  },
+  {
    "file": "scripts/extraction/ref_means.py",
    "line": 123,
    "severity": "high",
@@ -2927,6 +2759,42 @@
    "quote": "                            \"_quote_parts\": est.get(\"_parts\") if has_ref else []})",
    "problem": "When a reference mean is taken from another exhibit or the text (ref_where != 'same' and est.get('mean_ref_quote') is present), lines 920-921 set stats_quote and stats_page to est['mean_ref_quote'] and est['mean_ref_page']. However, line 931 still attaches est.get('_parts') (the treatment estimate's exhibit, group, and text quotes) as _quote_parts on the reference row. Whenever est['_parts'] has two or more entries, verify_parts (lines 637-652) overwrites ref['stats_quote'] and its quote record with est's combined quote while leaving ref['stats_page'] at mean_ref_page, destroying mean_ref_quote and causing checks.numbers_in_quotes to check ref['mean'] against the wrong exhibit's quote.",
    "fix": "Set a flag when mean_ref_quote is used (from_other = bool(ref_mean is not None and ref_where and ref_where != 'same' and est.get('mean_ref_quote'))) and pass '_quote_parts': [] if from_other or not has_ref else est.get('_parts').",
+   "confidence": 0.98,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/subgroups.py",
+   "line": 107,
+   "severity": "high",
+   "category": "bug",
+   "title": "Model-classified full_sample subgroups are overwritten with category other",
+   "quote": "                    done[it[\"string\"]] = {\"category\": it[\"category\"] if it[\"category\"] in codes else \"other\", \"kind\": it[\"kind\"], \"note\": it[\"note\"]}",
+   "problem": "Hardcoded full-sample strings in FULL receive category 'full_sample' and kind 'full_sample' on line 89. However, any other full-sample variant sent to the model (such as 'all workers', 'full sample (N=500)', or 'combined sample') cannot be assigned category 'full_sample' because 'full_sample' is not in SUBGROUP_CATEGORIES or codes (line 95), so line 107 forces its category to 'other'. This splits full-sample estimates inconsistently between 'full_sample' and 'other' in labeling/taxonomy/subgroups.json. In addition, it['kind'] is not validated against {'level', 'contrast', 'full_sample'}, and checking it['string'] in counts (line 106) rather than in the current chunk allows a perturbed model string to overwrite an already-mapped entry.",
+   "fix": "Set category to 'full_sample' whenever it['kind'] == 'full_sample' (or include 'full_sample' in codes), validate it['kind'] against {'level', 'contrast', 'full_sample'}, and guard writes with it['string'] in set(chunk).",
+   "confidence": 0.98,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/screening/label_ui.py",
+   "line": 123,
+   "severity": "high",
+   "category": "bug",
+   "title": "Keyboard shortcuts ignore modifier keys, so Ctrl+F/Cmd+F silently marks a criterion false",
+   "quote": "document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName;if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT'){if(e.key==='Escape')document.activeElement.blur();return} ",
+   "problem": "The global keydown listener does not check e.ctrlKey, e.metaKey, or e.altKey. Whenever a coder uses standard browser shortcuts while no input is focused — most notably Ctrl+F or Cmd+F to search for a term in an abstract — e.key is 'f', which calls setFocused('false') (line 125). Under the stop rule, marking a criterion false immediately completes and excludes that tier, silently recording a wrong screening decision; similarly Ctrl+T/Cmd+T sets 'true', Ctrl+N/Cmd+N jumps records, and Cmd+1..9 changes focus.",
+   "fix": "Return early when any modifier key is held: add `if(e.ctrlKey||e.metaKey||e.altKey)return;` at the start of the keydown listener.",
+   "confidence": 0.98,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/search/arxiv_search.py",
+   "line": 227,
+   "severity": "high",
+   "category": "data-safety",
+   "title": "Partial arXiv end-of-day slices are permanently frozen as complete in cache",
+   "quote": "            if v[\"retrieved\"] >= v[\"expected\"] and k.split(\"_\")[1] < str(today)}",
+   "problem": "Cache reuse compares the slice end date against the current run date (today) rather than the date the slice was harvested (v[\"harvested_at\"]). If a harvest runs on day D with the default --date-to (today = D), the trailing slice lo_D is pulled mid-day before all of day D's submissions have arrived or been indexed by arXiv, and saved with retrieved == expected. On day D+1 or any later living-review update, k.split(\"_\")[1] < str(today) becomes True, so the incomplete slice is reused forever and papers submitted/indexed on day D after the earlier harvest are permanently missed unless --refresh is passed. This also contradicts the docstring and comment (lines 204-205, 223-224), which claim the running month is always re-pulled.",
+   "fix": "Require the slice end date to be strictly earlier than the harvest date plus an indexing-lag buffer (for example, date.fromisoformat(k.split(\"_\")[1]) <= date.fromisoformat(v[\"harvested_at\"][:10]) - timedelta(days=3), or re-pull any slice intersecting the running month as documented) instead of comparing against str(today).",
    "confidence": 0.98,
    "quote_found": false
   },
@@ -3003,6 +2871,30 @@
    "quote_found": false
   },
   {
+   "file": "labeling/headline_plan/trial_plan.py",
+   "line": 370,
+   "severity": "high",
+   "category": "bug",
+   "title": "Duplicate claim_id when a restatement sentence contains multiple numbers",
+   "quote": "numeric_claims.append({\"claim_id\": f\"{a['id']}/{s['id']}\", \"number\": tok, \"unit_id\": a[\"unit_id\"], \"from\": s[\"id\"], \"statement\": s[\"text\"]})",
+   "problem": "Every number extracted from the same restatement sentence s for claim a receives the exact same claim_id f\"{a['id']}/{s['id']}\". Multiple claims in the CHAIN_PROMPT request then collide on claim_id, which can cause the model to collapse them and makes d[\"chain\"] (lines 495 and 520) and any downstream lookup keyed by claim_id ambiguous or silently overwritten.",
+   "fix": "Append a per-sentence index to claim_id, e.g., enumerate(numbers_in(s[\"text\"]), 1) with claim_id f\"{a['id']}/{s['id']}#{idx}\", which keeps the existing startswith(a[\"id\"] + \"/\") and \"/\" checks working.",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
+   "file": "labeling/headline_plan/trial_plan.py",
+   "line": 490,
+   "severity": "high",
+   "category": "bug",
+   "title": "Direct numeric claim branches drop to empty main list and skip unit estimate validation",
+   "quote": "d[\"main\"], d[\"chain\"] = (ch[\"estimate_ids\"] if ch else []), (ch[\"claim_id\"] if ch else None)",
+   "problem": "Unlike the restatement branches (lines 492 and 517), the direct numeric claim branches (lines 487-490, 501-504, and 506-515) never filter chains through placed(). First, when a unit has a single numeric claim whose number cannot be traced to any printed value (for example a task count or number about another unit, where CHAIN_PROMPT explicitly asks for null formula and empty estimate_ids, or when the model omits the claim), d[\"main\"] becomes [] instead of falling back to mains (the results-section lead), leaving the unit with no headline estimate. Second, if the model returns estimate_ids from another unit, hallucinated IDs, or an unlinked chain, lines 490, 504, and 509-514 write invalid estimate IDs into d[\"main\"].",
+   "fix": "Filter direct numeric chains through placed() before selecting or counting mentions so only chains with printed_in or formula and set(ch[\"estimate_ids\"]) <= set(u[\"estimates\"]) are used; fall back to mains whenever no placed chain is found in lines 487-490 and 501-504.",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
    "file": "scripts/analysis/section_summary.py",
    "line": 339,
    "severity": "high",
@@ -3027,6 +2919,30 @@
    "quote_found": false
   },
   {
+   "file": "scripts/extraction/checks.py",
+   "line": 164,
+   "severity": "high",
+   "category": "bug",
+   "title": "number_on_page matches unanchored digit substrings in stripped text, suppressing failures for SE, CI, and p-value",
+   "quote": "        if body and any(norm(s) and norm(s) in body for s in _renderings(float(v))):",
+   "problem": "pages maps page numbers to norm(text) with all whitespace and punctuation removed, and number_on_page checks whether norm(s) appears anywhere as a raw substring across three pages. Combined with _renderings generating scaled forms (x * 100:g turns se=0.02 into \"2\" and p_value=0.05 into \"5\") and rounded forms (\"0.0\" -> \"00\", \"0.1\" -> \"01\"), norm(s) in body is almost always True on any quantitative paper. In numbers_in_quotes (lines 178-180), this downgrades missing or hallucinated se, ci_low, ci_high, and p_value from fail (human routing) to warn.",
+   "fix": "Pass unnormalized page text (rpages) to number_on_page and check number_in_quote(v, rpages.get(p, '')) with proper token boundaries (after fixing _renderings and the lookahead in number_in_quote).",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/relabel.py",
+   "line": 67,
+   "severity": "high",
+   "category": "bug",
+   "title": "apply_to_split drops new proposed terms from wrapped cells and keeps stale ones",
+   "quote": "            node[field] = {**cur, \"value\": c[\"value\"], \"source\": \"relabel\"} if isinstance(cur, dict) and \"value\" in cur else c[\"value\"]",
+   "problem": "In split/model records, wrapped cells store their proposed term inside the cell dict (cell['proposed']), which is where pull.plain() (pull.py lines 58-59) and taxonomy.mapped(field, cell) read it. When apply_to_split relabels a wrapped cell from a canonical code to 'other', line 67 never sets 'proposed' on node[field] and line 71 instead writes to node['_proposed'][field], which pull.plain() ignores and overwrites; the proposed term is lost. Conversely, when relabeling from 'other' to a canonical code, {**cur, ...} retains the stale 'proposed' key inside node[field]. Also, if old and c['value'] are both 'other' with a changed proposed term, line 65 skips the update.",
+   "fix": "For wrapped cells, update or remove 'proposed' inside node[field] directly (set 'proposed': c['proposed'] when c['value'] == 'other' and c.get('proposed'), otherwise pop 'proposed'), remove stale node['_proposed'][field] when c['value'] != 'other', and compare proposed terms alongside values before skipping on line 65.",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
    "file": "scripts/extraction/split.py",
    "line": 948,
    "severity": "high",
@@ -3035,6 +2951,18 @@
    "quote": "                is_ratio = bool(re.search(r\"\\bratio\\b|\\brelative risk\\b\", f\"{est.get('effect_type') or ''} {est.get('effect_type_proposed') or ''}\", re.I))",
    "problem": "When reversing an effect_of_removal estimate, is_ratio only inspects effect_type and effect_type_proposed for the words 'ratio' or 'relative risk' and never checks est.get('effect_scale') == 'ratio'. If pass c codes effect_scale as 'ratio' with effect_type='regression_coefficient' or an abbreviated/missing effect_type_proposed (such as 'OR', 'IRR', 'HR', 'RR', or None), is_ratio evaluates to False and execution falls into the else branch, negating the ratio (e.g. turning 0.94 into -0.94 instead of 1/0.94 = 1.064) and producing a negative CI.",
    "fix": "Check est.get('effect_scale') == 'ratio' in is_ratio: is_ratio = est.get('effect_scale') == 'ratio' or bool(re.search(...)). Also avoid falling into the negation else branch when is_ratio is True and ev <= 0.",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/task_label.py",
+   "line": 114,
+   "severity": "high",
+   "category": "bug",
+   "title": "key_of() includes task_label for non-single_task entries",
+   "quote": "    return (a.get(\"entry_type\"), (a.get(\"task_label\") or \"\").strip() or None)",
+   "problem": "Despite its docstring ('the kind of entry and, for a single task, the label') and the prompt rule ('only a single task gets a label'), key_of() always includes task_label regardless of entry_type. If two runs agree on entry_type='bundle' (or 'general_work'/non-work) but one emits a stray task_label, label_paper() treats them as disagreeing and runs a third pass (or leaves the entry unsettled); if two runs both emit the same stray task_label on a bundle, adopted is set to that label and annotate() writes it into record.json as t['task_label'].",
+   "fix": "Normalize entry_type first and mask task_label to None whenever entry_type != 'single_task': et = (a.get('entry_type') or '').strip() or None; return (et, ((a.get('task_label') or '').strip() or None) if et == 'single_task' else None).",
    "confidence": 0.95,
    "quote_found": false
   },
@@ -3048,6 +2976,78 @@
    "problem": "main() loads existing draws from validation_draw.csv into old on line 73 after draw() has already run, and never passes old's record_ids as exclusions. When drawing a second batch (e.g., --batch r2, as line 75 suggests and line 84 appends to validation_draw.csv), unless the user manually builds an --exclude file containing prior batches, draw() samples with replacement across batches from the full pool and can re-draw papers already assigned in earlier batches for the same workflow.",
    "fix": "Load old and check for a duplicate batch before calling draw(), then pass per-workflow exclusions {r['record_id'] for r in old if r['workflow'] == wf} into draw() so each workflow samples without replacement across batches while keeping judgment and check draws independent.",
    "confidence": 0.95,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/validation_report.py",
+   "line": 117,
+   "severity": "high",
+   "category": "bug",
+   "title": "Arms and outcomes collide across tasks when keyed only by first line",
+   "quote": "        by_arm = {mask(VP.arm_head(x)): x for x in es.get(\"arms\") or []}",
+   "problem": "Lines 117-118 key by_arm and by_out solely by the first line (arm label or outcome measure+unit) without the task, and line 169 keys coder-coder dicts ra and rb the same way. For any paper with multiple tasks that share arm labels (e.g., \"Control (reference arm)\", \"ChatGPT\") or outcome names (e.g., \"Time (minutes)\"), earlier tasks' entries are silently overwritten by the last task's entry: coder-model agreement compares earlier tasks' rows against the last task's model arm/outcome, and coder-coder agreement drops all earlier tasks' rows. (Similarly, if arm_id is scoped per task, line 121 also collides across tasks.)",
+   "fix": "Key model lookup tables and coder-coder maps by the full masked text cell (which includes the task line for multi-task papers, matching lines 148-151) or by row position against the import table m.get(name), and key record arms by (task_id, arm_id) rather than arm_id alone.",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/validation_report.py",
+   "line": 154,
+   "severity": "high",
+   "category": "methods",
+   "title": "Unit recall counts coder-rejected false-positive model rows as true positives",
+   "quote": "            t.add((\"unit recall (model rows ÷ model + added)\", name), True, len(kept)); t.add((\"unit recall (model rows ÷ model + added)\", name), False, len(added))",
+   "problem": "In judgment(), kept contains every model row still present in the table regardless of verdict, including rows the coder rejected as not_an_arm, not_an_outcome, duplicate, not_in_paper, wrong, or split_or_merge. Counting len(kept) as hits computes (TP + FP) / (TP + FP + FN) instead of TP / (TP + FN), so every hallucinated unit inflates reported recall (e.g., 4 bogus plus 1 real subgroup with 1 missed gives 5/6 = 0.83 instead of 1/2 = 0.50). The same issue occurs in check() at line 188 where cells with value_ok or mapping_ok == \"no\" count toward recall, and in check() line 182 where an added row with a non-empty estimate_id is silently dropped from both kept and added. Also, in judgment(), editing a model row's text misclassifies it as added.",
+   "fix": "In judgment(), count only confirmed model rows (r.get(\"verdict\") in OK) as recall hits: tp = sum(1 for r in kept if r.get(\"verdict\") in OK), and tally True for tp and False for len(added). In check(), define added as rows with estimate_id not in model_ids and count only cells with confirmed mapping/value as recall hits.",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
+   "file": "labeling/headline_plan/trial_plan.py",
+   "line": 493,
+   "severity": "high",
+   "category": "methods",
+   "title": "Restatement rule counts all number strings instead of distinct estimates, discarding valid headlines",
+   "quote": "nums = {ch[\"number\"] for ch in sub}",
+   "problem": "For non-numeric abstract or discussion claims, lines 368-370 send every number in each restatement sentence to CHAIN_PROMPT alongside all NUMFIELDS (including n_obs, n_ref, n_treat, mean_ref, mean_treat, se, ci_low, ci_high, p_value). When a restatement sentence reports a single headline effect together with its sample size, p-value, CI, or arm means (e.g., \"Across 400 workers, AI raised quality by 19% (p = 0.002)\"), all three numbers trace to the same estimate E1 and pass placed(), yielding len(nums) == 3 and triggering the \"several numbers -> results lead\" fallback (lines 499 and 522). Conversely, if two restatements state the same number string for two different estimates, len(nums) == 1 treats them as unambiguous and arbitrarily picks the first.",
+   "fix": "Restrict restatement chains to effect quantities (excluding auxiliary printed fields like n_obs, n_ref, n_treat, sd_ref, sd_treat, se, ci_low, ci_high, p_value) and test whether all placed chains agree on a single estimate set ({tuple(sorted(ch[\"estimate_ids\"])) for ch in sub}) rather than counting raw ch[\"number\"] strings.",
+   "confidence": 0.9,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/validation_report.py",
+   "line": 112,
+   "severity": "high",
+   "category": "methods",
+   "title": "Skipping blank design fields hides model hallucinations and one-sided coder disagreements",
+   "quote": "            if hv is not None:",
+   "problem": "The judgment preset instructs coders that \"a field the paper does not state stays empty\" (validation_presets.py line 197), and load() already restricts to reviewed=True papers. On line 112, skipping whenever hv is None means that whenever a paper does not state a design field (coder leaves it blank) and the model hallucinates a value (mv is not None), the error is silently omitted from coder-model agreement. Likewise, on line 166 (if av is not None and bv is not None), every case where one coder extracts a value and the other judges the field not stated is silently discarded, systematically inflating coder-coder agreement.",
+   "fix": "Include comparisons whenever at least one side is non-None (if hv is not None or mv is not None in coder-model, and if av is not None or bv is not None in coder-coder), or include all reviewed papers treating None as \"not stated\".",
+   "confidence": 0.9,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/screening/evaluate.py",
+   "line": 136,
+   "severity": "high",
+   "category": "bug",
+   "title": "metrics() omits n_gate_applied, evaluating a different decision rule than record_decision() and pool_decisions()",
+   "quote": "    mod_dec = {rid: decide(decisions[rid][\"agg\"], assessed[rid]) for rid in ids}",
+   "problem": "record_decision() (line 78) passes n_gate=applied to decide(), excluding T1 when all runs report t1_n <= N_GATE_ABSTRACT on or after N_GATE_SINCE. metrics() recomputes mod_dec without passing n_gate=decisions[rid][\"n_gate_applied\"], so n_gate defaults to False. For any run dated on or after N_GATE_SINCE, metrics() fails to count exclusions caused by the abstract sample-size gate, skewing lost_total, lost_records, sensitivity, and specificity relative to pool_decisions(). Line 188 also pulls exclusion reasons from decisions[r][\"decision\"][\"reasons\"] (computed with n_gate=applied) rather than mod_dec[r][\"reasons\"].",
+   "fix": "Pass n_gate=decisions[rid][\"n_gate_applied\"] when computing mod_dec on line 136, and read criteria on line 188 from mod_dec[r][\"reasons\"].get(t).",
+   "confidence": 0.9,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/extraction/taxonomy.py",
+   "line": 1191,
+   "severity": "high",
+   "category": "methods",
+   "title": "ai_alone_arm() does not check ai_role == 'ai_only'",
+   "quote": "    return _val(arm.get(\"control_type\")) == \"ai_alone\" or mapped(\"sample_population_type\", arm.get(\"sample_population_type\")) == \"ai_alone\"",
+   "problem": "ai_alone_arm() is used to exclude arms in which no human did the work from the headline rule, dashboard, and pooled meta-analysis. However, it only checks control_type == 'ai_alone' (null on treatment arms) and sample_population_type == 'ai_alone' (not a built-in option in VARIABLES), ignoring ai_role == 'ai_only' (defined on line 1072 as 'no person did the work in this arm: the AI's own output was produced and scored'). Any AI-alone treatment arm whose sample_population_type is null, copied from the baseline arm, or an unmapped 'other' string returns False and can leak into the with-versus-without-AI analysis. Inspecting labeling/taxonomy/mapping.csv, scripts/extraction/headlines.py, and the extracted records would settle whether any AI-alone treatment arm lacks sample_population_type == 'ai_alone' or whether older records ever assigned ai_only to human-assisted arms.",
+   "fix": "Verify against the extracted records and mapping.csv; if ai_role == 'ai_only' exclusively denotes no-human arms, add `or mapped(\"ai_role\", arm.get(\"ai_role\")) == \"ai_only\"` to ai_alone_arm().",
+   "confidence": 0.45,
    "quote_found": false
   },
   {
@@ -3304,7 +3304,7 @@
   },
   {
    "file": "scripts/extraction/pairwise.py",
-   "line": 260,
+   "line": 265,
    "severity": "medium",
    "category": "bug",
    "title": "Tie judgments are double-counted in reported judgment totals",
@@ -3328,7 +3328,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 421,
+   "line": 440,
    "severity": "medium",
    "category": "bug",
    "title": "_dec uses :g formatting and miscounts decimal places on scientific notation",
@@ -3340,7 +3340,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 559,
+   "line": 578,
    "severity": "medium",
    "category": "bug",
    "title": "p_se_inconsistent fires falsely when reported p lies inside the rounding interval",
@@ -3448,7 +3448,7 @@
   },
   {
    "file": "scripts/extraction/validation_report.py",
-   "line": 201,
+   "line": 238,
    "severity": "medium",
    "category": "inconsistency",
    "title": "routed() scores criterion rows against model_right and corrected, guaranteeing 0/n",
@@ -3544,7 +3544,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 218,
+   "line": 237,
    "severity": "medium",
    "category": "bug",
    "title": "coefficient_rows treats rows before blank/subheader rows as coefficient rows via vacuous all() and misclassifies SE rows before bracketed p-value/CI rows",
@@ -3556,7 +3556,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 352,
+   "line": 371,
    "severity": "medium",
    "category": "bug",
    "title": "SPREAD_LABEL, PAREN_SE, and PAREN_SD cannot match dotted S.E. and S.D. abbreviations",
@@ -3676,19 +3676,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 80,
-   "severity": "medium",
-   "category": "bug",
-   "title": "exhibit_of substring fallback resolves Table 10/12/1A to Table 1",
-   "quote": "        for t in ex.get(kind) or []:\n            a, b = norm(t.get(\"id\")), n\n            if a and b and (a in b or b in a):",
-   "problem": "When an exact exhibit id match fails, exhibit_of() returns the first table or figure where one normalized id is a raw substring of the other. In a paper with Table 1 through Table 10, if src[\"exhibit\"] is \"Table 10: Robustness\" (or if Table 10 was not transcribed and src[\"exhibit\"] is \"Table 10\"), \"table 1\" is a substring of \"table 10...\" and Table 1 is returned first—either matching the wrong table or suppressing a fail-level source_exhibit_unknown issue. Also, line 74 contains a no-op .replace(\"table \", \"table \") and fails to normalize \"fig. \" or normalize t.get(\"id\").",
-   "fix": "Normalize \"tab. \"/\"tbl. \" to \"table \" and \"fig. \" to \"figure \" on both name and t.get(\"id\"), require word/token boundaries around the shorter string in the fallback (e.g., re.search(rf\"(?<!\\w){re.escape(a)}(?!\\w)\", b)), and return the longest matching id rather than the first.",
-   "confidence": 0.98,
-   "quote_found": true
-  },
-  {
-   "file": "scripts/extraction/pass_checks.py",
-   "line": 349,
+   "line": 368,
    "severity": "medium",
    "category": "bug",
    "title": "star_convention regexes mis-assign thresholds for space-separated p<cut * or **** notes and miss common phrasings",
@@ -3700,7 +3688,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 558,
+   "line": 577,
    "severity": "medium",
    "category": "methods",
    "title": "Ratio estimates are tested against null 0 instead of null 1 in p-value, star, and t-stat checks",
@@ -4096,7 +4084,7 @@
   },
   {
    "file": "labeling/headline_plan/trial_plan.py",
-   "line": 256,
+   "line": 258,
    "severity": "medium",
    "category": "inconsistency",
    "title": "ATOMIC_PROMPT and module docstring contradict unit_key() on whether arm pairs are part of a unit",
@@ -4108,25 +4096,13 @@
   },
   {
    "file": "labeling/headline_plan/trial_plan.py",
-   "line": 451,
+   "line": 453,
    "severity": "medium",
    "category": "bug",
    "title": "Lower-bound check raises TypeError when claimed number has no digits (v is None)",
    "quote": "if not ch[\"verified\"] and bound and any(v <= x_ <= v * 1.1 for x_ in cand):",
    "problem": "ATOMIC_PROMPT allows non-digit numbers such as \"two times\" (line 264), for which claimed_value() returns v = None. Lines 448-449 check v is not None, but line 451 does not: if q[\"statement\"] matches a lower-bound phrase (e.g., \"more than two times\"), bound is truthy and v <= x_ <= v * 1.1 raises TypeError (and an empty ch[\"number\"] raises IndexError on .split()[0] at line 450). The except handler on line 453 catches this, clears ch[\"computed\"] to None, and records a spurious error.",
    "fix": "Guard the lower-bound check with v is not None and ch[\"number\"].split() before evaluating the regex and comparison.",
-   "confidence": 0.95,
-   "quote_found": true
-  },
-  {
-   "file": "labeling/headline_plan/trial_plan.py",
-   "line": 511,
-   "severity": "medium",
-   "category": "bug",
-   "title": "Estimate-ID tie-breaker sorts lexicographically, picking E10 before E2",
-   "quote": "best = sorted(counts.items(), key=lambda kv: (-kv[1], in_appendix(kv[0]), kv[0]))",
-   "problem": "The tie-break rule states \"then the first estimate id\" (line 513), but sorting by kv[0] as a raw string puts \"E10\" (or \"E10_1\") ahead of \"E2\" (or \"E2_1\") whenever a paper has 10 or more estimates, picking a later estimate as the headline.",
-   "fix": "Parse integer parts of the estimate ID in the sort key, e.g., tuple(int(p) for p in re.findall(r\"\\d+\", kv[0])) (with kv[0] as final fallback), consistent with line 145.",
    "confidence": 0.95,
    "quote_found": true
   },
@@ -4372,7 +4348,7 @@
   },
   {
    "file": "scripts/extraction/batch.py",
-   "line": 148,
+   "line": 161,
    "severity": "medium",
    "category": "bug",
    "title": "collect rejects legitimately empty object arrays while accepting missing or non-list keys",
@@ -4384,7 +4360,7 @@
   },
   {
    "file": "scripts/extraction/batch.py",
-   "line": 152,
+   "line": 166,
    "severity": "medium",
    "category": "data-safety",
    "title": "collect undercounts tokens on bad-JSON/cached items and wipes manifest usage on re-run",
@@ -4396,7 +4372,7 @@
   },
   {
    "file": "scripts/extraction/checks.py",
-   "line": 358,
+   "line": 382,
    "severity": "medium",
    "category": "bug",
    "title": "DIFF_TYPES omits standardized_difference, skipping p_ci_inconsistent checks on SMDs",
@@ -4408,7 +4384,7 @@
   },
   {
    "file": "scripts/extraction/checks.py",
-   "line": 469,
+   "line": 493,
    "severity": "medium",
    "category": "methods",
    "title": "mean_difference rounding tolerance uses max instead of min precision and skips m_c == 0",
@@ -4612,7 +4588,7 @@
   },
   {
    "file": "scripts/extraction/headlines.py",
-   "line": 83,
+   "line": 208,
    "severity": "medium",
    "category": "bug",
    "title": "composites() marks all outcomes as composite when no non-composite outcome exists",
@@ -4624,7 +4600,7 @@
   },
   {
    "file": "scripts/extraction/llm.py",
-   "line": 97,
+   "line": 110,
    "severity": "medium",
    "category": "bug",
    "title": "cached_call retry loop resets short flag, double-applies on_truncated, and doubles API calls",
@@ -4720,7 +4696,7 @@
   },
   {
    "file": "scripts/extraction/pairwise.py",
-   "line": 336,
+   "line": 341,
    "severity": "medium",
    "category": "bug",
    "title": "--cards ignores --neutral, --ids, --skip, and --out",
@@ -4744,7 +4720,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 499,
+   "line": 518,
    "severity": "medium",
    "category": "methods",
    "title": "spread_issues compares raw-outcome SDs against SEs on incompatible scales",
@@ -4756,7 +4732,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 579,
+   "line": 598,
    "severity": "medium",
    "category": "bug",
    "title": "stats_consistency treats any parenthesised cell in the next row as an SE and crashes on empty rows",
@@ -4768,7 +4744,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 618,
+   "line": 637,
    "severity": "medium",
    "category": "bug",
    "title": "scale_checks misclassifies log-ratios as raw ratios and fails negative values",
@@ -4780,7 +4756,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 632,
+   "line": 651,
    "severity": "medium",
    "category": "bug",
    "title": "scale_checks lets 'log'/'logs' in effect_units override explicit effect_scale and skips percent scale on differences",
@@ -4852,7 +4828,7 @@
   },
   {
    "file": "scripts/extraction/relabel.py",
-   "line": 161,
+   "line": 174,
    "severity": "medium",
    "category": "data-safety",
    "title": "Non-interactive invocation without --yes bypasses confirmation and runs paid LLM calls",
@@ -4888,7 +4864,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 81,
+   "line": 82,
    "severity": "medium",
    "category": "bug",
    "title": "without_abstract fails to drop abstract lines prefixed with 'Abstract' or shorter than 12 chars",
@@ -4900,7 +4876,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 1187,
+   "line": 1216,
    "severity": "medium",
    "category": "bug",
    "title": "Broken None guard in sign_vs_text filter: (re.match(...) or [None]) is always truthy",
@@ -4936,7 +4912,7 @@
   },
   {
    "file": "scripts/extraction/subgroups.py",
-   "line": 116,
+   "line": 119,
    "severity": "medium",
    "category": "data-safety",
    "title": "Removed subgroup strings retain stale non-zero row counts in subgroups.json",
@@ -4984,7 +4960,7 @@
   },
   {
    "file": "scripts/extraction/taxonomy.py",
-   "line": 1219,
+   "line": 1229,
    "severity": "medium",
    "category": "bug",
    "title": "manuscript_rows() emits internal evidence_items table as 'free text'",
@@ -5056,7 +5032,7 @@
   },
   {
    "file": "scripts/extraction/validation_report.py",
-   "line": 168,
+   "line": 204,
    "severity": "medium",
    "category": "inconsistency",
    "title": "task_type omitted from coder-coder category agreement",
@@ -5296,7 +5272,7 @@
   },
   {
    "file": "scripts/screening/evaluate.py",
-   "line": 228,
+   "line": 230,
    "severity": "medium",
    "category": "bug",
    "title": "report() raises KeyError on tier-restricted metrics and main() fails to pass prompt tiers to metrics()",
@@ -5308,7 +5284,7 @@
   },
   {
    "file": "scripts/screening/evaluate.py",
-   "line": 430,
+   "line": 432,
    "severity": "medium",
    "category": "data-safety",
    "title": "--pool silently overwrites filled-in exclusion audit CSVs by default",
@@ -5632,7 +5608,7 @@
   },
   {
    "file": "scripts/search/arxiv_search.py",
-   "line": 222,
+   "line": 224,
    "severity": "medium",
    "category": "bug",
    "title": "Containment-only cache check breaks narrower windows and creates double-counted overlapping slices",
@@ -5800,7 +5776,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 855,
+   "line": 884,
    "severity": "medium",
    "category": "methods",
    "title": "SCALE_UNITS labels probit and other index-model coefficients as 'log odds'",
@@ -5848,7 +5824,7 @@
   },
   {
    "file": "scripts/screening/fulltext_judge.py",
-   "line": 468,
+   "line": 477,
    "severity": "medium",
    "category": "data-safety",
    "title": "--summary mutates cache files and writes error rows if a paper's text file changed",
@@ -5860,7 +5836,7 @@
   },
   {
    "file": "scripts/screening/fulltext_judge.py",
-   "line": 492,
+   "line": 501,
    "severity": "medium",
    "category": "inconsistency",
    "title": "snap_quote rescues failed quotes at 0.8 similarity without human review, contradicting the 0.9 protocol",
@@ -6100,25 +6076,13 @@
   },
   {
    "file": "labeling/headline_plan/trial_page.py",
-   "line": 209,
+   "line": 210,
    "severity": "medium",
    "category": "inconsistency",
    "title": "Summary banner attributes all atomic claims (including discussion claims) to abstract sentences",
    "quote": "<div class=\"band\"><b>{len(d['units'])} units</b> from {len(d['tasks'])} tasks, {len(d['outcomes'])} measures and {len(d['estimands'])} estimands · <b>{len(d['atomic_claims'])} atomic claims</b> from {sum(1 for s in d['abstract_sentences'] if s['kind'] == 'result')} abstract sentences, {n_num} with a number · <b>{len(d['chains'])} number chains</b>, {n_ver} verified in code · units with a headline claim: {sum(1 for x in d['decisions'] if x['claims'])} of {len(d['units'])}</div>",
    "problem": "As shown on line 161 (a.get('source') == 'discussion'), d['atomic_claims'] contains both abstract claims and discussion claims. Counting len(d['atomic_claims']) and n_num alongside 'from N abstract sentences' misstates the abstract-claim count whenever the discussion contributes claims for units not covered by the abstract.",
    "fix": "Separate abstract and discussion claim counts (for example, filter a.get('source') != 'discussion' for the abstract count and report discussion claims separately) or reword the banner to state that the total includes discussion claims.",
-   "confidence": 0.9,
-   "quote_found": true
-  },
-  {
-   "file": "labeling/headline_plan/trial_plan.py",
-   "line": 481,
-   "severity": "medium",
-   "category": "bug",
-   "title": "in_appendix() regex with re.I misclassifies main-text exhibit labels as appendix",
-   "quote": "return bool(re.search(r\"\\b(appendix|[A-Z]\\d|supplement)\", ex, re.I))",
-   "problem": "Because re.I is applied to the whole pattern, \\b[A-Z]\\d matches any single letter (upper or lower case) followed by a digit at a word boundary anywhere in the exhibit string, such as \"Table 1, Panel B2\", \"Table 2 (m1)\", \"Table 1, c1\", \"Table 3 (t1)\", or \"Figure 1 (h1)\". Main-text estimates with such labels are falsely treated as appendix exhibits during tie-breaking on line 511 (unlike line 212, which matches ^(Table|Figure|Fig\\.?)\\s*[A-Z]\\d without re.I).",
-   "fix": "Match appendix/supplement case-insensitively separately from case-sensitive exhibit numbering anchored to Table/Figure/Fig., e.g., bool(re.search(r\"\\b(appendix|supplement)\\b\", ex, re.I) or re.search(r\"\\b(Table|Figure|Fig\\.?)\\s*[A-Z]\\d\", ex)).",
    "confidence": 0.9,
    "quote_found": true
   },
@@ -6231,18 +6195,6 @@
    "quote_found": true
   },
   {
-   "file": "scripts/dashboard/paper_pages.py",
-   "line": 369,
-   "severity": "medium",
-   "category": "bug",
-   "title": "Non-estimate numbers (verified is None) are mislabeled as failing reproduction in Section 3",
-   "quote": "        chs = [self.chains[k] for k in self.chains if k == a[\"id\"] or k.startswith(a[\"id\"] + \"/\")]",
-   "problem": "As documented on line 447, chain entries with `verified is None` represent counts, model names, and figure numbers intentionally excluded from verification, so they have no `printed_in` or `formula` fields. Unlike hover() on line 218 (which filters `ch.get(\"verified\") is not None`), claim_match_words() passes these entries to chain_words(), where line 378 falls through to \"no formula over the printed values reproduces it\". Readers of Section 3 (\"What the abstract claims\") are falsely told that sample counts, model names, or figure numbers could not be reproduced.",
-   "fix": "Filter `self.chains[k].get(\"verified\") is not None` in claim_match_words() to match hover() on line 218, or add an explicit branch in chain_words() for `ch.get(\"verified\") is None` so it does not print the failure text.",
-   "confidence": 0.9,
-   "quote_found": true
-  },
-  {
    "file": "scripts/dashboard/screening_flow.py",
    "line": 91,
    "severity": "medium",
@@ -6256,7 +6208,7 @@
   },
   {
    "file": "scripts/extraction/checks.py",
-   "line": 403,
+   "line": 427,
    "severity": "medium",
    "category": "bug",
    "title": "base_rows only indexes vs_arm=None rows, breaking checks on contrasts against non-baseline arms",
@@ -6364,7 +6316,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 710,
+   "line": 729,
    "severity": "medium",
    "category": "bug",
    "title": "triage overwrites runs_found and runs_of across multiple rows for the same estimate_id",
@@ -6436,7 +6388,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 79,
+   "line": 80,
    "severity": "medium",
    "category": "bug",
    "title": "without_abstract stops at the first blank line on multi-paragraph abstracts when tail wraps",
@@ -6448,7 +6400,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 1163,
+   "line": 1192,
    "severity": "medium",
    "category": "inconsistency",
    "title": "cell_checks emits list-index paths (estimates[{i}]) while finish expects estimate_id paths",
@@ -6532,7 +6484,7 @@
   },
   {
    "file": "scripts/extraction/validation_report.py",
-   "line": 156,
+   "line": 191,
    "severity": "medium",
    "category": "inconsistency",
    "title": "unsure verdicts counted as model failures in judgment(), inconsistent with check()",
@@ -6700,7 +6652,7 @@
   },
   {
    "file": "scripts/screening/fulltext_judge.py",
-   "line": 517,
+   "line": 526,
    "severity": "medium",
    "category": "inconsistency",
    "title": "Unverified or empty t1_n sample-size quotes never flag human_review",
@@ -6916,7 +6868,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 941,
+   "line": 970,
    "severity": "medium",
    "category": "bug",
    "title": "Exact p_value is discarded whenever p_reported contains significance stars",
@@ -6976,7 +6928,7 @@
   },
   {
    "file": "labeling/complexity/pairwise/full_neon/audit.py",
-   "line": 170,
+   "line": 173,
    "severity": "medium",
    "category": "inconsistency",
    "title": "Per-dimension binary AUC evaluates only run r1 while ignoring r2",
@@ -6988,7 +6940,7 @@
   },
   {
    "file": "labeling/headline_plan/trial_page.py",
-   "line": 82,
+   "line": 83,
    "severity": "medium",
    "category": "inconsistency",
    "title": "Decisions table marks chains with verified=None as 'number not reproduced'",
@@ -7144,7 +7096,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 646,
+   "line": 675,
    "severity": "medium",
    "category": "bug",
    "title": "verify_parts can mark empty parts as 'fragments' and restore unverified quotes without updating check status",
@@ -7156,7 +7108,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 975,
+   "line": 1004,
    "severity": "medium",
    "category": "methods",
    "title": "Percent-change sign check uses raw est['mean_ref'] even when mean_ref_kind is 'baseline' or 'pooled'",
@@ -7744,7 +7696,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 1306,
+   "line": 1354,
    "severity": "medium",
    "category": "data-safety",
    "title": "Re-running a paper with a halved pass-c call may re-trigger the truncated API call",
@@ -7768,7 +7720,7 @@
   },
   {
    "file": "scripts/extraction/validation_report.py",
-   "line": 127,
+   "line": 154,
    "severity": "medium",
    "category": "inconsistency",
    "title": "Multi-label j_tasks category comparison may mismatch list storage or comma spacing",
@@ -8104,7 +8056,7 @@
   },
   {
    "file": "scripts/search/localfilter.py",
-   "line": 126,
+   "line": 128,
    "severity": "medium",
    "category": "inconsistency",
    "title": "localfilter.py and probe.py check top-level blocks.get('frozen') instead of render.frozen_entry/frozen_window",
@@ -8127,6 +8079,18 @@
    "quote_found": false
   },
   {
+   "file": "scripts/extraction/pass_checks.py",
+   "line": 80,
+   "severity": "medium",
+   "category": "bug",
+   "title": "exhibit_of substring fallback resolves Table 10/12/1A to Table 1",
+   "quote": "        for t in ex.get(kind) or []:\n            a, b = norm(t.get(\"id\")), n\n            if a and b and (a in b or b in a):",
+   "problem": "When an exact exhibit id match fails, exhibit_of() returns the first table or figure where one normalized id is a raw substring of the other. In a paper with Table 1 through Table 10, if src[\"exhibit\"] is \"Table 10: Robustness\" (or if Table 10 was not transcribed and src[\"exhibit\"] is \"Table 10\"), \"table 1\" is a substring of \"table 10...\" and Table 1 is returned first—either matching the wrong table or suppressing a fail-level source_exhibit_unknown issue. Also, line 74 contains a no-op .replace(\"table \", \"table \") and fails to normalize \"fig. \" or normalize t.get(\"id\").",
+   "fix": "Normalize \"tab. \"/\"tbl. \" to \"table \" and \"fig. \" to \"figure \" on both name and t.get(\"id\"), require word/token boundaries around the shorter string in the fallback (e.g., re.search(rf\"(?<!\\w){re.escape(a)}(?!\\w)\", b)), and return the longest matching id rather than the first.",
+   "confidence": 0.98,
+   "quote_found": false
+  },
+  {
    "file": "scripts/screening/fetch_pdfs.py",
    "line": 255,
    "severity": "medium",
@@ -8139,6 +8103,18 @@
    "quote_found": false
   },
   {
+   "file": "labeling/headline_plan/trial_plan.py",
+   "line": 511,
+   "severity": "medium",
+   "category": "bug",
+   "title": "Estimate-ID tie-breaker sorts lexicographically, picking E10 before E2",
+   "quote": "best = sorted(counts.items(), key=lambda kv: (-kv[1], in_appendix(kv[0]), kv[0]))",
+   "problem": "The tie-break rule states \"then the first estimate id\" (line 513), but sorting by kv[0] as a raw string puts \"E10\" (or \"E10_1\") ahead of \"E2\" (or \"E2_1\") whenever a paper has 10 or more estimates, picking a later estimate as the headline.",
+   "fix": "Parse integer parts of the estimate ID in the sort key, e.g., tuple(int(p) for p in re.findall(r\"\\d+\", kv[0])) (with kv[0] as final fallback), consistent with line 145.",
+   "confidence": 0.95,
+   "quote_found": false
+  },
+  {
    "file": "scripts/screening/fetch_pdfs.py",
    "line": 142,
    "severity": "medium",
@@ -8148,6 +8124,30 @@
    "problem": "The module docstring states that SSRN, CEPR, and Brookings are never requested because their sites block scripts. However, landing_pdf() calls get(f'https://doi.org/{doi}') on line 139, and urllib.request.urlopen automatically follows HTTP redirects to papers.ssrn.com (for every 10.2139/ssrn.* DOI), cepr.org, and brookings.edu before line 142 checks BLOCKED. The substring check on lines 142 and 203 is also case-sensitive.",
    "fix": "Skip known blocked DOI prefixes (such as 10.2139/ssrn) before calling landing_pdf(), check BLOCKED against lowercased hostnames, and use a custom urllib.request.HTTPRedirectHandler that aborts redirects to BLOCKED hosts before issuing the redirected request.",
    "confidence": 0.95,
+   "quote_found": false
+  },
+  {
+   "file": "labeling/headline_plan/trial_plan.py",
+   "line": 481,
+   "severity": "medium",
+   "category": "bug",
+   "title": "in_appendix() regex with re.I misclassifies main-text exhibit labels as appendix",
+   "quote": "return bool(re.search(r\"\\b(appendix|[A-Z]\\d|supplement)\", ex, re.I))",
+   "problem": "Because re.I is applied to the whole pattern, \\b[A-Z]\\d matches any single letter (upper or lower case) followed by a digit at a word boundary anywhere in the exhibit string, such as \"Table 1, Panel B2\", \"Table 2 (m1)\", \"Table 1, c1\", \"Table 3 (t1)\", or \"Figure 1 (h1)\". Main-text estimates with such labels are falsely treated as appendix exhibits during tie-breaking on line 511 (unlike line 212, which matches ^(Table|Figure|Fig\\.?)\\s*[A-Z]\\d without re.I).",
+   "fix": "Match appendix/supplement case-insensitively separately from case-sensitive exhibit numbering anchored to Table/Figure/Fig., e.g., bool(re.search(r\"\\b(appendix|supplement)\\b\", ex, re.I) or re.search(r\"\\b(Table|Figure|Fig\\.?)\\s*[A-Z]\\d\", ex)).",
+   "confidence": 0.9,
+   "quote_found": false
+  },
+  {
+   "file": "scripts/dashboard/paper_pages.py",
+   "line": 369,
+   "severity": "medium",
+   "category": "bug",
+   "title": "Non-estimate numbers (verified is None) are mislabeled as failing reproduction in Section 3",
+   "quote": "        chs = [self.chains[k] for k in self.chains if k == a[\"id\"] or k.startswith(a[\"id\"] + \"/\")]",
+   "problem": "As documented on line 447, chain entries with `verified is None` represent counts, model names, and figure numbers intentionally excluded from verification, so they have no `printed_in` or `formula` fields. Unlike hover() on line 218 (which filters `ch.get(\"verified\") is not None`), claim_match_words() passes these entries to chain_words(), where line 378 falls through to \"no formula over the printed values reproduces it\". Readers of Section 3 (\"What the abstract claims\") are falsely told that sample counts, model names, or figure numbers could not be reproduced.",
+   "fix": "Filter `self.chains[k].get(\"verified\") is not None` in claim_match_words() to match hover() on line 218, or add an explicit branch in chain_words() for `ch.get(\"verified\") is None` so it does not print the failure text.",
+   "confidence": 0.9,
    "quote_found": false
   },
   {
@@ -8367,18 +8367,6 @@
    "quote_found": true
   },
   {
-   "file": "scripts/extraction/checks.py",
-   "line": 135,
-   "severity": "low",
-   "category": "dead-code",
-   "title": "No-op comprehension with 'and False' in _renderings",
-   "quote": "    out = {s.lstrip(\"0\") if s.startswith(\"0.\") and False else s for s in out}",
-   "problem": "Because of 'and False', this line always leaves out unchanged; leading-zero dropping is instead handled in number_in_quote (lines 150-152).",
-   "fix": "Remove line 135.",
-   "confidence": 1.0,
-   "quote_found": true
-  },
-  {
    "file": "scripts/extraction/dashboard.py",
    "line": 16,
    "severity": "low",
@@ -8428,7 +8416,7 @@
   },
   {
    "file": "scripts/extraction/pairwise.py",
-   "line": 305,
+   "line": 310,
    "severity": "low",
    "category": "bug",
    "title": "pairs_only enters an infinite loop when cross-paper pairs are fewer than target",
@@ -8632,7 +8620,7 @@
   },
   {
    "file": "scripts/search/localfilter.py",
-   "line": 112,
+   "line": 114,
    "severity": "low",
    "category": "dead-code",
    "title": "Unused kept_ids variable in localfilter.store",
@@ -8668,7 +8656,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 393,
+   "line": 412,
    "severity": "low",
    "category": "inconsistency",
    "title": "parse_p fails to parse parenthesized or bracketed p-value inequalities such as (<0.001) or [< 0.01]",
@@ -8704,7 +8692,7 @@
   },
   {
    "file": "scripts/search/arxiv_search.py",
-   "line": 88,
+   "line": 90,
    "severity": "low",
    "category": "dead-code",
    "title": "Unused helper months() and unused imports in arxiv_search.py",
@@ -8920,7 +8908,7 @@
   },
   {
    "file": "scripts/extraction/validation_report.py",
-   "line": 85,
+   "line": 108,
    "severity": "low",
    "category": "dead-code",
    "title": "Unused helper outcomes_of(rid)",
@@ -9064,7 +9052,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 769,
+   "line": 798,
    "severity": "low",
    "category": "inconsistency",
    "title": "_blank omits 'proposed' key on open fields that have their own quote",
@@ -9136,7 +9124,7 @@
   },
   {
    "file": "scripts/extraction/checks.py",
-   "line": 444,
+   "line": 468,
    "severity": "low",
    "category": "bug",
    "title": "GRIM check requires n is not None even though it uses n_obs or n",
@@ -9160,7 +9148,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 447,
+   "line": 466,
    "severity": "low",
    "category": "bug",
    "title": "significance_issues regex truncates four-star significance (****) to three stars (***) ",
@@ -9172,7 +9160,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 642,
+   "line": 661,
    "severity": "low",
    "category": "inconsistency",
    "title": "several_main_for_one_contrast does not normalize subgroup and only scores the first duplicate estimate",
@@ -9184,7 +9172,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 497,
+   "line": 502,
    "severity": "low",
    "category": "inconsistency",
    "title": "Pass c prompt contradicts itself on whether two exhibits of the same quantity are one estimate or two",
@@ -9328,7 +9316,7 @@
   },
   {
    "file": "labeling/complexity/pairwise/full_neon/audit.py",
-   "line": 176,
+   "line": 179,
    "severity": "low",
    "category": "inconsistency",
    "title": "complex_by_rank_block outputs counts rather than shares on unequal final block",
@@ -9340,7 +9328,7 @@
   },
   {
    "file": "labeling/headline_plan/trial_page.py",
-   "line": 172,
+   "line": 173,
    "severity": "low",
    "category": "inconsistency",
    "title": "Discussion claim cards omit subgroup_or_horizon qualifier",
@@ -9352,7 +9340,7 @@
   },
   {
    "file": "scripts/extraction/pass_checks.py",
-   "line": 515,
+   "line": 534,
    "severity": "low",
    "category": "bug",
    "title": "spread_issues scrapes parenthesised numbers from rows[ri + 1] even when it is a different variable row",
@@ -9364,7 +9352,7 @@
   },
   {
    "file": "scripts/extraction/split.py",
-   "line": 384,
+   "line": 389,
    "severity": "low",
    "category": "bug",
    "title": "derive_findings and derive_contrast leave stale *_proposed values after overwriting coded fields",
@@ -9436,7 +9424,7 @@
   },
   {
    "file": "labeling/headline_plan/trial_page.py",
-   "line": 183,
+   "line": 184,
    "severity": "low",
    "category": "bug",
    "title": "Generated UTF-8 HTML document omits charset declaration",
@@ -9508,7 +9496,7 @@
   },
   {
    "file": "labeling/headline_plan/trial_page.py",
-   "line": 135,
+   "line": 136,
    "severity": "low",
    "category": "bug",
    "title": "Abstract claims filter does not exclude discussion claims if sentence IDs overlap",
@@ -9529,6 +9517,18 @@
    "fix": "Remove metalens_export.py if fulltext_metalens.py has replaced it.",
    "confidence": 0.4,
    "quote_found": true
+  },
+  {
+   "file": "scripts/extraction/checks.py",
+   "line": 135,
+   "severity": "low",
+   "category": "dead-code",
+   "title": "No-op comprehension with 'and False' in _renderings",
+   "quote": "    out = {s.lstrip(\"0\") if s.startswith(\"0.\") and False else s for s in out}",
+   "problem": "Because of 'and False', this line always leaves out unchanged; leading-zero dropping is instead handled in number_in_quote (lines 150-152).",
+   "fix": "Remove line 135.",
+   "confidence": 1.0,
+   "quote_found": false
   },
   {
    "file": "scripts/screening/fetch_pdfs.py",

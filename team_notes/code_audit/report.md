@@ -1,34 +1,12 @@
 # Code audit by gemini-4-neon
 
-748 findings over 76 bundles of 204 files (30 Nov 2026; prompt 402884fffd): 206 high, 429 medium, 113 low. 26 quote code that is not in the file and are listed last.
+748 findings over 76 bundles of 204 files (30 Nov 2026; prompt 402884fffd): 206 high, 429 medium, 113 low. 50 quote code that is not in the file and are listed last.
 
 These are a model's leads, not established defects: each has to be checked against the code. `scripts/code_audit.py` wrote this file.
 
-## High (189)
+Checked against the code and the stored data so far: 164 of the high findings (30 change a stored result, 127 are real and touch nothing stored, 6 are no defect, 1 cannot be told); each carries its verdict below. `verdicts.json` holds them, with a review of `scripts/dashboard/estimates.py`, `js/derive.js` and `js/load.js`, which the audit did not cover.
 
-### _renderings rounds numbers to fewer decimals, causing false matches and wrong decimal counts
-
-`scripts/extraction/checks.py:131` · bug · confidence 1.00
-
-```
-out |= {f"{x}", f"{x:g}", f"{x:.1f}", f"{x:.2f}", f"{x:.3f}", f"{x:.4f}", f"{x:,}", f"{x:,.1f}", f"{x:,.2f}",
-```
-
-Contrary to its docstring ('with more decimals (0.090)'), unconditional :.1f..:.4f formatting rounds numbers with more decimal places to coarser values. For v=0.004, _renderings produces "0.0" and "0.00" so number_in_quote(0.004, "effect 0.0") returns True; for v=0.14 or v=0.05 (IEEE 754 rounds 0.05 to 0.1), it produces "0.1" so number_in_quote(0.14, "mean 0.1") returns True. In _decimals(v, text) (lines 364-366), iterating _renderings sorted by length causes shorter rounded or scaled forms to match first (e.g., _decimals(3.37, "mean 3.37 (SD 3.4)") matches "3.4" before "3.37" and returns 1 instead of 2, silently disabling GRIM for n >= 10).
-
-**Fix:** Only add fixed-decimal renderings when they preserve the value exactly (e.g., abs(float(s.replace(',', '')) - x) <= 1e-12 for direct formats and abs(float(s) - x * 100) <= 1e-12 for percentage formats). In _decimals, restrict candidates to unscaled exact renderings of v (plus leading-zero-dropped forms) rather than *100 or /100 variants.
-
-### number_in_quote matches integers against decimal and comma-separated numbers
-
-`scripts/extraction/checks.py:146` · bug · confidence 1.00
-
-```
-pat = r"(?<![\d.,])" + re.escape(s) + r"(?![\d])"
-```
-
-The trailing negative lookahead (?![\d]) permits a following '.' or ',', so any integer rendering in _renderings(v) matches the leading digits of a decimal or thousands-separated number. For example, number_in_quote(4.0, "mean 4.1"), number_in_quote(0, "effect 0.87"), number_in_quote(10, "by 10.45"), and number_in_quote(1, "n = 1,475") all return True. Even _selftest() line 585 (mean=4.0 with stats_quote="mean 4.1") passes this check undetected, masked only because n=70 and p_value=1.5 also fail. This suppresses number_not_in_quote failures (which route papers to human review) and weakens the snap_quote number-preservation guard on line 108.
-
-**Fix:** Use r"(?![\d]|[.,]\d)" instead of r"(?![\d])" on lines 146, 151, 153, and 365 so sentence-ending periods ("n = 4.") and list commas ("4, 5") still match while decimals ("4.1") and thousands separators ("1,475") do not.
+## High (170)
 
 ### Empty --ids file falls through select() and extracts every scored paper regardless of score
 
@@ -42,6 +20,10 @@ In main(), passing --ids with an empty or whitespace-only file produces ids = []
 
 **Fix:** Change line 71 from 'if ids:' to 'if ids is not None:' so an empty ID list returns [].
 
+**Checked:** real, nothing stored is affected.
+
+select([], None) called in memory returns 599 papers, every scored paper with a text, the same as select(None, None) (select(None, 0.9): 363); main() passes its guard because a.ids is the file name. Elsewhere only titles, MODEL_DIR, load_model and store_dir are imported from extract.py; its own run last wrote labeling/model/ (8 records) on 27 Oct 2026 and split.py has replaced it, so no such run happened.
+
 ### _row_renames matches unmatched rows of run B against already-matched rows of run A, causing intra-run collisions and silent row loss
 
 `scripts/extraction/extract.py:172` · bug · confidence 1.00
@@ -53,6 +35,10 @@ for ka in rows_a - set(rename.values()):
 Candidate rename targets are drawn from all of rows_a rather than rows_a - rows_b, so an extra row kb in run B can be renamed to a key ka that run B already contains. For example, if run A has T1|T|C|score|all| and run B has both T1|T|C|score|all| and T1|T|C|score_pct|all| (or T1|T|C|score|all|1 week), kb is mapped onto ka. In _row_key_map and _refs(rec, rename) inside pool_runs, both rows of run B then share the same key: the second overwrites the first in units_i and cells_i, run B's extra row is never appended to pooled, and its values are cast as votes against ka instead of run B's actual ka row. In addition, iterating over unsorted sets makes greedy matching non-deterministic.
 
 **Fix:** Restrict candidate targets to sorted((rows_a - rows_b) - set(rename.values())) and iterate over sorted(rows_b - rows_a) so already-matched rows cannot be collided with and matching is deterministic.
+
+**Checked:** real, nothing stored is affected (Only the legacy record labeling/model/cdac0b88059a.json (27 Oct 2026): two or three rows folded into others. It is superseded by labeling/split/cdac0b88059a/record.json; the dataset of 2 Nov and everything built since read the split record.).
+
+By construction _row_renames maps a run's extra row 'score_pct' onto 'score', a key that run already has, and _row_key_map then overwrites that row's cell (1.0 -> 9.0). Re-pooling in memory the cached judge runs of the 8 legacy records (labeling/llm/<hash>_<model>/<rid>.jsonl): 4 such collisions, all in cdac0b88059a ('log(resolutions per hour)' -> 'resolutions per hour', 'res./hr' -> 'res. rate', for the arm and its reference each); with targets limited to rows the run lacks the pooled record has 22 rows, not 20 (the stored file has 19: the set order is not fixed, as the lead says). extract.py's own run is retired (last output 27 Oct 2026).
 
 ### _row_renames fuzzy-matches subgroups and horizons and treats empty horizons as wildcards, merging distinct estimands
 
@@ -66,6 +52,10 @@ Contrary to the docstring (which specifies that subgroup and horizon must agree 
 
 **Fix:** Require exact normalized equality on subgroup and horizon (pa[4] == pb[4] and pa[5] == pb[5]) and apply SequenceMatcher >= 0.6 only to the measure wording (pa[3] vs pb[3]).
 
+**Checked:** real, nothing stored is affected (Only the legacy record labeling/model/2eef8259dbde.json (27 Oct 2026): 12 rows merged across horizons (52 rows stored, 64 without the merge), and cdac0b88059a.json slightly. Both are superseded by their split records (2eef8259dbde: 275 rows); nothing built since 2 Nov reads them.).
+
+By construction rows that differ only in subgroup ('male participants' / 'female participants', 'low skill' / 'high skill') or in horizon ('week 1' / 'week 2', '' / '6 months') are renamed onto each other, against the docstring (subgroup and horizon agree). Re-pooling the cached runs of the 8 legacy records with exact subgroup and horizon: 2eef8259dbde gets 64 rows instead of 52 and 7 instead of 43 cells with alternatives (12 rows with horizon 'weeks 13-24' or '> 3 months' had been folded into rows without a horizon, their numbers counted as disagreement); cdac0b88059a changes by two rows; six records are unchanged.
+
 ### fixes.apply crashes with StopIteration before saving record.json when a quoted fix omits or updates role
 
 `scripts/extraction/fixes.py:97` · bug · confidence 1.00
@@ -78,17 +68,9 @@ apply_row at line 58 allows a fix to omit 'role' (matching any role via f.get('r
 
 **Fix:** Have apply_row return the modified row or (status, fix_check) directly instead of re-searching rec['tasks'] after applying the fix.
 
-### Substring check against PREPRINT_VENUES misclassifies peer-reviewed 'Organization' journals as preprints
+**Checked:** real, nothing stored is affected.
 
-`scripts/extraction/merge.py:110` · bug · confidence 1.00
-
-```
-if any(v in venue for v in PREPRINT_VENUES) or not venue:
-```
-
-PREPRINT_VENUES (lines 47-49) includes short acronyms such as 'iza' and 'osf', and peer_reviewed() checks them with raw substring containment (`v in venue`). Because 'iza' is a substring of 'organization', 'organizational', 'optimization', and 'visualization', major peer-reviewed journals in this review's exact domain (e.g., Organization Science, Organizational Behavior and Human Decision Processes, Journal of Economic Behavior & Organization, Journal of Organizational Behavior) are silently labelled peer_reviewed = 'no' in study.csv and dataset.json.
-
-**Fix:** Match short preprint tokens in PREPRINT_VENUES on word boundaries using a compiled regex (e.g., re.search(r'\b(?:' + '|'.join(re.escape(v) for v in PREPRINT_VENUES) + r')\b', venue)) rather than plain substring membership.
+apply_row() on a constructed row with a fix that has a quote and no role returns 'applied', and the lookup of line 97 (run as written) then raises StopIteration, before line 101 writes the record. In labeling/split/fixes.jsonl all 16 row fixes name a role, none sets role, and all 16 are applied, so the path was never taken.
 
 ### Re-running migrations --apply overwrites _re_review.csv and _orphaned.csv, losing prior orphan marks and diffs
 
@@ -102,6 +84,10 @@ On the first --apply run after a schema change, migrate_file() strips orphaned d
 
 **Fix:** Load existing rows from _orphaned.csv and _re_review.csv before writing, merge/deduplicate new orphan records into _orphaned.csv, and preserve existing orphan re-review marks while refreshing only drift-based marks in _re_review.csv.
 
+**Checked:** real, nothing stored is affected.
+
+main() run twice in memory against a scratch corrections folder holding one stale file with an unmappable correction: after the first --apply _re_review.csv has 1 mark, after the second 0 (the file is no longer stale and the marks file is written from scratch); _orphaned.csv survived only because the second run found no new orphan. labeling/corrections/ is empty and holds neither file; nothing imports migrations.py (last commit 22 Oct 2026).
+
 ### ppi_ratio uses the wrong denominator, biasing SEs and risking divergence
 
 `scripts/extraction/ppi.py:96` · methods · confidence 1.00
@@ -113,6 +99,10 @@ d = (lam if lam is not None else m["lam"]) * v_all.mean() + (1 - (lam if lam is 
 Both the iteration step (line 96) and the final SE denominator (line 105) compute lam * v_all.mean() + (1 - lam) * yv_lab.mean() instead of the PPI denominator yv_lab.mean() + lam * (v_all.mean() - v_lab.mean()), substituting yv_lab.mean() for v_lab.mean(). Whenever the model's row count or category frequency differs from humans (E[v_f] != E[v_y]), denom is biased for E[v_y], making the delta-method SE systematically too small or too large; if the true PPI denominator exceeds 2 * d (e.g. model under-extracts rows by more than 2x with high lam), the fixed-point iteration diverges exponentially.
 
 **Fix:** Use d = yv_lab.mean() + l * (v_all.mean() - v_lab.mean()) (where l = lam if lam is not None else m['lam']) on both lines 96 and 105, and return NaN if denom <= 0.
+
+**Checked:** real, nothing stored is affected.
+
+Lines 96 and 105 use lam*mean_N(v_model) + (1-lam)*mean_n(v_coder) where the derivative of the PPI score is mean_n(v_coder) + lam*(mean_N(v_model) - mean_n(v_model)). ppi_ratio called on simulated papers (scratch ppi_cases.py, 400 draws each): identical when model and coder list the same rows; the SE is 1.35x and 1.80x the corrected one when the model finds 70% and 50% of the coder's rows, 0.78x and 0.68x when it lists 1.5x and 2x as many; at 40% and below the fixed-point loop diverges (theta off by tens; 224 of 400 runs non-finite at 30%). labeling/ppi_estimates.json (2 Nov) was computed with 0 labelled papers: all 73 estimates are the model-only value with badge ai_only, so this code path never ran on stored data; PPI was dropped on 18 Nov and nothing imports ppi.py.
 
 ### Stratified combination drops NaN strata after normalizing weights, shrinking theta and se
 
@@ -127,6 +117,10 @@ Stratum weights p['w'] are computed over all strata (lines 179 and 218-221) befo
 
 **Fix:** When any stratum in a stratified total has NaN (especially stratum U with non-zero weight), either return NaN for the combined estimate or renormalize the weights of parts_ok to sum to 1 before calling ppi_stratified.
 
+**Checked:** real, nothing stored is affected.
+
+estimate() normalises the strata weights (lines 218-221) and then drops the strata whose theta is NaN (222) without renormalising. Constructed call: T with 4 labelled papers (mean g 0.50), U with 8 labelled papers in which the coders find no row of the category -> theta 0.143 (= 0.286 x 0.50), se 0, badge 'classical', while the model-only value is 0.50. labeling/ppi_estimates.json (2 Nov) was computed with 0 labelled papers: all 73 estimates are the model-only value with badge ai_only, so this code path never ran on stored data; PPI was dropped on 18 Nov and nothing imports ppi.py.
+
 ### json.dumps default handler never runs on NaN floats, writing invalid JSON
 
 `scripts/extraction/ppi.py:551` · bug · confidence 1.00
@@ -139,9 +133,13 @@ Python's json.dumps handles float natively before ever calling default=, and all
 
 **Fix:** Recursively replace non-finite floats (math.isnan(x) or math.isinf(x)) with None across the output structure before serialization, and pass allow_nan=False to json.dumps.
 
+**Checked:** real, a stored result is affected (Two tracked files of the PPI path that was dropped on 18 Nov; no number in them is wrong, only the format: labeling/ppi_estimates.json (2 Nov) holds 782 bare NaN tokens over its 73 estimates (e.g. share_positive_main: "se": NaN, "ci": [NaN, NaN] where null is meant); labeling/dashboard.html (26 Oct) holds 392 in the data block that its first statement JSON.parses, so the old extraction page cannot render.). **Status:** open: two retired files hold NaN (labeling/ppi_estimates.json, labeling/dashboard.html); delete with the retired scripts, on the user's word.
+
+json.dumps({'a': nan}, default=...) returns '{"a": NaN}': default is only called for types json cannot serialise. A strict parse of the stored file fails at the first NaN, and JavaScript's JSON.parse (run through osascript on a scratch copy of the page's data block) throws 'Unexpected identifier "NaN"'. scripts/extraction/dashboard.py passes the values through unchanged (line 74, 156).
+
 ### --rid combined with --write overwrites the entire routed.csv
 
-`scripts/extraction/route.py:167` · data-safety · confidence 1.00
+`scripts/extraction/route.py:169` · data-safety · confidence 1.00
 
 ```
 with ROUTED.open("w", newline="", encoding="utf-8") as f:
@@ -150,6 +148,10 @@ with ROUTED.open("w", newline="", encoding="utf-8") as f:
 On line 165, `routing(a.threshold, set(a.rid) if a.rid else None)` returns rows only for the requested `--rid` values, and then line 167 opens `labeling/split/routed.csv` in truncate mode `"w"` and writes only those rows. Running `route --rid <id> --write` after re-extracting a single paper silently deletes routing entries for every other paper in the corpus.
 
 **Fix:** Either disallow `--write` when `--rid` is passed, or read existing rows from `ROUTED`, replace only the rows whose `record_id` is in `a.rid`, and write back the merged table.
+
+**Checked:** real, nothing stored is affected. **Status:** fixed 30 Nov 2026.
+
+main() (lines 165-168) passes --rid to routing() and with --write opens routed.csv in 'w' mode with those rows only; routing(rids={'21a66e7a8bf8'}) called in memory returns the 12 rows of that one paper. The stored labeling/split/routed.csv (20 Nov, one timestamp) has 62 rows for 16 papers, and a full recomputation today returns a subset of its routed ids (11 of 15), so it comes from a full run. --rid is not in the docstring's usage.
 
 ### majority() accepts n >= 2 as a majority, settling 2-2 ties and pluralities when 4+ readings exist
 
@@ -163,6 +165,10 @@ majority()'s docstring specifies handling 3 or more readings and settling only w
 
 **Fix:** Replace `if n >= 2:` with a strict majority check `if n * 2 > len(vals):`.
 
+**Checked:** real, nothing stored is affected.
+
+majority() on constructed readings (lab, lab, field, field) returns 'settled' on lab with votes 2 to 2, and on (lab, field, field, online, online) 'settled' on field. All 122 papers have exactly two extra runs (stability.json runs = [r2, r3]); of the 9,192 design cells recomputed in memory 8,640 have three readings and 552 two, where n >= 2 is a strict majority or plain agreement: none is settled without one.
+
 ### Empty or short normalized titles falsely match 1.0 in Semantic Scholar title backfill and collide in cache
 
 `scripts/screening/build_pool.py:210` · bug · confidence 1.00
@@ -174,6 +180,10 @@ same = difflib.SequenceMatcher(None, norm_title(title), norm_title(hit["title"])
 norm_title() strips all non-ASCII-alphanumeric characters, returning "" for non-Latin titles (e.g. Chinese, Japanese, Cyrillic, Arabic) and short strings like "2025" for non-Latin titles containing a year. Unlike keys() (line 111, which requires len(t) > 20), _s2_title(), backfill_titles() (lines 216-229), and apply() (lines 494-502) have no minimum length check. In Python, SequenceMatcher(None, "", "").ratio() returns 1.0 (>= 0.92), so any non-Latin title matched to any non-Latin Semantic Scholar result is accepted as an exact match, stored under cache["title:"], and then applied by apply() to every record without an abstract whose normalized title is empty (including title=None), donating an unrelated paper's abstract and corrupting both Step 4 re-filtering and LLM abstract screening.
 
 **Fix:** Require len(norm_title(title)) > 20 (matching keys()) in _s2_title(), backfill_titles(), and apply() before querying, comparing, caching, or reading "title:" keys.
+
+**Checked:** real, nothing stored is affected.
+
+norm_title() of a Cyrillic or a Chinese title is '' and SequenceMatcher('', '').ratio() is 1.0 (run); _s2_title, backfill_titles and apply() have no length floor, keys() has one (line 111). In abstract_backfill.json none of the 1,110 title keys is empty; 14 are 20 characters or shorter, 13 of them without an abstract and one with its own (an interview titled with a person's name). The 18 records whose abstract came by title match all have titles longer than 20 characters and hold the cache entry of their own title.
 
 ### score() blanks all coder labels and marks every row unlabelled in labels_reference.csv when given 2+ coders
 
@@ -187,6 +197,10 @@ When --score is invoked with two or more coder exports (which the CLI and docstr
 
 **Fix:** Aggregate or store per-coder labels/notes when len(coders) >= 2 and write the combined audit outcome (from per[rid]) into reader_decision instead of falling back to an empty dict.
 
+**Checked:** real, nothing stored is affected.
+
+Called excl_audit.score() on two constructed exports with REFERENCE redirected to the scratch directory: all 44 judge_excluded rows came out with empty c1/c2/c4 and reader_decision 'unlabelled', while passed_on was still set. The stored audit has one reader (coder_labels/excl_audit_2026-11-20_revised.json), and recomputing labels_reference.csv from it reproduces the 54 drawn rows exactly (0 differences).
+
 ### Hardcoded ROUND dict makes --build silently apply zero labels for round 4+ and clobbers round 4 on round 5+
 
 `scripts/screening/gold_v2.py:316` · bug · confidence 1.00
@@ -198,6 +212,10 @@ key = {r["record_id"]: r for r in csv.DictReader(SAMPLE.open()) if r["round"] ==
 ROUND (line 52) only hardcodes review, review_round2, and review_round3. Although --name documents arbitrary rounds (review, review_round2, ...) and page() calls ROUND.setdefault(a.name, str(len(ROUND) + 1)) (line 295), that mutation only lives in memory. In a separate --build --name review_round4 process, ROUND.get("review_round4") returns None, so key is empty and build() silently applies zero human labels while overwriting OUT / a.out with an unchanged file. Additionally, running --page --name review_round5 in a new process computes len(ROUND) + 1 == 4 again and line 296 deletes round 4's rows from labels_sample.csv.
 
 **Fix:** Store the round name (a.name) in labels_sample.csv (or compute the next round number from existing rows in SAMPLE and match by round name in both page() and build()) rather than relying on a hardcoded in-memory dict.
+
+**Checked:** real, nothing stored is affected.
+
+In a fresh process gold_v2.ROUND holds three names, so ROUND.get('review_round4') is None, no row of labels_sample.csv has that round, key is empty and build() applies no label while rewriting the gold; page() for a fifth name computes str(len(ROUND)+1) = '4' again and drops round 4's rows. calibration/labels_sample.csv holds rounds 1, 2 and 3 only (36, 9 and 3 papers), so no stored round is touched.
 
 ### Unweighted Clopper-Pearson bound applied to disproportionately stratified sample and unknown human labels counted as non-crossings
 
@@ -211,6 +229,10 @@ draw() (lines 50-52) draws a disproportionately stratified sample: 25 dropped pa
 
 **Fix:** Record each sampled paper's stratum and the two stratum frame sizes (len(near), len(low)) in n_check.csv, compute stratum-weighted estimates/bounds (or report per-stratum Clopper-Pearson bounds alongside stratum weights), and report the upper bound both excluding unk and treating unk as potential upward crossings.
 
+**Checked:** real, nothing stored is affected.
+
+The claim reads the code correctly: 25 + 15 papers are drawn from two strata of unequal size and scored with one pooled Clopper-Pearson bound, with 'unknown' answers left in the denominator. The check was never scored: n_check.csv (61 rows, in the history until ea0eb2d1) has human_n empty in all 61, the file is gone from the tree, and the README's gate validation rests on n_sample.py's sets instead.
+
 ### Firm-level sample-size rule (true_firms) fails to trigger on unknown people counts and is mishandled downstream
 
 `scripts/screening/n_first.py:114` · bug · confidence 1.00
@@ -223,6 +245,10 @@ Line 80 notes that firm-level studies with >= 20 firms rarely state a people cou
 
 **Fix:** Upgrade over to "true_firms" when firm_ok and over in ("false", "unknown"); in routing(), treat "true_firms" as agreeing with "true" on the gate and do not set unknown from n_max == -1 on a "true_firms" run; in routing_v2(), accept g["verdict"] in ("true", "true_firms") for Group D; in score(), map "true_firms" to "true" before comparing with hv.
 
+**Checked:** real, nothing stored is affected.
+
+The firm rule can only fire when the model answers 'false'; n_first.csv has no 'true_firms' in 1,198 rows. The cached answers hold one paper it was written for: 2af43dc151f6 (studies of 13,067, 456 and 450 firms, no people count, over_200 'unknown' in both runs), which the rule routes as 'no count' (group E). Its pass-2 score is 0.03, below the cut, so it is excluded either way; the other firm paper, 26ec22dc6678, passes as 'true' in both runs. No decision changes. If the firm rule were made to pass on its own (the lead's full fix), the gate's split would read 148 passed and 63 routed instead of 147 and 64, and 25 instead of 26 routed papers would fail the next pass. README and criteria.md route a paper without a people count to a reader, which is what happened.
+
 ### routing_v2() Group C auto-excludes team/firm papers despite >5% n_max disagreement or mixed units
 
 `scripts/screening/n_first.py:171` · bug · confidence 1.00
@@ -234,6 +260,10 @@ elif us and us <= {"team", "firm"} and g["verdict"] == "false" and all(n > 0 for
 Unlike Group A (line 167) and Group D (line 173), Group C never checks g["disagree"] == "0" or len(us) == 1. If r1 reports units = "team", n_max = 40, over = "false" and r2 reports units = "team", n_max = 190, over = "false" (disagree == "1"), or if r1 reports "team" and r2 reports "firm" (mixed units), Group C silently assigns verdict_v2 = "exclude" instead of routing to a reader as the docstring (lines 153-156) states. Similarly, Group D (line 173) does not check len(us) == 1, so a paper where r1 says "individual" and r2 says "not_applicable" with matching n_max > 200 passes without routing.
 
 **Fix:** Add g["disagree"] == "0" and len(us) == 1 to the Group C condition, and add len(us) == 1 to the Group D condition so mixed-unit runs always route to Group E.
+
+**Checked:** real, a stored result is affected (1 gate decision: 9e18709c0c25 would be routed, not excluded (388 excluded / 64 routed -> 387 / 65; rules A-C 84 -> 83). The included set does not change: the reader read this paper in set 3 (audit_extension: 120 people, team, sure, 'not over'), so as a routed paper it would be excluded by the reader (33 -> 34); its pass-2 scores are 1.0 on all three criteria.). **Status:** open: one paper (9e18709c0c25) excluded by rule C where a disagreement between runs routes elsewhere; the reader excluded it too.
+
+Group C lacks the disagree test that group A has. Recomputed over n_first_routing.csv and n_first.csv (the stored v2 file equals the code's output, 0 differences): of the 20 group-C exclusions one has the two runs more than 5% apart, 9e18709c0c25 (team unit, 120 and 65 people), while seven individual-unit papers in the same position (both runs at 200 or under, numbers apart) are routed. No group-C or group-D paper has different unit strings in its two runs; five group-D papers carry a composite unit ('individual|team' and the like) identical in both runs, which the rule's text passes.
 
 ### PDF_DIR is used without being imported, causing an unconditional NameError
 
@@ -259,9 +289,13 @@ Because '-' is not excluded by (?<![A-Za-z\d.]), NUMTOK extracts '4' from 'GPT-4
 
 **Fix:** Prevent matching digits preceded by a letter-hyphen sequence (e.g. (?<![A-Za-z\d.])(?<!(?<=[A-Za-z])[-−–])), add a trailing boundary (?![A-Za-z]), replace \d[\d,]* with \d+(?:,\d{3})* so trailing commas are not captured, and allow optional leading-decimal numbers such as (?:\d+(?:,\d{3})*(?:\.\d+)?|\.\d+).
 
+**Checked:** real, a stored result is affected (labeling/split/<rid>/claims.json and claims.md of 17 papers: number_checks, numbers_found and counts (numbers stated 1,100 -> 1,089, found 580 -> 572), 1 flag, 'given a number by the introduction' for 2 sentences. Example: 499475fb7ae5 sentence A5, 'meta-analytic r = .28, 95% CI [.25, .32]': the stored check lists only '95%' (not printed), while .28 and .32 are printed in the mapped estimate (effect_reported, ci_high). 381181c99ffb A5: the '4' of 'GPT-4' in an introduction sentence is a stated number 'found, rounded, in mean_ref'. Diagnostic only: nothing of it reaches the record.). **Status:** open: the number token is shared with the overview check and the size-gate reader; left as it is.
+
+numbers_in('with GPT-4 and GPT-3.5, Llama-2 and GPT-4o') returns 4, 3.5, 2, 4; '50k tokens in the 2nd round' gives 50 and 2; 'an effect of -.18 (p < .001)' gives nothing. The number checks of the 122 stored claims.json are reproduced exactly by the current code (1,100 entries, 580 found); with a token that skips digits after a letter and a hyphen, needs a trailing boundary and reads '.28', 31 entries are no quantities (the 4 of 'GPT-4', the 1 of 'Stage-1', '2,'; 18 of them counted as found) and 20 stated numbers are missing (11 of them printed in the mapped estimates), in 17 papers. study_summary.py reuses numbers_in (it strips model names itself): 28 numbers such as '.46' in the stored summaries were never checked; all would pass and no summary's status changes.
+
 ### _near() computes similarity against an un-trimmed padded window, breaking near-match quote verification
 
-`scripts/screening/fulltext_judge.py:324` · bug · confidence 0.99
+`scripts/screening/fulltext_judge.py:326` · bug · confidence 0.99
 
 ```
 window = page[lo:lo + int(len(q) * 1.2) + 20]
@@ -270,6 +304,10 @@ window = page[lo:lo + int(len(q) * 1.2) + 20]
 On line 325, _near() checks SequenceMatcher(None, q, window, autojunk=False).ratio() >= NEAR (0.9) against the entire padded window of length int(len(q) * 1.2) + 20 rather than trimming window to the matched span (as snap_quote() does on lines 301-305). Because ratio() = 2*M / (len(q) + len(window)), wherever the quote is not at the very end of the page, even a 100% match gives at most 2*L / (2.2*L + 20) < 0.9 for all L <= 900 normalized characters (~180 words, three times the prompt's 10-60 word limit), and any quote with >= 1% edit difference can never reach 0.9 at any length. As a result, check_quote() misses near matches and returns not_found: (1) t1_n_check (which never calls snap_quote) falsely reports not_found on minor OCR/punctuation differences; (2) elided quotes (A ... B) with a 1-character mismatch in any fragment fail check_quote and cannot be rescued by snap_quote, dropping verified evidence from the judge and triggering false human_review flags; and (3) non-elided criterion quotes with a single typo fall through to snap_quote's looser 0.8 threshold across all pages instead of matching at 0.9 on the cited page.
 
 **Fix:** Anchor hi = min(len(page), m.b + (len(q) - m.a) + 10), trim page[lo:hi] to the first and last non-empty matching blocks (as in snap_quote lines 301-305), and compute SequenceMatcher(None, q, page[s:e], autojunk=False).ratio() >= NEAR on that trimmed span.
+
+**Checked:** real, a stored result is affected (other_criteria/fulltext_scores.*: quotes_failed 1 -> 0 and the human_review flag cleared for 2285ca349965 (not a gate survivor) and 499475fb7ae5 (included, score 1.0); 499475fb7ae5 is one of the 18 papers of incl_audit/labels_sample.csv only because of this flag, so the inclusion audit would hold 17. T1/fulltext_scores.*: 13 t1_n_check cells read not_found instead of near_page. No score or inclusion can be recomputed without the judge (the rescued quote would join its evidence). Outside this bundle, by my own pairing of quote and check fields: about 29 of 342 unfound quotes in labeling/split/*/record.json would be found (15 as fragments).). **Status:** fixed 30 Nov 2026.
+
+Imported fulltext_judge and called _near on a constructed page: it returns False for a 91-character quote that is an exact substring (ratio 0.827 against the padded window, the most 2L/(2.2L+20) allows), so a near match can only succeed at a page's end. The stored pass-2 scores show it: 2 'near_page' among 3,544 quote checks. Re-checking the 21 unfound pass-2 quotes with the window trimmed to the matched span (as snap_quote does) finds 2, both elided quotes; of the 15 pass-1 sample-size quotes marked not_found, 13 are near matches on the cited page.
 
 ### Batch mode resubmits all just-collected papers as a new paid batch on rerun
 
@@ -283,6 +321,10 @@ todo is built on lines 185-192 before finished batches are collected on lines 23
 
 **Fix:** Filter out completed records after collecting ended batches by adding `and 1 not in store.done(rec['record_id'])` to the reqs comprehension, or collect ended batches before constructing todo and running the cost estimate.
 
+**Checked:** real, nothing stored is affected.
+
+Read screen(): todo is built before the finished batches are collected and reqs filters on pending only, so a rerun that collects a batch resubmits its papers; llm_screen._collect adds nothing to pending. fulltext_screen.py is the earlier one-run protocol (fulltext_judge.py's docstring says so): screening/fulltext holds no store named <hash>_<model>_<effort>, no batches.jsonl and no fulltext_decisions.jsonl, in the tree or in the history, so no stored run came from it.
+
 ### Hardcoded ROUND map breaks --build and overwrites labels_sample.csv for rounds after round 3
 
 `scripts/screening/gold_v2.py:295` · bug · confidence 0.99
@@ -295,6 +337,10 @@ ROUND (line 52) is an in-memory dict hardcoded to review, review_round2, and rev
 
 **Fix:** Persist the round name (a.name) directly in labels_sample.csv (either in the round column or a round_name column) and filter by it in both page() and build(); if numeric round indices are required, compute the next index from the existing rows in SAMPLE.
 
+**Checked:** real, nothing stored is affected.
+
+Same defect as lead 15, seen from page(): ROUND.setdefault() numbers a new round in memory only, so a later process neither finds its rows in build() nor keeps them when the next round is paged. Only rounds 1 to 3 exist in calibration/labels_sample.csv.
+
 ### Unanchored BEFORE regex drops sample-size sentences preceded by words like 'with' or 'around'
 
 `scripts/screening/n_sample.py:43` · bug · confidence 0.99
@@ -306,6 +352,10 @@ BEFORE = re.compile(r"(Table|Figure|Fig\.|Section|Sec\.|Appendix|Chapter|Equatio
 BEFORE lacks a leading word boundary and uses re.I, so 'H' matches any word ending in 'h' ('with', 'both', 'each', 'which', 'through', 'month', 'English', etc.) and 'Round' matches 'around'. In numbers_in() (line 111), any non-'N=' integer immediately after these words—such as 'an experiment with 350 workers' or 'recruited around 250 participants' (even 'with 2020 participants', which line 109 explicitly tries to keep)—is discarded. When that integer is the only number in the sentence, snippets() drops the sentence from the coder's blind snippet view, risking wrong exclusions or 'cannot tell' ratings in both the audit sets and the routed-paper decisions.
 
 **Fix:** Add a leading word boundary \b before the alternation in BEFORE, and remove bare 'H' (or restrict it to uppercase \bH\s*$ without matching lowercase words ending in h; tokens like 'H1' are already rejected by NUM's lookbehind).
+
+**Checked:** real, nothing stored is affected.
+
+Imported n_sample.numbers_in: 'an experiment with 350 workers', 'around 250 participants', 'both 412 employees' and 'of which 325 were treated' return no number, because the bare H and Round of BEFORE match the end of with, both, which, around under re.I. Rebuilt the snippets of the 176 papers the reader saw with the pattern anchored at a word boundary: 183 sentences were not listed at all and 331 numbers were not marked (11,481 sentences listed against 11,664; 189 of the dropped numbers follow 'with'). For the 123 papers whose reading ended in an exclusion I listed every dropped number over 200: 22 papers have one. In 12 the reader's count equals a model run's (7f5e83ada434: 137 job-seekers, the dropped '401 recruiters' do not use the AI; 80d87a2d68ad: 177; c4c607a8514d: 131 recruiters), in 5 reader and runs are both under 200, and in the 5 'cannot tell' papers the dropped numbers are permutation or sampling counts, an abstract book's figures, a marketplace's enrolment and a hypothetical group size. No stored label could be traced to a missing sentence; the pages themselves are not kept, and a human reading cannot be recomputed, so this is a check of plausibility, not a proof. The key's n_snippets_cue / n_snippets_other counts would rise slightly.
 
 ### Pre-sorting by effect direction biases skill-comparison deduplication toward equalizing
 
@@ -331,18 +381,6 @@ Line 61 clamps the upper x-axis bound hi to 250 even when d === "down" (where pe
 
 **Fix:** Cap hi below 100 when d === "down" (for example Math.min(d === "down" ? 99.5 : 250, ...)), and inside dens() return 0 when (d === "down" && p >= 100) or (d !== "down" && p <= -100) while computing betaOf(p, d) directly without freezing bb at 99.
 
-### Cache key for task_chunks omits tasks_arms_text(es) and title
-
-`labeling/headline_plan/trial_plan.py:140` · data-safety · confidence 0.98
-
-```
-tev = call(f"task_chunks:{h8(TASK_EVIDENCE_PROMPT + chunks_text)}", TASK_EVIDENCE_PROMPT,
-```
-
-The cache key hashes only TASK_EVIDENCE_PROMPT + chunks_text (which depends only on the prompt and PDF text) and omits tasks_arms_text(es) and title, even though the call assigns chunks to each task_id from es. If estimands.json is updated (tasks added, split, renamed, or renumbered after re-extraction or fixes), re-running trial_plan.py hits the stale cache entry with old task IDs and descriptions, silently dropping task evidence and feeding wrong passages into Layer 1b.
-
-**Fix:** Construct the full user message user1 first and compute the cache key as f"task_chunks:{h8(TASK_EVIDENCE_PROMPT + user1)}", matching lines 201, 284, 309, and 389.
-
 ### CR2 adjustment matrix squares variance scale, zeroes out precise studies under sym_pow's 1e-10 floor, and diverges from clubSandwich
 
 `scripts/analysis/meta.py:193` · bug · confidence 0.98
@@ -367,6 +405,10 @@ Unlike abstract numbers (filtered by step 1 to finding quantities), numbers_in()
 
 **Fix:** Restrict WORDS matching to the LLM-extracted claim['numbers'] rather than raw prose in introduction sentences or quotes (and ask step 1 to return finding numbers from matched introduction sentences too), and guard against hyphenated/compound number phrases like 'twenty-one' or 'one-third' instead of splitting on non-letters.
 
+**Checked:** real, a stored result is affected (claims.json and claims.md of 28 papers (number_checks, numbers_found, flag; intro_gives_number 75 -> 62 over all papers). Example: 381181c99ffb sentence A8: 'one' from 'On the one hand' (I43) and 'two' (I47) are its stated numbers. Diagnostic only: nothing of it reaches the record, and study_summary.py already sets the count words aside (COUNTS).). **Status:** open: diagnostic only.
+
+numbers_in('one of the main findings') returns 'one', 'two treatment arms over two weeks' returns two twos, 'twenty-one tasks and one-third of workers' two ones. In the stored claims.json 62 number-check entries in 28 papers come from a number word in an introduction sentence, nearly all prose ('all three experiments', 'two months of tenure', 'On the one hand', 'the fourth quarter of 2021'); 22 are counted as found. Recomputed without number words in introduction sentences and quotes: stated 1,100 -> 1,038, found 580 -> 556, 8 flags change, and 13 of the 75 result sentences counted as 'given a number by the introduction' have no digit there.
+
 ### Cache key omits neutral card text and thinking budget, serving stale complexity labels
 
 `scripts/extraction/complexity_binary.py:78` · data-safety · confidence 0.98
@@ -379,17 +421,9 @@ The cache folder (complexity_binary_{phash()}_{a.model}) hashes only prompt() an
 
 **Fix:** Include a content hash of card_text(c) in the cache key (e.g. f"card:{c['id']}:{card_hash}:run={r}"), include a.thinking in the cache directory or key, and either pass thinking_budget in non-batch mode or reject --thinking without --batch.
 
-### Bradley-Terry standard errors invert only the Hessian diagonal
+**Checked:** real, nothing stored is affected.
 
-`scripts/extraction/pairwise.py:221` · methods · confidence 0.98
-
-```
-Hd = ((W + W.T) * p * (1 - p)).sum(axis=1) + 2 * ridge
-```
-
-Line 221-222 computes standard errors as 1 / sqrt(H_ii) from the diagonal of the Hessian rather than sqrt((H^{-1})_ii) from the full inverse Hessian (projected onto the zero-mean subspace after centering th = res.x - res.x.mean()). Using 1 / sqrt(H_ii) gives the conditional SE assuming all opponents' strengths are known without error; for any connected comparison graph, ignoring off-diagonal covariance terms -(W_ij + W_ji) p_ij (1 - p_ij) systematically underestimates SEs in scores.json and ranking.csv, especially for extreme-ranked or sparsely linked tasks.
-
-**Fix:** Form the full n x n Hessian H = -M with M = (W + W.T) * p * (1 - p), zero diagonal on M, and diag(H) = M.sum(axis=1) + 2 * ridge; invert H to get cov = np.linalg.inv(H), project for mean-centering via cov = cov - cov.mean(axis=0, keepdims=True) - cov.mean(axis=1, keepdims=True) + cov.mean(), and set se = np.sqrt(np.maximum(np.diag(cov), 0.0)).
+Read: the key is card:<id>:run=<r> under a folder hashed from prompt and schema only (l. 68-78); the card text and the thinking budget are in neither, and --thinking is not passed on a live run (l. 102). Stored: the 308 answers of labeling/llm/complexity_binary_b233dc10d4_gemini-4-neon all come from the one batch cxbin-neon-20261127 (thinking 16384, submitted 27 Nov 17:17); the newest file in labeling/complexity/cards_neutral/ is of 27 Nov 02:06, so no card changed after it was scored.
 
 ### Two-stage unit subsampling breaks all paper-level share statistics
 
@@ -403,6 +437,10 @@ f_lab = np.array([(1.0 if ml_agg.get(r, (0, 0))[1] > 0 else 0.0) if unit == "row
 Every share statistic in default_specs uses unit='row' with model_lab_rows and human_rows restricted to the sampled units of each paper, weighted by _w = U_i/u_i. Evaluating the nonlinear indicator 1.0 if agg[1] > 0 else 0.0 discards _w: f_all checks whether any unit in the whole paper satisfies cond(r), whereas f_lab and y_lab only check whether a sampled unit does. Whenever a multi-unit paper has u_i < U_i, E[f_lab] < E[f_all] and E[y_lab] < truth (e.g. if 1 of 4 units has a secondary outcome in every paper and 1 unit is sampled, y_lab.mean() and f_lab.mean() are ~0.25 while f_all.mean() is 1.0), severely biasing both classical and PPI share estimates even for a perfect model.
 
 **Fix:** Paper-level presence indicators require all units of each labelled paper to be verified (one-stage paper validation) rather than unit subsampling; restrict paper-level share estimates to fully verified papers or redefine them as unit-level shares (ratios of linear unit sums) where Horvitz-Thompson weighting is unbiased.
+
+**Checked:** real, nothing stored is affected.
+
+For a share, f_all is 'any model row of the paper meets the condition' while f_lab and y_lab ask the same of the sampled units only, and the 0/1 indicator ignores the expansion weight _w. Constructed through estimate(): every paper has one secondary-outcome unit among four, the model is perfect, one unit is verified in 40 of 200 papers -> classical 0.30, PPI 0.88 [0.86, 0.91], truth 1.00. labeling/ppi_estimates.json (2 Nov) was computed with 0 labelled papers: all 73 estimates are the model-only value with badge ai_only, so this code path never ran on stored data; PPI was dropped on 18 Nov and nothing imports ppi.py.
 
 ### Cross-task collisions in needs_of drop outcomes and mix reference arm descriptions
 
@@ -428,6 +466,10 @@ Both branches of the ternary expression are identical ('hit or kind'), so the ea
 
 **Fix:** Allow appendix (and later KEEP kinds as intended) to override earlier methods or results matches in classify() — e.g. return 'appendix' whenever the appendix pattern matches (unless references or discussion matched), or let later KEEP kinds overwrite hit.
 
+**Checked:** real, nothing stored is affected.
+
+classify('Appendix: Additional Results') returns 'results', 'Supplementary Methods' and 'Appendix A: Experimental Design' return 'methods': both arms of the conditional are `hit or kind`, so the first kind wins, against the comment on line 27. Over the texts of the 122 extracted papers, with the appendix winning: 17 papers have a heading reclassified, cut() returns the same text for all 122 (methods, results and appendix are all kept), body_lines() differs in 4 papers (186 appendix lines between the appendix heading and its first table; scan() already counts tables after the references as the appendix), and sentences.checks() gains 5 candidate sentences in 3 papers (7c28763e769d, d1c4da812d67, f9738f4c488e). No record, count or decision depends on it: only the list of candidate sentences beside a design cell in an import would be longer.
+
 ### Single-heading fallback mode drops sections instead of keeping text to references
 
 `scripts/extraction/sections.py:148` · bug · confidence 0.98
@@ -440,17 +482,9 @@ When only one of methods or results is recognised in a paper, cut() sets report[
 
 **Fix:** When report['mode'] == 'from the first kept heading', once the first heading in KEEP is reached, keep all subsequent lines until a 'references' heading is encountered (and resume keeping on 'appendix' headings after references) rather than dropping on intro, literature, or discussion headings.
 
-### Model-classified full_sample subgroups are overwritten with category other
+**Checked:** real, nothing stored is affected.
 
-`scripts/extraction/subgroups.py:107` · bug · confidence 0.98
-
-```
-done[it["string"]] = {"category": it["category"] if it["category"] in codes else "other", "kind": it["kind"], "note": it["note"]}
-```
-
-Hardcoded full-sample strings in FULL receive category 'full_sample' and kind 'full_sample' on line 89. However, any other full-sample variant sent to the model (such as 'all workers', 'full sample (N=500)', or 'combined sample') cannot be assigned category 'full_sample' because 'full_sample' is not in SUBGROUP_CATEGORIES or codes (line 95), so line 107 forces its category to 'other'. This splits full-sample estimates inconsistently between 'full_sample' and 'other' in labeling/taxonomy/subgroups.json. In addition, it['kind'] is not validated against {'level', 'contrast', 'full_sample'}, and checking it['string'] in counts (line 106) rather than in the current chunk allows a perturbed model string to overwrite an already-mapped entry.
-
-**Fix:** Set category to 'full_sample' whenever it['kind'] == 'full_sample' (or include 'full_sample' in codes), validate it['kind'] against {'level', 'contrast', 'full_sample'}, and guard writes with it['string'] in set(chunk).
+cut() runs the same keep/drop loop in both modes, so in 'from the first kept heading' mode a later introduction, literature or discussion heading drops text, although the module docstring (lines 12-13) says the text up to the references is kept. Of the 122 extracted papers 4 are cut in that mode: in 3 nothing between the first kept heading and the references is dropped; in 3cd43a897d0a the subsection '1.1. Related Literature' (1,867 characters) is, which the module means to drop anyway. No results section is lost in the stored texts (cut_paper feeds task_card.py and the retired passages.py).
 
 ### Records where only t1_n differs are marked resolved and written with t1_n = -1
 
@@ -464,6 +498,10 @@ resolved(r, st) checks only whether every tier has a criterion verdict and never
 
 **Fix:** In resolved(r, st), when 'T1' is in r.tiers and verdict(f, 'T1') !== 'exclude' (or whenever r.category === 'recorded'), require t1n(r, st) !== '' before returning true, and also reject unresolved T1 sample-size disagreements in write_reference().
 
+**Checked:** real, a stored result is affected (16 T1 rows of screening/abstract/labels_reference.csv (and ref_t1_n in screening/abstract/T1/labels.csv) say t1_n = -1 (not stated) where at least one coder read a sample size: 14 a number against none, 2 two different numbers (0f58b1319001: coders 70 and 120, reference -1, all four criteria true). In 25 of the 26 other records where the coders' sizes differ the reference is -1 as well (opened by the adjudicators; the page never asks for the size). t1_n is a recorded field: no decision, table or figure reads the reference's value.). **Status:** open: 16 reference rows carry t1_n -1; nothing reads the field.
+
+Ran the page script on a constructed record (both coders all true, t1_n 150 and 300): the export row has resolved 1, adjudicated_at null and t1_n '', and write_reference turns '' into -1 (parse_n). In the adjudication export of 16 Oct (git c63f0eba~1) all 16 records of the queue 'only t1_n differs' have t1_n '' and were never saved; labels_reference.csv holds -1 for all 16.
+
 ### reviewer_tier tokens are not stripped or uppercased, silently excluding approved tiers
 
 `scripts/screening/apply_n_rule.py:52` · bug · confidence 0.98
@@ -475,6 +513,10 @@ tiers = [t for t in (rv.get("reviewer_tier") or "").replace(",", "|").split("|")
 Line 53 filters with 'if t.strip()' but line 52 keeps the unstripped token t. If a reviewer enters 'T1, T2' (with a space after the comma), ' T1 ', or lowercase 't1' in review_queue.csv, tiers becomes ['T1', ' T2'] or ['t1'], so 't in tiers' on line 56 evaluates to False for 'T2' (or 'T1') and silently excludes a reviewer-approved tier from the final inclusion CSVs and summary.json.
 
 **Fix:** Normalize tokens with [t.strip().upper() for t in (rv.get('reviewer_tier') or '').replace(',', '|').split('|') if t.strip()] and validate that every resulting tier is in TIERS.
+
+**Checked:** real, nothing stored is affected.
+
+Called apply_n_rule.main() on a constructed input with FULLTEXT_DIR pointing into the scratch directory: reviewer_tier 'T1, T2' kept T1 only, and 't1' kept nothing. apply_n_rule.py belongs to the earlier one-run protocol: its inputs (fulltext_decisions.jsonl, review_queue.csv) and its outputs (final/summary.json, T1_includes_*.csv) exist nowhere in the working tree or in the git history, and the flow figure is built by scripts/search/paper_tables.flow_counts from other files.
 
 ### Same-day adjudication edits and reversals are silently discarded by >= day check
 
@@ -488,6 +530,10 @@ day is a 10-character YYYY-MM-DD date (line 56), and decided_at is stored at the
 
 **Fix:** Change >= day to > day in fold_export (str(old["value"]) == val already prevents re-appending identical same-day decisions) and in gold_rows (preferring d only when d["decided_at"] > day or d["value"] == e_val, and similarly for t1_n), or compare full ISO timestamps instead of 10-character dates.
 
+**Checked:** no defect.
+
+The tie rule is stated on the line itself ('decided since the export: the ledger wins') and the stored ledger relies on it: recomputing gold v1 in memory from the historical ledger, adjudication export and prefill reproduces calibration_gold.csv exactly (0 differing cells), and three cells (t1_work_outcome of 0ae57f3a2520, 4f69f336a666, e30f80a03b9c) carry a hand-written decision 'false' dated 31 Oct, the export's own day, after the export's 'true'. With the lead's '>' all three would flip back to the export's value. The case the lead describes (a second export on the same day changing a folded cell) does not occur: fold_export on the stored state adds nothing.
+
 ### threshold_flags checks R3a using n_people_lower instead of the upper bound
 
 `scripts/screening/calibration_review.py:354` · methods · confidence 0.98
@@ -500,9 +546,13 @@ Rule R3a (lines 75-77) explicitly specifies that for team-size ranges the review
 
 **Fix:** Add n_people_upper to RULE_SCHEMA and RULE_PROMPT (the upper bound of people supported by the text when team size is a range, else equal to n_people_lower), and test u.get("n_people_upper") < 200 in threshold_flags while retaining n_people_lower for R5.
 
+**Checked:** real, nothing stored is affected.
+
+Read threshold_flags and RULE_SCHEMA: only n_people_lower is asked for and compared with 200, although R3a takes the bound that lets the paper in. The four stored threshold_team flags (calibration_review.csv in the history) are papers of 8, 84, 48 and 16 people, none with a range that straddles 200. The script belongs to the first full-text calibration round, whose working files (the coders' Metalens exports, calibration_labels.csv, calibration_decisions.csv, calibration_T1.csv) were removed from the repository on 21 Nov 2026 (commit ea0eb2d1); it cannot run today, and its result survives only as gold v1 inside calibration/labels_reference.csv.
+
 ### Unconditional append of all scanned records overwrites --ids-scored papers and pollutes partial/pass-2 summaries
 
-`scripts/screening/fulltext_judge.py:641` · data-safety · confidence 0.98
+`scripts/screening/fulltext_judge.py:650` · data-safety · confidence 0.98
 
 ```
 results += [{"record_id": r, "status": "scanned"} for r in scanned]
@@ -511,6 +561,10 @@ results += [{"record_id": r, "status": "scanned"} for r in scanned]
 kept_with_text() populates scanned with every kept record in the tier whose status.csv entry has text_ok == "0" and a .txt file on disk, regardless of --ids or --limit. First, if a user explicitly passes such a record via --ids, lines 604-609 add it to recs and pay for Gemini calls to score it, appending a status "done" record to results; line 641 then appends {"record_id": r, "status": "scanned"} after it, and line 649's dict comprehension ({r["record_id"]: r for r in results}) silently overwrites the freshly scored result with status "scanned". Second, on any partial run (--ids or --limit) - including FULLTEXT_PASS=2 runs over sample-size gate survivors - line 641 injects every scanned record from the full tier into fulltext_scores.jsonl and fulltext_scores.csv, overwriting any previously scored entries for those IDs.
 
 **Fix:** Only append the full scanned list when neither --ids nor --limit is set (if not a.ids and not a.limit:); if --ids is given, only append a scanned record if it is in want and not already present in results.
+
+**Checked:** real, nothing stored is affected.
+
+Read main(): the scanned list is appended whatever --ids or --limit say, and the later dict keeps the 'scanned' entry over a scored one. Today the list is empty: data/pdfs/status.csv has no row with text_ok = 0 (772 rows at 1, one blank) since the OCR of 1 Nov, and both score files hold only status 'done' (599 rows in T1/, 375 in other_criteria/, all 211 survivors scored).
 
 ### Default MODEL is a Gemini model while script only uses the Anthropic SDK
 
@@ -524,6 +578,10 @@ fulltext_screen.py has no Gemini client or backend: screen() (lines 206-291) and
 
 **Fix:** Set MODEL to the Anthropic model used for full-text screening (matching the SDK calls and docstring), or wire up llm_screen.py's Gemini backend (backend_for, gemini_client, run_gemini, run_gemini_batch) in fulltext_screen.py.
 
+**Checked:** real, nothing stored is affected.
+
+screen() and screen_one() build anthropic.Anthropic() only, while MODEL has been 'gemini-3.1-pro-preview' since commit 1636a7bb (20 Oct, 'instead of a never-run Claude name'); a run without --model or --mock would send a Gemini name to the Anthropic API. fulltext_screen.py is the earlier one-run protocol (fulltext_judge.py's docstring says so): screening/fulltext holds no store named <hash>_<model>_<effort>, no batches.jsonl and no fulltext_decisions.jsonl, in the tree or in the history, so no stored run came from it.
+
 ### Default MODEL is Gemini while the script only calls the Anthropic API
 
 `scripts/screening/fulltext_screen.py:45` · bug · confidence 0.98
@@ -535,6 +593,10 @@ MODEL = "gemini-3.1-pro-preview"      # the model every run used; pass --model t
 MODEL defaults to 'gemini-3.1-pro-preview', contradicting the docstring ('one Claude Opus 5.5 run per paper') and crashing every default non-mock run because screen() (lines 206-291) and screen_one() (lines 294-301) only instantiate anthropic.Anthropic and pass model to client.messages.count_tokens, client.messages.batches.create, and client.messages.stream with Anthropic output_config.
 
 **Fix:** Either restore MODEL to the intended Anthropic Claude model ID or add Gemini backend dispatch (matching llm_screen.backend_for) for count/sync/batch calls.
+
+**Checked:** real, nothing stored is affected.
+
+Duplicate of lead 42: the default model is a Gemini name and the only client is Anthropic's. fulltext_screen.py is the earlier one-run protocol (fulltext_judge.py's docstring says so): screening/fulltext holds no store named <hash>_<model>_<effort>, no batches.jsonl and no fulltext_decisions.jsonl, in the tree or in the history, so no stored run came from it.
 
 ### Batch rerun resubmits all papers just collected from an ended batch
 
@@ -548,6 +610,10 @@ todo is constructed on lines 185-192 before checking existing batches. When a us
 
 **Fix:** Collect ended batches before building todo (or re-filter reqs with 'and 1 not in store.done(rec["record_id"])'), and avoid running token-count cost estimation or failing the $5 confirmation gate when only collecting an already-submitted batch.
 
+**Checked:** real, nothing stored is affected.
+
+Duplicate of lead 22: papers collected from a finished batch are submitted again because reqs is filtered on pending only. fulltext_screen.py is the earlier one-run protocol (fulltext_judge.py's docstring says so): screening/fulltext holds no store named <hash>_<model>_<effort>, no batches.jsonl and no fulltext_decisions.jsonl, in the tree or in the history, so no stored run came from it.
+
 ### Rerunning identity.py restores dropped copies without unfolding canonical records
 
 `scripts/screening/identity.py:331` · data-safety · confidence 0.98
@@ -559,6 +625,10 @@ entries += [e for e in restored if e["record_id"] not in have]
 Lines 316-331 restore previously folded duplicates from pool_dropped.jsonl so that rerunning with tighter thresholds or changed preferences starts from the same unmerged records. However, the canonical records loaded from pool.jsonl were mutated in place by fold() (lines 183-211) on the earlier run and are never unfolded. Because canon["dois"] still contains the restored record's DOI(s) (line 185) and canon["arxiv_id"] may hold its arXiv ID (line 191), decide() immediately matches ids_of(e1) & ids_of(e2) (line 134) and forces them back together as "same DOI or arXiv id" regardless of threshold changes. Even when a restored copy had no DOI/arXiv ID and is unlinked on rerun, canon permanently retains its merged_ids, retrieved_by tiers, sources_by_tier, venues, abstract, predatory_list, and dropped_tiers.
 
 **Fix:** Keep an unmodified pre-identity pool snapshot (e.g. written by build_pool.py) as the input to identity.py on reruns, or record per-canonical pre-fold fields so canonical entries are cleanly reset before calling link().
+
+**Checked:** real, a stored result is affected (The recorded reason of 209 dropped records (88 with T1, 127 with T3) in data/abstracts/pool_dropped.jsonl and the per-tier dropped files is 'same DOI or arXiv id' where the link was a shared abstract or title, e.g. 01a43e70d655 (doi 10.70594/brain/17.2/9) under 2ecbf984b9d7 (own doi 10.5281/zenodo.20594722): the rule itself says 'same abstract'. Pool membership and the 103 T1 duplicates of Figure 1 do not change.). **Status:** open: the recorded reason of 209 dropped duplicates; membership unchanged.
+
+pool_dropped.jsonl gives 'same DOI or arXiv id' for 212 of its 247 duplicates; for 209 of them the copy's DOI is not the canonical's own and stands in the canonical's dois only because fold() put it there, so the stored file is the product of a rerun over an already folded pool, where line 134 re-links whatever was folded before. With the ids left out, decide() links all 247 to their group on title and abstract at today's thresholds, and an in-memory replay of main() returns the same 247 duplicates (two groups change surviving id, for another reason: see the report).
 
 ### Failed cloud writes are never retried on the next change and lastError is cleared by other records
 
@@ -572,6 +642,10 @@ When write(idA) fails (leaving idA in pending and setting lastError), editing an
 
 **Fix:** Call flushPending() after a successful write() whenever pending.size > 0 (and from change() when other records are pending without active noteTimers, as well as on the window "online" event), and only clear lastError once all retries succeed or no writes are failing.
 
+**Checked:** real, nothing stored is affected.
+
+Ran the page's save code against a stub store: after a failed write of record A, a change on B sends B only, clears lastError, and the status reads 'Saving to your account…' with nothing in flight; A goes out only through flushPending, that is on reload. A stays in the browser's copy and in the page's JSON export. The only mobile pages ever built were for T3 batch 2 (git history); that batch's coder exports (git ab1e5c7a~1) are JSON exports of the page's own copy, not a read-back of the store (no *_mobile.json exists in the history), and hold 67 of 67, 67 of 67 and 65 of 66 records complete; the one open record carries the coder's note and was adjudicated.
+
 ### localStorage write failure warning is immediately overwritten and labels are silently lost
 
 `scripts/screening/label_ui.py:93` · data-safety · confidence 0.98
@@ -584,17 +658,9 @@ When localStorage.setItem fails (e.g., disabled storage, private mode, strict fi
 
 **Fix:** Back LS with an in-memory Map fallback so reads and exports preserve the session even when localStorage throws, have LS.set return a boolean indicating whether localStorage persisted, and only call status('saved ...') when it returns true.
 
-### Keyboard shortcuts ignore modifier keys, so Ctrl+F/Cmd+F silently marks a criterion false
+**Checked:** real, nothing stored is affected.
 
-`scripts/screening/label_ui.py:123` · bug · confidence 0.98
-
-```
-document.addEventListener('keydown',e=>{const tag=document.activeElement.tagName;if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT'){if(e.key==='Escape')document.activeElement.blur();return}
-```
-
-The global keydown listener does not check e.ctrlKey, e.metaKey, or e.altKey. Whenever a coder uses standard browser shortcuts while no input is focused — most notably Ctrl+F or Cmd+F to search for a term in an abstract — e.key is 'f', which calls setFocused('false') (line 125). Under the stop rule, marking a criterion false immediately completes and excludes that tier, silently recording a wrong screening decision; similarly Ctrl+T/Cmd+T sets 'true', Ctrl+N/Cmd+N jumps records, and Cmd+1..9 changes focus.
-
-**Fix:** Return early when any modifier key is held: add `if(e.ctrlKey||e.metaKey||e.altKey)return;` at the start of the keydown listener.
+Ran the page script with a localStorage that throws: the warning shows at load and again after every criterion click (render() writes the position), so it is not hidden there; after a flag, t1_n or note change the status reads 'saved HH:MM:SS' although nothing was stored. There is no in-memory copy: the label is gone on the next render and the export row is empty. The three batch-1 exports each hold 240 records, 238 of them complete (the other two per coder: one half-labelled, one flagged or untouched), so storage worked for the labels that were collected.
 
 ### Anthropic run_batch re-submits every run it just collected
 
@@ -608,6 +674,10 @@ In screen(), todo is built before run_batch() collects finished batches. When an
 
 **Fix:** Pass retry_errors into run_batch() and exclude runs already settled in store: todo = [(rec, k) for rec, k in todo if f"{rec['record_id']}__r{k}" not in pending_ids and k not in store.done(rec['record_id'], retry_errors)], while also tracking IDs collected in this call so newly errored runs are not immediately re-submitted.
 
+**Checked:** real, nothing stored is affected.
+
+Called run_batch with a stub client whose earlier batch has ended: it collects the 2 answers and submits the same 2 custom ids again, because todo was built before the collection and is filtered on pending_ids only (the Gemini path, line 233, also filters on store.done). Both stored run sets are Gemini (17,915 direct runs under t1v0; 42,725 batch and 1,000 direct runs under t3v1), no record has a run number twice, and batches.jsonl lists Gemini jobs only.
+
 ### consolidate() and score() ignore unit == 'not_applicable', diverging from score_set3() and the coding rule
 
 `scripts/screening/n_sample.py:354` · inconsistency · confidence 0.98
@@ -619,6 +689,10 @@ return "" if not h else "cannot tell" if h.startswith("cannot") else "over" if h
 The labelling instructions (line 178) state that papers whose outcomes are measured per recipient/document/record rather than per work unit are coded unit='not_applicable' and fail the criterion. score_set3() (lines 419-423) enforces this by returning 'not per unit' (excluded, not 'over') whenever unit == 'not_applicable'. In consolidate() (lines 352-354) and score() (lines 467-473), unit is ignored. Any paper marked unit='not_applicable' with over_200='yes' is therefore counted by consolidate() as a 'wrong exclusion' in audit_strict/audit_extension (inflating k1/k2 and the reported 95% audit bound), 'pass confirmed' in pass_check, and 'pass' in decision when dec3 is absent; if marked over_200='cannot tell', it is counted as unclear (u) rather than excluded as not per unit, altering b_drop.
 
 **Fix:** Extract a single shared human(s) helper used by consolidate(), score_set3(), and score() that returns 'not per unit' when (s.get('unit') or '').strip() == 'not_applicable', and map 'not per unit' to 'exclusion confirmed' (audits), 'wrong pass' (pass_check), 'exclude' (decision), and not-over (pilot/score).
+
+**Checked:** real, nothing stored is affected.
+
+consolidate() and score() ignore the unit where score_set3() returns 'not per unit'. In the reader's three exports unit = not_applicable occurs in the pilot only (7 labels: 6 with over_200 empty, 1 'no'), never with 'yes' or 'cannot tell', and never in set 2 or 3. Rebuilding labels_reference.csv in memory with consolidate()'s logic gives the stored 188 rows exactly.
 
 ### Stale .txt from a rejected or removed PDF is silently kept when a replacement PDF is placed
 
@@ -632,17 +706,9 @@ When a wrong PDF is rejected and removed from data/pdfs/pdf/<rid>.pdf (handled a
 
 **Fix:** Capture dst, placed = place(src, rid, a.link, a.force) and call extract(rid, a.force or placed); also unlink TXT / f"{rid}.txt" when a removed PDF is detected at lines 275-276, and in extract() re-extract whenever pdf.stat().st_mtime > txt.stat().st_mtime.
 
-### Partial arXiv end-of-day slices are permanently frozen as complete in cache
+**Checked:** real, nothing stored is affected.
 
-`scripts/search/arxiv_search.py:227` · data-safety · confidence 0.98
-
-```
-if v["retrieved"] >= v["expected"] and k.split("_")[1] < str(today)}
-```
-
-Cache reuse compares the slice end date against the current run date (today) rather than the date the slice was harvested (v["harvested_at"]). If a harvest runs on day D with the default --date-to (today = D), the trailing slice lo_D is pulled mid-day before all of day D's submissions have arrived or been indexed by arXiv, and saved with retrieved == expected. On day D+1 or any later living-review update, k.split("_")[1] < str(today) becomes True, so the incomplete slice is reused forever and papers submitted/indexed on day D after the earlier harvest are permanently missed unless --refresh is passed. This also contradicts the docstring and comment (lines 204-205, 223-224), which claim the running month is always re-pulled.
-
-**Fix:** Require the slice end date to be strictly earlier than the harvest date plus an indexing-lag buffer (for example, date.fromisoformat(k.split("_")[1]) <= date.fromisoformat(v["harvested_at"][:10]) - timedelta(days=3), or re-pull any slice intersecting the running month as documented) instead of comparing against str(today).
+extract() returns the text on disk whenever one exists and force is off (called in scratch with an old text and a new PDF: the PDF is never opened), and place()'s 'placed' flag is dropped at line 250. For the five records whose rejected PDF was replaced (6933be654d01, a3f8f86f8131, c2ee9284bb7d, c7a02562a698, 0510e1fe0707) the page count and the first page of data/pdfs/txt match the PDF now in place; the rejected texts were moved to data/pdfs/rejected with their PDFs, and none of the 807 PDFs is newer than its text.
 
 ### CSV parser strips newlines inside multi-line quoted fields, gluing words together
 
@@ -656,9 +722,13 @@ Passing text.splitlines() to csv.DictReader removes line terminators before CSV 
 
 **Fix:** Pass io.StringIO(text) (or text.splitlines(keepends=True)) to csv.DictReader so embedded newlines inside quoted fields are preserved and later normalized to spaces.
 
+**Checked:** real, nothing stored is affected.
+
+parse_csv on a constructed CSV whose quoted abstract spans three lines returned 'We ran a randomizedexperiment with 300 workers.Productivity rose.', and the record then failed a filter that needs 'randomized experiment'. Every export under data/search/manual/exports and exports_archive is .ris; no .csv export was ever imported (hand_template.csv is a header line outside exports/).
+
 ### in_window ignores the month for YYYY-MM dates and keeps post-cutoff records
 
-`scripts/search/localfilter.py:97` · bug · confidence 0.98
+`scripts/search/localfilter.py:99` · bug · confidence 0.98
 
 ```
 if len(v) >= 4 and v[:4].isdigit():
@@ -667,6 +737,10 @@ if len(v) >= 4 and v[:4].isdigit():
 in_window checks len(v) >= 10 (line 95) for full ISO dates and then falls straight through to a year-only check (int(v[:4]) <= d1.year, lines 97-98). Records with YYYY-MM dates (length 7) — which EconPapers/CEPR emits by default (_ep_parse) and Crossref/ILO emits whenever only year and month are present (_cr_record) — therefore skip month comparison. Any CEPR or ILO paper published in a later month of d1.year (for example, date='2026-11' when d1=date(2026, 9, 30)) is kept outside the closed search window, inflating corpus counts and downstream screening pools.
 
 **Fix:** Insert a YYYY-MM check between the length-10 and length-4 checks: if len(v) >= 7 and v[4] == '-' and v[:4].isdigit() and v[5:7].isdigit(): return v[:7] <= str(d1)[:7].
+
+**Checked:** real, nothing stored is affected. **Status:** fixed 30 Nov 2026.
+
+in_window({'date': '2026-11'}, date(2026, 10, 4)) returns True. Stored data: all 5,181 CEPR pages carry year-month dates, the latest 2026-09 (harvest of 6 Oct); ILO has 7 year-month dates, none after the window; no result file holds a year-month date in or after 2026-10. A re-run from the caches returns the same records; a re-run with --refresh would keep CEPR papers dated October to December 2026 that match the terms.
 
 ### Year-sliced cache treats mid-year snapshots as complete after New Year
 
@@ -680,6 +754,10 @@ cached_pull() marks a cached year y as reusable whenever m['retrieved'] >= m['ex
 
 **Fix:** Require a cached year y to have been harvested after year y ended before treating it as reusable, e.g., date.fromisoformat(m['harvested_at'][:10]) > date(y, 12, 31) (in addition to y < this_year and m['retrieved'] >= m['expected']).
 
+**Checked:** real, nothing stored is affected.
+
+The code is as described: a year is reused when retrieved >= expected and y < this year, whenever it was pulled. In the 24 stored query caches (120 year slices) every 2022-2025 slice was pulled in 2026, after its year had ended, and any online run this year pulls 2026 again, so nothing stored is affected. From 1 January 2027 a run without --refresh would take the 2026 slices of September and October 2026 as complete.
+
 ### RateLimitError swallowed as SourceError permanently caches truncated backward citations
 
 `scripts/search/snowball.py:126` · data-safety · confidence 0.98
@@ -692,6 +770,10 @@ RateLimitError inherits from SourceError (scripts/search/sources/base.py). When 
 
 **Fix:** Explicitly re-raise RateLimitError before catching SourceError ('except RateLimitError: raise') in fetch_seed() (lines 126 and 132) and in resolve() (lines 87 and 96), and avoid writing the seed cache file unless all chunks completed without quota errors.
 
+**Checked:** real, nothing stored is affected.
+
+Reproduced with stand-in request functions and the cache pointed at the scratch directory: a quota error during the backward step makes fetch_seed try 60 single requests, write the seed file with 0 of 60 references and return without raising; the next call returns that file. In the 114 stored seed files of 24 Nov no chunk looks cut short: 1,964 of 2,127 referenced works with a 2022-or-later OpenAlex id are in the backward lists, no chunk of fifty with five or more such references holds fewer than half, and the seed fetched just before the 2.8-hour pause (W4399163107) has 7 of 9. In resolve() 1 of 115 seeds is unresolved (9a7a19a1d253, no DOI; excluded on review anyway).
+
 ### arXiv DOI read from Atom namespace instead of arXiv namespace, always returning None
 
 `scripts/search/sources/arxiv.py:70` · bug · confidence 0.98
@@ -703,6 +785,10 @@ doi = e.findtext("a:doi", None, NS)
 NS (line 19) only maps 'a' to the Atom 1.0 namespace (http://www.w3.org/2005/Atom) and 'o' to OpenSearch. In arXiv's Atom API XML, the <doi> element is in the arXiv namespace (http://arxiv.org/schemas/atom, i.e., <arxiv:doi>), not Atom 1.0. Consequently e.findtext("a:doi", None, NS) always returns None, silently discarding the published journal DOI on every arXiv record and breaking DOI-based deduplication against OpenAlex, Crossref, and Semantic Scholar.
 
 **Fix:** Add "arxiv": "http://arxiv.org/schemas/atom" to NS and read doi = e.findtext("arxiv:doi", None, NS).
+
+**Checked:** real, nothing stored is affected.
+
+On a constructed Atom entry with <arxiv:doi>, ArXiv.harvest() returns doi None while arxiv_search._entry, the harvester in use (namespace 'ax'), returns the DOI; 32 of the 247 stored T1 arXiv records carry a DOI. ArXiv.harvest() has no caller: probe.py uses only count().
 
 ### Single-study 'other' bucket in by_task yields a zero-width CI and writes invalid JSON NaN into meta.json
 
@@ -728,6 +814,10 @@ dec3 (lines 359-360) loads set3_decisions.csv or, if absent, prior 'decision' ou
 
 **Fix:** Compute outcome from the current human label h whenever h is non-empty (using the same not_applicable-aware rule as score_set3), and only fall back to dec3 when h is empty and dec3.get(rid) is neither '' nor 'not decided'.
 
+**Checked:** real, nothing stored is affected.
+
+dec3 (set3_decisions.csv, else the outcomes already in labels_reference.csv) does take precedence over the label, so an old outcome, 'not decided' included, would stick. set3_decisions.csv is absent, and all 38 stored decisions equal what labels_set3.json implies today (5 pass, 21 exclude, 12 exclude as unclear; 0 mismatches, the corrected label 12a1cd676850 included).
+
 ### fetch_seed cache never refreshes forward citations and ignores the since parameter
 
 `scripts/search/snowball.py:112` · data-safety · confidence 0.96
@@ -739,6 +829,10 @@ if path.exists():
 fetch_seed() immediately returns RAW / f'{wid}.json' whenever the file exists, with no --refresh option and no check on fetched_at or since. In a living-review update cycle (the script's stated purpose, lines 2-4), papers that cite already-included seeds after the seed was first cached are never fetched. In addition, if a seed was initially cached with a later --since (e.g. 2024-01-01) and later fetched with an earlier --since (e.g. 2022-01-01), the narrower cached file is silently returned. Similarly, resolve() (lines 79-80) reuses prior seeds verbatim without refreshing newly indexed referenced_works.
 
 **Fix:** Record and check the cached since date (re-fetching when cached['since'] > since), and add a --refresh or incremental forward-citation update mode (querying from_publication_date:<previous fetched_at> and merging into the cached forward list) for living-review update cycles.
+
+**Checked:** real, nothing stored is affected.
+
+Reproduced: a second fetch_seed call with since=2020-01-01 made no request and returned the cached record with since 2022-01-01. All 114 stored seed files come from the one fetch of 24 Nov 2026 with since 2022-01-01, so nothing is stale yet. At the next update --fetch would return these files unchanged, without any work that cites a seed after 24 Nov, unless the folder is cleared by hand; resolve() likewise keeps a resolved seed's reference list.
 
 ### skillSide misclassifies negated or hyphenated low-experience labels as high and drops inexperienced and < N labels
 
@@ -776,6 +870,10 @@ The validation sampling unit is the paper, yet accuracy_table() (lines 132, 134,
 
 **Fix:** Replace the iid Wilson intervals on sub-paper units (accuracy_table categorical/numeric agreement and two-coder agreement, rows_table all-numbers-confirmed and is_main agreement, and checks_table quote-level find rate) with paper-cluster bootstrap intervals (resampling papers with replacement, as in row_stats()) or cluster-robust standard errors, and update the table captions accordingly.
 
+**Checked:** real, nothing stored is affected.
+
+Read: accuracy_table, rows_table and checks_table put Wilson intervals on pooled cells, rows and quotes, while row_stats (l. 150-177) resamples papers; cells of one paper are not independent, so the intervals would be too narrow. It is the documented choice (docstring l. 12, the table captions). Stored: human_cells.csv, papers_labelled.csv and row_alignment.csv hold a header line only, labeling/corrections/ is empty, summary.md says 0 labelled papers and every interval in tables/*.tex prints '--' (written 26 Oct 2026).
+
 ### Stratum U paper count in summary.md double-counts double-coded papers
 
 `labeling/compare.py:289` · bug · confidence 0.95
@@ -788,9 +886,13 @@ papers_labelled.csv contains one row per (record_id, coder) pair, so double-code
 
 **Fix:** Count unique reviewed papers in stratum U using len({p['record_id'] for p in papers if p['reviewed'] == '1' and p['stratum'] == 'U'}).
 
+**Checked:** real, nothing stored is affected.
+
+Read: papers_labelled.csv has one row per corrections file, i.e. per paper and coder (collect_labels.py l. 51-63, role primary/second/other); l. 289 counts rows with reviewed == 1 and stratum U without the set over record_id that l. 287 uses, so a double-coded paper counts twice. Stored: the file holds only its header; summary.md prints 'random stratum U: 0'.
+
 ### Dropping ties biases longer-card win share above Bradley-Terry predictions
 
-`labeling/complexity/pairwise/full_neon/audit.py:151` · methods · confidence 0.95
+`labeling/complexity/pairwise/full_neon/audit.py:66` · methods · confidence 0.95
 
 ```
 if not v or v[c] not in ("a", "b"): continue
@@ -800,9 +902,13 @@ bradley_terry fits "same" judgments as half a win and half a loss (line 116), so
 
 **Fix:** Include "same" judgments in the denominator with longer_wins += 0.5 and n += 1 (matching how bradley_terry treats ties on line 116), or use a tie-aware Bradley-Terry model to compute the conditional decisive win probability.
 
+**Checked:** real, a stored result is affected (One pair of figures, immaterial: audit.length.longer_card_wins in cx_overview.json and the Length line of full_neon/README.md ('49.0% of decisive judgments against 48.9% predicted') would read 49.3% against 49.5% of all judgments.). **Status:** fixed 30 Nov 2026.
+
+Recomputed from judgments.json and ranking.csv: as the audit does it, the longer card wins 5,801 of 11,836 decisive judgments (0.490) against a mean fitted probability of 0.489; the fit scores a 'same' as half a win, and 4,516 of 16,352 judgments (27.6%) are 'same', so the like-for-like comparison is 0.493 (ties as halves) against 0.495. The two figures move by 0.3 and 0.6 points and the conclusion (no preference for the longer card) stands either way.
+
 ### Circular length-confound test absorbs judge length bias into fitted theta
 
-`labeling/complexity/pairwise/full_neon/audit.py:153` · methods · confidence 0.95
+`labeling/complexity/pairwise/full_neon/audit.py:156` · methods · confidence 0.95
 
 ```
 pred += 1 / (1 + np.exp(-(th[c][lo] - th[c][sh])))
@@ -812,21 +918,13 @@ The length-confound check compares how often the longer card wins against the pr
 
 **Fix:** Label this comparison explicitly as a residual goodness-of-fit check for non-transitive pairwise length effects rather than a confound test, and evaluate length confounding against an external or controlled criterion (for example, regressing th on word count controlling for task label or binary rating, or re-judging length-equalized cards).
 
-### Duplicate claim_id when a restatement sentence contains multiple numbers
+**Checked:** no defect.
 
-`labeling/headline_plan/trial_plan.py:370` · bug · confidence 0.95
-
-```
-numeric_claims.append({"claim_id": f"{a['id']}/{s['id']}", "number": tok, "unit_id": a["unit_id"], "from": s["id"], "statement": s["text"]})
-```
-
-Every number extracted from the same restatement sentence s for claim a receives the exact same claim_id f"{a['id']}/{s['id']}". Multiple claims in the CHAIN_PROMPT request then collide on claim_id, which can cause the model to collapse them and makes d["chain"] (lines 495 and 520) and any downstream lookup keyed by claim_id ambiguous or silently overwritten.
-
-**Fix:** Append a per-sentence index to claim_id, e.g., enumerate(numbers_in(s["text"]), 1) with claim_id f"{a['id']}/{s['id']}#{idx}", which keeps the existing startswith(a["id"] + "/") and "/" checks working.
+The within-pair comparison is by its own comment a residual check ('does the longer card win more often than the fitted strengths predict?', l. 143). The test of a length preference in the positions is the direct one on l. 139-141, reported first in the README's Length line: Spearman of card words with the mean position 0.01. Recomputed: 0.009 (p = 0.92); K 0.03, G -0.04, I 0.05, R 0.00; and the raw share of decisive judgments won by the longer card, which needs no fit, is 0.490.
 
 ### Unconditional 100x scaling falsely verifies non-percentage claims
 
-`labeling/headline_plan/trial_plan.py:434` · methods · confidence 0.95
+`labeling/headline_plan/trial_plan.py:436` · methods · confidence 0.95
 
 ```
 ch["verified"] = val is not None and v is not None and (abs(val - v) < 1e-9 or abs(round(val, dec) - v) < 1e-9 or abs(round(val * 100, dec) - v) < 1e-9)
@@ -836,17 +934,9 @@ For printed_in claims (line 434), round(val * 100, dec) == v is accepted uncondi
 
 **Fix:** Only include the * 100 candidate when the claimed token actually denotes a percentage or percentage points (checked case-insensitively, e.g., "%" in tok or re.search(r"\b(percent|percentage|pp)\b", tok, re.I)), removing the unconditional val * 100 check on line 434 and the v > 1 clause on line 448.
 
-### Direct numeric claim branches drop to empty main list and skip unit estimate validation
+**Checked:** real, nothing stored is affected.
 
-`labeling/headline_plan/trial_plan.py:490` · bug · confidence 0.95
-
-```
-d["main"], d["chain"] = (ch["estimate_ids"] if ch else []), (ch["claim_id"] if ch else None)
-```
-
-Unlike the restatement branches (lines 492 and 517), the direct numeric claim branches (lines 487-490, 501-504, and 506-515) never filter chains through placed(). First, when a unit has a single numeric claim whose number cannot be traced to any printed value (for example a task count or number about another unit, where CHAIN_PROMPT explicitly asks for null formula and empty estimate_ids, or when the model omits the claim), d["main"] becomes [] instead of falling back to mains (the results-section lead), leaving the unit with no headline estimate. Second, if the model returns estimate_ids from another unit, hallucinated IDs, or an unlinked chain, lines 490, 504, and 509-514 write invalid estimate IDs into d["main"].
-
-**Fix:** Filter direct numeric chains through placed() before selecting or counting mentions so only chains with printed_in or formula and set(ch["estimate_ids"]) <= set(u["estimates"]) are used; fall back to mains whenever no placed chain is found in lines 487-490 and 501-504.
+Read: l. 434 accepts round(val*100) for any printed_in claim and l. 448 for any formula claim above 1. Rechecked the 529 verified chains of the 120 stored trial files against the stored estimates: 418 printed and 67 formula chains verify directly, 1 by the lower-bound rule, 1 printed and 42 formula chains only through x100, and all 43 of those carry a % in the claimed token. None is verified through x100 on a number that is no percentage; rerunning the rule without the unconditional x100 changes no decision and no headline.
 
 ### 'unclear' (not comparable) units are plotted as 'no clear difference' but omitted from counts and medians
 
@@ -896,6 +986,10 @@ build_page.py builds the stat strip and table dynamically from overview.json, bu
 
 **Fix:** Read the verification counts and consistency status from audit.py's --json output (or run the audit during build), render the total study count dynamically from len(papers) + len(na), and state the +/-1 page tolerance accurately.
 
+**Checked:** real, nothing stored is affected.
+
+Both sentences are literals in the template. They agree with what is stored: labeling/archive/initial_set/results/audit.json has quotes_ok 470 of 484 and consistency_ok true, and overview.json has 13 papers with tasks and 4 without. The page belongs to the 17-paper baseline of September (overview.html is dated 1 Sep; nothing imports build_page). audit.py does accept a quote on the page before or after (line 95), so 'against the page they cite' is loose.
+
 ### Blinded complexity classifier receives paper identity and study results table
 
 `scripts/build_workspaces.py:238` · methods · confidence 0.95
@@ -907,6 +1001,10 @@ verbatim instructions (quoted, page-cited), the description block, a results tab
 EXTRACT_TMPL states at lines 207-209 that evidence_fields are the only input to the later scoring step, CLASSIFY_TMPL forbids opening paper.pdf, paper.txt, or extraction.json to prevent scoring from the paper's framing (lines 258-261), and build_page.py tells readers that scoring is blinded (lines 355-358). However, lines 237-240 instruct the extractor to include the paper header and a results table in extraction.md and state that extraction.md is what the classification agent reads, and CLASSIFY_TMPL embeds the paper's authors, year, and title via {title} at lines 247 and 302. Exposing the classifier to the treatment-effect results and well-known paper titles leaks outcomes and authors' framing into the complexity labels, biasing downstream comparisons of AI effects by task complexity.
 
 **Fix:** Generate a separate blinded task-card file for the classifier containing only anonymized task IDs, task descriptions/instructions, and evidence_fields, omitting the results table, authors, and paper title from both the input file and CLASSIFY.md.
+
+**Checked:** real, nothing stored is affected.
+
+True as described, and by design: each of the 13 stored extraction.md files with tasks (labeling/archive/initial_set/workspaces) opens with authors, year and title and holds a results table, and that file is what the classifier read. The pipeline's README defines the blinding as paper against rubric (the classifier never opens the paper), which holds; it is silent on results. This is the September baseline: its 24 Simple/Complex labels feed nothing today (only the old rubric text is still read, by scripts/extraction/codebook.py).
 
 ### Reused Metalens dataset retains previously imported papers that are now excluded
 
@@ -962,7 +1060,7 @@ Each unit in trial_<rid>.json is an outcome-category by task pairing that can sp
 
 ### typed_schema drops nullable and breaks on JSON Schema type unions
 
-`scripts/extraction/batch.py:68` · bug · confidence 0.95
+`scripts/extraction/batch.py:81` · bug · confidence 0.95
 
 ```
 for k in ("required", "enum", "description"):
@@ -972,21 +1070,13 @@ typed_schema() only copies required, enum, and description onto google.genai.typ
 
 **Fix:** Copy "nullable" when present (if "nullable" in js: kw["nullable"] = js["nullable"]), handle list-valued "type" entries containing "null" by setting nullable=True and extracting the remaining type, and forward "anyOf" to any_of if present.
 
-### number_on_page matches unanchored digit substrings in stripped text, suppressing failures for SE, CI, and p-value
+**Checked:** real, nothing stored is affected. **Status:** fixed 30 Nov 2026.
 
-`scripts/extraction/checks.py:164` · bug · confidence 0.95
-
-```
-if body and any(norm(s) and norm(s) in body for s in _renderings(float(v))):
-```
-
-pages maps page numbers to norm(text) with all whitespace and punctuation removed, and number_on_page checks whether norm(s) appears anywhere as a raw substring across three pages. Combined with _renderings generating scaled forms (x * 100:g turns se=0.02 into "2" and p_value=0.05 into "5") and rounded forms ("0.0" -> "00", "0.1" -> "01"), norm(s) in body is almost always True on any quantitative paper. In numbers_in_quotes (lines 178-180), this downgrades missing or hallucinated se, ci_low, ci_high, and p_value from fail (human routing) to warn.
-
-**Fix:** Pass unnormalized page text (rpages) to number_on_page and check number_in_quote(v, rpages.get(p, '')) with proper token boundaries (after fixing _renderings and the lookahead in number_in_quote).
+Ran typed_schema on constructed schemas (no call): {'type': 'number', 'nullable': True} comes back with nullable None, and a list-valued type becomes the invalid type ['NUMBER', 'NULL'] (a warning, not an exception). Only four scripts send batches (task_card, pairwise, task_label, complexity_binary); none of their schemas has nullable, anyOf or a type list. arm_stats.py, the lead's example, never builds a Collector; its answers are live calls.
 
 ### plausibility skips sign_disagrees failure on percent_change when magnitude also differs from raw means
 
-`scripts/extraction/checks.py:466` · bug · confidence 0.95
+`scripts/extraction/checks.py:490` · bug · confidence 0.95
 
 ```
 elif implied * ev < 0 and abs(ev) > tol / 2:
@@ -995,6 +1085,10 @@ elif implied * ev < 0 and abs(ev) > tol / 2:
 Because the sign check is an elif of abs(abs(implied) - abs(ev)) > tol (line 461), a wrong-sign percent_change whose magnitude differs from the raw-mean implied percent change by more than tol (common for covariate-adjusted or log-model estimates) enters the if branch, emits only a warn (percent_vs_means), and never raises the sign_disagrees fail. For example, control mean 60 vs treatment mean 48 (implied -20%, tol 5.0) with a covariate-adjusted 26% reduction miscoded as +26 gets warn only and bypasses human review, leaving a sign-flipped effect in the published data.
 
 **Fix:** Evaluate the sign_disagrees check independently of percent_vs_means (whenever not already flagged as percent_as_proportion) so any non-trivial sign disagreement between ev and implied raises fail.
+
+**Checked:** real, nothing stored is affected.
+
+plausibility() on reference and treatment means 60 and 48 (-20%) with a percent change of +26 and with -26 returns the same single warn (percent_vs_means), while +20 and +24 return the sign_disagrees fail: the sign is tested only when the magnitudes agree within the tolerance (the condition of the sign correction in split.assemble). Of the 246 percent-change rows of the 122 records 23 have both arms' means, and in all 23 the magnitudes agree, so the branch that skips the sign is never reached.
 
 ### printed_numbers searches quote/text_quote unseen by step 2 and pools non-effect fields with effects
 
@@ -1008,6 +1102,10 @@ In step 2, record_text() (lines 327-328) shows the model only NUMFIELDS, never q
 
 **Fix:** Restrict printed_numbers() to the quantity-bearing fields actually shown in record_text() (effect_reported, effect_value, mean_ref, mean_treat, sd_ref, sd_treat, ci_low, ci_high), or keep non-effect fields and quotes in a separate lower-priority tier that does not trigger the 'not called exact' flag.
 
+**Checked:** no defect.
+
+printed_numbers' docstring says it covers 'the estimate's printed fields and the quotes it was read from', and NUMFIELDS, which record_text() shows to the model, already holds se, p_value, n_ref, n_treat, n_obs and statistic: the code pools no field the model did not see, and the lookup in the quotes is what finds a claim's '14%' when the estimate holds a coefficient and its sentence the percentage. Each hit names the field it was found in (claims.md prints 'exact in <estimate>.<field>'), and the flag is a prompt to look, not a verdict. For scale: of the 580 found numbers 246 are found in quote or text_quote and 47 in se, p, statistic or n fields; the proposed restriction would leave 329 found and change 23 of the 30 flags.
+
 ### Unit-level sampling_frame.csv collapsed to last row per record_id, corrupting stratum, pi and coder role
 
 `scripts/extraction/collect_labels.py:51` · bug · confidence 0.95
@@ -1019,6 +1117,10 @@ frame = {r["record_id"]: r for r in read_csv(FRAME)} if FRAME.exists() else {}
 sampling_frame.csv is a unit-level table with one row per (record_id, task_id, outcome_id), as documented by sampling_frame.load_frame() and merge.load_frame(). Keying a dict directly by r["record_id"] overwrites all earlier units of a multi-unit paper with whichever row happens to appear last in the CSV. If a paper has a T unit followed by a U unit, stratum becomes U instead of T (inconsistent with merge.load_frame(), which sets stratum to T if any unit is T). If the last unit is unsampled or assigned differently, primary, second and pi are overwritten, misclassifying coders as role="other" and writing wrong sampling weights and strata into human_cells.csv, events.csv, row_alignment.csv and papers_labelled.csv.
 
 **Fix:** Aggregate FRAME per paper via merge.load_frame() (setting stratum to T if any unit is T and collecting sampled units' coders and pi), or join frame metadata at the unit (task_id, outcome_id) level.
+
+**Checked:** real, nothing stored is affected.
+
+Line 51 keys the frame by record_id, and sampling_frame.py now writes one row per task x outcome unit (COLS with task_id, outcome_id), so a new frame would collapse to each paper's last unit. The stored labeling/sampling_frame.csv is the older paper-level file (23 Oct 2026: 4 rows, 4 record ids, no task_id), labeling/corrections/ is empty, and the four output files (26 Oct) hold a header only; the validation now runs through validation_draw.py and validation_report.py, and nothing imports collect_labels.py.
 
 ### Adopted binary complexity label uses model's self-reported complex field instead of the rubric's >=3 rule
 
@@ -1032,6 +1134,10 @@ The module docstring states that a task is called complex when at least three of
 
 **Fix:** Compute each run's rubric outcome only when all four dimensions in DIMS are "yes" or "no" (else None), derive adopted from rule when both runs agree on "yes" or "no" (else "split"), and retain votes only for auditing.
 
+**Checked:** real, nothing stored is affected.
+
+Read: `adopted` comes from the answers' own `complex` field; the three-of-four rule is computed (l. 82) but only stored as by_rule. Checked labels.json (154 tasks) and the 308 cached answers: no answer's `complex` differs from the rule on its four dimensions, no dimension answer is anything but yes or no, and the adopted label equals the rule's in all 154 tasks (34 complex, 120 not).
+
 ### extract_from_passages omits passage/text content from its cache key and skips text_guard, serving stale runs onto new item IDs
 
 `scripts/extraction/extract.py:413` · data-safety · confidence 0.95
@@ -1043,6 +1149,10 @@ runs.append(canon_arm_ids(cached_call(cache, client, f"judge:{k}:{p['prompt_hash
 Unlike extract_paper (which invokes text_guard to stale the cache when a PDF's text changes), extract_from_passages never calls text_guard (leaving text_id as None) and keys its cache only by judge:{k}:{p['prompt_hash']} inside {passage_prompt_hash}_{model}. If a paper's PDF is replaced or passages.py is re-run under the same p['prompt_hash'] (e.g., with updated text or a different pass-1 model), extract_from_passages silently returns stale cached judge outputs from the old passages, and items_to_quotes at line 421 maps those old item IDs onto the new p['items'], attaching unrelated quotes and pages to stale extracted numbers.
 
 **Fix:** Include a content hash of items_text(p) (or user) in the cache key (for example, judge:{k}:{p['prompt_hash']}:{items_hash}) and call text_guard (or record the text hash) from load_text(rid).
+
+**Checked:** real, nothing stored is affected.
+
+Read, not run (a run needs a model call): the cache (fulltext_judge.Cache) returns an answer by its key alone, and the key is judge:{k}:{p['prompt_hash']}, the prompt's hash, not the items'; text_guard is not called. For the 8 stored legacy records each judge call in labeling/llm/<hash>_<model>/<rid>.jsonl is dated after the read_at of the passages file with the same hash, so none was answered from an earlier set of items. The path (--from-passages) last ran on 27 Oct 2026.
 
 ### corrections_for ignores partially reviewed papers with tasks_verified, dropping coder edits
 
@@ -1056,6 +1166,10 @@ final_record() (lines 224-266) is explicitly built to apply partial task-level c
 
 **Fix:** Include partially verified correction files in corrections_for() (e.g., prefer files with c.get('reviewed'), then fall back to files with c.get('tasks_verified'), respecting the primary coder priority in each tier).
 
+**Checked:** real, nothing stored is affected.
+
+With one constructed correction file (reviewed false, tasks_verified ['T1']) in a scratch folder corrections_for() returns None and final_record() falls back to the model's record; given the file itself, final_record() applies the coder's task T1. labeling/corrections/ is empty and all 38 papers of labeling/dataset/ (2 Nov 2026) have source 'model'.
+
 ### Tasks deleted by coders during full review are resurrected from the model record
 
 `scripts/extraction/merge.py:263` · bug · confidence 0.95
@@ -1067,6 +1181,10 @@ if tid not in done:
 In final_record(), when a paper is reviewed in full (corr.get('reviewed') is True) and the coder deletes a spurious or duplicate model task so it is absent from h['tasks'], done only contains the kept human task IDs. Lines 262-264 then unconditionally append every task from m_tasks whose tid is not in done, silently restoring the deleted model task and all of its arms and result rows into tasks.csv, arms.csv, results.csv, and dataset.json.
 
 **Fix:** Guard the fallback loop at lines 262-264 with `if not corr.get('reviewed'):` so unverified model tasks are preserved only for partial task-level reviews and never re-added after a full review.
+
+**Checked:** real, nothing stored is affected.
+
+final_record() with a full review (reviewed true) whose coder record holds task T1 only returns tasks T1 and T2: the closing loop appends the model's T2 again. The docstring's 'the model's other tasks stay' fits a partial review; in a full one it undoes a deletion. No correction file exists, so no task was restored.
 
 ### cells.csv falsely marks cells as coder-corrected due to unapplied transforms on mp and positional index matching
 
@@ -1080,6 +1198,10 @@ Two bugs inflate corrected counts and mispair model_value in cells.csv for revie
 
 **Fix:** Apply the same taxonomy mapping and peer_reviewed assignment to mp before diffing (or compare against pre-mapping values), match cells by stable identifiers (task_id, arm_id, estimate_id/ekey) rather than list position, and only allow corrected=1 on tasks/study fields actually reviewed by the coder.
 
+**Checked:** real, nothing stored is affected.
+
+The model's cells come from plain(mrec['record']) and the final ones from the record after apply_mapping and peer_reviewed, and the two are joined by list position. In the stored cells.csv all 38 peer_reviewed cells have a model value (empty) that differs from the final one, so each would count as corrected under a coder; today all 95,054 cells have source 'model' and corrected = 0.
+
 ### Model estimand statements leak into blind stages in the labels validation workflow
 
 `scripts/extraction/metalens.py:483` · bug · confidence 0.95
@@ -1092,9 +1214,13 @@ In split_items(), estimands are added with soft_note=False and note set to the m
 
 **Fix:** Prevent model_estimands items from merging with blind-stage items in seen (for example, key seen by (norm(text or '')[:120], 'model_estimands' in bears_on)), and check in blind_leak() that no evidence item bearing on a non-match field carries an estimand statement rather than only matching ' = ' across all notes.
 
+**Checked:** real, nothing stored is affected.
+
+add() (lines 448-455) merges a later item with the same first 120 normalised characters into the estimand item and keeps its note 'E#: statement'; with terse=True that note becomes the text shown. split_items(sp, LABELS_STAGES, terse=True) run in memory on the 122 stored records: 49 items in 32 papers would show an estimand statement on a design, define or label field (26 on identification_strategy; e.g. 0d428ee367ef 'E10: In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed...'), blind_leak() flags none of them, and 22 statements in 4 papers contain ' = ' and would stop an import that leaks nothing. No labels import exists: there is no labeling/metalens/import_labels/ (nor in git history); the labels workflow was replaced on 18-19 Nov by the judgment/check/routed presets and the v4 templates. metalens.py itself is in use (--assisted-split).
+
 ### Krippendorff's alpha depends on arbitrary canonical A/B orientation
 
-`scripts/extraction/pairwise_round.py:225` · methods · confidence 0.95
+`scripts/extraction/pairwise_round.py:232` · methods · confidence 0.95
 
 ```
 de = sum(tot[x] * tot[y] for x, y in combinations(sorted(tot), 2)) / (n - 1)
@@ -1104,9 +1230,13 @@ collect() maps coder answers onto the arbitrarily oriented canonical labels 'a',
 
 **Fix:** Symmetrize the marginal counts for 'a' and 'b' (n_ab = (tot['a'] + tot['b']) / 2, so expected disagreement is invariant to arbitrary canonical A/B relabeling) and consider ordinal/interval distance on the ordered scale ('a' = +1, 'same' = 0, 'b' = -1) alongside nominal agreement.
 
+**Checked:** real, nothing stored is affected. **Status:** fixed 30 Nov 2026.
+
+Called alpha_nominal on constructed units: 20 pairs, two coders, 19 agreements gives alpha 0.00 when every pair's more complex card sits in slot a and 0.90 when the slots are balanced, for the same judgments; the slot is the order of a random draw (draw_pairs). Over random slot assignments the same case gives 0.88 to 0.90 (5th to 95th percentile), so the distortion is small unless the draw is lopsided. Stored: round0/ has no exports/ folder; --collect has never had data.
+
 ### Export collector fails to verify card pair identity and overwrites duplicate coders
 
-`scripts/extraction/pairwise_round.py:245` · data-safety · confidence 0.95
+`scripts/extraction/pairwise_round.py:257` · data-safety · confidence 0.95
 
 ```
 swapped = j.get(
@@ -1116,9 +1246,13 @@ Line 245 (swapped = j.get("a") == canon[pid]["b"]) checks only whether exported 
 
 **Fix:** Validate that (j.get("a"), j.get("b")) is either (canon[pid]["a"], canon[pid]["b"]) or (canon[pid]["b"], canon[pid]["a"]) and raise an error or skip with a warning otherwise; include a hash of pairs.json or the seed in round_id/KEY; and error or merge by exported_at when duplicate coder files exist in exports/.
 
+**Checked:** real, nothing stored is affected. **Status:** fixed 30 Nov 2026.
+
+Read: `swapped` only tests j['a'] == canon['b']; an export whose cards are neither order of the canonical pair is scored as unswapped, by[coder] = ans overwrites a second file of the same coder, and the browser key pairwise:<round_id>:<coder> (l. 121) has neither seed nor pairs. Stored: no exports exist; round 0 was rebuilt on 25 Nov with the same 20 pairs as on 24 Nov (identical hash of pairs in both commits), so answers kept in a browser from the first build still fit.
+
 ### continuation_rows includes unlabelled SE rows, letting SE-as-effect errors bypass source_cell_mismatch
 
-`scripts/extraction/pass_checks.py:159` · bug · confidence 0.95
+`scripts/extraction/pass_checks.py:178` · bug · confidence 0.95
 
 ```
 cands = continuation_rows(rows, out["row_i"])
@@ -1129,6 +1263,10 @@ cands = continuation_rows(rows, out["row_i"])
 In regression tables where the standard-error row below a coefficient row has an empty first cell (e.g., row 0 = ["Treatment", "0.25**", "0.30***"], row 1 = ["", "(0.08)", "(0.09)"]), continuation_rows() returns [0, 1] because row 1 has an empty first cell and non-empty later cells. If an extraction mistakenly places the SE (0.08) in effect_value instead of the coefficient (0.25), resolve_source() matches row 1 via hit, reassigns out["row_i"] to the SE row, and sets out["cell"] = "(0.08)". Because check_sources() ignores source_row_continuation (line 189) and finds 0.08 inside "(0.08)" (line 202), the fail-level source_cell_mismatch check is completely bypassed, and exhibit_coverage records the hit on the SE row while flagging row 0 as unreferenced.
 
 **Fix:** Exclude spread/SE sub-rows (rows whose non-empty cells in r[1:] are all parenthesized or bracketed) from continuation_rows() (or from cands in resolve_source()), and extend sib in check_sources() (line 196) to also recognize an unlabelled parenthesized/bracketed SE row immediately below row.
+
+**Checked:** real, nothing stored is affected.
+
+check_sources() on a constructed table (row 'Treatment' 0.25**, an unlabelled row (0.08) under it) with effect_value 0.08 raises nothing: the source resolves to the SE row; with 0.99 it raises source_cell_mismatch. Over the pass files of the 122 papers (6,593 estimates) 108 resolve through a continuation row, 33 of them onto a parenthesised cell, all in 381181c99ffb, where the parentheses print negative numbers ('(- 0.43)') and the SE is another value: no stored estimate carries its SE as its effect.
 
 ### ppi_mean applies disjoint-sample variance and lambda formulas to overlapping f_all and f_lab
 
@@ -1144,6 +1282,10 @@ estimate() and _selftest pass f_all containing all N papers (including the n lab
 
 **Fix:** Decide explicitly between finite-population and superpopulation inference: for finite-population corpus estimates, use lam = clip(cov / sf, 0, 1) and var = (1 - n / N) * _var(y_lab - lam * f_lab) / n; for superpopulation PPI++, pass the disjoint unlabelled array f_unl of size N_unl = N - n into ppi_mean and use N_unl in both lam and var.
 
+**Checked:** real, nothing stored is affected.
+
+estimate() and the selftest pass all N papers, the n labelled ones included, as f_all, while var = lam^2*s2(f)/N + s2(y - lam*f)/n is the formula for disjoint sets. 4,000 simulated draws through ppi_mean (model accuracy 0.9): for the corpus mean, the selftest's target, the SE is 1.14x the true SD of the error at n = 20 of N = 114, 1.39x at 40, 2.14x at 80 and stays positive at n = N (coverage 0.98 to 1.00); for a superpopulation mean it is 0.92x to 0.83x (coverage 0.93 falling to 0.89). At N = 600, n = 40 both are within 5%. labeling/ppi_estimates.json (2 Nov) was computed with 0 labelled papers: all 73 estimates are the model-only value with badge ai_only, so this code path never ran on stored data; PPI was dropped on 18 Nov and nothing imports ppi.py.
+
 ### MIN_LABELLED guard checks corpus-wide labelled papers instead of labelled papers in the cell
 
 `scripts/extraction/ppi.py:245` · bug · confidence 0.95
@@ -1158,6 +1300,10 @@ n_lab_u counts all labelled papers in stratum U (len(lab)) regardless of whether
 
 **Fix:** For conditional mean (ratio) specs, count labelled papers in U with yv_lab > 0 (or non-zero support in the cell) and use that cell-level count for the MIN_LABELLED threshold and bootstrap eligibility.
 
+**Checked:** real, nothing stored is affected.
+
+n_lab_u adds len(lab), every labelled paper of U (lines 188, 203), whatever the condition of the cell. Constructed through estimate(): 9 labelled papers of which one has rows of the category -> badge 'classical', theta 0.900, se 0.0000, interval [0.9, 0.9]; 8 labelled papers, none with the category -> badge 'classical', theta NaN; the docstring promises the model value with ai_only in both. labeling/ppi_estimates.json (2 Nov) was computed with 0 labelled papers: all 73 estimates are the model-only value with badge ai_only, so this code path never ran on stored data; PPI was dropped on 18 Nov and nothing imports ppi.py.
+
 ### validation_record silently drops all coder data from release exports
 
 `scripts/extraction/pull.py:272` · bug · confidence 0.95
@@ -1170,21 +1316,13 @@ pull.py supports both dataset exports (paper['paper_metadata'] and paper['record
 
 **Fix:** Detect the export shape in validation_record (as human_record does, or pass kind): for release exports read pm from (paper.get('result') or {}).get('paper_metadata') or {} and any review fields from paper.get('result').
 
-### apply_to_split drops new proposed terms from wrapped cells and keeps stale ones
+**Checked:** real, nothing stored is affected.
 
-`scripts/extraction/relabel.py:67` · bug · confidence 0.95
-
-```
-node[field] = {**cur, "value": c["value"], "source": "relabel"} if isinstance(cur, dict) and "value" in cur else c["value"]
-```
-
-In split/model records, wrapped cells store their proposed term inside the cell dict (cell['proposed']), which is where pull.plain() (pull.py lines 58-59) and taxonomy.mapped(field, cell) read it. When apply_to_split relabels a wrapped cell from a canonical code to 'other', line 67 never sets 'proposed' on node[field] and line 71 instead writes to node['_proposed'][field], which pull.plain() ignores and overwrites; the proposed term is lost. Conversely, when relabeling from 'other' to a canonical code, {**cur, ...} retains the stale 'proposed' key inside node[field]. Also, if old and c['value'] are both 'other' with a changed proposed term, line 65 skips the update.
-
-**Fix:** For wrapped cells, update or remove 'proposed' inside node[field] directly (set 'proposed': c['proposed'] when c['value'] == 'other' and c.get('proposed'), otherwise pop 'proposed'), remove stale node['_proposed'][field] when c['value'] != 'other', and compare proposed terms alongside values before skipping on line 65.
+validation_record reads paper['paper_metadata'] and paper['records'] only, while main() sends both export shapes to it (lines 336, 346-347). Called in memory on a paper of exports/trial_backup_2026-11-18b/judgment_coder1.json with four answers set: the dataset shape returns scale 'micro', one j_tasks row, status 'verified', full_review 'yes'; the same content in the release shape (result.paper_metadata) returns None for all four. All 33 export files on disk are dataset exports and none lies at the top level of labeling/metalens/exports/, the only place pull.py reads.
 
 ### Order-dependent ref_done lets non-main or empty estimates shadow the main reference statistics
 
-`scripts/extraction/split.py:920` · bug · confidence 0.95
+`scripts/extraction/split.py:949` · bug · confidence 0.95
 
 ```
 if key not in ref_done and (role == "main" or has_ref):
@@ -1196,7 +1334,7 @@ assemble iterates em['estimates'] in raw model output order and emits only the f
 
 ### Reversing a percent-change effect of removal uses negation instead of -100*ev/(100+ev)
 
-`scripts/extraction/split.py:969` · methods · confidence 0.95
+`scripts/extraction/split.py:998` · methods · confidence 0.95
 
 ```
 ev = -ev if ev is not None else None
@@ -1208,7 +1346,7 @@ When reversed_sign is True (a removal/ban study reporting the effect of losing t
 
 ### In-place mutation in merge_estimates produces duplicate estimate_ids on completion pass
 
-`scripts/extraction/split.py:1282` · bug · confidence 0.95
+`scripts/extraction/split.py:1311` · bug · confidence 0.95
 
 ```
 seen_id[eid] += 1; e["estimate_id"] = f"{eid}.{seen_id[eid]}"
@@ -1230,6 +1368,10 @@ annotate() writes study-level _runs onto the top-level record dict (rec["_runs"]
 
 **Fix:** Use the exact same study container (either rec or rec["study"]) in both annotate() and annotate_majority() matching record.json's schema, and strip any stale _runs from the unused location.
 
+**Checked:** real, nothing stored is affected.
+
+annotate() writes the study's _runs on the record itself (rec['_runs']); annotate_majority() and every reader (metalens.unstable_cells and _conf, merge.runs_cols) use rec['study']['_runs']. All 122 stored records have two extra runs, so the majority step wrote study._runs where it is read; each also keeps the unread two-run rec['_runs'] (its alt fields differ from study._runs in 39 records). A paper with a single extra run would show its readers no study-level disagreement.
+
 ### majority() drops runs that omitted an optional field, turning 2-vs-1 majorities into false unsettled cells
 
 `scripts/extraction/stability.py:404` · bug · confidence 0.95
@@ -1241,6 +1383,10 @@ votes = [(name, d["raw"]["study"][f]) for name, d in per_run if f in d["raw"]["s
 compare_design() only inserts field f into out["raw"]["study"] (line 245), tasks (line 253), and arms (line 260) when f is present in either the primary or that run. For an optional field (e.g., focus_topic_secondary) absent in both primary and r2 but present in r3, f is omitted from r2's raw dict. majority() then filters `if f in d["raw"]["study"]` (and similarly on lines 410 and 416), dropping r2's None vote. decide() then sees only 2 readings (None vs value) instead of 3 (None, None, value) and marks the cell "unsettled" instead of "settled" on None.
 
 **Fix:** Collect `(name, d["raw"]["study"].get(f))` for every run in per_run (and for tasks/arms, every run where the task/arm was matched in d["raw"]["tasks"] / d["raw"]["arms"]), without filtering out runs where f is absent.
+
+**Checked:** real, nothing stored is affected.
+
+majority() with a field absent from the primary and from r2 and present in r3 returns 'unsettled' on two readings, where three (none, none, value) would settle on none. In the stored pass files no run that matched a unit lacks a field (0 of 9,192 cells: every design.json carries every field); the 552 cells with two readings are tasks or arms a run did not have.
 
 ### Re-running stability.py does not restore primary design values, leaving stale overruled cells in record.json
 
@@ -1254,6 +1400,10 @@ When annotate_majority() adopts a non-primary value, set_cell() overwrites the f
 
 **Fix:** Reset design cells in record.json from P["design"] (clearing settled_by) before applying majority overrides, and include runs_settled, runs_unsettled, and runs_wording in the issue-stripping list in annotate() on line 294.
 
+**Checked:** real, nothing stored is affected.
+
+annotate_majority() applied twice in memory (first r2 and r3 say 'field', then r3 says 'lab'): the record keeps value 'field' with settled_by r2 while the new issue reads "'lab' by 2 of 3 readings". Of the 246 stored design cells with settled_by (task_label apart) 233 equal what the majority recomputed from the pass files adopts today and the other 13 are ai_role cells rewritten afterwards by relabel.py: none is stale.
+
 ### MODEL_NAME regex strips hyphenated quantities before number verification
 
 `scripts/extraction/study_summary.py:159` · bug · confidence 0.95
@@ -1266,6 +1416,10 @@ Before extracting numbers from each summary sentence on line 180, MODEL_NAME.sub
 
 **Fix:** Restrict MODEL_NAME to known AI model prefixes (such as GPT, Claude, Gemini, Llama, Mistral, Qwen, DeepSeek, PaLM, Gemma, Phi, Command, DALL-E) rather than matching any [A-Za-z]+ followed by a hyphen and digit.
 
+**Checked:** real, nothing stored is affected.
+
+Called the pieces on the lead's examples: MODEL_NAME removes 'to-7' from 'a 1-to-7 scale', 'top-10%' and 'week-4', so those numbers are never looked up. Over the 114 stored summaries (112 ok, 2 check) the pattern removed 27 tokens of 8 kinds, all model names (GPT-4, GPT-4o, GPT-4.1, GPT-5, GPT-2, ChatGPT-4, ChatGPT-4o); no quantity was removed. Rerunning check() on the stored sentences reproduces every stored status.
+
 ### Summary verification skips years so hallucinated study years pass as ok
 
 `scripts/extraction/study_summary.py:180` · bug · confidence 0.95
@@ -1277,6 +1431,10 @@ for tok, v, d in numbers_in(MODEL_NAME.sub("", s.get("text") or "")):
 Lines 170 and 178 explicitly pass years=True to claims.numbers_in() when indexing numbers from the record brief (which includes period_start_year and period_end_year, line 42) and estimate context. Line 180 omits years=True, using the default years=False. As a result, any year stated in a generated summary sentence (for example, a hallucinated '2022' when the study ran in '2024', or an uncomma'd 4-digit count in the year range) is ignored by check(), receives status 'ok', and can be published on the study page.
 
 **Fix:** Pass years=True to numbers_in() on line 180: numbers_in(MODEL_NAME.sub("", s.get("text") or ""), years=True).
+
+**Checked:** real, nothing stored is affected.
+
+Read and ran: the record text and the cited estimates are indexed with years=True (l. 170, 178) but the sentence is parsed with the default, so an integer from 1950 to 2049 in a sentence ('2022', '2000 workers', '2,000') is skipped. Over the 114 stored summaries, 1,177 numbers were checked and none was skipped as a year: no stored sentence states such a number.
 
 ### res lookup dictionary overwrites earlier rows sharing (record_id, task_id, arm, measure)
 
@@ -1292,6 +1450,10 @@ A paper routinely has multiple rows in results.csv for the same (record_id, task
 
 **Fix:** Index results by subgroup and horizon in addition to (record_id, task_id, arm, measure), and resolve bare task/arm/measure references to the full-sample/main row rather than letting later subgroup rows overwrite it.
 
+**Checked:** real, a stored result is affected (1 statement, listed without its g in 5 of the 15 drafts under labeling/synthesis/ (ai_role__open_ended_assistance, complexity__complex, design_type__randomized_between, finding_type__productivity_quality, outcome_class__performance; 23 Oct 2026) and sent to the model without it. Drafts of the October pilot, superseded by scripts/analysis/section_summary.py; nothing on the live site reads them.). **Status:** not fixed: retired script.
+
+Ran attach() in memory over the dataset the stored drafts were built from (commit d7408324, 23 Oct 2026, read with git show: 27 statements, 66 result rows, 4 papers): 8 of 54 (record, task, arm, measure) keys have several rows and 2 matched statements sit on such a key. 43d60f4bf29e:7 ('T2/T2/Subjective coherence quality') took the last row (subgroup 'correct response', no g) instead of the full-sample main row (g = 0.757). On today's dataset 437 of 1,168 keys have several rows.
+
 ### attach() fails to match result_refs with subgroup/horizon brackets or slashes in measure names
 
 `scripts/extraction/synthesize.py:70` · bug · confidence 0.95
@@ -1305,6 +1467,10 @@ ref = (s.get("result_ref") or "").split("/")
 summarize.py formats result_ref strings as tid/arm/measure with optional [subgroup] and [horizon] suffixes (e.g. T1/A1/time [novices]) and resolves them case-insensitively with whitespace normalization. In synthesize.py, splitting on "/" without a maxsplit and checking len(ref) == 3 rejects every measure containing a slash (e.g. words/min, tasks/hour), and line 73 looks up ref[2].strip().lower() without stripping [subgroup]/[horizon] suffixes or normalizing task_id/arm case. Whenever row fails to match, line 74 also sets t = None, dropping the statement's task_label, finding_type, ai_role, design_type, outcome_class, complexity, and g so it is silently omitted from every synthesis group except sample_expertise.
 
 **Fix:** Normalize whitespace and case, split with split("/", 2) so slashes inside measure names are preserved, parse optional [subgroup] and [horizon] suffixes from the measure segment (or use result_ref_resolved indices if stored in statements.csv), and match against results.csv consistently with summarize.py.
+
+**Checked:** real, a stored result is affected (14 of 27 statements are in no draft but the sample_expertise ones (e.g. 8e1009b68ca0:4 only in sample_expertise__not_applicable.md; all 7 statements of 7c28763e769d only in sample_expertise__expert.md), which is why those three drafts hold 27 statements and all the others together 10. October pilot drafts, superseded.). **Status:** not fixed: retired script.
+
+Same run of attach() on the 23 Oct dataset: of 24 statements with a result_ref only 10 find their row. The 14 others carry a [subgroup] or [horizon] bracket (10) or trailing text such as ' vs C: -40% (main)' (4); all 14 match a row once that is stripped. No slash inside a measure name occurs there (one does today, 'Calls/Hr'). On today's dataset 29 of 36 references fail.
 
 ### Synthesis cache key omits Hedges' g, title, year, PROMPT, and model
 
@@ -1320,17 +1486,9 @@ group_text(items) sends each statement's Hedges' g, title, and year to the model
 
 **Fix:** Include PROMPT, a.model, and the full prompt payload (e.g. group_text(sorted(items, key=lambda s: s["id"]))) in the SHA-256 cache key.
 
-### key_of() includes task_label for non-single_task entries
+**Checked:** real, nothing stored is affected.
 
-`scripts/extraction/task_label.py:114` · bug · confidence 0.95
-
-```
-return (a.get("entry_type"), (a.get("task_label") or "").strip() or None)
-```
-
-Despite its docstring ('the kind of entry and, for a single task, the label') and the prompt rule ('only a single task gets a label'), key_of() always includes task_label regardless of entry_type. If two runs agree on entry_type='bundle' (or 'general_work'/non-work) but one emits a stray task_label, label_paper() treats them as disagreeing and runs a third pass (or leaves the entry unsettled); if two runs both emit the same stray task_label on a bundle, adopted is set to that label and annotate() writes it into record.json as t['task_label'].
-
-**Fix:** Normalize entry_type first and mask task_label to None whenever entry_type != 'single_task': et = (a.get('entry_type') or '').strip() or None; return (et, ((a.get('task_label') or '').strip() or None) if et == 'single_task' else None).
+Read: the key hashes (id, statement) pairs only; g, title, year, PROMPT and the model are in the request and not in the key (the docstring, l. 14, promises only 'a group whose statements have not changed'). Stored: the last 15 records of labeling/synthesis/.cache.jsonl are the 15 drafts on disk and each draft's paragraph is that run's own answer (14 ok, 1 rejected), so no stored paragraph was served from an older call.
 
 ### Cache key omits card content and permanently caches degraded cards when design.json cannot be read
 
@@ -1344,6 +1502,10 @@ The cache key includes only task_id and run index, while phash() hashes only the
 
 **Fix:** Include a short hash of the rendered card text in the cache key (e.g., f'task:{tid}:card={card_hash}:run={r}'), and do not silently swallow unexpected read/parse errors on design.json when a design file exists.
 
+**Checked:** real, nothing stored is affected.
+
+Read: the key is task:<tid>:run=<r>; the folder hash covers prompt, schema and CARD_VERSION, not the card's content, and cards() swallows a failed read of design.json. Stored: all 122 estimands.json and design.json were last written 18 to 20 Nov, before the first label batch was submitted (27 Nov 00:39); every design.json exists and parses; task ids of estimands.json equal those of task_labels.json in all 122 papers. The card text itself is not stored in the cache, so this rests on the file times.
+
 ### annotate() leaves stale settled task_label and entry_type when a task becomes unsettled
 
 `scripts/extraction/task_label.py:194` · bug · confidence 0.95
@@ -1355,6 +1517,10 @@ t["task_label_runs"] = {"found": 1, "of": len(runs), "alt": {"task_label": [[k, 
 In the unsettled branch (lines 193-195), annotate() updates task_label_runs and adds a task_label_unsettled warning, but never clears or resets t['entry_type'], t['task_label'], or t['task_label_components']. When re-annotating a record whose task was settled in a prior run and is now unsettled, the old settled entry_type (still carrying settled_by='two runs'), task_label (source='task card'), and components remain in record.json and are read by downstream analyses and the dashboard as settled values.
 
 **Fix:** In the else branch, set t['entry_type'] = {'value': None, 'source': 'task card', 'settled_by': 'unsettled'}, set t['task_label_components'] = [], and clear t['task_label']'s value to None (with source='task card', proposed=None) while keeping pass d's original value in t['task_label_d'].
+
+**Checked:** real, nothing stored is affected.
+
+Read: the unsettled branch (l. 193-195) writes task_label_runs and the issue but leaves entry_type, task_label and task_label_components as they were. Stored: no entry is unsettled (237 entries: 230 by two runs, 7 by a third run), every record.json was annotated once (27 Nov 02:41-02:42), and its entry_type, task_label and components equal task_labels.json in all 237 tasks, as do the 211 entries of the release's task_types.json.
 
 ### pilot_fields emits duplicate exhibit_id values when two exhibits share an id
 
@@ -1368,9 +1534,13 @@ cited_by_table explicitly keys by id(x) because papers can have two exhibits sha
 
 **Fix:** Pre-scan exhibits for duplicate x.get('id') values and assign a disambiguated exhibit_id (such as appending ' (p. <page>)' or a sequential suffix) consistently to both ex_rows and cell_rows when an id appears more than once.
 
+**Checked:** real, a stored result is affected (labeling/metalens/import_pilot/1942be59817d.json: 12 main estimates (E1-E3 and E7-E15 _main) sit under Table 1/2/3 of pp. 34-36 (descriptive statistics, ANOVA) although they cite the regression tables of pp. 37-39, which show n_cited 0 and so cannot be drawn for the extraction check; 9505d2b709f9.json: 1 cell (est_29_3, 5.9%) under Figure 8 of p. 15 instead of Figure 8 of p. 17. In all 13 cells and 8 exhibit rows with a wrong n_cited in 2 files (local, gitignored). From the same resolution, labeling/split/1942be59817d/record.json holds 36 false source warnings on those 12 estimates (3 of their 4-5 triage points; below the routing threshold of 6 either way). The dashboard release drops these fields (scripts/dashboard/build.py REVIEW_ONLY).). **Status:** fixed 30 Nov 2026.
+
+4 of the 115 stored pilot imports carry repeated exhibit ids (12 ids in 1942be59817d, 221ab826bf01, 6d27b84170f5, 9505d2b709f9: a 'Table 1' in the text and another in the appendix). The cells are merged before pilot_fields sees them: pass_checks.exhibit_of (lines 73-78) returns the first exhibit with the id, so cited_by_table puts every estimate on the first twin and the second gets n_cited 0. Checked against the transcriptions in exhibits.json: 0.417*** stands in Table 1 of p. 37, not in Table 1 of p. 34.
+
 ### norm() maps empty lists to empty tuple instead of None and skips case/whitespace normalization
 
-`scripts/extraction/validation_report.py:47` · bug · confidence 0.95
+`scripts/extraction/validation_report.py:56` · bug · confidence 0.95
 
 ```
 return tuple(sorted(str(x) for x in v))
@@ -1380,21 +1550,13 @@ When a multi-select design field (such as focus_topic_secondary or data_source) 
 
 **Fix:** Normalize list/tuple elements with strip().lower(), drop empty/None items, and return None when the result is empty: items = sorted(str(x).strip().lower() for x in v if x not in (None, "")); return tuple(items) if items else None.
 
-### Arms and outcomes collide across tasks when keyed only by first line
+**Checked:** real, nothing stored is affected. **Status:** fixed 30 Nov 2026.
 
-`scripts/extraction/validation_report.py:117` · bug · confidence 0.95
-
-```
-by_arm = {mask(VP.arm_head(x)): x for x in es.get("arms") or []}
-```
-
-Lines 117-118 key by_arm and by_out solely by the first line (arm label or outcome measure+unit) without the task, and line 169 keys coder-coder dicts ra and rb the same way. For any paper with multiple tasks that share arm labels (e.g., "Control (reference arm)", "ChatGPT") or outcome names (e.g., "Time (minutes)"), earlier tasks' entries are silently overwritten by the last task's entry: coder-model agreement compares earlier tasks' rows against the last task's model arm/outcome, and coder-coder agreement drops all earlier tasks' rows. (Similarly, if arm_id is scoped per task, line 121 also collides across tasks.)
-
-**Fix:** Key model lookup tables and coder-coder maps by the full masked text cell (which includes the task line for multi-task papers, matching lines 148-151) or by row position against the import table m.get(name), and key record arms by (task_id, arm_id) rather than arm_id alone.
+norm([]) returns () and norm(None) None (called directly). Through judgment(): focus_topic_secondary empty on both sides is counted as an agreement (1/1) when the coder's blank is stored as [] and not counted when stored as null; the record holds [] there in 73 of 122 papers. The lead's other branch (() against a record's None) cannot occur today: data_source, focus_topic_secondary and focus_dimension are never None in a record; and a free term in a multi field is turned into 'other' by pull.human_node before the report sees it, so the case/whitespace point has no bite. labeling/corrections/ is empty, the stored report reads '0 coder passes' and the six trial exports of 18 Nov hold no coder answer, so no rate exists to be wrong.
 
 ### j_arms silently drops allow_other disagreements and misroutes cross-side arm verdicts
 
-`scripts/extraction/validation_report.py:132` · bug · confidence 0.95
+`scripts/extraction/validation_report.py:161` · bug · confidence 0.95
 
 ```
 side, code = VP.arm_side(r.get("category"))
@@ -1404,17 +1566,9 @@ j_arms.category has allow_other=True (validation_presets.py line 159), so a code
 
 **Fix:** Skip only when norm(r.get("category")) is None; branch on VP.is_reference_row(r) (or bool(x.get("is_reference"))) rather than side, tallying hit = (side == "ref" and norm(code) == norm(a.get("control_type"))) for reference arms and hit = (side == "ai" and norm(code) == norm(a.get("ai_role"))) for treatment arms.
 
-### Unit recall counts coder-rejected false-positive model rows as true positives
+**Checked:** real, nothing stored is affected. **Status:** fixed 30 Nov 2026.
 
-`scripts/extraction/validation_report.py:154` · methods · confidence 0.95
-
-```
-t.add(("unit recall (model rows ÷ model + added)", name), True, len(kept)); t.add(("unit recall (model rows ÷ model + added)", name), False, len(added))
-```
-
-In judgment(), kept contains every model row still present in the table regardless of verdict, including rows the coder rejected as not_an_arm, not_an_outcome, duplicate, not_in_paper, wrong, or split_or_merge. Counting len(kept) as hits computes (TP + FP) / (TP + FP + FN) instead of TP / (TP + FN), so every hallucinated unit inflates reported recall (e.g., 4 bogus plus 1 real subgroup with 1 missed gives 5/6 = 0.83 instead of 1/2 = 0.50). The same issue occurs in check() at line 188 where cells with value_ok or mapping_ok == "no" count toward recall, and in check() line 182 where an added row with a non-empty estimate_id is silently dropped from both kept and added. Also, in judgment(), editing a model row's text misclassifies it as added.
-
-**Fix:** In judgment(), count only confirmed model rows (r.get("verdict") in OK) as recall hits: tp = sum(1 for r in kept if r.get("verdict") in OK), and tally True for tp and False for len(added). In check(), define added as rows with estimate_id not in model_ids and count only cells with confirmed mapping/value as recall hits.
+arm_side() returns (None, term) for a typed term and lines 133-136 tally only side 'ref' or 'ai', under the metric of the option the coder chose, not of the arm. Constructed on 0281d68636ec: three reference arms answered with a free term are not counted at all; the treatment arm answered with a reference-arm option gives 0/1 under 'arm control_type (reference arm)'; reference arms given a treatment option give 0/3 under 'arm ai_role (treatment arm)'. Tasks and outcomes count a free term as a disagreement. In 37 of 709 arm rows (7 of 89 in round 1) the model's own code is other or none, which the enum does not offer. labeling/corrections/ is empty, the stored report reads '0 coder passes' and the six trial exports of 18 Nov hold no coder answer, so no rate exists to be wrong.
 
 ### write_reference does not enforce stop-at-first-false after adjudication, leaking overruled coder cells into labels_reference.csv
 
@@ -1428,6 +1582,10 @@ When Coder A stops early at a false criterion (e.g. c1=false, leaving c2..c4 bla
 
 **Fix:** Import common.apply_stop_rule and apply it to each constructed reference row over row_tiers(row) before writing labels_reference.csv so any criteria after an agreed false are blanked; additionally, when an earlier false is overturned to true or unclear, flag downstream single-coded criteria for adjudication rather than silently copying one coder's answers.
 
+**Checked:** real, nothing stored is affected.
+
+write_reference() fills a cell with either coder's value and never applies the stop rule, so an agreed false can stand beside the other coder's later answers. The stored labels_reference.csv did not come from it: it was written by adjudicate_ui.py --collect, which applies the rule (line 302), and 0 of its 354 rows hold a false next to a non-false cell of the same tier. adjudicate.py's inputs (labels_A.csv, labels_B.csv, labels_disagreements.csv) are no longer in the tree.
+
 ### Stop-order disagreements prefill a single coder's 'false' and auto-resolve without adjudication
 
 `scripts/screening/adjudicate_ui.py:145` · bug · confidence 0.95
@@ -1439,6 +1597,10 @@ function prefill(r){const f={};if(r.coders.length<2)return f;for(const c of crit
 Because prefill(r) fills any criterion assessed by only one coder, whenever Coder A stops at an earlier criterion (e.g., c1='false', blanking c2) and Coder B stops at a later criterion (c1='true' or 'unclear', c2='false'), prefill(r) leaves c1 unset and prefills c2='false'. verdict(fin, tier) (line 148) sees c2==='false' and immediately returns 'exclude', so resolved(r, st) is true before any adjudicator touches the record. These contested 'reason' records are skipped by 'unresolved only' and nextUnresolved(), exported with resolved: 1, and written by --collect into labels_reference.csv using the later-stopping coder's criterion. Even if an adjudicator clicks 'false' on c1, c2 remains prefilled 'false' (not dimmed as moot on line 179) and both are exported as 'false'.
 
 **Fix:** Do not prefill single-coder values (especially 'false') in a tier that has a criterion disagreement between coders, or require every contested criterion in a tier to be explicitly decided (or mooted by an explicit st.final 'false') before tierDone/resolved returns true.
+
+**Checked:** real, a stored result is affected (No decision: both coders exclude all 34 records. The per-criterion rows of screening/abstract/T1/tables/t1_initial.tex (kept on file, not the manuscript's table) count these cells: without them 'AI as the treatment' has n 80 instead of 104 and agreement 0.72 instead of 0.69 (kappa 0.54 instead of 0.49), per person 0.85 instead of 0.80, design 0.88 instead of 0.84, work outcome 0.87 unchanged. Whether any of the 44 cells is wrong takes the adjudicators.). **Status:** open: for the adjudicators (34 records, no decision changes).
+
+The page does prefill a criterion that only one coder holds and counts the tier as settled (run on constructed records), but not as the lead describes: the labels it is given are the rule-applied ones (labels_long.csv, line 221), in which a coder's true or unclear beside their own false is already blanked, so the other coder's false is prefilled and the record lands in the 'agreed' queue. In the stored reference 44 T1 false cells in 34 records (35 cells in agreed, 8 in flagged, 1 in recorded records; never saved by the adjudicators, not corrected later) rest on one coder's false where the other coder's raw answer was true or unclear, e.g. 057724b12f35: coder2 u,f,-,- and coder3 f,-,f,- give the reference f,f,f,-. The page states the rule ('only one coder assessed the criterion and the other stopped earlier', line 133), so this can be read as intended; in these cells the other coder had not stopped earlier. A borderline call.
 
 ### Unrecognised reviewer_include entries are silently treated as exclusions
 
@@ -1452,6 +1614,10 @@ Line 48 sets reviewed=True for any non-empty reviewer_include string, and line 5
 
 **Fix:** Define an explicit NO set (e.g., ('n', 'no', '0', 'false', 'exclude', 'f')) and raise a ValueError when a non-empty reviewer_include value is in neither YES nor NO (or treat 'unclear'/'maybe' as unreviewed).
 
+**Checked:** real, nothing stored is affected.
+
+In the constructed run of apply_n_rule.main() (output in the scratch directory) a reviewer_include of 'unclear' excluded the paper from every tier and left it out of unresolved.csv. apply_n_rule.py belongs to the earlier one-run protocol: its inputs (fulltext_decisions.jsonl, review_queue.csv) and its outputs (final/summary.json, T1_includes_*.csv) exist nowhere in the working tree or in the git history, and the flow figure is built by scripts/search/paper_tables.flow_counts from other files.
+
 ### Decisions written to the review file are ignored on re-run and noted or 'other' rows are mishandled
 
 `scripts/screening/batch_reference.py:107` · data-safety · confidence 0.95
@@ -1463,6 +1629,10 @@ choice = (d.get("decision") or "").strip()
 Although the docstring specifies reading 'decision' from the review file and lines 143 and 151-152 overwrite the review CSV in place with decision, decision_cells, and decision_note, line 107 reads choice solely from the decisions CSV (d.get('decision')) and ignores r.get('decision'), while line 108 does read r.get('decision_note') and line 115 reads r.get('decision_cells'). As a result: (1) re-running without the decisions CSV or editing decision directly in the review CSV silently discards every adjudicated coderN choice without a note, replacing it with the suggestion or rule-1 merge and overwriting r['decision'] with 'accept (silence)'; (2) any previously accepted or coder-chosen row that had a note written into r['decision_note'] is coerced to choice = 'other' on a subsequent run without d; (3) if a reviewer typed a note in the UI without selecting a radio button (d['decision'] == '', d['note'] != ''), line 108 forces choice = 'other', fails len(cells) != 4, and drops the record from the reference output; and (4) a genuine choice == 'other' awaiting decision_cells hits continue on line 118 before line 143, so its decision and note are never saved to the review CSV.
 
 **Fix:** Read choice from d.get('decision') falling back to r.get('decision') (treating recorded silence markers as empty), do not coerce an empty choice with a note into 'other', persist r['decision'] and r['decision_note'] even when an 'other' row still needs decision_cells, and reject unknown choice values instead of falling through to elif r:.
+
+**Checked:** real, nothing stored is affected.
+
+Replayed main() in memory on the archived T3 batch-2 files (git ab1e5c7a~1): with the decisions CSV it reproduces the stored labels_reference_batch2.csv cell for cell (100 rows). The choice is read from the decisions CSV alone: without that file 2 records change cells (a036c7e2831a tttt to ttut, 1061a078f17a --f- to tftt), no verdict changes and no record drops. A note without a choice is treated as 'other' on purpose (line 108; rule 1 of the docstring): the 4 such rows and the one 'other' all had decision_cells written by hand and are in the reference.
 
 ### Incomplete or malformed cell strings are silently written into the reference labels CSV
 
@@ -1476,6 +1646,10 @@ After resolving cells, the script only filters out strings containing '?'. It ne
 
 **Fix:** Validate resolved cells before writing: require len(cells) == len(crits), set(cells) <= set('tfu-'), and verdict(cells) in ('include', 'exclude'); otherwise append rid to incomplete and continue. On line 120, replace '"f" not in merged and "?" not in merged' with 'verdict(merged) == "include"'.
 
+**Checked:** real, nothing stored is affected.
+
+Only '?' is rejected at line 129: a string with '-' and no 'f' (verdict 'incomplete'), or with any other character, would be written with blank cells and counted nowhere. In the replay of batch 2 none of the 100 final strings is incomplete or malformed: the 72 that hold '-' all hold an 'f', and the 6 records where rule 1 overrode a suggested exclusion all have a complete merged string.
+
 ### An 'open' authors' decision on t1_n suppresses coder disagreement, sets high confidence, and can prefill a value
 
 `scripts/screening/calibration_adjudication.py:246` · bug · confidence 0.95
@@ -1487,6 +1661,10 @@ if len(nvals) > 1 and not dn:
 load_decisions() returns rows whose value can be 'open' as well as settled values. Unlike the criterion loop (line 216), lines 246-251 treat any truthy dn dict as settled: when calibration_decisions.csv marks (rid, 't1_n') as 'open', not dn is False so coder disagreements (len(nvals) > 1) are not added to reasons (potentially excluding the paper from adjudication), line 251 sees dn is not None and sets conf['n']['level'] to 'high', and if len(nvals) == 1 line 250 falls through and prefills entry['t1_n'] with that coder's number instead of leaving it None.
 
 **Fix:** Define settled_dn = dn and str(dn['value']).lstrip('-').isdigit() (or dn['value'] != 'open'), suppress 'n: the coders differ' only when settled_dn is true, append 'n: left open by the authors' to reasons and leave entry['t1_n'] = None with level 'low' when dn and dn['value'] == 'open'.
+
+**Checked:** real, nothing stored is affected.
+
+Read lines 243-253: any ledger row for t1_n, 'open' included, suppresses 'n: the coders differ' and sets the level to high. The historical ledger (calibration_decisions.csv, 55 rows) has two t1_n decisions, both numbers (a39e5de02f82 204, 39247fd7c3ea 181); its only 'open' is on a criterion (94c3d65c0e25, work outcome). The script belongs to the first full-text calibration round, whose working files (the coders' Metalens exports, calibration_labels.csv, calibration_decisions.csv, calibration_T1.csv) were removed from the repository on 21 Nov 2026 (commit ea0eb2d1); it cannot run today, and its result survives only as gold v1 inside calibration/labels_reference.csv.
 
 ### Older export of the same dataset silently overrides a coder's newer revision when fields are cleared or status drops
 
@@ -1500,6 +1678,10 @@ read_exports iterates all JSON exports in folder (sorted by filesystem mtime) an
 
 **Fix:** First keep only the newest export per dataset (identified by dataset id or title, ordered by exported_at or date rather than relying solely on mtime) before combining across distinct datasets, and restrict the answered-field tie-breaker in _rank to unverified records counting only CRITS (matching _rank's docstring).
 
+**Checked:** real, nothing stored is affected.
+
+read_exports keeps the record furthest along and the newer export only on a tie, as its own docstring says (the module docstring says the newest wins). Over the 12 historical exports, 131 coder-paper pairs sit in more than one file and 11 differ in their cells: all 11 are a paper present in two different datasets of one coder (unlabelled in one, labelled in 'part 2'), the case the rule was written for, and the stored calibration_labels.csv has the labelled record each time. No dataset has two exports with different cells. The script belongs to the first full-text calibration round, whose working files (the coders' Metalens exports, calibration_labels.csv, calibration_decisions.csv, calibration_T1.csv) were removed from the repository on 21 Nov 2026 (commit ea0eb2d1); it cannot run today, and its result survives only as gold v1 inside calibration/labels_reference.csv.
+
 ### Review-page responses run after authors' decisions and can silently overturn them
 
 `scripts/screening/calibration_collect.py:124` · bug · confidence 0.95
@@ -1511,6 +1693,10 @@ return apply_responses(apply_decisions(rows), folder)
 read_exports applies calibration_decisions.csv (apply_decisions) before the coders' review-page exports (apply_responses). If coder1 originally exported a criterion as false, clicked agree on their review page (showing my_label 'false' to flip it to 'true'), and the authors later recorded a formal decision of 'false' in calibration_decisions.csv, apply_decisions leaves values[crit] as 'false' and apply_responses then sees shown == {cur} == {'false'} and flips it to 'true', silently overriding the authors' decision in calibration_labels.csv and all downstream consumers (calibration_review, calibration_adjudication, calibration_gold). If the authors instead decided 'true', apply_responses emits a spurious mismatch warning.
 
 **Fix:** Apply coders' review-page responses to the raw export values first, then apply the authors' decisions on top so formal decisions always win: return apply_decisions(apply_responses(rows, folder)).
+
+**Checked:** real, nothing stored is affected.
+
+The order is as claimed (decisions, then review-page answers). Ran read_exports on the historical exports in the scratch directory with the historical ledger: the decisions change 27 cells, all of coder1; the 47 review-page answers come from coder2 and coder3 only and flip 24 cells; no row has both a decided and an agreed cell, since coder1 never exported a review page. The script belongs to the first full-text calibration round, whose working files (the coders' Metalens exports, calibration_labels.csv, calibration_decisions.csv, calibration_T1.csv) were removed from the repository on 21 Nov 2026 (commit ea0eb2d1); it cannot run today, and its result survives only as gold v1 inside calibration/labels_reference.csv.
 
 ### Per-criterion agreement and Cohen's kappa treat unanswered stop-at-first-false cells as a third category
 
@@ -1524,6 +1710,10 @@ Under this screening protocol coders stop at the first false criterion, leaving 
 
 **Fix:** For each criterion c, filter to pairs where both coders actually answered c—e.g. both = [(p[c], s[c]) for p, s in pairs if p[c] and s[c]]—and compute agreement and kappa on both (guarding for empty both and printing len(both)).
 
+**Checked:** real, nothing stored is affected.
+
+Blank cells are a category in the printed agreement. On the stored calibration_labels.csv (13 double-coded papers reviewed by both) this prints agreement 0.31 and kappa -0.41 on criterion 1, against 1.00 on the 3 pairs where both answered: here the blanks deflate, since 8 'verified' records of coder1 have no cell filled. The figure goes to the console only; no file, README or manuscript carries it (calibration_gold.md compares on cells both sides set). The script belongs to the first full-text calibration round, whose working files (the coders' Metalens exports, calibration_labels.csv, calibration_decisions.csv, calibration_T1.csv) were removed from the repository on 21 Nov 2026 (commit ea0eb2d1); it cannot run today, and its result survives only as gold v1 inside calibration/labels_reference.csv.
+
 ### Prompt, grouping regex, and page summaries stop at R4 despite RULES defining R1-R8
 
 `scripts/screening/calibration_review.py:161` · inconsistency · confidence 0.95
@@ -1536,9 +1726,13 @@ RULES (lines 67-107) defines R1 through R8, but RULE_PROMPT (line 161) only asks
 
 **Fix:** Update RULE_PROMPT to request citing R1 to R8 by name, update the regex on line 470 to \bR[1-8]\b, and align the rule summaries in build_page (line 463) and coder_page (lines 591-592) with the active rules in RULES minus PARKED.
 
+**Checked:** real, nothing stored is affected.
+
+RULE_PROMPT names R1 to R4 while RULES defines R1 to R8, parked flags are recognised by the token R7, and build_page groups on R[1-4]. In the historical calibration_review.csv the model's five 'contradicts' flags are 3 parked (they cite R7) and 2 active; one active flag (coder1, 057d94eaeba5, per-patient accuracy) quotes the criterion's own per-recipient sentence instead of R7, so it was listed with the active flags. The script belongs to the first full-text calibration round, whose working files (the coders' Metalens exports, calibration_labels.csv, calibration_decisions.csv, calibration_T1.csv) were removed from the repository on 21 Nov 2026 (commit ea0eb2d1); it cannot run today, and its result survives only as gold v1 inside calibration/labels_reference.csv.
+
 ### elusion() compares T1-only misses against all-tier kept counts, PPV, and exclusions
 
-`scripts/screening/evaluate.py:286` · methods · confidence 0.95
+`scripts/screening/evaluate.py:288` · methods · confidence 0.95
 
 ```
 n_kept = sum(1 for r in dec if r["status"] == "kept")
@@ -1548,9 +1742,13 @@ elusion(found=None, tiers=("T1",)) evaluates whether audited exclusions are rele
 
 **Fix:** Compute n_kept, n_excl, and the test-split PPV for the exact tiers passed to elusion() (e.g., from r["verdicts"] for those tiers and m["tiers"][t]["not_excluded"]["ppv"]["weighted"] for a single tier), and draw tier-specific exclusion audits from records excluded on those tiers rather than only records excluded across every tier.
 
+**Checked:** real, nothing stored is affected.
+
+n_kept, n_excl and the PPV are taken per record while the audit judges the tiers passed in. decisions.jsonl has carried T1 verdicts only whenever elusion() ran (the file of 20 Oct, git 1bf39a4a: 3,508 decided records, each with a T1 verdict alone; the same for today's 3,432), so record and T1 were the same thing. Its report (reports/elusion.md) left the tree on 21 Nov; the recall the manuscript reports comes from screening/abstract/T1/compare.py.
+
 ### elusion() silently treats an unfilled audit stratum as zero misses in total misses and recall
 
-`scripts/screening/evaluate.py:307` · methods · confidence 0.95
+`scripts/screening/evaluate.py:309` · methods · confidence 0.95
 
 ```
 misses = tuple(sum(x[i] for x in parts) for i in range(3))
@@ -1559,6 +1757,10 @@ misses = tuple(sum(x[i] for x in parts) for i in range(3))
 When one audit sheet (e.g., audit_excludes.csv) is filled and the other (audit_title_only.csv) is still empty, lines 295-297 skip the unfilled stratum via continue without adding to parts. Line 307 then sums only the filled stratum and prints "estimated misses, all exclusions" and "recall of the abstract stage" (and writes reports/elusion.md), silently treating the unaudited exclusions as having zero misses and overstating recall.
 
 **Fix:** Only compute and report combined "all exclusions" misses and overall recall when every stratum with n_excl > 0 has audited rows; otherwise report per-stratum figures only and state that overall recall cannot yet be computed.
+
+**Checked:** real, nothing stored is affected.
+
+An unfilled stratum is skipped and the total is printed all the same (lines 295-307). In the one report it wrote (archived elusion.md, git ab1e5c7a~1) the unfilled title-only stratum had 0 exclusions, so nothing was left out; today no pool record lacks an abstract (0 of 12,119).
 
 ### score() treats partially filled papers as labelled and passed on, contradicting the UI completion rule
 
@@ -1572,6 +1774,10 @@ The audit page (JS done(s) on line 114 and instructions on line 175) defines a p
 
 **Fix:** Match JS done(s) in Python: define a helper is_done(cells) returning "false" in vals or all(vals) for (c1, c2, c4), and ignore or flag entries that do not satisfy is_done() instead of counting them as "passed".
 
+**Checked:** real, nothing stored is affected.
+
+score() counts a paper with any cell filled as labelled; in the constructed run a paper with c1 = true alone became 'unsure' and passed on, where the page shows it as not decided. In the stored export none of the 44 judge exclusions is filled in part (41 exclude, 3 pass), so the 3 passed on, the share and its bound stand. One decoy is: d6b0162e61d4 (c2 = true only, the result of the review of 20 Nov that changed c2 from false), stored as reader_decision 'unsure'; decoys never pass on and the README's '2 of the 10' is unchanged.
+
 ### score() confirms an exclusion when only one of two coders has labelled the paper
 
 `scripts/screening/excl_audit.py:239` · bug · confidence 0.95
@@ -1583,6 +1789,10 @@ per[rid] = "unlabelled" if not ds else "confirmed" if all(x == "exclude" for x i
 The docstring states that with two coders a paper is a confirmed exclusion only when both confirm. Because ds (line 238) filters out coders who have not labelled rid, whenever only one of two coders has labelled a paper and marked it exclude, ds is ["exclude"] and all(x == "exclude" for x in ds) evaluates to True. That misclassifies singly-read papers as confirmed exclusions, understating the count of passed-on papers and the one-sided 95% Clopper-Pearson upper bound.
 
 **Fix:** Require every coder to have confirmed before marking a paper confirmed: use len(ds) == len(coders) and all(x == "exclude" for x in ds), and classify papers missing a coder's read as incomplete/unlabelled rather than confirmed.
+
+**Checked:** real, nothing stored is affected.
+
+ds leaves out a coder who has not read the paper, so one coder's 'exclude' confirms it: in the constructed two-coder run 42 of 44 papers were confirmed although the second coder had read one paper. The docstring asks for both coders. The stored audit has a single reader.
 
 ### Batch collection drops _tiers and _input, corrupting fulltext_review.py verdicts and quote checks
 
@@ -1596,6 +1806,10 @@ Synchronous mode (line 274) and mock mode (lines 201-202) attach ans["_tiers"] =
 
 **Fix:** Store per-custom_id tiers and input info in the batch metadata (or look them up from ids_tiers and paper_text) and write a full-text collector that injects _tiers and _input into each parsed answer before store.add(). In fulltext_review.py, also fall back to load_set() (already imported on line 40) rather than all three tiers when _tiers is missing.
 
+**Checked:** real, nothing stored is affected.
+
+llm_screen._collect stores the parsed answer without _tiers and _input, and fulltext_review.decisions_from_store then falls back to all three tiers; the sync and mock paths attach both. fulltext_screen.py is the earlier one-run protocol (fulltext_judge.py's docstring says so): screening/fulltext holds no store named <hash>_<model>_<effort>, no batches.jsonl and no fulltext_decisions.jsonl, in the tree or in the history, so no stored run came from it.
+
 ### Per-tier dropped pool files omit duplicate_of, duplicating dropped records on every rerun
 
 `scripts/screening/identity.py:364` · bug · confidence 0.95
@@ -1607,6 +1821,10 @@ dump(tp, prior_t + [dict(projection(d, t), drop_reason=d["drop_reason"]) for d i
 fold() attaches both duplicate_of and drop_reason to dropped records (lines 213-214). On line 364, projection(d, t) projects d to the flat per-tier schema (stripping extra keys, which is why drop_reason had to be re-attached manually) but omits duplicate_of. Consequently, duplicate rows written to {t}_pool_dropped.jsonl lack duplicate_of. On any subsequent run of identity.py --apply, line 363 (if not e.get("duplicate_of")) fails to strip the previous run's duplicate entries and line 364 appends all duplicates again, multiplying duplicate counts in per-tier dropped files read by downstream funnel counts. Running identity.py directly on a per-tier pool also fails to restore prior duplicates at line 323.
 
 **Fix:** Pass duplicate_of=d["duplicate_of"] alongside drop_reason on line 364, and update line 363 to also filter legacy entries lacking duplicate_of whose drop_reason starts with "duplicate of ".
+
+**Checked:** no defect.
+
+build_pool.projection() is dict(e, sources=..., verified_by_filter=..., matched=...) (line 383): it copies every key, duplicate_of included (called on a constructed entry). The stored per-tier dropped files carry duplicate_of on every duplicate row (103 of 103 in T1, 152 of 152 in T3) and no record id twice, so line 363 does strip the earlier duplicates.
 
 ### Failed cloud writes are never retried on later changes and are hidden by the next successful write
 
@@ -1620,6 +1838,10 @@ When write(id1) fails (e.g., transient network drop), id1 stays in pending and l
 
 **Fix:** Call flushPending() when making a subsequent change (or after any write() succeeds while pending.size > 0) so failed records are actually retried, and only clear lastError when pending is empty or a retry succeeds.
 
+**Checked:** real, nothing stored is affected.
+
+Same defect as lead 46 (same line): shown by running the page's save code against a stub store; the failed record waits for a reload while the status says 'Saving to your account…'. The only mobile pages ever built were for T3 batch 2 (git history); that batch's coder exports (git ab1e5c7a~1) are JSON exports of the page's own copy, not a read-back of the store (no *_mobile.json exists in the history), and hold 67 of 67, 67 of 67 and 65 of 66 records complete; the one open record carries the coder's note and was adjudicated.
+
 ### Navigating while #t1n or #notes is focused leaks values across records and writes t1_n to the wrong paper
 
 `scripts/screening/label_mobile.py:331` · bug · confidence 0.95
@@ -1631,6 +1853,10 @@ if (t1n && document.activeElement !== t1n) t1n.value = (l.t1_n === null || l.t1_
 go(i) (line 339) changes idx and calls render(true) without blurring the currently focused input. When a coder on T1 types a sample size into #t1n and swipes horizontally on #rec (lines 353-357, passive touch listeners that do not blur focused inputs on mobile browsers), #t1n has not fired its "change" event (line 347), so the value is never saved to the previous record; render(true) then skips updating t1n.value because document.activeElement === t1n, leaving the old value displayed on the new record. When #t1n later blurs, the change listener executes change(RECS[idx].id, { t1_n: e.target.value }) with the new idx, attributing the previous paper's sample size (which drives the T1 sample-size gate) to the adjacent paper and losing it from the original paper. Similarly, closing the tab before blurring #t1n silently drops the value, and swiping while #notes is focused leaves the previous record's note in the textarea for the new record (line 332), overwriting the new record's note on any edit.
 
 **Fix:** In go(i), blur document.activeElement before updating idx so any pending change event commits to the old record and render(true) always populates the new record's inputs; also bind #t1n to the "input" event (with debounced write like #notes) so values persist even if the page is closed before blur.
+
+**Checked:** real, nothing stored is affected.
+
+By reading: go() changes idx without blurring, render() leaves a focused #t1n or #notes as it is, and #t1n commits on 'change' to RECS[idx] as it then stands, so a size typed before a swipe goes to the next record. The size field exists on T1 pages only (lines 425-428), and mobile pages were built for T3 batch 2 only: its four exports have t1_n empty in all 267 rows and no note that repeats on another record.
 
 ### rescreen.csv re-invalidates newly screened records on every run, including --estimate
 
@@ -1644,6 +1870,10 @@ screen() renames existing <rid>.jsonl files for every record listed in screening
 
 **Fix:** Do not rename files when estimate_only is True. Only rename p when p.stat().st_mtime < rescreen.stat().st_mtime (or archive/remove rescreen.csv once processed), include seconds in the backup stamp, and parse rescreen.csv via read_csv(rescreen) using r['record_id'].
 
+**Checked:** real, nothing stored is affected.
+
+With SCREENING_DIR pointed at scratch, screen() moved the runs of a listed record aside on each of three calls (the third time the fresh runs of the second) and once more under estimate_only with a Gemini model. rescreen.csv has one column, so the line parse is right. Stored: no rescreen.csv exists (pool_update's sandbox writes it into a temporary folder), neither run store holds a .old file, and every record has exactly five runs.
+
 ### Cache key omits paper text hash, returning stale verdicts after PDF replacement or OCR
 
 `scripts/screening/n_first.py:104` · data-safety · confidence 0.95
@@ -1655,6 +1885,10 @@ key = f"n_first:{PHASH}" + (f":run={run}" if run != "r1" else "")
 The cache key hashes only SYSTEM and SCHEMA (PHASH) plus the run tag, omitting any hash of the input text or title. When a wrong PDF is replaced (common.rejected_pdfs()) or a scanned PDF is OCR'd (ocr_scanned.py), data/pdfs/txt/<rid>.txt changes, but re-running n_first.py hits the old cache entry and silently returns the stale sample-size verdict from the superseded text.
 
 **Fix:** Include a short SHA-256 hash of the prompt user payload (title and text) in the cache key so updated paper texts trigger a fresh model call.
+
+**Checked:** real, nothing stored is affected.
+
+The cache key is n_first:<prompt hash>[:run=r2] with nothing of the text (fulltext_judge.screen_paper, by contrast, sets the old calls aside when the text's hash changes). For the 599 papers of the gate every answer is dated 4 Nov 2026 and every text file was last written between 18 Oct and 1 Nov: 0 texts are newer than their answers, the six rejected PDFs that were read (replaced on 19 Oct and 1 Nov) included.
 
 ### routing() and routing_v2() auto-decide single-run records and silently exclude unvalidated over strings
 
@@ -1668,6 +1902,10 @@ Three edge cases slip into automatic decisions: (1) If a record has only one run
 
 **Fix:** Add enum constraints to SCHEMA for over_200, unit, and basis; in routing(), force routing when len(rs) < 2, compare max(nums) - min(nums) for disagree, set unknown when any over is not in ("true", "false", "true_firms"), and require r["units"] == "individual"; in routing_v2(), explicitly require g["verdict"] == "false" for certain_exclude and route any other verdict.
 
+**Checked:** real, nothing stored is affected.
+
+All three paths exist in the code and none is taken in the stored runs: every one of the 599 papers has two runs; over_200 takes only 'true', 'false', 'unknown' (311, 837, 50 rows); and the 17 papers with an empty unit list in a run are all in group E (routed), because an empty study list came with n_max = -1 each time. The stored routing files equal what routing() and routing_v2() return on n_first.csv.
+
 ### Records already in another tier are silently dropped from the new tier pool and screening batch
 
 `scripts/screening/pool_update.py:112` · bug · confidence 0.95
@@ -1679,6 +1917,10 @@ rows = [dict(r, batch=a.batch, added_at=stamp) for rid, r in after_tier[t].items
 Lines 101-102 classify a record from the update source as new only when its record_id is absent from before (the all-tiers pool.jsonl), and line 107 sets new_ids from new only. If an update source (such as T1 citation snowballing) discovers a paper that was previously in pool.jsonl only under T2 or T3, it is classified as merged ('in pool as <id>'), excluded from new_ids, never appended to T1_pool.jsonl (because rid in new_ids defeats the rid not in before_tier[t] check), never written to updates/<batch>_ids.txt for T1 screening, and never gains T1 in pool.jsonl's retrieved_by.
 
 **Fix:** For each tier t, identify records newly entering that tier as rid in after_tier[t] and has(after[rid]) and rid not in before_tier[t] without restricting to new_ids; append them to <t>_pool.jsonl, include those ids in updates/<batch>_ids.txt (and log them distinctly in the batch CSV), and update retrieved_by and sources on the existing pool.jsonl entries.
+
+**Checked:** real, nothing stored is affected.
+
+By the code a source record that merges into a pool record held under another tier is logged 'in pool as <id>' and gains no tier; the docstring says such records are 'logged and not added'. In the one update applied (update1, 24 Nov: 27 added, 5 in the pool, 4 duplicates) all 5 merged records were T1 records before (pool.jsonl and T1_pool.jsonl).
 
 ### Automated exclusion rules override human verdicts and final inclusion status
 
@@ -1692,6 +1934,10 @@ In stage(rid), automated model exclusions—the sample-size gate v2 (line 45) an
 
 **Fix:** Check final inclusion (if rid in included and if rid in SAME_STUDY) before the automated exclusion checks, and resolve human verdicts in rd before falling back to v2 and human verdicts in aud before falling back to sc.
 
+**Checked:** real, nothing stored is affected.
+
+Recomputed in memory with the file write removed: stage() calls two included reports 'excluded at full text: judge below the cut', 6373bb8fdd1e and 3774fb533286, the two judge exclusions the audit passed on and included. Neither is among the 91 AutoAnalysis papers matched to our pool: with inclusion checked first, 0 of the 420 rows of team_notes/autoanalysis_comparison.csv change, and the stored file equals the recomputation row by row. The gate line (45) cannot misplace a paper, because flow_counts never includes a gate exclusion.
+
 ### download_econpapers permanently caches transient errors and rate limits as missing papers
 
 `scripts/search/institutional_search.py:302` · data-safety · confidence 0.95
@@ -1703,6 +1949,10 @@ except SourceError as e:        # a gap in the numbering answers 404
 fetch() raises SourceError (and its subclass RateLimitError) for HTTP 429, 5xx errors, timeouts, and network dropouts as well as HTTP 404 gaps. Catching all SourceError in download_econpapers both swallows RateLimitError (preventing main() from stopping cleanly) and writes {'n': n, 'status': ..., 'rec': None} into pages.jsonl and seen (lines 303-305). On every future run n is already in seen, so real CEPR papers hit by a temporary outage or rate limit are never retried and are silently lost from the review.
 
 **Fix:** Re-raise RateLimitError explicitly, only persist rec=None to pages.jsonl when the error is actually HTTP 404 (expose status code on SourceError or match HTTP 404), and skip caching (or abort) on transient 5xx/network failures so they are retried on resume.
+
+**Checked:** real, nothing stored is affected.
+
+Reproduced with a stand-in request function and the cache in the scratch directory: a 503 give-up and a quota error are written to pages.jsonl with rec None and are not asked again on the next run. The stored CEPR cache has 5,182 pages for the numbers 16800-21981 without a gap: 5,181 with status 200 and a paper, 1 with 'HTTP 404' (number 21402); no passing failure is cached.
 
 ### sources_table and pool_table mislabel duplicate removals as failing search terms
 
@@ -1716,6 +1966,10 @@ In sources_table() (line 212) and pool_table() (line 151), all records in *_pool
 
 **Fix:** Split dropped into dropped_terms and dropped_duplicates in both sources_table() and pool_table(), matching _tier_stats() and sources_table_both(), and check .exists() before opening the dropped file in sources_table().
 
+**Checked:** real, nothing stored is affected.
+
+Generated in memory: sources_table('T1.primary') prints 539 under 'failed the search terms' (436 failed the terms, 103 are late duplicates), for T3 580 (428 and 152); pool_table prints 1,097 (247 of them dropped only as duplicates). main() writes these two tables only where \label{tab:sources_T1}, a tab:sources_T3 beside another main label, or \label{tab:pool_all} exists, and no .tex file in overleaf/ has one; the manuscript's tab:sources comes from sources_table_both, which splits the row (436 and 103). The parked overleaf/T3.tex still shows 580 in one row, written by sources_table_both before it split the row.
+
 ### keep_captions silently reverts updated search windows, run dates, and rule captions to stale text
 
 `scripts/search/paper_tables.py:535` · data-safety · confidence 0.95
@@ -1727,6 +1981,10 @@ after = after.replace(new, old, 1)
 keep_captions(t0, t), called unconditionally at line 901, replaces every regenerated tab:* caption with the old manuscript caption whenever old != new. Because sources_table (lines 221-222) and sources_table_both (lines 293-302) embed the frozen date window and search run dates in their captions, gate_table (lines 566-579) changes its caption between v1 and v2 routing, and generated appendix tables may also embed statistics in captions, re-running paper_tables.py after a new search run updates the table numbers while silently keeping stale dates, windows, or rule descriptions in the captions.
 
 **Fix:** Move dynamic metadata (search window, run dates) into table rows or notes outside the editable caption, or preserve captions only when explicitly marked rather than reverting every changed caption.
+
+**Checked:** real, nothing stored is affected.
+
+The docstring states the rule (captions edited in the manuscript win), but the code cannot tell an edited caption from the one it generated last time: with a later search date simulated in memory, keep_captions put back 'searched 16 to 19 October 2026' in appendix.tex and 'searched 5 to 6 October 2026' in T3.tex, whose caption is the generator's own and unedited. Today the stored captions of tab:sources and tab:sources_T3 carry the same window and dates the generator would write and tab:terms is identical, so nothing is stale; tab:t1_gate, whose caption depends on the rule, is not in the manuscript.
 
 ### na_pass counts routed papers as 'passed by the two runs' in gate_check_table
 
@@ -1740,6 +1998,10 @@ In gate_check_table(), na_pass is reported as 'passed by the two runs' (line 624
 
 **Fix:** Add and rt[rid]['route'] == '0' to the condition computing c['na_pass'].
 
+**Checked:** real, nothing stored is affected.
+
+na_pass does lack the route test that the 'Passed by the two runs' row applies. From coder_labels: the pilot has 7 papers with unit not applicable, none with a passing verdict (6 routed, 1 excluded by the two runs); the second set has none. The cell is 0 and 0 now and 0 and 0 with the restriction, and tab:t1_gate_check is not in the manuscript.
+
 ### T1 abstract exclusions undercounted for multi-tier records and mismatched with screened total
 
 `scripts/search/paper_tables.py:656` · bug · confidence 0.95
@@ -1751,6 +2013,10 @@ In gate_check_table(), na_pass is reported as 'passed by the two runs' (line 624
 In flow_counts(), decisions.jsonl stores multi-tier abstract decisions where status is 'kept' whenever a record is kept for any tier (as line 654's check on included_tiers and fulltext_tiers shows) and 'excluded' only when excluded from all tiers. Counting abs_excluded (and abs_gate on line 657) only when status == 'excluded' omits every T1-pool record that failed T1 but was kept for T2 or T3, so abs_excluded + kept falls short of screened in the published PRISMA and flow figures. In addition, pool_ids (line 652) reads only T1_pool.jsonl and omits T1_pool_excluded.jsonl even though screened (st['screen']) includes both, while kept (line 654) is not restricted to pool_ids.
 
 **Fix:** Build pool_ids from both T1_pool.jsonl and T1_pool_excluded.jsonl (if present), restrict kept to d['record_id'] in pool_ids, and count abs_excluded as all decided records in pool_ids that are not kept for T1 (rather than requiring cross-tier status == 'excluded').
+
+**Checked:** real, nothing stored is affected.
+
+decisions.jsonl holds T1 decisions only: included_tiers and fulltext_tiers are 'T1' or empty, and the 8,687 records outside the T1 pool carry no_decision. No T1-pool record is kept for another tier only, T1_pool_excluded.jsonl is empty and all 682 kept records are in the pool, so excluded 2,750 + kept 682 = screened 3,432; the lead's formula gives 2,750 as well.
 
 ### Unescaped commas in OpenAlex title.search filter cause HTTP 400 and silently drop seeds
 
@@ -1764,6 +2030,10 @@ In OpenAlex's filter query syntax, commas separate AND-ed filter clauses (as use
 
 **Fix:** Strip or replace OpenAlex filter delimiters (commas, pipes, and colons) from the title before passing to title.search, or query with OpenAlex's top-level 'search' parameter ({'search': s['title'][:200], ...}) which does not split on commas.
 
+**Checked:** real, nothing stored is affected.
+
+OpenAlex's answer to a comma inside title.search could not be reproduced (no network); the title is sent unescaped and any error is passed over, as the lead says. In data/search/openalex/seeds.json 112 of 115 seeds resolved by DOI (11 of them have a comma in the title and never reached the title route); the three without a DOI have no comma, 2 resolved by title and 1 did not (9a7a19a1d253, excluded on review). No stored seed is affected whichever way OpenAlex answers; the current release has no paper without a DOI and with a comma in its title.
+
 ### snowball --write pre-subtracts pool.jsonl, causing prior snowball records to vanish on rebuild
 
 `scripts/search/snowball.py:211` · data-safety · confidence 0.95
@@ -1775,6 +2045,10 @@ recs = kept if term_filter else with_ab
 report() filters cands down to records not already in data/abstracts/pool.jsonl (line 193) before building with_ab and kept, and write() writes only that pre-subtracted set to openalex_snowball[_terms]_<variant>_<date>.json, contradicting the docstring (lines 14-17). After a first --write and build_pool run (as instructed on line 228), those snowball records are now in pool.jsonl; on the next --write cycle, line 193 excludes all of them and writes only the new delta to a newer dated file. When build_pool then rebuilds the pool from latest(source, variant), all records from the earlier snowball run are silently dropped. Likewise, running --write --term-filter then build_pool then --write drops the term-filtered records from the full openalex_snowball file.
 
 **Fix:** In write(), construct recs from all in-window candidates with an abstract (and run refine() over that full set when term_filter is True) rather than from the pool.jsonl-subtracted list new. Keep new_to_pool in report() and counts for diagnostics only, and let build_pool/pool_update handle deduplication.
+
+**Checked:** real, nothing stored is affected.
+
+Replayed report() in memory with requests disabled: a --write --term-filter today would hold 5 records; 27 of the 32 in openalex_snowball_terms_T1.primary_2026-11-24.json would be gone because they are now in pool.jsonl. They are the 27 records update1 added, and this file is their only source. The update path in use (pool_update.py) appends to the pool and keeps them; a full build_pool rebuild from the latest file per source, which write() still prints as the next step, would drop them. The docstring says every candidate with an abstract is written (222 match the T1 terms without the subtraction, 32 with it).
 
 ### Subgroup pairing and outcome grouping keys omit d.task, merging distinct tasks with the same measure name
 
@@ -1800,6 +2074,10 @@ Import writes to the batch-agnostic key label:${CODER}:${record_id} for every re
 
 **Fix:** Restrict import to record_ids present in RECS (e.g., check against a Set of RECS ids), and/or preserve any criteria keys present in cur/row outside CRIT rather than resetting to blank().
 
+**Checked:** real, nothing stored is affected.
+
+Ran the import on a T3-only page with an empty store and a full export: the record is stored without labels under its old last_changed, and the same file imported on the full page then reports 0 newer records. The export file itself is not touched. The batch-1 exports date from 14-15 Oct, before single-tier pages existed (--tier came on 23 Oct, b48d2ff9), and hold every tier's labels; the batch-2 exports hold batch-2 records only.
+
 ### score_paper with human-corrected descs silently skips human-added tasks
 
 `scripts/extraction/complexity.py:70` · bug · confidence 0.92
@@ -1811,6 +2089,10 @@ for t in m["record"].get("tasks") or []:
 score_paper accepts descs ({task_id: four texts}) to score human-corrected task descriptions at merge time, but only iterates over the tasks present in the model record m["record"]. Any task added by a human coder that was not extracted by the model is present in descs yet silently skipped, leaving it without complexity scores in labeling/complexity/<rid>.json.
 
 **Fix:** When descs is provided, iterate over descs.items() (or over the union of model task IDs and descs keys) so human-added tasks are scored as well.
+
+**Checked:** real, nothing stored is affected.
+
+Read: the loop runs over the model record's tasks, so a task present only in `descs` would not be scored. No caller passes `descs`: the only call is main()'s score_paper(rid, client, a.runs, a.model), and merge.py imports load_complexity alone. labeling/corrections/ is empty and the eight labeling/complexity/<rid>.json files date from 27 Oct 2026 (the single-pass flow; complexity now comes from pairwise.py and complexity_binary.py).
 
 ### Disproportionately stratified set-2 audit is scored with an unweighted Clopper-Pearson bound over all N1 exclusions
 
@@ -1824,6 +2106,10 @@ draw_excluded() (lines 258-263) draws set 2 (audit_strict) disproportionately ac
 
 **Fix:** Compute the audit_strict bound using each drawing band's actual population count N_b in certain_exclude (e.g., sum(N_b * up(k_b, n_b)) / N1 or a stratified exact/hypergeometric bound), and account for any certain_exclude records excluded from the three bands.
 
+**Checked:** real, a stored result is affected (The reported bound 0.059, 'at most 23 of the 388' (README, manuscript): about 0.079 (31 papers) when the first-rule stratum's valid bound replaces the pooled one in the code's own sum; about 0.14 (56 papers) when the three bands and the extension each get their own bound, summed; unchanged at 0.058 (23 papers) under one joint 95% statement over the four strata, which is not what the code computes. No paper's decision changes.). **Status:** open: the audit's bound is computed as if the 60 were a simple random sample; a joint bound over the four strata gives the reported 23 of 388; the text should name the size bands.
+
+Set 2 is not a simple random sample of the 304 first-rule exclusions: draw_excluded() takes 30 of the 78 papers at 100-200, 15 of 94 at 50-99 and 15 of 122 under 50 (frame 294; 10 pilot papers left out), and the code pools the 60 into one Clopper-Pearson bound (0.049). Recomputed with no wrong exclusion in any band: on its own the first-rule stratum's valid bound is 0.075 (all error in the band under 50: 0.181 x 122 = 22 of 294). The manuscript (02_methodology.tex, line 65) and the README describe the draw as 60 from the strict form of the rule and do not mention the bands.
+
 ### arXiv HTTP 200 error feeds are returned as count=1 or yielded as paper hits, and missing totalResults raises RuntimeError instead of SourceError
 
 `scripts/search/sources/arxiv.py:53` · bug · confidence 0.92
@@ -1835,6 +2121,10 @@ el = root.find("o:totalResults", NS)
 On query-syntax errors or pagination past arXiv's 30,000-result limit, the arXiv API responds with HTTP 200, opensearch:totalResults=1, and a single <entry> whose <id> starts with 'http://arxiv.org/api/errors#' and <title> is 'Error'. count() returns 1 instead of failing, and harvest() (lines 64-89) yields the error entry as a paper record with title='Error'. In addition, line 55 raises RuntimeError rather than SourceError when totalResults is missing (and ET.fromstring can raise ParseError), violating Source.count()'s contract in base.py.
 
 **Fix:** In both count() and harvest(), wrap ET.fromstring in a SourceError handler, raise SourceError (imported from .base) when o:totalResults is missing, and inspect entries for an <id> starting with 'http://arxiv.org/api/errors#', raising SourceError with the entry's <summary> text.
+
+**Checked:** real, nothing stored is affected.
+
+On a constructed error feed, count() returns 1 and harvest() yields a record titled 'Error'; a missing totalResults raises RuntimeError (probe.py catches it) and an unparseable body raises ParseError (not caught). Whether arXiv sends error feeds with status 200 could not be checked offline; with status 400 base.fetch raises SourceError before the parsing. Stored: no arXiv count of 1 in data/search/queries/probe_baseline.json (15 to 26,792, no errors, 18 Sept 2026), harvest() has no caller, and none of the 893,201 cached rows of the harvester in use is an error entry.
 
 ### Pairwise judgment localStorage key omits cfg.release, contaminating exports across releases
 
@@ -1848,18 +2138,6 @@ Judgments are stored under pairwise:<coder> without including cfg.release (or a 
 
 **Fix:** Include cfg.release in the storage key, e.g. `pairwise:${cfg.release}:${state.who || "anonymous"}`, and optionally filter exported judgments to current pair_ids.
 
-### Restatement rule counts all number strings instead of distinct estimates, discarding valid headlines
-
-`labeling/headline_plan/trial_plan.py:493` · methods · confidence 0.90
-
-```
-nums = {ch["number"] for ch in sub}
-```
-
-For non-numeric abstract or discussion claims, lines 368-370 send every number in each restatement sentence to CHAIN_PROMPT alongside all NUMFIELDS (including n_obs, n_ref, n_treat, mean_ref, mean_treat, se, ci_low, ci_high, p_value). When a restatement sentence reports a single headline effect together with its sample size, p-value, CI, or arm means (e.g., "Across 400 workers, AI raised quality by 19% (p = 0.002)"), all three numbers trace to the same estimate E1 and pass placed(), yielding len(nums) == 3 and triggering the "several numbers -> results lead" fallback (lines 499 and 522). Conversely, if two restatements state the same number string for two different estimates, len(nums) == 1 treats them as unambiguous and arbitrarily picks the first.
-
-**Fix:** Restrict restatement chains to effect quantities (excluding auxiliary printed fields like n_obs, n_ref, n_treat, sd_ref, sd_treat, se, ci_low, ci_high, p_value) and test whether all placed chains agree on a single estimate set ({tuple(sorted(ch["estimate_ids"])) for ch in sub}) rather than counting raw ch["number"] strings.
-
 ### Unresolved screener exclusions in the labelled sample are counted as non-relevant in the pooled elusion denominator
 
 `screening/abstract/T1/compare.py:210` · bug · confidence 0.90
@@ -1872,6 +2150,10 @@ In initial_table, meets_criteria omits coder-unclear records with no full-text r
 
 **Fix:** Exclude m["unresolved"] from labelled_excluded_by_screener (sum(1 for r in ids if not kept_m[r] and r not in set(m["unresolved"]))), and either verify that no unresolved record was excluded by the screener or report kept and excluded unresolved counts separately in the caption.
 
+**Checked:** real, nothing stored is affected.
+
+The count at line 210 does not leave out m['unresolved']. Recomputed from the folder's files: the 3 unresolved records (0ae57f3a2520, 8161929b9a47, cefd257cec26) are all kept by the screener, so none is among the 159 labelled exclusions, the caption's statement holds and the pooled elusion stays 2/309.
+
 ### gold_table treats partially labelled rows as keeps instead of requiring labelled()
 
 `screening/abstract/T1/compare.py:384` · inconsistency · confidence 0.90
@@ -1883,6 +2165,10 @@ rows = [r for r in batch1 if r["record_id"] in dec and any(r.get(f"ref_{c}") for
 initial_table (line 185) and followup_table (line 235) require records to satisfy labelled(agg) (at least one false criterion or all four criteria set). By contrast, gold_table (which writes the published t1_summary.tex and appendix_t1_screening.tex) includes any row with any(r.get(f"ref_{c}") for c in C) and any coder assessment with any(r.get(f"{side}_{c}") for c in C) (line 389), then evaluates kept(r, p) as all(... != "false") (line 383). Any incomplete reference or coder row that has at least one non-false entry and blank remaining criteria is silently classified as keep, changing n and biasing agreement, kappa, recall, and specificity relative to initial_table.
 
 **Fix:** Filter gold_table rows with labelled({c: r.get(f"ref_{c}", "") for c in C}) and each coder's assessment with labelled({c: r.get(f"{side}_{c}", "") for c in C}) before computing kept().
+
+**Checked:** real, a stored result is affected (The coder1 row of tables/t1_summary.tex and appendix_t1_screening.tex (the table the manuscript carries): 133 records and recall 0.58 (15/26) as stored; 132 records and 0.56 (14/25) with labelled() required. Agreement stays 0.83 [0.76, 0.89]; the screener's row and the two other coders' rows do not change.). **Status:** fixed 30 Nov 2026.
+
+gold_table() takes a coder's row as soon as one cell is filled and counts a blank as not false. One such row exists: 82f4b0f82296, coder1 with criterion 1 blank and the other three true (category 'late'), counted as a keep that agrees with the gold. All 200 reference rows are complete, so line 384 itself changes nothing.
 
 ### Two-sample SE-to-SD conversion applied to single-run (n = 1) AI-arm contrasts
 
@@ -1908,9 +2194,13 @@ Neither PROMPT (lines 44-46) nor SCHEMA defines the orientation of effect with r
 
 **Fix:** Explicitly define the convention in PROMPT (and schema descriptions): state that arm_id is the focal arm and vs_arm_id is the reference arm, that effect equals arm_id - vs_arm_id for differences/coefficients/standardized differences (and arm_id / vs_arm_id for ratios), and instruct the model to match arm_id/vs_arm_id to the paper's printed sign (or state clearly whether to negate effect and swap/negate CI bounds).
 
+**Checked:** real, nothing stored is affected.
+
+Read: PROMPT never names arm_id or vs_arm_id nor says which way `effect` runs, and scripts/analysis/team_vs_solo.py (l. 96-107) reads it as arm_id minus vs_arm_id. Stored (labeling/ai_alone/stats, 11 papers, 113 contrasts): for the 53 contrasts with both arms' means in the same outcome the sign equals mean(arm_id) - mean(vs_arm_id) in all 53; the other 53 with an effect cannot be tested that way. The contrasts behind the 13 of 19 figure points that use one (Gonzalez-Rostani and Raviv: T1/T4/T5 vs C coefficients; Dong and Yakura: T1 vs C) read as treatment against reference in their quotes.
+
 ### Both orderings of the same pair are weighted as independent observations
 
-`scripts/extraction/pairwise.py:253` · methods · confidence 0.90
+`scripts/extraction/pairwise.py:258` · methods · confidence 0.90
 
 ```
 comps.append((v, j if v == i else i, 1.0))
@@ -1920,9 +2210,13 @@ Each unordered pair (i, j) is judged twice by the same model in forward (p{k}) a
 
 **Fix:** Normalize each pair's votes by 1 / len(votes) (so each order contributes weight 0.5 when both orders are present, and a single order contributes 1.0), giving every judged pair a total weight of 1.0 in both the likelihood and npairs.
 
+**Checked:** no defect.
+
+Both orders entering the fit is the stated design (docstring l. 13-15; full_neon/README: 2,685 pairs, 5,370 judgments feed the model), and the README says what the SEs are ('which pairs were drawn, not whether a person would agree'). The claimed understatement does not show: over 60 refits on resampled pairs (both orders kept together) the SD of a position is 0.43 to 0.56 of the stored SE (K 0.19 vs 0.36). Halving the weights with the ridge halved too leaves every position and rank as it is (SE x 1.41); with the ridge unchanged it is only a stronger shrinkage: 98 of 154 ranks move, by at most 5 (Spearman 0.9994).
+
 ### derive_contrast keys reference arms only by arm_id, colliding across tasks
 
-`scripts/extraction/split.py:400` · bug · confidence 0.90
+`scripts/extraction/split.py:405` · bug · confidence 0.90
 
 ```
 ref = {a["arm_id"]: a.get("control_type") for a in es.get("arms") or [] if a.get("is_reference")}
@@ -1934,7 +2228,7 @@ estimands_prompt instructs the model to name each task's reference arm "C" (with
 
 ### Split extraction cache has no PDF text-change guard or text hash
 
-`scripts/extraction/split.py:1356` · data-safety · confidence 0.90
+`scripts/extraction/split.py:1419` · data-safety · confidence 0.90
 
 ```
 cache = Cache(sdir / f"{rid}.jsonl")
@@ -1956,17 +2250,9 @@ Both collect() (line 81) and counts() (line 119) scan only flat JSON files in ex
 
 **Fix:** Load records via records.all_records() (filtering by want if ids is given) instead of globbing extract.MODEL_DIR and calling extract.load_model.
 
-### Skipping blank design fields hides model hallucinations and one-sided coder disagreements
+**Checked:** real, nothing stored is affected.
 
-`scripts/extraction/validation_report.py:112` · methods · confidence 0.90
-
-```
-if hv is not None:
-```
-
-The judgment preset instructs coders that "a field the paper does not state stays empty" (validation_presets.py line 197), and load() already restricts to reviewed=True papers. On line 112, skipping whenever hv is None means that whenever a paper does not state a design field (coder leaves it blank) and the model hallucinates a value (mv is not None), the error is silently omitted from coder-model agreement. Likewise, on line 166 (if av is not None and bv is not None), every case where one coder extracts a value and the other judges the field not stated is silently discarded, systematically inflating coder-coder agreement.
-
-**Fix:** Include comparisons whenever at least one side is non-None (if hv is not None or mv is not None in coder-model, and if av is not None or bv is not None in coder-coder), or include all reviewed papers treating None as "not stated".
+collect() called in memory returns 6 proposals from 2 of the 8 legacy records; the 122 split records hold 3,069 'other' cells with a proposed term in 98 papers that it never reads, and counts() reads the same folder. No labeling/taxonomy/proposals/ folder exists: the 13 mappings and 5 amendments in force were entered by hand (batches user-2026-11-20 and review-2026-11-25), so no stored proposal batch was built on the partial list.
 
 ### PRISMA excluded_by_first_false counts unresolved papers and drops or misattributes reviewer exclusions
 
@@ -1980,6 +2266,10 @@ summary.json supplies counts for the PRISMA flow, but first_false comes solely f
 
 **Fix:** Exclude unresolved records from excluded_by_first_false, and for papers excluded via reviewer override where no matching model exclusion reason applies, record an explicit reviewer-exclusion reason (or reviewer notes) so PRISMA exclusion counts reconcile.
 
+**Checked:** real, nothing stored is affected.
+
+In the constructed run of apply_n_rule.main() a paper the reviewer excluded with no model reason was missing from excluded_by_first_false, and an unreviewed paper uncertain on T1 and excluded on T2 was counted both there and under unresolved_uncertain. apply_n_rule.py belongs to the earlier one-run protocol: its inputs (fulltext_decisions.jsonl, review_queue.csv) and its outputs (final/summary.json, T1_includes_*.csv) exist nowhere in the working tree or in the git history, and the flow figure is built by scripts/search/paper_tables.flow_counts from other files.
+
 ### Output reference filename omits --tier, overwriting other tiers in the same batch, and contradicts the docstring
 
 `scripts/screening/batch_reference.py:144` · data-safety · confidence 0.90
@@ -1991,6 +2281,10 @@ out_ref = SCREEN / f"labels_reference_batch{a.batch}.csv"        # beside labels
 Line 96 filters sample to a single stratum (r['stratum'] == a.tier), yet line 144 writes the result to SCREEN / f'labels_reference_batch{a.batch}.csv' in overwrite mode ('w') without including the tier in the filename. If the same batch number is used for more than one tier/stratum (for example T1 and T3 in batch 2), running batch_reference.py for the second tier silently overwrites and deletes the first tier's reference labels read by common.load_reference(). Furthermore, the docstring (lines 22-23) states it 'Writes labels_reference_<batch>.csv next to the review file', whereas the code writes directly into SCREEN under a different filename.
 
 **Fix:** Include the tier in out_ref (e.g., labels_reference_{a.tier.lower()}_batch{a.batch}.csv, ensuring common.load_reference() discovers it) or merge with existing rows by record_id instead of truncating, and update the docstring to match the actual output path and filename.
+
+**Checked:** real, nothing stored is affected.
+
+The output name carries the batch only and the file is opened with 'w'; the docstring names another file and place. labels_sample.csv has a single stratum in each later batch (batch 2: 100 T3; batch 3: the 27 update records), so no second tier has written over a first. The file itself left the tree on 21 Nov with the T3 tier.
 
 ### latest() selects search result files by filesystem mtime rather than run date
 
@@ -2004,6 +2298,10 @@ Selecting the latest search result file per source via os.path.getmtime is non-d
 
 **Fix:** Select the latest file deterministically by parsing the date/timestamp encoded in the filename (or a timestamp field inside the JSON file) rather than os.path.getmtime.
 
+**Checked:** real, nothing stored is affected.
+
+latest() returns the file with the newest modification time. On disk that is the file with the newest date in its name in all 66 source-and-variant groups (41 of them with more than one file), so the sandbox build of an update reads the right files today; a clone or a touched file would change that silently.
+
 ### Step 2 cluster merges pick surviving record_id alphabetically instead of prioritizing labelled records
 
 `scripts/screening/build_pool.py:340` · data-safety · confidence 0.90
@@ -2015,6 +2313,10 @@ return seen[0], seen[1:], True
 When a new search result bridges two records that previously had distinct record_ids in prior pool files (e.g. supplying both the DOI of one and the arXiv ID or title of the other), record_id() keeps seen[0] by lexicographical order of hex SHA-1 prefixes rather than consulting identity.prefer_ids() (which Step 5b uses to preserve coder-labelled and calibration IDs). If a human-labelled record_id sorts after an unlabelled one, the labelled ID is demoted to merged_ids and orphaned. Furthermore, manual abstract lookup (line 495), predatory exception lookup (line 540), and prior_abstract lookup (line 556) only check e["record_id"] and ignore e["merged_ids"].
 
 **Fix:** Pass prefer_ids() into record_id() and pick max(seen, key=lambda r: (prefer.get(r, 0), -seen.index(r))) or sort by (-prefer.get(r, 0), r), and also check e["merged_ids"] when looking up manual abstracts, predatory exceptions, and prior_abstract.
+
+**Checked:** real, nothing stored is affected.
+
+record_id() returns the alphabetically first of the earlier ids (called on a constructed cluster holding two). In the stored pool no record carries a merged id from this step: all 247 merged ids are identity.py duplicates listed in pool_dropped.jsonl, and the one labelled id among them (8677343d394c) was folded into another labelled record.
 
 ### Records gaining an abstract for the first time are excluded from rescreen.csv
 
@@ -2028,17 +2330,9 @@ Line 431 initializes prior_abstract[rid] = e.get("abstract") or "". For a record
 
 **Fix:** Check e["record_id"] in prior_abstract and e.get("abstract") and (not prior_abstract[e["record_id"]] or jaccard(tokens(prior_abstract[e["record_id"]]), tokens(e["abstract"])) < RESCREEN_BELOW).
 
-### metrics() omits n_gate_applied, evaluating a different decision rule than record_decision() and pool_decisions()
+**Checked:** real, nothing stored is affected.
 
-`scripts/screening/evaluate.py:136` · bug · confidence 0.90
-
-```
-mod_dec = {rid: decide(decisions[rid]["agg"], assessed[rid]) for rid in ids}
-```
-
-record_decision() (line 78) passes n_gate=applied to decide(), excluding T1 when all runs report t1_n <= N_GATE_ABSTRACT on or after N_GATE_SINCE. metrics() recomputes mod_dec without passing n_gate=decisions[rid]["n_gate_applied"], so n_gate defaults to False. For any run dated on or after N_GATE_SINCE, metrics() fails to count exclusions caused by the abstract sample-size gate, skewing lost_total, lost_records, sensitivity, and specificity relative to pool_decisions(). Line 188 also pulls exclusion reasons from decisions[r]["decision"]["reasons"] (computed with n_gate=applied) rather than mod_dec[r]["reasons"].
-
-**Fix:** Pass n_gate=decisions[rid]["n_gate_applied"] when computing mod_dec on line 136, and read criteria on line 188 from mod_dec[r]["reasons"].get(t).
+An empty earlier abstract is falsy at line 556, so a record that gains its first abstract is not listed. The pool is built with --drop-no-abstract (pool_update's default): none of the 12,119 pool records lacks an abstract, and a record without one is not in pool.jsonl, so it enters as new when it gets one. The input-token counts of the stored runs show none of the 192 backfilled T1 records (161 Crossref, 31 by hand) screened from its title alone.
 
 ### Navigating while #t1n or #notes is focused keeps the old record's text and can save it to the wrong record
 
@@ -2052,6 +2346,10 @@ go(i) (line 339) updates idx and calls render(true) without blurring the active 
 
 **Fix:** In go(i), blur document.activeElement if it is #t1n or #notes before mutating idx, so any pending change event fires against the old record and render(true) repopulates both fields for the new record.
 
+**Checked:** real, nothing stored is affected.
+
+Same defect as lead 133 (same line), by reading: go() does not blur, render() skips a focused field, and the size commits to the record shown when the field loses focus. Size field on T1 pages only; mobile pages were built for T3 batch 2 only, whose exports have t1_n empty in all 267 rows and no repeated note.
+
 ### Promise.all disables cloud saving if optional user or downloads capability rejects, while hiding JSON export
 
 `scripts/screening/label_mobile.py:399` · data-safety · confidence 0.90
@@ -2063,6 +2361,10 @@ try { [db, user, downloads] = await Promise.all([c.use("db"), c.use("user"), c.u
 Although user (line 401) and downloads (lines 268, 382) are treated as optional, bundling all three into Promise.all means a rejection from c.use("user") or c.use("downloads") enters the catch block, sets db = null, and forces mode = "device" (line 400) even when db succeeded. Worse, in that fallback state inside a Claude artifact (where window.claude.use is a function and downloads is null), line 266 instructs the coder to 'Save them as JSON before clearing the browser' while lines 268-269 set canExport = false and hide the #export button, leaving labels trapped in localStorage.
 
 **Fix:** Resolve each capability independently, e.g., [db, user, downloads] = await Promise.all(["db", "user", "downloads"].map(k => c.use(k).catch(() => null))), so optional capabilities cannot disable db; when mode === "device" and !canExport, provide a copy-JSON fallback instead of instructing the coder to use a hidden button.
+
+**Checked:** real, nothing stored is affected.
+
+By reading: the three capabilities are awaited in one Promise.all, so a rejection of any one leaves db null and the page in device mode; inside an artifact without the downloads capability the export button is hidden while the note says to save as JSON. Whether use() rejects or resolves to null for a missing capability is the host's behaviour and was not tested here. The three coders of T3 batch 2 all delivered JSON exports (67 of 67, 67 of 67, 65 of 66 records complete).
 
 ### Promise.all over db, user, and downloads disables cloud saving or hides JSON export if any single capability rejects
 
@@ -2076,6 +2378,10 @@ Wrapping all three optional capabilities in a single Promise.all means a rejecti
 
 **Fix:** Resolve each capability independently so one rejection does not discard the others, e.g. [db, user, downloads] = await Promise.all(["db", "user", "downloads"].map(k => Promise.resolve().then(() => c.use(k)).catch(() => null))); and ensure status() does not instruct the user to save JSON when #export is hidden.
 
+**Checked:** real, nothing stored is affected.
+
+Same line and defect as lead 169, by reading: one rejection in the Promise.all leaves all three unassigned, db included, and with window.claude.use present and no downloads the export button is hidden. Not run against a real host. The T3 batch-2 exports are complete (67 of 67, 67 of 67, 65 of 66).
+
 ### Pairwise Cohen's kappa mixes rater order when coder_a and coder_b are swapped
 
 `scripts/search/paper_tables.py:394` · methods · confidence 0.90
@@ -2087,6 +2393,10 @@ vs = [verdicts(rid, t) for rid in ids for t in row_tiers(sample[rid])]
 In agreement_table(), the by-coder-pair rows group records by sorted canonical pair (lines 392-393), but verdicts(rid, t) (line 378) always returns (k(a['coder_a']), k(a['coder_b'])) in assignment order rather than (k(pair[0]), k(pair[1])). Whenever a pair appears in both (c1, c2) and (c2, c1) orders across labels_assignment.csv, kappa([v[0] ...], [v[1] ...]) pools the two coders' marginals across rater slots, which inflates chance agreement p_e whenever the two coders' keep rates differ and biases Cohen's kappa downward. Also, if a pair in asg has no completed records in both for the requested tier, len(vs) is 0 and line 395 raises ZeroDivisionError.
 
 **Fix:** Evaluate each pair's verdicts in canonical order (k(pair[0]), k(pair[1])) instead of assignment order, and skip pairs with no verdicts.
+
+**Checked:** real, a stored result is affected (2 of the 3 pair kappa cells of tab:agreement_T3 in overleaf/T3.tex: coder1 and coder2 0.46 -> 0.45, coder2 and coder3 0.16 -> 0.18. T3.tex is parked (main.tex does not input it), the T1 manuscript has no tab:agreement (its pair values would move 0.37 -> 0.38 and 0.42 -> 0.44), and the table can no longer be regenerated: labels_long.csv was removed on 21 Nov 2026, so main() skips it.). **Status:** not fixed: a parked table (T3.tex).
+
+Recomputed from labels_long.csv as it stood before its removal (git show c63f0eba^, read into the scratch directory): the code reproduces the three pair rows of tab:agreement_T3 in overleaf/T3.tex (kappa 0.46, 0.54, 0.16). Every pair occurs in both orders about half the time (coder1 and coder2: 15 and 17 records), and with each coder kept in one column kappa is 0.45, 0.54, 0.18. No pair is without verdicts, so the division by zero does not occur.
 
 ### Calibration papers left open below 0.05 are either silently excluded or double-counted
 
@@ -2100,6 +2410,10 @@ flow_table() (line 814) states that below_gold_open ('calibration paper left ope
 
 **Fix:** Track open calibration papers below 0.05 consistently across flow_counts(), prisma_figure(), flow_figure(), and flow_table(): include them in the passed-on set without double-counting them in both below_gold_open and audit passed_on, and account for any other calibration verdicts in low.
 
+**Checked:** real, a stored result is affected (1 paper (a796d7ebc3ec), excluded with no person confirming it, against the stated rule. In Figure 1 (overleaf/02_methodology.tex) and dashboard/data/screening.json '59 by the judge' would be 58, and either the reports rise by one (117 -> 118 in the stored figure, 114 -> 115 from today's files) or, if a full read excludes it (likely: a modelling paper that cites others' trials), the 'full reading' line rises by one.). **Status:** open: one calibration paper (a796d7ebc3ec) left open below the cut is counted as excluded by the judge; a person should read it.
+
+One calibration paper is below the cut with the gold verdict 'open': a796d7ebc3ec ('Economic impact and productivity modeling of AI agents', judge 0.0). screening/README.md (the audit section) and flow_table's own row say it passes on, but flow_counts leaves it out of included_ids (it is neither at 0.05 or above nor in audit/labels_reference.csv), prisma_figure counts it among the 59 'by the judge' (62 less the 3 passed on), scripts/dashboard/screening_flow.py does the same, and it has no extraction record. The double count does not occur and no calibration include is below the cut.
+
 ### Routed sample-size exclusions not subtracted from audit-passed papers and audit/routed sets not partitioned
 
 `scripts/search/paper_tables.py:702` · bug · confidence 0.90
@@ -2111,6 +2425,10 @@ inc = (kept - set(out)) | (passed - set(out))
 In flow_counts(), settled_out (routed papers excluded on sample size by a reader, line 691) is subtracted from kept (line 701) but not from passed (judge exclusions passed on by the audit, line 697), and c['routed_settled'] counts all of settled_out without restricting to papers above the 0.05 cut. If a routed paper below 0.05 is both passed on by the audit and excluded in settled_out, it remains in included_ids while also being counted as excluded in routed_settled. If a paper in settled_out stayed below 0.05, prisma_figure double-counts it in judge and routed_settled (failing the line 752 assertion) and flow_figure/flow_table misreport it as a subset of kept2_routed. Likewise, c['audit_excluded']['kept'] (line 700) uses set(out) - passed without intersecting with kept, double-counting any excluded audit row already in settled_out or below 0.05.
 
 **Fix:** Subtract settled_out from passed as well, compute c['routed_settled'] strictly over papers removed at that step (i.e. settled_out & (above_cut | passed)), and restrict audit_excluded['kept'] to kept & set(out) and audit_excluded['passed on'] to (passed - (settled_out or set())) & set(out).
+
+**Checked:** real, nothing stored is affected.
+
+From the stored files: all 33 reader exclusions are routed papers at or above the cut; none is below it, none is among the 3 papers the audit passed on and none among the 5 full-read exclusions, which are 4 kept papers and 1 passed-on paper. With the lead's corrections the included set stays at 114 and every count of Figure 1 the same (388 + 59 + 33 + 5 + 114 = 599). A reader exclusion below the cut would trip the assertion at line 752; only a paper passed on by the audit and then excluded by the reader would pass silently.
 
 ### OpenAlex work['ids'] has no 'arxiv' key, leaving arxiv_id always None
 
@@ -2124,6 +2442,10 @@ OpenAlex's Work.ids object only contains openalex, doi, mag, pmid, and pmcid; it
 
 **Fix:** Derive arxiv_id from w.get("doi") when it starts with or contains '10.48550/arxiv.' (stripping that prefix), falling back to any landing_page_url in w.get("locations") containing 'arxiv.org/abs/', and pass that value into hit(..., arxiv_id=...) for normalization by _norm_arxiv().
 
+**Checked:** no defect.
+
+The premise fails against the OpenAlex answers stored here: snowball._work reads the same ids.get('arxiv') (snowball.py line 61), and of the 9,111 works cached on 24 Nov 2026 1,542 carry an arXiv id, among them all 797 with a 10.48550/arxiv DOI (the id agrees with the DOI in each) and journal versions such as 2303.10130 with a Science DOI. OpenAlex.harvest() also has no caller, and no arXiv paper is held as two records in pool.jsonl or T1_pool.jsonl.
+
 ### aggregate() and unanimous_cells drop blank LLM runs, allowing incomplete runs to exclude records and count as unanimous
 
 `screening/abstract/T1/compare.py:94` · bug · confidence 0.85
@@ -2135,6 +2457,10 @@ vals = [v for v in values if v]
 The docstring (lines 10-11) and main_table caption (line 371) state that a criterion is true or false only if all runs say so and a record is excluded only when a criterion is false in every run. Because aggregate() strips empty strings before checking all(v == "false" for v in vals), a record where one or more of the 5 runs failed or left a cell blank while the remaining run(s) said false is aggregated as false and excluded (even from a single non-blank run). Similarly, line 130 computes unanimous = {c: len({r[c] for r in rs if r[c]}) == 1 for c in C}, counting a criterion with blank runs as answered identically in all five runs.
 
 **Fix:** Convert values to a list without dropping blanks; return "" only if not any(vals), return "true" or "false" only if every run in vals equals "true" or "false" (so missing runs yield "unclear" and retain the record for full text), and define unanimous as len({r[c] for r in rs}) == 1 and bool(rs[0][c]).
+
+**Checked:** real, nothing stored is affected.
+
+aggregate() drops blanks before testing unanimity, here and in common.aggregate (called: one answered 'false' of five runs excludes). llm_labels.csv holds 3,419 records with five runs each and no blank criterion cell (0 of 68,380), and both run stores have five answered runs for every record.
 
 ### quote_sites skips populated fields with empty or missing quotes, bypassing quote and number checks
 
@@ -2148,6 +2474,10 @@ Both line 85 (cell.get("quote")) and line 90 (r.get(qk)) omit entries whose quot
 
 **Fix:** Include wrapped ev=='value' cells when cell.get('quote') or cell.get('value') is not None (excluding items-evidenced cells if split records use 'items' on such fields), and include result quote groups when r.get(qk) or r.get(qk + '_cells') or any(val is not None for _, val in backed).
 
+**Checked:** real, nothing stored is affected.
+
+For a constructed record with sample_size = {value: 500, quote: ''} and a row with effect_value 15.0 and an empty effect_quote, quote_sites() is empty and no issue of any kind is raised. In the 122 stored records no result row has a number and an empty quote; 148 wrapped cells have a value and no quote: 117 are 'none' or 'not_stated', 1 is sample_size -1, 11 are countries = ['online, unspecified'] (2 papers), and 19 took their value from another run in stability.py after the checks had run (set_cell keeps the primary's empty quote).
+
 ### Category mean_g double-counts subgroup rows and weights papers by row count
 
 `scripts/extraction/dashboard.py:98` · methods · confidence 0.85
@@ -2160,6 +2490,10 @@ mean_g is computed as an unweighted average across all rows in main_rows. Line 1
 
 **Fix:** Filter main_rows to full-sample estimates (e.g. subgroup in ("", "full sample")) before computing by_category, and aggregate g within each record_id before averaging across papers (or use pooled study-level estimates).
 
+**Checked:** real, nothing stored is affected.
+
+Read: mean_g is the plain mean over main rows, subgroup rows marked is_main included; the page says so in part ('Mean g by category (main AI-vs-no-AI rows ...)', with papers and rows printed beside each mean). The stored labeling/dashboard.html (26 Oct 2026, 5 papers, 14 main rows with g) holds no subgroup row among them; its row means differ from full-sample paper-level means only through row counts (performance 0.366 vs 0.361, output quality 0.253 vs 0.386 with 5/3/1 rows per paper). Rebuilt on today's dataset it would matter more (performance +0.57 vs +0.73; 5 of 29 rows are subgroups).
+
 ### unit_of produces a 3-tuple while pull.units_verified produces 2-tuples, making unit_verified always 0
 
 `scripts/extraction/merge.py:385` · inconsistency · confidence 0.85
@@ -2171,6 +2505,10 @@ unit_of = lambda t, r: (str(t.get("task_id")), str(C.value_of(r.get("outcome")) 
 Per the signature of scripts/extraction/pull.py:units_verified (and sampling_frame.py), verified units are keyed at the (task, outcome) 2-tuple level across all subgroups and horizons. merge.py constructs unit_of(t, r) as a 3-tuple (task_id, outcome_or_measure, subgroup) and tests `unit_of(t, r) in units_verified` on lines 429 and 451; a 3-tuple can never match a 2-tuple, so unit_verified is always 0 in results.csv and cells.csv. (Similarly, load_frame() line 79 indexes r['subgroup'], which will raise KeyError if sampling_frame.csv no longer has a subgroup column.)
 
 **Fix:** Align unit_of(t, r) with pull.py:units_verified by returning the 2-tuple (str(t.get('task_id')), str(C.value_of(r.get('outcome')) or r.get('measure') or '')) (or matching on unit_of(t, r)[:2] for units_verified membership), and verify against pull.py's body.
+
+**Checked:** real, nothing stored is affected.
+
+unit_of() gives (task, outcome, subgroup) and pull.units_verified() pairs (task, outcome): ('T1', 'O1', 'full sample') in {('T1', 'O1')} is False, so unit_verified can never be 1. No correction file exists, so 0 is also the right value today for all 2,637 rows of results.csv and 95,054 of cells.csv. The stored sampling_frame.csv has no task_id column, so load_frame() skips every row and never reaches r['subgroup'].
 
 ### main() drops routed stratum R into random stratum U, violating PPI assumptions
 
@@ -2186,6 +2524,10 @@ The module docstring (line 18) and estimate() docstring (line 160) specify three
 
 **Fix:** Preserve stratum 'R' (e.g. if r.get('stratum') in ('T', 'R'): d['stratum'] = r['stratum']) and ensure papers routed by route.py are assigned to stratum 'R' rather than 'U'.
 
+**Checked:** real, nothing stored is affected.
+
+main() (lines 528-533) gives a paper stratum T or else U: the rule replayed on frame rows T, R, U returns T, U, U. sampling_frame.draw writes only T and U (lines 92, 105), so nothing can mark a routed paper as R although the docstrings of the module and of estimate() provide for it; a routed paper reviewed in full would enter U as if drawn at random. The stored frame has no unit row and labeling/ppi_estimates.json (2 Nov) was computed with 0 labelled papers: all 73 estimates are the model-only value with badge ai_only, so this code path never ran on stored data; PPI was dropped on 18 Nov and nothing imports ppi.py.
+
 ### Reviewer tier re-routing outside d['tiers'] silently excludes the paper from all tiers
 
 `scripts/screening/apply_n_rule.py:56` · bug · confidence 0.85
@@ -2197,6 +2539,10 @@ verdicts = {t: ("include" if inc and t in tiers else "exclude") for t in d["tier
 verdicts is constructed only over d['tiers'] (the tiers that retrieved the record). If a reviewer approves a paper (reviewer_include='yes') and assigns it to a different tier in reviewer_tier (e.g., retrieved under ['T2'], re-routed to reviewer_tier='T1'), 'T2' is marked 'exclude' because it is not in tiers, and 'T1' is never added to verdicts, so the paper ends up with included_tiers='' and is silently dropped from every inclusion list.
 
 **Fix:** Build verdicts over the union of d['tiers'] and tiers (preserving TIERS order), e.g., for t in TIERS if t in d['tiers'] or (inc and t in tiers), so reviewer-assigned tiers are included.
+
+**Checked:** real, nothing stored is affected.
+
+In the constructed run of apply_n_rule.main() a paper retrieved under T2 that the reviewer included under T1 ended with no included tier. apply_n_rule.py belongs to the earlier one-run protocol: its inputs (fulltext_decisions.jsonl, review_queue.csv) and its outputs (final/summary.json, T1_includes_*.csv) exist nowhere in the working tree or in the git history, and the flow figure is built by scripts/search/paper_tables.flow_counts from other files.
 
 ### Sentinel t1_n = -1 ('not stated') is misclassified as 'no: n under the threshold'
 
@@ -2210,6 +2556,10 @@ Line 126 explicitly uses .lstrip("-") so negative integers are kept as integers 
 
 **Fix:** Treat negative t1_n values (in particular -1) as unknown: parse the integer and set g["t1_n"] = val if val >= 0 else "" (or check g["t1_n"] == "" or g["t1_n"] < 0 for "n unknown" on line 128).
 
+**Checked:** real, nothing stored is affected.
+
+Line 126 keeps a negative number and line 128 then reads it as under the threshold. No -1 reaches it in the stored data: calibration_adjudication.as_int turns '-1' into None upstream, the adjudication export's t1_n values are None or positive, the ledger's two are 204 and 181, and gold v1 has no negative t1_n (its 5 includes without a number are 'n unknown'). The script belongs to the first full-text calibration round, whose working files (the coders' Metalens exports, calibration_labels.csv, calibration_decisions.csv, calibration_T1.csv) were removed from the repository on 21 Nov 2026 (commit ea0eb2d1); it cannot run today, and its result survives only as gold v1 inside calibration/labels_reference.csv.
+
 ### Leaving c2 blank after marking c1=false retains stale v1 t1_work_outcome as author-verified v2 gold
 
 `scripts/screening/gold_v2.py:321` · methods · confidence 0.85
@@ -2222,6 +2572,10 @@ Line 321 explicitly allows a coder who finds criterion 1 (c1) false to leave c2 
 
 **Fix:** When s.get("c1") == "false" and not s.get("c2"), clear r["t1_work_outcome"] = "" (consistent with common.apply_stop_rule) instead of preserving the stale v1 value, or require coders to fill c2.
 
+**Checked:** real, a stored result is affected (1 gold cell in calibration/labels_reference.csv (d2a572062d17, t1_work_outcome: 'true', not assessed under t1v3). Its verdict stays exclude (criteria 1 and 4 are false; the paper is not a gate survivor), the cut is untouched, and pass2_eval's criterion-2 agreement goes from 120/131 to 119/130, 92% both ways (118/129 = 91% only if b735897a5d58's cell were blanked too).). **Status:** open: one gold cell (d2a572062d17); no reported figure changes.
+
+build() skips a blank cell and still stamps the row authors:<round>. In the four label files one paper has criterion 1 false with criterion 2 left blank where the old cell came from gold v1: d2a572062d17 (round 2: c1 false, c2 blank, c4 false; t1_work_outcome 'true' carried over, v2_source authors:review_round2). The three round-3 papers (c1 false only) keep a c2 that coders set under t1v3 in rounds 1 and 2, so those cells are not stale; b735897a5d58 (c1 unclear, c2 and c4 blank) keeps both v1 cells and is open.
+
 ### Leaving criterion 2 blank after marking criterion 1 false retains stale gold-v1 true cells
 
 `scripts/screening/gold_v2.py:321` · bug · confidence 0.85
@@ -2233,6 +2587,10 @@ if rid in key and any(s.get(k) for k in ("c1", "c2", "c4")):      # a coder who 
 When a coder follows the comment on line 321 and marks c1='false' while leaving c2 (or c4) blank, lines 323-324 ('if not s.get(k): continue') leave the old gold-v1 value (e.g. t1_work_outcome='true') intact while stamping v2_source as 'authors:<name>'. Because t1v3 narrowed criterion 2 to work outputs measured while AI is in use, a paper failing criterion 1 on in-use AI has an unverified or invalid v1 t1_work_outcome='true' preserved in labels_reference.csv. Checking pass2_eval.py and the exported label JSONs (not in this bundle) would settle whether per-criterion criterion-2 scores are affected.
 
 **Fix:** When c1 is set to 'false' and another shown criterion (c2, or c4 on a with_c4 round) is left blank, clear that unassessed cell to '' (matching common.apply_stop_rule) instead of keeping gold v1's value, or require coders to answer all shown criteria.
+
+**Checked:** real, a stored result is affected (1 gold cell in calibration/labels_reference.csv (d2a572062d17, t1_work_outcome: 'true', not assessed under t1v3). Its verdict stays exclude (criteria 1 and 4 are false; the paper is not a gate survivor), the cut is untouched, and pass2_eval's criterion-2 agreement goes from 120/131 to 119/130, 92% both ways (118/129 = 91% only if b735897a5d58's cell were blanked too).). **Status:** open: the same cell as 182.
+
+Duplicate of lead 182. build() skips a blank cell and still stamps the row authors:<round>. In the four label files one paper has criterion 1 false with criterion 2 left blank where the old cell came from gold v1: d2a572062d17 (round 2: c1 false, c2 blank, c4 false; t1_work_outcome 'true' carried over, v2_source authors:review_round2). The three round-3 papers (c1 false only) keep a c2 that coders set under t1v3 in rounds 1 and 2, so those cells are not stale; b735897a5d58 (c1 unclear, c2 and c4 blank) keeps both v1 cells and is open.
 
 ### Imports svgIn, widthOf, and esc are absent from shared.js signatures
 
@@ -2258,17 +2616,9 @@ for rid, m in all_records().items():
 
 **Fix:** If `all_records()` does not exclude `same_study.OUT_OF_ANALYSIS`, skip `rid in OUT_OF_ANALYSIS` inside `population()` (and sort `units` by `ukey(u)` inside each stratum in `draw()` so the seeded shuffle does not depend on `all_records()` iteration order).
 
-### ai_alone_arm() does not check ai_role == 'ai_only'
+**Checked:** real, nothing stored is affected.
 
-`scripts/extraction/taxonomy.py:1191` · methods · confidence 0.45
-
-```
-return _val(arm.get("control_type")) == "ai_alone" or mapped("sample_population_type", arm.get("sample_population_type")) == "ai_alone"
-```
-
-ai_alone_arm() is used to exclude arms in which no human did the work from the headline rule, dashboard, and pooled meta-analysis. However, it only checks control_type == 'ai_alone' (null on treatment arms) and sample_population_type == 'ai_alone' (not a built-in option in VARIABLES), ignoring ai_role == 'ai_only' (defined on line 1072 as 'no person did the work in this arm: the AI's own output was produced and scored'). Any AI-alone treatment arm whose sample_population_type is null, copied from the baseline arm, or an unmapped 'other' string returns False and can leak into the with-versus-without-AI analysis. Inspecting labeling/taxonomy/mapping.csv, scripts/extraction/headlines.py, and the extracted records would settle whether any AI-alone treatment arm lacks sample_population_type == 'ai_alone' or whether older records ever assigned ai_only to human-assisted arms.
-
-**Fix:** Verify against the extracted records and mapping.csv; if ai_role == 'ai_only' exclusively denotes no-human arms, add `or mapped("ai_role", arm.get("ai_role")) == "ai_only"` to ai_alone_arm().
+records.all_records() filters on status only. population() called in memory returns 1,622 units in 123 papers, 147 of them from the 11 papers of same_study.OUT_OF_ANALYSIS (7 other reports of a study, 4 excluded on review; cdac0b88059a is also in the test set). No draw was made from it: the stored labeling/sampling_frame.csv (23 Oct) holds 4 paper-level dry-run rows and no unit row, and round 1 was drawn by validation_draw.py, which leaves OUT_OF_ANALYSIS out (line 32). The unit frame was dropped with PPI on 18 Nov; only collect_labels.py imports the module, for the FRAME path.
 
 ### tailRank imported from charts/shared.js is absent from the module's exported signature list
 
@@ -2294,7 +2644,7 @@ study.js imports pctText from ./charts/shared.js, but pctText does not appear in
 
 **Fix:** Verify dashboard/js/charts/shared.js and ensure pctText is exported if missing, or import the replacement formatter.
 
-## Medium (422)
+## Medium (418)
 
 ### Empty more-complex half throws an uncaught TypeError in g and pct modes
 
@@ -2550,7 +2900,7 @@ For every task i, lines 150-153 sample a.per_task partners j and add the undirec
 
 ### Tie judgments are double-counted in reported judgment totals
 
-`scripts/extraction/pairwise.py:260` · bug · confidence 1.00
+`scripts/extraction/pairwise.py:265` · bug · confidence 1.00
 
 ```
 "position_agreement": (ag[0] / ag[1]) if ag[1] else None, "judgments": len(comps)}
@@ -2574,7 +2924,7 @@ Although save() catches exceptions when localStorage is unavailable (common on f
 
 ### _dec uses :g formatting and miscounts decimal places on scientific notation
 
-`scripts/extraction/pass_checks.py:421` · bug · confidence 1.00
+`scripts/extraction/pass_checks.py:440` · bug · confidence 1.00
 
 ```
 s = f"{float(v):g}"
@@ -2586,7 +2936,7 @@ When _dec falls back to numeric formatting (always for CI bounds at line 551 and
 
 ### p_se_inconsistent fires falsely when reported p lies inside the rounding interval
 
-`scripts/extraction/pass_checks.py:559` · bug · confidence 1.00
+`scripts/extraction/pass_checks.py:578` · bug · confidence 1.00
 
 ```
 if implied is not None and p is not None and cutoff_disagreement(p, implied[0]) and cutoff_disagreement(p, implied[1]):
@@ -2695,7 +3045,7 @@ Line 80 writes draw_judgment_ids.txt and draw_check_ids.txt inside T.EXTRACTION 
 
 ### routed() scores criterion rows against model_right and corrected, guaranteeing 0/n
 
-`scripts/extraction/validation_report.py:201` · inconsistency · confidence 1.00
+`scripts/extraction/validation_report.py:238` · inconsistency · confidence 1.00
 
 ```
 t.add(("resolved: model right", r.get("kind") or "?"), v == "model_right"); t.add(("resolved: corrected", r.get("kind") or "?"), v == "corrected")
@@ -2791,7 +3141,7 @@ match_row() accepts any rid: tag without checking membership in pool. Unlike mai
 
 ### coefficient_rows treats rows before blank/subheader rows as coefficient rows via vacuous all() and misclassifies SE rows before bracketed p-value/CI rows
 
-`scripts/extraction/pass_checks.py:218` · bug · confidence 0.99
+`scripts/extraction/pass_checks.py:237` · bug · confidence 0.99
 
 ```
 for i, r in enumerate(rows):
@@ -2805,7 +3155,7 @@ Two bugs occur on line 220: (1) If nxt is a subheader or spacer row whose cells 
 
 ### SPREAD_LABEL, PAREN_SE, and PAREN_SD cannot match dotted S.E. and S.D. abbreviations
 
-`scripts/extraction/pass_checks.py:352` · bug · confidence 0.99
+`scripts/extraction/pass_checks.py:371` · bug · confidence 0.99
 
 ```
 PAREN_SE = re.compile(r"\b(standard errors?|s\.?\s?e\.?s?|SEs?)\b[^.;]{0,50}\b(in|within)\s+(parentheses|brackets|parenthesis)|\b(parentheses|brackets)\b[^.;]{0,50}\b(standard errors?|SEs?)\b", re.I)
@@ -2924,23 +3274,9 @@ Because SPEC_COL omits word boundaries on se, s\.?e\.?, std\.?, obs, df, and 95,
 
 **Fix:** Require a non-word boundary (?!\w) after the short abbreviations (e.g., r"^\s*(?:s\.?e\.?|std\.?|standard error|p[-\s]?value|p|t[-\s]?stat|t|z|ci|95%?\s*ci|n|obs\.?|df|\(se\))(?!\w)").
 
-### exhibit_of substring fallback resolves Table 10/12/1A to Table 1
-
-`scripts/extraction/pass_checks.py:80` · bug · confidence 0.98
-
-```
-for t in ex.get(kind) or []:
-            a, b = norm(t.get("id")), n
-            if a and b and (a in b or b in a):
-```
-
-When an exact exhibit id match fails, exhibit_of() returns the first table or figure where one normalized id is a raw substring of the other. In a paper with Table 1 through Table 10, if src["exhibit"] is "Table 10: Robustness" (or if Table 10 was not transcribed and src["exhibit"] is "Table 10"), "table 1" is a substring of "table 10..." and Table 1 is returned first—either matching the wrong table or suppressing a fail-level source_exhibit_unknown issue. Also, line 74 contains a no-op .replace("table ", "table ") and fails to normalize "fig. " or normalize t.get("id").
-
-**Fix:** Normalize "tab. "/"tbl. " to "table " and "fig. " to "figure " on both name and t.get("id"), require word/token boundaries around the shorter string in the fallback (e.g., re.search(rf"(?<!\w){re.escape(a)}(?!\w)", b)), and return the longest matching id rather than the first.
-
 ### star_convention regexes mis-assign thresholds for space-separated p<cut * or **** notes and miss common phrasings
 
-`scripts/extraction/pass_checks.py:349` · bug · confidence 0.98
+`scripts/extraction/pass_checks.py:368` · bug · confidence 0.98
 
 ```
 STAR_LIST = re.compile(r"(\*{1,3})\s*,\s*(\*{1,3})\s*(?:,|and|&)\s*(\*{1,3})[^.;]*?" + _CUT + r"\s*,\s*" + _CUT + r"\s*,?\s*(?:and|&)?\s*" + _CUT, re.I)
@@ -2954,7 +3290,7 @@ Multiple regex defects cause wrong or missed star conventions: (1) On space-sepa
 
 ### Ratio estimates are tested against null 0 instead of null 1 in p-value, star, and t-stat checks
 
-`scripts/extraction/pass_checks.py:558` · methods · confidence 0.98
+`scripts/extraction/pass_checks.py:577` · methods · confidence 0.98
 
 ```
 implied = p_range(e, ev, se, n_obs) if se and se > 0 and ev is not None else None
@@ -3352,7 +3688,7 @@ Line 72 states that performance outcomes are categorized by their measure_kind, 
 
 ### ATOMIC_PROMPT and module docstring contradict unit_key() on whether arm pairs are part of a unit
 
-`labeling/headline_plan/trial_plan.py:256` · inconsistency · confidence 0.95
+`labeling/headline_plan/trial_plan.py:258` · inconsistency · confidence 0.95
 
 ```
 (outcome category x task x arm against reference arm, with the measures under each), and the
@@ -3364,7 +3700,7 @@ Line 256 of ATOMIC_PROMPT (and line 7 of the module docstring) defines a unit as
 
 ### Lower-bound check raises TypeError when claimed number has no digits (v is None)
 
-`labeling/headline_plan/trial_plan.py:451` · bug · confidence 0.95
+`labeling/headline_plan/trial_plan.py:453` · bug · confidence 0.95
 
 ```
 if not ch["verified"] and bound and any(v <= x_ <= v * 1.1 for x_ in cand):
@@ -3373,18 +3709,6 @@ if not ch["verified"] and bound and any(v <= x_ <= v * 1.1 for x_ in cand):
 ATOMIC_PROMPT allows non-digit numbers such as "two times" (line 264), for which claimed_value() returns v = None. Lines 448-449 check v is not None, but line 451 does not: if q["statement"] matches a lower-bound phrase (e.g., "more than two times"), bound is truthy and v <= x_ <= v * 1.1 raises TypeError (and an empty ch["number"] raises IndexError on .split()[0] at line 450). The except handler on line 453 catches this, clears ch["computed"] to None, and records a spurious error.
 
 **Fix:** Guard the lower-bound check with v is not None and ch["number"].split() before evaluating the regex and comparison.
-
-### Estimate-ID tie-breaker sorts lexicographically, picking E10 before E2
-
-`labeling/headline_plan/trial_plan.py:511` · bug · confidence 0.95
-
-```
-best = sorted(counts.items(), key=lambda kv: (-kv[1], in_appendix(kv[0]), kv[0]))
-```
-
-The tie-break rule states "then the first estimate id" (line 513), but sorting by kv[0] as a raw string puts "E10" (or "E10_1") ahead of "E2" (or "E2_1") whenever a paper has 10 or more estimates, picking a later estimate as the headline.
-
-**Fix:** Parse integer parts of the estimate ID in the sort key, e.g., tuple(int(p) for p in re.findall(r"\d+", kv[0])) (with kv[0] as final fallback), consistent with line 145.
 
 ### Published LaTeX captions and appendix text contain hardcoded counts, a stale path, and a duplicate table label
 
@@ -3629,7 +3953,7 @@ Calls are cached under labeling/llm/arm_stats_<phash>_<model>/calls.jsonl with k
 
 ### collect rejects legitimately empty object arrays while accepting missing or non-list keys
 
-`scripts/extraction/batch.py:148` · bug · confidence 0.95
+`scripts/extraction/batch.py:161` · bug · confidence 0.95
 
 ```
 if bad or (isinstance(ans, dict) and any(isinstance(v, list) and not v for k, v in ans.items() if r.get("items_are_objects", {}).get(k))):
@@ -3641,7 +3965,7 @@ In collect(), any top-level array-of-objects property that comes back as [] is u
 
 ### collect undercounts tokens on bad-JSON/cached items and wipes manifest usage on re-run
 
-`scripts/extraction/batch.py:152` · data-safety · confidence 0.95
+`scripts/extraction/batch.py:166` · data-safety · confidence 0.95
 
 ```
 m["collected_at"] = now(); m["state"] = state; m["errors"] = errors; m["usage"] = usage
@@ -3653,7 +3977,7 @@ In collect(), usage_of(resp.response) is called on line 144 only after both cach
 
 ### DIFF_TYPES omits standardized_difference, skipping p_ci_inconsistent checks on SMDs
 
-`scripts/extraction/checks.py:358` · bug · confidence 0.95
+`scripts/extraction/checks.py:382` · bug · confidence 0.95
 
 ```
 DIFF_TYPES = {"mean_difference", "regression_coefficient", "difference_in_differences", "interaction", "percent_change", "elasticity"}
@@ -3665,7 +3989,7 @@ standardized_difference (checked on line 428) has null value 0 like the other di
 
 ### mean_difference rounding tolerance uses max instead of min precision and skips m_c == 0
 
-`scripts/extraction/checks.py:469` · methods · confidence 0.95
+`scripts/extraction/checks.py:493` · methods · confidence 0.95
 
 ```
 d = max(_decimals(m_t, value_of(r.get("stats_quote")) or ""), _decimals(m_c, value_of(b.get("stats_quote")) or ""))
@@ -3869,7 +4193,7 @@ Because re.I is applied to the entire pattern, \b[A-Z]\d{1,2}\b matches any sing
 
 ### composites() marks all outcomes as composite when no non-composite outcome exists
 
-`scripts/extraction/headlines.py:83` · bug · confidence 0.95
+`scripts/extraction/headlines.py:208` · bug · confidence 0.95
 
 ```
 return out
@@ -3881,7 +4205,7 @@ The docstrings of `composites()` and the module specify that the composite tier 
 
 ### cached_call retry loop resets short flag, double-applies on_truncated, and doubles API calls
 
-`scripts/extraction/llm.py:97` · bug · confidence 0.95
+`scripts/extraction/llm.py:110` · bug · confidence 0.95
 
 ```
 user = on_truncated(user)
@@ -3977,7 +4301,7 @@ judge() keys the cache on system + user (line 173) under pairwise_{a.model}/call
 
 ### --cards ignores --neutral, --ids, --skip, and --out
 
-`scripts/extraction/pairwise.py:336` · bug · confidence 0.95
+`scripts/extraction/pairwise.py:341` · bug · confidence 0.95
 
 ```
 cs = cards(); OUT.mkdir(parents=True, exist_ok=True)
@@ -4003,7 +4327,7 @@ When exact matching fails, best_match() returns the first option whose normalize
 
 ### spread_issues compares raw-outcome SDs against SEs on incompatible scales
 
-`scripts/extraction/pass_checks.py:499` · methods · confidence 0.95
+`scripts/extraction/pass_checks.py:518` · methods · confidence 0.95
 
 ```
 if max(sd_t, sd_c) < se * (1 - 1e-9):
@@ -4015,7 +4339,7 @@ While line 497 restricts se_vs_sd_inconsistent to effect_type == 'mean_differenc
 
 ### stats_consistency treats any parenthesised cell in the next row as an SE and crashes on empty rows
 
-`scripts/extraction/pass_checks.py:579` · bug · confidence 0.95
+`scripts/extraction/pass_checks.py:598` · bug · confidence 0.95
 
 ```
 sib = rows[ri + 1] if ri + 1 < len(rows) and (norm(rows[ri + 1][0]).endswith("(se)") or (len(rows[ri + 1]) > ci and re.fullmatch(r"\s*\([^\)]*\)\s*", str(rows[ri + 1][ci] or "")))) else None
@@ -4027,7 +4351,7 @@ Only tables matching PAREN_SD (and not PAREN_SE) are excluded at line 578. In ta
 
 ### scale_checks misclassifies log-ratios as raw ratios and fails negative values
 
-`scripts/extraction/pass_checks.py:618` · bug · confidence 0.95
+`scripts/extraction/pass_checks.py:637` · bug · confidence 0.95
 
 ```
 is_ratio = bool(RATIO_TYPE.search(et)) or scale == "ratio"
@@ -4039,7 +4363,7 @@ RATIO_TYPE matches \bratio\b|\brelative risk\b anywhere in effect_type or effect
 
 ### scale_checks lets 'log'/'logs' in effect_units override explicit effect_scale and skips percent scale on differences
 
-`scripts/extraction/pass_checks.py:632` · bug · confidence 0.95
+`scripts/extraction/pass_checks.py:651` · bug · confidence 0.95
 
 ```
 if scale == "log_points" or re.search(r"\blogs?\b", str(e.get("effect_units") or ""), re.I):
@@ -4114,7 +4438,7 @@ Both the module docstring (lines 25-27) and the stderr warning (lines 388-389) s
 
 ### Non-interactive invocation without --yes bypasses confirmation and runs paid LLM calls
 
-`scripts/extraction/relabel.py:161` · data-safety · confidence 0.95
+`scripts/extraction/relabel.py:174` · data-safety · confidence 0.95
 
 ```
 if not a.yes and sys.stdin.isatty() and input("proceed? [y/N] ").strip().lower() != "y":
@@ -4150,7 +4474,7 @@ checks() reads only body_lines(raw) (line 114), which strips both the front matt
 
 ### without_abstract fails to drop abstract lines prefixed with 'Abstract' or shorter than 12 chars
 
-`scripts/extraction/split.py:81` · bug · confidence 0.95
+`scripts/extraction/split.py:82` · bug · confidence 0.95
 
 ```
 own = lambda l: len(norm(l)) >= 12 and norm(l) in an
@@ -4162,7 +4486,7 @@ When the PDF's first abstract line starts with a label on the same line (e.g., "
 
 ### Broken None guard in sign_vs_text filter: (re.match(...) or [None]) is always truthy
 
-`scripts/extraction/split.py:1187` · bug · confidence 0.95
+`scripts/extraction/split.py:1216` · bug · confidence 0.95
 
 ```
 issues = [i for i in issues if not (i["code"] == "sign_vs_text" and (re.match(r"estimates\[([^\]]+)\]", i["path"]) or [None])
@@ -4198,7 +4522,7 @@ Contrary to the docstring ('keyed by the string'), todo is kept in results.json 
 
 ### Removed subgroup strings retain stale non-zero row counts in subgroups.json
 
-`scripts/extraction/subgroups.py:116` · data-safety · confidence 0.95
+`scripts/extraction/subgroups.py:119` · data-safety · confidence 0.95
 
 ```
 done[s]["rows"] = n
@@ -4250,7 +4574,7 @@ Outcome-level fields created by _mirror() (such as outcome_finding mirroring fin
 
 ### manuscript_rows() emits internal evidence_items table as 'free text'
 
-`scripts/extraction/taxonomy.py:1219` · bug · confidence 0.95
+`scripts/extraction/taxonomy.py:1229` · bug · confidence 0.95
 
 ```
 if v["filled"] in ("human", "summary") and v["level"] != "outcome" or v["field"] in ("exclusion_reason", "study_notes", "task_notes",
@@ -4322,7 +4646,7 @@ When an issue message names a field and value such as 'sd = 1.6 does not appear.
 
 ### task_type omitted from coder-coder category agreement
 
-`scripts/extraction/validation_report.py:168` · inconsistency · confidence 0.95
+`scripts/extraction/validation_report.py:204` · inconsistency · confidence 0.95
 
 ```
 for name, idc, col in (("j_tasks", "task", "category"), ("j_arms", "arm", "category"), ("j_outcomes", "outcome", "category")):
@@ -4562,7 +4886,7 @@ Line 750 runs after apply_decisions (line 748) and with_answers (line 749) and m
 
 ### report() raises KeyError on tier-restricted metrics and main() fails to pass prompt tiers to metrics()
 
-`scripts/screening/evaluate.py:228` · bug · confidence 0.95
+`scripts/screening/evaluate.py:230` · bug · confidence 0.95
 
 ```
 v = m["tiers"][t]
@@ -4574,7 +4898,7 @@ metrics() accepts a tiers parameter specifically to restrict m["tiers"] to a sub
 
 ### --pool silently overwrites filled-in exclusion audit CSVs by default
 
-`scripts/screening/evaluate.py:430` · data-safety · confidence 0.95
+`scripts/screening/evaluate.py:432` · data-safety · confidence 0.95
 
 ```
 write_csv(queues_dir / "audit_excludes.csv", sheet(audit), cols)
@@ -4898,7 +5222,7 @@ QUERY returns one row per PDF attachment in itemAttachments, and library_rows() 
 
 ### Containment-only cache check breaks narrower windows and creates double-counted overlapping slices
 
-`scripts/search/arxiv_search.py:222` · bug · confidence 0.95
+`scripts/search/arxiv_search.py:224` · bug · confidence 0.95
 
 ```
 if k.split("_")[0] >= str(d0) and k.split("_")[1] <= str(d1)}
@@ -5066,7 +5390,7 @@ Two issues affect the published paragraph in summarise() (also registered in win
 
 ### SCALE_UNITS labels probit and other index-model coefficients as 'log odds'
 
-`scripts/extraction/split.py:855` · methods · confidence 0.92
+`scripts/extraction/split.py:884` · methods · confidence 0.92
 
 ```
 SCALE_UNITS = {"log_points": "log points", "sd_units": "SDs", "logit_or_probit": "log odds", "percentage_points": "percentage points", "percent": "percent"}
@@ -5116,7 +5440,7 @@ In STAGES, the match stage (active in LABELS_STAGES) uses 'outcome_name' as the 
 
 ### --summary mutates cache files and writes error rows if a paper's text file changed
 
-`scripts/screening/fulltext_judge.py:468` · data-safety · confidence 0.92
+`scripts/screening/fulltext_judge.py:477` · data-safety · confidence 0.92
 
 ```
 (store_dir / f"{rid}.jsonl").rename(store_dir / f"{rid}.jsonl.stale-{side.read_text().strip()[:8]}")
@@ -5128,7 +5452,7 @@ Running with --summary (documented as "rebuild the summary from the cache only")
 
 ### snap_quote rescues failed quotes at 0.8 similarity without human review, contradicting the 0.9 protocol
 
-`scripts/screening/fulltext_judge.py:492` · inconsistency · confidence 0.92
+`scripts/screening/fulltext_judge.py:501` · inconsistency · confidence 0.92
 
 ```
 rec.update(model_quote=q, quote=hit[0], page=hit[1], check="snapped")
@@ -5368,7 +5692,7 @@ within averages each multi-task paper's sample variance with equal weight, givin
 
 ### Summary banner attributes all atomic claims (including discussion claims) to abstract sentences
 
-`labeling/headline_plan/trial_page.py:209` · inconsistency · confidence 0.90
+`labeling/headline_plan/trial_page.py:210` · inconsistency · confidence 0.90
 
 ```
 <div class="band"><b>{len(d['units'])} units</b> from {len(d['tasks'])} tasks, {len(d['outcomes'])} measures and {len(d['estimands'])} estimands · <b>{len(d['atomic_claims'])} atomic claims</b> from {sum(1 for s in d['abstract_sentences'] if s['kind'] == 'result')} abstract sentences, {n_num} with a number · <b>{len(d['chains'])} number chains</b>, {n_ver} verified in code · units with a headline 
@@ -5377,18 +5701,6 @@ within averages each multi-task paper's sample variance with equal weight, givin
 As shown on line 161 (a.get('source') == 'discussion'), d['atomic_claims'] contains both abstract claims and discussion claims. Counting len(d['atomic_claims']) and n_num alongside 'from N abstract sentences' misstates the abstract-claim count whenever the discussion contributes claims for units not covered by the abstract.
 
 **Fix:** Separate abstract and discussion claim counts (for example, filter a.get('source') != 'discussion' for the abstract count and report discussion claims separately) or reword the banner to state that the total includes discussion claims.
-
-### in_appendix() regex with re.I misclassifies main-text exhibit labels as appendix
-
-`labeling/headline_plan/trial_plan.py:481` · bug · confidence 0.90
-
-```
-return bool(re.search(r"\b(appendix|[A-Z]\d|supplement)", ex, re.I))
-```
-
-Because re.I is applied to the whole pattern, \b[A-Z]\d matches any single letter (upper or lower case) followed by a digit at a word boundary anywhere in the exhibit string, such as "Table 1, Panel B2", "Table 2 (m1)", "Table 1, c1", "Table 3 (t1)", or "Figure 1 (h1)". Main-text estimates with such labels are falsely treated as appendix exhibits during tie-breaking on line 511 (unlike line 212, which matches ^(Table|Figure|Fig\.?)\s*[A-Z]\d without re.I).
-
-**Fix:** Match appendix/supplement case-insensitively separately from case-sensitive exhibit numbering anchored to Table/Figure/Fig., e.g., bool(re.search(r"\b(appendix|supplement)\b", ex, re.I) or re.search(r"\b(Table|Figure|Fig\.?)\s*[A-Z]\d", ex)).
 
 ### kappa() returns 1.0 when chance agreement pe == 1, conflicting with kap() and Cohen's kappa definition
 
@@ -5502,18 +5814,6 @@ M.IMPORT_PILOT retains import files from earlier runs and is not pruned when pap
 
 **Fix:** Build every from the documents actually present in the released Metalens dataset (e.g., from /api/documents for dataset ds or the downloaded release metadata) rather than globbing M.IMPORT_PILOT.
 
-### Non-estimate numbers (verified is None) are mislabeled as failing reproduction in Section 3
-
-`scripts/dashboard/paper_pages.py:369` · bug · confidence 0.90
-
-```
-chs = [self.chains[k] for k in self.chains if k == a["id"] or k.startswith(a["id"] + "/")]
-```
-
-As documented on line 447, chain entries with `verified is None` represent counts, model names, and figure numbers intentionally excluded from verification, so they have no `printed_in` or `formula` fields. Unlike hover() on line 218 (which filters `ch.get("verified") is not None`), claim_match_words() passes these entries to chain_words(), where line 378 falls through to "no formula over the printed values reproduces it". Readers of Section 3 ("What the abstract claims") are falsely told that sample counts, model names, or figure numbers could not be reproduced.
-
-**Fix:** Filter `self.chains[k].get("verified") is not None` in claim_match_words() to match hover() on line 218, or add an explicit branch in chain_words() for `ch.get("verified") is None` so it does not print the failure text.
-
 ### Full-read exclusion tally crashes on unmapped criteria and can double-count audited exclusions
 
 `scripts/dashboard/screening_flow.py:91` · bug · confidence 0.90
@@ -5530,7 +5830,7 @@ FULL_READ_REASON (line 32) only maps 'sample size' and 'work outcome', so indexi
 
 ### base_rows only indexes vs_arm=None rows, breaking checks on contrasts against non-baseline arms
 
-`scripts/extraction/checks.py:403` · bug · confidence 0.90
+`scripts/extraction/checks.py:427` · bug · confidence 0.90
 
 ```
 if value_of(r.get("vs_arm")) is None:
@@ -5638,7 +5938,7 @@ Because the regex does not handle dotted numbers, Roman numerals, multi-letter a
 
 ### triage overwrites runs_found and runs_of across multiple rows for the same estimate_id
 
-`scripts/extraction/pass_checks.py:710` · bug · confidence 0.90
+`scripts/extraction/pass_checks.py:729` · bug · confidence 0.90
 
 ```
 found, of = rn.get("found"), rn.get("of")
@@ -5710,7 +6010,7 @@ In `field_schema()`, when `v["required"]` is `False`, `value` is typed as nullab
 
 ### without_abstract stops at the first blank line on multi-paragraph abstracts when tail wraps
 
-`scripts/extraction/split.py:79` · bug · confidence 0.90
+`scripts/extraction/split.py:80` · bug · confidence 0.90
 
 ```
 j = next((k for k in range(i + 1, min(len(lines), i + 80)) if not lines[k].strip()), min(len(lines) - 1, i + 30))
@@ -5722,7 +6022,7 @@ tail is built from the last six words of the abstract and searched within a sing
 
 ### cell_checks emits list-index paths (estimates[{i}]) while finish expects estimate_id paths
 
-`scripts/extraction/split.py:1163` · inconsistency · confidence 0.90
+`scripts/extraction/split.py:1192` · inconsistency · confidence 0.90
 
 ```
 out.append({"path": f"estimates[{i}]", "code": "cell_text_mismatch", "severity": "warn",
@@ -5810,7 +6110,7 @@ In SCALE, branch 4 matches '<N>-<M> range' (leaving empirical ranges such as 'in
 
 ### unsure verdicts counted as model failures in judgment(), inconsistent with check()
 
-`scripts/extraction/validation_report.py:156` · inconsistency · confidence 0.90
+`scripts/extraction/validation_report.py:191` · inconsistency · confidence 0.90
 
 ```
 if "→ no unit matched" not in str(r.get("sentence") or "") and r.get("verdict") not in (None, ""):
@@ -5978,7 +6278,7 @@ baseline() hardcodes the prompt hash '764c771f51' instead of using fulltext_judg
 
 ### Unverified or empty t1_n sample-size quotes never flag human_review
 
-`scripts/screening/fulltext_judge.py:517` · inconsistency · confidence 0.90
+`scripts/screening/fulltext_judge.py:526` · inconsistency · confidence 0.90
 
 ```
 n_check = check_quote(n_ans.get("quote"), int(n_ans.get("page") or 0), pages) if n_ans.get("value", -1) >= 0 else "empty"
@@ -6194,7 +6494,7 @@ ArXiv, Crossref, and OpenAlex all apply exact YYYY-MM-DD date filters, whereas S
 
 ### Exact p_value is discarded whenever p_reported contains significance stars
 
-`scripts/extraction/split.py:941` · bug · confidence 0.88
+`scripts/extraction/split.py:970` · bug · confidence 0.88
 
 ```
 if p_reported and re.search(r"[<>≤≥*]", str(p_reported)):            # printed as an inequality or stars: no number
@@ -6254,7 +6554,7 @@ Line 53 states this computes "tasks whose 95% band includes the minimum task's b
 
 ### Per-dimension binary AUC evaluates only run r1 while ignoring r2
 
-`labeling/complexity/pairwise/full_neon/audit.py:170` · inconsistency · confidence 0.85
+`labeling/complexity/pairwise/full_neon/audit.py:173` · inconsistency · confidence 0.85
 
 ```
 "auc_dim": {c: auc([th[c][t] for t in by if B[t]["runs"]["r1"][c] == "yes"], [th[c][t] for t in by if B[t]["runs"]["r1"][c] == "no"]) for c in codes},
@@ -6266,7 +6566,7 @@ Unlike yes_r1, auc_dim is named as a full per-dimension agreement metric alongsi
 
 ### Decisions table marks chains with verified=None as 'number not reproduced'
 
-`labeling/headline_plan/trial_page.py:82` · inconsistency · confidence 0.85
+`labeling/headline_plan/trial_page.py:83` · inconsistency · confidence 0.85
 
 ```
 chip = ("<span class='chip ok'>number verified</span>" if ch and ch.get("verified") else "<span class='chip bad'>number not reproduced</span>" if ch else "")
@@ -6423,7 +6723,7 @@ KEYWORDS[0] ('references', line 29) matches headings containing ethics, data ava
 
 ### verify_parts can mark empty parts as 'fragments' and restore unverified quotes without updating check status
 
-`scripts/extraction/split.py:646` · bug · confidence 0.85
+`scripts/extraction/split.py:675` · bug · confidence 0.85
 
 ```
 ok = all(check_passage({"q": q, "p": pg}, pages, rpages, "q", "p")["check"] in FOUND for q, pg in parts if q)
@@ -6435,7 +6735,7 @@ verify_parts checks len(parts) < 2 before filtering out empty strings, so if all
 
 ### Percent-change sign check uses raw est['mean_ref'] even when mean_ref_kind is 'baseline' or 'pooled'
 
-`scripts/extraction/split.py:975` · methods · confidence 0.85
+`scripts/extraction/split.py:1004` · methods · confidence 0.85
 
 ```
 implied = (est["mean_treat"] - est["mean_ref"]) / abs(est["mean_ref"]) * 100     # the two arms' means decide the sign (18 Nov 2026)
@@ -7023,7 +7323,7 @@ merge.py uses records.all_records() so four-pass split records under labeling/sp
 
 ### Re-running a paper with a halved pass-c call may re-trigger the truncated API call
 
-`scripts/extraction/split.py:1306` · data-safety · confidence 0.45
+`scripts/extraction/split.py:1354` · data-safety · confidence 0.45
 
 ```
 ans = cached_call(cache, client, k, estimates_prompt(), estimates_user(title, es, ex, text, active, note), ESTIMATES_SCHEMA,
@@ -7047,7 +7347,7 @@ Two open-vocabulary variables are multi-select (data_source on line 391 and focu
 
 ### Multi-label j_tasks category comparison may mismatch list storage or comma spacing
 
-`scripts/extraction/validation_report.py:127` · inconsistency · confidence 0.45
+`scripts/extraction/validation_report.py:154` · inconsistency · confidence 0.45
 
 ```
 t.add(("category agreement coder–model", "task category"), norm(r.get("category")) == labels[tid])
@@ -7385,7 +7685,7 @@ read_export() splits the RIS text on ER lines keeping every non-whitespace chunk
 
 ### localfilter.py and probe.py check top-level blocks.get('frozen') instead of render.frozen_entry/frozen_window
 
-`scripts/search/localfilter.py:126` · inconsistency · confidence 0.40
+`scripts/search/localfilter.py:128` · inconsistency · confidence 0.40
 
 ```
 "blocks_frozen": blocks.get("frozen", False),
@@ -7395,7 +7695,7 @@ manual_kit.py (line 84) and institutional_search.py (line 406) determine freeze 
 
 **Fix:** After checking blocks.json and render.py, use frozen_entry(variant, blocks) in localfilter.py (and per-variant frozen_entry / frozen_window in probe.py) if freezing is tracked per variant rather than globally.
 
-## Low (111)
+## Low (110)
 
 ### Unused state.demoView, unused platform/metric descriptor fields, and redundant stroke branch
 
@@ -7565,18 +7865,6 @@ s.replace("other: ", "other: ") replaces a substring with the identical string a
 
 **Fix:** Remove .replace("other: ", "other: ") if the lowercase prefix should be kept, or change the second argument to the intended replacement (such as "" or "Other: ").
 
-### No-op comprehension with 'and False' in _renderings
-
-`scripts/extraction/checks.py:135` · dead-code · confidence 1.00
-
-```
-out = {s.lstrip("0") if s.startswith("0.") and False else s for s in out}
-```
-
-Because of 'and False', this line always leaves out unchanged; leading-zero dropping is instead handled in number_in_quote (lines 150-152).
-
-**Fix:** Remove line 135.
-
 ### Unused import html
 
 `scripts/extraction/dashboard.py:16` · dead-code · confidence 1.00
@@ -7627,7 +7915,7 @@ The module docstring (line 6) documents '--validate [--ids FILE]' as checking im
 
 ### pairs_only enters an infinite loop when cross-paper pairs are fewer than target
 
-`scripts/extraction/pairwise.py:305` · bug · confidence 1.00
+`scripts/extraction/pairwise.py:310` · bug · confidence 1.00
 
 ```
 while len(human) < min(n_pairs, len(ids) * (len(ids) - 1) // 2):
@@ -7831,7 +8119,7 @@ Lines 19-21 state that the script writes screening/fulltext/T1/status.csv and sc
 
 ### Unused kept_ids variable in localfilter.store
 
-`scripts/search/localfilter.py:112` · dead-code · confidence 1.00
+`scripts/search/localfilter.py:114` · dead-code · confidence 1.00
 
 ```
 kept_ids = {id(r) for r in kept}
@@ -7867,7 +8155,7 @@ Line 375 copies each search result JSON into final/data/search/results/<name>, b
 
 ### parse_p fails to parse parenthesized or bracketed p-value inequalities such as (<0.001) or [< 0.01]
 
-`scripts/extraction/pass_checks.py:393` · inconsistency · confidence 0.98
+`scripts/extraction/pass_checks.py:412` · inconsistency · confidence 0.98
 
 ```
 m = re.search(r"(?:^|\bp\s*)(?:<|≤|<=|below)\s*" + _CUT, s, re.I)
@@ -7905,7 +8193,7 @@ todo()'s docstring (line 273) promises to report "verified with a cell empty", b
 
 ### Unused helper months() and unused imports in arxiv_search.py
 
-`scripts/search/arxiv_search.py:88` · dead-code · confidence 0.98
+`scripts/search/arxiv_search.py:90` · dead-code · confidence 0.98
 
 ```
 def months(d0, d1):
@@ -8123,7 +8411,7 @@ Because line 953 ignores imported.csv when split is True and line 1000 returns b
 
 ### Unused helper outcomes_of(rid)
 
-`scripts/extraction/validation_report.py:85` · dead-code · confidence 0.95
+`scripts/extraction/validation_report.py:108` · dead-code · confidence 0.95
 
 ```
 def outcomes_of(rid):
@@ -8267,7 +8555,7 @@ Unlike every other adapter (arxiv.py, crossref.py, nber.py, semanticscholar.py),
 
 ### _blank omits 'proposed' key on open fields that have their own quote
 
-`scripts/extraction/split.py:769` · inconsistency · confidence 0.92
+`scripts/extraction/split.py:798` · inconsistency · confidence 0.92
 
 ```
 return {v["field"]: ({"value": None, "quote": "", "page": 0} if S.wrapped(v) and v["ev"] == "value" and not v["qg"] else
@@ -8339,7 +8627,7 @@ Line 63 explicitly allows non-integer strings for p['n'], and line 76 interpolat
 
 ### GRIM check requires n is not None even though it uses n_obs or n
 
-`scripts/extraction/checks.py:444` · bug · confidence 0.90
+`scripts/extraction/checks.py:468` · bug · confidence 0.90
 
 ```
 if m_t is not None and n is not None and value_of(r.get("measure_kind")) in COUNT_KINDS:
@@ -8363,7 +8651,7 @@ AGGREGATE = re.compile(r"\b(composite|overall|aggregate|aggregated|combined|aver
 
 ### significance_issues regex truncates four-star significance (****) to three stars (***) 
 
-`scripts/extraction/pass_checks.py:447` · bug · confidence 0.90
+`scripts/extraction/pass_checks.py:466` · bug · confidence 0.90
 
 ```
 tail = re.search(r"(\*{1,3})\s*$", str(e.get("cell_as_printed") or e.get("effect_reported") or ""))
@@ -8375,7 +8663,7 @@ Because the pattern lacks a negative lookbehind for '*', a four-star cell such a
 
 ### several_main_for_one_contrast does not normalize subgroup and only scores the first duplicate estimate
 
-`scripts/extraction/pass_checks.py:642` · inconsistency · confidence 0.90
+`scripts/extraction/pass_checks.py:661` · inconsistency · confidence 0.90
 
 ```
 mains[(x.get("task_id"), x.get("arm_id"), x.get("vs_arm_id"), x.get("outcome_id"), x.get("subgroup") or "", x.get("horizon") or "")].append(e)
@@ -8387,7 +8675,7 @@ First, subgroup is keyed verbatim rather than normalized with FULL_SAMPLE as lin
 
 ### Pass c prompt contradicts itself on whether two exhibits of the same quantity are one estimate or two
 
-`scripts/extraction/split.py:497` · inconsistency · confidence 0.90
+`scripts/extraction/split.py:502` · inconsistency · confidence 0.90
 
 ```
 or a different exhibit reporting the same quantity are each an estimate. Estimates of the
@@ -8531,7 +8819,7 @@ The docstring states that generated pages work when opened directly from disk, a
 
 ### complex_by_rank_block outputs counts rather than shares on unequal final block
 
-`labeling/complexity/pairwise/full_neon/audit.py:176` · inconsistency · confidence 0.85
+`labeling/complexity/pairwise/full_neon/audit.py:179` · inconsistency · confidence 0.85
 
 ```
 A["binary"]["complex_by_rank_block"] = [{"from": i + 1, "to": min(i + 20, len(order)), "complex": sum(1 for t in order[i:i + 20] if B[t]["complex"] == "yes")} for i in range(0, len(order), 20)]
@@ -8543,7 +8831,7 @@ Line 174 states this computes the "share complex per block of 20 ranks", but lin
 
 ### Discussion claim cards omit subgroup_or_horizon qualifier
 
-`labeling/headline_plan/trial_page.py:172` · inconsistency · confidence 0.85
+`labeling/headline_plan/trial_page.py:173` · inconsistency · confidence 0.85
 
 ```
 f"<div><b>{E(a['id'])}</b> {E(a['statement'])} <span class='mut'>→ {E(u['id'] + ' · ' + FT.get(u['category'], u['category']) + ' · task ' + u['task']) if u else 'no unit'} · {E(a['direction'])}</span> "
@@ -8555,7 +8843,7 @@ claims_section() (line 142) displays a['subgroup_or_horizon'] when present on an
 
 ### spread_issues scrapes parenthesised numbers from rows[ri + 1] even when it is a different variable row
 
-`scripts/extraction/pass_checks.py:515` · bug · confidence 0.85
+`scripts/extraction/pass_checks.py:534` · bug · confidence 0.85
 
 ```
 cells = " ".join(str(c) for c in rows[ri][1:]) + (" " + " ".join(str(c) for c in rows[ri + 1][1:]) if ri + 1 < len(rows) else "")
@@ -8567,7 +8855,7 @@ In descriptive tables whose note says 'standard deviations in parentheses', SDs 
 
 ### derive_findings and derive_contrast leave stale *_proposed values after overwriting coded fields
 
-`scripts/extraction/split.py:384` · bug · confidence 0.85
+`scripts/extraction/split.py:389` · bug · confidence 0.85
 
 ```
 o["measure_kind"] = None
@@ -8639,7 +8927,7 @@ SCHOLAR (lines 35-57) and BROOKINGS (lines 58-63) are never referenced anywhere 
 
 ### Generated UTF-8 HTML document omits charset declaration
 
-`labeling/headline_plan/trial_page.py:183` · bug · confidence 0.80
+`labeling/headline_plan/trial_page.py:184` · bug · confidence 0.80
 
 ```
 page = f"""<title>Headline Estimate Trial</title>
@@ -8712,7 +9000,7 @@ Line 35 indicates T2 is curated by hand and not labelled, and line 157 restricts
 
 ### Abstract claims filter does not exclude discussion claims if sentence IDs overlap
 
-`labeling/headline_plan/trial_page.py:135` · bug · confidence 0.40
+`labeling/headline_plan/trial_page.py:136` · bug · confidence 0.40
 
 ```
 subs = [a for a in d["atomic_claims"] if a["sentence_id"] == s["id"]]
@@ -8734,31 +9022,55 @@ metalens_export.py emits a placeholder payload marked 'schema': 'pending' becaus
 
 **Fix:** Remove metalens_export.py if fulltext_metalens.py has replaced it.
 
-## Quoted code not found in the file (26)
+## Quoted code not found in the file (50)
 
 - `scripts/analysis/cx_expertise.py:73` (high) Mann-Whitney p-value is printed under the label 'rank-biserial'
 - `scripts/dashboard/taxonomy_page.py:167` (high) Outcome and subgroup category study counts double-count studies
-- `scripts/extraction/dashboard.py:144` (high) Unescaped innerHTML injection causes XSS and corrupts HTML on < and quotes
+- `scripts/extraction/checks.py:131` (high) _renderings rounds numbers to fewer decimals, causing false matches and wrong decimal counts — checked: real, a stored result is affected; fixed 30 Nov 2026
+- `scripts/extraction/checks.py:146` (high) number_in_quote matches integers against decimal and comma-separated numbers — checked: real, a stored result is affected; fixed 30 Nov 2026
+- `scripts/extraction/dashboard.py:144` (high) Unescaped innerHTML injection causes XSS and corrupts HTML on < and quotes — checked: real, nothing stored is affected
+- `scripts/extraction/merge.py:110` (high) Substring check against PREPRINT_VENUES misclassifies peer-reviewed 'Organization' journals as preprints — checked: real, a stored result is affected; fixed 30 Nov 2026
 - `scripts/analysis/meta.py:412` (high) one_per_study fits an unidentified two-component CHE model to size-1 clusters and understates tau
 - `dashboard/js/calc/complexity.js:48` (high) spearman breaks ties by input order instead of averaging ranks, producing order-dependent correlations
+- `labeling/headline_plan/trial_plan.py:140` (high) Cache key for task_chunks omits tasks_arms_text(es) and title — checked: real, nothing stored is affected; fixed 30 Nov 2026
+- `scripts/extraction/pairwise.py:221` (high) Bradley-Terry standard errors invert only the Hessian diagonal — checked: real, a stored result is affected; fixed 30 Nov 2026
 - `scripts/extraction/ref_means.py:123` (high) ref_means cache key omits needs and PDF text, mis-mapping stale answers to new outcomes
 - `scripts/extraction/split.py:931` (high) verify_parts overwrites reference-row mean_ref_quote with the treatment estimate's quote
+- `scripts/extraction/subgroups.py:107` (high) Model-classified full_sample subgroups are overwritten with category other — checked: real, a stored result is affected; fixed 30 Nov 2026
+- `scripts/screening/label_ui.py:123` (high) Keyboard shortcuts ignore modifier keys, so Ctrl+F/Cmd+F silently marks a criterion false — checked: cannot be told; fixed in the page's source 30 Nov 2026; the batch-3 pages built on 24 Nov carry the old handler until they are rebuilt
+- `scripts/search/arxiv_search.py:227` (high) Partial arXiv end-of-day slices are permanently frozen as complete in cache — checked: real, a stored result is affected; fixed in the code; the cached slices of 17-20 Sept and 2-4 Oct 2026 are still short until the arXiv search is refreshed
 - `dashboard/js/calc/who-benefits.js:18` (high) LOW_FIRST_VS regex flips the sign of common low-first and non-vs interaction contrasts
 - `dashboard/js/charts/direction.js:192` (high) by_task_type[].estimates in window.__sections includes untested rows while top-level estimates excludes them
 - `dashboard/js/charts/over-time.js:99` (high) Footer count double-counts studies reporting both time saved and output quality
 - `dashboard/js/study.js:11` (high) sig() misparses p-values with prefixes, lower bounds, single asterisks, Unicode symbols, and zero CIs
 - `dashboard/js/study.js:12` (high) sig() throws TypeError when d.p is null, undefined, or a number
 - `dashboard/js/study.js:50` (high) Study result tables merge distinct vs_arm contrasts and label the header from unfiltered rows[0]
+- `labeling/headline_plan/trial_plan.py:370` (high) Duplicate claim_id when a restatement sentence contains multiple numbers — checked: real, a stored result is affected; fixed 30 Nov 2026
+- `labeling/headline_plan/trial_plan.py:490` (high) Direct numeric claim branches drop to empty main list and skip unit estimate validation — checked: real, a stored result is affected; fixed 30 Nov 2026
 - `scripts/analysis/section_summary.py:339` (high) Number verification pool includes previous-release numbers and unverified summaries
 - `scripts/dashboard/taxonomy_page.py:161` (high) Subgroup terms and row counts come from mutable subgroups.json instead of the release
+- `scripts/extraction/checks.py:164` (high) number_on_page matches unanchored digit substrings in stripped text, suppressing failures for SE, CI, and p-value — checked: real, a stored result is affected; fixed 30 Nov 2026
+- `scripts/extraction/relabel.py:67` (high) apply_to_split drops new proposed terms from wrapped cells and keeps stale ones — checked: real, a stored result is affected; fixed 30 Nov 2026
 - `scripts/extraction/split.py:948` (high) is_ratio ignores effect_scale == 'ratio', negating ratios instead of inverting them
+- `scripts/extraction/task_label.py:114` (high) key_of() includes task_label for non-single_task entries — checked: real, nothing stored is affected; fixed 30 Nov 2026
 - `scripts/extraction/validation_draw.py:72` (high) Subsequent validation batches do not exclude papers already drawn in validation_draw.csv
+- `scripts/extraction/validation_report.py:117` (high) Arms and outcomes collide across tasks when keyed only by first line — checked: real, nothing stored is affected; fixed 30 Nov 2026
+- `scripts/extraction/validation_report.py:154` (high) Unit recall counts coder-rejected false-positive model rows as true positives — checked: real, nothing stored is affected; fixed 30 Nov 2026
+- `labeling/headline_plan/trial_plan.py:493` (high) Restatement rule counts all number strings instead of distinct estimates, discarding valid headlines — checked: real, a stored result is affected; fixed 30 Nov 2026
+- `scripts/extraction/validation_report.py:112` (high) Skipping blank design fields hides model hallucinations and one-sided coder disagreements — checked: real, nothing stored is affected; fixed 30 Nov 2026
+- `scripts/screening/evaluate.py:136` (high) metrics() omits n_gate_applied, evaluating a different decision rule than record_decision() and pool_decisions() — checked: real, nothing stored is affected; fixed 30 Nov 2026
+- `scripts/extraction/taxonomy.py:1191` (high) ai_alone_arm() does not check ai_role == 'ai_only' — checked: real, a stored result is affected; fixed 30 Nov 2026
 - `scripts/extraction/pass_checks.py:95` (medium) first_number turns thousands-separator commas into decimal points
+- `scripts/extraction/pass_checks.py:80` (medium) exhibit_of substring fallback resolves Table 10/12/1A to Table 1
 - `scripts/screening/fetch_pdfs.py:255` (medium) --dry-run appends dry-run rows to fetch_log.csv and never prints routes
+- `labeling/headline_plan/trial_plan.py:511` (medium) Estimate-ID tie-breaker sorts lexicographically, picking E10 before E2
 - `scripts/screening/fetch_pdfs.py:142` (medium) landing_pdf() requests blocked hosts via doi.org redirects before checking BLOCKED
+- `labeling/headline_plan/trial_plan.py:481` (medium) in_appendix() regex with re.I misclassifies main-text exhibit labels as appendix
+- `scripts/dashboard/paper_pages.py:369` (medium) Non-estimate numbers (verified is None) are mislabeled as failing reproduction in Section 3
 - `scripts/screening/fetch_pdfs.py:148` (medium) landing_pdf() fails to HTML-unescape citation_pdf_url and misses single-quoted meta tags
 - `scripts/extraction/split.py:1355` (medium) load_primary misses a run's own halved estimates and older design_hash, mixing primary files into runs/<tag>
 - `scripts/screening/calibration_review.py:680` (medium) read_exports may not populate review-page answers expected by answers_for and with_answers
 - `dashboard/js/study.js:68` (medium) Strict equality against DOM dataset strings drops all rows if rec.id or arm_id is numeric
+- `scripts/extraction/checks.py:135` (low) No-op comprehension with 'and False' in _renderings
 - `scripts/screening/fetch_pdfs.py:244` (low) Dead broken rows initializer (and stale docstring log path) in fetch_pdfs.py
 - `scripts/screening/calibration_review.py:57` (low) HEDGE regex puts question mark after \b, missing non-word-preceded question marks

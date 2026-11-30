@@ -133,7 +133,9 @@ def metrics(decisions, reference, sample, tiers=None):
     assessed = {rid: [t for t in decisions[rid]["decision"]["verdicts"]
                       if tier_labelled(ref_agg[rid], t)] for rid in ids}
     ref_dec = {rid: decide(ref_agg[rid], assessed[rid]) for rid in ids}
-    mod_dec = {rid: decide(decisions[rid]["agg"], assessed[rid]) for rid in ids}
+    # the model's decision as record_decision takes it, the abstract's size gate included (left out here until 30 Nov 2026:
+    # a record the gate excludes counted as kept; none of the 200 reference records was gated, 4 of the next batch's 27 are)
+    mod_dec = {rid: decide(decisions[rid]["agg"], assessed[rid], n_gate=bool(decisions[rid].get("n_gate_applied"))) for rid in ids}
     out = {"n": len(ids), "criteria": {}, "tiers": {}, "record": {}, "lost": [],
            "run_to_run": {}}
 
@@ -185,7 +187,7 @@ def metrics(decisions, reference, sample, tiers=None):
                            "lost": lost}
         for r in lost:
             out["lost"].append({"record_id": r, "tier": t,
-                                "criteria": decisions[r]["decision"]["reasons"].get(t),
+                                "criteria": mod_dec[r]["reasons"].get(t),
                                 "title": reference[r].get("title", ""),
                                 "rationale": decisions[r]["rationale"]})
     ids_r = [r for r in ids if assessed[r]]

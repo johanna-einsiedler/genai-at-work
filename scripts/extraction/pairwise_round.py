@@ -213,14 +213,21 @@ def build(a):
           f"pages for {a.coders} -> {out.relative_to(ROOT)}/ ; exports go to {out.relative_to(ROOT)}/exports/")
 
 
-def alpha_nominal(units):
-    """Krippendorff's alpha, nominal, units = list of lists of values (missing values left out), two or more values per unit."""
+def alpha_nominal(units, mirror=("a", "b")):
+    """Krippendorff's alpha, nominal, units = list of lists of values (missing values left out), two or more values per unit.
+    `mirror`: two values that are each other's image under an arbitrary labelling (which card of a pair sits in slot a is the
+    order of a random draw). Their totals are shared out equally in the expected disagreement, so that alpha does not depend
+    on the draw: with every pair's more complex card in slot a, twenty pairs and nineteen agreements gave alpha 0.00, with
+    the slots balanced 0.90, for the same judgments (the code audit, 30 Nov 2026; before any round was collected)."""
     units = [[v for v in u if v is not None] for u in units]
     units = [u for u in units if len(u) >= 2]
     n = sum(len(u) for u in units)
     if n < 2:
         return None
     tot = Counter(v for u in units for v in u)
+    if mirror and (tot[mirror[0]] or tot[mirror[1]]):
+        half = (tot[mirror[0]] + tot[mirror[1]]) / 2
+        tot[mirror[0]] = tot[mirror[1]] = half
     do = sum(sum(1 for x, y in combinations(u, 2) if x != y) / (len(u) - 1) for u in units)
     de = sum(tot[x] * tot[y] for x, y in combinations(sorted(tot), 2)) / (n - 1)
     return 1 - do / de if de else None
@@ -238,12 +245,19 @@ def collect(a):
     for f in files:
         e = json.loads(f.read_text(encoding="utf-8"))
         coder = e.get("coder") or f.stem
-        ans = {}
+        if coder in by:
+            raise SystemExit(f"two exports of {coder} under {out.relative_to(ROOT)}/exports/: keep one (the second would replace the first)")
+        ans, other = {}, 0
         for pid, j in (e.get("judgments") or {}).items():
             if pid not in canon:
                 continue
+            if {j.get("a"), j.get("b")} != {canon[pid]["a"], canon[pid]["b"]}:      # a judgment of other cards under this pair's id (answers kept from another build of the round)
+                other += 1
+                continue
             swapped = j.get("a") == canon[pid]["b"]
             ans[pid] = {c: (flip.get(v, v) if swapped else v) if v in ("a", "b", "same") else None for c, _, _ in DIMS for v in [j.get(c)]}
+        if other:
+            print(f"  {coder}: {other} judgments are of other cards than the round's pairs and are left out")
         by[coder] = ans
     coders = sorted(by)
     print(f"round {a.round}: {len(coders)} coders ({', '.join(coders)}), {len(canon)} pairs")
