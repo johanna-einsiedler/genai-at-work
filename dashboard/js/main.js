@@ -114,7 +114,7 @@ async function main() {
     // each figure on its own: a figure whose place is missing (a cached older page) or that fails is skipped, the others still draw
     const fig = (sel, draw) => { const el = $(sel); if (!el) return; try { draw(el); } catch (e) { console.error(`${sel}:`, e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
     fig("#fx-radial", (el) => {
-      drawDirection(el, core, { tips: tipsFx, tables, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
+      drawDirection(el, core, { tips: tipsFx, tables, labelOf, state, split: sp, redraw, onOutcome: (k) => { state.outcome = k; redraw(); } });
       // the section's own settings sit in the first figure's card, under its title and paragraph (the user, 25 Nov 2026): which
       // estimates above the outcome row, the comparison of two groups below the study rows; they still apply to every figure here
       const rows = [...el.querySelectorAll(".body > .ctlrow")];

@@ -2,13 +2,14 @@
 // type for one kind of outcome, significantly worse to the left of zero, significantly better to the right, no clear effect
 // across it. The numbers are computed in ../calc/direction.js; this file draws them and writes the paragraph.
 import { svgIn, widthOf, block, legend, countLine, pctText, describeCount, summarizeList, esc, findings, lc, ridOf, estId, round1, unitLabels } from "./shared.js";
-import { directionFigure } from "../calc/direction.js";
+import { directionFigure, groupSummary } from "../calc/direction.js";
 import { directionOf, nStudies, tailRank as tail } from "../calc/common.js";
 
 const d3 = window.d3;
 let tasksExpanded = false;
 let countMode = "studies"; // "studies" (the default since 25 Nov 2026, the user) | "estimates": one unit per study × task type, by the direction of all its estimates
 export const countModeNow = () => countMode;
+let groupsBy = "share";    // with a comparison on, the two groups are set side by side by "share" (significantly better) or "pct" (median change)
 
 // the three directions, drawn outward from zero; `one` the colour without a split, `a`/`b` the dark and light shade of the two groups of a split
 export const DIR = {
@@ -64,11 +65,61 @@ export function drawDiverging(body, sectors, o) {
     .attr("x", (g) => x(g.c / 2 + g.b) + 4).attr("y", (g) => top + g.i * rowH + rowH / 2 + 4).text((g) => g.b);
 }
 
+// With a comparison on: which group does better (the user, 30 Nov 2026). One row for all task types and one per task type; on
+// one axis, a dark marker for the first group and a light one for the second, at each group's share of units significantly
+// better or at its median change in percent; the numbers at the right, the larger in bold. A group with fewer than three units
+// in a row gets a small hollow marker and no bold. rows: [{ key, label, a, b }] with a and b from calc/direction.js groupSummary.
+function drawGroups(host, rows, { split, by, unit, tips }) {
+  const val = (g) => (by === "share" ? g.share : g.pct), cnt = (g) => (by === "share" ? g.n : g.pctN);
+  rows = rows.filter((r) => val(r.a) != null || val(r.b) != null);
+  if (!rows.length) { host.insertAdjacentHTML("beforeend", `<p class="muted small">Neither group has ${by === "share" ? "a tested unit" : "an estimate on the percent scale"} here.</p>`); return; }
+  const fmt = (v) => (by === "share" ? `${Math.round(v)}%` : pctText(v));
+  const W = Math.min(920, widthOf(host)), wide = W >= 640, left = Math.min(240, Math.max(120, W * 0.28)), right = wide ? 250 : 14, top = 22, bottom = 30, rowH = wide ? 30 : 46;
+  const H = top + bottom + rows.length * rowH;
+  const svg = svgIn(host, W, H, `The two groups side by side: ${by === "share" ? `share of ${unit} significantly better` : "median change in percent"}`);
+  const vals = rows.flatMap((r) => [val(r.a), val(r.b)]).filter((v) => v != null);
+  const x = (by === "share" ? d3.scaleLinear().domain([0, 100]) : d3.scaleLinear().domain([Math.min(-10, d3.min(vals)), Math.max(30, d3.max(vals))]).nice()).range([left + 12, W - right - 12]);
+  const ticks = by === "share" ? [0, 25, 50, 75, 100] : x.ticks(6);
+  svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => (by === "share" ? `${t}%` : `${t > 0 ? "+" : ""}${t}%`)).tickSize(4));
+  if (by === "pct") svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top - 4).attr("y2", H - bottom);
+  if (wide) svg.append("text").attr("class", "axistitle").attr("x", W - 4).attr("y", 12).attr("text-anchor", "end").text(`${split.a.label} · ${split.b.label}`);
+  rows.forEach((r, i) => { r.y = top + i * rowH + (wide ? rowH / 2 : 16); });
+  svg.append("g").selectAll("rect").data(rows.filter((_, i) => i % 2 === 1)).join("rect").attr("x", 0).attr("width", W).attr("y", (r) => r.y - (wide ? rowH / 2 : 16)).attr("height", rowH).attr("fill", "var(--surface-2)");
+  // each group's numbers in words: the value and what it is out of
+  const said = (g) => (val(g) == null ? "—" : by === "share" ? `${fmt(g.share)} (${g.better} of ${g.n})` : `${fmt(g.pct)} (${g.pctN})`);
+  const few = (g) => cnt(g) < 3;                                         // too few to say which group does better
+  const lead = (r) => (val(r.a) == null || val(r.b) == null || few(r.a) || few(r.b) || val(r.a) === val(r.b) ? null : val(r.a) > val(r.b) ? "a" : "b");
+  const readout = (el, r) => { for (const g of ["a", "b"]) { el.append("tspan").style("font-weight", lead(r) === g ? "600" : null).style("fill", lead(r) === g ? "var(--ink)" : null).text(said(r[g])); if (g === "a") el.append("tspan").text("  ·  "); } };
+  svg.append("g").selectAll("text").data(rows).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (r) => r.y + 4).style("font-weight", (r) => (r.key === "__all__" ? "600" : null))
+    .each(function (r) { const t = d3.select(this); let s0 = r.label; t.text(s0); while (this.getComputedTextLength() > left - 4 && s0.length > 6) { s0 = s0.slice(0, -4); t.text(s0 + "…"); } });
+  svg.append("g").selectAll("text").data(rows).join("text").attr("class", "axistitle").attr("x", wide ? W - 4 : 6).attr("y", (r) => (wide ? r.y + 4 : r.y + 20)).attr("text-anchor", wide ? "end" : "start")
+    .each(function (r) { readout(d3.select(this), r); });
+  svg.append("g").selectAll("line").data(rows.filter((r) => val(r.a) != null && val(r.b) != null)).join("line")
+    .attr("x1", (r) => x(val(r.a))).attr("x2", (r) => x(val(r.b))).attr("y1", (r) => r.y).attr("y2", (r) => r.y).attr("stroke", "var(--stroke)")
+    .attr("stroke-width", (r) => (few(r.a) || few(r.b) ? 1 : 1.6)).attr("stroke-opacity", (r) => (few(r.a) || few(r.b) ? 0.35 : 1));
+  for (const g of ["a", "b"]) {
+    const marks = svg.append("g").selectAll("circle").data(rows.filter((r) => val(r[g]) != null)).join("circle").attr("class", "mark")
+      .attr("cx", (r) => x(val(r[g]))).attr("cy", (r) => r.y).attr("r", (r) => (few(r[g]) ? 4.5 : 6.5)).attr("fill", (r) => (few(r[g]) ? "var(--paper)" : DIR.improved[g]))
+      .style("stroke", (r) => (few(r[g]) ? DIR.improved[g] : null)).style("stroke-width", (r) => (few(r[g]) ? 2 : null));
+    if (tips) tips.mark(marks, (r) => {
+      const d = describeCount(`${r.label} · ${split[g].label}`, by === "share" ? `${unit} significantly better` : "median change", said(r[g]), [...new Set(r[g].rows.map((u) => u.study))],
+        r[g].rows.slice(0, 3).map((u) => ({ unit: "results", row: u.i })), [{ column: "measure", label: "Outcome", value: null }]);
+      d.values = [{ label: `${unit} with a test`, value: r[g].n }, { label: "significantly better", value: `${r[g].better} (${r[g].n ? Math.round(r[g].share) : 0}%)` }, { label: "significantly worse", value: r[g].worse },
+        { label: "median change, of those in percent", value: r[g].pct == null ? "—" : `${pctText(r[g].pct)} (${r[g].pctN})` }];
+      return d;
+    });
+  }
+}
+
 const LABEL = { improved: "Improved (p < 0.05)", null: "No clear effect (p ≥ 0.05 / CI spans 0)", worse: "Worse (p < 0.05)", notest: "No test reported" };
 const OTHER_TASK = "__other_tasks__";
 
 export function drawDirection(root, model, opts) {
   const { tips, tables, labelOf, state, onOutcome } = opts;
+  // a switch inside the figure redraws through the page (opts.redraw), which puts the section's own controls back into the card;
+  // drawn alone, the figure redraws itself
+  const again = opts.redraw || (() => drawDirection(root, model, opts));
   root.innerHTML = "";
   // a split (main.js SPLITS): two groups of arms, drawn in a dark and a light shade; arms in neither group leave the figure
   const split = opts.split || null;
@@ -81,7 +132,8 @@ export function drawDirection(root, model, opts) {
   const unit = byStudy ? "studies" : "estimates";
 
   const caption = "Every estimate with a test, by task type: significantly worse to the left of zero, significantly better to the right, no clear effect across it (p < 0.05)."
-    + (byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "");
+    + (byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "")
+    + (split ? ` With a comparison on, the first chart sets the two groups on one axis: each group's share of ${unit} significantly better, or its median change in percent (among those on the percent scale; the count in brackets); a small hollow marker stands on fewer than three. Almost every study belongs to one group only, so this sets studies of one kind against studies of another, which also differ in their tasks and designs; how two groups fare inside one study is in the section Who benefits.` : "");
   const body = block(root, `Number of ${unit} finding a positive or negative effect`, caption);
   { const h3 = root.querySelector(":scope > h3"); if (h3) h3.insertAdjacentHTML("beforeend", `<span class="h3sub"> · ${esc(kindLabel)}, by task type</span>`); }
 
@@ -97,7 +149,7 @@ export function drawDirection(root, model, opts) {
   }
   const viewRow = document.createElement("div"); viewRow.className = "ctlrow";
   viewRow.innerHTML = `<span class="ctllab">Count</span><div class="controls"><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Each study once</button><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Each estimate</button></div>`;
-  viewRow.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; drawDirection(root, model, opts); }));
+  viewRow.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; again(); }));
   body.appendChild(viewRow);
 
   if (!rows.length) { body.innerHTML += `<p class="muted small">No estimates of this kind under the current filter.</p>`; return; }
@@ -125,17 +177,36 @@ export function drawDirection(root, model, opts) {
       : `<b>${n(k)}</b>`);
     const unitWord = byStudy ? "study × task-type units" : `${which}estimates`;
     let html = `Of the <b>${tested.length} ${unitWord}</b> of ${what} from ${fig.studies} studies that report a test${split ? `, split by ${esc(split.label)},` : ","} ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}. ${fig.noTest} more report no test and are not drawn.`;
+    const groups = split ? groupSummary(rows, split) : null;
+    if (groups && groups.a.n && groups.b.n) html += ` As shares: ${esc(split.a.label)} <b>${Math.round(groups.a.share)}%</b> significantly better (${groups.a.better} of ${groups.a.n}), ${esc(split.b.label)} <b>${Math.round(groups.b.share)}%</b> (${groups.b.better} of ${groups.b.n})`
+      + (groups.a.pctN && groups.b.pctN ? `; the median change in percent is ${pctText(groups.a.pct)} (${groups.a.pctN}) against ${pctText(groups.b.pct)} (${groups.b.pctN}).` : ".")
+      + " The two groups are different studies, not two parts of one sample.";
     const a = fig.share[0], b = fig.share[fig.share.length - 1];
     if (fig.share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
     findings(root, html, { key: `effects.direction.${kind}`, data: {
       kind, label: kindLabel, scale: "estimates with a test, by direction and significance", mode: state.mode, count: byStudy ? "study x task type" : "estimates",
       split: split ? split.label : null, estimates: tested.length, studies: fig.studies, no_test: fig.noTest,
+      groups: groups ? Object.fromEntries(["a", "b"].map((g) => [split[g].label, { units: groups[g].n, studies: groups[g].studies, significantly_better: groups[g].better, significantly_worse: groups[g].worse,
+        share_better_pct: groups[g].share == null ? null : Math.round(groups[g].share), median_pct: round1(groups[g].pct), on_percent_scale: groups[g].pctN }])) : null,
       significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), 
       by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: rs.filter((d) => directionOf(d) === "notest").length })),
       rows: rows.map((d) => ({ id: estId(d, rid(d)), rid: rid(d), study: d.study, task_type: d.taskLabel || null, measure: d.measure, unit: d.unit || null, direction: directionOf(d), pct: d.pct ? round1(d.pct.v) : null, p: d.p || null })),
     } });
   }
 
+  // with a comparison on: the two groups side by side first, then the counts
+  if (split) {
+    const h = document.createElement("h4"); h.className = "subfig"; h.textContent = groupsBy === "share" ? `Which group does better: share of ${unit} significantly better` : "Which group gains more: median change in percent";
+    const ctl = document.createElement("div"); ctl.className = "ctlrow";
+    ctl.innerHTML = `<span class="ctllab">Side by side</span><div class="controls"><button class="seg${groupsBy === "share" ? " on" : ""}" type="button" data-groups="share">share significantly better</button><button class="seg${groupsBy === "pct" ? " on" : ""}" type="button" data-groups="pct">median change in percent</button></div>`;
+    ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { groupsBy = b.dataset.groups; again(); }));
+    body.append(h, ctl);
+    legend(body, ["a", "b"].map((g) => ({ label: split[g].label, colour: DIR.improved[g], round: true })));
+    const box = document.createElement("div"); body.appendChild(box);
+    drawGroups(box, [{ key: "__all__", label: "All task types", ...groupSummary(rows, split) }, ...sectors.map(([k, rs]) => ({ key: k, label: taskName(k), ...groupSummary(rs, split) }))], { split, by: groupsBy, unit, tips });
+    countLine(body, `The larger of the two numbers is in bold where both groups have three ${unit} or more${groupsBy === "pct" ? " on the percent scale" : ""}; a small hollow marker stands on fewer than three, too few to say which group does better.`);
+    const h2 = document.createElement("h4"); h2.className = "subfig"; h2.textContent = `The counts behind it: ${unit} by direction`; body.appendChild(h2);
+  }
   // a diverging bar per task type; estimates without a test are left out of the drawing (the user, 25 Nov 2026)
   const dirs = ["improved", "null", "worse"];
   legend(body, split ? dirs.flatMap((k) => ["a", "b"].map((g) => ({ label: `${DIR[k].short} · ${split[g].label}`, colour: DIR[k][g] })))
@@ -146,7 +217,7 @@ export function drawDirection(root, model, opts) {
     title: `${kindLabel} direction by task type`, split, tips, unit,
     label: (k) => taskName(k),
     sub: (k, rs, w) => { const ns = nStudies(rs); return w < 190 ? `${ns} st. · ${rs.length} ${byStudy ? "units" : "est."}` : `${ns} stud${ns === 1 ? "y" : "ies"} · ${rs.length} ${byStudy ? "units" : `estimate${rs.length === 1 ? "" : "s"}`}`; },
-    onLabel: (k) => { if (k === OTHER_TASK) { tasksExpanded = true; drawDirection(root, model, opts); } },
+    onLabel: (k) => { if (k === OTHER_TASK) { tasksExpanded = true; again(); } },
     describe: (s) => {
       const papers = [...new Set(s.items.map((d) => d.study))];
       const pct = Math.round((100 * s.items.length) / s.total);
@@ -169,7 +240,7 @@ export function drawDirection(root, model, opts) {
     const ctl = document.createElement("div"); ctl.className = "controls"; ctl.style.marginTop = "10px"; ctl.style.marginBottom = "4px";
     const btn = document.createElement("button"); btn.className = "seg"; btn.type = "button";
     btn.textContent = tasksCollapsed ? "Show more task types" : "Show fewer task types";
-    btn.addEventListener("click", () => { tasksExpanded = !tasksExpanded; drawDirection(root, model, opts); });
+    btn.addEventListener("click", () => { tasksExpanded = !tasksExpanded; again(); });
     ctl.appendChild(btn);
     body.appendChild(ctl);
   }

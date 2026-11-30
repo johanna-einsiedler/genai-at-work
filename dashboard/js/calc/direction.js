@@ -3,7 +3,7 @@
 // For one kind of outcome: every estimate of that kind with an effect to sign, under the figure's mode (headline estimates or
 // all main specifications); with a comparison of two groups, only the arms in either group; counted per estimate, or once per
 // study and task type (common.js studyUnits). Estimates without a test are counted but not drawn.
-import { kindOf, nStudies, underMode, directionOf, isTested, studyUnits, tailRank } from "./common.js";
+import { kindOf, nStudies, underMode, directionOf, isTested, studyUnits, tailRank, median } from "./common.js";
 
 const d3 = window.d3;
 
@@ -33,4 +33,16 @@ export function directionFigure(model, { outcome, mode, countBy, split }) {
   const share = sectors.filter(([k]) => k !== "other").map(([k, rs]) => [k, rs.filter((d) => keep.has(d))]).filter(([, rs]) => rs.length >= 3)
     .map(([k, rs]) => ({ k, m: rs.length, i: count("improved", rs) })).sort((a, b) => b.i / b.m - a.i / a.m || b.m - a.m);
   return { kinds, kind, byStudy, rows, tested, noTest: rows.length - tested.length, studies: nStudies(tested), sectors, count, share };
+}
+
+// With a comparison of two groups on: what each group shows among some units (a task type's, or all). The tested units, how
+// many are significantly better and worse, the share better, and the median change in percent of the units that have one.
+// The groups are mostly different studies, so this sets one kind of study against another; it is no within-study contrast.
+export function groupSummary(rows, split) {
+  const one = (g) => {
+    const rs = rows.filter((d) => split.of(d) === g && isTested(d)), pcts = rs.filter((d) => d.pct).map((d) => d.pct.v);
+    const better = rs.filter((d) => directionOf(d) === "improved").length, worse = rs.filter((d) => directionOf(d) === "worse").length;
+    return { rows: rs, n: rs.length, studies: nStudies(rs), better, worse, share: rs.length ? (100 * better) / rs.length : null, pct: median(pcts), pctN: pcts.length };
+  };
+  return { a: one("a"), b: one("b") };
 }

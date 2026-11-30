@@ -41,7 +41,8 @@ time" shows all papers per publication year, then one small panel per category w
    the study summaries (`labeling/split/<rid>/summary.json`) and the previous version, checks every number and citation
    in code (one retry, then the figures' paragraphs stand in), and stores `labeling/synthesis/<section>/<release>.json`;
    `--bundle` copies the current records with the previous text into the release folder. `analysis.html?release=<folder>`
-   shows another release (the dump uses it for the previous one).
+   shows another release folder under `data/`; the five earlier pilot releases were removed on 30 Nov 2026 (the overviews'
+   earlier versions stay in `labeling/synthesis/`, which is what the change fold reads).
 4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then
