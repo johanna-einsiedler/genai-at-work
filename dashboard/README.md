@@ -92,7 +92,7 @@ A study's peer-review status is a study field of `studies.json` (`fields.peer_re
 `scripts/dashboard/peer_reviewed.py` from the pool record's venues and document types; `build.py` runs it after the
 sidecar): it feeds the comparison "peer reviewed vs not peer reviewed" and the sample chart of that name.
 
-The section "Pilot figures" shows static images (`img/pilot_*.png`) with the paragraphs of `img/pilot.json`, both written by
+The section "Pilot figure" shows a static image (`img/pilot_aggregate.png`) with the paragraph of `img/pilot.json`, both written by
 `python3 -m scripts.analysis.expertise_pilot`, which opens the page headless and calls its calculation modules, so the
 pictures carry the page's own numbers. Run it again after `estimates.py` whenever the release or a rule changes.
 
