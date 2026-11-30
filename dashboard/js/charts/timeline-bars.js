@@ -5,6 +5,24 @@ import { code } from "../derive.js";
 const d3 = window.d3;
 const MIN = 5;   // over time: a category needs this many papers for its own panel; smaller ones are named in a note
 // a tooltip on hover, but no box pinned under the chart on click (only the all-papers bars keep that)
+// short definitions for the hover box of the Task bars, shortened from team_notes/task_labels.md (task types, then labels)
+const TASK_HINTS = {
+  bundle: "Several different pieces of work that the study tested together, with a result only for the set as a whole. E.g., consultants' product-development case with ideas, analysis and a written memo scored together; a set of short professional tasks with one combined score.",
+  general_work: "A whole job or period of regular work with several activities that are not set in advance and that the study does not separate. E.g., office workers using Microsoft 365 Copilot over six months; freelancers' work on Upwork; teachers' time across their professional tasks.",
+  not_a_task: "Entries in which no person does a piece of work with AI: a survey or test, the AI working on its own, how many people use the AI, or a result for a whole market. Shown for completeness; they say nothing about how AI changes a task. E.g., an AI literacy survey; GPT models forecasting prediction markets on their own; VPN use after Italy's ChatGPT ban.",
+  thinking_creatively: "Coming up with new ideas, designs or stories, where originality is the aim. E.g., brainstorming product ideas; writing a short story; finding a slogan.",
+  writing_editing: "Producing or revising a text, where the text itself is the product. E.g., a cover letter; a press release; summarizing a report.",
+  analytical_problem_solving: "Reasoning towards a solution, diagnosis or decision for a stated problem. E.g., a business case; diagnosing a patient from a case history; deciding how much stock to order.",
+  programming: "Writing, fixing or reviewing code, where working code is the product. E.g., implementing a feature; fixing a bug; developers' work on GitHub.",
+  evaluating_classifying: "Judging given items by sorting, rating, choosing or estimating. E.g., grading essays; screening CVs; categorizing accounting transactions.",
+  finding_information: "Looking up or understanding what sources say to answer a question. E.g., searching for a regulation; answering questions about a text.",
+  planning: "Arranging steps, time or resources in advance, where the product is a plan. E.g., a lesson plan; an event plan.",
+  customer_interaction: "Live, two-way exchanges with customers or other outside parties. E.g., customer support chats; call-centre calls.",
+  translation: "Turning text or speech from one language into another. E.g., translating a business text.",
+  data_analysis: "Deriving results from data by calculating, modelling or systematically coding it. E.g., a regression; a spreadsheet model; a demand forecast.",
+  physical_manual_tasks: "Bodily work, or handling objects and equipment. E.g., food delivery.",
+};
+
 const hoverOnly = (sel) => sel.on("click", null).on("keydown", null).style("cursor", "default");
 const yearOf = (p) => String(p.year || p.date || "").slice(0, 4);
 
@@ -51,7 +69,8 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     // the categories folded into the Other bar, largest first, for its hover box
     const folded = [...byCategory].filter(([k]) => k === "other" || !categories.includes(k))
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([k, ps]) => ({ label: nameOf(k), value: ps.length }));
-    if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf, folded);
+    const hintOf = (k) => (state.dim === "task" ? TASK_HINTS[k] : undefined);
+    if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf);
     else {
       // categories with at least MIN papers get a panel; the rest are named in a line under the grid
       const big = named.filter((k) => byCategory.get(k).length >= MIN);
@@ -70,8 +89,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     }
     const interpretation = root.querySelector(".home-interpretation");
     if (state.view === "total") {
-      const largest = named[0] || categories[0];
-      interpretation.textContent = `${nameOf(largest)} is the most common ${dim.label.toLowerCase()} category (${groups.get(largest).length} papers). ${dim.multiple ? "A paper can appear in several categories, so the bars do not add up to the paper total." : "Each paper appears in one design category."}`;
+      interpretation.textContent = dim.multiple ? "A paper can appear in several categories, so the bars do not add up to the paper total." : "Each paper appears in one design category.";
     } else {
       const byYear = d3.rollups(papers.filter((p) => yearOf(p)), (v) => v.length, yearOf).sort((a, b) => a[0].localeCompare(b[0]));
       const first = byYear[0], last = byYear[byYear.length - 1];
@@ -79,7 +97,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     }
   }
 
-  function drawTotals(body, categories, groups, nameOf, colourOf, folded) {
+  function drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf) {
     const W = Math.min(980, widthOf(body)), left = Math.min(220, Math.max(125, W * .29)), right = 42, top = 12, rowH = 31, bottom = 32;
     const H = top + categories.length * rowH + bottom;
     const svg = svgIn(body, W, H, "Papers by category, all years");
@@ -95,7 +113,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     svg.append("g").selectAll("text").data(categories).join("text").attr("class", "label").attr("x", (k) => x(groups.get(k).length) + 6).attr("y", (k) => y(k) + y.bandwidth() / 2 + 4).text((k) => groups.get(k).length);
     hoverOnly(tips.mark(bars, (k) => {
       const n = groups.get(k).length, values = [{ label: "papers", value: n }];
-      if (k !== "other" || folded.length < 2) return { title: nameOf(k), values };
+      if (k !== "other" || folded.length < 2) return { title: nameOf(k), values, note: hintOf(k) };
       const sum = d3.sum(folded, (f) => f.value);
       return { title: `Other: ${folded.length} smaller categories`, values: [...values, ...folded],
         note: sum > n ? `A paper can be in several of these categories, so they add up to ${sum}, more than ${n}.` : undefined };
