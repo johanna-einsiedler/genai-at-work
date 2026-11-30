@@ -49,7 +49,11 @@ DATA = ROOT / "dashboard" / "data"
 SPLIT = ROOT / "labeling" / "split"
 Z = 1.959964
 A = re.I | re.A                                                 # ASCII word boundaries
-FULL = re.compile(r"^(|full sample|all|overall|pooled|whole sample|entire sample|all participants|total)$", re.I)
+# a subgroup label that names the whole sample: the listed words, or "full / whole / entire / all / overall / pooled / total"
+# before what the sample is made of ("Full Panel", "All sample", "All chats"; 30 Nov 2026: 60 full-sample estimates of three
+# papers had been read as subgroup rows). A qualified label ("Full sample (controlled for time)") stays a variant.
+FULL = re.compile(r"^(|all|overall|pooled|total|(the )?(full|whole|entire|all|overall|pooled|total)[ -](sample|panel|data|dataset|population|participants|users|workers|chats|"
+                  r"observations|respondents|firms|developers|subjects))$", re.I)
 # a unit or a measure that is no ratio scale: a score, a rating, an index, a standardised quantity
 NOT_RATIO = re.compile(r"scale|likert|coefficient|standardi[sz]ed|\bsds?\b|index|z-?score|correlation|slope|grade|score|rating|points?\b", A)
 # what a difference (a mean difference, a regression coefficient, a difference-in-differences) is measured in

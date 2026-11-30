@@ -7,13 +7,9 @@ import { code } from "./derive.js";
 
 const d3 = window.d3;
 
-export const sig = (d) => {
-  const p = parseFloat(String(d.p).replace(/[<>=*\s]/g, ""));
-  if (/\*/.test(d.p) || (/^</.test(d.p.trim()) && p <= 0.05)) return true;
-  if (Number.isFinite(p)) return p < 0.05;
-  const x = d.pct || d.g; return !!(x && x.lo != null && x.hi != null && Math.sign(x.lo) === Math.sign(x.hi));
-};
-export const tier = (d) => { const x = d.pct || d.g; if (!x) return "na"; if (!sig(d)) return "null"; return x.v > 0 ? "better" : x.v < 0 ? "worse" : "null"; };
+// the tint of a cell: better or worse only where the paper's own test rejects at 5% (d.sig, from estimates.json: the one rule
+// the direction figure uses too)
+export const tier = (d) => { const x = d.pct || d.g; if (!x) return "na"; if (d.sig !== true) return "null"; return x.v > 0 ? "better" : x.v < 0 ? "worse" : "null"; };
 
 const KEY = { Design: "research_design", Identification: "identification_strategy", Assignment: "experimental_design", Scale: "scale", "Unit of analysis": "unit_of_analysis", Data: "data_source", "Sample size": "sample_size",
   Period: "period_start_year", Preregistered: "preregistered", Incentivised: "incentivized", "Vendor-affiliated": "vendor_affiliated", Focus: "focus_topic", "Also on": "focus_topic_secondary" };
@@ -45,10 +41,12 @@ export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true
     html += `<div class="taskblock"><h4 class="task">${esc(t.get("task_id"))} · ${esc(t.get("task_name") || t.get("task_id"))} <span class="pill blue">${esc(labelOf(T.entries, "task_label", code(t.get("task_label"))))}</span>${code(t.get("soc_major_group")) && code(t.get("soc_major_group")) !== "not_applicable" ? ` <span class="pill">SOC ${esc(labelOf(T.entries, "soc_major_group", code(t.get("soc_major_group"))))}</span>` : ""}</h4>
       <div class="meta">${arms.map((a) => `${esc(armLabel(a))}${a.get("n_arm") != null ? ` (n ${fmt(a.get("n_arm"))})` : ""}${a.get("is_baseline") === true ? ` — reference: ${esc(labelOf(T.arms, "control_type", code(a.get("control_type"))))}` : ""}`).join(" · ")}</div>`;
     for (const a of arms.filter((x) => x.get("is_baseline") !== true)) {
-      const rows = p.rows.filter((d) => d.role === "main" && d.rec.id === t.rec.id && d.row.get("arm") === a.get("arm_id"));
-      if (!rows.length) continue;
-      html += `<div class="armhead">${esc(armLabel(a))} vs ${esc(armLabel(p.arms.find((x) => x.rec.id === t.rec.id && x.get("arm_id") === rows[0].row.get("vs_arm")) || ref))} <span class="meta">${rows.length} main estimates</span></div>
-        <div class="tablewrap"><table data-arm="${esc(a.get("arm_id"))}" data-task="${esc(t.rec.id)}"><thead><tr><th>Outcome</th><th>As reported</th><th>% vs ref.</th><th>g</th><th>p</th></tr></thead><tbody></tbody></table></div>`;
+      const all = p.rows.filter((d) => d.role === "main" && d.rec.id === t.rec.id && d.row.get("arm") === a.get("arm_id"));
+      for (const vs of [...new Set(all.map((d) => String(d.row.get("vs_arm") ?? "")))]) {
+        const rows = all.filter((d) => String(d.row.get("vs_arm") ?? "") === vs);
+        html += `<div class="armhead">${esc(armLabel(a))} vs ${esc(armLabel(p.arms.find((x) => x.rec.id === t.rec.id && x.get("arm_id") === vs) || ref))} <span class="meta">${rows.length} main estimates</span></div>
+        <div class="tablewrap"><table data-arm="${esc(a.get("arm_id"))}" data-vs="${esc(vs)}" data-task="${esc(t.rec.id)}"><thead><tr><th>Outcome</th><th>As reported</th><th>% vs ref.</th><th>g</th><th>p</th></tr></thead><tbody></tbody></table></div>`;
+      }
     }
     html += `</div>`;
   }
@@ -65,7 +63,8 @@ export function fillTables(art, p, ctx, tips) {
     <td class="n tier-${d.g ? tier({ ...d, pct: null }) : "na"}">${d.g ? gText(d.g.v) : "—"}</td>
     <td class="n">${esc(d.p || "—")}</td>`;
   for (const table of art.querySelectorAll("table[data-arm]")) {
-    const all = p.rows.filter((d) => d.role === "main" && d.rec.id === table.dataset.task && d.row.get("arm") === table.dataset.arm).sort((x, y) => (x.subgroupRow ? 1 : 0) - (y.subgroupRow ? 1 : 0));
+    const all = p.rows.filter((d) => d.role === "main" && d.rec.id === table.dataset.task && d.row.get("arm") === table.dataset.arm
+      && (table.dataset.vs === undefined || String(d.row.get("vs_arm") ?? "") === table.dataset.vs)).sort((x, y) => (x.subgroupRow ? 1 : 0) - (y.subgroupRow ? 1 : 0));
     // only the estimates the analysis figures use (the release's headline rule) are listed; the others are counted (the user, 25 Nov 2026)
     const rows = all.filter((d) => d.headline !== false);
     const tr = d3.select(table).select("tbody").selectAll("tr").data(rows).join("tr").html(rowHtml);

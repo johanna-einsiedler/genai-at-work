@@ -96,5 +96,6 @@ export function drawOverTime(root, model, opts) {
   const taskWord = taskFilter ? ` For ${lc(opts.labelOf ? opts.labelOf(tables.entries, "task_label", taskFilter) : taskFilter)} tasks only.` : "";
   findings(root, `By the date the ${basis === "ran" ? "study started" : "paper appeared"}${taskWord ? "" : ""}: ${andList(lines)}.${taskWord} Few studies per month, many of them from a handful of papers: read it as a description of the papers so far, not as a trend.`,
     { key: "effects.over_time", data: { task_type: taskFilter || null, basis: basis === "ran" ? "the month the study started" : "the date the paper appeared", count: unit, split: split ? split.label : null, by_kind: reg } });
-  countLine(root, `${panels.reduce((a, p) => a + p.pts.length, 0)} ${unit} with a test and a date${untested ? `; ${untested} without a test are left out` : ""}${undated ? `; ${undated} without a date` : ""}.`);
+  const drawn = byStudy ? new Set(panels.flatMap((p) => p.pts.map((q) => q.d.study))).size : panels.reduce((a, p) => a + p.pts.length, 0);
+  countLine(root, `${drawn} ${unit} with a test and a date${byStudy && panels.length > 1 ? " (a study with both kinds of outcome is in both panels)" : ""}${untested ? `; ${untested} without a test are left out` : ""}${undated ? `; ${undated} without a date` : ""}.`);
 }

@@ -103,10 +103,12 @@ def import_papers(c, ds, schema_id, folder, ids, force):
     have = {d.get("filename"): d.get("document_id") or d.get("id") or d.get("doc_id")
             for d in c.get("/api/documents", params={"dataset": ds, "limit": 5000}).json()["documents"]}
     done = skipped = 0
+    failed = []
     for rid in ids:
         js, pdf = folder / f"{rid}.json", folder / f"{rid}.pdf"
         if not js.exists() or not pdf.exists():
             print(f"  ! {rid}: no import file or PDF — skipped")
+            failed.append(rid)
             continue
         if pdf.name in have:
             if not force:
@@ -115,6 +117,7 @@ def import_papers(c, ds, schema_id, folder, ids, force):
             r = c.delete(f"/api/documents/{have[pdf.name]}")
             if r.status_code != 200:
                 print(f"  ✗ {rid}: could not remove the old copy ({r.status_code} {r.text[:120]})")
+                failed.append(rid)
                 continue
         data = {"result": dashboard_payload(js), "schema_id": schema_id, "dataset_id": ds,
                 "produced_by": "gemini-3.1-pro-preview · four-pass extraction (scripts/extraction/split.py), unverified"}
@@ -122,14 +125,17 @@ def import_papers(c, ds, schema_id, folder, ids, force):
             r = c.post("/api/ingest-pdf", data=data, files={"pdf": (pdf.name, pdf.read_bytes(), "application/pdf")})
         except Exception as e:                                    # a slow ingest (the engine locates every quote): the next paper still runs
             print(f"  ✗ {rid}: {type(e).__name__} {str(e)[:120]}", flush=True)
+            failed.append(rid)
             continue
         if r.status_code != 200:
             print(f"  ✗ {rid}: {r.status_code} {r.text[:160]}")
+            failed.append(rid)
             continue
         j = r.json()
         done += 1
         print(f"  ✓ {rid}: {j.get('n_records')} record(s), {j.get('n_highlights')} quote(s) located, {j.get('n_pages')} pages, {j.get('n_issues')} issues")
-    print(f"  {done} imported · {skipped} already there")
+    print(f"  {done} imported · {skipped} already there" + (f" · {len(failed)} FAILED: {' '.join(failed)}" if failed else ""))
+    return failed
 
 
 def cut_release(c, ds):
@@ -205,6 +211,7 @@ def main() -> int:
     ap.add_argument("--ids", help="record ids, one per line (default: every split record)")
     ap.add_argument("--force", action="store_true", help="rewrite the import files and re-import papers already in the dataset")
     ap.add_argument("--no-import", action="store_true", help="skip steps 1 and 2 (cut and download only)")
+    ap.add_argument("--allow-partial", action="store_true", help="cut the release even when a paper failed to import")
     ap.add_argument("--no-write", action="store_true", help="skip step 1: import the files as they are in labeling/metalens/import_pilot/")
     a = ap.parse_args()
     ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.name for p in sorted(M.SPLIT_DIR.glob("*")) if (p / "record.json").exists() and p.name not in SAME_PAPER
@@ -224,7 +231,9 @@ def main() -> int:
         ds, how = ensure_dataset(c, schema_id)
         print(f"dataset {how}: {a.url}/dataset?id={ds}")
         if not a.no_import:
-            import_papers(c, ds, schema_id, M.IMPORT_PILOT, ids, a.force)
+            failed = import_papers(c, ds, schema_id, M.IMPORT_PILOT, ids, a.force)
+            if failed and not a.allow_partial:                     # a release missing papers would read as the full set
+                raise SystemExit(f"{len(failed)} papers failed to import; no release was cut. Fix them, or pass --allow-partial to cut one without them.")
         n = cut_release(c, ds)
         out = download(c, ds, n)
         meta = json.loads((out / "release.json").read_text(encoding="utf-8"))

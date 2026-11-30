@@ -189,7 +189,7 @@ export function drawDirection(root, model, opts) {
       groups: groups ? Object.fromEntries(["a", "b"].map((g) => [split[g].label, { units: groups[g].n, studies: groups[g].studies, significantly_better: groups[g].better, significantly_worse: groups[g].worse,
         share_better_pct: groups[g].share == null ? null : Math.round(groups[g].share), median_pct: round1(groups[g].pct), on_percent_scale: groups[g].pctN }])) : null,
       significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), 
-      by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: rs.filter((d) => directionOf(d) === "notest").length })),
+      by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.filter((d) => directionOf(d) !== "notest").length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: rs.filter((d) => directionOf(d) === "notest").length })),
       rows: rows.map((d) => ({ id: estId(d, rid(d)), rid: rid(d), study: d.study, task_type: d.taskLabel || null, measure: d.measure, unit: d.unit || null, direction: directionOf(d), pct: d.pct ? round1(d.pct.v) : null, p: d.p || null })),
     } });
   }

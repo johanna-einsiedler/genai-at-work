@@ -29,7 +29,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.screening"
 
-from ..paths import ABSTRACTS  # noqa: E402
+from ..paths import ABSTRACTS, PDF_DIR  # noqa: E402
 from .common import SCREEN, load_pool  # noqa: E402
 from .zotero_import import index_pool, match_row  # noqa: E402
 

@@ -128,18 +128,18 @@ def main() -> int:
     # (c) subgroups: string → category
     sp = ROOT / "labeling" / "taxonomy" / "subgroups.json"
     sub = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
-    cstud, crefs = defaultdict(set), defaultdict(list)
+    cstud, crefs, crow = defaultdict(set), defaultdict(list), defaultdict(int)
     for i, r in enumerate(res):
         s = str(r.get("subgroup") or "").strip()
         if s:
-            cstud[s].add(r["_study"])
+            cstud[s].add(r["_study"]); crow[s] += 1
             if len(crefs[s]) < 40:
                 crefs[s].append(ref("results", i, r, ["subgroup", "effect_value", "mean"]))
     crows = sorted(sub.items(), key=lambda kv: (kv[1]["category"] == "other", kv[1]["category"], kv[1].get("kind", ""), kv[0]))
     sec_c = section("c · Subgroup strings → subgroup categories",
                     f"{len(sub)} distinct subgroup strings of the result rows, mapped by one model call to {len({v['category'] for v in sub.values()})} categories (scripts/extraction/subgroups.py; a string that contrasts two levels is marked as a contrast). The mapping is a layer over the rows; nothing in the record changes.",
                     ["subgroup string", "category", "kind", "why", "studies", "rows"],
-                    [[E(s), E(v["category"].replace("_", " ")), E(v.get("kind", "")), E(v.get("note", "")), E(cut("; ".join(sorted(cstud.get(s, set()))), 100)), str(v.get("rows", ""))] for s, v in crows])
+                    [[E(s), E(v["category"].replace("_", " ")), E(v.get("kind", "")), E(v.get("note", "")), E(cut("; ".join(sorted(cstud.get(s, set()))), 100)), str(crow.get(s, 0))] for s, v in crows])
     # the hierarchies for the tree (js/taxonomy.js): root → category → term, with counts
     def node(name, children=None, **kw):
         d = {"name": name, **kw}
@@ -148,7 +148,7 @@ def main() -> int:
         return d
     o_cat = defaultdict(list)
     for k, v in arows:
-        o_cat[lab(oopt, "outcome_finding", k[1])].append(node(k[0] or "—", n=v["n"], studies=len(v["studies"]), detail=f"{lab(oopt, 'outcome_type', k[2])}; {', '.join(sorted(v['units']))[:40]}", refs=merge_refs(v["refs"])))
+        o_cat[lab(oopt, "outcome_finding", k[1])].append(node(k[0] or "—", n=v["n"], studies=len(v["studies"]), _studies=set(v["studies"]), detail=f"{lab(oopt, 'outcome_type', k[2])}; {', '.join(sorted(v['units']))[:40]}", refs=merge_refs(v["refs"])))
     t_cat = defaultdict(list)
     for k, rs in bl:
         for r in rs:
@@ -158,13 +158,16 @@ def main() -> int:
                                                            **({"parts": extra} if extra else {}), **({"what": r["_what"]} if r.get("_what") else {}), **({"why": r["_why"]} if r.get("_why") else {})))
     s_cat = defaultdict(list)
     for sname, v in crows:
-        s_cat[v["category"].replace("_", " ")].append(node(sname, n=int(v.get("rows") or 0), studies=len(cstud.get(sname, set())), detail=f"{v.get('kind', '')}: {v.get('note', '')}", refs=merge_refs(crefs.get(sname, []))))
+        s_cat[v["category"].replace("_", " ")].append(node(sname, n=crow.get(sname, 0), studies=len(cstud.get(sname, set())), _studies=set(cstud.get(sname, set())), detail=f"{v.get('kind', '')}: {v.get('note', '')}", refs=merge_refs(crefs.get(sname, []))))
     tree = {"outcomes": node("outcomes", [node(c, sorted(ch, key=lambda x: -x["studies"]), n=sum(x["n"] for x in ch), studies=len({})) for c, ch in sorted(o_cat.items(), key=lambda kv: -len(kv[1]))]),
             "tasks": node("tasks", [node(c, ch, n=len(ch)) for c, ch in sorted(t_cat.items(), key=lambda kv: ({"Bundle of tasks": 1, "General work": 2, "Other": 3, "Not a task": 4}.get(kv[0], 3 if kv[0].lower().startswith("other") else 0), -len(kv[1])))]),
             "subgroups": node("subgroups", [node(c, sorted(ch, key=lambda x: -x["n"]), n=sum(x["n"] for x in ch)) for c, ch in sorted(s_cat.items(), key=lambda kv: (kv[0] == "other", -len(kv[1])))])}
     for t in tree.values():
         for c in t["children"]:
-            c["studies"] = len({x["detail"] for x in c["children"]}) if t["name"] == "tasks" else sum(x["studies"] for x in c["children"])
+            # a category's studies, each counted once (a study with two outcomes or two subgroups of a category is one study)
+            c["studies"] = len({x["detail"] for x in c["children"]}) if t["name"] == "tasks" else len(set().union(*[x["_studies"] for x in c["children"]]))
+            for x in c["children"]:
+                x.pop("_studies", None)
     (rel / "taxonomy.json").write_text(json.dumps(tree, ensure_ascii=False), encoding="utf-8")
     page = f"""<!doctype html>
 <html lang="en">
