@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""What the search would gain without its design terms: a screened sample (the user, 30 Nov 2026).
+
+The Work experiments search asks for a technology term, a population term, an outcome term and a design term in the
+title or abstract. A paper that describes its design in none of the listed words is never found (Daniotti et al.,
+"Who is using AI to code?", is one). Stored search runs without the design block exist for arXiv, Semantic Scholar, SSRN
+and the working-paper series (the sens_noD result files); this script takes the records they add to the pool, draws a
+stratified random sample, has the abstract screener read it under the pool's approved prompt, and reports how many it
+keeps, so that the choice between keeping, widening and dropping the design block rests on a measured yield.
+
+    python3 -m scripts.screening.no_design_sample --draw [--n 300] [--seed 20261130]
+    python3 -m scripts.screening.no_design_sample --screen [--live]       # five runs each, batch by default (half price)
+    python3 -m scripts.screening.no_design_sample --score
+
+Strata: `wider`, the records a wider design block would catch (a bare "experiment" or "trial", quasi-experimental
+vocabulary, or a stated estimate in percent; WIDER below), and `rest`. Half the sample from each; the overall rate
+weights the strata by their size. Records without an abstract cannot be screened and are counted apart.
+
+Everything lives under screening/scopes/no_design/: the frame's counts and the sample (sample.jsonl), the screener's
+runs (llm/), the result (results.csv, summary.json). The sample's records are not in the pool: the screener is handed
+them directly, and nothing is written to decisions.jsonl, the queues or the pool. The decision rule is the pool's
+(evaluate.record_decision: kept unless a criterion is false in every run; the abstract's sample-size gate applies).
+"""
+import argparse
+import csv
+import hashlib
+import json
+import math
+import os
+import random
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCOPE = ROOT / "screening" / "scopes" / "no_design"
+if __name__ == "__main__" or os.environ.get("NO_DESIGN_SCOPE"):
+    os.environ["SCREENING_DIR"] = str(SCOPE)                      # the runs under the scope's folder, the prompt from its prompts/
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+    __package__ = "scripts.screening"
+
+RESULTS = ROOT / "data" / "search" / "results"
+POOLS = ROOT / "data" / "abstracts"
+PROMPT = "t1v0"                                                   # the prompt the Work experiments pool was screened with
+WIDER = {
+    "experiment or trial": r"\bexperiment(s|al|ally)?\b|\btrial(s)?\b|\bRCT(s)?\b|A/B test|between[- ]subjects?|within[- ]subjects?|control condition|controlled study",
+    "quasi-experimental": r"causal|instrumental variable|regression discontinuity|event[- ]study|synthetic control|propensity score|fixed effects|panel data|before and after|\bban(ned)?\b|roll-?out|staggered|exogenous|matched sample|matching",
+    "a stated estimate": r"\b(we|I) (estimate|find|show|document)\b[^.]{0,200}\b\d+(\.\d+)?\s?(%|percent|percentage points?)",
+}
+nt = lambda t: re.sub(r"[^a-z0-9]", "", (t or "").lower())[:90]
+nd = lambda d: (d or "").lower().replace("https://doi.org/", "").strip()
+
+
+def ax(r):
+    a = str(r.get("arxiv_id") or "")
+    if a and a != "None":
+        return a
+    m = re.search(r"arxiv\.(\d{4}\.\d{4,5})", nd(r.get("doi")))
+    return m.group(1) if m else ""
+
+
+def frame():
+    """The unique records the no-design runs return that the Work experiments pool does not hold (by DOI, arXiv id or title),
+    each with the wider terms it matches; and how many each source's latest no-design run returned."""
+    have_d, have_a, have_t = set(), set(), set()
+    for name in ("pool.jsonl", "pool_dropped.jsonl", "pool_excluded.jsonl", "pool_no_abstract.jsonl"):
+        f = POOLS / name
+        if not f.exists():
+            continue
+        for line in f.open(encoding="utf-8"):
+            r = json.loads(line)
+            if r.get("retrieved_by") and "T1" not in r["retrieved_by"]:
+                continue
+            for d in (r.get("dois") or [r.get("doi")]):
+                if d:
+                    have_d.add(nd(d))
+            if ax(r):
+                have_a.add(ax(r))
+            have_t.add(nt(r.get("title")))
+    latest = {}
+    for f in sorted(RESULTS.glob("*_T1.sens_noD_*.json")):
+        latest[f.name.split("_T1.")[0]] = f
+    seen_d, seen_a, seen_t, out, returned = set(), set(), set(), [], Counter()
+    for src, f in sorted(latest.items()):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for r in d["records"] + d.get("unverified", []):
+            returned[src] += 1
+            t, dd, a = nt(r.get("title")), nd(r.get("doi")), ax(r)
+            if (dd and dd in have_d) or (a and a in have_a) or (t and t in have_t):
+                continue
+            if (dd and dd in seen_d) or (a and a in seen_a) or (t and t in seen_t):
+                continue
+            seen_d.add(dd) if dd else None; seen_a.add(a) if a else None; seen_t.add(t) if t else None
+            text = f"{r.get('title') or ''} {r.get('abstract') or ''}"
+            out.append({"record_id": "nd" + hashlib.sha1((dd or a or t).encode()).hexdigest()[:10], "source": src, "title": r.get("title") or "",
+                        "abstract": " ".join((r.get("abstract") or "").split()), "doi": r.get("doi") if str(r.get("doi")) != "None" else None,
+                        "arxiv_id": a or None, "date": str(r.get("date") or r.get("published") or r.get("year") or ""),
+                        "wider": [k for k, p in WIDER.items() if re.search(p, text, re.I)]})
+    return out, dict(returned)
+
+
+def draw(a):
+    recs, returned = frame()
+    with_ab = [r for r in recs if len(r["abstract"]) >= 200]
+    strata = {"wider": [r for r in with_ab if r["wider"]], "rest": [r for r in with_ab if not r["wider"]]}
+    rng = random.Random(a.seed)
+    picked = []
+    for name, rs in strata.items():
+        for r in rng.sample(sorted(rs, key=lambda r: r["record_id"]), min(a.n // 2, len(rs))):
+            picked.append({**r, "stratum": name, "retrieved_by": ["T1"], "matched": {"T1": None}, "abstract_source": "search"})
+    assert len({r["record_id"] for r in picked}) == len(picked)
+    SCOPE.mkdir(parents=True, exist_ok=True)
+    with (SCOPE / "sample.jsonl").open("w", encoding="utf-8") as f:
+        for r in picked:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    (SCOPE / "sample_ids.txt").write_text("\n".join(r["record_id"] for r in picked) + "\n")
+    meta = {"seed": a.seed, "returned_by_source": returned, "new_unique": len(recs), "without_an_abstract": len(recs) - len(with_ab),
+            "strata": {k: len(v) for k, v in strata.items()}, "sampled": dict(Counter(r["stratum"] for r in picked)),
+            "wider_terms": {k: sum(1 for r in with_ab if k in r["wider"]) for k in WIDER}}
+    (SCOPE / "frame.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    (SCOPE / "prompts").mkdir(exist_ok=True)                        # the pool's prompt, as it was applied, under the scope
+    for name in (f"{PROMPT}.md", "versions.jsonl"):
+        src = ROOT / "screening" / "abstract" / "prompts" / name
+        if src.exists() and not (SCOPE / "prompts" / name).exists():
+            (SCOPE / "prompts" / name).write_bytes(src.read_bytes())
+    print(json.dumps(meta, indent=1))
+    return 0
+
+
+def sample():
+    return {json.loads(l)["record_id"]: json.loads(l) for l in (SCOPE / "sample.jsonl").open(encoding="utf-8")}
+
+
+def screen(a):
+    from . import llm_screen as L
+    pool = sample()
+    L.load_pool = lambda path=None: pool                           # the sample's records stand in for the pool
+    argv = ["llm_screen", "--prompt", PROMPT, "--ids", str(SCOPE / "sample_ids.txt"), "--runs", "5", "--effort", "default", "--no-check", "--yes"]
+    if not a.live:
+        argv.append("--batch")
+    sys.argv = argv
+    return L.main()
+
+
+def wilson(k, n, z=1.959964):
+    if not n:
+        return (None, None)
+    p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return ((c - h) / d, (c + h) / d)
+
+
+def score(a):
+    from . import evaluate as E
+    from .llm_screen import MODEL, request_hash, schema_for
+    from .prompts import load_prompt
+    pool = sample(); meta = json.loads((SCOPE / "frame.json").read_text())
+    prompt = load_prompt(PROMPT, check=False)
+    store = SCOPE / "llm" / f"{request_hash(prompt['text'], schema_for(prompt.get('tiers')))}_{MODEL}_default"
+    dec = E.load_decisions(store)
+    rows, by = [], {"wider": Counter(), "rest": Counter()}
+    for rid, r in pool.items():
+        d = dec.get(rid)
+        if not d:
+            by[r["stratum"]]["not screened"] += 1; continue
+        v = d["decision"]["verdicts"].get("T1"); kept = not d["decision"]["excluded"]
+        by[r["stratum"]]["screened"] += 1; by[r["stratum"]]["kept"] += kept; by[r["stratum"]]["include"] += v == "include"
+        rows.append({"record_id": rid, "stratum": r["stratum"], "wider": "; ".join(r["wider"]), "source": r["source"], "verdict": v, "kept": int(kept),
+                     "reason": (d["decision"]["reasons"] or {}).get("T1") or "", "t1_n": d.get("t1_n"), "doi": r.get("doi") or "", "arxiv_id": r.get("arxiv_id") or "", "title": r["title"]})
+    with (SCOPE / "results.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(sorted(rows, key=lambda r: (-r["kept"], r["stratum"], r["title"])))
+    out = {"prompt": PROMPT, "strata": {}}
+    est = est_inc = 0.0
+    for s in ("wider", "rest"):
+        c = by[s]; n, k = c["screened"], c["kept"]; N = meta["strata"][s]; lo, hi = wilson(k, n)
+        out["strata"][s] = {"in_frame": N, "screened": n, "kept": k, "kept_all_criteria_met": c["include"], "rate": k / n if n else None, "low": lo, "high": hi,
+                            "expected_kept_in_frame": N * k / n if n else None, "expected_low": N * lo if n else None, "expected_high": N * hi if n else None}
+        est += N * k / n if n else 0; est_inc += N * c["include"] / n if n else 0
+        print(f"{s:6s}: {N:,} records with an abstract; {n} screened, {k} kept ({c['include']} with every criterion met) -> {100 * k / n:.1f}% [{100 * lo:.1f}, {100 * hi:.1f}]; about {N * k / n:,.0f} kept in the stratum [{N * lo:,.0f}, {N * hi:,.0f}]")
+    N_all = sum(meta["strata"].values())
+    out.update({"expected_kept": est, "expected_kept_all_criteria_met": est_inc, "frame_with_abstract": N_all, "frame_without_abstract": meta["without_an_abstract"],
+                "share_of_expected_kept_in_wider": out["strata"]["wider"]["expected_kept_in_frame"] / est if est else None})
+    (SCOPE / "summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(f"all {N_all:,} records with an abstract: about {est:,.0f} would be kept at the abstract ({est_inc:,.0f} with every criterion met), "
+          f"{100 * out['share_of_expected_kept_in_wider']:.0f}% of them in the wider-terms stratum" if est else "nothing kept in the sample")
+    print("reasons for exclusion:", dict(Counter(r["reason"] for r in rows if not r["kept"]).most_common()))
+    for r in rows:
+        if r["kept"]:
+            print(f"   kept [{r['stratum']}] {r['verdict']:9s} n {r['t1_n']} | {r['title'][:110]}")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--draw", action="store_true"); ap.add_argument("--screen", action="store_true"); ap.add_argument("--score", action="store_true")
+    ap.add_argument("--n", type=int, default=300); ap.add_argument("--seed", type=int, default=20261130); ap.add_argument("--live", action="store_true")
+    a = ap.parse_args()
+    if a.draw:
+        return draw(a)
+    if a.screen:
+        return screen(a)
+    if a.score:
+        return score(a)
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
