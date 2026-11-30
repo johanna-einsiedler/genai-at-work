@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """A snapshot of what the site's pages show, to compare before and after a change to the dashboard's code.
 
-    python3 -m scripts.dashboard.snapshot --out DIR            # walk the pages and the figures' switches, write DIR/<state>.json
+    python3 -m scripts.dashboard.snapshot --out DIR [--url http://127.0.0.1:8899]     # walk the pages and the figures' switches, write DIR/<state>.json
     python3 -m scripts.dashboard.snapshot --compare A B        # the states and cards whose text, marks or numbers differ
 
 For every state (the analysis page as it loads, then each switch of each figure clicked on a fresh load) it stores, per
 card: the text, the number of SVG marks by tag and a hash of the SVG (coordinates rounded to two decimals); and window.__sections, the numbers each figure
-registers. The other pages (home, studies, one study, methods) are stored as text. Needs the local server
-(cd dashboard && python3 -m http.server 8899 --bind 127.0.0.1) and Playwright.
+registers. The other pages (home, studies, one study, methods) are stored as text. The web fonts are not loaded, so that the
+labels are cut at the same width on every run. Needs a local server (cd dashboard && python3 -m http.server 8899 --bind
+127.0.0.1) and Playwright. To compare with an earlier commit, serve that commit's dashboard folder on another port
+(git archive <commit> dashboard | tar -x -C DIR) and pass its --url.
 """
 import argparse
 import hashlib
@@ -37,7 +39,7 @@ STATES += [(f"bars-click-{i}", [["#bars svg rect.mark, #bars svg rect[class*=bar
 PAGES = ["index.html", "papers.html", "methods.html", "taxonomy.html"]
 
 
-def snap(out):
+def snap(out, url=URL):
     from playwright.sync_api import sync_playwright
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
@@ -47,8 +49,9 @@ def snap(out):
         pg.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
         pg.on("console", lambda m: errs.append(f"console: {m.text}") if m.type == "error" and "Failed to load resource" not in m.text else None)
         pg.add_init_script(GATE)
+        pg.route("**/*", lambda r: r.abort() if "fonts.g" in r.request.url else r.continue_())
         for name, clicks in STATES:
-            pg.goto(f"{URL}/analysis.html"); pg.wait_for_function("window.__model && document.querySelector('#cx-rank') && document.querySelector('#cx-rank').childElementCount > 0", timeout=60000)
+            pg.goto(f"{url}/analysis.html"); pg.wait_for_function("window.__model && document.querySelector('#cx-rank') && document.querySelector('#cx-rank').childElementCount > 0", timeout=60000)
             pg.wait_for_timeout(1200)
             ok = True
             for c in clicks:
@@ -69,9 +72,9 @@ def snap(out):
             if p == "study":
                 if not study:
                     continue
-                pg.goto(f"{URL}/{study}")
+                pg.goto(f"{url}/{study}")
             else:
-                pg.goto(f"{URL}/{p}")
+                pg.goto(f"{url}/{p}")
             pg.wait_for_timeout(3500)
             if p == "papers.html":
                 study = pg.evaluate("(() => { const a = document.querySelector('a[href^=\"papers/\"]'); return a ? a.getAttribute('href') : null; })()")
@@ -119,11 +122,12 @@ def compare(a, b):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out")
+    ap.add_argument("--url", default=URL)
     ap.add_argument("--compare", nargs=2)
     a = ap.parse_args()
     if a.compare:
         return compare(Path(a.compare[0]), Path(a.compare[1]))
-    snap(Path(a.out)); return 0
+    snap(Path(a.out), a.url); return 0
 
 
 if __name__ == "__main__":

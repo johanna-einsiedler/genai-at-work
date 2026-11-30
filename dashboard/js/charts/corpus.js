@@ -1,63 +1,33 @@
-// coverage.js — what the evidence covers: a task × AI-role matrix (two circles per cell: tasks with a main
-// estimate there, and studies) and two bar charts over the arms whose bars filter the page. Free terms
-// (values the taxonomy's option lists do not carry, written "other: …") fold into one "other" row or column.
-import { acronyms, tailRank, svgIn, widthOf, block, legend, describeCount, summarizeList, esc, findings, andList, lc, ridOf } from "./shared.js";
-import { code } from "../derive.js";
+// corpus.js — the section "The corpus": the tasks by the role the AI played (a matrix of circles) and the studies by who did the
+// work, by their expertise and by research design (bars; a click on a bar filters the section). The numbers are computed in
+// ../calc/corpus.js.
+import { acronyms, svgIn, widthOf, block, legend, describeCount, summarizeList, findings, andList, lc, ridOf } from "./shared.js";
+import { valueOf, taskRoleCells, mergeTasks, studiesBy, OTHER_BAR } from "../calc/corpus.js";
+import { tailRank } from "../calc/common.js";
 
 const d3 = window.d3;
 const optionSet = (table, column) => new Set(((table && table.col(column) && table.col(column).options) || []).map((o) => o.value || o.code));
-
-// the fields a figure can filter on: how a contrast row carries them, and how a value is named
-export const FIELDS = {
-  task_label: { label: "Task", of: (d) => d.taskLabel || "other", name: (v, tables, labelOf) => labelOf(tables.entries, "task_label", v) },
-  ai_role: { label: "AI role", of: (d) => (d.arm ? code(d.arm.get("ai_role")) || "none" : "none"), name: (v, tables, labelOf) => labelOf(tables.arms, "ai_role", v) },
-  sample_population_type: { label: "Who did the tasks", of: (d) => (d.arm ? code(d.arm.get("sample_population_type")) : ""), name: (v, tables, labelOf) => labelOf(tables.arms, "sample_population_type", v) },
-  sample_expertise: { label: "Expertise", of: (d) => (d.arm ? code(d.arm.get("sample_expertise")) : ""), name: (v, tables, labelOf) => labelOf(tables.arms, "sample_expertise", v) },
-  // study-level fields (the sidecar's study record, on every row as d.fields) and the arm's agentic flag (the user, 25 Nov 2026)
-  research_design: { label: "Research design", level: "study", of: (d) => code(fv((d.fields || {}).research_design)) || "", name: (v) => pretty(v) },
-  scale: { label: "Scale", level: "study", of: (d) => code(fv((d.fields || {}).scale)) || "", name: (v) => pretty(v) },
-  is_agentic: { label: "Agentic AI", of: (d) => (d.arm ? (fv(d.arm.get("is_agentic")) === true ? "agentic" : "not agentic") : ""), name: (v) => v },
-};
-const fv = (x) => (x && typeof x === "object" && "value" in x ? x.value : x);
 const pretty = (v) => acronyms(String(v || "").replace(/^other:\s*/, "other: ").replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()));
+
+// a field the corpus can be read by: its name on the page, the category of an estimate, and the category's name
+export const FIELDS = {
+  task_label: { label: "Task", of: valueOf.task_label, name: (v, tables, labelOf) => labelOf(tables.entries, "task_label", v) },
+  ai_role: { label: "AI role", of: valueOf.ai_role, name: (v, tables, labelOf) => labelOf(tables.arms, "ai_role", v) },
+  sample_population_type: { label: "Who did the tasks", of: valueOf.sample_population_type, name: (v, tables, labelOf) => labelOf(tables.arms, "sample_population_type", v) },
+  sample_expertise: { label: "Expertise", of: valueOf.sample_expertise, name: (v, tables, labelOf) => labelOf(tables.arms, "sample_expertise", v) },
+  research_design: { label: "Research design", level: "study", of: valueOf.research_design, name: (v) => pretty(v) },
+  scale: { label: "Scale", level: "study", of: valueOf.scale, name: (v) => pretty(v) },
+  is_agentic: { label: "Agentic AI", of: valueOf.is_agentic, name: (v) => v },
+};
 
 let matrixExpanded = false;
 
 export function drawMatrix(root, model, opts) {
   const { tips, tables, labelOf } = opts;
   root.innerHTML = "";
-  const taskOpts = optionSet(tables.entries, "task_label"), roleOpts = optionSet(tables.arms, "ai_role");
-  const fold = (v, optSet) => (v && optSet.has(v) ? v : "other");
-  const rid = ridOf(model);
-  const cells = new Map();
-  for (const d of model.rows) {
-    if (d.role !== "main" || !d.arm || d.subgroupRow) continue;
-    const roleRaw = FIELDS.ai_role.of(d), taskRaw = d.taskLabel || "other";
-    const role = fold(roleRaw, roleOpts), task = fold(taskRaw, taskOpts);
-    const k = `${task}|${role}`;
-    if (!cells.has(k)) cells.set(k, { task, role, tasks: new Set(), taskNames: new Set(), papers: new Set(), rids: new Set(), arms: new Map(), armStudy: new Map(), terms: new Set() });
-    const c = cells.get(k); c.tasks.add(`${d.rec.id}|${d.task}`); if (d.taskName) c.taskNames.add(d.taskName); c.papers.add(d.study); c.arms.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.arm); c.armStudy.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.study);
-    if (rid(d)) c.rids.add(rid(d));
-    if (task === "other" && taskRaw !== "other") c.terms.add(`task: ${taskRaw}`);
-    if (role === "other" && roleRaw !== "other") c.terms.add(`role: ${roleRaw}`);
-  }
-  const papersByTask = new Map();
-  for (const c of cells.values()) {
-    c.nt = c.tasks.size; c.ns = c.papers.size;
-    if (!papersByTask.has(c.task)) papersByTask.set(c.task, new Set());
-    for (const p of c.papers) papersByTask.get(c.task).add(p);
-  }
-  const taskTotal = (v) => d3.sum([...cells.values()].filter((c) => c.task === v), (c) => c.nt);
-  const roleTotal = (v) => d3.sum([...cells.values()].filter((c) => c.role === v), (c) => c.nt);
-  const allTasks = [...papersByTask.keys()].sort((a, b) =>
-    tailRank(a) - tailRank(b)
-    || papersByTask.get(b).size - papersByTask.get(a).size
-    || taskTotal(b) - taskTotal(a)
-  );
-  const roles = [...new Set([...cells.values()].map((c) => c.role))].sort((a, b) => (a === "other") - (b === "other") || roleTotal(b) - roleTotal(a));
+  const m = taskRoleCells(model, optionSet(tables.entries, "task_label"), optionSet(tables.arms, "ai_role"), ridOf(model));
+  const { cells, studiesByTask: papersByTask, tasks: allTasks, roles, taskTotal, roleTotal } = m;
 
-  // the labels fold beyond the tenth into Other; bundles, general work and entries that are no task keep their own rows at the
-  // bottom (the user, 27 Nov 2026)
   const namedTasks = allTasks.filter((t) => tailRank(t) === 0);
   const groupTasks = allTasks.filter((t) => tailRank(t) > 0 && t !== "other");
   const canCollapse = namedTasks.length > 10;
@@ -72,16 +42,15 @@ export function drawMatrix(root, model, opts) {
   body.style.overflowX = "auto";
   if (!allTasks.length) { body.innerHTML = `<p class="muted small">No main estimates under the current filter.</p>`; return; }
   {
-    const taskKeys = new Set([...cells.values()].flatMap((c) => [...c.tasks])), studies = new Set([...cells.values()].flatMap((c) => [...c.papers]));
     const topTasks = allTasks.filter((t) => t !== "other").slice(0, 3).map((t) => `${lc(labelOf(tables.entries, "task_label", t))} (${papersByTask.get(t).size} studies)`);
-    const byRole = roles.filter((r) => r !== "other" && r !== "none").map((r) => ({ r, n: new Set([...cells.values()].filter((c) => c.role === r).flatMap((c) => [...c.tasks])).size })).sort((a, b) => b.n - a.n);
-    findings(root, `The <b>${studies.size} studies</b> report main estimates for ${taskKeys.size} tasks. The most-studied kinds of task are ${andList(topTasks)}.`
-      + (byRole.length ? ` The most common role of the AI is ${lc(labelOf(tables.arms, "ai_role", byRole[0].r))} (${byRole[0].n} of the ${taskKeys.size} tasks)${byRole[1] ? `, followed by ${lc(labelOf(tables.arms, "ai_role", byRole[1].r))} (${byRole[1].n})` : ""}.` : ""),
+    const byRole = roles.filter((r) => r !== "other" && r !== "none").map((r) => ({ r, n: m.tasksOfRole(r) })).sort((a, b) => b.n - a.n);
+    findings(root, `The <b>${m.studies} studies</b> report main estimates for ${m.taskCount} tasks. The most-studied kinds of task are ${andList(topTasks)}.`
+      + (byRole.length ? ` The most common role of the AI is ${lc(labelOf(tables.arms, "ai_role", byRole[0].r))} (${byRole[0].n} of the ${m.taskCount} tasks)${byRole[1] ? `, followed by ${lc(labelOf(tables.arms, "ai_role", byRole[1].r))} (${byRole[1].n})` : ""}.` : ""),
     { key: "covered.tasks_roles", data: {
-      studies: studies.size, tasks: taskKeys.size,
+      studies: m.studies, tasks: m.taskCount,
       by_task_type: allTasks.map((t) => { const cs = [...cells.values()].filter((c) => c.task === t); return { task_type: t, label: labelOf(tables.entries, "task_label", t), studies: papersByTask.get(t).size, tasks: taskTotal(t),
         tasks_by_ai_role: Object.fromEntries(roles.map((r) => [r, (cells.get(`${t}|${r}`) || { nt: 0 }).nt]).filter(([, n]) => n)), rids: [...new Set(cs.flatMap((c) => [...c.rids]))] }; }),
-      by_ai_role: roles.map((r) => ({ ai_role: r, label: labelOf(tables.arms, "ai_role", r), tasks: roleTotal(r), studies: new Set([...cells.values()].filter((c) => c.role === r).flatMap((c) => [...c.papers])).size })),
+      by_ai_role: roles.map((r) => ({ ai_role: r, label: labelOf(tables.arms, "ai_role", r), tasks: roleTotal(r), studies: m.studiesOfRole(r) })),
     } });
   }
 
@@ -92,25 +61,8 @@ export function drawMatrix(root, model, opts) {
 
   if (collapsed) {
     tasks = [...top10, ...(restTasks.length ? [OTHER_KEY] : []), ...groupTasks];
-    const restSet = new Set(restTasks);
-    const otherPapers = new Set();
-    for (const t of restTasks) for (const p of papersByTask.get(t)) otherPapers.add(p);
-    rowStudies.set(OTHER_KEY, otherPapers.size);
-    const agg = new Map();
-    const kept = [];
-    for (const c of cells.values()) {
-      if (!restSet.has(c.task)) { kept.push(c); continue; }
-      if (!agg.has(c.role)) agg.set(c.role, { task: OTHER_KEY, role: c.role, tasks: new Set(), taskNames: new Set(), papers: new Set(), arms: new Map(), armStudy: new Map(), terms: new Set() });
-      const a = agg.get(c.role);
-      for (const tk of c.tasks) a.tasks.add(tk);
-      for (const tn of c.taskNames) a.taskNames.add(tn);
-      for (const p of c.papers) a.papers.add(p);
-      for (const [ak, av] of c.arms) a.arms.set(ak, av);
-      for (const [ak, av] of c.armStudy) a.armStudy.set(ak, av);
-      for (const tm of c.terms) a.terms.add(tm);
-    }
-    for (const a of agg.values()) { a.nt = a.tasks.size; a.ns = a.papers.size; }
-    vals = kept.concat([...agg.values()]);
+    rowStudies.set(OTHER_KEY, new Set(restTasks.flatMap((t) => [...papersByTask.get(t)])).size);
+    vals = mergeTasks(cells, restTasks, OTHER_KEY);
   }
 
   const W = Math.min(900, widthOf(body)), left = Math.min(270, W * 0.36), top = 64, cw = Math.min(170, Math.max(84, (W - left - 10) / Math.max(1, roles.length))), rh = 42;
@@ -181,7 +133,6 @@ export function drawMatrix(root, model, opts) {
 // the bar charts of "The corpus": studies per kind of sample and per research design. A category with fewer than
 // two studies folds into Other. A click on a bar keeps only those studies in the other charts of this section; the sections
 // below always show every study (the user, 25 Nov 2026).
-const OTHER_BAR = "__other__";
 export function drawBars(root, model, { tables, labelOf, state, view, onToggle }) {
   root.innerHTML = "";
   const specs = [
@@ -192,28 +143,16 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
   for (const sp of specs) { sp.card = document.createElement("div"); sp.card.className = "card"; root.appendChild(sp.card); }
   for (const sp of specs) {
     const body = block(sp.card, sp.title, (sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
-      + "A kind with fewer than two studies is counted under Other." + (sp.alone ? "" : " Click a bar to keep only those studies in the two charts beside it; click again to release."));
-    const rows = (sp.alone ? model : view(sp.field)).rows.filter((d) => d.role !== "reference");
-    const rid = ridOf(model);
-    const groups = new Map(), grids = new Map();
-    for (const d of rows) {
-      const v = FIELDS[sp.field].of(d); if (!v) continue;
-      if (!groups.has(v)) { groups.set(v, new Set()); grids.set(v, new Set()); }
-      groups.get(v).add(d.study); if (rid(d)) grids.get(v).add(rid(d));
-    }
+      + "A kind with fewer than two studies is counted under Other. Click a bar to keep only those studies in the two charts beside it; click again to release.");
+    const rows = view(sp.field).rows.filter((d) => d.role !== "reference");
     const named = (v) => FIELDS[sp.field].name(v, tables, labelOf);
-    let data = [...groups.entries()].map(([v, ps]) => ({ v, n: ps.size, papers: [...ps], label: named(v) }));
-    const small = data.filter((d) => d.n < 2 || /^other\b/i.test(String(d.v)));
-    if (small.length) {
-      const ps = new Set(small.flatMap((d) => d.papers));
-      data = data.filter((d) => !small.includes(d)).concat([{ v: OTHER_BAR, codes: small.map((d) => d.v), n: ps.size, papers: [...ps], label: `Other (${small.map((d) => d.label).join(", ")})` }]);
-    }
-    data.sort((a, b) => (a.v === OTHER_BAR) - (b.v === OTHER_BAR) || b.n - a.n);
+    const bars = studiesBy(rows, sp.field, ridOf(model));
+    const data = bars.data.map((d) => ({ ...d, label: d.v === OTHER_BAR ? `Other (${d.codes.map(named).join(", ")})` : named(d.v) }));
     if (!data.length) { body.innerHTML = `<p class="muted small">Nothing recorded.</p>`; continue; }
     {
-      const N = new Set(data.flatMap((d) => d.papers)).size, top = data.filter((d) => d.v !== OTHER_BAR).slice(0, 3).map((d) => `${lc(d.label)} (${d.n})`);
+      const N = bars.studies, top = data.filter((d) => d.v !== OTHER_BAR).slice(0, 3).map((d) => `${lc(d.label)} (${d.n})`);
       findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : sp.field === "research_design" ? "By research design" : "By who did the work"}, the most common ${sp.study ? "kinds" : "samples"} are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
-        { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v === OTHER_BAR ? "other" : d.v, label: d.label, studies: d.n, rids: d.v === OTHER_BAR ? [] : [...(grids.get(d.v) || [])] })) } });
+        { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v === OTHER_BAR ? "other" : d.v, label: d.label, studies: d.n, rids: d.rids })) } });
     }
     const sel = state.filters[sp.field];
     const isSel = (d) => sel != null && (Array.isArray(sel) ? d.v === OTHER_BAR : d.v === sel);
@@ -227,6 +166,6 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
       .attr("fill", (d) => (isSel(d) ? "var(--c1d)" : sel != null ? "var(--grey)" : "var(--c1)"));
     row.append("text").attr("class", "label").attr("x", (d) => left + Math.max(2, x(d.n)) + 6).attr("y", rh / 2 + 4).text((d) => d.n);
     row.append("title").text((d) => `${d.label}: ${d.n} stud${d.n === 1 ? "y" : "ies"} — ${d.papers.join("; ")}`);
-    if (!sp.alone) row.on("click", (ev, d) => onToggle(sp.field, d.v === OTHER_BAR ? d.codes : d.v)); else row.style("cursor", null);
+    row.on("click", (ev, d) => onToggle(sp.field, d.v === OTHER_BAR ? d.codes : d.v));
   }
 }

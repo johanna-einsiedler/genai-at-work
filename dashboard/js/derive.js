@@ -7,29 +7,6 @@
 // standardised difference, its direction and test come from data/<release>/estimates.json, which
 // scripts/dashboard/estimates.py computes once for the page and the pooled model alike.
 
-const d3 = window.d3;
-
-// One estimate per study × task, the page's own "headline" rule: among the rows given (main role, full sample,
-// against the task's reference arm, on a common scale), (a) the task's primary horizon — the one
-// the most outcome × arm pairs share; (b) the first treatment arm the paper defines (T1 before T2);
-// (c) the first outcome the paper defines, work performance before behaviour, subjective reports
-// and learning; (d) the first estimate id. Deterministic.
-export const CLASS_RANK = { performance: 0, behaviour: 1, subjective: 2, learning: 3, labour_market: 4 };
-const nat = (a, b) => String(a ?? "").localeCompare(String(b ?? ""), undefined, { numeric: true });
-export function pickHeadlines(rows, byOutcome = false) {
-  // papers with a headline file (load.js, from scripts/extraction/headlines.py) take its rows: one per outcome kind × task ×
-  // arm pair, the abstract's claim deciding where it names one; the rule below serves the papers without one
-  const out = rows.filter((d) => d.headline === true);
-  rows = rows.filter((d) => d.headline === undefined);
-  for (const [, rs] of d3.groups(rows, (d) => `${d.rec.id}|${d.task}${byOutcome ? `|${d.row.get("outcome")}` : ""}`)) {
-    const hz = d3.rollups(rs, (v) => new Set(v.map((d) => `${d.row.get("outcome")}|${d.row.get("arm")}`)).size, (d) => d.horizon)
-      .sort((a, b) => b[1] - a[1])[0][0];
-    const cand = rs.filter((d) => d.horizon === hz).sort((a, b) => nat(a.row.get("arm"), b.row.get("arm"))
-      || (CLASS_RANK[a.outcomeClass] ?? 9) - (CLASS_RANK[b.outcomeClass] ?? 9) || nat(a.row.get("outcome"), b.row.get("outcome")) || nat(a.row.get("estimate"), b.row.get("estimate")));
-    out.push(cand[0]);
-  }
-  return out;
-}
 const str = (v) => (v == null ? "" : String(v));
 export const code = (v) => str(Array.isArray(v) ? v[0] : v).replace(/^other:\s*/, "").trim();   // "other: term" → term
 const isReference = (r) => r.get("vs_arm") == null || r.get("vs_arm") === "";                  // a reference row has no reference arm of its own

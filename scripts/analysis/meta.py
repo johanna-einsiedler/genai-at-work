@@ -8,16 +8,14 @@ one measure kind (time taken, output count, pass rate, error count, ...) within 
 (productivity_time, productivity_quality); rows whose direction is neutral or whose measure kind is not
 coded are not pooled, and a row whose direction goes against its group's is dropped and counted.
 
-Each main full-sample contrast row that the dashboard's ladder puts on the ratio scale (js/derive.js:
-percent changes, mean differences over the reference mean, ratios, the two arms' means) becomes a log
-response ratio y = s · ln(AI/reference), with s = −1 where lower is better, so that positive always means
-the AI arm did better. Its sampling variance comes from, in order: the standard error, the confidence
-interval, the two arms' SDs and n; failing those, from the test the paper prints (22 Nov 2026): the t or z
-statistic (pass 3's `statistic`, SE = |effect| / |t|), an exact p-value (SE = |effect| / z(p/2)), or a
-p-value printed only as a bound or as stars (the bound taken as p, stars as *** 0.01, ** 0.05, * 0.10:
-the largest SE the print allows, so such rows are under-weighted, never over-weighted). Normal quantiles
-throughout: for a t test this also errs towards a larger SE. Rows with none of these are counted but left
-out of the weighted models; a sensitivity refit keeps only the variances the paper reports directly.
+Each main full-sample contrast row on the ratio scale comes from scripts/dashboard/estimates.py, the one place an
+estimate's log response ratio and variance are computed (the page reads its percent changes from the same module):
+y = s · ln(AI/reference), with s = −1 where lower is better, so that positive always means the AI arm did better. Its
+sampling variance comes from, in order: the standard error, the confidence interval, the two arms' SDs and n; failing
+those, from the test the paper prints (22 Nov 2026): the t or z statistic, an exact p-value, or a p-value printed only
+as a bound or as stars (the largest SE the print allows, so such rows are under-weighted, never over-weighted). Rows
+with none of these are counted but left out of the weighted models; a sensitivity refit keeps only the variances the
+paper reports directly.
 
 The working model is the correlated-and-hierarchical effects model (Pustejovsky & Tipton 2022): a
 three-level random-effects model with estimates nested in studies (Van den Noortgate et al. 2013;

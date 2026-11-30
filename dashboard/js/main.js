@@ -4,12 +4,13 @@
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale, tidyAbout } from "./charts/shared.js";
-import { drawEffects, drawSubgroups } from "./charts/effects.js";
+import { drawPercent } from "./charts/percent.js";
+import { drawWhoBenefits } from "./charts/who-benefits.js";
 import { drawOverTime } from "./charts/over-time.js";
-import { drawRadial, drawOtherComparisons } from "./charts/radial.js";
-import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
+import { drawDirection } from "./charts/direction.js";
+import { drawMatrix, drawBars, FIELDS } from "./charts/corpus.js";
 import { drawPooled } from "./charts/pooled.js";
-// belief.js (a visitor's prior updated with the pooled evidence) is kept but not drawn: off for now (the user, 29 Nov 2026), until an audience-prior version
+// parked, not drawn: charts/belief.js (a visitor's prior against the pooled evidence; the user, 29 Nov 2026) and charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
 
@@ -110,11 +111,10 @@ async function main() {
     const sp = splitNow();
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
     const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) };
-    const rest = { ...model, rows: model.rows.filter((d) => d.role === "reference" || !d.aiVsNoAi) };
     // each figure on its own: a figure whose place is missing (a cached older page) or that fails is skipped, the others still draw
     const fig = (sel, draw) => { const el = $(sel); if (!el) return; try { draw(el); } catch (e) { console.error(`${sel}:`, e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
     fig("#fx-radial", (el) => {
-      drawRadial(el, core, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
+      drawDirection(el, core, { tips: tipsFx, tables, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
       // the section's own settings sit in the first figure's card, under its title and paragraph (the user, 25 Nov 2026): which
       // estimates above the outcome row, the comparison of two groups below the study rows; they still apply to every figure here
       const rows = [...el.querySelectorAll(".body > .ctlrow")];
@@ -122,14 +122,13 @@ async function main() {
       if (rows.length) { rows[0].before(splitBox, modeRow); }
       else { const h = el.querySelector(":scope > p.findings") || el.querySelector("h3"); if (h) h.after(splitBox, modeRow); }
     });
-    // the other comparisons' figure is off for now (the user, 25 Nov 2026); radial.js drawOtherComparisons keeps it
-    fig("#fx-other", (el) => drawOtherComparisons(el, rest, { tips: tipsFx, tables, labelOf, state, split: sp }));
+    // the other comparisons' figure is off for now (the user, 25 Nov 2026); charts/other-comparisons.js keeps it
     // every setting acts on the figure it sits in only (the user, 25 Nov 2026): the percent strip, the over-time figure and who
     // benefits read the headline estimates and carry their own controls
     const own = { mode: "main", taskLabel: state.taskLabel };
-    fig("#fx-pct", (el) => drawEffects({ pct: el, g: null }, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
+    fig("#fx-pct", (el) => drawPercent(el, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
     fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsTime, tables, classLabel, labelOf, split: null, state: own }));
-    fig("#sub", (el) => drawSubgroups(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
+    fig("#sub", (el) => drawWhoBenefits(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
     tidyAbout();
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while

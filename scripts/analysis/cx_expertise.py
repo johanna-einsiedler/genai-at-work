@@ -1,4 +1,4 @@
-"""Task complexity against who gained more (the user, 28 Nov 2026): the dashboard's expertise comparisons (effects.js drawSubgroups,
+"""Task complexity against who gained more (the user, 28 Nov 2026): the dashboard's expertise comparisons (js/calc/who-benefits.js skillComparisons, exported by js/charts/who-benefits.js as root.__units,
 read headlessly from the page through root.__units: one per study and kind of outcome, the less and the more experienced
 subgroup's gains and the verdict) joined with the pairwise complexity positions. Takes a directory holding expertise_units.json
 (team_notes/figures/cx_expertise_units_raw.json is the 28 Nov 2026 dump) and writes cx_expertise.png and cx_expertise_units.csv there.
