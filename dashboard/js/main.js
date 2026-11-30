@@ -10,6 +10,7 @@ import { drawOverTime } from "./charts/over-time.js";
 import { drawDirection } from "./charts/direction.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/corpus.js";
 import { drawPooled } from "./charts/pooled.js";
+import { drawPilot } from "./charts/pilot.js";                   // static pilot figures (the user, 30 Nov 2026)
 import { drawBelief } from "./charts/belief.js";                // a visitor's prior against the pooled evidence (the user, 29 Nov 2026; shown again 30 Nov 2026)
 // parked, not drawn: charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
@@ -52,6 +53,7 @@ async function main() {
     sample_expertise: { label: "expertise", a: ["experts", (v) => v === "expert"], b: ["non-experts", (v) => ["novice", "intermediate", "mixed"].includes(v)] },
     is_agentic: { label: "agentic AI", a: ["agentic AI", (v) => v === "agentic"], b: ["non-agentic AI", (v) => v === "not agentic"] },
     research_design: { label: "research design", a: ["randomised", (v) => /_rct$/.test(v)], b: ["not randomised", (v) => !!v && !/_rct$/.test(v)] },
+    peer_reviewed: { label: "peer review", a: ["peer reviewed", (v) => v === "yes"], b: ["not peer reviewed", (v) => v === "no"] },
     sample_population_type: { label: "who did the task", a: ["professionals", (v) => /^professionals/.test(v)], b: ["students, crowd and public", (v) => ["students", "crowdworkers_online_panel", "general_population"].includes(v)] },
     ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v)] },
   };
@@ -103,7 +105,7 @@ async function main() {
       + (nt ? `; ${nt} reports of a trial already in the set count under that trial` : "") + (lo.entries || nd || na || nt ? "." : "");
     const chips = $("#filters");
     const valName = (f, val) => (Array.isArray(val) ? "Other" : FIELDS[f].name(val, tables, labelOf));
-    chips.innerHTML = on ? `<span class="muted small">Filtering the two sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
+    chips.innerHTML = on ? `<span class="muted small">Filtering the sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
     chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
     // the task × AI-role matrix, back (the user, 25 Nov 2026): every study, not filtered by the sample charts below it
@@ -149,6 +151,7 @@ async function main() {
   redraw();
   drawPooled($("#fx-meta"), ctx);
   { const el = $("#fx-belief"); if (el) drawBelief(el, ctx).catch((e) => { console.error("#fx-belief:", e); el.remove(); }); }
+  { const el = $("#pilot-figs"); if (el) drawPilot(el, ctx).catch((e) => console.error("#pilot-figs:", e)); }
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
     { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });

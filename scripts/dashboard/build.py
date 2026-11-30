@@ -242,6 +242,8 @@ def main() -> int:
         every = sorted(p.stem for p in M.IMPORT_PILOT.glob("*.json"))          # the sidecar covers every paper imported, not only this run's
         k = studies_sidecar(M.IMPORT_PILOT, every, out)
         print(f"  studies.json: {k} papers' study fields")
+        from .peer_reviewed import add as add_peer_reviewed            # where each study appeared (peer reviewed or not), a study field of the page
+        print(f"  studies.json: peer review {add_peer_reviewed(out)}")
         sub = ROOT / "labeling" / "taxonomy" / "subgroups.json"                 # the subgroup taxonomy (scripts/extraction/subgroups.py), read by the page
         if sub.exists():
             shutil.copyfile(sub, out / "subgroups.json")

@@ -88,6 +88,14 @@ change whatever the paper's own effect size; a count model's coefficient and an 
 down the log rung, a logit's or probit's gets no percent from the coefficient; a rating, a time of day and a score are no
 ratio scale, a share in percentage points is.
 
+A study's peer-review status is a study field of `studies.json` (`fields.peer_reviewed`, written by
+`scripts/dashboard/peer_reviewed.py` from the pool record's venues and document types; `build.py` runs it after the
+sidecar): it feeds the comparison "peer reviewed vs not peer reviewed" and the sample chart of that name.
+
+The section "Pilot figures" shows static images (`img/pilot_*.png`) with the paragraphs of `img/pilot.json`, both written by
+`python3 -m scripts.analysis.expertise_pilot`, which opens the page headless and calls its calculation modules, so the
+pictures carry the page's own numbers. Run it again after `estimates.py` whenever the release or a rule changes.
+
 **One figure.** What a figure counts or summarises over the estimates is in one calculation module, apart from its drawing:
 
 | figure on `analysis.html` | calculation | drawing |

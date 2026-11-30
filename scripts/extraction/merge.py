@@ -100,16 +100,32 @@ def corrections_for(rid, frame_row):
     return pri or (reviewed[0] if reviewed else None), all_
 
 
+NOT_A_VENUE = ("repository", "dspace", "ebooks", "discussion paper", "repec", "research papers in economics", "thesis", "theses", "dissertation")
+UNREVIEWED_TYPES = {"preprint", "working-paper", "report", "dissertation", "book", "other", "conference-abstract"}
+
+
+def _reviewed_venue(v):
+    """A venue's name that is a journal's or a conference's: not a preprint server, a working-paper series or a repository."""
+    v = (v or "").lower()
+    return bool(v) and not any(re.search(r"(?<![a-z])" + re.escape(x) + r"(?![a-z])", v) for x in PREPRINT_VENUES + NOT_A_VENUE)
+
+
 def peer_reviewed(e):
+    """yes | no | predatory_journal for a pool record, from what the bibliographic databases say of it at the search: yes when
+    one of its venues is a journal or a conference (not a preprint server, a working-paper series or a repository) and
+    its document types name an article or a conference paper, or name nothing; no for a preprint, a working paper, a
+    report, a thesis. A record merged from several versions counts by its published one. Until 30 Nov 2026 only the
+    first venue counted and a record without a document type was "no" (five journal articles and a conference paper of
+    the 115 extracted papers), and "iza" was found in "organization"."""
     if not e:
         return None
     if e.get("predatory_list"):
         return "predatory_journal"
-    venue = (e.get("venue") or "").lower()
+    venues = [v for v in [e.get("venue")] + list(e.get("venues") or []) if v]
     types = set(e.get("doc_types") or [])
-    if not venue or any(re.search(r"(?<![a-z])" + re.escape(v) + r"(?![a-z])", venue) for v in PREPRINT_VENUES):   # as a word: "iza" stood in "organization" (Organization Science read as a preprint until 30 Nov 2026)
+    if not any(_reviewed_venue(v) for v in venues):
         return "no"
-    return "yes" if types & PEER_TYPES else "no"
+    return "yes" if (types & PEER_TYPES) or not (types & UNREVIEWED_TYPES) else "no"
 
 
 # ------------------------------------------------------------------ the final record

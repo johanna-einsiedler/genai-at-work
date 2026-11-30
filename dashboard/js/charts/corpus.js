@@ -17,6 +17,7 @@ export const FIELDS = {
   sample_expertise: { label: "Expertise", of: valueOf.sample_expertise, name: (v, tables, labelOf) => labelOf(tables.arms, "sample_expertise", v) },
   research_design: { label: "Research design", level: "study", of: valueOf.research_design, name: (v) => pretty(v) },
   scale: { label: "Scale", level: "study", of: valueOf.scale, name: (v) => pretty(v) },
+  peer_reviewed: { label: "Peer review", level: "study", of: valueOf.peer_reviewed, name: (v) => (v === "yes" ? "Peer reviewed" : v === "no" ? "Not peer reviewed" : pretty(v)) },
   is_agentic: { label: "Agentic AI", of: valueOf.is_agentic, name: (v) => v },
 };
 
@@ -139,11 +140,13 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
     { title: "Who did the tasks", field: "sample_population_type" },
     { title: "Expertise of the sample", field: "sample_expertise" },
     { title: "Research design", field: "research_design", study: true },          // clickable like the other two (the user, 29 Nov 2026)
+    { title: "Peer review", field: "peer_reviewed", study: true },                 // the user, 30 Nov 2026
   ];
   for (const sp of specs) { sp.card = document.createElement("div"); sp.card.className = "card"; root.appendChild(sp.card); }
   for (const sp of specs) {
-    const body = block(sp.card, sp.title, (sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
-      + "A kind with fewer than two studies is counted under Other. Click a bar to keep only those studies in the two charts beside it; click again to release.");
+    const body = block(sp.card, sp.title, (sp.field === "peer_reviewed" ? "Studies by where they appeared when the search was run: a journal article or a conference paper, or a working paper, preprint, report or thesis. "
+      : sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
+      + "A kind with fewer than two studies is counted under Other. Click a bar to keep only those studies in the other charts here; click again to release.");
     const rows = view(sp.field).rows.filter((d) => d.role !== "reference");
     const named = (v) => FIELDS[sp.field].name(v, tables, labelOf);
     const bars = studiesBy(rows, sp.field, ridOf(model));
@@ -151,7 +154,7 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
     if (!data.length) { body.innerHTML = `<p class="muted small">Nothing recorded.</p>`; continue; }
     {
       const N = bars.studies, top = data.filter((d) => d.v !== OTHER_BAR).slice(0, 3).map((d) => `${lc(d.label)} (${d.n})`);
-      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : sp.field === "research_design" ? "By research design" : "By who did the work"}, the most common ${sp.study ? "kinds" : "samples"} are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
+      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : sp.field === "research_design" ? "By research design" : sp.field === "peer_reviewed" ? "By where the study appeared" : "By who did the work"}, the most common ${sp.study ? "kinds" : "samples"} are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
         { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v === OTHER_BAR ? "other" : d.v, label: d.label, studies: d.n, rids: d.rids })) } });
     }
     const sel = state.filters[sp.field];

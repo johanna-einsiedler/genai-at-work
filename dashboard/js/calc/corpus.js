@@ -14,6 +14,7 @@ export const valueOf = {
   sample_expertise: (d) => (d.arm ? code(d.arm.get("sample_expertise")) : ""),
   research_design: (d) => code(fv((d.fields || {}).research_design)) || "",
   scale: (d) => code(fv((d.fields || {}).scale)) || "",
+  peer_reviewed: (d) => code(fv((d.fields || {}).peer_reviewed)) || "",       // yes | no, from the venue (scripts/dashboard/peer_reviewed.py)
   is_agentic: (d) => (d.arm ? (fv(d.arm.get("is_agentic")) === true ? "agentic" : "not agentic") : ""),
 };
 
