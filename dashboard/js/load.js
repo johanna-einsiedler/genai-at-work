@@ -32,6 +32,10 @@ export async function loadAll() {
   const er = await fetch(new URL(`${cfg.release}/estimates.json`, DATA), { cache: "no-cache" });
   if (!er.ok) throw new Error(`${cfg.release}/estimates.json is missing: run python3 -m scripts.dashboard.estimates --release dashboard/data/${cfg.release}`);
   const estimates = await er.json();
+  // a file of another release, or of other tables, would hand every row another row's numbers without a sign of it
+  const nRows = tables.results && tables.results.rows ? tables.results.rows.length : null;
+  if ((estimates.release && estimates.release !== cfg.release) || (estimates.results_rows != null && nRows != null && estimates.results_rows !== nRows))
+    throw new Error(`${cfg.release}/estimates.json does not belong to this release's tables: run python3 -m scripts.dashboard.estimates --release dashboard/data/${cfg.release}`);
   // the papers the analysis leaves out (other reports of an included study, papers excluded on review) go before the model is built
   const dropped = { ...((exclusions && exclusions.dropped) || {}), ...((exclusions && exclusions.auto) || {}) };   // confirmed, and the automatic filter's
   const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));

@@ -140,7 +140,8 @@ export function occupationSplit(rows, subgroups) {
 
 // The other splits (education, gender, AI familiarity, firm or team, other), for the estimates on the percent scale.
 export function otherSplits(rows, subgroups) {
-  const rs = rows.filter((d) => subKind(d, subgroups) !== "contrast" && !isSkill(d, subgroups) && subCat(d, subgroups) !== "occupation_role" && d.pct);
+  // a variant of the whole sample ("matched sample", "Full sample (controlled for time)": kind full_sample in the taxonomy) is no split
+  const rs = rows.filter((d) => !["contrast", "full_sample"].includes(subKind(d, subgroups)) && !isSkill(d, subgroups) && subCat(d, subgroups) !== "occupation_role" && d.pct);
   const cats = d3.groups(rs, (d) => subCat(d, subgroups)).map(([k, ds]) => ({ k, s: nStudies(ds), n: ds.length, med: median(ds.map((d) => d.pct.v)) })).sort((a, b) => b.s - a.s);
   return { rows: rs, studies: nStudies(rs), cats, favour: rs.filter((d) => d.pct.v > 0).length, median: median(rs.map((d) => d.pct.v)) };
 }

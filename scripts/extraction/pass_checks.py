@@ -70,17 +70,36 @@ def best_match(target, options, floor=0.85):
     return None, None
 
 
-def exhibit_of(ex, name):
+def exhibit_of(ex, name, page=None):
+    """(kind, exhibit) for an exhibit's name as a source writes it: the id as written, else the id as normalised, else
+    one that contains the other. A paper may print the same id twice (Table 1 of the text and Table 1 of the
+    appendix; six of the 122 papers do), and two ids may normalise to one ("Table 1-1", "Table 11"): among several
+    the one that starts on the source's page or last before it, else the nearest, and the first without a page
+    (which was the rule for all until 30 Nov 2026: 12 main estimates of one paper were looked up in the wrong
+    tables)."""
     n = norm(name).replace("table ", "table ").replace("tab. ", "table ")
-    for kind in ("tables", "figures"):
-        for t in ex.get(kind) or []:
-            if norm(t.get("id")) == n:
-                return kind, t
-    for kind in ("tables", "figures"):
-        for t in ex.get(kind) or []:
-            a, b = norm(t.get("id")), n
-            if a and b and (a in b or b in a):
-                return kind, t
+    raw = " ".join(str(name or "").lower().split())
+    every = [(kind, t) for kind in ("tables", "figures") for t in ex.get(kind) or []]
+
+    def pick(cands):
+        if len(cands) < 2 or page is None:
+            return cands[0] if cands else None
+        try:
+            pg = int(page)
+        except (TypeError, ValueError):
+            return cands[0]
+        paged = [(c, int(c[1]["page"])) for c in cands if isinstance(c[1].get("page"), (int, float))]
+        if not paged:
+            return cands[0]
+        before = [x for x in paged if x[1] <= pg]
+        return (max(before, key=lambda x: x[1]) if before else min(paged, key=lambda x: abs(x[1] - pg)))[0]
+
+    for same in (lambda t: " ".join(str(t.get("id") or "").lower().split()) == raw and bool(raw),
+                 lambda t: norm(t.get("id")) == n,
+                 lambda t: bool(norm(t.get("id")) and n and (norm(t.get("id")) in n or n in norm(t.get("id"))))):
+        hit = pick([c for c in every if same(c[1])])
+        if hit:
+            return hit
     return None, None
 
 
@@ -120,7 +139,7 @@ def resolve_source(ex, src, value=None):
         return out
     if norm(src["exhibit"]) in ("text", "main text", "body text", "abstract", "appendix text", "notes", "footnote"):
         out["kind"] = "text"; return out                       # a number quoted from the prose: checked by its text quote, not here
-    kind, t = exhibit_of(ex, src["exhibit"])
+    kind, t = exhibit_of(ex, src["exhibit"], src.get("page"))
     if t is None:
         out["codes"].append("source_exhibit_unknown"); return out
     out["kind"], out["table"] = kind, t

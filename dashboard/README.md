@@ -73,7 +73,20 @@ reference arm's mean and where it is from, the percent change against the refere
 docstring), the standardised difference, the paper's test and the direction, and the log response ratio with its variance.
 It also lists the arms in which no person did the work. The page (`js/derive.js`, which only joins tables) and the pooled
 model both read it; no other file derives a number from an estimate. Run it after every change to the release or to a
-sidecar it reads (`ref_means.json`, `headlines.json`, `task_types.json`, `exclusions.json`), then rerun `meta.py`.
+sidecar it reads (`ref_means.json`, `headlines.json`, `task_types.json`, `exclusions.json`), then rerun `meta.py`. One
+input lies outside the release: the t or z statistic a paper prints, read from `labeling/split/<rid>/estimates.json` (the
+release rows do not carry it; without that folder the 14 estimates whose variance rests on it have none). The file names
+its release and the number of result rows it was built for, and the page refuses one that is not of its tables.
+
+Rules added on 30 Nov 2026, after a review of the script (each stated in its docstrings and on the Methods page): a
+comparison counts as AI against no AI only if its own arm had the AI; where the record holds both arms' means the effect
+is held against them (the sign of a difference printed as a magnitude, a factor of a hundred between a proportion and a
+percent, an adjusted coefficient or a ratio that contradicts the means set aside); an effect size without a sign takes
+its side from the means or has none; an outcome with no better direction (`neutral`) keeps its numbers as printed and is
+left out of the figures of better and worse; an interaction term has no direction; the two arms' means give a percent
+change whatever the paper's own effect size; a count model's coefficient and an effect on the inverse hyperbolic sine go
+down the log rung, a logit's or probit's gets no percent from the coefficient; a rating, a time of day and a score are no
+ratio scale, a share in percentage points is.
 
 **One figure.** What a figure counts or summarises over the estimates is in one calculation module, apart from its drawing:
 

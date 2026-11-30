@@ -320,9 +320,18 @@ def _near(q, page):
     if len(q) < 20 or not page:
         return False
     m = SequenceMatcher(None, q, page, autojunk=False).find_longest_match(0, len(q), 0, len(page))
+    if not m.size:
+        return False
     lo = max(0, m.b - m.a - 10)
     window = page[lo:lo + int(len(q) * 1.2) + 20]
-    return SequenceMatcher(None, q, window, autojunk=False).ratio() >= NEAR
+    # the ratio against the stretch of the page the quote lies on (first to last matching block), not against the padded
+    # window: with the padding a quote that stood on the page word for word reached 0.79 at 90 characters and 0.9 only
+    # from about 1,350, so the near match all but never fired (2 of 3,544 checks of the second pass; the code audit, 30 Nov 2026)
+    blocks = [b for b in SequenceMatcher(None, q, window, autojunk=False).get_matching_blocks() if b.size]
+    if not blocks:
+        return False
+    span = window[blocks[0].b:blocks[-1].b + blocks[-1].size]
+    return SequenceMatcher(None, q, span, autojunk=False).ratio() >= NEAR
 
 
 def check_quote(quote, page, pages):

@@ -8,12 +8,15 @@ neither derives a number from an estimate on its own. For every contrast row of 
 with a reference arm) it gives:
 
   role, vs, full   the row's role (main, supporting, robustness); whether it compares people with the AI against people
-                   without it; whether it is for the full sample
+                   without it (the contrast's code, and the row's own arm had the AI); whether it is for the full sample
+  neutral          the outcome has no better direction: its numbers are as printed, it has no direction, and the
+                   figures of better and worse leave it out
   ref              the reference arm's mean, SD and n: from the record's reference row (marked where it is the outcome
                    before the treatment), else from the targeted pass (ref_means.json), and which
   native           the reported effect in the paper's units, signed so that positive means the AI arm did better
   sig, dir         whether the paper's test rejects at 5% (p, else the printed bound or stars, else the interval, else
-                   effect / SE), and the direction: improved, worse, null (no clear effect), notest
+                   effect / SE), and the direction: improved, worse, null (no clear effect), notest; none for a
+                   neutral outcome, an interaction term, or an effect size without a sign and without both means
   pct              the percent change against the reference arm in the better direction, with the interval where one
                    is reported, and how it was obtained (the ladder below)
   g                a standardised difference: reported, or Hedges' g from both arms' mean, SD and n
@@ -23,10 +26,16 @@ with a reference arm) it gives:
 The ladder to a percent change, first rule that applies: (1) a reported percent change; (2) a mean difference, regression
 coefficient or difference-in-differences on the log of the outcome, which is a log ratio itself: exp(b) − 1; (3) one in
 the outcome's units, over the reference arm's mean; (4) a ratio of means or rates, minus one (an odds or hazard ratio is
-not one); (5) the two arms' means. Rules 3 and 5 need a ratio scale: a positive reference mean, and a unit and measure
-that are not a score, scale, index or standardised quantity. A ratio must not be negative (a fall of more than 100% is a
-mismatch of units, not an effect). A row whose sign the stating sentence contradicts ("sign unverified") gets no percent
+not one); (5) the two arms' means, whatever effect size the paper gives beside them (not for an adjusted estimate that
+the earlier rules could not use). Rules 3 and 5 need a ratio scale: a positive reference mean, and a unit and measure
+that are not a score, rating, scale, index, time of day or standardised quantity. A ratio must not be negative (a fall of
+more than 100% is a mismatch of units, not an effect). A coefficient of a count model, or on the inverse hyperbolic sine
+of the outcome, goes down rule 2; a logit or probit coefficient down none. A row whose sign the stating sentence
+contradicts ("sign unverified"), or whose adjusted coefficient or ratio contradicts the two arms' means, gets no percent
 and no direction. The same rule gives the log ratio y, where the ratio is positive.
+
+Before the ladder the effect is held against the two arms' means where the record has both (derive): sign, scale, and
+the side of an effect size that has no sign.
 """
 import argparse
 import json
@@ -43,6 +52,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.dashboard"
 
 from ..extraction.pass_checks import STAR_DEFAULT, STAT_RE, parse_p  # noqa: E402
+from ..extraction.taxonomy import ai_alone_codes as AI_ALONE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dashboard" / "data"
@@ -55,7 +65,13 @@ A = re.I | re.A                                                 # ASCII word bou
 FULL = re.compile(r"^(|all|overall|pooled|total|(the )?(full|whole|entire|all|overall|pooled|total)[ -](sample|panel|data|dataset|population|participants|users|workers|chats|"
                   r"observations|respondents|firms|developers|subjects))$", re.I)
 # a unit or a measure that is no ratio scale: a score, a rating, an index, a standardised quantity
-NOT_RATIO = re.compile(r"scale|likert|coefficient|standardi[sz]ed|\bsds?\b|index|z-?score|correlation|slope|grade|score|rating|points?\b", A)
+# (whole words since 30 Nov 2026: "rating" stood in "generating"; a share's "percentage points" is taken out before the test,
+# since the points of a share are on a ratio scale)
+NOT_RATIO = re.compile(r"\bscales?\b|\blikert\b|\bcoefficients?\b|standardi[sz]ed|\bsds?\b|\bind(ex|ices)\b|z-?scores?\b|\bcorrelations?\b|\bslopes?\b|\bgrades?\b|"
+                       r"\bscores?\b|\bratings?\b|\bpoints?\b", A)
+SHARE_POINTS = re.compile(r"percentage[- ]points?|\bpp\b|\bp\.p\.", A)
+# a time of day (the hour of a day's first activity) is no ratio scale either
+CLOCK = re.compile(r"\b(first|last) activity\b|time of (the )?day|hour of (the )?day|o'?clock|\bclock time\b", A)
 # what a difference (a mean difference, a regression coefficient, a difference-in-differences) is measured in
 LOG_UNITS = re.compile(r"\blogs?\b|\bln\b", A)
 SD_UNITS = re.compile(r"\b(sds?|standard deviations?|sd units?)\b", A)
@@ -65,7 +81,18 @@ ODDS = re.compile(r"\bodds\b|\blogit\b|\bhazard\b", A)
 RATIO_TYPE = re.compile(r"\bratio\b|\brelative risk\b", A)
 RESPONSE_RATIO = re.compile(r"^(ratio|(incidence )?rate ratio|risk ratio|relative risk|ratio of means)$", A)
 DIFFERENCE = {"mean_difference": "mean difference", "regression_coefficient": "coefficient", "difference_in_differences": "difference-in-differences"}
-PEOPLE = {"students", "crowdworkers_online_panel", "general_population", "professionals_in_domain", "professionals_out_of_domain", "recipients"}
+# an effect size that has no sign (η², an F or χ² statistic, a p-value given as the effect, r from a rank test printed as a
+# magnitude): which arm did better is read from the two arms' means, never from the value
+UNSIGNED = re.compile(r"\beta\b|η|\bf[- ]?(statistic|test|value)\b|^p-?value|\bchi\b|χ|\br effect size\b|cram[eé]r|omega squared", re.I)
+# a relative change printed as a proportion (−0.10 for ten percent less)
+PROPORTIONAL = re.compile(r"^(relative )?proportional change$|^relative (proportional )?change$", A)
+# what the specification says of the model, where the units do not: a count model's coefficient is a difference of logs, a
+# logit's or probit's is on the index and gives no percent; an inverse hyperbolic sine is read as a log
+COUNT_MODEL = re.compile(r"\b(poisson|negative[- ]binomial|ppml)\b", A)
+INDEX_MODEL = re.compile(r"\b(logit|logistic|probit)\b", A)
+ASINH = re.compile(r"\basinh\b|\barcsinh\b|inverse hyperbolic sine|\bihs\b", A)
+# effects that are not the raw difference of the two arms, so that the arms' means cannot stand in for them
+ADJUSTED = {"regression_coefficient", "difference_in_differences", "interaction", "trend_change", "percent_change"}
 NO_AI = {"no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"}
 AI_VS_NO_AI = {"ai_vs_no_ai", "pre_vs_post"}
 TASK_TYPES = ("single_task", "bundle", "general_work")
@@ -121,7 +148,7 @@ def ai_alone_keys(folder):
     _, arms = table(folder, "arms")
     def alone(g):
         pop = code(g("sample_population_type"))
-        return pop == "ai_alone" or code(g("control_type")) == "ai_alone" or (code(g("ai_role")) == "ai_only" and pop not in PEOPLE)
+        return AI_ALONE(pop, code(g("control_type")), code(g("ai_role")))      # the one rule, scripts/extraction/taxonomy.ai_alone_codes
     return {(a["rec"], a["get"]("arm_id")) for a in arms if alone(a["get"])}
 
 
@@ -130,10 +157,22 @@ def no_ai_arms(folder):
     return {(a["rec"], a["get"]("arm_id")) for a in arms if code(a["get"]("control_type")) in NO_AI}
 
 
-def is_ai_vs_no_ai(r, no_ai):
+def no_role_arms(folder):
+    """{(record, arm)} of the arms whose AI role is none: nobody in them had the AI."""
+    _, arms = table(folder, "arms")
+    return {(a["rec"], a["get"]("arm_id")) for a in arms if code(a["get"]("ai_role")) == "none"}
+
+
+def is_ai_vs_no_ai(r, no_ai, without=frozenset()):
     """People with the AI against people without it (the user, 25 Nov 2026): the contrast ai_vs_no_ai, or pre_vs_post (the same
-    people before they had the AI), or an interaction whose reference arm is a no-AI arm."""
+    people before they had the AI), or an interaction whose reference arm is a no-AI arm. And the arm compared must have had
+    the AI: a contrast coded ai_vs_no_ai whose own arm is a no-AI arm or has no AI role (teams without AI against individuals
+    without AI; a control group after against before) is not an effect of the AI. Until 30 Nov 2026 the contrast code alone
+    decided, and 108 such rows of 12 studies counted (the review of this file)."""
     ct = code(r["get"]("contrast_type"))
+    arm = (r["rec"], r["get"]("arm"))
+    if arm in no_ai or arm in without:
+        return False
     return ct in AI_VS_NO_AI or (ct == "interaction" and (r["rec"], r["get"]("vs_arm")) in no_ai)
 
 
@@ -189,23 +228,48 @@ def task_types(folder):
 
 
 # ------------------------------------------------------------------ the test a row reports
-def significant(g, zero, ev, lo, hi, se):
+def printed_p(pr):
+    """True, False or None from a p as printed: a bound, stars, a dagger, n.s., a number. A bound above 0.05 that is not at
+    or above it ("p > 0.01") decides nothing; a bound below a looser level ("p < 0.10") is not significant at 5%. Until 30 Nov 2026 "n.s." was looked for inside words ("Wilcoxon signed",
+    "between subjects"), "p > 0.01" read as significant, and a dagger or a plus (the 10% mark) was left to the standard
+    error (the review of this file)."""
+    pr = str(pr or "").replace("∗", "*").replace("−", "-").strip()
+    if not pr:
+        return None
+    if re.search(r"(?<![a-z])n\.?\s?s\.?(?![a-z])|not\s+sig|insignificant", pr, re.I) or pr in ("†", "+", "‡", "."):
+        return False
+    num_ = r"(\d*[.,]\d+(?:e-?\d+)?|\d+e-\d+|0|1)"
+    m = re.search(r"(<|≤|<=|>|≥|>=|=)?\s*" + num_, pr, re.I)
+    if re.search(r"\*{2,3}", pr) and not m:
+        return True
+    if m:
+        try:
+            v = float(m.group(2).replace(",", "."))
+        except ValueError:
+            return None
+        op = m.group(1) or "="
+        if op in ("<", "≤", "<="):
+            return v <= 0.05                                            # "p < 0.10": the paper would have printed the stricter bound had it held
+        if op in (">", "≥", ">="):
+            return False if v >= 0.05 else None
+        return v < 0.05
+    if re.search(r"\*{2,3}", pr):
+        return True
+    if re.fullmatch(r"\*", pr):
+        return None                                                     # one star: 10% in most tables, 5% in some
+    return None
+
+
+def significant(g, zero, ev, lo, hi, se, test_only=False):
     """True when the paper's test rejects at 5%, False when it does not, None when the row carries no test. In order: the
-    p-value; the p as printed (a bound, stars, n.s.); the confidence interval against the null; |effect / SE| >= 1.96."""
+    p-value; the p as printed (a bound, stars, n.s.); the confidence interval against the null; |effect / SE| >= 1.96.
+    `test_only`: the p alone (an effect size without a sign, or a row of means whose interval is the arm mean's)."""
     pv = num(g("p_value"))
     if pv is not None:
         return pv < 0.05
-    sig = None
-    pr = str(g("p_reported") or "").replace("∗", "*").strip()
-    if pr:
-        if re.search(r"n\.?\s*s\.?|not\s+sig|>\s*0?\.05|>\s*0?\.[1-9]", pr, re.I):
-            sig = False
-        elif re.search(r"<\s*0?\.0[0-5]|<\s*\.0[0-5]|\*{2,3}", pr):
-            sig = True
-        else:
-            m = re.search(r"([0-9]*\.[0-9]+)", pr)
-            if m:
-                sig = float(m.group(1)) < 0.05
+    sig = printed_p(g("p_reported"))
+    if test_only:
+        return sig
     if sig is None and lo is not None and hi is not None:
         sig = lo > zero or hi < zero
     if sig is None and ev is not None and se is not None and se > 0:
@@ -267,10 +331,18 @@ def difference_scale(eff_units, unit):
     return "units"
 
 
-def derive(g, ref, side, test):
+def derive(g, ref, side, test, sib_mean=None):
     """Everything derived from one contrast row. g: the row's getter; ref: the record's reference row (or None); side: the
-    targeted pass's reference mean for this row (or None); test: the printed |t| or |z| (or None)."""
+    targeted pass's reference mean for this row (or None); test: the printed |t| or |z| (or None); sib_mean: the treated arm's
+    mean from another row of the same comparison, where this row has none (for the checks against the means only).
+
+    Since 30 Nov 2026 (the review of this file) an effect is held against the two arms' means where the record has both:
+    its sign (a difference printed as a magnitude takes the sign of the means; a coefficient or a ratio that contradicts them
+    is set aside as sign unverified), its scale (a difference a hundred times the gap of the means or a hundredth of it is
+    brought to the means' scale), and an effect size without a sign (η², F) takes its side from the means or has none. An
+    outcome with no better direction gets no side, an interaction term no direction."""
     direction = code(g("direction"))
+    neutral = direction not in ("up", "down")
     sign = -1.0 if direction == "down" else 1.0
     et, ev = code(g("effect_type")), num(g("effect_value"))
     lo, hi, se = num(g("ci_low")), num(g("ci_high")), num(g("se"))
@@ -282,12 +354,27 @@ def derive(g, ref, side, test):
     if rm is None and side:
         rm, rsd, rn, ref_from = float(side["mean"]), num(side.get("sd")), num(side.get("n")), "pass"
     unit, measure, eff_units = str(g("measure_unit") or ""), str(g("measure") or ""), str(g("effect_units") or "")
-    countable = not NOT_RATIO.search(LOG_UNITS.sub(" ", unit)) and not NOT_RATIO.search(LOG_UNITS.sub(" ", measure))
+    plain = lambda t: SHARE_POINTS.sub(" ", LOG_UNITS.sub(" ", t))       # a log is dealt with by the ladder, a share's points are a ratio scale
+    countable = not NOT_RATIO.search(plain(unit)) and not NOT_RATIO.search(plain(measure)) and code(g("measure_kind")) != "rating" and not CLOCK.search(measure)
     ratio_scale = rm is not None and rm > 0 and countable and not LOG_UNITS.search(unit) and not LOG_UNITS.search(measure)
     notes = str(g("result_notes") or "")
+    spec = re.split(r"\s+—\s+", notes, 1)[0]                           # "main: <the specification>"
     sign_ok = not re.search(r"sign unverified", notes, re.I)
+    contrast = code(g("contrast_type"))
+    interaction = et == "interaction" or contrast == "interaction"
+    unsigned = bool(UNSIGNED.search(et))
     # a coefficient per unit of use, or an interaction term, is not the contrast of the two arms: no percent change
     scale = difference_scale(eff_units, unit) if et in DIFFERENCE and not re.search(r"regressor: (use intensity|interaction|other)", notes) else None
+    log_how = "on the log of the outcome: exp(b) − 1"
+    if scale == "units":                                                # what the model says where the units do not
+        where = " ".join((unit, measure, eff_units, spec))
+        marginal = re.search(r"marginal|percentage[- ]points?|\bpp\b|probabilit", " ".join((eff_units, spec)), re.I)
+        if ASINH.search(where):
+            scale, log_how = "log", "on the inverse hyperbolic sine of the outcome, read as its log: exp(b) − 1"
+        elif COUNT_MODEL.search(spec) and not marginal:
+            scale, log_how = "log", "of a count model, a difference of logs: exp(b) − 1"
+        elif INDEX_MODEL.search(spec) and not marginal:
+            scale = "odds"
     is_ratio = bool(RATIO_TYPE.search(et))
     if is_ratio and ev is not None and ev < 0 and re.search(r"sign reversed", str(g("result_notes") or ""), re.I):
         # the paper reports the effect of losing the AI, and the record turned the printed ratio round by negating it (records
@@ -299,14 +386,51 @@ def derive(g, ref, side, test):
     response_ratio = bool(RESPONSE_RATIO.match(et)) and not (ODDS.search(eff_units) or ODDS.search(unit))
     zero = 1.0 if is_ratio else 0.0
     out = {"ref_from": ref_from, "ref_mean": rm}
+    if neutral:
+        out["neutral"] = True
+
+    # the effect against the two arms' means. Not for a difference-in-differences or an interaction (levels say nothing of a
+    # change in a change), nor where the reference mean is a baseline and the contrast is not before against after.
+    arm_mean = mean if mean is not None else sib_mean
+    gap = (arm_mean - rm) if arm_mean is not None and rm is not None else None
+    comparable = gap not in (None, 0) and not interaction and et not in ("difference_in_differences", "trend_change") \
+        and not (ref_from == "baseline" and contrast != "pre_vs_post")
+    rescaled = ""
+    if unsigned:
+        # η², F, a p-value: no sign of its own. The side is the means' and the test the paper's p; without both means, no side.
+        ev = lo = hi = se = None
+        if not comparable:
+            sign_ok = False
+    elif comparable and ev is not None and ev != zero and sign_ok:
+        if (ev - zero) * gap < 0:
+            # the size the means imply on the effect's scale; an adjusted estimate of that very size is the same number printed
+            # the other way round (a coefficient on the no-AI indicator, a reduction given as a magnitude)
+            implied = (gap / rm * 100 if rm else None) if et == "percent_change" else gap
+            same = implied not in (None, 0) and any(0.85 <= abs(ev) * k / abs(implied) <= 1.18 for k in ((1,) if et == "percent_change" else (1, 100, 0.01)))
+            if is_ratio or (et in ADJUSTED and not same):
+                sign_ok, out["sign_conflict"] = False, True               # set aside until a coder has looked
+            else:                                                       # a difference or a standardised difference printed as a magnitude
+                ev, lo, hi = -ev, (-hi if hi is not None else None), (-lo if lo is not None else None)
+                out["sign_from"] = "means"
+        if sign_ok and scale == "units" and not is_ratio:
+            q = abs(ev / gap)
+            f = 0.01 if 33 <= q <= 300 else 100.0 if 1 / 300 <= q <= 1 / 33 else None
+            if f:                                                       # a proportion against a percent, or the reverse
+                ev, se, lo, hi = (None if x is None else x * f for x in (ev, se, lo, hi))
+                rescaled = f" (the effect is printed {'in hundredths of' if f == 100.0 else 'at a hundred times'} the means' unit and brought to it)"
+                out["rescaled"] = f
 
     # the reported effect in the paper's units, in the better direction, and what the paper's test says about it
-    raw = (ev - zero) if ev is not None else (mean - rm) if mean is not None and rm is not None else None
+    if unsigned:
+        raw = gap if comparable else None
+    else:
+        raw = (ev - zero) if ev is not None else (mean - rm) if mean is not None and rm is not None else None
     if sign_ok and raw is not None:
         better = raw * sign
-        sig = significant(g, zero, ev, lo, hi, se)
+        sig = significant(g, zero, ev, lo, hi, se, test_only=unsigned or ev is None)
         out["native"], out["sig"] = better, sig
-        out["dir"] = "null" if better == 0 or sig is False else ("improved" if better > 0 else "worse") if sig is True else "notest"
+        if not neutral and not interaction:
+            out["dir"] = "notest" if sig is None else "null" if better == 0 or sig is False else ("improved" if better > 0 else "worse")
 
     # the ladder: the percent change against the reference arm (v, lo, hi), the response ratio rr it stands for, the effect b on
     # the scale its standard error is on, and var_of, which turns that standard error into the variance of ln(rr)
@@ -315,24 +439,30 @@ def derive(g, ref, side, test):
     passed = " (read from the paper's text by the targeted pass)" if ref_from == "pass" else " (the outcome before the treatment)" if ref_from == "baseline" else ""
     cols, ref_cols = ["effect_value", "ci_low", "ci_high"], None
     at = lambda f, x: None if x is None else f(x)
-    if et == "percent_change" and ev is not None and sign_ok and ev >= -100:
+    as_percent = et == "percent_change"
+    if PROPORTIONAL.match(et) and ev is not None:                       # a relative change printed as a proportion: −0.10 is ten percent less
+        ev, se, lo, hi = (None if x is None else x * 100 for x in (ev, se, lo, hi))
+        as_percent = True
+    if as_percent and ev is not None and sign_ok and ev >= -100:
         via, how, rr = "percent", "reported as a percent change", 1 + ev / 100
         pct = (ev, lo, hi)
         b, var_of = ev, (lambda s_: (s_ / 100) ** 2 / rr ** 2)
     elif scale == "log" and ev is not None and sign_ok and countable:
-        via, how, rr = "log", f"{DIFFERENCE[et]} on the log of the outcome: exp(b) − 1", math.exp(ev)
+        via, how, rr = "log", f"{DIFFERENCE[et]} {log_how}", math.exp(ev)
         pct = tuple(at(lambda x: (math.exp(x) - 1) * 100, x) for x in (ev, lo, hi))
         b, var_of = ev, (lambda s_: s_ ** 2)
     elif scale == "units" and ev is not None and sign_ok and ratio_scale and 1 + ev / rm >= 0:
         f = 100 / rm
-        via, how, rr = ("difference" if et == "mean_difference" else "coefficient" if et == "regression_coefficient" else "did"), f"{DIFFERENCE[et]} ÷ the reference arm's mean{passed}", 1 + ev / rm
+        via, how, rr = ("difference" if et == "mean_difference" else "coefficient" if et == "regression_coefficient" else "did"), f"{DIFFERENCE[et]} ÷ the reference arm's mean{passed}{rescaled}", 1 + ev / rm
         pct = (ev * f, at(lambda x: x * f, lo), at(lambda x: x * f, hi))
         b, var_of, ref_cols = ev, (lambda s_: (s_ / rm) ** 2 / rr ** 2), ([] if ref_from == "pass" else ["mean"])
     elif response_ratio and ev is not None and sign_ok and ev >= 0:
         via, how, rr = "ratio", "ratio − 1", ev
         pct = tuple(at(lambda x: (x - 1) * 100, x) for x in (ev, lo, hi))
         b, var_of = (math.log(ev) if ev > 0 else None), (lambda s_: s_ ** 2)        # a ratio's test is on its log
-    elif mean is not None and ratio_scale and et in ("", "mean_difference"):
+    elif mean is not None and ratio_scale and (et not in ADJUSTED or scale == "odds") and not interaction and scale in (None, "units", "sd", "odds"):
+        # the two arms' means: where the row gives no effect, a mean difference, or an effect the ladder cannot use (a
+        # standardised difference, a change in the median, η², an odds ratio or a logit coefficient beside the two shares)
         via, rr = "means", mean / rm
         how = "the two arms' means (the reference mean read from the paper's text by the targeted pass)" if ref_from == "pass" else "the two arms' means"
         pct = ((mean - rm) / rm * 100, None, None)
@@ -340,15 +470,16 @@ def derive(g, ref, side, test):
     if pct:
         out["pct"] = {"v": pct[0], "lo": pct[1], "hi": pct[2], "how": how, "cols": cols, "ref_cols": ref_cols, "via": via}
 
-    # a standardised difference: reported; Hedges' g from both arms' mean, SD and n; a regression coefficient in SD units
+    # a standardised difference: reported; Hedges' g from both arms' mean, SD and n; a difference or a coefficient in SD units
     hg = hedges_g(mean, rm, sd, rsd, n, rn)
     if et == "standardized_difference" and ev is not None and sign_ok:
-        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": "reported as a standardised difference", "cols": ["effect_value", "ci_low", "ci_high"]}
+        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": "reported as a standardised difference" + (" (its sign from the two arms' means)" if out.get("sign_from") else ""),
+                    "cols": ["effect_value", "ci_low", "ci_high"]}
     elif hg:
-        out["g"] = {**hg, "how": "Hedges' g from the two arms' mean, SD and n", "cols": ["mean", "sd", "n"], "ref_cols": ["mean", "sd", "n"]}
-    elif et == "regression_coefficient" and scale == "sd" and ev is not None and sign_ok:
-        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": "regression coefficient in SD units", "cols": ["effect_value", "ci_low", "ci_high"]}
-    for k in ("pct", "g"):                                               # positive = the AI arm did better
+        out["g"] = {**hg, "how": "Hedges' g from the two arms' mean, SD and n", "cols": ["mean", "sd", "n"], "ref_cols": ([] if ref_from == "pass" else ["mean", "sd", "n"])}
+    elif et in DIFFERENCE and scale == "sd" and ev is not None and sign_ok:
+        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": f"{DIFFERENCE[et]} in SD units", "cols": ["effect_value", "ci_low", "ci_high"]}
+    for k in ("pct", "g"):                                               # positive = the AI arm did better (an outcome with no better direction: as printed)
         x = out.get(k)
         if not x:
             continue
@@ -367,6 +498,10 @@ def derive(g, ref, side, test):
         if via == "means":
             if sd is not None and n and rsd is not None and rn and mean > 0:
                 var, var_how = sd ** 2 / (n * mean ** 2) + rsd ** 2 / (rn * rm ** 2), "arms' SD and n"
+        elif via == "ratio" and ci and ci[0] > 0:
+            # a ratio's interval before its standard error: the interval is unambiguous, while the printed standard error is
+            # that of the log in the rows that give both (five of five)
+            var, var_how = ((math.log(ci[1]) - math.log(ci[0])) / (2 * Z)) ** 2, "confidence interval"
         elif se is not None and se > 0:
             var, var_how = ((se / ev) ** 2 if via == "ratio" else var_of(se)), "standard error"
         elif ci and ci[0] > 0:
@@ -390,7 +525,7 @@ def rows(folder):
     """Every contrast row of the release with what derive() gives it and the fields the figures group by."""
     folder = Path(folder)
     _, results = table(folder, "results")
-    alone, no_ai = ai_alone_keys(folder), no_ai_arms(folder)
+    alone, no_ai, without = ai_alone_keys(folder), no_ai_arms(folder), no_role_arms(folder)
     heads, side, tests = headline_sidecar(folder), ref_means_sidecar(folder), printed_tests(folder)
     tasks, types, gone = task_types(folder)
     # one trial reported twice (exclusions.json same_trial): the member report counts under the primary's title, as on the page
@@ -400,6 +535,17 @@ def rows(folder):
         label_of.setdefault(str(r["get"]("_title") or ""), str(r["get"]("_study") or ""))
     key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")
     refs = {key(r, r["get"]("arm")): r for r in results if role_of(r) == "reference"}
+    # the treated arm's mean as another row of the same comparison gives it (a row of raw means beside the regression's row)
+    sib = {}
+    for r in results:
+        m = num(r["get"]("mean"))
+        if role_of(r) != "reference" and m is not None:
+            sib.setdefault(key(r, r["get"]("arm")) + (r["get"]("vs_arm"),), set()).add(m)
+    # a study label that stands for several studies (two papers of one first author and year) takes the title's first words
+    per_label = {}
+    for r in results:
+        per_label.setdefault(str(r["get"]("_study") or ""), set()).add(trial.get(str(r["get"]("_title") or ""), str(r["get"]("_title") or "")))
+    unique = lambda label, title: label if len(per_label.get(label, ())) < 2 else f"{label}: {' '.join(str(title).split()[:6])}"
     out = []
     for r in results:
         role = role_of(r)
@@ -408,13 +554,14 @@ def rows(folder):
         g = r["get"]
         title, est = str(g("_title") or ""), str(g("estimate") or "")
         s = side.get("|".join([title, str(g("task_id") or ""), str(g("vs_arm") or ""), norm_s(g("measure")), norm_s(g("subgroup") or "full sample"), norm_s(g("horizon"))]))
-        d = derive(g, refs.get(key(r, g("vs_arm"))), s, tests.get((title, est)))
+        ms = sib.get(key(r, g("arm")) + (g("vs_arm"),), ())
+        d = derive(g, refs.get(key(r, g("vs_arm"))), s, tests.get((title, est)), sib_mean=next(iter(ms)) if len(ms) == 1 else None)
         hl = heads.get(title)
         t = tasks.get((title, str(g("task_id") or "")))
         d.update({
             "i": r["i"], "rec": r["rec"], "title": title, "label": str(g("_study") or ""), "estimate": est, "role": role,
-            "trial": trial.get(title, title), "trial_label": label_of.get(trial.get(title, title), str(g("_study") or "")),
-            "ai_alone": (r["rec"], g("arm")) in alone or (r["rec"], g("vs_arm")) in alone, "vs": is_ai_vs_no_ai(r, no_ai),
+            "trial": trial.get(title, title), "trial_label": unique(label_of.get(trial.get(title, title), str(g("_study") or "")), trial.get(title, title)),
+            "ai_alone": (r["rec"], g("arm")) in alone or (r["rec"], g("vs_arm")) in alone, "vs": is_ai_vs_no_ai(r, no_ai, without),
             "full": bool(FULL.match(str(g("subgroup") or "").strip())),
             "headline": (est in hl[0]) if hl else None, "component": bool(hl and est in hl[1]),
             "dropped": title in gone, "entry_type": t[0] if t else None, "is_task": (t[0] in types) if t else True,
@@ -422,13 +569,13 @@ def rows(folder):
             "task_label": (t[1] or (t[0] if t[0] in ("bundle", "general_work") else "other")) if t and t[0] in types else (code(g("task_label")) or "other"),
             "outcome": code(g("finding_type")) or "other", "kind": code(g("measure_kind")), "dir_code": code(g("direction")),
             "horizon": str(g("horizon") or ""), "arm": str(g("arm") or ""), "vs_arm": str(g("vs_arm") or ""), "measure": str(g("measure") or ""),
-            "outcome_id": str(g("outcome") or ""), "sign_unverified": bool(re.search(r"sign unverified", str(g("result_notes") or ""), re.I)),
+            "outcome_id": str(g("outcome") or ""), "sign_unverified": bool(d.get("sign_conflict")) or bool(re.search(r"sign unverified", str(g("result_notes") or ""), re.I)),
         })
         out.append(d)
     return out
 
 
-PAGE_KEYS = ("role", "vs", "full", "sign_unverified", "ref_from", "ref_mean", "native", "sig", "dir", "pct", "g")
+PAGE_KEYS = ("role", "vs", "full", "sign_unverified", "neutral", "ref_from", "ref_mean", "native", "sig", "dir", "pct", "g")
 
 
 def main() -> int:
@@ -446,6 +593,7 @@ def main() -> int:
         page[str(d["i"])] = o
     out = {"release": folder.name, "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "note": "rows: one object per contrast row of tables/results.json, keyed by the row's index; ai_alone_arms: the record|arm of the arms in which no person did the work. Computed by scripts/dashboard/estimates.py and read by js/derive.js",
+           "results_rows": len(table(folder, "results")[1]),          # the page refuses a file that is not of its tables (js/load.js)
            "ai_alone_arms": sorted(f"{rec}|{arm}" for rec, arm in ai_alone_keys(folder)), "rows": page}
     (folder / "estimates.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n = lambda k: sum(1 for d in rs if d.get(k) is not None)

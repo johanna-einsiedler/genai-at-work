@@ -76,13 +76,24 @@ def call(client, system, user, schema, *, model=MODEL, max_tokens=48000, tries=6
     raise RuntimeError("api:gave_up")
 
 
+def input_hash(system, user, schema):
+    """What a request sent, as twelve hex digits: the instructions, the message and the schema."""
+    import hashlib
+    return hashlib.sha256(json.dumps([system, user, schema], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:12]
+
+
 def cached_call(cache, client, key, system, user, schema, *, model=MODEL, max_tokens=48000, tries_bad=2,
                 on_truncated=None):
     """The cached answer for `key`, or a new call. A truncated answer is retried once with
     `on_truncated(user)` as the user message when given (a shorter request; the cache record then says
-    `short`), else reported at once: the same request would run out of room again."""
+    `short`), else reported at once: the same request would run out of room again.
+
+    A record carries `input`, the hash of the request it answers, and is the answer only for that request: several
+    scripts key their calls by an id alone (a task, a card), and an answer given for an earlier text of that task
+    would otherwise be taken for the present one (the code audit, 30 Nov 2026; no stored answer was found stale)."""
     hit = cache.get(key)
-    if hit:
+    sent = input_hash(system, user, schema)
+    if hit and hit.get("input") in (None, sent):    # a record written before 30 Nov 2026 names no input and stands as it did
         return hit["answer"]
     if hasattr(client, "collect_request"):          # a batch Collector (batch.py): the call is recorded for a batch job, not made
         client.collect_request(cache, key, system, user, schema, max_tokens)
@@ -91,17 +102,49 @@ def cached_call(cache, client, key, system, user, schema, *, model=MODEL, max_to
     for _ in range(tries_bad):
         short = False
         ans, err, usage = call(client, system, user, schema, model=model, max_tokens=max_tokens)
+        if ans is None:
+            note_failed(cache, key, err, usage, model)
         if ans is None and err == "truncated":
             if not on_truncated:
                 break
             user = on_truncated(user)
             ans, err, usage = call(client, system, user, schema, model=model, max_tokens=max_tokens)
             short = True
+            if ans is None:
+                note_failed(cache, key, err, usage, model)
         if ans is not None:
-            cache.put(key, {"key": key, "answer": ans, "usage": usage, "model": model, "short": short,
+            cache.put(key, {"key": key, "answer": ans, "usage": usage, "model": model, "short": short, "input": sent,
                             "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
             return ans
     raise RuntimeError(f"bad answer ({err})")
+
+
+def note_failed(cache, key, err, usage, model):
+    """A call that was paid for and gave no answer (out of room, no text, bad JSON), appended to <cache file>.failed:
+    the cache holds answers only, so without this line the spend of such calls is nowhere (the code audit of 30 Nov 2026
+    lost about $13 that way)."""
+    try:
+        with open(str(cache.path) + ".failed", "a", encoding="utf-8") as f:
+            f.write(json.dumps({"key": key, "error": err, "usage": usage, "model": model, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n")
+    except Exception:
+        pass
+
+
+def spent(folder, model=MODEL):
+    """Dollars a cache folder stands for: the answers it holds that were asked for under it (a record carried over from
+    another prompt version cost nothing here) and the calls that gave none (the .failed files)."""
+    total = 0.0
+    for f in list(Path(folder).glob("*.jsonl")) + list(Path(folder).glob("*.jsonl.failed")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            try:
+                o = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if o.get("carried_from"):
+                continue
+            u = o.get("usage") or {}
+            total += cost(u.get("input_tokens", 0) or 0, (u.get("output_tokens", 0) or 0) + (u.get("thinking_tokens", 0) or 0), o.get("model") or model)
+    return total
 
 
 def cost(input_tokens, output_tokens, model=MODEL):

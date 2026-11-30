@@ -9,7 +9,7 @@ const d3 = window.d3;
 
 // the tint of a cell: better or worse only where the paper's own test rejects at 5% (d.sig, from estimates.json: the one rule
 // the direction figure uses too)
-export const tier = (d) => { const x = d.pct || d.g; if (!x) return "na"; if (d.sig !== true) return "null"; return x.v > 0 ? "better" : x.v < 0 ? "worse" : "null"; };
+export const tier = (d) => { const x = d.pct || d.g; if (!x || d.neutral) return "na"; if (d.sig !== true) return "null"; return x.v > 0 ? "better" : x.v < 0 ? "worse" : "null"; };
 
 const KEY = { Design: "research_design", Identification: "identification_strategy", Assignment: "experimental_design", Scale: "scale", "Unit of analysis": "unit_of_analysis", Data: "data_source", "Sample size": "sample_size",
   Period: "period_start_year", Preregistered: "preregistered", Incentivised: "incentivized", "Vendor-affiliated": "vendor_affiliated", Focus: "focus_topic", "Also on": "focus_topic_secondary" };

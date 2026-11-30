@@ -46,7 +46,7 @@ from . import schema as S  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 from .checks import FOUND_ALL as FOUND, table_cells  # noqa: E402
 from .extract import titles  # noqa: E402
-from .llm import MODEL, Cache, cached_call, client as make_client, cost  # noqa: E402
+from .llm import MODEL, Cache, cached_call, client as make_client, cost, spent  # noqa: E402
 from .passages import table_text  # noqa: E402
 from .sections import ABSTRACT, HEADING, classify  # noqa: E402
 
@@ -60,6 +60,7 @@ SHORT_C = ("\n\nThe previous answer was too long to return. Answer again with th
            "quotes of at most 25 words, and the orphan numbers summarised as one entry per exhibit.")
 PARTS_ABOVE = 100   # estimands: a longer list is asked for in parts (the answer for more does not fit the model's output)
 PART = 40           # estimands per part; the whole list is shown each time, the part's estimands marked
+FIT_ESTIMATES = 60  # estimates one answer holds with room to spare (run_estimates)
 
 
 # ------------------------------------------------------------------ the text
@@ -182,6 +183,10 @@ def check_passage(obj, pages, rpages, qk="quote", pk="page", ck="check"):
             tp = table_cells(q, pg, pages)
             if tp is not None:
                 obj[pk], st = tp, "table_cells"
+    elif st == "empty" and any(ch.isdigit() for ch in q):          # a cell too short for the text check ("2.12 (0.881)"): its numbers on one page
+        tp = table_cells(q, pg, pages)
+        if tp is not None:
+            obj[pk], st = tp, "table_cells"
     obj[ck] = st
     return obj
 
@@ -622,8 +627,32 @@ estimands is incomplete. Treatment-effect rows of a table are never left orphane
 Codes for `effect_type`: """ + T.help_text("effect_type", "result") + "\n\nCodes for `estimand_type`: " + T.help_text("estimand_type", "result") + "\n"
 
 
-def verify_estimates(em, pages, rpages):
+def row_quote(ex, e):
+    """The transcribed table row an estimate cites, in the form the model quotes a row ("label | cell | cell |"), with its
+    page; None when the source is not a row of a transcribed table. For an estimate whose quote is the row's label alone
+    (one paper of the trial of 30 Nov 2026 gave "Treat×Post" for 38 of its 41 estimates, so that no number stood in any
+    quote): the row is the passage the numbers were copied from, and pass b has looked up every cell of it on its page."""
+    src = e.get("source")
+    w = PC.resolve_source(ex, src, value=e.get("cell_as_printed") or e.get("effect_reported"))
+    if w.get("kind") != "tables" or w.get("row_i") is None or w.get("panel_i") is None:
+        return None
+    t = w["table"]
+    row = ((t.get("panels") or [])[w["panel_i"]].get("rows") or [])[w["row_i"]]
+    cells = [str(c) for c in row if c is not None]
+    if not any(ch.isdigit() for c in cells[1:] for ch in c):
+        return None
+    return " | ".join(cells) + " |", (src.get("page") if isinstance(src, dict) else None) or t.get("page")
+
+
+def verify_estimates(em, pages, rpages, ex=None):
     for e in em.get("estimates") or []:
+        q = e.get("quote") or ""
+        if ex and q and not any(ch.isdigit() for ch in q) and any(ch.isdigit() for ch in str(e.get("cell_as_printed") or "")):
+            rq = row_quote(ex, e)
+            if rq:
+                e["model_quote"], e["quote"], e["quote_from"] = q, rq[0], "row"
+                if rq[1]:
+                    e["page"] = rq[1]
         check_passage(e, pages, rpages)
         if e.get("text_quote"):
             check_passage(e, pages, rpages, "text_quote", "text_page", "text_check")
@@ -1180,7 +1209,7 @@ def finish(rid, title, ex, es, em, de, out, *, h, model=MODEL, run_tag=None, rer
     for path, v, c, _ in C.cells(rec):                       # mark the wrapped cells for the review
         if isinstance(c, dict) and c.get("quote") is not None and path in qcheck:
             c["_check"] = qcheck[path]
-    issues = C.run_all(rec, quotes, pages)
+    issues = C.run_all(rec, quotes, pages, rpages)
     pass_issues, pass_summary = PC.run_all(ex, es, em)          # the deterministic checks over the pass files (pass_checks.py)
     issues += pass_issues + cell_checks(ex, em)
     corrected = {r.get("estimate_id") for t in rec["tasks"] for r in t["results"] if "sign corrected:" in (r.get("result_notes") or "")}
@@ -1289,15 +1318,34 @@ def covered(em):
     return {e.get("estimand_id") for e in em.get("estimates") or []} | {u.get("estimand_id") for u in em.get("unmatched_estimands") or []}
 
 
-def run_estimates(cache, client, key, title, es, ex, text, model):
-    """Pass c. One request when the paper has at most PARTS_ABOVE estimands; above that, parts of PART estimands,
-    the whole list shown each time with the part's estimands marked and the orphan numbers asked in the first part
-    only. A request whose answer does not fit is asked again in two halves (the short form only for a handful of
-    estimands). Estimands no answer mentions are asked for once more (a completion); those still missing are written
-    as unmatched, "not answered", so that nothing is dropped silently. Returns the merged answer, with `parts`
-    listing the requests, and the cache keys used."""
+def yield_hint(rid):
+    """Estimates per estimand in the paper's record in use (labeling/split/<rid>/), None without one: how many estimates
+    an answer for this paper's estimands will hold, known before asking."""
+    d = T.EXTRACTION / "split" / rid
+    try:
+        n_es = len(json.loads((d / "estimands.json").read_text(encoding="utf-8")).get("estimands") or [])
+        n_em = len(json.loads((d / "estimates.json").read_text(encoding="utf-8")).get("estimates") or [])
+    except (OSError, json.JSONDecodeError):
+        return None
+    return max(0.5, n_em / n_es) if n_es else None
+
+
+def run_estimates(cache, client, key, title, es, ex, text, model, per_estimand=None):
+    """Pass c. One request when the answer is expected to fit, else parts, the whole list shown each time with the
+    part's estimands marked and the orphan numbers asked in the first part only. What fits: an estimate takes about 575
+    output tokens with the fields of 30 Nov 2026, thinking 12k to 17k, so FIT_ESTIMATES in one answer; the estimates
+    expected are the estimands times `per_estimand` (the yield of the paper's earlier run, 1.2 without one), and a
+    part holds as many estimands as give that number, PART at most. Without the yield: PARTS_ABOVE estimands and
+    parts of PART, as before. A request whose answer does not fit all the same is asked again in two halves (the
+    short form only for a handful of estimands). Estimands no answer mentions are asked for once more (a
+    completion); those still missing are written as unmatched, "not answered", so that nothing is dropped silently.
+    Returns the merged answer, with `parts` listing the requests, and the cache keys used."""
     ids = [e["estimand_id"] for e in es.get("estimands") or []]
     keys, parts = [], []
+    one_request, part = len(ids) <= PARTS_ABOVE, PART
+    if per_estimand:
+        one_request = len(ids) * per_estimand <= FIT_ESTIMATES
+        part = max(4, min(PART, int(FIT_ESTIMATES / per_estimand)))
 
     def ask(k, active, note, orphans):
         n_active = len(active) if active is not None else len(ids)
@@ -1317,13 +1365,13 @@ def run_estimates(cache, client, key, title, es, ex, text, model):
         parts.append({"key": k, "estimands": n_active, "short": bool((cache.get(k) or {}).get("short"))})
         return [(list(active) if active is not None else list(ids), ans)]
 
-    if len(ids) <= PARTS_ABOVE:
+    if one_request:
         answers = ask(key, None, None, True)
     else:
-        n = -(-len(ids) // PART)
+        n = -(-len(ids) // part)
         answers = []
         for i in range(n):
-            chunk = ids[i * PART:(i + 1) * PART]
+            chunk = ids[i * part:(i + 1) * part]
             answers += ask(f"{key}:part={i + 1}/{n}", chunk, part_note(len(ids), len(chunk), i == 0), i == 0)
     em = merge_estimates(answers, ids)
     missing = [i for i in ids if i not in covered(em)]
@@ -1340,7 +1388,22 @@ def run_estimates(cache, client, key, title, es, ex, text, model):
     return em, keys
 
 
-def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d")):
+def carry_exhibits(cache, rid, model, hashes):
+    """The exhibits pass's stored answer copied from the cache of an earlier prompt version (the first of `hashes` that
+    holds one) into this version's cache, marked `carried_from`. For versions whose exhibits prompt and schema are the
+    ones of today: the split hash covers passes b, a and c together, so a change to a or c alone would otherwise ask
+    for the transcription again (a third of a paper's cost, and a different transcription for no reason)."""
+    if cache.get("exhibits:1"):
+        return None
+    for h in hashes:
+        old = Cache(STORE / f"split_{h}_{model}" / f"{rid}.jsonl").get("exhibits:1")
+        if old:
+            cache.put("exhibits:1", {**old, "carried_from": h})
+            return h
+    return None
+
+
+def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"), exhibits_from=()):
     """One paper through the four passes. With run_tag, the passes in `rerun` are called again under a cache key
     suffixed ":run=<tag>" (an independent sample of the model's answer, same prompt), the other passes are
     loaded from the primary run's files, and everything is written to labeling/split/<rid>/runs/<tag>/."""
@@ -1354,6 +1417,10 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     sdir = STORE / f"split_{h}_{model}"
     sdir.mkdir(parents=True, exist_ok=True)
     cache = Cache(sdir / f"{rid}.jsonl")
+    if exhibits_from and not run_tag:
+        got = carry_exhibits(cache, rid, model, exhibits_from)
+        if got:
+            print(f"  b exhibits: the stored answer of prompt {got}", flush=True)
     sfx = f":run={run_tag}" if run_tag else ""
     primary = OUT / rid
     out = primary / "runs" / run_tag if run_tag else primary
@@ -1396,8 +1463,9 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     # c: the estimates
     em = load_primary("estimates") if "c" not in rerun else None
     if em is None:
-        em, keys["c"] = run_estimates(cache, client, "estimates:1" + (sfx if "c" in rerun else ""), title, es, ex, text, model)
-        verify_estimates(em, pages, rpages)
+        em, keys["c"] = run_estimates(cache, client, "estimates:1" + (sfx if "c" in rerun else ""), title, es, ex, text, model,
+                                      per_estimand=yield_hint(rid))
+        verify_estimates(em, pages, rpages, ex)
     parts = em.get("parts") or []
     how = (f"; {len(parts)} requests" if len(parts) > 1 else "") + ("; short form" if any(p.get("short") for p in parts) else "")
     print(f"  c estimates: {len(em.get('estimates') or [])} estimates ({sum(1 for x in em.get('estimates') or [] if x.get('role') == 'main')} main), "
@@ -1412,6 +1480,8 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     print(f"  d design: {len(de.get('tasks') or [])} tasks filled {time.time() - t0:.0f}s", flush=True)
     usage = {}
     for k in [x for v in keys.values() for x in (v if isinstance(v, list) else [v])]:
+        if (cache.get(k) or {}).get("carried_from"):                 # not asked for in this run: no cost here
+            continue
         u = (cache.get(k) or {}).get("usage") or {}
         for kk in ("input_tokens", "output_tokens", "thinking_tokens"):
             usage[kk] = usage.get(kk, 0) + (u.get(kk) or 0)
@@ -1426,8 +1496,14 @@ def main() -> int:
     ap.add_argument("--rerun", default="b,a,c,d", help="with --run: the passes to call again (comma list of b,a,c,d); the others load from the run's own earlier output, else from the primary run")
     ap.add_argument("--yes", action="store_true")
     ap.add_argument("--rescore", action="store_true", help="no model call: rebuild record.json and review.md from the stored pass files under today's code (with --run, that run's)")
+    ap.add_argument("--out", help="the folder the records are written to and read from, one subfolder per paper (default labeling/split): a run under a new prompt next to the records in use")
+    ap.add_argument("--exhibits-from", default="", help="comma list of earlier prompt versions whose exhibits pass is today's: its stored answer is taken from their caches instead of asked for again")
+    ap.add_argument("--budget", type=float, help="stop before a paper once the calls stored under this prompt version come to this many dollars (answers and calls that gave none)")
     a = ap.parse_args()
     rerun = tuple(x.strip() for x in a.rerun.split(",") if x.strip() in ("b", "a", "c", "d"))
+    if a.out:
+        global OUT
+        OUT = Path(a.out).resolve()
     tt = titles()
     if a.rescore:
         for rid in a.rid:
@@ -1444,9 +1520,16 @@ def main() -> int:
     client = make_client()
     failed = []
     for rid in a.rid:
+        if a.budget is not None:
+            sp = spent(STORE / f"split_{split_hash()}_{a.model}", a.model)
+            if sp >= a.budget:
+                print(f"stopped before {rid}: ${sp:.2f} spent under this prompt version, the budget is ${a.budget:.2f}", flush=True)
+                failed.append(rid)
+                continue
         print(f"{rid} {tt.get(rid, '')[:80]}", flush=True)
         try:
-            run(rid, tt.get(rid, ""), client, a.model, run_tag=a.run, rerun=rerun)
+            run(rid, tt.get(rid, ""), client, a.model, run_tag=a.run, rerun=rerun,
+                exhibits_from=tuple(x.strip() for x in a.exhibits_from.split(",") if x.strip()))
         except Exception as e:
             print(f"  error: {str(e)[:300]}", flush=True)
             failed.append(rid)                                   # the next paper still runs

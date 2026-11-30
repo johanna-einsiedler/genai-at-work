@@ -110,7 +110,8 @@ async function main() {
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
     const sp = splitNow();
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
-    const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) };
+    // and only outcomes with a better direction: "messages read" going down is not the AI doing worse (30 Nov 2026)
+    const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) };
     // each figure on its own: a figure whose place is missing (a cached older page) or that fails is skipped, the others still draw
     const fig = (sel, draw) => { const el = $(sel); if (!el) return; try { draw(el); } catch (e) { console.error(`${sel}:`, e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
     fig("#fx-radial", (el) => {
@@ -148,7 +149,7 @@ async function main() {
   drawPooled($("#fx-meta"), ctx);
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
-    { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
+    { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
   tidyAbout();
   drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, subgroups: tipsSub } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;

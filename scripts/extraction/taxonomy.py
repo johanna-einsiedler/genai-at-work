@@ -1183,12 +1183,22 @@ def mapped(field, cell):
     return v
 
 
+PEOPLE_TYPES = {"students", "crowdworkers_online_panel", "general_population", "professionals_in_domain", "professionals_out_of_domain", "recipients"}
+
+
+def ai_alone_codes(population, control_type, ai_role):
+    """The rule on the three codes: the participant type or the control type is ai_alone, or the AI's role is ai_only and the
+    participant type is none of the coded kinds of people (blank, not applicable, a free-text entry such as "prediction
+    market questions"). ai_only by itself is not enough: a person may have handed the task over."""
+    return population == "ai_alone" or control_type == "ai_alone" or (ai_role == "ai_only" and population not in PEOPLE_TYPES)
+
+
 def ai_alone_arm(arm):
-    """An arm in which no person did the work (the user, 20 Nov 2026): its participant type is ai_alone (the code or a mapped
-    term), or its control type is ai_alone (the AI's own output as the reference). Such arms are left out of the
-    with-versus-without-AI analysis: the headline rule, the dashboard and the pooled estimates compare people working with the AI
-    against people working without it."""
-    return _val(arm.get("control_type")) == "ai_alone" or mapped("sample_population_type", arm.get("sample_population_type")) == "ai_alone"
+    """An arm in which no person did the work (the user, 20 Nov 2026; the ai_only clause 30 Nov 2026). Such arms are left out
+    of the with-versus-without-AI analysis: the headline rule, the dashboard and the pooled estimates compare people working
+    with the AI against people working without it. One rule for all of them (ai_alone_codes): until 30 Nov 2026 the
+    dashboard's copy had the ai_only clause and this one had not, so 12 units with an AI-only arm kept a headline."""
+    return ai_alone_codes(mapped("sample_population_type", arm.get("sample_population_type")), _val(arm.get("control_type")), _val(arm.get("ai_role")))
 
 
 def schema_hash():

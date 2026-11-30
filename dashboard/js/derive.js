@@ -63,10 +63,11 @@ export function buildModel(release, tables, studies, extra = {}) {
     const arm = armBy.get(`${r.rec.id}|${r.get("arm")}`), vs = armBy.get(`${r.rec.id}|${r.get("vs_arm")}`);
     const ref = e ? refBy.get(key(r.rec.id, r.get("task_id"), r.get("vs_arm"), r.get("outcome"), r.get("subgroup"), r.get("horizon"))) || null : null;
     return { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref,
-      // from estimates.json: AI against no AI (the effects and who-benefits figures draw only these rows), the full sample, the
+      // from estimates.json: AI against no AI (the effects and who-benefits figures draw only these rows), neutral (an outcome
+      // with no better direction: its numbers are as printed, and the figures of better and worse leave it out), the full sample, the
       // reference mean and where it is from, the effect in the paper's units in the better direction, the test and the direction,
       // the percent change and the standardised difference
-      aiVsNoAi: !!(e && e.vs), full: e ? !!e.full : true, signUnverified: !!(e && e.sign_unverified), refFrom: (e && e.ref_from) || "", refMean: e && e.ref_mean != null ? e.ref_mean : null,
+      aiVsNoAi: !!(e && e.vs), full: e ? !!e.full : true, signUnverified: !!(e && e.sign_unverified), neutral: !!(e && e.neutral), refFrom: (e && e.ref_from) || "", refMean: e && e.ref_mean != null ? e.ref_mean : null,
       native: e && e.native != null ? e.native : null, sig: e && e.sig != null ? e.sig : null, dir: (e && e.dir) || null,
       pct: side(e && e.pct), g: side(e && e.g),
       direction: code(r.get("direction")), effType: code(r.get("effect_type")), contrast: code(r.get("contrast_type")),

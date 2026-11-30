@@ -163,6 +163,8 @@ def main() -> int:
     if a.selftest:
         selftest(); return 0
     rows = routing(a.threshold, set(a.rid) if a.rid else None)
+    if a.write and a.rid:
+        raise SystemExit("--write takes every paper: with --rid the file would be cut down to the papers named")
     if a.write:
         with ROUTED.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(rows)

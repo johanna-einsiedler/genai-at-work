@@ -51,10 +51,15 @@ def apply_to_split(rid, fields):
     if not p.exists() or not rl:
         return 0
     d = json.loads(p.read_text(encoding="utf-8")); rec = d.get("record") or d
+    # a suggestion that was looked at and not taken stays on the record as the issue relabel_suggests (84 of the 132 AI-role
+    # suggestions of 25 Nov 2026 were reverted that way): such a cell is never written again from the stored relabel
+    turned_down = {i.get("path") for i in d.get("issues") or [] if i.get("code") == "relabel_suggests"}
     n = 0
     for field in fields:
         cells = ((rl.get("fields") or {}).get(field) or {}).get("cells") or []
         for c in cells:
+            if f"{c['path']}.{field}" in turned_down:
+                continue
             node = rec
             try:
                 for seg in c["path"].replace("]", "").replace("[", ".").split("."):
@@ -62,13 +67,21 @@ def apply_to_split(rid, fields):
             except (KeyError, IndexError, TypeError):
                 continue
             cur = node.get(field); old = value_of(cur)
-            if old == c["value"]:
+            wrapped = isinstance(cur, dict) and "value" in cur
+            term = (c.get("proposed") or None) if c["value"] == "other" else None      # a term of the paper's own goes with "other" only
+            beside = field in (node.get("_proposed") or {})
+            if old == c["value"] and not beside and (not wrapped or cur.get("source") != "relabel" or (cur.get("proposed") or None) == term):
                 continue
-            node[field] = {**cur, "value": c["value"], "source": "relabel"} if isinstance(cur, dict) and "value" in cur else c["value"]
-            if old is not None and f"{field}_model" not in node:
+            if wrapped:                                               # the term in the cell, where every reader looks (it was written to node["_proposed"] until 30 Nov 2026)
+                node[field] = {**cur, "value": c["value"], "proposed": term, "source": "relabel"} if old != c["value"] or cur.get("source") == "relabel" else cur
+            else:
+                node[field] = c["value"]
+            if old is not None and old != c["value"] and f"{field}_model" not in node:
                 node[f"{field}_model"] = old
-            if c.get("proposed"):
-                node.setdefault("_proposed", {})[field] = c["proposed"]
+            if beside:
+                node["_proposed"].pop(field, None)
+                if not node["_proposed"]:
+                    node.pop("_proposed")
             n += 1
     if n:
         p.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")

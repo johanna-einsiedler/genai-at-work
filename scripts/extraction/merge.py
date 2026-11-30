@@ -107,7 +107,7 @@ def peer_reviewed(e):
         return "predatory_journal"
     venue = (e.get("venue") or "").lower()
     types = set(e.get("doc_types") or [])
-    if any(v in venue for v in PREPRINT_VENUES) or not venue:
+    if not venue or any(re.search(r"(?<![a-z])" + re.escape(v) + r"(?![a-z])", venue) for v in PREPRINT_VENUES):   # as a word: "iza" stood in "organization" (Organization Science read as a preprint until 30 Nov 2026)
         return "no"
     return "yes" if types & PEER_TYPES else "no"
 

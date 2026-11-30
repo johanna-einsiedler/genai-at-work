@@ -57,6 +57,131 @@ def load_plan(rid):
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
+def decide(plan):
+    """The plan's decision per unit, from its stored claims and chains (no model call): which estimate the abstract's claim
+    about the unit points at. A chain is the trace of one claimed number: the estimate that prints it or a formula over
+    printed cells that reproduces it. Only a chain that was traced to this unit's own estimates counts (`placed`).
+
+    - no claim in the abstract (then the discussion's are taken) or none at all: the results lead (the unit's main-role
+      estimates; headlines.units_of then orders them).
+    - one claim with a number: the estimate its placed chain names (a verified chain first); no placed chain: the
+      results lead.
+    - one claim without a number: the estimate the introduction's and the conclusion's restatements point at, when
+      all their placed numbers rest on the same estimate(s); none or several: the results lead.
+    - several claims: the one numeric claim's estimate; with several numeric claims the estimate most mentioned (main
+      text before appendix, then the first id); with none, the restatements as above.
+
+    Changed 30 Nov 2026 (the code audit): a direct numeric claim's chains were not passed through `placed`, so a chain
+    with neither a printed cell nor a formula, or one naming another unit's estimates, could decide (19 and 1 of 118
+    such decisions) and a claim without a chain left the unit with no estimate named (13); the restatements were
+    counted by their number strings, so "7.4 percentage points or 33%" of one estimate read as several numbers. Three
+    papers' headline estimates change (b27d8359b676, efdb63fcc740, dcc8d850190c)."""
+    ests = {x["estimate_id"]: x for x in plan.get("estimates") or []}
+    outs = {o["outcome_id"]: o for o in plan.get("outcomes") or []}
+    atomic, chains = plan.get("atomic_claims") or [], plan.get("chains") or []
+    decisions = []
+    for u in plan.get("units") or []:
+        own = set(u.get("estimates") or [])
+        cs = [a for a in atomic if a.get("unit_id") == u["id"] and a.get("source") == "abstract"]
+        prefix = ""
+        if not cs:
+            cs = [a for a in atomic if a.get("unit_id") == u["id"] and a.get("source") == "discussion"]
+            prefix = "no abstract claim → the discussion's: " if cs else ""
+        numeric = [a for a in cs if a.get("number")]
+        chs = [ch for ch in chains if ch.get("unit_id") == u["id"]]
+        mains = [x for x in u.get("estimates") or [] if (ests.get(x) or {}).get("role") == "main"]
+        d = {"unit": u["id"], "claims": [a["id"] for a in cs], "numeric_claims": [a["id"] for a in numeric], "branch": None, "main": None, "chain": None, "note": ""}
+
+        def pick(ch_list):
+            good = [ch for ch in ch_list if ch.get("verified")] or ch_list
+            return good[0] if good else None
+
+        def placed(ch_list):
+            return [ch for ch in ch_list if (ch.get("printed_in") or ch.get("formula")) and ch.get("estimate_ids") and set(ch["estimate_ids"]) <= own]
+
+        def restated(ch_list):
+            """The placed restatement chains and the distinct sets of estimates they rest on: two numbers of one estimate
+            (its effect and its interval, the same effect in points and in percent) are one."""
+            sub = placed(ch_list)
+            return sub, {tuple(sorted(ch["estimate_ids"])) for ch in sub}
+
+        def in_appendix(eid):
+            ex = ((ests.get(eid) or {}).get("source") or {}).get("exhibit") or ""
+            return bool(re.search(r"\b(appendix|[A-Z]\d|supplement)", ex, re.I))
+
+        def direct(a, label, printed="printed", derived="derived by formula", none="no chain found"):
+            ch = pick(placed([ch for ch in chs if ch["claim_id"] == a["id"]]))
+            if ch:
+                d["branch"], d["main"], d["chain"] = label + (printed if ch.get("printed_in") else derived), ch["estimate_ids"], ch["claim_id"]
+            else:
+                d["branch"], d["main"], d["note"] = label + none + " → results lead", mains, "the claimed number was not traced to an estimate of this unit"
+
+        def from_restatements(ch_list, label_one, label_none, label_several):
+            sub, sets = restated(ch_list)
+            if len(sets) == 1:
+                ch = pick(sub); d["branch"], d["main"], d["chain"] = label_one, ch["estimate_ids"], ch["claim_id"]
+            elif not sub:
+                d["branch"], d["main"], d["note"] = label_none, mains, "the restatements carry no number about this unit"
+            else:
+                d["branch"], d["main"], d["note"] = label_several, mains, "numbers: " + ", ".join(sorted({ch["number"] for ch in sub}))
+
+        if not cs:
+            d["branch"], d["main"], d["note"] = "no claim in the abstract or the discussion → results lead", mains, "no headline claim anywhere; the specification the results section leads with"
+        elif len(cs) == 1:
+            a = cs[0]
+            if a.get("number"):
+                direct(a, "one claim, numeric → ")
+            else:
+                from_restatements([ch for ch in chs if ch["claim_id"].startswith(a["id"] + "/")],
+                                  "one claim, not numeric → intro/conclusion give one number",
+                                  "one claim, not numeric → no number about it anywhere → results lead",
+                                  "one claim, not numeric → several numbers in the restatements → results lead")
+        elif len(numeric) == 1:
+            direct(numeric[0], "several claims, one numeric → prefer it → ", derived="derived", none="no chain")
+        elif len(numeric) > 1:
+            counts = defaultdict(int)
+            for ch in placed([ch for ch in chs if ch["claim_id"] in {a["id"] for a in numeric}]):
+                for x in ch["estimate_ids"]:
+                    counts[x] += 1 + sum(len(a.get("intro") or []) + len(a.get("conclusion") or []) for a in numeric if a["id"] == ch["claim_id"])
+            best = sorted(counts.items(), key=lambda kv: (-kv[1], in_appendix(kv[0]), kv[0]))
+            tie = len(best) > 1 and best[0][1] == best[1][1]
+            if best:
+                d["branch"] = "several numeric claims → most mentioned" + (" → tie → tie-break: main-text table first, then the first estimate id" if tie else "")
+                d["main"], d["note"] = [best[0][0]], "mentions: " + ", ".join(f"{k} ×{n}" for k, n in best)
+            else:
+                d["branch"], d["main"], d["note"] = "several numeric claims → no chain → results lead", mains, "no claimed number was traced to an estimate of this unit"
+        else:
+            from_restatements([ch for ch in chs if "/" in ch["claim_id"]],
+                              "several claims, none numeric → one number in the restatements",
+                              "several claims, none numeric → no numbers → results lead",
+                              "several claims, none numeric → several numbers → results lead")
+        if prefix and d["branch"]:
+            d["branch"] = prefix + d["branch"]
+        agg = [o for o in u.get("outcomes") or [] if re.search(r"composite|averag|sum of|aggregat|index|combined", ((outs.get(o) or {}).get("how_measured") or "") + " " + ((outs.get(o) or {}).get("measure") or ""), re.I)]
+        if agg:
+            d["aggregate"] = [f"{o}: {outs[o]['measure']} — {outs[o]['how_measured']}" for o in agg]
+        decisions.append(d)
+    return decisions
+
+
+def redecide(write=True):
+    """Every stored plan's decisions under the rule as it stands (decide): the files rewritten, the changes listed."""
+    changed = []
+    for f in sorted(PLANS.glob("trial_*.json")):
+        plan = json.loads(f.read_text(encoding="utf-8"))
+        new = decide(plan)
+        old = {d["unit"]: d for d in plan.get("decisions") or []}
+        for d in new:
+            o = old.get(d["unit"]) or {}
+            if (o.get("main") or []) != (d["main"] or []) or o.get("branch") != d["branch"]:
+                changed.append((plan.get("record_id"), d["unit"], o.get("branch"), o.get("main"), d["branch"], d["main"]))
+        if write and plan.get("decisions") != new:
+            plan["decisions"] = new
+            plan["decided_under"] = "headlines.decide, 30 Nov 2026"
+            f.write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8")
+    return changed
+
+
 def plan_mains(plan, task, kind, arm, vs):
     """The estimate ids the plan's decision names for the unit that holds this arm pair (its `main` list), or None."""
     if not plan:
@@ -130,8 +255,8 @@ def units_of(rec, plan=None, left_out=None, overrides=None):
                 ids, branch = pm
                 hit = [r for r in top if r.get("estimate_id") in set(ids)]
                 unit["plan"] = {"branch": branch, "named": len(ids), "in_record": sum(1 for i in ids if any(r.get("estimate_id") == i for r in rows)), "in_tier": len(hit)}
-                if len(hit) == 1:
-                    chosen, rule = hit[0], "claim"
+                if len(hit) == 1 and "results lead" not in (branch or ""):
+                    chosen, rule = hit[0], "claim"                   # a traced claim names it; "results lead" names the main-role rows, which the order below puts first anyway
             if chosen is None:
                 hz = Counter(str(val(r.get("horizon")) or "") for r in top).most_common()
                 top_n = max(n for _, n in hz)
@@ -215,9 +340,18 @@ def selftest():
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rid", action="append"); ap.add_argument("--all", action="store_true"); ap.add_argument("--release"); ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--redecide", action="store_true", help="no model call: every stored plan's decisions recomputed from its claims and chains under the rule as it stands; --dry lists the changes without writing")
+    ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         selftest(); return 0
+    if a.redecide:
+        ch = redecide(write=not a.dry)
+        for rid, unit, ob, om, nb, nm in ch:
+            if (om or []) != (nm or []):
+                print(f"  {rid} {unit}: {om} ({ob}) -> {nm} ({nb})")
+        print(f"{len(ch)} decisions differ ({sum(1 for c in ch if (c[3] or []) != (c[5] or []))} in the estimates named){' (not written)' if a.dry else ''}")
+        return 0
     if a.release:
         papers = release_sidecar(a.release)
         print(f"{len(papers)} papers -> {Path(a.release) / 'headlines.json'}; " + json.dumps(summary([{"units": p["units"], "excluded": p["excluded"]} for p in papers.values()])))
