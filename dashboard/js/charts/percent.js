@@ -72,7 +72,7 @@ export function drawPercent(root, model, opts) {
   if (pctBy === "type") pctKind = fig.kind;
   const what = state.mode === "main" ? "headline estimates (one per outcome kind, task and arm pair)" : state.mode === "estimates" ? "estimates (the papers' main specifications)" : "estimates, subgroup, supporting and robustness ones included";
   const title = "Change against the reference arm, in percent" + (byType ? ` · ${lc(classLabel(fig.kind))}, by task type` : "");
-  const caption = "Reported percent changes, ratios, and mean differences, regression coefficients and differences-in-differences in the outcome's units divided by the reference arm's mean (from the record, or read from the paper's text by a targeted pass). The axis is compressed beyond ±20%.";
+  const caption = "Reported percent changes; ratios of means or rates; mean differences, regression coefficients and differences-in-differences on the log of the outcome (exp(b) − 1), or in the outcome's units divided by the reference arm's mean (from the record, or read from the paper's text by a targeted pass); and the two arms' means. Odds ratios and effects in SD units have no percent. The axis is compressed beyond ±20%.";
   const axisTitle = "% change vs the reference arm →";
   const yLabel = byType ? taskLabel : (k) => classLabel(k);
   const grouped = byType ? "Grouped by task type, for one kind of outcome. Within a type, one line per study: a study with several headline estimates for the type has several dots on its line, joined by a grey bar, and the right column gives their range and number. "

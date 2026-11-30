@@ -23,10 +23,11 @@ const METHOD = {
   fe: () => `<p><b>Fixed effect.</b> Weights 1 / SE² and no heterogeneity: the estimate if every study measured one common effect. The most precise estimates dominate, which with these studies means a few large field samples. The cluster-robust interval on the study still allows for the studies differing.</p>`,
   unweighted: () => `<p><b>Unweighted mean.</b> Every estimate counts the same, whatever its precision: the plain mean of the log response ratios, with a cluster-robust interval on the study.</p>`,
 };
-const METHOD_COMMON = `<p><b>What enters.</b> Every main full-sample estimate of one kind of measure on the ratio scale (a percent change, a ratio, or a mean difference, regression coefficient or difference-in-differences in the outcome's units over the reference arm's mean; that mean from the record, or read from the paper's text by a targeted pass where the record had none, 29 Nov 2026), as a log response ratio signed so that positive means the AI arm did better; the result is turned back into a percent change in the better direction. Its variance comes from the standard error, the confidence interval, or the two arms' SDs and sizes; failing those, from the printed t or z statistic or p-value, and a p-value printed only as a bound or as stars gives the largest standard error it allows (so such estimates are under-weighted, never over-weighted). Estimates with none of these are left out.</p>`
+const METHOD_COMMON = `<p><b>What enters.</b> Every main full-sample estimate of one kind of measure that compares people working with the AI against people working without it and can be put on the ratio scale, as a log response ratio signed so that positive means the AI arm did better; the result is turned back into a percent change in the better direction. An estimate is on the ratio scale when it is a reported percent change; a ratio of means or rates; a mean difference, regression coefficient or difference-in-differences on the log of the outcome (a log ratio itself); or one in the outcome's units, taken over the reference arm's mean, which reads a covariate-adjusted difference as a difference in means. The reference mean is the record's, or was read from the paper's text by a targeted pass where the record had none (a check below leaves those out). Odds and hazard ratios, coefficients in SD units and scores without a natural zero are not on the ratio scale. Each estimate is derived once, by scripts/dashboard/estimates.py, for this model and for the figures alike.</p>`
+  + `<p><b>Variances.</b> From the standard error, the confidence interval, or the two arms' SDs and sizes; failing those, from the printed t or z statistic or p-value, and a p-value printed only as a bound or as stars gives the largest standard error it allows (so such estimates are under-weighted, never over-weighted). The reference mean is treated as known. Estimates with none of these are left out.</p>`
   + `<p><b>Intervals.</b> Under every estimator the 95% interval is cluster-robust on the study with the CR2 small-sample correction and Satterthwaite degrees of freedom (the df column), so it holds whatever the true correlation between a study's estimates. With few studies the df are small and the intervals wide.</p>`
   + `<p><b>The Bayesian check</b> (29 Nov 2026) is Rubin's hierarchical model in the setting of Meager (2019): one estimate per study (the headline rule), the study's true effect drawn around a common mean with between-study spread τ, weak priors on both (the mean N(0, 1) and τ half-normal(0.3) on the log scale), solved on a grid. It gives the average effect with a 95% credible interval and the probability that it is positive, τ with its own interval, the effect to expect in a new study (the posterior predictive, which carries the heterogeneity), and each study's estimate shrunk towards the mean. With a dozen studies the prior on τ matters: the frequentist interval below treats τ as known once estimated, the Bayesian one does not.</p>`
-  + `<p><b>The checks under each row</b> (three-level model): only the variances the papers report directly; one estimate per study (the headline rule); PET-PEESE for small-study effects (the estimates regressed on their standard error, PET, or, when PET's intercept has p &lt; 0.10, on their variance, PEESE; the intercept is the effect a study without sampling error would show, and the Egger p tests the slope); ρ = 0.3 and 0.9; and each study left out in turn, the most influential one (Cook's distance, flagged above 4 / number of studies) shown.</p>`;
+  + `<p><b>The checks under each row</b> (three-level model): only the variances the papers report directly; only the reference means the record itself holds; one estimate per study (the headline rule); PET-PEESE for small-study effects (the estimates regressed on their standard error, PET, or, when PET's intercept has p &lt; 0.10, on their variance, PEESE; the intercept is the effect a study without sampling error would show, and the Egger p tests the slope), run on the reported variances only, because a standard error recovered from a p-value is proportional to the effect by construction; ρ = 0.3 and 0.9; and each study left out in turn, the most influential one (Cook's distance, flagged above 4 / number of studies) shown.</p>`;
 const RECOVERED = new Set(["t or z statistic", "exact p-value", "p-value bound"]);
 const dispLabel = (v) => (/^time taken$/i.test(v.label || "") ? "Time saved" : v.label);
 const better = (v) => (/^time taken$/i.test(v.label || "") ? "time reduction" : v.direction === "down" ? "reduction" : "increase");
@@ -80,8 +81,10 @@ export async function drawPooled(root, ctx) {
       const rv = v.reported_variance_only, one = v.one_per_study, pp = v.pet_peese, rs = v.rho_sensitivity || {};
       const inf = (v.influence && v.influence.studies || [])[0];
       if (rv) html += sub("only the variances the papers report (no t, z or p)", `<td class="n">${rv.studies}</td><td class="n">${rv.estimates}</td><td class="n">${ci(rv)}</td><td></td><td></td>`);
+      if (v.record_means_only) html += sub("only the reference means in the record (none read by the targeted pass)", `<td class="n">${v.record_means_only.studies}</td><td class="n">${v.record_means_only.estimates}</td><td class="n">${ci(v.record_means_only)}</td><td></td><td></td>`);
       if (one) html += sub("one estimate per study (headline rule)", `<td class="n">${one.studies}</td><td class="n">${one.studies}</td><td class="n">${ci(one)}</td><td class="n">${one.tau.toFixed(2)}</td><td></td>`);
-      html += sub(`publication bias: PET-PEESE (${pp.used.toUpperCase()}), Egger p = ${pp.egger_p == null ? "—" : pp.egger_p.toFixed(2)}`, `<td></td><td></td><td class="n">${pct(pp.corrected_pct)} <span class="muted">[${pct(pp.corrected_low)}, ${pct(pp.corrected_high)}]</span></td><td></td><td></td>`);
+      html += pp ? sub(`small-study effects, on the reported variances: PET-PEESE (${pp.used.toUpperCase()}), Egger p = ${pp.egger_p == null ? "—" : pp.egger_p.toFixed(2)}`, `<td class="n">${pp.studies}</td><td class="n">${pp.estimates}</td><td class="n">${pct(pp.corrected_pct)} <span class="muted">[${pct(pp.corrected_low)}, ${pct(pp.corrected_high)}]</span></td><td></td><td></td>`)
+        : sub("small-study effects: fewer than five studies report a variance directly, PET-PEESE not run", `<td></td><td></td><td class="n">—</td><td></td><td></td>`);
       html += sub(`ρ = 0.3 / 0.9 instead of ${meta.rho}`, `<td></td><td></td><td class="n">${pct(rs["0.3"] && rs["0.3"].pct)} / ${pct(rs["0.9"] && rs["0.9"].pct)}</td><td></td><td></td>`);
       if (inf) html += sub(`without the most influential study, ${esc(inf.study)} (Cook's D ${inf.cooks_d.toFixed(2)})`, `<td class="n">${o.studies - 1}</td><td class="n">${o.estimates - inf.estimates}</td><td class="n">${ci(inf)}</td><td></td><td></td>`);
       if (v.bayes) {
@@ -120,8 +123,8 @@ function pooledData(meta, groups, thin, np, est) {
       return { key: k, label: dispLabel(v), better: better(v), studies: v.overall.studies, estimates: v.overall.estimates, tau: r2(v.overall.tau), omega: r2(v.overall.omega),
         pooled: pick(v.estimators[est]), estimators: Object.fromEntries(ORDER.map((e) => [SHORT[e], pick(v.estimators[e])])),
         by_task_type: (v.by_task || []).map((t) => ({ task_type: t.task_label, ...pick(t) })),
-        one_estimate_per_study: pick(v.one_per_study), reported_variances_only: pick(v.reported_variance_only),
-        pet_peese: { used: pp.used || null, egger_p: r2(pp.egger_p), corrected_pct: round1(pp.corrected_pct), lo: round1(pp.corrected_low), hi: round1(pp.corrected_high) },
+        one_estimate_per_study: pick(v.one_per_study), reported_variances_only: pick(v.reported_variance_only), record_reference_means_only: pick(v.record_means_only),
+        pet_peese: { on: "the estimates whose variance the paper reports", studies: pp.studies ?? null, used: pp.used || null, egger_p: r2(pp.egger_p), corrected_pct: round1(pp.corrected_pct), lo: round1(pp.corrected_low), hi: round1(pp.corrected_high) },
         rho_sensitivity_pct: { "0.3": round1(rs["0.3"] && rs["0.3"].pct), "0.9": round1(rs["0.9"] && rs["0.9"].pct) },
         most_influential_study: inf ? { study: inf.study, cooks_d: r2(inf.cooks_d), its_estimates: inf.estimates, pooled_without_it: pick(inf) } : null,
         studies_pooled: [...new Set((v.rows || []).map((r) => r.study))] };
@@ -150,16 +153,19 @@ function summarise(groups, est) {
   if (!sig.length) return html + "No pooled interval excludes zero.";
   html += sig.length === 1 ? `Only the interval for ${dispLabel(sig[0][1]).toLowerCase()} excludes zero` : `The intervals for ${andList(sig.map(([, v]) => dispLabel(v).toLowerCase()))} exclude zero`;
   if (est !== "che") return html + "; the checks below are run on the three-level model.";
+  // the checks each interval has to pass: named when it fails one, and the ones run listed when it passes all
+  const run = new Set();
   const checks = sig.map(([, v]) => {
-    const inf = (v.influence && v.influence.studies || [])[0], fails = [];
-    if (inf && !excl(inf)) fails.push(`without ${inf.study}`);
-    if (v.one_per_study && !excl(v.one_per_study)) fails.push("with one estimate per study");
-    if (v.reported_variance_only && !excl(v.reported_variance_only)) fails.push("with the reported variances only");
-    const pp = v.pet_peese;
-    if (pp && pp.corrected_low != null && !(pp.corrected_low > 0 || pp.corrected_high < 0)) fails.push("after the PET-PEESE correction for small-study effects");
+    const inf = (v.influence && v.influence.studies || [])[0], pp = v.pet_peese, fails = [];
+    const check = (o, failed, passed) => { if (!o) return; run.add(passed); if (!excl(o)) fails.push(failed); };
+    check(inf, inf ? `without ${inf.study}` : "", "without the most influential study");
+    check(v.one_per_study, "with one estimate per study", "with one estimate per study");
+    check(v.reported_variance_only, "with the reported variances only", "with the reported variances only");
+    check(v.record_means_only, "with the record's own reference means only", "with the record's own reference means only");
+    check(pp && pp.corrected_low != null ? { pct_low: pp.corrected_low, pct_high: pp.corrected_high } : null, "after the PET-PEESE correction for small-study effects", "after the PET-PEESE correction");
     return fails.length ? `${dispLabel(v).toLowerCase()} no longer does ${andList(fails)}` : "";
   }).filter(Boolean);
-  return html + (checks.length ? `; ${checks.join("; ")}.` : ", and still does without the most influential study, with one estimate per study, with the reported variances only and after the PET-PEESE correction.");
+  return html + (checks.length ? `; ${checks.join("; ")}.` : `, and still ${sig.length === 1 ? "does" : "do"} ${andList([...run])}.`);
 }
 
 // the table as a figure: per kind of measure, the pooled change under the selected estimator (large) and, beneath it,
@@ -178,6 +184,7 @@ function pooledFigure(host, groups, est, tip, by = "all", nameOf = (k) => k) {
       continue;
     }
     if (v.reported_variance_only) rows.push({ label: "only the variances the papers report", o: v.reported_variance_only });
+    if (v.record_means_only) rows.push({ label: "only the reference means in the record", o: v.record_means_only });
     if (v.one_per_study) rows.push({ label: "one estimate per study", o: v.one_per_study });
     if (v.pet_peese) rows.push({ label: `corrected for small-study effects (${v.pet_peese.used.toUpperCase()})`, o: { pct: v.pet_peese.corrected_pct, pct_low: v.pet_peese.corrected_low, pct_high: v.pet_peese.corrected_high } });
     if (inf) rows.push({ label: `without ${inf.study}`, o: inf });

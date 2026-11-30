@@ -28,10 +28,9 @@ export function buildModel(release, tables, studies, extra = {}) {
   for (const o of outcomes.rows) outcomeBy.set(`${o.rec.id}|${o.get("outcome_id")}`, o);
   for (const r of results.rows) if (isReference(r))
     refBy.set(key(r.rec.id, r.get("task_id"), r.get("arm"), r.get("outcome"), r.get("subgroup"), r.get("horizon")), r);
-  // arms in which no person did the work (participant type or control type ai_alone): every row with such an arm on either side
-  // is left out — the analysis compares people working with the AI against people working without it (the user, 20 Nov 2026)
-  const aiAlone = new Set(arms.rows.filter((a) => code(a.get("sample_population_type")) === "ai_alone" || code(a.get("control_type")) === "ai_alone")
-    .map((a) => `${a.rec.id}|${a.get("arm_id")}`));
+  // arms in which no person did the work (estimates.json ai_alone_arms): every row with such an arm on either side is left out —
+  // the analysis compares people working with the AI against people working without it (the user, 20 Nov 2026)
+  const aiAlone = new Set((extra.estimates && extra.estimates.ai_alone_arms) || []);
   const kept = results.rows.filter((r) => !aiAlone.has(`${r.rec.id}|${r.get("arm")}`) && !aiAlone.has(`${r.rec.id}|${r.get("vs_arm")}`));
   // one label per paper: papers that share an author-year label ("Zhang et al. (2026)" was three papers) get a, b, c after the
   // year, in the order they appeared (the sidecar's date, then the title) (the user's question, 26 Nov 2026)

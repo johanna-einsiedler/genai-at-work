@@ -31,10 +31,12 @@ the three-level model refitted without each study in turn, with Cook's distance 
 model, with the Egger test from the PET slope. Sensitivity: one estimate per study (the dashboard's
 headline rule, first task).
 
-Writes dashboard/data/<release>/meta.json, with every pooled row for the forest plot. --selftest simulates
+Writes dashboard/data/<release>/meta.json, with every pooled row for the forest plot, and labeling/pooled_rows/pooled_rows.csv,
+the same rows as a list for human verification. --selftest simulates
 data with known parameters and prints the coverage of the robust intervals.
 """
 import argparse
+import csv
 import json
 import math
 import re
@@ -86,7 +88,7 @@ def rows_of(folder):
         if not d["is_task"]:
             left["entries that are no work task (task_types.json)"] += 1
             continue
-        out.append({"i": d["i"], "study": d["title"] or d["rec"], "label": d["label"], "rec": d["rec"], "task": d["task"], "task_label": d["task_label"],
+        out.append({"i": d["i"], "study": d["trial"] or d["rec"], "label": d["trial_label"], "rec": d["rec"], "task": d["task"], "task_label": d["task_label"],
                     "task_name": d["task_name"], "outcome": d["outcome"], "kind": d["kind"], "direction": "down" if d["dir_code"] == "down" else "up",
                     "dir_code": d["dir_code"], "full": d["full"], "role": d["role"], "y": d["y"], "var": d["var"], "how": d["how"], "var_how": d["var_how"],
                     "horizon": d["horizon"], "arm": d["arm"], "vs_arm": d["vs_arm"], "measure": d["measure"], "outcome_id": d["outcome_id"],
@@ -236,19 +238,19 @@ def pct_of(beta, direction):
 
 
 def headline_per_study(rows):
-    """One row per study: the first headline unit (headlines.json: by task, arm, outcome) where the paper has one; else the
-    page's rule (primary horizon, first arm, first outcome, first estimate) on the study's first task, among the main
-    full-sample rows."""
+    """One row per study, every study kept: its first headline estimate (headlines.json; by task, arm, outcome) where one is
+    among the rows; else the page's rule on all its rows (the first task, its primary horizon, the first arm, the first outcome,
+    the first estimate)."""
     by = defaultdict(list)
     for r in rows:
-        if r.get("headline") is True or (r.get("headline") is None and r["role"] == "main" and r["full"]):
-            by[r["study"]].append(r)
+        by[r["study"]].append(r)
     out = []
     nat = lambda s: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(s))]
     for study, rs in by.items():
-        if any(r.get("headline") is True for r in rs):            # the sidecar's headlines: the first unit by task, arm, outcome
-            rs.sort(key=lambda r: (nat(r["task"]), nat(r["arm"]), nat(r["outcome_id"]), nat(r["estimate"])))
-            out.append(rs[0]); continue
+        heads = [r for r in rs if r.get("headline") is True]
+        if heads:
+            heads.sort(key=lambda r: (nat(r["task"]), nat(r["arm"]), nat(r["outcome_id"]), nat(r["estimate"])))
+            out.append(heads[0]); continue
         tasks = sorted({r["task"] for r in rs}, key=nat)
         rs = [r for r in rs if r["task"] == tasks[0]]
         hz = Counter(r["horizon"] for r in rs).most_common(1)[0][0]
@@ -366,6 +368,11 @@ def analyse(rows, rho, min_studies=5):
         if len({r["study"] for r in rep}) >= 3 and len(rep) < len(withv):
             sr = summarise(rep, np.ones((len(rep), 1)), che_blocks(rep, rho), rho)
             entry["reported_variance_only"] = {"studies": sr["G"], "estimates": sr["m"], **pct_ci(sr["coef"][0], d)}
+        # only the reference means the record itself holds (not those the targeted pass read from the text)
+        own = [r for r in withv if r["ref_from"] != "pass"]
+        if len({r["study"] for r in own}) >= 3 and len(own) < len(withv):
+            so = summarise(own, np.ones((len(own), 1)), che_blocks(own, rho), rho)
+            entry["record_means_only"] = {"studies": so["G"], "estimates": so["m"], **pct_ci(so["coef"][0], d)}
         # by task label: labels with >= 3 studies, the rest as "other"
         lab_st = defaultdict(set)
         for r in withv:
@@ -384,15 +391,19 @@ def analyse(rows, rho, min_studies=5):
         one_rows = headline_per_study(withv)
         if len(one_rows) >= 3:
             entry["bayes"] = bayes_rubin(one_rows, d)
-        # PET / PEESE
-        ses = np.array([math.sqrt(r["var"]) for r in withv])
-        pet = summarise(withv, np.column_stack([np.ones(len(withv)), ses]), blocks, rho)
-        peese = summarise(withv, np.column_stack([np.ones(len(withv)), ses ** 2]), blocks, rho)
-        use = "peese" if (pet["coef"][0]["p"] is not None and pet["coef"][0]["p"] < 0.10) else "pet"
-        corrected = (peese if use == "peese" else pet)["coef"][0]
-        entry["pet_peese"] = {"pet_intercept": pet["coef"][0]["beta"], "pet_intercept_pct": pct_of(pet["coef"][0]["beta"], d), "egger_slope": pet["coef"][1]["beta"], "egger_p": pet["coef"][1]["p"],
-                              "peese_intercept": peese["coef"][0]["beta"], "peese_intercept_pct": pct_of(peese["coef"][0]["beta"], d),
-                              "used": use, "corrected_pct": pct_of(corrected["beta"], d), "corrected_low": pct_of(corrected["ci_low"], d), "corrected_high": pct_of(corrected["ci_high"], d)}
+        # PET / PEESE, on the rows whose variance the paper reports directly: a standard error recovered from a t, z or p is
+        # |effect| / z, proportional to the effect by construction, so a regression of the effect on it shows a slope that is
+        # no small-study effect (30 Nov 2026)
+        if len({r["study"] for r in rep}) >= min_studies:
+            ses = np.array([math.sqrt(r["var"]) for r in rep]); rb = che_blocks(rep, rho)
+            pet = summarise(rep, np.column_stack([np.ones(len(rep)), ses]), rb, rho)
+            peese = summarise(rep, np.column_stack([np.ones(len(rep)), ses ** 2]), rb, rho)
+            use = "peese" if (pet["coef"][0]["p"] is not None and pet["coef"][0]["p"] < 0.10) else "pet"
+            corrected = (peese if use == "peese" else pet)["coef"][0]
+            entry["pet_peese"] = {"studies": pet["G"], "estimates": pet["m"], "pet_intercept": pet["coef"][0]["beta"], "pet_intercept_pct": pct_of(pet["coef"][0]["beta"], d),
+                                  "egger_slope": pet["coef"][1]["beta"], "egger_p": pet["coef"][1]["p"],
+                                  "peese_intercept": peese["coef"][0]["beta"], "peese_intercept_pct": pct_of(peese["coef"][0]["beta"], d),
+                                  "used": use, "corrected_pct": pct_of(corrected["beta"], d), "corrected_low": pct_of(corrected["ci_low"], d), "corrected_high": pct_of(corrected["ci_high"], d)}
         # one per study: a plain random-effects model (each study its own cluster of one)
         one = [r for r in headline_per_study(withv) if r["var"]]
         if len(one) >= 3:
@@ -408,6 +419,53 @@ def analyse(rows, rho, min_studies=5):
                                 for r in withv), key=lambda o: (o["study"], o["task"], o["arm"], o["estimate"]))
         result[grp] = entry
     return result, dict(excluded)
+
+
+def write_check_list(folder, rows, res):
+    """labeling/pooled_rows/pooled_rows.csv: every estimate the pooled models rest on, as the record holds it and as it was read,
+    with what a reader should confirm in the paper. A list for human verification; nothing reads it back."""
+    _, results = E.table(folder, "results")
+    get = {r["i"]: r["get"] for r in results}
+    rid_of = {v.get("title"): rid for rid, v in E.read(folder, "studies.json").get("studies", {}).items()}
+    passed = {}
+    for f in sorted((ROOT / "labeling" / "ref_means").glob("*.json")):
+        o = json.loads(f.read_text(encoding="utf-8"))
+        for x in o.get("outcomes") or []:
+            if x.get("found") and x.get("mean") is not None:
+                passed[(o.get("record"), str(x.get("task_id")), x.get("measure"))] = x
+    pooled = {k for k, v in res.items() if v.get("overall")}
+    keep = [r for r in rows if r["role"] == "main" and r["full"] and r["var"] and group_of(r) in pooled and r["dir_code"] == res[group_of(r)]["direction"]]
+    same = Counter((r["study"], r["task"], r["arm"], r["vs_arm"], r["outcome_id"], r["horizon"]) for r in keep)
+    out = []
+    for r in sorted(keep, key=lambda r: (group_of(r), r["label"], r["measure"], r["arm"], r["estimate"])):
+        g = get[r["i"]]
+        units, over_mean = str(g("effect_units") or "").strip(), " over the reference mean" in r["how"] and not r["how"].startswith("mean difference")
+        check = []
+        if over_mean and not units:
+            check.append("the coefficient's units are not stated: confirm it is in the outcome's units")
+        if r["ref_from"] == "pass":
+            check.append("the reference mean was read by the targeted pass: confirm it is the reference arm's mean of this outcome, in the same units and period")
+        if "log outcome" in r["how"]:
+            check.append("read as a log ratio: confirm the outcome is in logs")
+        if r["var_how"] not in REPORTED:
+            check.append(f"variance recovered from the {r['var_how']}")
+        if same[(r["study"], r["task"], r["arm"], r["vs_arm"], r["outcome_id"], r["horizon"])] > 1:
+            check.append("more than one main estimate for this arm pair and outcome: confirm which is the treatment effect")
+        if abs(r["y"]) > math.log(2):
+            check.append("more than a doubling or a halving")
+        x = passed.get((rid_of.get(str(g("_title") or "")), str(r["task"]), r["measure"])) if r["ref_from"] == "pass" else None
+        out.append({"kind": res[group_of(r)]["label"], "study": r["label"], "record": rid_of.get(str(g("_title") or "")), "estimate": r["estimate"], "task": r["task"], "arm": r["arm"],
+                    "vs_arm": r["vs_arm"], "measure": r["measure"], "unit": g("measure_unit"), "effect_type": E.code(g("effect_type")), "effect_value": g("effect_value"),
+                    "effect_units": g("effect_units"), "se": g("se"), "source": g("source"), "read_as": r["how"], "variance_from": r["var_how"],
+                    "pct_better": round(pct_of(r["y"], r["direction"]), 1), "reference_mean_from": r["ref_from"],
+                    "pass_mean": x.get("mean") if x else "", "pass_page": x.get("page") if x else "", "pass_quote": " ".join(str(x.get("quote") or "").split())[:240] if x else "",
+                    "to_confirm": "; ".join(check)})
+    d = ROOT / "labeling" / "pooled_rows"
+    d.mkdir(exist_ok=True)
+    with open(d / "pooled_rows.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]) if out else ["kind"])
+        w.writeheader(); w.writerows(out)
+    print(f"{len(out)} pooled estimates from {len({o['record'] for o in out})} papers, {sum(1 for o in out if o['to_confirm'])} with something to confirm -> {(d / 'pooled_rows.csv').relative_to(ROOT)}")
 
 
 def selftest(seed=1, reps=200, G=20, per=4, rho=0.6, tau=0.15, omega=0.10, mu=0.2):
@@ -447,6 +505,7 @@ def main() -> int:
                      "cluster-robust CR2 standard errors with Satterthwaite df on the study; PET-PEESE on the same model; one-per-study sensitivity",
            "estimators": ESTIMATORS, "pooled_outcomes": list(PERFORMANCE), "not_pooled": excluded, "outcomes": res}
     (folder / "meta.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    write_check_list(folder, rows, res)
     for k, v in res.items():
         o = v.get("overall")
         print(f"{k}: {v['rows_on_scale']} rows on scale, {v['rows_with_variance']} with a variance from {v['studies_with_variance']} studies"
@@ -458,6 +517,8 @@ def main() -> int:
             print(f"    {e_:10s} {x['pct']:+.1f}% [{x['pct_low']:+.1f}, {x['pct_high']:+.1f}] df {x['df']:.1f}")
         if v.get("reported_variance_only"):
             x = v["reported_variance_only"]; print(f"    reported variances only: {x['studies']} studies, {x['pct']:+.1f}% [{x['pct_low']:+.1f}, {x['pct_high']:+.1f}]")
+        if v.get("record_means_only"):
+            x = v["record_means_only"]; print(f"    the record's reference means only: {x['studies']} studies, {x['pct']:+.1f}% [{x['pct_low']:+.1f}, {x['pct_high']:+.1f}]")
         for x in (v.get("influence") or {}).get("studies", [])[:3]:
             print(f"    without {x['study']}: {x['pct']:+.1f}% [{x['pct_low']:+.1f}, {x['pct_high']:+.1f}], Cook's D {x['cooks_d']:.2f}{' (influential)' if x['influential'] else ''}")
         for t in v.get("by_task") or []:

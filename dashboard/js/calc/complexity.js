@@ -7,16 +7,10 @@ import { modeRows } from "./percent.js";
 const d3 = window.d3;
 const fv = (x) => (x && typeof x === "object" ? x.value : x);
 
-// A standardised difference for this figure (the user, 27 Nov 2026): the estimate's own (reported, or Hedges' g from both arms'
-// means, SDs and n), else a regression coefficient the paper gives in SD units, signed so that positive means the AI arm did
-// better. Only randomised and quasi-experiments whose unit of analysis is the individual are kept: aggregate outcomes have
-// smaller SDs and look larger in SD units.
-const gOf = (d) => {
-  if (d.g && d.g.v != null) return d.g.v;
-  const ev = Number(d.row.get("effect_value"));
-  if (d.effType === "regression_coefficient" && /^(sds?|standard deviations?|sd units?)$/i.test((d.effUnits || "").trim()) && Number.isFinite(ev)) return ev * (d.direction === "down" ? -1 : 1);
-  return null;
-};
+// A standardised difference (the estimate's g: reported, Hedges' g from both arms' means, SDs and n, or a regression coefficient
+// in SD units) is used only from randomised and quasi-experiments whose unit of analysis is the individual (the user,
+// 27 Nov 2026): aggregate outcomes have smaller SDs and look larger in SD units.
+const gOf = (d) => (d.g && d.g.v != null ? d.g.v : null);
 const EXPERIMENT = /rct$|quasi_experiment|randomized experiment/;
 const individualExperiment = (d) => EXPERIMENT.test(String(fv((d.fields || {}).research_design) || "")) && String(fv((d.fields || {}).unit_of_analysis) || "") === "individual";
 

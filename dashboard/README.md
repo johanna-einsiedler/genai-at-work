@@ -19,9 +19,8 @@ time" shows all papers per publication year, then one small panel per category w
 
 `analysis.html`
 1. The corpus: tasks × AI role, who did the tasks, their expertise, research design.
-2. Effects on performance in two panels — % change against the reference arm and standardised
-   differences — one dot per estimate by outcome kind; main estimates large, the rest small,
-   unverified rows with a dashed outline. Nothing is pooled across units or papers.
+2. Effects on performance, people with the AI against people without it: the number of studies (or estimates) by
+   direction and task type, the pooled estimates, and the headline estimates in percent as a forest strip.
 3. Who benefits: the estimates reported for a part of the sample. Skill and experience: one comparison per study and kind
    of outcome (the headline measure where there is one); pairs of group levels in one unit as dumbbells, each row on its
    own scale, interactions and differences in a closed table (23 Nov 2026). The Gini of gains across a paper's subgroups
@@ -63,9 +62,39 @@ them. Rebuild with
 
     python3 -m scripts.dashboard.paper_pages
 
-`js/derive.js` holds the only derivations (percent change from a mean difference and the
-reference mean, Hedges' g from both arms' mean, SD and n, the sign flipped where lower is
-better); `scripts/dashboard/check.py` recomputes them in Python and prints the counts.
+## Where each number is computed (30 Nov 2026)
+
+Two levels, each in one place.
+
+**One estimate.** `scripts/dashboard/estimates.py` derives everything that follows from a single reported estimate and writes
+`data/<release>/estimates.json`: the row's role, whether it compares people with the AI against people without it, the
+reference arm's mean and where it is from, the percent change against the reference arm (the ladder in the script's
+docstring), the standardised difference, the paper's test and the direction, and the log response ratio with its variance.
+It also lists the arms in which no person did the work. The page (`js/derive.js`, which only joins tables) and the pooled
+model both read it; no other file derives a number from an estimate. Run it after every change to the release or to a
+sidecar it reads (`ref_means.json`, `headlines.json`, `task_types.json`, `exclusions.json`), then rerun `meta.py`.
+
+**One figure.** What a figure counts or summarises over the estimates is in one calculation module, apart from its drawing:
+
+| figure on `analysis.html` | calculation | drawing |
+|---|---|---|
+| Tasks and the role the AI played; studies by sample and design | `js/calc/corpus.js` | `js/charts/corpus.js` |
+| Number of studies finding a positive or negative effect | `js/calc/direction.js` | `js/charts/direction.js` |
+| Pooled estimates | `scripts/analysis/meta.py` → `meta.json` | `js/charts/pooled.js` |
+| Change against the reference arm, in percent | `js/calc/percent.js` | `js/charts/percent.js`, `forest.js` |
+| Studies by direction of the effect, as they appeared | `js/calc/over-time.js` | `js/charts/over-time.js` |
+| Who benefits (skill and experience, occupation, other splits) | `js/calc/who-benefits.js` | `js/charts/who-benefits.js` |
+| Task complexity and the effect of the AI | `js/calc/complexity.js`; positions from `scripts/dashboard/complexity_data.py` → `complexity.json` | `js/charts/complexity.js` |
+
+`js/calc/common.js` holds the rules several figures share: which estimates are the headline ones, the direction of a
+study's estimates counted once, the median. `js/charts/shared.js` holds what the drawings share (legends, tooltips, the
+findings paragraph). Parked figures, not on the page but kept running: `js/charts/other-comparisons.js` (comparisons that
+are not AI against no AI) and `js/charts/belief.js` (a visitor's prior against the pooled evidence).
+
+`python3 -m scripts.dashboard.snapshot --out DIR` stores what every page state shows (text, marks, the numbers each
+figure registers) and `--compare A B` lists what differs: run it before and after a change to the code to see exactly
+which numbers moved. `scripts/analysis/meta.py` also writes `labeling/pooled_rows/pooled_rows.csv`, the estimates the
+pooled models rest on with what a reader should confirm for each.
 
 ## Pages (1 Nov 2026)
 
@@ -94,8 +123,9 @@ outcome kinds are not pooled; the user, 22 Nov 2026). The rows are the main full
 with a variance: from the SE, the CI or the arms' SDs and n, and failing those from the printed t or z statistic or
 p-value (a bound or stars give the largest SE the print allows). The working model is the correlated-and-hierarchical
 effects model (REML) with cluster-robust CR2 standard errors and Satterthwaite df on the study; random effects, fixed
-effect and the unweighted mean on the same rows change only the weights. Checks: PET-PEESE, one estimate per study,
-rho 0.3/0.9, the reported variances only, and each study left out (Cook's distance). The analysis page renders it
+effect and the unweighted mean on the same rows change only the weights. Checks: the reported variances only, the
+record's own reference means only, one estimate per study (every study kept), PET-PEESE on the reported variances,
+rho 0.3/0.9, and each study left out (Cook's distance); a Bayesian check on one estimate per study. The analysis page renders it
 (`js/charts/pooled.js`): an estimator switch, a figure of the pooled changes with their checks, the table, a forest plot of every pooled estimate and the leave-one-out
 table per kind of measure, not filtered by the bars. `--selftest` checks the interval coverage on simulated data.
 
@@ -110,7 +140,8 @@ It writes the assisted import files (`labeling/metalens/import_pilot/`), imports
 local dataset "dashboard pilot", creates a release, downloads it into `data/`, writes
 `data/config.json`, `metalens.json` (the manifest Metalens reads to list an external dashboard)
 and the sidecar `data/<release>/studies.json` (the paper-level fields a release does not carry).
-Then, for the new release: `python3 -m scripts.analysis.meta`, `python3 -m scripts.extraction.subgroups`,
+Then, for the new release: the sidecars (`python3 -m scripts.dashboard.task_types`, `exclusions`, `complexity_data`,
+`ref_means`), `python3 -m scripts.dashboard.estimates`, `python3 -m scripts.analysis.meta`, `python3 -m scripts.extraction.subgroups`,
 `python3 -m scripts.dashboard.taxonomy_page` and `python3 -m scripts.dashboard.paper_pages`; then the section
 overviews, `python3 -m scripts.analysis.section_summary --dump --write --bundle` (the previous release's overview is
 picked up as the version to diff against). Copy `pairwise.json`
