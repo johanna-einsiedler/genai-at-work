@@ -39,8 +39,6 @@ export function studyUnits(rs, keyOf = (d) => `${d.study}|${d.taskLabel || "othe
   });
 }
 
-const toNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : (typeof v === "string" && v.trim() !== "" && Number.isFinite(+v) ? +v : null));
-
 // the four directions, drawn outward from zero; `one` the colour without a split, `a`/`b` the dark and light shade of the two groups of a split
 export const DIR = {
   improved: { label: "Better (p < 0.05)", short: "better", one: "var(--c1d)", a: "var(--c1d)", b: "var(--blue)" },
@@ -96,39 +94,10 @@ export function drawDiverging(body, sectors, o) {
     .attr("x", (g) => x(g.c / 2 + g.b) + 4).attr("y", (g) => top + g.i * rowH + rowH / 2 + 4).text((g) => g.b);
 }
 
+// the direction of an estimate (scripts/dashboard/estimates.py): improved or worse when the paper's test rejects at 5%, null when
+// it does not, notest when the row carries no test; null (no value) when the row has no effect to sign
 export function classifyDirection(d) {
-  if (d._dir !== undefined) return d._dir;                       // a study × task-type unit of the "count studies once" view
-  const r = d.row;
-  if (/sign unverified/i.test(String(r.get("result_notes") || ""))) return null;
-  const sign = d.direction === "down" ? -1 : 1;
-  const ev = toNum(r.get("effect_value")), mean = toNum(r.get("mean")), refMean = d.ref ? toNum(d.ref.get("mean")) : null;
-  const zero = d.effType === "ratio" ? 1 : 0;
-  let raw = null;
-  if (ev != null) raw = ev - zero;
-  else if (mean != null && refMean != null) raw = mean - refMean;
-  if (raw == null) return null;
-  const better = raw * sign;
-
-  let sig = null;
-  const pv = toNum(r.get("p_value"));
-  const pr = String(r.get("p_reported") || "").trim();
-  const lo = toNum(r.get("ci_low")), hi = toNum(r.get("ci_high")), se = toNum(r.get("se"));
-  if (pv != null) {
-    sig = pv < 0.05;
-  } else if (pr) {
-    if (/n\.?\s*s\.?|not\s+sig|>\s*0?\.05|>\s*0?\.[1-9]/i.test(pr)) sig = false;
-    else if (/<\s*0?\.0[0-5]|<\s*\.0[0-5]|\*{2,3}/.test(pr)) sig = true;
-    else {
-      const m = pr.match(/([0-9]*\.[0-9]+)/);
-      if (m) sig = parseFloat(m[1]) < 0.05;
-    }
-  }
-  if (sig === null && lo != null && hi != null) sig = (lo > zero || hi < zero);
-  if (sig === null && ev != null && se != null && se > 0) sig = Math.abs((ev - zero) / se) >= 1.96;
-
-  if (better === 0 || sig === false) return "null";
-  if (sig === true) return better > 0 ? "improved" : "worse";
-  return "notest";
+  return d._dir !== undefined ? d._dir : d.dir;                  // _dir: a study × task-type unit of the "count studies once" view
 }
 
 const TIERS = [

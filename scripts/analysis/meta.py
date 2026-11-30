@@ -52,215 +52,49 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.analysis"
 
-from ..dashboard.check import FULL, NOT_RATIO, ai_alone_keys, code, is_ai_vs_no_ai, no_ai_arms, num, role_of, table  # noqa: E402
-from ..extraction.pass_checks import STAR_DEFAULT, STAT_RE, parse_p  # noqa: E402
-from ..extraction.merge import norm_s  # noqa: E402
+from ..dashboard import estimates as E  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dashboard" / "data"
-SPLIT = ROOT / "labeling" / "split"
 Z = 1.959964
 PERFORMANCE = ("productivity_time", "productivity_quality")      # the outcomes whose measure kinds are pooled
 KIND_LABEL = {"duration": "Time taken", "output_count": "Output count", "throughput": "Throughput (output per unit of time)",
               "completion_share": "Share of tasks completed", "pass_rate": "Pass rate or accuracy", "error_count": "Errors",
               "rating": "Quality rating", "lines_of_code": "Lines of code"}
-NOT_UNITS = re.compile(r"\b(sds?|standard deviations?|sd units?|logs?|log points?)\b", re.I)   # a coefficient in these units is no difference in the outcome's units
 REPORTED = ("standard error", "confidence interval", "arms' SD and n")     # variances the paper reports directly
 
 
 # ------------------------------------------------------------------ the rows: log response ratios with a variance
-def headline_sidecar(folder):
-    """{title: (headline estimate ids, excluded component ids)} from the release's headlines.json (scripts/extraction/headlines.py)."""
-    f = Path(folder) / "headlines.json"
-    if not f.exists():
-        return {}
-    heads = json.loads(f.read_text(encoding="utf-8")).get("papers", {})
-    studies = json.loads((Path(folder) / "studies.json").read_text(encoding="utf-8")).get("studies", {}) if (Path(folder) / "studies.json").exists() else {}
-    return {studies[rid]["title"]: (set(h.get("headlines") or []), set(h.get("excluded") or [])) for rid, h in heads.items() if rid in studies}
-
-
-def ref_means_sidecar(folder):
-    """{(title, task, reference arm, measure, subgroup, horizon): {mean, sd, n}} from labeling/ref_means/<rid>.json (scripts/extraction/ref_means.py):
-    the reference arm's mean the targeted pass found, with its quote on the page; nothing else."""
-    sf = Path(folder) / "studies.json"
-    studies = json.loads(sf.read_text(encoding="utf-8")).get("studies", {}) if sf.exists() else {}
-    out = {}
-    d = ROOT / "labeling" / "ref_means"
-    for f in (sorted(d.glob("*.json")) if d.exists() else []):
-        o = json.loads(f.read_text(encoding="utf-8")); title = (studies.get(o.get("record")) or {}).get("title")
-        if not title:
-            continue
-        for x in o.get("outcomes") or []:
-            if x.get("mean") is None or not x.get("found"):
-                continue
-            out[(title, str(x.get("task_id") or ""), str(x.get("ref_arm") or ""), norm_s(str(x.get("measure") or "")), norm_s(str(x.get("subgroup") or "full sample")), norm_s(str(x.get("horizon") or "")))] = {"mean": float(x["mean"]), "sd": x.get("sd"), "n": x.get("n")}
-    return out
-
-
-def printed_tests(folder):
-    """{(record title, estimate id): the t or z statistic pass 3 transcribed} from labeling/split/<rid>/estimates.json
-    (the record rows do not carry it)."""
-    sf = Path(folder) / "studies.json"
-    studies = json.loads(sf.read_text(encoding="utf-8")).get("studies", {}) if sf.exists() else {}
-    out = {}
-    for rid, st in studies.items():
-        f = SPLIT / rid / "estimates.json"
-        if not f.exists():
-            continue
-        for e in json.loads(f.read_text(encoding="utf-8")).get("estimates") or []:
-            m = STAT_RE.match(str(e.get("statistic") or "").replace("−", "-").replace("–", "-"))
-            if m and (m.group(1) or "t").lower()[0] in "tz":     # t or z (a bare number is pass 3's t); F and chi² are not one contrast
-                try:
-                    out[(st.get("title"), str(e.get("estimate_id")))] = abs(float(m.group(2).replace("−", "-")))
-                except ValueError:
-                    pass
-    return out
-
-
-def p_of(p_value, p_reported):
-    """(p, exact) from the row: the exact p-value, else the bound or the stars as printed (stars at the usual,
-    loosest convention); None when nothing usable is printed. A p printed as 0 (0.000) is a bound at 0.0005."""
-    if isinstance(p_value, (int, float)) and not isinstance(p_value, bool):
-        return ((0.0005, False) if p_value <= 0 else (float(p_value), True)) if p_value < 1 else None
-    s = str(p_reported or "").replace("∗", "*").replace("p<", "<").strip()
-    if not s:
-        return None
-    if s in ("†", "+"):
-        return (0.10, False)
-    stars = re.search(r"(\*{1,3})\s*$", s)
-    got = parse_p(re.sub(r"\*+\s*$", "", s).strip() or stars.group(1)) if stars and len(s) > len(stars.group(1)) else parse_p(s)
-    if got is None and stars:
-        got = ("stars", len(stars.group(1)))
-    if not got:
-        return None
-    kind, v = got
-    if kind == "stars":
-        return (STAR_DEFAULT.get(v), False)
-    if kind == "lt" and v and 0 < v < 1:
-        return (v, False)
-    if kind == "eq" and v is not None:
-        return ((0.0005, False) if v <= 0 else (v, True)) if v < 1 else None
-    return None
-
-
 def rows_of(folder):
-    _, results = table(folder, "results")
-    alone = ai_alone_keys(folder)                               # no person did the work on one side: outside the analysis (the user, 20 Nov 2026)
-    results = [r for r in results if (r["rec"], r["get"]("arm")) not in alone and (r["rec"], r["get"]("vs_arm")) not in alone]
-    no_ai = no_ai_arms(folder)                                  # AI against no AI only (the user, 25 Nov 2026); reference rows stay
-    results = [r for r in results if role_of(r) == "reference" or is_ai_vs_no_ai(r, no_ai)]
-    sidecar = headline_sidecar(folder)
-    tests = printed_tests(folder)
-    key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")
-    refs = {key(r, r["get"]("arm")): r for r in results if role_of(r) == "reference"}
-    # the reference means the targeted pass found where the record has none (scripts/extraction/ref_means.py, 29 Nov 2026):
-    # keyed by title, task, reference arm, measure, subgroup and horizon; a found mean with its quote on the page only
-    rm_side = ref_means_sidecar(folder)
+    """The rows the pooled models can use, from scripts/dashboard/estimates.py (the one place a log ratio and its variance are
+    computed): people with the AI against people without it, on the ratio scale, in a work task of a paper the analysis keeps.
+    A row whose sign is unverified or that is a component of a composite its unit's headline aggregates is left out."""
     out = []
-    skipped = 0
-    for r in results:
-        role = role_of(r)
-        if role == "reference":
+    left = Counter()
+    for d in E.rows(folder):
+        if d["ai_alone"] or not d["vs"]:
             continue
-        g = r["get"]
-        if "sign unverified" in str(g("result_notes") or ""):     # the sentence contradicts the sign and no means decide: not pooled until verified
-            skipped += 1
+        if d["sign_unverified"]:
+            left["sign unverified"] += 1
             continue
-        hl = sidecar.get(str(g("_title") or ""))
-        if hl and str(g("estimate") or "") in hl[1]:                # a component of a composite the unit's headline aggregates: out of the pooled models
-            skipped_components = globals().setdefault("_skipped_components", [0]); skipped_components[0] += 1
+        if d["component"]:
+            left["components of a composite measure (headlines.json)"] += 1
             continue
-        headline = (str(g("estimate") or "") in hl[0]) if hl else None
-        ref = refs.get(key(r, g("vs_arm")))
-        et, ev = code(g("effect_type")), num(g("effect_value"))
-        mean, sd, n = num(g("mean")), num(g("sd")), num(g("n"))
-        rm = num(ref["get"]("mean")) if ref else None
-        rsd, rn = (num(ref["get"]("sd")), num(ref["get"]("n"))) if ref else (None, None)
-        ref_from = "record" if rm is not None else ""
-        if rm is None and rm_side:
-            f_ = rm_side.get((str(g("_title") or ""), str(g("task_id") or ""), str(g("vs_arm") or ""), norm_s(str(g("measure") or "")), norm_s(str(g("subgroup") or "full sample")), norm_s(str(g("horizon") or ""))))
-            if f_:
-                rm, rsd, rn, ref_from = f_["mean"], f_.get("sd"), f_.get("n"), "targeted pass"
-        se, lo, hi = num(g("se")), num(g("ci_low")), num(g("ci_high"))
-        unit, measure = str(g("measure_unit") or ""), str(g("measure") or "")
-        ratio_scale = rm is not None and rm > 0 and not NOT_RATIO.search(unit) and not NOT_RATIO.search(measure)
-        y = var = None
-        how = var_how = ""
-        b_nat = to_var = None                                      # the effect on its own scale, and its SE -> the variance of y
-        if et == "percent_change" and ev is not None and ev > -100:
-            rr = 1 + ev / 100
-            y, how = math.log(rr), "reported percent change"
-            b_nat, to_var = ev, (lambda s_, rr=rr: (s_ / 100) ** 2 / rr ** 2)
-            if se is not None and se > 0:
-                var, var_how = to_var(se), "standard error"
-            elif lo is not None and hi is not None and lo > -100 and hi > lo:
-                var, var_how = ((math.log(1 + hi / 100) - math.log(1 + lo / 100)) / (2 * Z)) ** 2, "confidence interval"
-        elif et in ("mean_difference", "regression_coefficient", "difference_in_differences") and ev is not None and ratio_scale and 1 + ev / rm > 0 \
-                and not (et != "mean_difference" and NOT_UNITS.search(str(g("effect_units") or ""))):
-            rr = 1 + ev / rm                                        # a coefficient in the outcome's units is a covariate-adjusted mean difference (29 Nov 2026)
-            y, how = math.log(rr), {"mean_difference": "mean difference over the reference mean", "regression_coefficient": "coefficient over the reference mean", "difference_in_differences": "difference-in-differences over the reference mean"}[et] + (" (targeted pass)" if ref_from == "targeted pass" else "")
-            b_nat, to_var = ev, (lambda s_, rr=rr, rm=rm: (s_ / rm) ** 2 / rr ** 2)
-            if se is not None and se > 0:
-                var, var_how = to_var(se), "standard error"
-            elif lo is not None and hi is not None and hi > lo and 1 + lo / rm > 0:
-                var, var_how = ((math.log(1 + hi / rm) - math.log(1 + lo / rm)) / (2 * Z)) ** 2, "confidence interval"
-        elif et == "ratio" and ev is not None and ev > 0:
-            y, how = math.log(ev), "ratio"
-            b_nat, to_var = math.log(ev), (lambda s_: s_ ** 2)      # a ratio's test is on its log
-            if se is not None and se > 0:
-                var, var_how = (se / ev) ** 2, "standard error"
-            elif lo is not None and hi is not None and lo > 0 and hi > lo:
-                var, var_how = ((math.log(hi) - math.log(lo)) / (2 * Z)) ** 2, "confidence interval"
-        elif mean is not None and mean > 0 and ratio_scale and et in ("", "mean_difference"):
-            y, how = math.log(mean / rm), "the two arms' means"
-            b_nat, to_var = mean - rm, (lambda s_, rr=mean / rm, rm=rm: (s_ / rm) ** 2 / rr ** 2)
-            if sd is not None and n and rsd is not None and rn:
-                var, var_how = sd ** 2 / (n * mean ** 2) + rsd ** 2 / (rn * rm ** 2), "arms' SD and n"
-        if y is None:
+        if d.get("y") is None:
             continue
-        if var is None and b_nat:                                  # the test the paper prints (22 Nov 2026)
-            t = tests.get((str(g("_title") or ""), str(g("estimate") or "")))
-            pp = p_of(g("p_value"), g("p_reported"))
-            if t and t >= 0.05:
-                var, var_how = to_var(abs(b_nat) / t), "t or z statistic"
-            elif pp and pp[0] and 0 < pp[0] < 0.999:
-                zq = float(stats.norm.isf(pp[0] / 2))
-                var, var_how = to_var(abs(b_nat) / zq), ("exact p-value" if pp[1] else "p-value bound")
-        dcode = code(g("direction"))
-        s = -1.0 if dcode == "down" else 1.0
-        out.append({"i": r["i"], "study": str(g("_title") or r["rec"]), "label": str(g("_study") or ""), "rec": r["rec"], "task": g("task_id"), "task_label": code(g("task_label")) or "other",
-                    "task_name": str(g("task_name") or ""), "outcome": code(g("finding_type")) or "other", "kind": code(g("measure_kind")),
-                    "direction": "down" if s < 0 else "up", "dir_code": dcode or "", "full": bool(FULL.match(str(g("subgroup") or ""))),
-                    "role": role, "y": s * y, "var": var, "how": how, "var_how": var_how if var is not None else "", "horizon": str(g("horizon") or ""),
-                    "arm": str(g("arm") or ""), "vs_arm": str(g("vs_arm") or ""), "measure": measure, "outcome_id": str(g("outcome") or ""),
-                    "estimate": str(g("estimate") or ""), "headline": headline, "ref_from": ref_from})
-    # the current task labels and the analysis set (29 Nov 2026): task_types.json gives each entry its type and label (a label
-    # for a single task; bundle and general work as their own kinds; entries that are no work task leave the pooling), and
-    # exclusions.json the papers dropped as other reports of an included study or excluded on review
-    ttf, exf, sf = Path(folder) / "task_types.json", Path(folder) / "exclusions.json", Path(folder) / "studies.json"
-    if ttf.exists() and sf.exists():
-        studies = json.loads(sf.read_text(encoding="utf-8")).get("studies", {})
-        rid_of = {v["title"]: rid for rid, v in studies.items()}
-        tt = json.loads(ttf.read_text(encoding="utf-8")); tasks = tt.get("tasks", {}); types = set(tt.get("task_types") or ["single_task", "bundle", "general_work"])
-        ex = json.loads(exf.read_text(encoding="utf-8")) if exf.exists() else {}
-        gone = {v.get("title") for d in ("dropped", "auto") for v in (ex.get(d) or {}).values()}
-        kept = []; left = {"not a work task": 0, "dropped paper": 0}
-        for r in out:
-            if r["study"] in gone:
-                left["dropped paper"] += 1; continue
-            t = tasks.get(f"{rid_of.get(r['study'])}|{r['task']}")
-            if t and t.get("entry_type"):
-                if t["entry_type"] not in types:
-                    left["not a work task"] += 1; continue
-                r["task_label"] = t.get("task_label") or (t["entry_type"] if t["entry_type"] in ("bundle", "general_work") else "other")
-            kept.append(r)
-        if any(left.values()):
-            print(f"{left['not a work task']} rows of entries that are no work task and {left['dropped paper']} rows of dropped papers left out of the pooling (task_types.json, exclusions.json)")
-        out = kept
-    if skipped:
-        print(f"{skipped} rows left out of the pooling: sign unverified")
-    if globals().get("_skipped_components", [0])[0]:
-        print(f"{globals()['_skipped_components'][0]} rows left out of the pooling: components of a composite measure (headlines.json)")
+        if d["dropped"]:
+            left["dropped papers (exclusions.json)"] += 1
+            continue
+        if not d["is_task"]:
+            left["entries that are no work task (task_types.json)"] += 1
+            continue
+        out.append({"i": d["i"], "study": d["title"] or d["rec"], "label": d["label"], "rec": d["rec"], "task": d["task"], "task_label": d["task_label"],
+                    "task_name": d["task_name"], "outcome": d["outcome"], "kind": d["kind"], "direction": "down" if d["dir_code"] == "down" else "up",
+                    "dir_code": d["dir_code"], "full": d["full"], "role": d["role"], "y": d["y"], "var": d["var"], "how": d["how"], "var_how": d["var_how"],
+                    "horizon": d["horizon"], "arm": d["arm"], "vs_arm": d["vs_arm"], "measure": d["measure"], "outcome_id": d["outcome_id"],
+                    "estimate": d["estimate"], "headline": d["headline"], "ref_from": d["ref_from"]})
+    for k, v in left.items():
+        print(f"{v} rows left out of the pooling: {k}")
     return out
 
 
@@ -412,7 +246,7 @@ def headline_per_study(rows):
         if r.get("headline") is True or (r.get("headline") is None and r["role"] == "main" and r["full"]):
             by[r["study"]].append(r)
     out = []
-    nat = lambda s: [int(t) if t.isdigit() else t for t in __import__("re").split(r"(\d+)", str(s))]
+    nat = lambda s: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(s))]
     for study, rs in by.items():
         if any(r.get("headline") is True for r in rs):            # the sidecar's headlines: the first unit by task, arm, outcome
             rs.sort(key=lambda r: (nat(r["task"]), nat(r["arm"]), nat(r["outcome_id"]), nat(r["estimate"])))

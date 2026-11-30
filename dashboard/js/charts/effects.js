@@ -152,7 +152,6 @@ const pretty = (k) => String(k).replace(/_/g, " ").replace(/^\w/, (c) => c.toUpp
 
 let subTab = "skill"; // "skill" | "occupation" | "other"
 
-const toNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : (typeof v === "string" && v.trim() !== "" && Number.isFinite(+v) ? +v : null));
 const LOW_RE = /\b(low|below|novice|junior|never coded|bottom|q1|q25|pgy1)\b|less experienced|after 2016|<=|≤|<\s*10/i;
 const HIGH_RE = /\b(high|above|advanced|senior|competent|top|q4|q75|pgy3)\b|prior 2016|>/i;
 const LOW_FIRST_VS = /\b(low\s*skill|low|below|novice|junior|inexperienced|less experienced|never coded|bottom)\b[^]*?\bvs\.?\b/i;
@@ -166,39 +165,14 @@ function skillSide(label) {
   return null;
 }
 
-// Signed effect in the "better" direction in the paper's native unit (or % when available)
+// the effect in the better direction: in percent where the estimate has one, else in the paper's own unit (estimates.json)
 function signedNative(d) {
-  const r = d.row;
-  if (/sign unverified/i.test(String(r.get("result_notes") || ""))) return null;
+  if (d.signUnverified) return null;
   if (d.pct) return { v: d.pct.v, text: pctText(d.pct.v), isPct: true };
-  const sign = d.direction === "down" ? -1 : 1;
-  const ev = toNum(r.get("effect_value")), mean = toNum(r.get("mean")), refMean = d.ref ? toNum(d.ref.get("mean")) : null;
-  const zero = d.effType === "ratio" ? 1 : 0;
-  let raw = null;
-  if (ev != null) raw = ev - zero;
-  else if (mean != null && refMean != null) raw = mean - refMean;
-  if (raw == null) return null;
-  const v = raw * sign;
+  if (d.native == null) return null;
+  const v = d.native;
   const txt = d.effReported ? `${d.effReported}${d.effUnits ? " " + d.effUnits : ""}` : `${v > 0 ? "+" : ""}${Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2)}`;
   return { v, text: txt, isPct: false };
-}
-
-function sigOfRow(d) {
-  const r = d.row;
-  const zero = d.effType === "ratio" ? 1 : 0;
-  const pv = toNum(r.get("p_value"));
-  const pr = String(r.get("p_reported") || "").trim();
-  const lo = toNum(r.get("ci_low")), hi = toNum(r.get("ci_high")), se = toNum(r.get("se")), ev = toNum(r.get("effect_value"));
-  if (pv != null) return pv < 0.05;
-  if (pr) {
-    if (/n\.?\s*s\.?|not\s+sig|>\s*0?\.05|>\s*0?\.[1-9]/i.test(pr)) return false;
-    if (/<\s*0?\.0[0-5]|<\s*\.0[0-5]|\*{2,3}|∗{2,3}/.test(pr)) return true;
-    const m = pr.match(/([0-9]*\.[0-9]+)/);
-    if (m) return parseFloat(m[1]) < 0.05;
-  }
-  if (lo != null && hi != null) return (lo > zero || hi < zero);
-  if (ev != null && se != null && se > 0) return Math.abs((ev - zero) / se) >= 1.96;
-  return null;
 }
 
 export function drawSubgroups(root, model, opts) {
@@ -256,7 +230,7 @@ export function drawSubgroups(root, model, opts) {
     const lowFirst = LOW_FIRST_VS.test(d.subgroup);
     // Standard convention in regressions is AI × HigherSkill or High vs Low -> multiply by -1 so positive = equalizing
     const oriented = lowFirst ? eff.v : -eff.v;
-    const sig = sigOfRow(d);
+    const sig = d.sig;
     const dir = (oriented === 0 || sig === false) ? "null" : (oriented > 0 ? "equalizing" : "experts");
     unified.push({
       source: "interaction", study: d.study, measure: d.measure, taskName: d.taskName,

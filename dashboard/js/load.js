@@ -1,9 +1,7 @@
 // load.js — the release, its tables, the sidecar and the derived model, for every page of the site.
 import { loadRelease } from "../lib/metalens-dash.js";
-import { buildModel, counts, labelFor, code } from "./derive.js";
+import { buildModel, labelFor, code } from "./derive.js";
 import { acronyms } from "./charts/shared.js";
-
-const FULL = /^(|full sample|all|overall|pooled|whole sample|entire sample|all participants|total)$/i;
 
 export async function loadAll() {
   const DATA = new URL("../data/", import.meta.url);              // the same folder from index.html, papers.html and papers/<rid>.html
@@ -30,14 +28,16 @@ export async function loadAll() {
   try { const r = await fetch(new URL(`${cfg.release}/complexity.json`, DATA), { cache: "no-cache" }); if (r.ok) complexity = await r.json(); } catch (e) { /* optional sidecar */ }
   let exclusions = null;                                           // scripts/dashboard/exclusions.py: papers the analysis leaves out, trials reported twice
   try { const r = await fetch(new URL(`${cfg.release}/exclusions.json`, DATA), { cache: "no-cache" }); if (r.ok) exclusions = await r.json(); } catch (e) { /* optional sidecar */ }
-  let refMeans = null;
-  try { const r = await fetch(new URL(`${cfg.release}/ref_means.json`, DATA), { cache: "no-cache" }); if (r.ok) refMeans = await r.json(); } catch (e) { /* optional sidecar */ }
+  // scripts/dashboard/estimates.py: every number derived from an estimate (role, percent change, direction, test); required
+  const er = await fetch(new URL(`${cfg.release}/estimates.json`, DATA), { cache: "no-cache" });
+  if (!er.ok) throw new Error(`${cfg.release}/estimates.json is missing: run python3 -m scripts.dashboard.estimates --release dashboard/data/${cfg.release}`);
+  const estimates = await er.json();
   // the papers the analysis leaves out (other reports of an included study, papers excluded on review) go before the model is built
   const dropped = { ...((exclusions && exclusions.dropped) || {}), ...((exclusions && exclusions.auto) || {}) };   // confirmed, and the automatic filter's
   const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));
   if (droppedTitles.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => !droppedTitles.has(r.get("_title")));
   if (studies) studies.same_trial = (exclusions && exclusions.same_trial) || {};
-  const model = buildModel(release, tables, studies, { refMeans });
+  const model = buildModel(release, tables, studies, { estimates });
   model.dropped = dropped;
   applyTaskTypes(model, tables, taskTypes);
   // the entries that are no work task (surveys and tests, the AI's own output, programme or market results, steps of another
@@ -56,7 +56,7 @@ export async function loadAll() {
   }
   const tDesc = (descriptions && descriptions.tasks) || {}, oDesc = (descriptions && descriptions.outcomes) || {};
   for (const d of model.rows) {
-    d.subgroupRow = !FULL.test(d.subgroup.trim());
+    d.subgroupRow = !d.full;
     const tKey = `${String(d.title || "").trim().toLowerCase()}|${d.task || ""}`;
     const td = tDesc[tKey];
     if (td) { d.taskDesc = td.desc || ""; d.taskSample = td.sample || ""; }
@@ -88,7 +88,7 @@ export async function loadAll() {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, subgroups, model, counts: counts(model), labelOf, pretty, taskTypes, complexity, exclusions };
+  return { cfg, release, meta, tables, studies, subgroups, model, labelOf, pretty, taskTypes, complexity, exclusions };
 }
 
 export function statusLine(ctx) {
