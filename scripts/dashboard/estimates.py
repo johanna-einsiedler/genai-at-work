@@ -56,6 +56,10 @@ NOT_RATIO = re.compile(r"scale|likert|coefficient|standardi[sz]ed|\bsds?\b|index
 LOG_UNITS = re.compile(r"\blogs?\b|\bln\b", A)
 SD_UNITS = re.compile(r"\b(sds?|standard deviations?|sd units?)\b", A)
 ODDS = re.compile(r"\bodds\b|\blogit\b|\bhazard\b", A)
+# an effect type that is a ratio has its null at one (an odds ratio and a rate ratio alike); a ratio of means or of rates is a
+# response ratio, whatever the paper calls it
+RATIO_TYPE = re.compile(r"\bratio\b|\brelative risk\b", A)
+RESPONSE_RATIO = re.compile(r"^(ratio|(incidence )?rate ratio|risk ratio|relative risk|ratio of means)$", A)
 DIFFERENCE = {"mean_difference": "mean difference", "regression_coefficient": "coefficient", "difference_in_differences": "difference-in-differences"}
 PEOPLE = {"students", "crowdworkers_online_panel", "general_population", "professionals_in_domain", "professionals_out_of_domain", "recipients"}
 NO_AI = {"no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"}
@@ -181,7 +185,7 @@ def task_types(folder):
 
 
 # ------------------------------------------------------------------ the test a row reports
-def significant(g, zero):
+def significant(g, zero, ev, lo, hi, se):
     """True when the paper's test rejects at 5%, False when it does not, None when the row carries no test. In order: the
     p-value; the p as printed (a bound, stars, n.s.); the confidence interval against the null; |effect / SE| >= 1.96."""
     pv = num(g("p_value"))
@@ -198,7 +202,6 @@ def significant(g, zero):
             m = re.search(r"([0-9]*\.[0-9]+)", pr)
             if m:
                 sig = float(m.group(1)) < 0.05
-    ev, lo, hi, se = num(g("effect_value")), num(g("ci_low")), num(g("ci_high")), num(g("se"))
     if sig is None and lo is not None and hi is not None:
         sig = lo > zero or hi < zero
     if sig is None and ev is not None and se is not None and se > 0:
@@ -277,15 +280,23 @@ def derive(g, ref, side, test):
     ratio_scale = rm is not None and rm > 0 and countable and not LOG_UNITS.search(unit) and not LOG_UNITS.search(measure)
     sign_ok = not re.search(r"sign unverified", str(g("result_notes") or ""), re.I)
     scale = difference_scale(eff_units, unit) if et in DIFFERENCE else None
-    is_odds = et == "ratio" and bool(ODDS.search(eff_units) or ODDS.search(unit))
-    zero = 1.0 if et == "ratio" else 0.0
+    is_ratio = bool(RATIO_TYPE.search(et))
+    if is_ratio and ev is not None and ev < 0 and re.search(r"sign reversed", str(g("result_notes") or ""), re.I):
+        # the paper reports the effect of losing the AI, and the record turned the printed ratio round by negating it (records
+        # built before 30 Nov 2026; scripts/extraction/split.py now takes the reciprocal): the effect of having the AI is the
+        # reciprocal of the printed ratio, its interval likewise, its standard error by the delta method
+        printed = -ev
+        ev, se = 1 / printed, (se / printed ** 2 if se is not None else None)
+        lo, hi = (1 / -lo if lo is not None and lo < 0 else None), (1 / -hi if hi is not None and hi < 0 else None)
+    response_ratio = bool(RESPONSE_RATIO.match(et)) and not (ODDS.search(eff_units) or ODDS.search(unit))
+    zero = 1.0 if is_ratio else 0.0
     out = {"ref_from": ref_from, "ref_mean": rm}
 
     # the reported effect in the paper's units, in the better direction, and what the paper's test says about it
     raw = (ev - zero) if ev is not None else (mean - rm) if mean is not None and rm is not None else None
     if sign_ok and raw is not None:
         better = raw * sign
-        sig = significant(g, zero)
+        sig = significant(g, zero, ev, lo, hi, se)
         out["native"], out["sig"] = better, sig
         out["dir"] = "null" if better == 0 or sig is False else ("improved" if better > 0 else "worse") if sig is True else "notest"
 
@@ -309,7 +320,7 @@ def derive(g, ref, side, test):
         via, how, rr = ("difference" if et == "mean_difference" else "coefficient" if et == "regression_coefficient" else "did"), f"{DIFFERENCE[et]} ÷ the reference arm's mean{passed}", 1 + ev / rm
         pct = (ev * f, at(lambda x: x * f, lo), at(lambda x: x * f, hi))
         b, var_of, ref_cols = ev, (lambda s_: (s_ / rm) ** 2 / rr ** 2), ([] if ref_from == "pass" else ["mean"])
-    elif et == "ratio" and ev is not None and sign_ok and not is_odds and ev >= 0:
+    elif response_ratio and ev is not None and sign_ok and ev >= 0:
         via, how, rr = "ratio", "ratio − 1", ev
         pct = tuple(at(lambda x: (x - 1) * 100, x) for x in (ev, lo, hi))
         b, var_of = (math.log(ev) if ev > 0 else None), (lambda s_: s_ ** 2)        # a ratio's test is on its log

@@ -855,10 +855,19 @@ def assemble(es, em, de, ex=None):
             ev, lo, hi = est.get("effect_value"), est.get("ci_low"), est.get("ci_high")
             notes = f"{role}: {est.get('specification') or ''}".strip() + (f" — {est['why_role']}" if role == "main" and est.get("why_role") else "")
             reversed_sign = ref_type.get(e.get("vs_arm_id")) == "no_ai_after" and est.get("sign_as_printed") == "effect_of_removal"
+            se = est.get("se")
             if reversed_sign:                                   # the paper reports the effect of losing the AI: the row carries the effect of having it
-                ev = -ev if ev is not None else None
-                lo, hi = (-hi if hi is not None else None), (-lo if lo is not None else None)
-                notes += " — sign reversed: the paper reports the effect of removal"
+                is_ratio = bool(re.search(r"\bratio\b|\brelative risk\b", f"{est.get('effect_type') or ''} {est.get('effect_type_proposed') or ''}", re.I))
+                if is_ratio and isinstance(ev, (int, float)) and ev > 0:     # a ratio is turned round by its reciprocal, not its negative (30 Nov 2026)
+                    printed = ev
+                    ev = 1 / printed
+                    lo, hi = (1 / hi if isinstance(hi, (int, float)) and hi > 0 else None), (1 / lo if isinstance(lo, (int, float)) and lo > 0 else None)
+                    se = se / printed ** 2 if isinstance(se, (int, float)) else se
+                    notes += " — sign reversed: the paper reports the effect of removal (a ratio: its reciprocal)"
+                else:
+                    ev = -ev if ev is not None else None
+                    lo, hi = (-hi if hi is not None else None), (-lo if lo is not None else None)
+                    notes += " — sign reversed: the paper reports the effect of removal"
             corrected = False
             if not reversed_sign and est.get("effect_type") == "percent_change" and ev is not None \
                     and isinstance(est.get("mean_treat"), (int, float)) and isinstance(est.get("mean_ref"), (int, float)) and est["mean_ref"] != 0:
@@ -875,7 +884,7 @@ def assemble(es, em, de, ex=None):
                         "estimand_type": etype, "n": est.get("n_treat"), "n_obs": est.get("n_obs"), "mean": est.get("mean_treat"),
                         "sd": est.get("sd_treat"), "effect_reported": est.get("effect_reported"), "effect_value": ev,
                         "effect_type": cell("result", "effect_type", est.get("effect_type"), proposed=est.get("effect_type_proposed")), "effect_units": est.get("effect_units"),
-                        "se": est.get("se"), "ci_low": lo, "ci_high": hi, "p_value": p_value,
+                        "se": se, "ci_low": lo, "ci_high": hi, "p_value": p_value,
                         "p_reported": p_reported, "is_main": role == "main", "estimated": estimated,
                         "_cell_as_printed": est.get("cell_as_printed"), "_se_cell_as_printed": est.get("se_cell_as_printed"),
                         "result_notes": notes,
