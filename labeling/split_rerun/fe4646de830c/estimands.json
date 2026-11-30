@@ -1,0 +1,350 @@
+{
+ "tasks": [
+  {
+   "quote": "the organization encouraged employees to produce innovation across multiple domains, including R&D, business models, strategy formulation, customer relations, and internal process improvement.",
+   "page": 18,
+   "task_id": "T1",
+   "name": "Innovation implementation and communication",
+   "description": "Employees engaged in their regular work of proposing and implementing innovations across multiple domains (e.g., R&D, business models, process improvement), and communicating with colleagues to mobilize support.",
+   "sample": "287 eligible knowledge workers at a US-based IT service company",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the first survey wave, administered immediately prior to the start of the pilot, we distributed questionnaires to all 287 eligible employees",
+   "page": 17,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group (pre-treatment)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Regular communication and innovation work before the pilot study started.",
+   "sample": "Knowledge workers randomly assigned to the control group",
+   "n": 127,
+   "n_quote": "obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "survey data were collected immediately before the pilot began and again after its conclusion, with a five-month interval between waves",
+   "page": 16,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group (pre-treatment)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Regular communication and innovation work before the pilot study started.",
+   "sample": "Knowledge workers randomly assigned to the treatment group",
+   "n": 135,
+   "n_quote": "obtained responses from 135 treatment-group members",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
+   "page": 16,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to ChatGPT Enterprise (control group).",
+   "sample": "Knowledge workers randomly assigned to the control group",
+   "n": 127,
+   "n_quote": "127 control-group members (of 136). The final sample therefore consists of 262 individuals",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "the company explicitly instructed treatment group employees to use ChatGPT Enterprise to support and improve their communication across multiple contexts",
+   "page": 16,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT Enterprise, with explicit instructions to use it to support and improve communication across multiple contexts.",
+   "sample": "Knowledge workers randomly assigned to the treatment group",
+   "n": 135,
+   "n_quote": "obtained responses from 135 treatment-group members",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our dependent variable is the mean of each employee’s idea implementation performance scores across all innovations in which they participated during the treatment period.",
+   "page": 22,
+   "outcome_id": "O_IdeaImpl",
+   "measure": "Idea Implementation Performance",
+   "unit": "10-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated annually by a review committee based on direct observations and documentation by project leaders/team members, assessing mobilization of support, resolving bottlenecks, and coordinating effort.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "calculated AFC for each focal employee as the average of the attention ratings they received from their communication partners.",
+   "page": 23,
+   "outcome_id": "O_AFC",
+   "measure": "Attention from Colleagues (AFC)",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Survey-based average of attention ratings received from communication partners (noticing, encoding, interpreting, focusing).",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "attention received",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We then computed POR as the average of these ratings across all communication partners.",
+   "page": 35,
+   "outcome_id": "O_POR",
+   "measure": "Perception of Relevance (POR)",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Survey-based average of perceived relevance ratings assigned to the focal employee’s information by their communication partners.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "perceived relevance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The company’s performance evaluation system included an independent measure of idea performance, defined as the extent to which employees propose feasible solutions",
+   "page": 37,
+   "outcome_id": "O_IdeaPerf",
+   "measure": "Idea Performance",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Independent performance evaluation score assessing the extent to which employees propose feasible solutions to innovation-related problems.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; p-value = 0.043; CI95[0.028, 1.654]).",
+   "page": 27,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_IdeaImpl",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 1"
+   ],
+   "statement": "In T1, T versus C on O_IdeaImpl, for full sample, at during the treatment period.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0",
+   "page": 36,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AFC",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 1",
+    "Table 7"
+   ],
+   "statement": "In T1, T versus C on O_AFC, for full sample, at during the treatment period.",
+   "model_quote": "In Model 5, however, the coefficient for Treatment Group is positive and highly significant (b = 0.092; SE = 0.021; p < 0.001; 95% CI[0.051, 0.133]).",
+   "check": "snapped"
+  },
+  {
+   "quote": "To test H3, we have included the interaction term, Treatment Group × Network Constraint, in Model 6 of Table 5.",
+   "page": 30,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_IdeaImpl",
+   "subgroup": "lower vs higher network constraint",
+   "horizon": "during the treatment period",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In T1, T versus C on O_IdeaImpl, for lower vs higher network constraint, at during the treatment period.",
+   "check": "other_page"
+  },
+  {
+   "quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
+   "page": 29,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AFC",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, C versus C_pre on O_AFC, for full sample, at during the treatment period.",
+   "check": "other_page"
+  },
+  {
+   "quote": "the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "page": 29,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AFC",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T versus T_pre on O_AFC, for full sample, at during the treatment period.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As reported in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant",
+   "page": 35,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_POR",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T versus C on O_POR, for full sample, at during the treatment period.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As shown in Models 2 and 3 of Table 7, where the dependent variables are changes in POR and AFC, respectively, the coefficient on this variable is positive",
+   "page": 36,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_POR",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T versus C on O_POR, for full sample, at during the treatment period.",
+   "check": "other_page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention",
+   "page": 36,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AFC",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T versus C on O_AFC, for full sample, at during the treatment period.",
+   "check": "other_page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.",
+   "page": 38,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_IdeaPerf",
+   "subgroup": "full sample",
+   "horizon": "during the treatment period",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T versus C on O_IdeaPerf, for full sample, at during the treatment period.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Lower scores indicate brokers (i.e., individuals spanning disconnected clusters), whereas higher scores indicate non-brokers embedded in closed networks.",
+   "page": 25,
+   "label": "lower vs higher network constraint",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Employees occupying brokerage positions (lower constraint) versus those embedded in closed networks (higher constraint), measured using Burt’s network constraint.",
+   "ordered_by": "network constraint",
+   "position": "low",
+   "check": "other_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "The second survey wave was administered five months after the treatment group began using ChatGPT Enterprise.",
+   "page": 17,
+   "label": "during the treatment period",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "five months after the treatment group began using ChatGPT Enterprise (or the corresponding five-month pre-treatment period for baselines).",
+   "check": "other_page"
+  }
+ ]
+}

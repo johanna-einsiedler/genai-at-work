@@ -1,0 +1,184 @@
+{
+ "tasks": [
+  {
+   "quote": "In the space below, please compose a formal email application for the committee.",
+   "page": 15,
+   "task_id": "T1",
+   "name": "Reading and writing task",
+   "description": "Participants read a fictional university announcement about generative AI and answered four questions, including drafting a 500-word email application.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  },
+  {
+   "quote": "What is the maximum number of kiwis and apples that can be purchased together if more than one of each is purchased?",
+   "page": 15,
+   "task_id": "T2",
+   "name": "Mathematical problem-solving task",
+   "description": "Participants solved a set of mathematical problems, including combinations, interest calculations, and interpreting data tables.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  },
+  {
+   "quote": "For the C-task, we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts, to ensure that participants without programming language experience could write their responses.",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Computational thinking task",
+   "description": "Participants completed natural language algorithms, pseudo codes, and logic flowcharts without needing to write in an actual programming language.",
+   "sample": "Korean-speaking university students",
+   "check": "near_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Allowed to use the Internet (except ChatGPT) and instructed to practice Google advanced search.",
+   "sample": "Korean-speaking university students",
+   "n": 168,
+   "n_quote": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Instructed to actively use ChatGPT and introduced to it by copying and pasting prepared prompts.",
+   "sample": "Korean-speaking university students",
+   "n": 181,
+   "n_quote": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "Reading and writing task score",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Evaluated by hired experts based on participants' answers to the test questions.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 shows the average scores of three tasks in each control and treatment group.",
+   "page": 7,
+   "outcome_id": "O2",
+   "measure": "Mathematical problem-solving task score",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Scores derived from participants' answers to the mathematical problems.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To measure the participant’s competency, we consciously created test questions using existing competency assessment tools for college students and adults.",
+   "page": 6,
+   "outcome_id": "O3",
+   "measure": "Computational thinking task score",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Scores derived from participants' responses to computational thinking questions using existing competency assessment tools.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In the W-task, the null hypothesis that the average score of the treatment group is the same as the control group cannot be rejected (t-test, p-value=0.138)",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure 3"
+   ],
+   "statement": "In the reading and writing task, the Treatment arm versus the Control arm on the reading and writing task score.",
+   "check": "page"
+  },
+  {
+   "quote": "For the M-task, the average score of the treatment group is also significantly lower than the control group (p-value=0.002).",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure 3"
+   ],
+   "statement": "In the mathematical problem-solving task, the Treatment arm versus the Control arm on the mathematical problem-solving task score.",
+   "check": "page"
+  },
+  {
+   "quote": "Regarding the C-task, no significant difference was found between the control and treatment groups.",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure 3"
+   ],
+   "statement": "In the computational thinking task, the Treatment arm versus the Control arm on the computational thinking task score.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

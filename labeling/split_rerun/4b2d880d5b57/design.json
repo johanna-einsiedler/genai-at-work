@@ -1,0 +1,448 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "mean time in the EHR per appointment, mean time in notes per appointment",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "retrospective cohort study using 2 complementary approaches: a pre-post analysis of both AI scribe users and nonusers... and a propensity score analysis",
+   "page": 2,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "identification_strategy": {
+   "value": "matching",
+   "quote": "we applied the overlap weighting method to balance baseline characteristics",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "a propensity score analysis comparing users and nonusers of the AI scribe",
+   "page": 2,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "clinicians who used an AI scribe had reductions in time spent in the EHR system",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "Electronic health record use data were extracted from Epic’s Signal database",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "April 1 to June 30, 2024",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_start_month": 4,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "July 1 to September 30, 2024",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_end_month": 9,
+  "sample_size": {
+   "value": 603,
+   "quote": "A total of 603 clinicians were included in the final study cohort",
+   "page": 4,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Is an ambulatory clinician’s use of an artificial intelligence (AI) scribe associated with improved efficiency in the electronic health record (EHR)",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "reductions in the amount of time clinicians spend documenting and writing notes in the EHR.",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "The study evaluates a voluntary pilot of an AI scribe (Abridge) at University of Chicago Medicine, analyzing outcomes via pre-post and propensity score weighted methods.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clearly described as a retrospective cohort study with propensity overlap weighting."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Ambulatory Clinic Encounters",
+   "task_label": {
+    "value": "writing_editing",
+    "quote": "convert spoken interactions during clinical encounters into structured Subjective, Objective, Assessment, and Plan (SOAP) notes.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "ambulatory attending physicians and advanced practice professionals",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "convert spoken interactions during clinical encounters into structured Subjective, Objective, Assessment, and Plan (SOAP) notes.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "during face-to-face patient encounters",
+    "page": 9,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires a medical degree or advanced practice professional training to understand clinical interactions and write accurate medical SOAP notes.",
+    "quote": "ambulatory attending physicians and advanced practice professionals",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to accurately document the patient encounter in the EHR. The route involves taking a history, conducting an examination, and synthesizing the findings into a SOAP note.",
+    "quote": "convert spoken interactions during clinical encounters into structured Subjective, Objective, Assessment, and Plan (SOAP) notes.",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Encounters are independent units, but accurate note-taking depends directly on the information gathered throughout the live clinical interview.",
+    "quote": "spoken interactions during clinical encounters",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the EHR system (Epic), patient histories, and clinical interaction context.",
+    "quote": "Electronic health record use data were extracted from Epic’s Signal database",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "The AI scribe specifically assists with the documentation portion of the ambulatory clinic encounters.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "covariate-balanced nonusers",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "control clinicians",
+      "quote": "control clinicians",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "control clinicians",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "ambulatory attending physicians and advanced practice professionals",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "University of Chicago Medical Center",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US",
+      "page": 2,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 478,
+      "quote": "478 control clinicians",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Standard EHR use without AI scribe",
+      "quote": "clinicians who did not use the AI scribe.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described concurrent control group of nonusers."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "preperiod",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "3-month pre-pilot baseline period",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "pilot clinicians",
+      "quote": "AI scribe pilot participants",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "AI scribe pilot participants",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "ambulatory attending physicians and advanced practice professionals",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "University of Chicago Medical Center",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US",
+      "page": 2,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 125,
+      "quote": "125 AI scribe pilot participants",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Standard EHR use during the 3-month pre-pilot baseline period.",
+      "quote": "3-month pre-pilot baseline period",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described pre-pilot baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "pilot group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "pilot clinicians",
+      "quote": "AI scribe pilot participants",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "AI scribe pilot participants",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "ambulatory attending physicians and advanced practice professionals",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "University of Chicago Medical Center",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US",
+      "page": 2,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 125,
+      "quote": "125 AI scribe pilot participants",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Clinicians who used the AI scribe developed by Abridge AI Inc.",
+      "quote": "clinicians who did use the AI scribe.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Abridge AI scribe",
+      "quote": "an AI scribe developed by Abridge AI Inc.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "clinicians could review the AI-generated note for editing and transfer into the EHR.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Participation was voluntary.",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "convert spoken interactions during clinical encounters into structured Subjective, Objective, Assessment, and Plan (SOAP) notes.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Participation was voluntary.",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described AI adoption in a clinical setting."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear documentation task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Clinical work flows and EHR interactions described clearly."
+    }
+   }
+  }
+ ]
+}

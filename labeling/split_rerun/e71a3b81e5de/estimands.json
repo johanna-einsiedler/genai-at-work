@@ -1,0 +1,940 @@
+{
+ "tasks": [
+  {
+   "quote": "The system is based on real historical cases and the case studies that residents are expected to learn and master... providing a structured medical record writing interface.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Medical record writing",
+   "description": "Resident physicians wrote inpatient medical records based on real historical cases, evaluated via a standardized scoring system and an LLM-based intelligent tutoring system.",
+   "sample": "Resident physicians",
+   "check": "fragments"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "while the control cohort received standard education alone.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard education alone without the intelligent tutoring system.",
+   "sample": "Resident physicians",
+   "n": 120,
+   "n_quote": "Among them, 120 were in the intelligent tutoring system group and 120 were in the traditional teaching control group.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Before the intervention, the total medical record writing scores for the two groups of residents were (68.4 ± 6.7) points and (67.9 ± 7.1) points",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Intelligent tutoring system group (before intervention)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline state before receiving the 6-month educational intervention with the intelligent tutoring system.",
+   "sample": "Resident physicians",
+   "n": 120,
+   "n_quote": "Among them, 120 were in the intelligent tutoring system group and 120 were in the traditional teaching control group.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The satisfaction survey showed that 92.9% of residents considered the system “helpful” or “very helpful”",
+   "page": 5,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No comparison",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "A dummy reference arm for descriptive survey outcomes with no comparison group.",
+   "sample": "Resident physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The intervention cohort used the LLM medical record writing intelligent tutoring system in addition to standard education",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Intelligent tutoring system group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Used the LLM medical record writing intelligent tutoring system in addition to standard education.",
+   "sample": "Resident physicians",
+   "n": 120,
+   "n_quote": "Among them, 120 were in the intelligent tutoring system group and 120 were in the traditional teaching control group.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The primary outcome was the total medical record writing score.",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "Total medical record writing score",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Routine teaching records and standardized scores based on the evaluation framework.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "between-cohort differences in change scores were reported as mean differences with 95% confidence intervals",
+   "page": 2,
+   "outcome_id": "O2",
+   "measure": "Score improvement",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Calculated as the post-intervention score minus the pre-intervention baseline score.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "After the intervention, the intelligent tutoring system group scored significantly higher on several core dimensions of medical record writing compared with the control group, including completeness of medical history collection",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "Completeness of medical history collection",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Standardized evaluation of the domain-specific documentation score.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Between-group differences in medical record formatting standards, physical examination, and auxiliary examination records were also statistically significant",
+   "page": 3,
+   "outcome_id": "O4",
+   "measure": "Records of physical examination and auxiliary examinations",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Standardized evaluation of the domain-specific documentation score.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The largest gains occurred in documentation domains related to diagnostic analysis, differential diagnosis, and reasonableness of diagnostic and treatment plans.",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Diagnostic analysis and differential diagnosis",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Standardized evaluation of the domain-specific documentation score.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The largest gains occurred in documentation domains related to diagnostic analysis, differential diagnosis, and reasonableness of diagnostic and treatment plans.",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Reasonableness of the treatment plan",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Standardized evaluation of the domain-specific documentation score.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Between-group differences in medical record formatting standards, physical examination, and auxiliary examination records were also statistically significant",
+   "page": 3,
+   "outcome_id": "O7",
+   "measure": "Standardization of medical record format",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Standardized evaluation of the domain-specific documentation score.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "After the intervention, the incidence of missing key historical elements in the intelligent tutoring system group decreased from 32.1% to 10.7%",
+   "page": 4,
+   "outcome_id": "O8",
+   "measure": "Missing key medical history elements",
+   "unit": "share",
+   "direction": "down",
+   "how_measured": "Documentation error audits recording the incidence of the error.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "the incidence of insufficient diagnostic basis decreased from 41.1% to 14.3%",
+   "page": 4,
+   "outcome_id": "O9",
+   "measure": "Insufficient diagnostic evidence",
+   "unit": "share",
+   "direction": "down",
+   "how_measured": "Documentation error audits recording the incidence of the error.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and the incidence of incomplete differential diagnosis decreased from 46.4% to 16.1%",
+   "page": 4,
+   "outcome_id": "O10",
+   "measure": "Incomplete differential diagnosis",
+   "unit": "share",
+   "direction": "down",
+   "how_measured": "Documentation error audits recording the incidence of the error.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The intervention cohort showed significantly reduced medical record writing time (from 48.3 min to 39.7 min, P < 0.01) while documentation quality improved.",
+   "page": 5,
+   "outcome_id": "O11",
+   "measure": "Average time for writing medical records",
+   "unit": "min",
+   "direction": "down",
+   "how_measured": "Writing-time records measuring the average duration to write a complete record.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The satisfaction survey showed that 92.9% of residents considered the system “helpful” or “very helpful”",
+   "page": 5,
+   "outcome_id": "O12",
+   "measure": "Considered the system helpful or very helpful",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Post-intervention resident satisfaction survey.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "90.2% believed the feedback was timely and targeted",
+   "page": 5,
+   "outcome_id": "O13",
+   "measure": "Considered feedback timely and targeted",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Post-intervention resident satisfaction survey.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and 87.5% were willing to continue using the system in future clinical learning",
+   "page": 5,
+   "outcome_id": "O14",
+   "measure": "Willing to continue using the system",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Post-intervention resident satisfaction survey.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Before the intervention, the total medical record writing scores for the two groups of residents were (68.4 ± 6.7) points and (67.9 ± 7.1) points, with no statistically significant difference (P = 0.68).",
+   "page": 2,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Before intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2"
+   ],
+   "statement": "In T1, T versus C on Total medical record writing score, at Before intervention",
+   "check": "page"
+  },
+  {
+   "quote": "After the intervention, total scores also differed significantly between cohorts (P < 0.001) (see Table 2).",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "After intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T versus C on Total medical record writing score, at After intervention",
+   "check": "page"
+  },
+  {
+   "quote": "The between-cohort mean difference in change scores was 9.0 points (95% CI, 7.5–10.5), corresponding to a large standardized effect size (Cohen’s d = 1.56).",
+   "page": 1,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 7"
+   ],
+   "statement": "In T1, T versus C on Score improvement",
+   "check": "table_cells"
+  },
+  {
+   "quote": "completeness of medical history collection [(14.8 ± 1.6) points vs. (12.9 ± 1.8) points, P < 0.001]",
+   "page": 3,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "After intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T versus C on Completeness of medical history collection, at After intervention",
+   "check": "page"
+  },
+  {
+   "quote": "PGY1 residents had the greatest improvement in medical record writing standardization and history taking dimensions",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "PGY1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Completeness of medical history collection, for PGY1",
+   "check": "page"
+  },
+  {
+   "quote": "PGY2 and PGY3 residents showed greater improvement in documented diagnostic analysis and treatment plan rationality",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "PGY2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Completeness of medical history collection, for PGY2",
+   "check": "page"
+  },
+  {
+   "quote": "PGY3(n = 32)",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "PGY3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Completeness of medical history collection, for PGY3",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Between-group differences in medical record formatting standards, physical examination, and auxiliary examination records were also statistically significant",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "After intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T versus C on Records of physical examination and auxiliary examinations, at After intervention",
+   "check": "page"
+  },
+  {
+   "quote": "diagnostic analysis and differential diagnosis [(17.2 ± 1.9) points vs. (14.3 ± 2.1) points, P < 0.001]",
+   "page": 3,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "After intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T versus C on Diagnostic analysis and differential diagnosis, at After intervention",
+   "check": "page"
+  },
+  {
+   "quote": "PGY1 residents had the greatest improvement in medical record writing standardization and history taking dimensions",
+   "page": 4,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "PGY1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY1",
+   "check": "page"
+  },
+  {
+   "quote": "PGY2 and PGY3 residents showed greater improvement in documented diagnostic analysis and treatment plan rationality",
+   "page": 4,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "PGY2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY2",
+   "check": "page"
+  },
+  {
+   "quote": "PGY3(n = 32)",
+   "page": 4,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "PGY3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY3",
+   "check": "table_cells"
+  },
+  {
+   "quote": "with PGY3 residents showing an improvement of (5.6 ± 2.4) points in the diagnostic analysis dimension, which was higher than that of junior residents (P < 0.05)",
+   "page": 4,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "PGY3 vs junior residents",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY3 vs junior residents",
+   "check": "page"
+  },
+  {
+   "quote": "reasonableness of treatment plans [(16.9 ± 1.7) points vs. (14.8 ± 1.9) points, P < 0.001]",
+   "page": 3,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "After intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T versus C on Reasonableness of the treatment plan, at After intervention",
+   "check": "page"
+  },
+  {
+   "quote": "PGY1 residents had the greatest improvement in medical record writing standardization and history taking dimensions",
+   "page": 4,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "PGY1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Reasonableness of the treatment plan, for PGY1",
+   "check": "page"
+  },
+  {
+   "quote": "PGY2 and PGY3 residents showed greater improvement in documented diagnostic analysis and treatment plan rationality",
+   "page": 4,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "PGY2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Reasonableness of the treatment plan, for PGY2",
+   "check": "page"
+  },
+  {
+   "quote": "PGY3(n = 32)",
+   "page": 4,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "PGY3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Reasonableness of the treatment plan, for PGY3",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Between-group differences in medical record formatting standards, physical examination, and auxiliary examination records were also statistically significant",
+   "page": 3,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "After intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T versus C on Standardization of medical record format, at After intervention",
+   "check": "page"
+  },
+  {
+   "quote": "PGY1 residents had the greatest improvement in medical record writing standardization and history taking dimensions",
+   "page": 4,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "PGY1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Standardization of medical record format, for PGY1",
+   "check": "page"
+  },
+  {
+   "quote": "PGY2 and PGY3 residents showed greater improvement in documented diagnostic analysis and treatment plan rationality",
+   "page": 4,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "PGY2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Standardization of medical record format, for PGY2",
+   "check": "page"
+  },
+  {
+   "quote": "PGY3(n = 32)",
+   "page": 4,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "PGY3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T versus C_prior on Standardization of medical record format, for PGY3",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Before the intervention, there was no statistically significant difference in the incidence of common medical record writing errors between the two groups.",
+   "page": 4,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Before intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T versus C on Missing key medical history elements, at Before intervention",
+   "check": "page"
+  },
+  {
+   "quote": "After the intervention, the incidence of missing key historical elements in the intelligent tutoring system group decreased from 32.1% to 10.7%",
+   "page": 4,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T versus C_prior on Missing key medical history elements",
+   "check": "near_page"
+  },
+  {
+   "quote": "Before the intervention, there was no statistically significant difference in the incidence of common medical record writing errors between the two groups.",
+   "page": 4,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Before intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T versus C on Insufficient diagnostic evidence, at Before intervention",
+   "check": "page"
+  },
+  {
+   "quote": "the incidence of insufficient diagnostic basis decreased from 41.1% to 14.3%",
+   "page": 4,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T versus C_prior on Insufficient diagnostic evidence",
+   "check": "page"
+  },
+  {
+   "quote": "Before the intervention, there was no statistically significant difference in the incidence of common medical record writing errors between the two groups.",
+   "page": 4,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Before intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T versus C on Incomplete differential diagnosis, at Before intervention",
+   "check": "page"
+  },
+  {
+   "quote": "and the incidence of incomplete differential diagnosis decreased from 46.4% to 16.1%",
+   "page": 4,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T versus C_prior on Incomplete differential diagnosis",
+   "check": "page"
+  },
+  {
+   "quote": "The intervention cohort showed significantly reduced medical record writing time (from 48.3 min to 39.7 min, P < 0.01) while documentation quality improved.",
+   "page": 5,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T versus C_prior on Average time for writing medical records",
+   "check": "page"
+  },
+  {
+   "quote": "The satisfaction survey showed that 92.9% of residents considered the system “helpful” or “very helpful”",
+   "page": 5,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T versus None_Ref on Considered the system helpful or very helpful",
+   "check": "page"
+  },
+  {
+   "quote": "90.2% believed the feedback was timely and targeted",
+   "page": 5,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T versus None_Ref on Considered feedback timely and targeted",
+   "check": "page"
+  },
+  {
+   "quote": "and 87.5% were willing to continue using the system in future clinical learning",
+   "page": 5,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T versus None_Ref on Willing to continue using the system",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "PGY1 residents had the greatest improvement in medical record writing standardization",
+   "page": 4,
+   "label": "PGY1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Post-graduate year 1 residents",
+   "ordered_by": "Training year",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "PGY2 and PGY3 residents showed greater improvement in documented diagnostic analysis",
+   "page": 4,
+   "label": "PGY2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Post-graduate year 2 residents",
+   "ordered_by": "Training year",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "with PGY3 residents showing an improvement of (5.6 ± 2.4) points",
+   "page": 4,
+   "label": "PGY3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Post-graduate year 3 residents",
+   "ordered_by": "Training year",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "which was higher than that of junior residents (P < 0.05)",
+   "page": 4,
+   "label": "PGY3 vs junior residents",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "PGY3 residents compared to junior residents (PGY1 and PGY2)",
+   "ordered_by": "Training year",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Before the intervention, the total medical record writing scores for the two groups of residents were",
+   "page": 2,
+   "label": "Before intervention",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Prior to the 6-month educational intervention.",
+   "check": "page"
+  },
+  {
+   "quote": "After the 6-month educational intervention, the total score for the intelligent tutoring system cohort increased",
+   "page": 2,
+   "label": "After intervention",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "After the 6-month educational intervention.",
+   "check": "page"
+  }
+ ]
+}

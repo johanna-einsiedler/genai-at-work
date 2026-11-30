@@ -1,0 +1,2160 @@
+{
+ "tasks": [
+  {
+   "quote": "The VQA task consists of 15 questions designed according to previous studies, including disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions",
+   "page": 12,
+   "task_id": "T1",
+   "name": "VQA head-to-head comparison",
+   "description": "Head-to-head comparison of vision question answering (VQA) between EyeFM and ophthalmologists.",
+   "sample": "Two junior ophthalmologists and two senior ophthalmologists",
+   "check": "near_page"
+  },
+  {
+   "quote": "Task 1 is to conduct vision-threatening eye disease screening (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) for each CFP",
+   "page": 12,
+   "task_id": "T2",
+   "name": "Multicountry reader study for vision-threatening eye disease screening",
+   "description": "Ophthalmologists evaluated CFPs to screen for referable diabetic retinopathy, glaucoma suspect, and AMD suspect.",
+   "sample": "32 ophthalmologists from six countries",
+   "check": "page"
+  },
+  {
+   "quote": "task 2 is for detection of DME base on CFP with paired OCT.",
+   "page": 12,
+   "task_id": "T3",
+   "name": "Multicountry reader study for cross-modality detection of DME",
+   "description": "Ophthalmologists detected diabetic macular edema (ciDME) from CFPs, which typically requires OCT.",
+   "sample": "32 ophthalmologists from six countries",
+   "check": "page"
+  },
+  {
+   "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
+   "page": 12,
+   "task_id": "T4",
+   "name": "Reader study for rare disease diagnosis",
+   "description": "Ophthalmologists provided the top two possible diagnoses for rare eye diseases.",
+   "sample": "six ophthalmologists",
+   "check": "page"
+  },
+  {
+   "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers ... to write FFA reports.",
+   "page": 12,
+   "task_id": "T5",
+   "name": "Reader study for image report writing",
+   "description": "Ophthalmologists wrote FFA reports with or without the assistance of EyeFM.",
+   "sample": "12 ophthalmologists",
+   "check": "fragments"
+  },
+  {
+   "quote": "participants at primary care center undergoing CFP examination for vision-threatening eye disease screening by a junior PCP",
+   "page": 6,
+   "task_id": "T6",
+   "name": "Real-world study at primary care center",
+   "description": "A junior primary care provider screened patients for vision-threatening eye diseases using CFPs.",
+   "sample": "One junior primary care provider and patients with known diabetes",
+   "check": "page"
+  },
+  {
+   "quote": "participants at tertiary care center receiving CFP examination by junior ophthalmologists.",
+   "page": 6,
+   "task_id": "T7",
+   "name": "Real-world study at tertiary care center (CFP only)",
+   "description": "Junior ophthalmologists screened patients using only CFPs.",
+   "sample": "three junior ophthalmologists and patients with known diabetes",
+   "check": "page"
+  },
+  {
+   "quote": "participants at tertiary care center undergoing both CFP and OCT examination by junior ophthalmologists.",
+   "page": 6,
+   "task_id": "T8",
+   "name": "Real-world study at tertiary care center (CFP and OCT)",
+   "description": "Junior ophthalmologists screened patients using both CFPs and OCT.",
+   "sample": "three junior ophthalmologists and patients with known diabetes",
+   "check": "page"
+  },
+  {
+   "quote": "conducted a double-masked RCT in the scenario of fundus disease screening among a high-risk population.",
+   "page": 6,
+   "task_id": "T9",
+   "name": "Double-masked RCT for fundus disease screening",
+   "description": "Ophthalmologists performed fundus disease screening and management among a high-risk population in a randomized controlled trial.",
+   "sample": "668 participants and 16 ophthalmologists",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.",
+   "page": 12,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Ophthalmologists alone",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "invited to participate in the head-to-head comparison with EyeFM.",
+   "sample": "Two junior ophthalmologists and two senior ophthalmologists",
+   "n": 4,
+   "n_quote": "Two junior ophthalmologists and two senior ophthalmologists were invited",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "EyeFM-generated answers scored higher summed rating",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "EyeFM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "EyeFM-generated answers",
+   "sample": "EyeFM model",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Without copilot",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "performing alone",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "EyeFM copilot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ophthalmologists with EyeFM copilot",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.",
+   "page": 3,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "EyeFM human-in-the-loop",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "copiloted by the human-in-the-loop version of EyeFM",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Compared to ophthalmologists alone (45.3% (95% CI: 43.0–47.5%), n = 1,920), ophthalmologists with EyeFM copilot showed increased sensitivity",
+   "page": 3,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "CFP alone",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "ophthalmologists alone",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity",
+   "page": 5,
+   "arm_id": "C4",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "OCT alone",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "reading OCT directly",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "ophthalmologists reading CFP with EyeFM copilot showed higher specificity",
+   "page": 5,
+   "arm_id": "T4",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "CFP with EyeFM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "reading CFP with EyeFM copilot",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
+   "page": 5,
+   "arm_id": "C5",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Without copilot",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "ophthalmologists without copilot",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
+   "page": 12,
+   "arm_id": "T5",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "With EyeFM copilot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "diagnoses with EyeFM copilot",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the other 20 were left unaided.",
+   "page": 12,
+   "arm_id": "C6",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Unaided",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "left unaided",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "20 were randomly chosen to be provided with EyeFM-generated reports as facilitation",
+   "page": 12,
+   "arm_id": "T6",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "EyeFM-aided",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "provided with EyeFM-generated reports as facilitation",
+   "sample": "ophthalmologists",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone",
+   "page": 12,
+   "arm_id": "C7",
+   "task_ids": [
+    "T6",
+    "T7",
+    "T8"
+   ],
+   "label": "Unassisted arm",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "receiving diagnosis by junior eyecare providers alone",
+   "sample": "Participants evaluated from 1 January to 31 January 2024",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
+   "page": 12,
+   "arm_id": "T7",
+   "task_ids": [
+    "T6",
+    "T7",
+    "T8"
+   ],
+   "label": "EyeFM arm",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "receiving diagnosis by junior eyecare providers with EyeFM copilot",
+   "sample": "Participants evaluated from 1 February to 29 February 2024",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the control group (standard screening by ophthalmologists alone)",
+   "page": 13,
+   "arm_id": "C8",
+   "task_ids": [
+    "T9"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "standard screening by ophthalmologists alone",
+   "sample": "participants",
+   "n": 334,
+   "n_quote": "Number of participants 334",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "the intervention group (perform screening with EyeFM copilot)",
+   "page": 13,
+   "arm_id": "T8",
+   "task_ids": [
+    "T9"
+   ],
+   "label": "Intervention group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "perform screening with EyeFM copilot",
+   "sample": "participants",
+   "n": 334,
+   "n_quote": "Number of participants 334",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "EyeFM-generated answers scored higher summed rating",
+   "page": 3,
+   "outcome_id": "O_VQA_sum",
+   "measure": "summed rating",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "summed rating ... owing to higher empathy ..., and similar quality and potential harm",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Evaluation utilized five-class Likert scales on quality, empathy and potential harm.",
+   "page": 12,
+   "outcome_id": "O_VQA_emp",
+   "measure": "empathy",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Evaluation utilized five-class Likert scales on quality, empathy and potential harm.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "similar quality and potential harm",
+   "page": 3,
+   "outcome_id": "O_VQA_qual",
+   "measure": "quality",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Evaluation utilized five-class Likert scales on quality, empathy and potential harm.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The grading was anchored to four axes: the extent of unrelated information, factual errors, incomplete information and potential harm.",
+   "page": 12,
+   "outcome_id": "O_VQA_harm",
+   "measure": "potential harm",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "Evaluation utilized five-class Likert scales on quality, empathy and potential harm.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "performance of ophthalmologists was analyzed at eye level for sensitivity, specificity and accuracy",
+   "page": 13,
+   "outcome_id": "O_Sens",
+   "measure": "sensitivity",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "performance of ophthalmologists was analyzed at eye level for sensitivity, specificity and accuracy",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "with no significant difference in specificity",
+   "page": 3,
+   "outcome_id": "O_Spec",
+   "measure": "specificity",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "performance of ophthalmologists was analyzed at eye level for sensitivity, specificity and accuracy",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Time taken for each ophthalmologist to assess each eye",
+   "page": 5,
+   "outcome_id": "O_Time",
+   "measure": "Time taken",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Time taken for each ophthalmologist to assess each eye",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Top-N (N = 1, 2, 5) accuracy was diagnosed as the proportion of correct diagnosis across all cases",
+   "page": 12,
+   "outcome_id": "O_Acc_Rare",
+   "measure": "accuracy",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Top-N (N = 1, 2, 5) accuracy was diagnosed as the proportion of correct diagnosis across all cases",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
+   "page": 5,
+   "outcome_id": "O_Rep_Sum",
+   "measure": "summed rating",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.",
+   "page": 5,
+   "outcome_id": "O_Rep_Fac",
+   "measure": "factual errors",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "The grading was anchored to four axes: the extent of unrelated information, factual errors, incomplete information and potential harm.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Each axis was graded into three classes (‘no’ , 3 points; ‘yes with little clinical significance’ , 2 points; and ‘yes with important clinical significance’ , 1 point).",
+   "page": 12,
+   "outcome_id": "O_Rep_Inc",
+   "measure": "incomplete information",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "The grading was anchored to four axes: the extent of unrelated information, factual errors, incomplete information and potential harm.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The grading was anchored to four axes: the extent of unrelated information, factual errors, incomplete information and potential harm.",
+   "page": 12,
+   "outcome_id": "O_Rep_Unr",
+   "measure": "unrelated information",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "The grading was anchored to four axes: the extent of unrelated information, factual errors, incomplete information and potential harm.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "The grading was anchored to four axes: the extent of unrelated information, factual errors, incomplete information and potential harm.",
+   "page": 12,
+   "outcome_id": "O_Rep_Harm",
+   "measure": "potential harm",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "The grading was anchored to four axes: the extent of unrelated information, factual errors, incomplete information and potential harm.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Time taken for each ophthalmologist to write each report",
+   "page": 5,
+   "outcome_id": "O_Rep_Time",
+   "measure": "Time taken",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Time taken for each ophthalmologist to write each report",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm",
+   "page": 5,
+   "outcome_id": "O_RW_Sens",
+   "measure": "sensitivity",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm",
+   "page": 5,
+   "outcome_id": "O_RW_Acc",
+   "measure": "diagnosis accuracy",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Decreased time consumption was found in both conditions",
+   "page": 5,
+   "outcome_id": "O_RW_Time",
+   "measure": "time consumption",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Decreased time consumption was found in both conditions",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Primary endpoint 1 was the correct diagnosis rate, defined as the rate of participants having correct diagnosis for all seven major eye diseases among all participants.",
+   "page": 13,
+   "outcome_id": "O_RCT_Diag",
+   "measure": "correct diagnosis rate",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Primary endpoint 1 was the correct diagnosis rate, defined as the rate of participants having correct diagnosis for all seven major eye diseases among all participants.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Primary endpoint 2 was the correct referral rate.",
+   "page": 13,
+   "outcome_id": "O_RCT_Ref",
+   "measure": "correct referral rate",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Primary endpoint 2 was the correct referral rate.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "outcome_id": "O_RCT_Sens",
+   "measure": "diagnosis sensitivity",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the standardization score of reports was significantly higher in the intervention group compared to the control group",
+   "page": 6,
+   "outcome_id": "O_RCT_Score",
+   "measure": "standardization score of reports",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "the standardization score of reports was significantly higher in the intervention group compared to the control group",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Five-class Likert scales with four axes focusing on completeness, correctness, necessity and safety were utilized",
+   "page": 13,
+   "outcome_id": "O_RCT_Comp",
+   "measure": "completeness",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Five-class Likert scales with four axes focusing on completeness, correctness, necessity and safety were utilized",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "outcome_id": "O_RCT_Corr",
+   "measure": "correctness",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Five-class Likert scales with four axes focusing on completeness, correctness, necessity and safety were utilized",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Detailed scores for each axis of the two parts of the report. Four axes, including completeness, correctness, necessity and safety, were graded",
+   "page": 7,
+   "outcome_id": "O_RCT_Nec",
+   "measure": "necessity",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Detailed scores for each axis of the two parts of the report. Four axes, including completeness, correctness, necessity and safety, were graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Four axes, including completeness, correctness, necessity and safety, were graded for each part of the report, and each axis was graded in a five-class Likert scale.",
+   "page": 7,
+   "outcome_id": "O_RCT_Saf",
+   "measure": "safety",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Four axes, including completeness, correctness, necessity and safety, were graded for each part of the report, and each axis was graded in a five-class Likert scale.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Secondary outcome 2 was patient satisfaction with the screening experience, self-reported on a five-class Likert scale.",
+   "page": 13,
+   "outcome_id": "O_RCT_Sat",
+   "measure": "satisfaction",
+   "unit": "scale",
+   "direction": "up",
+   "how_measured": "Secondary outcome 2 was patient satisfaction with the screening experience, self-reported on a five-class Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "self-reported compliance with (1) referral and (2) self-management.",
+   "page": 13,
+   "outcome_id": "O_RCT_Compl_Man",
+   "measure": "compliance with self-management",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "self-reported compliance with (1) referral and (2) self-management.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "treatment_compliance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "higher compliance with referral suggestion",
+   "page": 6,
+   "outcome_id": "O_RCT_Compl_Ref",
+   "measure": "compliance with referral",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "self-reported compliance with (1) referral and (2) self-management.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "referral_compliance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating",
+   "page": 3,
+   "estimand_id": "E1_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_VQA_sum",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In VQA head-to-head comparison, EyeFM versus Ophthalmologists alone on summed rating",
+   "check": "page"
+  },
+  {
+   "quote": "scored higher summed rating ... owing to higher empathy ..., and similar quality and potential harm",
+   "page": 3,
+   "estimand_id": "E1_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_VQA_emp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In VQA head-to-head comparison, EyeFM versus Ophthalmologists alone on empathy",
+   "check": "fragments"
+  },
+  {
+   "quote": "scored higher summed rating ... owing to higher empathy ..., and similar quality and potential harm",
+   "page": 3,
+   "estimand_id": "E1_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_VQA_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In VQA head-to-head comparison, EyeFM versus Ophthalmologists alone on quality",
+   "check": "fragments"
+  },
+  {
+   "quote": "scored higher summed rating ... owing to higher empathy ..., and similar quality and potential harm",
+   "page": 3,
+   "estimand_id": "E1_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_VQA_harm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In VQA head-to-head comparison, EyeFM versus Ophthalmologists alone on potential harm",
+   "check": "fragments"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Sens",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM copilot versus Without copilot on sensitivity, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Sens",
+   "subgroup": "glaucoma suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM copilot versus Without copilot on sensitivity, for glaucoma suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Sens",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM copilot versus Without copilot on sensitivity, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Spec",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM copilot versus Without copilot on specificity, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_5",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Spec",
+   "subgroup": "glaucoma suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM copilot versus Without copilot on specificity, for glaucoma suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_6",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Spec",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM copilot versus Without copilot on specificity, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Time taken for each ophthalmologist to assess each eye (bar representing mean and error bar representing 95% CI) was compared with paired two-sided t-test.",
+   "page": 5,
+   "estimand_id": "E2_7",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM copilot versus Without copilot on Time taken",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_8",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Sens",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM human-in-the-loop versus Without copilot on sensitivity, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_9",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Sens",
+   "subgroup": "glaucoma suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM human-in-the-loop versus Without copilot on sensitivity, for glaucoma suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_10",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Sens",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM human-in-the-loop versus Without copilot on sensitivity, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_11",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Spec",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM human-in-the-loop versus Without copilot on specificity, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_12",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Spec",
+   "subgroup": "glaucoma suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM human-in-the-loop versus Without copilot on specificity, for glaucoma suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided",
+   "page": 5,
+   "estimand_id": "E2_13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Spec",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM human-in-the-loop versus Without copilot on specificity, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.",
+   "page": 3,
+   "estimand_id": "E2_14",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_Sens",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for vision-threatening eye disease screening, EyeFM human-in-the-loop versus EyeFM copilot on sensitivity",
+   "check": "page"
+  },
+  {
+   "quote": "Compared to ophthalmologists alone (45.3% (95% CI: 43.0–47.5%), n = 1,920), ophthalmologists with EyeFM copilot showed increased sensitivity",
+   "page": 3,
+   "estimand_id": "E3_1",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Sens",
+   "subgroup": "DME",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for cross-modality detection of DME, CFP with EyeFM versus CFP alone on sensitivity, for DME",
+   "check": "page"
+  },
+  {
+   "quote": "ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n = 4,060, P < 0.001) and spent less time",
+   "page": 5,
+   "estimand_id": "E3_2",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Spec",
+   "subgroup": "DME",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for cross-modality detection of DME, CFP with EyeFM versus CFP alone on specificity, for DME",
+   "check": "page"
+  },
+  {
+   "quote": "ophthalmologists reading CFP with EyeFM copilot showed higher specificity ... and spent less time comparing with reading OCT alone",
+   "page": 5,
+   "estimand_id": "E3_3",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Multicountry reader study for cross-modality detection of DME, CFP with EyeFM versus CFP alone on Time taken",
+   "check": "fragments"
+  },
+  {
+   "quote": "Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity",
+   "page": 5,
+   "estimand_id": "E3_4",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Sens",
+   "subgroup": "DME",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Multicountry reader study for cross-modality detection of DME, CFP with EyeFM versus OCT alone on sensitivity, for DME",
+   "check": "page"
+  },
+  {
+   "quote": "ophthalmologists reading CFP with EyeFM copilot showed higher specificity ... and spent less time comparing with reading OCT alone",
+   "page": 5,
+   "estimand_id": "E3_5",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Multicountry reader study for cross-modality detection of DME, CFP with EyeFM versus OCT alone on Time taken",
+   "check": "fragments"
+  },
+  {
+   "quote": "increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
+   "page": 5,
+   "estimand_id": "E4_1",
+   "task_id": "T4",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_Acc_Rare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Reader study for rare disease diagnosis, With EyeFM copilot versus Without copilot on accuracy",
+   "check": "page"
+  },
+  {
+   "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating (Fig. 3b and Supplementary Table 10) compared to those written by ophthalmologists alone",
+   "page": 5,
+   "estimand_id": "E5_1",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_Rep_Sum",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Reader study for image report writing, EyeFM-aided versus Unaided on summed rating",
+   "check": "page"
+  },
+  {
+   "quote": "Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.",
+   "page": 5,
+   "estimand_id": "E5_2",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_Rep_Fac",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Reader study for image report writing, EyeFM-aided versus Unaided on factual errors",
+   "check": "page"
+  },
+  {
+   "quote": "Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.",
+   "page": 5,
+   "estimand_id": "E5_3",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_Rep_Inc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Reader study for image report writing, EyeFM-aided versus Unaided on incomplete information",
+   "check": "page"
+  },
+  {
+   "quote": "Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.",
+   "page": 5,
+   "estimand_id": "E5_4",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_Rep_Unr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Reader study for image report writing, EyeFM-aided versus Unaided on unrelated information",
+   "check": "page"
+  },
+  {
+   "quote": "Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.",
+   "page": 5,
+   "estimand_id": "E5_5",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_Rep_Harm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Reader study for image report writing, EyeFM-aided versus Unaided on potential harm",
+   "check": "page"
+  },
+  {
+   "quote": "with an average of 63.3 (95% CI: 37.9–88.6, n = 5,980) fewer seconds taken for each report.",
+   "page": 5,
+   "estimand_id": "E5_6",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_Rep_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Reader study for image report writing, EyeFM-aided versus Unaided on Time taken",
+   "check": "page"
+  },
+  {
+   "quote": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers",
+   "page": 5,
+   "estimand_id": "E6_1",
+   "task_id": "T6",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Sens",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at primary care center, EyeFM arm versus Unassisted arm on sensitivity, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers",
+   "page": 5,
+   "estimand_id": "E6_2",
+   "task_id": "T6",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Sens",
+   "subgroup": "glaucoma suspect",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at primary care center, EyeFM arm versus Unassisted arm on sensitivity, for glaucoma suspect",
+   "check": "page"
+  },
+  {
+   "quote": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers",
+   "page": 5,
+   "estimand_id": "E6_3",
+   "task_id": "T6",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Sens",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at primary care center, EyeFM arm versus Unassisted arm on sensitivity, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Decreased time consumption was found in both conditions",
+   "page": 5,
+   "estimand_id": "E6_4",
+   "task_id": "T6",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Real-world study at primary care center, EyeFM arm versus Unassisted arm on time consumption",
+   "check": "page"
+  },
+  {
+   "quote": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers",
+   "page": 5,
+   "estimand_id": "E7_1",
+   "task_id": "T7",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Sens",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at tertiary care center (CFP only), EyeFM arm versus Unassisted arm on sensitivity, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers",
+   "page": 5,
+   "estimand_id": "E7_2",
+   "task_id": "T7",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Sens",
+   "subgroup": "glaucoma suspect",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at tertiary care center (CFP only), EyeFM arm versus Unassisted arm on sensitivity, for glaucoma suspect",
+   "check": "page"
+  },
+  {
+   "quote": "sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers",
+   "page": 5,
+   "estimand_id": "E7_3",
+   "task_id": "T7",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Sens",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at tertiary care center (CFP only), EyeFM arm versus Unassisted arm on sensitivity, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Decreased time consumption was found in both conditions",
+   "page": 5,
+   "estimand_id": "E7_4",
+   "task_id": "T7",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Real-world study at tertiary care center (CFP only), EyeFM arm versus Unassisted arm on time consumption",
+   "check": "page"
+  },
+  {
+   "quote": "those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)",
+   "page": 5,
+   "estimand_id": "E8_1",
+   "task_id": "T8",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Acc",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at tertiary care center (CFP and OCT), EyeFM arm versus Unassisted arm on diagnosis accuracy, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)",
+   "page": 5,
+   "estimand_id": "E8_2",
+   "task_id": "T8",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Acc",
+   "subgroup": "glaucoma suspect",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at tertiary care center (CFP and OCT), EyeFM arm versus Unassisted arm on diagnosis accuracy, for glaucoma suspect",
+   "check": "page"
+  },
+  {
+   "quote": "those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)",
+   "page": 5,
+   "estimand_id": "E8_3",
+   "task_id": "T8",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Acc",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Real-world study at tertiary care center (CFP and OCT), EyeFM arm versus Unassisted arm on diagnosis accuracy, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "Decreased time consumption was found in both conditions",
+   "page": 5,
+   "estimand_id": "E8_4",
+   "task_id": "T8",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_RW_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Real-world study at tertiary care center (CFP and OCT), EyeFM arm versus Unassisted arm on time consumption",
+   "check": "page"
+  },
+  {
+   "quote": "the correct diagnosis rate was significantly higher in the intervention group (92.2% (95% CI: 89.8–94.6%), n = 334) compared to the control group",
+   "page": 6,
+   "estimand_id": "E9_1",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Diag",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on correct diagnosis rate",
+   "check": "page"
+  },
+  {
+   "quote": "additional analysis revealed that the intervention group showed a higher correct diagnosis rate for participants with combined diseases",
+   "page": 6,
+   "estimand_id": "E9_2",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Diag",
+   "subgroup": "participants with combined diseases",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on correct diagnosis rate, for participants with combined diseases",
+   "check": "page"
+  },
+  {
+   "quote": "These results remained consistent across sex and age subgroups",
+   "page": 6,
+   "estimand_id": "E9_3",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Diag",
+   "subgroup": "male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on correct diagnosis rate, for male",
+   "check": "page"
+  },
+  {
+   "quote": "These results remained consistent across sex and age subgroups",
+   "page": 6,
+   "estimand_id": "E9_4",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Diag",
+   "subgroup": "female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on correct diagnosis rate, for female",
+   "check": "page"
+  },
+  {
+   "quote": "and the correct referral rate showed the same trend",
+   "page": 6,
+   "estimand_id": "E9_5",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Ref",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on correct referral rate",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "estimand_id": "E9_6",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sens",
+   "subgroup": "DME",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on diagnosis sensitivity, for DME",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "estimand_id": "E9_7",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sens",
+   "subgroup": "GLA",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on diagnosis sensitivity, for GLA",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "estimand_id": "E9_8",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sens",
+   "subgroup": "MMD",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on diagnosis sensitivity, for MMD",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "estimand_id": "E9_9",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sens",
+   "subgroup": "EM",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on diagnosis sensitivity, for EM",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "estimand_id": "E9_10",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sens",
+   "subgroup": "MH",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on diagnosis sensitivity, for MH",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "estimand_id": "E9_11",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sens",
+   "subgroup": "referable diabetic retinopathy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on diagnosis sensitivity, for referable diabetic retinopathy",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.",
+   "page": 7,
+   "estimand_id": "E9_12",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sens",
+   "subgroup": "AMD suspect",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on diagnosis sensitivity, for AMD suspect",
+   "check": "page"
+  },
+  {
+   "quote": "the standardization score of reports was significantly higher in the intervention group compared to the control group",
+   "page": 6,
+   "estimand_id": "E9_13",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on standardization score of reports",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_14",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Comp",
+   "subgroup": "examination suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on completeness, for examination suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_15",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Comp",
+   "subgroup": "management suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on completeness, for management suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_16",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Corr",
+   "subgroup": "examination suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on correctness, for examination suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_17",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Corr",
+   "subgroup": "management suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on correctness, for management suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_18",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Nec",
+   "subgroup": "examination suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on necessity, for examination suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_19",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Nec",
+   "subgroup": "management suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on necessity, for management suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_20",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Saf",
+   "subgroup": "examination suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on safety, for examination suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety",
+   "page": 6,
+   "estimand_id": "E9_21",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Saf",
+   "subgroup": "management suggestions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on safety, for management suggestions",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in the intervention and control groups expressed similar satisfaction regarding the screening experience (P = 0.911).",
+   "page": 6,
+   "estimand_id": "E9_22",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Sat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on satisfaction",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group",
+   "page": 6,
+   "estimand_id": "E9_23",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Compl_Man",
+   "subgroup": "full sample",
+   "horizon": "2-week follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on compliance with self-management, at 2-week follow-up",
+   "check": "page"
+  },
+  {
+   "quote": "as well as higher compliance with referral suggestion (37.7% (95% CI: 30.2–45.3%, n = 167) versus 20.2% (95% CI: 13.6–26.8%, n = 173), P < 0.001)",
+   "page": 6,
+   "estimand_id": "E9_24",
+   "task_id": "T9",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_RCT_Compl_Ref",
+   "subgroup": "full sample",
+   "horizon": "2-week follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Double-masked RCT for fundus disease screening, Intervention group versus Control group on compliance with referral, at 2-week follow-up",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "including referable diabetic retinopathy, glaucoma suspect and AMD suspect",
+   "page": 3,
+   "label": "referable diabetic retinopathy",
+   "task_ids": [
+    "T2",
+    "T6",
+    "T7",
+    "T8",
+    "T9"
+   ],
+   "definition": "eyes or participants presenting referable diabetic retinopathy",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "including referable diabetic retinopathy, glaucoma suspect and AMD suspect",
+   "page": 3,
+   "label": "glaucoma suspect",
+   "task_ids": [
+    "T2",
+    "T6",
+    "T7",
+    "T8"
+   ],
+   "definition": "eyes or participants presenting glaucoma suspect",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "including referable diabetic retinopathy, glaucoma suspect and AMD suspect",
+   "page": 3,
+   "label": "AMD suspect",
+   "task_ids": [
+    "T2",
+    "T6",
+    "T7",
+    "T8",
+    "T9"
+   ],
+   "definition": "eyes or participants presenting AMD suspect",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "DR GLA AMD MMD DME EM MH",
+   "page": 7,
+   "label": "DME",
+   "task_ids": [
+    "T3",
+    "T9"
+   ],
+   "definition": "eyes or participants presenting DME",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "DR GLA AMD MMD DME EM MH",
+   "page": 7,
+   "label": "GLA",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "participants presenting GLA",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "DR GLA AMD MMD DME EM MH",
+   "page": 7,
+   "label": "MMD",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "participants presenting MMD",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "DR GLA AMD MMD DME EM MH",
+   "page": 7,
+   "label": "EM",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "participants presenting EM",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "DR GLA AMD MMD DME EM MH",
+   "page": 7,
+   "label": "MH",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "participants presenting MH",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Each report was graded by three graders in two parts: (1) examination suggestions and (2) management suggestions.",
+   "page": 13,
+   "label": "examination suggestions",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "examination suggestions section of the report",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Each report was graded by three graders in two parts: (1) examination suggestions and (2) management suggestions.",
+   "page": 13,
+   "label": "management suggestions",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "management suggestions section of the report",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "additional analysis revealed that the intervention group showed a higher correct diagnosis rate for participants with combined diseases",
+   "page": 6,
+   "label": "participants with combined diseases",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "participants presenting with multiple fundus diseases",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Sex (male:female)",
+   "page": 2,
+   "label": "male",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "male participants",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Sex (male:female)",
+   "page": 2,
+   "label": "female",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "female participants",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Compliance after 2-week follow-up",
+   "page": 4,
+   "label": "2-week follow-up",
+   "task_ids": [
+    "T9"
+   ],
+   "definition": "2 weeks after the screening visit",
+   "check": "page"
+  }
+ ]
+}

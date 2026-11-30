@@ -1,0 +1,1482 @@
+{
+ "tasks": [
+  {
+   "quote": "clinicians used their personal devices to audio record appointments with an Abridge AI–developed mobile application. After the visit, clinicians could review the AI-generated note for editing and transfer into the EHR.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Ambulatory Clinic Encounters",
+   "description": "Ambulatory clinicians documenting outpatient encounters using an AI scribe or standard practices.",
+   "sample": "Ambulatory attending physicians and advanced practice professionals",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "First, a pre-post study compared the outcomes for clinicians who did use the AI scribe with the outcomes for clinicians who did not use the AI scribe.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard EHR use without AI scribe (covariate-balanced nonusers).",
+   "sample": "Control clinicians",
+   "n": 478,
+   "n_quote": "478 control clinicians (267 women [55.9%] and 211 men [44.1%]; 248 [51.9%] with >10 years in practice",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Electronic health record use data were extracted from Epic’s Signal database for the 3-month pre-pilot baseline period (April 1 to June 30, 2024)",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Standard EHR use during the 3-month pre-pilot baseline period.",
+   "sample": "Pilot clinicians",
+   "n": 125,
+   "n_quote": "125 AI scribe pilot participants (83 women [66.4%] and 42 men [33.6%]",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In July 2024, the University of Chicago deployed an AI scribe developed by Abridge AI Inc. The tool was offered to clinicians as a 3-month pilot.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI Scribe",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An AI scribe developed by Abridge AI Inc. accessed via a mobile app to generate SOAP notes.",
+   "sample": "Pilot clinicians",
+   "n": 125,
+   "n_quote": "comprising 125 AI scribe pilot participants (83 women [66.4%] and 42 men [33.6%]",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The main outcomes were mean time in the EHR per appointment, mean time in notes per appointment, and mean after-hours time spent documenting per appointment",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Time in EHR per appointment",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "extracted from Epic’s Signal database",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Compared with the 3-month preperiod, both control and pilot clinicians had a lower median time in notes per appointment",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Time in notes per appointment",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "extracted from Epic’s Signal database",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "after-hours time spent documenting per appointment (ie, time in EHR from 5:30 PM to 7 AM on weekdays, weekends, and holidays).",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "After-hours time spent documenting per appointment",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "extracted from Epic’s Signal database",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Other outcomes included mean time to close encounter, mean appointment length, and mean monthly appointment volume.",
+   "page": 3,
+   "outcome_id": "O4",
+   "measure": "Mean time to close encounter",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "provided by our institution’s Center for Research Informatics",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Data regarding appointment length, time to close encounter, and appointment volume were provided by our institution’s Center for Research Informatics.",
+   "page": 3,
+   "outcome_id": "O5",
+   "measure": "Mean appointment length",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "provided by our institution’s Center for Research Informatics",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "No differences were observed in after-hours time spent documenting per appointment, appointment length, or monthly appointment volume.",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Monthly number of completed appointments",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "provided by our institution’s Center for Research Informatics",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "During the pilot period, the AI scribe was used in 48.3% of total encounters (19 486 of 40 350) by the 125 participating clinicians.",
+   "page": 5,
+   "outcome_id": "O7",
+   "measure": "AI scribe use",
+   "unit": "percentage of encounters",
+   "direction": "up",
+   "how_measured": "recorded usage of the Abridge application during the pilot period",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Compared with the 3-month preperiod, both control and pilot clinicians had a lower median time in EHR per appointment",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in EHR per appointment.",
+   "check": "page"
+  },
+  {
+   "quote": "Quartile 1 (<18% of appointments using the AI scribe) did not have changes in these outcomes.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Q1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in EHR per appointment, for Q1.",
+   "check": "page"
+  },
+  {
+   "quote": "Quartile 2 (18%-42% of appointments using the AI scribe) demonstrated a small reduction in time in notes per appointment only",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Q2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in EHR per appointment, for Q2.",
+   "check": "page"
+  },
+  {
+   "quote": "The next highest quartile (Q3: 42%-80% of appointments using the AI scribe) demonstrated statistically significant reductions of lower magnitude for time in EHR per appointment",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Q3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in EHR per appointment, for Q3.",
+   "check": "page"
+  },
+  {
+   "quote": "Among clinicians in the top quartile of AI scribe use (Q4: >80% appointments using the AI scribe), there were significant within-group reductions in both time in EHR per appointment",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Q4",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in EHR per appointment, for Q4.",
+   "check": "page"
+  },
+  {
+   "quote": "In the weighted generalized linear regression model, AI scribe use was associated with an 8.5% ... reduction in time in EHR",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Female clinicians experienced a 9.8% reduction in in EHR time per appointment",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Female.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas male clinicians did not (Table 3).",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Male.",
+   "check": "page"
+  },
+  {
+   "quote": "Clinicians with 10 or fewer years in practice demonstrated no changes.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "≤10",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for ≤10.",
+   "check": "page"
+  },
+  {
+   "quote": "Clinicians with 11 to 20 years in practice had reductions in both EHR time",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "11 to 20",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for 11 to 20.",
+   "check": "page"
+  },
+  {
+   "quote": "while clinicians in practice for greater than 20 years experienced an improvement only in EHR time",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": ">20",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for >20.",
+   "check": "page"
+  },
+  {
+   "quote": "while offsite clinicians did not demonstrate any changes.",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for No.",
+   "check": "page"
+  },
+  {
+   "quote": "Hospital-based clinicians had significant reductions in EHR time (–11.7%; 95% CI, –16.9% to –6.1%; P < .001)",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Yes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Yes.",
+   "check": "page"
+  },
+  {
+   "quote": "Electronic health record time improvements were present for both APPs (–14.1%; 95% CI, –21.6% to –5.9%; P = .002)",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Advanced practice professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Advanced practice professional.",
+   "check": "page"
+  },
+  {
+   "quote": "and physicians (–7 .2%; 95% CI, –11.9% to Figure 1. Pre",
+   "page": 7,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Physician",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Physician.",
+   "model_quote": "and physicians (–7 .2%; 95% CI, –11.9% to –2.3%; P = .004).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Primary care clinicians had a 9.7% reduction in EHR time (95% CI, −16.2% to −2.6%; P = .009)",
+   "page": 7,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Primary care",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Primary care.",
+   "check": "page"
+  },
+  {
+   "quote": "Medical subspecialists showed similar reductions: a 12.5% reduction in EHR time",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Medical subspecialty",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Medical subspecialty.",
+   "check": "page"
+  },
+  {
+   "quote": "Surgical or procedural clinicians had no significant changes.",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Surgical or procedural",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in EHR per appointment, for Surgical or procedural.",
+   "check": "page"
+  },
+  {
+   "quote": "pilot baseline: median, 7 .5 minutes [IQR, 4.3-13.4 minutes]; intervention period: median, 7 .0 minutes",
+   "page": 5,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in notes per appointment.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 1. Pre–Artificial Intelligence (AI) vs Post-AI Scribe Primary Outcomes for Pilot Clinicians Stratified by Use Quartile (Q) vs Control Group",
+   "page": 7,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Q1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in notes per appointment, for Q1.",
+   "check": "page"
+  },
+  {
+   "quote": "Change in median time in notesB",
+   "page": 7,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Q2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in notes per appointment, for Q2.",
+   "check": "page"
+  },
+  {
+   "quote": "Each bar represents the difference between preimplementation and postimplementation median values.",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Q3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in notes per appointment, for Q3.",
+   "check": "page"
+  },
+  {
+   "quote": "and time in notes per appointment (baseline: median, 10.5 minutes [IQR, 5.8-14.8 minutes]; intervention period: median, 6.8 minutes",
+   "page": 5,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Q4",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Time in notes per appointment, for Q4.",
+   "check": "page"
+  },
+  {
+   "quote": "and a 15.9% (95% CI, –21.2% to –10.4%; P < .001) reduction in time in notes per appointment",
+   "page": 5,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment.",
+   "check": "page"
+  },
+  {
+   "quote": "and an 18.4% reduction in time in notes per appointment (95% CI, –24.6% to –11.6%; P < .001)",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Female.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Stratified Associations of Artificial Intelligence Scribe Use With EHR Time Outcomesa",
+   "page": 8,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Male.",
+   "check": "page"
+  },
+  {
+   "quote": "Subgroup | Time per appointment In EHR Change in mean % (95% CI)",
+   "page": 8,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "≤10",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for ≤10.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "and note time (−23.4%; 95% CI, –33.2% to –12.2%; P < .001)",
+   "page": 7,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "11 to 20",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for 11 to 20.",
+   "check": "page"
+  },
+  {
+   "quote": "Years since completing training ≤10 −3.1 (−8.9 to 3.1) .31 −11",
+   "page": 8,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": ">20",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for >20.",
+   "model_quote": "Years since completing training; ≤10; 11 to 20; >20;",
+   "check": "snapped"
+  },
+  {
+   "quote": "Hospital-based clinic; No; Yes;",
+   "page": 8,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "No",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for No.",
+   "check": "near_page"
+  },
+  {
+   "quote": "and time in notes (–21.7%; 95% CI, –27 .8% to –15.1%; P < .001)",
+   "page": 7,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Yes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Yes.",
+   "check": "page"
+  },
+  {
+   "quote": "Clinician type; Advanced practice professional; Physician;",
+   "page": 8,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Advanced practice professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Advanced practice professional.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Specialty category; Primary care; Medical subspecialty; Surgical or procedural",
+   "page": 8,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Physician",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Physician.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "and a 15.8% reduction in note time (95% CI, −22.9% to −8.0%; P < .001).",
+   "page": 7,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Primary care",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Primary care.",
+   "check": "page"
+  },
+  {
+   "quote": "and 18.4% less note time (95% CI, −25.2% to −11.0%; P < .001).",
+   "page": 7,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Medical subspecialty",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Medical subspecialty.",
+   "check": "page"
+  },
+  {
+   "quote": "Time per appointment In notes Change in mean % (95% CI)",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Surgical or procedural",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Time in notes per appointment, for Surgical or procedural.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "No differences were observed in after-hours time spent documenting per appointment, appointment length, or monthly appointment volume.",
+   "page": 5,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on After-hours time spent documenting per appointment.",
+   "check": "page"
+  },
+  {
+   "quote": "Change in median after-hours time spent documenting C",
+   "page": 7,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Q1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on After-hours time spent documenting per appointment, for Q1.",
+   "check": "page"
+  },
+  {
+   "quote": "Quartiles reflect increasing scribe use (Q1 = lowest, Q4 = highest).",
+   "page": 7,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Q2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on After-hours time spent documenting per appointment, for Q2.",
+   "check": "page"
+  },
+  {
+   "quote": "The control group is included for reference.",
+   "page": 7,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Q3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on After-hours time spent documenting per appointment, for Q3.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparisons were performed using the Wilcoxon signed rank test.",
+   "page": 7,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Q4",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on After-hours time spent documenting per appointment, for Q4.",
+   "check": "page"
+  },
+  {
+   "quote": "After-hours time spent documenting per appointment, mean time to close encounter, mean appointment length, and monthly appointment volume did not differ",
+   "page": 5,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment.",
+   "check": "page"
+  },
+  {
+   "quote": "After-hours time spent documenting Change in mean % (95% CI)",
+   "page": 8,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Female.",
+   "check": "page"
+  },
+  {
+   "quote": "after-hours time spent documenting, only APPs",
+   "page": 8,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Male.",
+   "model_quote": "After-hours time spent documenting P value",
+   "check": "snapped"
+  },
+  {
+   "quote": "a Each subgroup analysis compares pilot clinicians with control clinicians with the same characteristic (eg, male pilot clinicians vs male controls)",
+   "page": 8,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "≤10",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for ≤10.",
+   "check": "page"
+  },
+  {
+   "quote": "Percentage change in mean values and 95% CIs were derived from generalized linear models with a log link and gamma distribution.",
+   "page": 8,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "11 to 20",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for 11 to 20.",
+   "check": "page"
+  },
+  {
+   "quote": "A separate model was fit for each subgroup.",
+   "page": 8,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": ">20",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for >20.",
+   "check": "page"
+  },
+  {
+   "quote": "All models were adjusted for baseline (preperiod) values of the outcome and the other covariates used in the weighting model.",
+   "page": 8,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "No",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for No.",
+   "check": "page"
+  },
+  {
+   "quote": "and clinicians practicing at a hospital-based clinic (–15.9%; 95% CI, –28.4% to –1.1%; P = .04) had significant reductions.",
+   "page": 8,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Yes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Yes.",
+   "check": "page"
+  },
+  {
+   "quote": "For after-hours time spent documenting, only APPs (–24.7%; 95% CI, –42.9% to –0.7%; P = .047)",
+   "page": 8,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Advanced practice professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Advanced practice professional.",
+   "check": "page"
+  },
+  {
+   "quote": "Given known disparities in EHR burden by sex and specialty, we also performed exploratory subgroup analyses stratified by sex",
+   "page": 4,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Physician",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Physician.",
+   "check": "page"
+  },
+  {
+   "quote": "years in practice, specialty, clinician type (physician vs APP), and practice location (hospital based vs offsite).",
+   "page": 4,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Primary care",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Primary care.",
+   "check": "page"
+  },
+  {
+   "quote": "Subgroup analyses revealed differential outcomes for AI scribe use across certain clinician characteristics.",
+   "page": 7,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Medical subspecialty",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Medical subspecialty.",
+   "check": "page"
+  },
+  {
+   "quote": "The greatest efficiency gains were observed among female clinicians, primary care clinicians, and medical subspecialists.",
+   "page": 9,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Surgical or procedural",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on After-hours time spent documenting per appointment, for Surgical or procedural.",
+   "check": "page"
+  },
+  {
+   "quote": "and pilot clinicians had a large decrease in time to close encounter",
+   "page": 5,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Mean time to close encounter.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2. Artificial Intelligence (AI) Scribe Users vs Control Group by Outcome, July-September 2024",
+   "page": 7,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Mean time to close encounter.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. EHR Outcomes Before and After Artificial Intelligence Scribe Usea",
+   "page": 6,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Mean appointment length.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean appointment length",
+   "page": 7,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Mean appointment length.",
+   "model_quote": "Mean appointment length 3.4 (–3.3 to 10.6)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Monthly no. of completed appointments",
+   "page": 6,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on Monthly number of completed appointments.",
+   "check": "page"
+  },
+  {
+   "quote": "Monthly No. of completed appointments Mean time to",
+   "page": 7,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Control on Monthly number of completed appointments.",
+   "model_quote": "Monthly No. of completed appointments 0.0 (–16.2 to 19.6)",
+   "check": "snapped"
+  },
+  {
+   "quote": "During the pilot period, the AI scribe was used in 48.3% of total encounters",
+   "page": 5,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Ambulatory Clinic Encounters, AI Scribe versus Baseline on AI scribe use.",
+   "check": "page",
+   "contrast_type_model": "none"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Q1 (n = 31)",
+   "page": 7,
+   "label": "Q1",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "<18% of appointments using the AI scribe",
+   "ordered_by": "AI scribe use",
+   "position": "low",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Q2 (n = 29)",
+   "page": 7,
+   "label": "Q2",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "18%-42% of appointments using the AI scribe",
+   "ordered_by": "AI scribe use",
+   "position": "middle",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Q3 (n = 31)",
+   "page": 7,
+   "label": "Q3",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "42%-80% of appointments using the AI scribe",
+   "ordered_by": "AI scribe use",
+   "position": "middle",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Q4 (n = 31)",
+   "page": 7,
+   "label": "Q4",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": ">80% appointments using the AI scribe",
+   "ordered_by": "AI scribe use",
+   "position": "high",
+   "check": "table_cells"
+  },
+  {
+   "quote": "83 women [66.4%]",
+   "page": 4,
+   "label": "Female",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Female clinicians",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "and 42 men [33.6%]",
+   "page": 4,
+   "label": "Male",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Male clinicians",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "56 (44.8) 230 (48.1) −0.03 55.4 (46.2) 154.7 (46.2) 0.0",
+   "page": 4,
+   "label": "≤10",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Clinicians with 10 or fewer years in practice",
+   "ordered_by": "Years since completing training",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "11-20 40 (32.0) 115 (24.1) 0.08 34.6 (28.9) 96.7 (28.9) 0.0",
+   "page": 4,
+   "label": "11 to 20",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Clinicians with 11 to 20 years in practice",
+   "ordered_by": "Years since completing training",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": ">20 29 (23.2) 133 (27.8) −0.05 29.8 (24.9) 83.1 (24.9) 0.0",
+   "page": 4,
+   "label": ">20",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Clinicians in practice for greater than 20 years",
+   "ordered_by": "Years since completing training",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "No 44 (35.2) 162 (33.9) 0.01 42.4 (35.4) 118.3 (35.4) 0.0",
+   "page": 4,
+   "label": "No",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Offsite clinicians (not hospital-based)",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Yes 81 (64.8) 316 (66.1) −0.01 77.4 (64.6) 216.3 (64.6) 0.0",
+   "page": 4,
+   "label": "Yes",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Hospital-based clinicians",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Advanced practice professional 8 (6.4) 108 (22.6) −0.16",
+   "page": 4,
+   "label": "Advanced practice professional",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Advanced practice professionals",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Physician 117 (93.6) 37 (77.4) 0.16 109.8 (91.7)",
+   "page": 4,
+   "label": "Physician",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Physicians",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Primary care 34 (27.2) 90 (18.8) 0.08 30.1 (25.1)",
+   "page": 4,
+   "label": "Primary care",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Primary care clinicians",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Medical subspecialty 46 (36.8) 233 (48.7) −0.12",
+   "page": 4,
+   "label": "Medical subspecialty",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Medical subspecialists",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Surgical or procedural 45 (36.0) 155 (32.4) 0.04",
+   "page": 4,
+   "label": "Surgical or procedural",
+   "task_ids": [
+    "T_main"
+   ],
+   "definition": "Surgical or procedural clinicians",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

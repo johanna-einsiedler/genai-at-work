@@ -1,0 +1,1397 @@
+{
+ "tasks": [
+  {
+   "quote": "We collect data from Stack Overflow and the AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction, from October 1, 2022, to March 5, 2023.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Stack Overflow ChatGPT Restriction",
+   "description": "Users on Stack Overflow (ChatGPT restricted) compared to AskProgramming subreddit (ChatGPT allowed) regarding linguistic characteristics, perceived quality, and posting frequency.",
+   "sample": "Users of Stack Overflow and AskProgramming subreddit.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare r/Italy (treatment group) activity with that on r/France (control group), two national subreddits.",
+   "page": 4,
+   "task_id": "T2",
+   "name": "Italy ChatGPT Ban",
+   "description": "Users on r/Italy (ChatGPT restricted) compared to r/France (ChatGPT allowed) regarding linguistic characteristics and frequency of posts and comments.",
+   "sample": "Users of r/Italy and r/France subreddits for the calendar year 2023.",
+   "check": "page"
+  },
+  {
+   "quote": "we conducted a scenario-based experiment with 440 participants to provide direct evidence that contributors genuinely increase their effort, positivity, and knowledge depth when AI-generated content is restricted",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Scenario-based Experiment",
+   "description": "Participants imagined answering a question on a forum where generative AI is either allowed or prohibited, and indicated how it would affect their effort, friendliness, and depth of knowledge.",
+   "sample": "440 participants on Prolific.",
+   "check": "near_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Stack Overflow, one of the most popular online Q&A platforms, announced the restriction on the use of ChatGPT on its platform on December 5, 2022.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Stack Overflow",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "Restriction on the use of ChatGPT.",
+   "sample": "Stack Overflow users.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AskProgramming",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Allowed to use ChatGPT.",
+   "sample": "AskProgramming subreddit users.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "On March 31, 2023, Italy implemented a nationwide restriction on ChatGPT, citing concerns over data privacy and user consent.",
+   "page": 21,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "r/Italy",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "Nationwide restriction on ChatGPT.",
+   "sample": "r/Italy users.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Italian users were officially restricted from accessing ChatGPT, while no such restriction existed in other comparable European contexts such as France.",
+   "page": 22,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "r/France",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Allowed to access ChatGPT.",
+   "sample": "r/France users.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "after the forum prohibits the use of generative AI",
+   "page": 36,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Prohibited from using AI",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "Scenario where use of generative AI is prohibited.",
+   "sample": "Prolific participants.",
+   "n": 440,
+   "n_quote": "we conducted a scenario-based experiment with 440 participants",
+   "n_page": 4,
+   "check": "other_page",
+   "n_check": "near_page"
+  },
+  {
+   "quote": "Consider the same forum in both situations: 1) when the use of generative AI is allowed and 2) when it is not.",
+   "page": 36,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Allowed to use AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Scenario where use of generative AI is allowed.",
+   "sample": "Prolific participants.",
+   "n": 440,
+   "n_quote": "we conducted a scenario-based experiment with 440 participants",
+   "n_page": 4,
+   "check": "other_page",
+   "n_check": "near_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We define Q_Words_ikt and A_Words_ikt to measure the number of words in the questions and answers, respectively",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Number of words in questions",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "Count of words in the question, excluding embedded code.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "words_per_post",
+   "check": "other_page"
+  },
+  {
+   "quote": "These measures are computed after excluding any embedded code, focusing solely on the explanatory and descriptive language",
+   "page": 9,
+   "outcome_id": "O2",
+   "measure": "Number of words in answers",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "Count of words in the answer, excluding embedded code.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "words_per_post",
+   "check": "other_page"
+  },
+  {
+   "quote": "polarity of the content using the TextBlob package and rescaled to [0,1] for ease of interpretation",
+   "page": 10,
+   "outcome_id": "O3",
+   "measure": "Positivity of questions",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Polarity measured by the TextBlob sentiment analysis tool.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Variables Q_Positivity_ikt and A_Positivity_ikt measure the polarity of questions or answers k",
+   "page": 10,
+   "outcome_id": "O4",
+   "measure": "Positivity of answers",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Polarity measured by the TextBlob sentiment analysis tool.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "use the Flesch-Kincaid score to quantify the lexical complexity of the text, where a higher score indicates a more complex text.",
+   "page": 10,
+   "outcome_id": "O5",
+   "measure": "Lexical complexity of questions",
+   "unit": "Flesch-Kincaid score",
+   "direction": "up",
+   "how_measured": "Calculated using the Flesch-Kincaid readability formula.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We define Q_Complexity_ikt and A_Complexity_ikt for questions and answers, respectively, where i is the individual",
+   "page": 10,
+   "outcome_id": "O6",
+   "measure": "Lexical complexity of answers",
+   "unit": "Flesch-Kincaid score",
+   "direction": "up",
+   "how_measured": "Calculated using the Flesch-Kincaid readability formula.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "express their evaluation of the usefulness of answers by upvoting or downvoting them. We use this voting score to define A_Votes_ikt",
+   "page": 10,
+   "outcome_id": "O7",
+   "measure": "Net votes received by answers",
+   "unit": "votes",
+   "direction": "up",
+   "how_measured": "The net difference between upvotes and downvotes given by users.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "weekly question or answer frequency calculated by counting the number of questions or answers created by contributor i in week t.",
+   "page": 16,
+   "outcome_id": "O8",
+   "measure": "Weekly question frequency",
+   "unit": "posts per week",
+   "direction": "neutral",
+   "how_measured": "Count of questions posted by a given user per week.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "number of questions or answers created by contributor i in week t.",
+   "page": 16,
+   "outcome_id": "O9",
+   "measure": "Weekly answer frequency",
+   "unit": "posts per week",
+   "direction": "neutral",
+   "how_measured": "Count of answers posted by a given user per week.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "classified answers into high-quality and low-quality bins, defined as the top 10% and bottom 10% of the vote distribution, respectively.",
+   "page": 18,
+   "outcome_id": "O10",
+   "measure": "High-quality answer frequency",
+   "unit": "posts per week",
+   "direction": "up",
+   "how_measured": "Count of answers in the top 10% of the vote distribution posted by a user per week.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "bottom 10% of the vote distribution, respectively. We then repeated our DID analysis of answer frequency separately for these two groups.",
+   "page": 18,
+   "outcome_id": "O11",
+   "measure": "Low-quality answer frequency",
+   "unit": "posts per week",
+   "direction": "down",
+   "how_measured": "Count of answers in the bottom 10% of the vote distribution posted by a user per week.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "each observation is the number of users who post questions or answers for the first time.",
+   "page": 19,
+   "outcome_id": "O12",
+   "measure": "First-time question contributors",
+   "unit": "users",
+   "direction": "neutral",
+   "how_measured": "Count of users who post a question on the platform for the first time.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "time-series dataset where each observation is the number of users who post questions or answers for the first time.",
+   "page": 19,
+   "outcome_id": "O13",
+   "measure": "First-time answer contributors",
+   "unit": "users",
+   "direction": "neutral",
+   "how_measured": "Count of users who post an answer on the platform for the first time.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "indicate how it would affect the effort they invest, the level of friendliness of their response, and the depth of knowledge",
+   "page": 36,
+   "outcome_id": "O14",
+   "measure": "Effort invested (answer length)",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported change in effort on a scale from -2 to +2.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "friendliness as a proxy for positive tone, and depth of knowledge as a proxy for answer complexity",
+   "page": 36,
+   "outcome_id": "O15",
+   "measure": "Friendliness (positive tone)",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported change in friendliness on a scale from -2 to +2.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "depth of knowledge as a proxy for answer complexity, as these constructs more naturally reflect how participants would describe",
+   "page": 36,
+   "outcome_id": "O16",
+   "measure": "Depth of knowledge (answer complexity)",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported change in depth of knowledge on a scale from -2 to +2.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Number of words in questions",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Number of words in answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Positivity of questions",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Positivity of answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Lexical complexity of questions",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Lexical complexity of answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "We re-estimate our main model for answer votes with and without this additional control. The results are reported in Table D5",
+   "page": 23,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table D5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Net votes received by answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results, reported in Table 8, show that the coefficient on the number of words is positive, indicating that users who write longer posts also tend to post more frequently",
+   "page": 18,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Weekly question frequency",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results, reported in Table 8, show that the coefficient on the number of words is positive, indicating that users who write longer posts also tend to post more frequently",
+   "page": 18,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Weekly answer frequency",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results in Table 7 show that the decline in answer frequency following the ChatGPT restriction is statistically similar across both high-quality and low-quality answers.",
+   "page": 17,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on High-quality answer frequency",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The results in Table 7 show that the decline in answer frequency following the ChatGPT restriction is statistically similar across both high-quality and low-quality answers.",
+   "page": 17,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Low-quality answer frequency",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The results of this analysis are in Table 9. The coefficients for Treatment Dummy in Columns 1 and 2 show that the restriction of ChatGPT on Stack Overflow resulted in lowering",
+   "page": 19,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on First-time question contributors",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of this analysis are in Table 9. The coefficients for Treatment Dummy in Columns 1 and 2 show that the restriction of ChatGPT on Stack Overflow resulted in lowering",
+   "page": 19,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on First-time answer contributors",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Number of words in questions, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Number of words in answers, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Positivity of questions, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Positivity of answers, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Lexical complexity of questions, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Lexical complexity of answers, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Net votes received by answers, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of Equation 4 corresponding to the user experience are in Table 6.",
+   "page": 16,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Weekly question frequency, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of Equation 4 corresponding to the user experience are in Table 6.",
+   "page": 16,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "higher platform experience vs lower platform experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Weekly answer frequency, for higher platform experience vs lower platform experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings pertaining to the heterogeneous treatment effects resulting from variations in user credibility are presented in Table 5.",
+   "page": 15,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Number of words in questions, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings pertaining to the heterogeneous treatment effects resulting from variations in user credibility are presented in Table 5.",
+   "page": 15,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Number of words in answers, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings pertaining to the heterogeneous treatment effects resulting from variations in user credibility are presented in Table 5.",
+   "page": 15,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Positivity of questions, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings pertaining to the heterogeneous treatment effects resulting from variations in user credibility are presented in Table 5.",
+   "page": 15,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Positivity of answers, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings pertaining to the heterogeneous treatment effects resulting from variations in user credibility are presented in Table 5.",
+   "page": 15,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Lexical complexity of questions, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings pertaining to the heterogeneous treatment effects resulting from variations in user credibility are presented in Table 5.",
+   "page": 15,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Lexical complexity of answers, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings pertaining to the heterogeneous treatment effects resulting from variations in user credibility are presented in Table 5.",
+   "page": 15,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Net votes received by answers, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "Similar results are observed when we consider the reputation of the users. The corresponding results are in Table D1 of the appendix.",
+   "page": 17,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D1"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Weekly question frequency, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "Similar results are observed when we consider the reputation of the users. The corresponding results are in Table D1 of the appendix.",
+   "page": 17,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "higher credibility vs lower credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D1"
+   ],
+   "statement": "In Stack Overflow ChatGPT Restriction, AskProgramming versus Stack Overflow on Weekly answer frequency, for higher credibility vs lower credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table D2 shows that, consistent with our main findings, users wrote longer answers following the restriction",
+   "page": 21,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Number of words in questions",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table D2 shows that, consistent with our main findings, users wrote longer answers following the restriction",
+   "page": 21,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Number of words in answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table D2 shows that, consistent with our main findings, users wrote longer answers following the restriction (Column 2), and the sentiment of those answers became more positive",
+   "page": 21,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Positivity of questions",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table D2 shows that, consistent with our main findings, users wrote longer answers following the restriction (Column 2), and the sentiment of those answers became more positive",
+   "page": 21,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Positivity of answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table D3, we find that the linguistic complexity of answers posted in r/Italy increased relative to those in r/France after the restriction",
+   "page": 22,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D3"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Lexical complexity of questions",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table D3, we find that the linguistic complexity of answers posted in r/Italy increased relative to those in r/France after the restriction",
+   "page": 22,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D3"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Lexical complexity of answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Also, the net votes of answers increased post-restriction (Column 3), again consistent with the main analysis.",
+   "page": 22,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D3"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Net votes received by answers",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table D4 reports the impact on posting frequency.",
+   "page": 22,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D4"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Weekly question frequency",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table D4 reports the impact on posting frequency.",
+   "page": 22,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D4"
+   ],
+   "statement": "In Italy ChatGPT Ban, r/France versus r/Italy on Weekly answer frequency",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results, presented in Table E1, show that across both scenarios, participants reported they would invest more effort in their responses",
+   "page": 35,
+   "estimand_id": "E41",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E1"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Effort invested (answer length)",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Table E1, show that across both scenarios, participants reported they would invest more effort in their responses, write answers that are more positive in tone",
+   "page": 35,
+   "estimand_id": "E42",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E1"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Friendliness (positive tone)",
+   "check": "page"
+  },
+  {
+   "quote": "The results, presented in Table E1, show that across both scenarios, participants reported they would invest more effort in their responses, write answers that are more positive in tone and demonstrate greater depth of knowledge",
+   "page": 35,
+   "estimand_id": "E43",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E1"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Depth of knowledge (answer complexity)",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E44",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "Platform Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Effort invested (answer length), for Platform Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E45",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Platform Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Friendliness (positive tone), for Platform Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E46",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Platform Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Depth of knowledge (answer complexity), for Platform Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E47",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Effort invested (answer length), for Full/Nationwide Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E48",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Friendliness (positive tone), for Full/Nationwide Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E49",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Depth of knowledge (answer complexity), for Full/Nationwide Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E50",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "Platform Restriction Scenario vs Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Effort invested (answer length), for Platform Restriction Scenario vs Full/Nationwide Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E51",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Platform Restriction Scenario vs Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Friendliness (positive tone), for Platform Restriction Scenario vs Full/Nationwide Restriction Scenario",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table E2 in which the ”Effect” column summarizes whether the two restriction scenarios produce differences only in effect size (”Magnitude”)",
+   "page": 35,
+   "estimand_id": "E52",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Platform Restriction Scenario vs Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Scenario-based Experiment, Allowed to use AI versus Prohibited from using AI on Depth of knowledge (answer complexity), for Platform Restriction Scenario vs Full/Nationwide Restriction Scenario",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We operationalize the users’ experience on the platform by considering the date on which the user joined the treated and control platforms.",
+   "page": 14,
+   "label": "higher platform experience vs lower platform experience",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "date on which the user joined the treated and control platforms.",
+   "ordered_by": "experience",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "To measure the credibility of the users in the treatment, we take advantage of the “Reputation Score” on Stack Overflow.",
+   "page": 14,
+   "label": "higher credibility vs lower credibility",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Reputation Score on Stack Overflow and Reddit Karma on Reddit.",
+   "ordered_by": "credibility",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "The other half of participants were asked to “Consider the same forum in both situations: 1) When using generative AI is allowed on this forum (and on other platforms). 2) When using generative AI is NOT allowed on this forum, while it remains freely available and widely used on other platforms.”",
+   "page": 35,
+   "label": "Platform Restriction Scenario",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "half of the participants were asked to “Consider the same forum in both situations: 1) When using generative AI is allowed on this forum... 2) When using generative AI is NOT allowed",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "To mirror the Italy natural experiment, half of the participants were asked to “Consider the same forum in both situations: 1) when the use of generative AI is allowed and 2) when it is not.”",
+   "page": 35,
+   "label": "Full/Nationwide Restriction Scenario",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "half of the participants were asked to “Consider the same forum in both situations: 1) when the use of generative AI is allowed and 2) when it is not.”",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results using a two-sided independent sample t-test.",
+   "page": 35,
+   "label": "Platform Restriction Scenario vs Full/Nationwide Restriction Scenario",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "The difference in AI restriction effect between participants in the Platform Restriction Scenario and the Full/Nationwide Restriction Scenario.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

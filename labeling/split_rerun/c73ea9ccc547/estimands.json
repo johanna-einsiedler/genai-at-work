@@ -1,0 +1,196 @@
+{
+ "tasks": [
+  {
+   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Creative tasks",
+   "description": "Creative tasks, including brainstorming and writing persuasively.",
+   "sample": "Consultants at Boston Consulting Group",
+   "check": "page"
+  },
+  {
+   "quote": "However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help.",
+   "page": 1,
+   "task_id": "T2",
+   "name": "Analytical tasks",
+   "description": "Tasks requiring evidence-based reasoning such as interpreting data from spreadsheets.",
+   "sample": "Consultants at Boston Consulting Group",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+   "page": 1,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "No AI access",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI access",
+   "sample": "Consultants at Boston Consulting Group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+   "page": 1,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "GPT-4 AI access",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-4 AI access (i.e. ChatGPT)",
+   "sample": "Consultants at Boston Consulting Group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+   "page": 1,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "GPT-4 AI access after training",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-4 AI access after 30 minutes of training",
+   "sample": "Consultants at Boston Consulting Group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "produced work that independent human evaluators rated about 40% better on average",
+   "page": 1,
+   "outcome_id": "O1",
+   "measure": "Work quality",
+   "unit": "% better",
+   "direction": "up",
+   "how_measured": "rated by independent human evaluators",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "page": 1,
+   "outcome_id": "O2",
+   "measure": "Time taken",
+   "unit": "% faster",
+   "direction": "down",
+   "how_measured": "time taken to complete task",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot",
+   "page": 1,
+   "outcome_id": "O3",
+   "measure": "Correctness",
+   "unit": "% of the time",
+   "direction": "up",
+   "how_measured": "percentage of time correct",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average",
+   "page": 1,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Work quality.",
+   "check": "page"
+  },
+  {
+   "quote": "produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "page": 1,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Time taken.",
+   "check": "page"
+  },
+  {
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot",
+   "page": 1,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, GPT-4 AI access versus No AI access on Correctness.",
+   "check": "page"
+  },
+  {
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
+   "page": 1,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, GPT-4 AI access after training versus No AI access on Correctness.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

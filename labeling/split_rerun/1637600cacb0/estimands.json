@@ -1,0 +1,744 @@
+{
+ "tasks": [
+  {
+   "quote": "We administered clinical vignettes[47] in simulated primary care scenarios across three economically and geographically diverse countries: Indonesia, Kenya, and the Netherlands.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Clinical vignettes",
+   "description": "Participants were administered 4 clinical vignettes designed to simulate primary care patient-physician consultations and their recommended diagnostic and management actions were evaluated against evidence-based rubrics.",
+   "sample": "249 resident and attending physicians in family and internal medicine in Indonesia, Kenya, and the Netherlands",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control group participants were not provided with any specific technology or additional resources and were asked not to use internet search.",
+   "page": 9,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Without Access",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to a large language model and no access to internet search or other traditional resources.",
+   "sample": "Physicians randomized to the control group.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API through an interface developed by Maastricht University.",
+   "page": 8,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "With Access",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to GPT-4o through an integrated interface, with optional usage and provided prompting instructions.",
+   "sample": "Physicians randomized to the intervention group.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "To assess the baseline performance of the LLM alone, we input the vignette cases exactly as they were shown to physicians into GPT-4o exactly once",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-4o benchmark",
+   "is_reference": true,
+   "control_type": "ai_alone",
+   "treatment": "Vignettes evaluated directly by GPT-4o using zero-shot prompting with no human intervention.",
+   "sample": "LLM model (GPT-4o)",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The primary outcome was calculated as the weighted sum of present items divided by the weighted sum of total possible items, creating a percent correct score per vignette.",
+   "page": 10,
+   "outcome_id": "O1",
+   "measure": "Average Physician Vignette Score",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Graded by independent reviewers against context-specific, evidence-based best practice rubrics where each item was assessed as present or absent and weighted by clinical significance.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 2: Comparison of Average Physician Vignette Scores Across Countries With and Without LLM access... Median(IQR)",
+   "page": 22,
+   "outcome_id": "O2",
+   "measure": "Interquartile Range (IQR) of Vignette Scores",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "The spread of average vignette scores between the 25th and 75th percentiles.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "T able 2: Comparison of Average Physician Vignette Scores Across Countries With and Without LLM access Without Access",
+   "page": 22,
+   "outcome_id": "O3",
+   "measure": "Standard Deviation (SD) of Vignette Scores",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "The standard deviation calculated from the average vignette scores.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 2: Comparison of Average Physician Vignette Scores Across Countries With and Without LLM access... Mean(SD)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2: Comparison of Average Physician Vignette Scores Across Countries With and Without LLM access... Min-Max Difference (Min-Max)",
+   "page": 22,
+   "outcome_id": "O4",
+   "measure": "Min-Max Difference of Vignette Scores",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "The range calculated as the difference between the lowest and highest average vignette scores within the group.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "followed by Indonesia 10.7% (95% CI: 5.7 to 15.7, p <0.001)",
+   "page": 3,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Indonesia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Kenya",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "and the Netherlands 7.2% (95% CI: 3.7 to 10.7, p<0.001).",
+   "page": 3,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Netherlands",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for Netherlands",
+   "check": "page"
+  },
+  {
+   "quote": "We found a correspondingly smaller effect of 10.6% (95% CI: 3.4 to 17.9, p=0.006) for the internal medicine residents",
+   "page": 3,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "internal medicine",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T1 versus C1 on O1, for internal medicine",
+   "check": "page"
+  },
+  {
+   "quote": "which found a larger effect of 20.5% (95% CI: 13.5 to 27.5, p<0.001) for the non-internal medicine subgroup.",
+   "page": 3,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "non-internal medicine",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T1 versus C1 on O1, for non-internal medicine",
+   "check": "page"
+  },
+  {
+   "quote": "and a corresponding larger difference between the Indonesian and Kenyan physicians of 7.3% (95% CI: 0.1 to 14.5, p=0.05).",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Indonesia vs Kenya",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for Indonesia vs Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "We found a smaller, but still negative, effect for the difference between the Indonesian and Dutch physicians of -3.5%",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Indonesia vs Netherlands",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for Indonesia vs Netherlands",
+   "check": "page"
+  },
+  {
+   "quote": "We found a significant reduction in the cross-country difference in mean physicians scores between the Kenyan and Dutch samples",
+   "page": 4,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Kenya vs Netherlands",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for Kenya vs Netherlands",
+   "check": "page"
+  },
+  {
+   "quote": "In Indonesia, we found that the High Usage sub group scored higher than the Low Usage sub group on our vignettes by 16.1%",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High Usage vs Low Usage in Indonesia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for High Usage vs Low Usage in Indonesia",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "In Kenya, the estimated difference was 8.4% (95% CI: 1.1 to 15.6, p=0.03).",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High Usage vs Low Usage in Kenya",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for High Usage vs Low Usage in Kenya",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "In the Netherlands, the difference was 7.5% (95% CI: 1.6 to 13.3, p=0.01).",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High Usage vs Low Usage in Netherlands",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for High Usage vs Low Usage in Netherlands",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "In Indonesia, we found a larger Inter-quartile Range (IQR) for physicians with access (17.7%) compared to those without (10.1%).",
+   "page": 3,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Indonesia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O2, for Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, for the Kenyan samples the IQR was narrower for those with access (9.7%) compared to those the without (16.9%).",
+   "page": 3,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Kenya",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O2, for Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "In the Netherlands we observed a similar IQR range for those with access (10.8%) to those without (9%).",
+   "page": 3,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Netherlands",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O2, for Netherlands",
+   "check": "page"
+  },
+  {
+   "quote": "Standard deviations were larger for physicians with access in Indonesia (12.9) compared to those without (9.5)",
+   "page": 3,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Indonesia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O3, for Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "Standard deviations were broadly similar in Kenya.",
+   "page": 3,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Kenya",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O3, for Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "and also for those with access in the Netherlands (10.9) compared to without (6.5).",
+   "page": 3,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Netherlands",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O3, for Netherlands",
+   "check": "page"
+  },
+  {
+   "quote": "In the Indonesian sample, the difference between the lowest and the highest scorers was greater for those with access (49.5%) than without (42.2%).",
+   "page": 3,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Indonesia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O4, for Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "In Kenya, we detected a similar difference for those with access (39.9%) compared to those without (37.4%).",
+   "page": 4,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Kenya",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O4, for Kenya",
+   "check": "near_page"
+  },
+  {
+   "quote": "This was even more pronounced for the Netherlands, where the difference for those with access (55.9%) was larger than for those without (25.4%).",
+   "page": 3,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Netherlands",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C1 on O4, for Netherlands",
+   "check": "page"
+  },
+  {
+   "quote": "the model outperformed the highest-scoring physicians who did not have access to an LLM in Indonesia(LLM=66.7%, Best Physician=59.8%)",
+   "page": 4,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Indonesia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, A1 versus C1 on O1, for Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure 2, the model outperformed the highest-scoring physicians",
+   "page": 4,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Kenya",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, A1 versus C1 on O1, for Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "The GPT-4o benchmark score is included in both the With and Without access groups as a reference.",
+   "page": 19,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Netherlands",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, A1 versus C1 on O1, for Netherlands",
+   "check": "page"
+  },
+  {
+   "quote": "In Indonesia, the LLM scored 66.7%, putting it below the 90th percentile (69.4%).",
+   "page": 4,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Indonesia",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus A1 on O1, for Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "In Kenya, the LLM scored 70.2%, putting it below the 75th percentile (72.4%).",
+   "page": 4,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Kenya",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus A1 on O1, for Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "While, in the Netherlands the LLM scored 74.2%, putting it above the 90th percentile (72.9%), but below the 95th percentile (77.4%).",
+   "page": 4,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Netherlands",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus A1 on O1, for Netherlands",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We recruited 249 resident physicians: 81 in Indonesia, 60 in Kenya, and 108 in the Netherlands.",
+   "page": 3,
+   "label": "Indonesia",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "physicians in Indonesia",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Data were collected in August–September 2024 (Netherlands), November 2024 (Indonesia), and January 2025 (Kenya).",
+   "page": 3,
+   "label": "Kenya",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "physicians in Kenya",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the Netherlands, all participants were family medicine specialists, 83% were residents and 17% were attending physicians.",
+   "page": 3,
+   "label": "Netherlands",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "physicians in the Netherlands",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "In Kenya, 45% were internal medicine residents, while the remaining 55% were either first-year residents in other specialties",
+   "page": 3,
+   "label": "internal medicine",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "internal medicine residents",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "We refer to this group collectively as the non-internal medicine subgroup throughout.",
+   "page": 3,
+   "label": "non-internal medicine",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "first-year residents in other specialties (i.e., surgery, anesthesiology, and pediatrics) or post-internship pre-residency medical officers",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 2... Panel B - Cross-National Effects... Indonesia - Kenya",
+   "page": 22,
+   "label": "Indonesia vs Kenya",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Interaction comparing the LLM effect between physicians in Indonesia and Kenya.",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 2... Panel B - Cross-National Effects... Indonesia - Netherlands",
+   "page": 22,
+   "label": "Indonesia vs Netherlands",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Interaction comparing the LLM effect between physicians in Indonesia and the Netherlands.",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 2... Panel B - Cross-National Effects... Kenya - Netherlands",
+   "page": 22,
+   "label": "Kenya vs Netherlands",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Interaction comparing the LLM effect between physicians in Kenya and the Netherlands.",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 3: Comparison of Average Physician Vignette Scores Across Countries with High and Low Usage... Indonesia",
+   "page": 23,
+   "label": "High Usage vs Low Usage in Indonesia",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "physicians in the intervention group in Indonesia split by the median rate of LLM use",
+   "ordered_by": "usage rate",
+   "position": "high",
+   "check": "fragments"
+  },
+  {
+   "quote": "T able 3: Comparison of Average Physician Vignette Scores Across Countries with High and Low Usage Lo w Usage",
+   "page": 23,
+   "label": "High Usage vs Low Usage in Kenya",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "physicians in the intervention group in Kenya split by the median rate of LLM use",
+   "ordered_by": "usage rate",
+   "position": "high",
+   "model_quote": "Table 3: Comparison of Average Physician Vignette Scores Across Countries with High and Low Usage... Kenya",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 3: Comparison of Average Physician Vignette Scores Across Countries with High and Low Usage... Netherlands",
+   "page": 23,
+   "label": "High Usage vs Low Usage in Netherlands",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "physicians in the intervention group in the Netherlands split by the median rate of LLM use",
+   "ordered_by": "usage rate",
+   "position": "high",
+   "check": "fragments"
+  }
+ ],
+ "horizons": []
+}

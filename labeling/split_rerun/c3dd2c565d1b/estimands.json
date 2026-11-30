@@ -1,0 +1,1164 @@
+{
+ "tasks": [
+  {
+   "quote": "In each session, participants completed two academic writing tasks focused on education policy topics such as standardized testing, school choice, technology in education, and higher education funding.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Academic writing tasks",
+   "description": "Participants completed two academic writing tasks per session focused on education policy under counterbalanced conditions (with and without ChatGPT). Includes an error detection assessment during the AI condition and a delayed post-test without AI to measure learning transfer.",
+   "sample": "240 university students from eight countries",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the no-AI condition, participants wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems.",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Without AI",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard word-processing software with basic spell-check tools but without access to generative AI.",
+   "sample": "240 university students",
+   "n": 240,
+   "n_quote": "A total of 240 students participated in the study",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the AI condition, participants had unrestricted access to ChatGPT-4 (GPT-4 model, version as of October 2024) through a custom interface that logged all prompts and responses.",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "With ChatGPT-4",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Unrestricted access to ChatGPT-4 for idea generation, drafting, editing, or grammar checking.",
+   "sample": "240 university students",
+   "n": 240,
+   "n_quote": "A total of 240 students participated in the study",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Error detection was assessed during the AI condition by introducing controlled grammatical and factual errors in AI-generated text",
+   "page": 9,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Descriptive (No comparison)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison condition; metrics recorded only within the AI condition.",
+   "sample": "240 university students",
+   "n": 240,
+   "n_quote": "A total of 240 students participated in the study",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Writing quality was evaluated by two independent expert raters who were blind to participant characteristics and experimental conditions.",
+   "page": 8,
+   "outcome_id": "O1",
+   "measure": "Writing quality",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "scored on a validated rubric assessing argumentation, organization, evidence use, and mechanics using a 10-point scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Time on task measured the total time taken from task presentation to final submission, recorded automatically by the experimental software.",
+   "page": 9,
+   "outcome_id": "O2",
+   "measure": "Time on task",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "total time taken from task presentation to final submission, recorded automatically",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Self-efficacy was measured using three 7-point Likert scale items assessing participants’ confidence in their writing, organization of ideas, and grammatical accuracy.",
+   "page": 9,
+   "outcome_id": "O3",
+   "measure": "Self-efficacy",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "three 7-point Likert scale items assessing participants' confidence",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Error detection rate was calculated as the percentage of seeded errors corrected by participants in their final submission.",
+   "page": 9,
+   "outcome_id": "O4",
+   "measure": "Error detection rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "percentage of seeded errors corrected by participants in their final submission",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The number of uncorrected errors in final submissions followed a similar pattern",
+   "page": 13,
+   "outcome_id": "O5",
+   "measure": "Uncorrected errors",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "number of uncorrected errors in final submissions",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Accessibility barriers were assessed using a 5-item scale developed for this study measuring perceived barriers in using the AI interface.",
+   "page": 9,
+   "outcome_id": "O6",
+   "measure": "Accessibility barriers",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "5-item scale developed for this study measuring perceived barriers",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "accessibility_barriers",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions.",
+   "page": 17,
+   "outcome_id": "O7",
+   "measure": "Acceptance of AI suggestions without modification",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "percentage of time AI suggestions were accepted without modification",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Across all participants, ChatGPT access significantly improved writing quality",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0)",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low-SES",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Low-SES.",
+   "check": "page"
+  },
+  {
+   "quote": "followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1)",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Middle-SES",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Middle-SES.",
+   "check": "page"
+  },
+  {
+   "quote": "while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High-SES",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for High-SES.",
+   "check": "page"
+  },
+  {
+   "quote": "accounting for 56% of the differential gain between low- and high-SES students.",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-SES vs high-SES",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES vs high-SES.",
+   "check": "page"
+  },
+  {
+   "quote": "Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5)",
+   "page": 13,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-native developing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4)",
+   "page": 13,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-native proficient",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native proficient.",
+   "check": "page"
+  },
+  {
+   "quote": "while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Native English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Native English.",
+   "check": "page"
+  },
+  {
+   "quote": "With AI access, non-native developing speakers nearly closed the gap with native speakers",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "non-native developing vs native English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for non-native developing vs native English.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2)",
+   "page": 13,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "With disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for With disability.",
+   "check": "page"
+  },
+  {
+   "quote": "than students without disabilities (+ 2.0 points, from 6.4 to 8.4)",
+   "page": 13,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Without disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities",
+   "page": 13,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for with disability vs without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-SES with below-median digital literacy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with below-median digital literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points",
+   "page": 12,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-SES with above-median digital literacy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with above-median digital literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains",
+   "page": 15,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "multiple disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for multiple disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).",
+   "page": 11,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).",
+   "page": 14,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "With disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task, for With disability.",
+   "check": "page"
+  },
+  {
+   "quote": "students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).",
+   "page": 14,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Without disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task, for Without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "The condition × disability status interaction was significant (F(1,238) = 18.4, p < 0.001, η² = 0.07, 95% CI [0.04, 0.10]).",
+   "page": 14,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Time on task, for with disability vs without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).",
+   "page": 11,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9)",
+   "page": 14,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "With disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for With disability.",
+   "check": "page"
+  },
+  {
+   "quote": "than students without disabilities (+ 0.9, from 5.2 to 6.1).",
+   "page": 14,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Without disability",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "The condition × disability status interaction was significant (F(1,238) = 24.6, p < 0.001, η² = 0.09, 95% CI [0.05, 0.13]).",
+   "page": 14,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for with disability vs without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "This effect was particularly pronounced for students with dyslexia (+ 2.4)",
+   "page": 14,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Dyslexia",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Dyslexia.",
+   "check": "page"
+  },
+  {
+   "quote": "and ADHD (+ 2.2),",
+   "page": 14,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "ADHD",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for ADHD.",
+   "check": "page"
+  },
+  {
+   "quote": "and somewhat smaller for students with autism spectrum disorder (+ 1.4).",
+   "page": 14,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Autism spectrum disorder",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Autism spectrum disorder.",
+   "check": "page"
+  },
+  {
+   "quote": "Native speakers detected 78% (SD = 14%) of seeded errors",
+   "page": 13,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Native English.",
+   "check": "page"
+  },
+  {
+   "quote": "non-native proficient speakers detected 62% (SD = 18%);",
+   "page": 13,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Non-native proficient",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native proficient.",
+   "check": "page"
+  },
+  {
+   "quote": "and non-native developing speakers detected only 41% (SD = 16%).",
+   "page": 13,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62%",
+   "page": 13,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "native English vs non-native proficient",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native proficient.",
+   "check": "page"
+  },
+  {
+   "quote": "native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors",
+   "page": 13,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "native English vs non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41%",
+   "page": 13,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "non-native proficient vs non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for non-native proficient vs non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "their error detection rates were lowest (32%,",
+   "page": 15,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "multiple disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for multiple disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 68% for students with no disadvantaged statuses)",
+   "page": 15,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "no disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for no disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "native speakers left 0.7 errors (SD = 0.8)",
+   "page": 13,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Native English.",
+   "check": "page"
+  },
+  {
+   "quote": "non-native proficient speakers left 1.1 errors (SD = 1.0)",
+   "page": 13,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Non-native proficient",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native proficient.",
+   "check": "page"
+  },
+  {
+   "quote": "and non-native developing speakers left 2.3 errors (SD = 1.2)",
+   "page": 13,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native developing.",
+   "check": "page"
+  },
+  {
+   "quote": "their uncorrected errors highest (3.1,",
+   "page": 15,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "multiple disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for multiple disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 0.6)",
+   "page": 15,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "no disadvantaged statuses",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for no disadvantaged statuses.",
+   "check": "page"
+  },
+  {
+   "quote": "Path a (Disability status → Accessibility barriers): β = 1.35, p < 0.001",
+   "page": 10,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "with disability vs without disability",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Accessibility barriers, for with disability vs without disability.",
+   "check": "page"
+  },
+  {
+   "quote": "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions.",
+   "page": 17,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "Non-native developing",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Non-native developing.",
+   "check": "not_found"
+  },
+  {
+   "quote": "31% for native speakers",
+   "page": 17,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "Native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Native English.",
+   "check": "page"
+  },
+  {
+   "quote": "accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)",
+   "page": 17,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "non-native developing vs native English",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup_difference",
+   "exhibits": [],
+   "statement": "In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for non-native developing vs native English.",
+   "check": "not_found"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Low-SES students (n = 80) were typically first-generation university students with below-median household income for their country and limited educational resources",
+   "page": 5,
+   "label": "Low-SES",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "first-generation university students with below-median household income for their country and limited educational resources",
+   "ordered_by": "socioeconomic status",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Middle-SES students (n = 80) generally had parents with some college education, median household income, and moderate educational resources",
+   "page": 5,
+   "label": "Middle-SES",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "parents with some college education, median household income, and moderate educational resources",
+   "ordered_by": "socioeconomic status",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "High-SES students (n = 80) had college-educated parents, above-median household income, and extensive educational resources",
+   "page": 5,
+   "label": "High-SES",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "college-educated parents, above-median household income, and extensive educational resources",
+   "ordered_by": "socioeconomic status",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "accounting for 56% of the differential gain between low- and high-SES students.",
+   "page": 12,
+   "label": "low-SES vs high-SES",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "low-SES compared to high-SES",
+   "ordered_by": "socioeconomic status",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Native English speakers (n = 80) had English as their first language and were educated in English-medium institutions from primary school.",
+   "page": 7,
+   "label": "Native English",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "English as their first language and were educated in English-medium institutions from primary school",
+   "ordered_by": "language proficiency",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Non-native proficient speakers (n = 80) used English as an additional language but demonstrated advanced proficiency",
+   "page": 7,
+   "label": "Non-native proficient",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "used English as an additional language but demonstrated advanced proficiency",
+   "ordered_by": "language proficiency",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "Non-native developing speakers (n = 80) had moderate English proficiency (TOEFL iBT 60–80 or IELTS 5.5–6.5) and typically received language support services",
+   "page": 7,
+   "label": "Non-native developing",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "moderate English proficiency (TOEFL iBT 60–80 or IELTS 5.5–6.5) and typically received language support services",
+   "ordered_by": "language proficiency",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "With AI access, non-native developing speakers nearly closed the gap with native speakers",
+   "page": 13,
+   "label": "non-native developing vs native English",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "non-native developing speakers compared to native English speakers",
+   "ordered_by": "language proficiency",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "80 participants had diagnosed learning or communication disabilities",
+   "page": 7,
+   "label": "With disability",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "diagnosed learning or communication disabilities",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "160 participants reported no diagnosed disabilities.",
+   "page": 7,
+   "label": "Without disability",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "reported no diagnosed disabilities",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities",
+   "page": 13,
+   "label": "with disability vs without disability",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "students with disabilities compared to students without disabilities",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Diagnosed conditions included dyslexia (n = 38)",
+   "page": 7,
+   "label": "Dyslexia",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "students with dyslexia",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "attention deficit hyperactivity disorder (n = 24)",
+   "page": 7,
+   "label": "ADHD",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "students with attention deficit hyperactivity disorder",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "autism spectrum disorder (n = 12)",
+   "page": 7,
+   "label": "Autism spectrum disorder",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "students with autism spectrum disorder",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "whereas those with below-median digital literacy gained only + 2.1 points.",
+   "page": 12,
+   "label": "low-SES with below-median digital literacy",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Low-SES students with below-median digital literacy",
+   "ordered_by": "digital literacy",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Low-SES students with above-median digital literacy gained + 3.2 points",
+   "page": 12,
+   "label": "low-SES with above-median digital literacy",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Low-SES students with above-median digital literacy",
+   "ordered_by": "digital literacy",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains",
+   "page": 15,
+   "label": "multiple disadvantaged statuses",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability)",
+   "ordered_by": "number of disadvantaged statuses",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 68% for students with no disadvantaged statuses",
+   "page": 15,
+   "label": "no disadvantaged statuses",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "students with no disadvantaged statuses",
+   "ordered_by": "number of disadvantaged statuses",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62%",
+   "page": 13,
+   "label": "native English vs non-native proficient",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "native English speakers compared to non-native proficient speakers",
+   "ordered_by": "language proficiency",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors",
+   "page": 13,
+   "label": "native English vs non-native developing",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "native English speakers compared to non-native developing speakers",
+   "ordered_by": "language proficiency",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41%",
+   "page": 13,
+   "label": "non-native proficient vs non-native developing",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "non-native proficient speakers compared to non-native developing speakers",
+   "ordered_by": "language proficiency",
+   "position": "middle",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

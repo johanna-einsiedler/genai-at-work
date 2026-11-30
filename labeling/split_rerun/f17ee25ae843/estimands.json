@@ -1,0 +1,663 @@
+{
+ "tasks": [
+  {
+   "quote": "The lower complexity task required writing Excel formulas for data parsing and string manipulation to separate employee names and generate new IDs",
+   "page": 32,
+   "task_id": "T1",
+   "name": "Lower Complexity Task",
+   "description": "Data parsing and string manipulation to separate employee names and generate new IDs.",
+   "sample": "Undergraduate students",
+   "check": "page"
+  },
+  {
+   "quote": "The higher complexity task involved writing Excel formulas to assess customer purchasing behaviors by calculating total orders, average, and total sales revenue",
+   "page": 31,
+   "task_id": "T2",
+   "name": "Higher Complexity Task",
+   "description": "Writing Excel formulas to assess customer purchasing behaviors and determine discount eligibility.",
+   "sample": "Undergraduate students",
+   "check": "page"
+  },
+  {
+   "quote": "The experiment design is multi-level with two observations from each participant. Level 1 of the model is at the task level",
+   "page": 34,
+   "task_id": "T3",
+   "name": "Pooled Excel Tasks",
+   "description": "Pooled over T1 and T2: combined analysis of both the lower and higher complexity Excel tasks.",
+   "sample": "Undergraduate students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "To incorporate participants who were assigned AI assistance but chose not to use it, we estimated the multilevel models using a three-group specification: (1) not assigned AI (base case)",
+   "page": 35,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Not Assigned AI",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI assistance was provided for the task.",
+   "sample": "Undergraduate students",
+   "n": 213,
+   "n_quote": "Three of the 216 participants failed the attention check and were removed from the analysis, for a final sample size of 213.",
+   "n_page": 30,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "(3) assigned AI but did not use it.",
+   "page": 35,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Assigned, did not use AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assigned to the AI assistance condition but chose not to use it.",
+   "sample": "Undergraduate students",
+   "n": 83,
+   "n_quote": "83 participants chose not to use AI assistance when it was assigned and are considered a separate subgroup for the analysis",
+   "n_page": 31,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "(2) assigned AI and used it",
+   "page": 35,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Assigned, used AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assigned to the AI assistance condition and chose to use it (a general-purpose LLM, Llama-2 70b).",
+   "sample": "Undergraduate students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Objective performance was assessed based on the number of correctly executed steps required to reach the final solution",
+   "page": 33,
+   "outcome_id": "O1",
+   "measure": "Objective Performance",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "using the same automated grading system employed in the course",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Perceived performance was measured using items from Bala (2013)",
+   "page": 33,
+   "outcome_id": "O2",
+   "measure": "Perceived Performance",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "self-report on a 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "process satisfaction by items adapted from Fuller et al. (2006)",
+   "page": 33,
+   "outcome_id": "O3",
+   "measure": "Process Satisfaction",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "self-report on a 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "perceived efficiency by items adapted from Devaraj et al. (2002)",
+   "page": 34,
+   "outcome_id": "O4",
+   "measure": "Perceived Efficiency",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "self-report on a 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Psychological ownership was measured with items adapted from Pierce et al. (2001) and Avey et al. (2009).",
+   "page": 33,
+   "outcome_id": "O5",
+   "measure": "Psychological Ownership",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "self-report on a 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Perceived autonomy was measured by adapting items from decision-making autonomy and work methods autonomy",
+   "page": 33,
+   "outcome_id": "O6",
+   "measure": "Perceived Autonomy",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "self-report on a 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "AI assistance did not significantly affect objective performance (p = 0.328)",
+   "page": 36,
+   "estimand_id": "E1",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Objective Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, participants who were assigned AI but did not use it did not significantly differ from the base case across any outcome.",
+   "page": 36,
+   "estimand_id": "E2",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Objective Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "Step 1 across the outcome variables also shows that there is no significant effect of the interaction between use of AI assistance and task complexity across objective performance (p = 0.272)",
+   "page": 36,
+   "estimand_id": "E3",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Objective Performance, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "AI Assistance Not Used x Task Complexity",
+   "page": 57,
+   "estimand_id": "E4",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Objective Performance, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "we observed a significant negative main effect of AI assistance on perceived performance (p < 0.001)",
+   "page": 36,
+   "estimand_id": "E5",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Perceived Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "AI Assistance Not Used",
+   "page": 57,
+   "estimand_id": "E6",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Perceived Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI Assistance Used × Task Complexity interaction is significant for perceived performance (p < .05)",
+   "page": 36,
+   "estimand_id": "E7",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Perceived Performance, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "AI Assistance Not Used x Task Complexity",
+   "page": 57,
+   "estimand_id": "E8",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Perceived Performance, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "we observed a significant negative main effect of AI assistance on perceived performance (p < 0.001), process satisfaction (p < 0.001), and perceived efficiency (p < 0.01).",
+   "page": 36,
+   "estimand_id": "E9",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Process Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "AI Assistance Not Used",
+   "page": 58,
+   "estimand_id": "E10",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Process Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "Step 1 across the outcome variables also shows that there is no significant effect of the interaction between use of AI assistance and task complexity across objective performance (p = 0.272), process satisfaction (p = 0.112), or perceived efficiency (p = 0.921).",
+   "page": 36,
+   "estimand_id": "E11",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Process Satisfaction, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "AI Assistance Not Used x Task Complexity",
+   "page": 58,
+   "estimand_id": "E12",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Process Satisfaction, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "we observed a significant negative main effect of AI assistance on... and perceived efficiency (p < 0.01).",
+   "page": 36,
+   "estimand_id": "E13",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Perceived Efficiency.",
+   "check": "fragments"
+  },
+  {
+   "quote": "AI Assistance Not Used",
+   "page": 59,
+   "estimand_id": "E14",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Perceived Efficiency.",
+   "check": "other_page"
+  },
+  {
+   "quote": "there is no significant effect of the interaction between use of AI assistance and task complexity across... or perceived efficiency (p = 0.921).",
+   "page": 36,
+   "estimand_id": "E15",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Perceived Efficiency, for Higher complexity vs Lower complexity.",
+   "check": "fragments"
+  },
+  {
+   "quote": "AI Assistance Not Used x Task Complexity",
+   "page": 59,
+   "estimand_id": "E16",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Perceived Efficiency, for Higher complexity vs Lower complexity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In other words, the utilization of AI assistance reduced the individual’s psychological ownership of the output and reduced the perceived autonomy of the process.",
+   "page": 37,
+   "estimand_id": "E17",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Psychological Ownership.",
+   "check": "page"
+  },
+  {
+   "quote": "Receiving but not utilizing AI assistance was not significantly associated with either mediator.",
+   "page": 37,
+   "estimand_id": "E18",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Psychological Ownership.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction effect of AI assistance and task complexity on psychological ownership, in Step 2, was not significant (p = 0.263).",
+   "page": 38,
+   "estimand_id": "E19",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Psychological Ownership, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "AI Assistance Not Used x Task Complexity",
+   "page": 56,
+   "estimand_id": "E20",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Psychological Ownership, for Higher complexity vs Lower complexity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Step 2 revealed a significant negative effect of AI assistance use on the two mediators... and perceived autonomy",
+   "page": 37,
+   "estimand_id": "E21",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Perceived Autonomy.",
+   "check": "fragments"
+  },
+  {
+   "quote": "AI Assistance Not Used",
+   "page": 56,
+   "estimand_id": "E22",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Perceived Autonomy.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The interaction effect of AI assistance utilization and task complexity on autonomy, in Step 2, was not significant (p = 0.376).",
+   "page": 38,
+   "estimand_id": "E23",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, used AI versus Not Assigned AI on Perceived Autonomy, for Higher complexity vs Lower complexity.",
+   "check": "page"
+  },
+  {
+   "quote": "AI Assistance Not Used x Task Complexity",
+   "page": 56,
+   "estimand_id": "E24",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Higher complexity vs Lower complexity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Pooled Excel Tasks, Assigned, did not use AI versus Not Assigned AI on Perceived Autonomy, for Higher complexity vs Lower complexity.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Step 1 across the outcome variables also shows that there is no significant effect of the interaction between use of AI assistance and task complexity",
+   "page": 36,
+   "label": "Higher complexity vs Lower complexity",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "The difference in the treatment effect between the higher complexity task and the lower complexity task, captured by the interaction term.",
+   "ordered_by": "task complexity",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

@@ -1,0 +1,771 @@
+{
+ "tasks": [
+  {
+   "quote": "Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing to resolve AI-ineligible chats themselves.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Customer service chats",
+   "description": "Customer service workers handling and resolving online customer inquiries on Alibaba's Taobao e-commerce platform.",
+   "sample": "647 customer service workers",
+   "check": "not_found"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Workers fully handled all chats manually without the agentic AI system.",
+   "sample": "Control group workers",
+   "n": 345,
+   "n_quote": "345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.",
+   "page": 8,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Agentic AI system deployment where workers supervised AI-handled chats (and intervened if necessary) and fully handled AI-ineligible chats.",
+   "sample": "Treatment group workers",
+   "n": 302,
+   "n_quote": "345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Service speed is captured by chat duration, defined as the time elapsed between chat initiation and termination",
+   "page": 9,
+   "outcome_id": "out_duration",
+   "measure": "Chat Duration",
+   "unit": "log seconds",
+   "direction": "down",
+   "how_measured": "Time elapsed between chat initiation and termination",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Retrial is an indicator equal to one if the customer contacts the platform again regarding the same issue within seven days",
+   "page": 9,
+   "outcome_id": "out_retrial",
+   "measure": "Retrial Rate",
+   "unit": "share",
+   "direction": "down",
+   "how_measured": "Indicator if customer contacts again within 7 days",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Rating is measured on a five-point scale, with five being the highest rating.",
+   "page": 9,
+   "outcome_id": "out_rating",
+   "measure": "Customer Rating",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "1 to 5 customer satisfaction scale after service",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "concurrency, defined as the number of simultaneous chats at the start of the focal session",
+   "page": 10,
+   "outcome_id": "out_concurrent",
+   "measure": "Concurrency",
+   "unit": "chats",
+   "direction": "neutral",
+   "how_measured": "Number of simultaneous chats handled by a worker",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "multitasking analyses show that treated workers switched away from these focal chats less frequently",
+   "page": 3,
+   "outcome_id": "out_switch",
+   "measure": "Number of Chat Switch-Aways",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Number of times a worker switched away from the focal chat",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "total away time, defined as the total time the worker spends away from the focal chat interface",
+   "page": 10,
+   "outcome_id": "out_away",
+   "measure": "Total Away Time from Focal Chat",
+   "unit": "seconds",
+   "direction": "neutral",
+   "how_measured": "Total seconds spent away from the focal chat",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "outcome_id": "out_share",
+   "measure": "Share of Away Time from Focal Chat",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of active chat time spent on other simultaneous chats",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).",
+   "page": 9,
+   "outcome_id": "out_response_rate",
+   "measure": "Rating Response Rate",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Share of customers who submit a rating after the chat",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "survey response rate",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2. Total Effects on All Chats",
+   "page": 24,
+   "estimand_id": "est_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_duration",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Chat Duration, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Total Effects on All Chats",
+   "page": 24,
+   "estimand_id": "est_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_retrial",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Retrial Rate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Total Effects on All Chats",
+   "page": 24,
+   "estimand_id": "est_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rating",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Customer Rating, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table A2. Effects on Concurrency",
+   "page": 33,
+   "estimand_id": "est_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_concurrent",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In task_1, Treatment versus Control on Concurrency, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).",
+   "page": 9,
+   "estimand_id": "est_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_response_rate",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In task_1, Treatment versus Control on Rating Response Rate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Direct Effects on AI-Eligible Chats",
+   "page": 24,
+   "estimand_id": "est_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_duration",
+   "subgroup": "AI-Eligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Chat Duration, for AI-Eligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Direct Effects on AI-Eligible Chats",
+   "page": 24,
+   "estimand_id": "est_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_retrial",
+   "subgroup": "AI-Eligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Retrial Rate, for AI-Eligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Direct Effects on AI-Eligible Chats",
+   "page": 24,
+   "estimand_id": "est_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rating",
+   "subgroup": "AI-Eligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Customer Rating, for AI-Eligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table A2. Effects on Concurrency",
+   "page": 33,
+   "estimand_id": "est_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_concurrent",
+   "subgroup": "AI-Eligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In task_1, Treatment versus Control on Concurrency, for AI-Eligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Spillover Effects on AI-Ineligible Chats",
+   "page": 25,
+   "estimand_id": "est_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_duration",
+   "subgroup": "AI-Ineligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Chat Duration, for AI-Ineligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Spillover Effects on AI-Ineligible Chats",
+   "page": 25,
+   "estimand_id": "est_11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_retrial",
+   "subgroup": "AI-Ineligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Retrial Rate, for AI-Ineligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Spillover Effects on AI-Ineligible Chats",
+   "page": 25,
+   "estimand_id": "est_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rating",
+   "subgroup": "AI-Ineligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In task_1, Treatment versus Control on Customer Rating, for AI-Ineligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table A2. Effects on Concurrency",
+   "page": 33,
+   "estimand_id": "est_13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_concurrent",
+   "subgroup": "AI-Ineligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In task_1, Treatment versus Control on Concurrency, for AI-Ineligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7. (Mechanism) AI-Ineligible Chats: Worker Multitasking Behavior",
+   "page": 27,
+   "estimand_id": "est_14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_switch",
+   "subgroup": "AI-Ineligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In task_1, Treatment versus Control on Number of Chat Switch-Aways, for AI-Ineligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7. (Mechanism) AI-Ineligible Chats: Worker Multitasking Behavior",
+   "page": 27,
+   "estimand_id": "est_15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_away",
+   "subgroup": "AI-Ineligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In task_1, Treatment versus Control on Total Away Time from Focal Chat, for AI-Ineligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7. (Mechanism) AI-Ineligible Chats: Worker Multitasking Behavior",
+   "page": 27,
+   "estimand_id": "est_16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_share",
+   "subgroup": "AI-Ineligible Chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In task_1, Treatment versus Control on Share of Away Time from Focal Chat, for AI-Ineligible Chats",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel A. Algorithm-Triggered Technical Escalation",
+   "page": 25,
+   "estimand_id": "est_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_duration",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Chat Duration, for Algorithm-Triggered Technical Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel A. Algorithm-Triggered Technical Escalation",
+   "page": 25,
+   "estimand_id": "est_18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_retrial",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Retrial Rate, for Algorithm-Triggered Technical Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel A. Algorithm-Triggered Technical Escalation",
+   "page": 25,
+   "estimand_id": "est_19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rating",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Customer Rating, for Algorithm-Triggered Technical Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel B. Algorithm-Triggered Emotional Escalation",
+   "page": 25,
+   "estimand_id": "est_20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_duration",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Chat Duration, for Algorithm-Triggered Emotional Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel B. Algorithm-Triggered Emotional Escalation",
+   "page": 25,
+   "estimand_id": "est_21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_retrial",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Retrial Rate, for Algorithm-Triggered Emotional Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel B. Algorithm-Triggered Emotional Escalation",
+   "page": 25,
+   "estimand_id": "est_22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rating",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Customer Rating, for Algorithm-Triggered Emotional Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel C. Human-Initiated Escalation",
+   "page": 25,
+   "estimand_id": "est_23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_duration",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Chat Duration, for Human-Initiated Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel C. Human-Initiated Escalation",
+   "page": 25,
+   "estimand_id": "est_24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_retrial",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Retrial Rate, for Human-Initiated Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel C. Human-Initiated Escalation",
+   "page": 25,
+   "estimand_id": "est_25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rating",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Customer Rating, for Human-Initiated Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel D. No Escalation",
+   "page": 25,
+   "estimand_id": "est_26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_duration",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Chat Duration, for No Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel D. No Escalation",
+   "page": 25,
+   "estimand_id": "est_27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_retrial",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Retrial Rate, for No Escalation",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel D. No Escalation",
+   "page": 25,
+   "estimand_id": "est_28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_rating",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In task_1, Treatment versus Control on Customer Rating, for No Escalation",
+   "check": "fragments"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "AI-eligible chats involved standardized customer issues that could be resolved autonomously by the agentic AI system",
+   "page": 7,
+   "label": "AI-Eligible Chats",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "chats classified as AI-eligible",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI-ineligible chats involved non-standardized issues that required full human resolution.",
+   "page": 7,
+   "label": "AI-Ineligible Chats",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "chats classified as AI-ineligible",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Algorithm-triggered technical escalations... occur when the monitoring algorithm detects a customer inquiry that exceeds the capabilities of the agentic AI system",
+   "page": 13,
+   "label": "Algorithm-Triggered Technical Escalation",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "AI-eligible chats escalated automatically due to technical mismatch beyond AI capabilities",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Algorithm-triggered emotional escalations... occur when the algorithm detects customer frustration or doubts about the service encounter",
+   "page": 13,
+   "label": "Algorithm-Triggered Emotional Escalation",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "AI-eligible chats escalated automatically due to customer negative sentiment",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Human-initiated escalations... occur when the human supervisor takes over before algorithm-triggered escalation",
+   "page": 14,
+   "label": "Human-Initiated Escalation",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "AI-eligible chats where human supervisor voluntarily intervenes",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "chats, or 35.0 percent of the sample, involve no escalation and are resolved entirely by the agentic AI system.",
+   "page": 14,
+   "label": "No Escalation",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "AI-eligible chats with no escalation resolved entirely by the agentic AI",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

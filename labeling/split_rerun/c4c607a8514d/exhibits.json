@@ -1,0 +1,3335 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 22,
+   "caption": "Job performance of applicants hired",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable:",
+      "Average handle time (minutes) (1)",
+      "Average handle time (minutes) (2)",
+      "Quality assurance (0-100) (3)",
+      "Quality assurance (0-100) (4)",
+      "Customer satisfaction (0-100) (5)",
+      "Customer satisfaction (0-100) (6)"
+     ],
+     "rows": [
+      [
+       "AI Interviewer",
+       "1.519",
+       "1.332",
+       "-0.293",
+       "-0.318",
+       "1.618",
+       "1.444"
+      ],
+      [
+       "AI Interviewer (SE)",
+       "(1.027)",
+       "(1.005)",
+       "(0.535)",
+       "(0.516)",
+       "(0.990)",
+       "(0.971)"
+      ],
+      [
+       "Dependent variable mean",
+       "23.992",
+       "23.992",
+       "86.265",
+       "86.265",
+       "66.946",
+       "66.946"
+      ],
+      [
+       "Observations",
+       "7,560",
+       "7,560",
+       "4,512",
+       "4,512",
+       "3,877",
+       "3,877"
+      ],
+      [
+       "R2",
+       "0.295",
+       "0.303",
+       "0.361",
+       "0.380",
+       "0.450",
+       "0.470"
+      ],
+      [
+       "Client FE",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Month & tenure FE",
+       "–",
+       "Yes",
+       "–",
+       "Yes",
+       "–",
+       "Yes"
+      ]
+     ],
+     "markdown": "| Dependent variable: | Average handle time (minutes) (1) | Average handle time (minutes) (2) | Quality assurance (0-100) (3) | Quality assurance (0-100) (4) | Customer satisfaction (0-100) (5) | Customer satisfaction (0-100) (6) |\n|---|---|---|---|---|---|---|\n| AI Interviewer | 1.519 | 1.332 | -0.293 | -0.318 | 1.618 | 1.444 |\n| AI Interviewer (SE) | (1.027) | (1.005) | (0.535) | (0.516) | (0.990) | (0.971) |\n| Dependent variable mean | 23.992 | 23.992 | 86.265 | 86.265 | 66.946 | 66.946 |\n| Observations | 7,560 | 7,560 | 4,512 | 4,512 | 3,877 | 3,877 |\n| R2 | 0.295 | 0.303 | 0.361 | 0.380 | 0.450 | 0.470 |\n| Client FE | Yes | Yes | Yes | Yes | Yes | Yes |\n| Month & tenure FE | – | Yes | – | Yes | – | Yes |"
+    }
+   ],
+   "notes": "The table shows OLS estimates of differences in worker job performance by treatment condition. AI interviewer is an indicator equal to one if the interview leading to the hiring of the worker was AI-led, and zero if it was human-led. The dependent variable in columns (1)-(2) denotes the time (in minutes) a worker spent handling a customer service request, averaged across a month among all requests handled by the worker. The dependent variable in (3)-(4) is a monthly quality assurance score (from 0 to 100) by the employer about the worker, where higher scores indicate better performance by the worker. The dependent variable in (5)-(6) is satisfaction reported by customers for requests handled by a worker (from 0 to 100), averaged across a month. Observations for this regression are at the worker-month level, and all standard errors are clustered at the worker level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 31,
+   "cells_found": 31,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 34,
+   "caption": "Predicting job offer decisions of recruiters",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable:",
+      "Job Offer Made (1)",
+      "Job Offer Made (2)"
+     ],
+     "rows": [
+      [
+       "Interview score (std.)",
+       "0.091 ***",
+       "0.100***"
+      ],
+      [
+       "Interview score (std.) (SE)",
+       "(0.010)",
+       "(0.010)"
+      ],
+      [
+       "Language test score (std.)",
+       "0.108 ***",
+       "0.115***"
+      ],
+      [
+       "Language test score (std.) (SE)",
+       "(0.010)",
+       "(0.010)"
+      ],
+      [
+       "Analytical test score (std.)",
+       "0.034 ***",
+       "0.028***"
+      ],
+      [
+       "Analytical test score (std.) (SE)",
+       "(0.011)",
+       "(0.010)"
+      ],
+      [
+       "Interview score (std.) × AI Interviewer",
+       "-0.047***",
+       "-0.029**"
+      ],
+      [
+       "Interview score (std.) × AI Interviewer (SE)",
+       "(0.012)",
+       "(0.012)"
+      ],
+      [
+       "Language test score (std.) × AI Interviewer",
+       "0.028**",
+       "0.022*"
+      ],
+      [
+       "Language test score (std.) × AI Interviewer (SE)",
+       "(0.012)",
+       "(0.011)"
+      ],
+      [
+       "Analytical test score (std.) × AI Interviewer",
+       "-0.003",
+       "0.001"
+      ],
+      [
+       "Analytical test score (std.) × AI Interviewer (SE)",
+       "(0.012)",
+       "(0.012)"
+      ],
+      [
+       "Mean DV in Human Interviewer",
+       "0.38",
+       "0.38"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "9,965",
+       "9,864"
+      ],
+      [
+       "R2",
+       "0.118",
+       "0.218"
+      ]
+     ],
+     "markdown": "| Dependent variable: | Job Offer Made (1) | Job Offer Made (2) |\n|---|---|---|\n| Interview score (std.) | 0.091 *** | 0.100*** |\n| Interview score (std.) (SE) | (0.010) | (0.010) |\n| Language test score (std.) | 0.108 *** | 0.115*** |\n| Language test score (std.) (SE) | (0.010) | (0.010) |\n| Analytical test score (std.) | 0.034 *** | 0.028*** |\n| Analytical test score (std.) (SE) | (0.011) | (0.010) |\n| Interview score (std.) × AI Interviewer | -0.047*** | -0.029** |\n| Interview score (std.) × AI Interviewer (SE) | (0.012) | (0.012) |\n| Language test score (std.) × AI Interviewer | 0.028** | 0.022* |\n| Language test score (std.) × AI Interviewer (SE) | (0.012) | (0.011) |\n| Analytical test score (std.) × AI Interviewer | -0.003 | 0.001 |\n| Analytical test score (std.) × AI Interviewer (SE) | (0.012) | (0.012) |\n| Mean DV in Human Interviewer | 0.38 | 0.38 |\n| Controls and fixed effects | – | Yes |\n| Observations | 9,965 | 9,864 |\n| R2 | 0.118 | 0.218 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates predicting job offer decisions of recruiters using standardized test scores and interview scores. The dependent variable is a dummy equal to one if an application led to a job offer. Test scores are standardized. “AI Interviewer” is a dummy equal to one if the application was in the AI Interviewer condition, and zero if the application was in the Human Interviewer condition. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 31,
+   "cells_found": 31,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.1",
+   "page": 56,
+   "caption": "Topics covered in the interviews",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Topic",
+      "Applicability",
+      "Example of question",
+      "Key signal(s)"
+     ],
+     "rows": [
+      [
+       "Introduction",
+       "All",
+       "“Hi [name], thanks for applying to [Employer]. Is now still a good time to chat about your experience?”",
+       "Professionalism; applicant readiness"
+      ],
+      [
+       "Source verification",
+       "All",
+       "“Out of curiosity, where did you see this opening advertised?”",
+       "Channel efficacy; genuine interest"
+      ],
+      [
+       "Location and commute",
+       "On-site roles",
+       "“Where are you based and roughly how long would the drive to our [city] site take?”",
+       "Commute feasibility; punctuality risk"
+      ],
+      [
+       "Motivation & attrition risks",
+       "All",
+       "“What attracted you to this opportunity and how does it align with your longer-term goals?”",
+       "Engagement; values alignment; Availability"
+      ],
+      [
+       "Education verification",
+       "All",
+       "“Let’s talk education—what’s the highest level you finished, and do you foresee returning to school?”",
+       "Job readiness; upskilling intent"
+      ],
+      [
+       "Compensation expectations",
+       "All",
+       "“The role pays between [range]. Where do your salary expectations sit?”",
+       "Pay realism; negotiation stance"
+      ],
+      [
+       "Employment history",
+       "≥1 prior job",
+       "“Walk me through your recent call-center roles—volumes handled, key results, and why you moved on.”",
+       "Experience depth; performance flags"
+      ],
+      [
+       "Re-hire eligibility check",
+       "Former employees",
+       "“Have you worked for [Employer] before? If so, where and who was your supervisor?”",
+       "Prior standing; boomerang potential"
+      ],
+      [
+       "Availability",
+       "All",
+       "“If selected, when could you start? Are you deep in any other interview processes?”",
+       "Speed-to-hire; offer risk"
+      ],
+      [
+       "Data verification",
+       "All",
+       "“For our records, could you confirm the best phone, Viber, and an emergency contact?”",
+       "Contact accuracy; compliance"
+      ],
+      [
+       "Needs assessment",
+       "Remote",
+       "“Do you have reliable internet and a laptop/PC at home for assessments?”",
+       "Tech readiness"
+      ],
+      [
+       "Profiling",
+       "All",
+       "“Have you ever worked for [firm] before?”",
+       "Experience depth"
+      ],
+      [
+       "Further procedure",
+       "All",
+       "[Explanation of further procedure]",
+       "Tech readiness"
+      ],
+      [
+       "Wrap-up & referrals",
+       "All",
+       "“That’s everything from my side—any questions for me? And do you know anyone else who might thrive here?”",
+       "Applicant curiosity; referral leads"
+      ]
+     ],
+     "markdown": "| Topic | Applicability | Example of question | Key signal(s) |\n|---|---|---|---|\n| Introduction | All | “Hi [name], thanks for applying to [Employer]. Is now still a good time to chat about your experience?” | Professionalism; applicant readiness |\n| Source verification | All | “Out of curiosity, where did you see this opening advertised?” | Channel efficacy; genuine interest |\n| Location and commute | On-site roles | “Where are you based and roughly how long would the drive to our [city] site take?” | Commute feasibility; punctuality risk |\n| Motivation & attrition risks | All | “What attracted you to this opportunity and how does it align with your longer-term goals?” | Engagement; values alignment; Availability |\n| Education verification | All | “Let’s talk education—what’s the highest level you finished, and do you foresee returning to school?” | Job readiness; upskilling intent |\n| Compensation expectations | All | “The role pays between [range]. Where do your salary expectations sit?” | Pay realism; negotiation stance |\n| Employment history | ≥1 prior job | “Walk me through your recent call-center roles—volumes handled, key results, and why you moved on.” | Experience depth; performance flags |\n| Re-hire eligibility check | Former employees | “Have you worked for [Employer] before? If so, where and who was your supervisor?” | Prior standing; boomerang potential |\n| Availability | All | “If selected, when could you start? Are you deep in any other interview processes?” | Speed-to-hire; offer risk |\n| Data verification | All | “For our records, could you confirm the best phone, Viber, and an emergency contact?” | Contact accuracy; compliance |\n| Needs assessment | Remote | “Do you have reliable internet and a laptop/PC at home for assessments?” | Tech readiness |\n| Profiling | All | “Have you ever worked for [firm] before?” | Experience depth |\n| Further procedure | All | [Explanation of further procedure] | Tech readiness |\n| Wrap-up & referrals | All | “That’s everything from my side—any questions for me? And do you know anyone else who might thrive here?” | Applicant curiosity; referral leads |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 1,
+   "cells_found": 1,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.2",
+   "page": 57,
+   "caption": "Interview performance scoring system",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Score",
+      "Label",
+      "Assessment",
+      "Applicant engagement",
+      "Outcome predictions"
+     ],
+     "rows": [
+      [
+       "3",
+       "Good",
+       "Clear, concise communication; strong problem-solving and critical thinking; solid grasp of role and firm",
+       "Shows keen interest; asks relevant questions",
+       "High probability of accepting offer and high job show rates and performance"
+      ],
+      [
+       "2",
+       "Medium",
+       "Adequate communication; basic problem-solving; satisfactory but improvable grasp of role and firm",
+       "Moderate interest; engages intermittently",
+       "Uncertain acceptance; average job show rates and performance"
+      ],
+      [
+       "1",
+       "Poor",
+       "Incoherent or disorganised answers; weak problem-solving; little grasp of role or firm",
+       "Low interest; few or irrelevant questions",
+       "Low acceptance likelihood; high likelihood of low job show rates and performance"
+      ]
+     ],
+     "markdown": "| Score | Label | Assessment | Applicant engagement | Outcome predictions |\n|---|---|---|---|---|\n| 3 | Good | Clear, concise communication; strong problem-solving and critical thinking; solid grasp of role and firm | Shows keen interest; asks relevant questions | High probability of accepting offer and high job show rates and performance |\n| 2 | Medium | Adequate communication; basic problem-solving; satisfactory but improvable grasp of role and firm | Moderate interest; engages intermittently | Uncertain acceptance; average job show rates and performance |\n| 1 | Poor | Incoherent or disorganised answers; weak problem-solving; little grasp of role or firm | Low interest; few or irrelevant questions | Low acceptance likelihood; high likelihood of low job show rates and performance |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 3,
+   "cells_found": 3,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.3",
+   "page": 57,
+   "caption": "Client firm industries",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Client firm sector",
+      "Percentage (%) (n = 41)"
+     ],
+     "rows": [
+      [
+       "Technology",
+       "22.00"
+      ],
+      [
+       "Finance",
+       "14.60"
+      ],
+      [
+       "Transportation",
+       "14.60"
+      ],
+      [
+       "Tourism",
+       "9.80"
+      ],
+      [
+       "Healthcare",
+       "7.30"
+      ],
+      [
+       "Insurance",
+       "7.30"
+      ],
+      [
+       "Telecommunication",
+       "7.30"
+      ],
+      [
+       "Hospitality",
+       "4.90"
+      ],
+      [
+       "Manufacturing",
+       "4.90"
+      ],
+      [
+       "Retail",
+       "4.90"
+      ],
+      [
+       "Energy",
+       "2.40"
+      ]
+     ],
+     "markdown": "| Client firm sector | Percentage (%) (n = 41) |\n|---|---|\n| Technology | 22.00 |\n| Finance | 14.60 |\n| Transportation | 14.60 |\n| Tourism | 9.80 |\n| Healthcare | 7.30 |\n| Insurance | 7.30 |\n| Telecommunication | 7.30 |\n| Hospitality | 4.90 |\n| Manufacturing | 4.90 |\n| Retail | 4.90 |\n| Energy | 2.40 |"
+    }
+   ],
+   "notes": "Distribution of client firm industries for which the company is hiring customer service representatives.",
+   "cells_checked": 11,
+   "cells_found": 11,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.4",
+   "page": 58,
+   "caption": "Treatment balance tests",
+   "panels": [
+    {
+     "panel": "Panel A: Full sample",
+     "header": [
+      "Variable",
+      "Human Interviewer (1)",
+      "AI Interviewer (2)",
+      "Choice of Interviewer (3)",
+      "H0: (1) = (2) p-value (4)",
+      "H0: (1) = (3) p-value (5)",
+      "H0: (2) = (3) p-value (6)"
+     ],
+     "rows": [
+      [
+       "Gender (Women=1)",
+       "0.60",
+       "0.60",
+       "0.61",
+       "0.21",
+       "0.50",
+       "0.04"
+      ],
+      [
+       "Source is referral",
+       "0.19",
+       "0.19",
+       "0.19",
+       "0.96",
+       "0.38",
+       "0.26"
+      ],
+      [
+       "Source is digital ad",
+       "0.59",
+       "0.59",
+       "0.59",
+       "0.47",
+       "0.85",
+       "0.34"
+      ],
+      [
+       "Mode is Walk-in",
+       "0.26",
+       "0.26",
+       "0.26",
+       "0.45",
+       "0.66",
+       "0.85"
+      ],
+      [
+       "Initial engagement score",
+       "37.06",
+       "37.12",
+       "37.21",
+       "0.80",
+       "0.62",
+       "0.73"
+      ],
+      [
+       "Observations",
+       "13,557",
+       "40,103",
+       "13,396",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "markdown": "**Panel A: Full sample**\n| Variable | Human Interviewer (1) | AI Interviewer (2) | Choice of Interviewer (3) | H0: (1) = (2) p-value (4) | H0: (1) = (3) p-value (5) | H0: (2) = (3) p-value (6) |\n|---|---|---|---|---|---|---|\n| Gender (Women=1) | 0.60 | 0.60 | 0.61 | 0.21 | 0.50 | 0.04 |\n| Source is referral | 0.19 | 0.19 | 0.19 | 0.96 | 0.38 | 0.26 |\n| Source is digital ad | 0.59 | 0.59 | 0.59 | 0.47 | 0.85 | 0.34 |\n| Mode is Walk-in | 0.26 | 0.26 | 0.26 | 0.45 | 0.66 | 0.85 |\n| Initial engagement score | 37.06 | 37.12 | 37.21 | 0.80 | 0.62 | 0.73 |\n| Observations | 13,557 | 40,103 | 13,396 |  |  |  |"
+    },
+    {
+     "panel": "Panel B: Walk-in mode",
+     "header": [
+      "Variable",
+      "Human Interviewer (1)",
+      "AI Interviewer (2)",
+      "Choice of Interviewer (3)",
+      "H0: (1) = (2) p-value (4)",
+      "H0: (1) = (3) p-value (5)",
+      "H0: (2) = (3) p-value (6)"
+     ],
+     "rows": [
+      [
+       "Gender (Women=1)",
+       "0.56",
+       "0.56",
+       "0.56",
+       "1.00",
+       "0.84",
+       "0.86"
+      ],
+      [
+       "Source is referral",
+       "0.12",
+       "0.11",
+       "0.11",
+       "0.54",
+       "0.62",
+       "0.36"
+      ],
+      [
+       "Source is digital ad",
+       "0.05",
+       "0.06",
+       "0.06",
+       "0.74",
+       "0.70",
+       "0.55"
+      ],
+      [
+       "Observations",
+       "3,478",
+       "10,421",
+       "3,469",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "markdown": "**Panel B: Walk-in mode**\n| Variable | Human Interviewer (1) | AI Interviewer (2) | Choice of Interviewer (3) | H0: (1) = (2) p-value (4) | H0: (1) = (3) p-value (5) | H0: (2) = (3) p-value (6) |\n|---|---|---|---|---|---|---|\n| Gender (Women=1) | 0.56 | 0.56 | 0.56 | 1.00 | 0.84 | 0.86 |\n| Source is referral | 0.12 | 0.11 | 0.11 | 0.54 | 0.62 | 0.36 |\n| Source is digital ad | 0.05 | 0.06 | 0.06 | 0.74 | 0.70 | 0.55 |\n| Observations | 3,478 | 10,421 | 3,469 |  |  |  |"
+    },
+    {
+     "panel": "Panel C: Remote mode",
+     "header": [
+      "Variable",
+      "Human Interviewer (1)",
+      "AI Interviewer (2)",
+      "Choice of Interviewer (3)",
+      "H0: (1) = (2) p-value (4)",
+      "H0: (1) = (3) p-value (5)",
+      "H0: (2) = (3) p-value (6)"
+     ],
+     "rows": [
+      [
+       "Gender (Women=1)",
+       "0.62",
+       "0.61",
+       "0.62",
+       "0.15",
+       "0.48",
+       "0.02"
+      ],
+      [
+       "Source is referral",
+       "0.22",
+       "0.22",
+       "0.22",
+       "0.66",
+       "0.63",
+       "0.30"
+      ],
+      [
+       "Source is digital ad",
+       "0.77",
+       "0.77",
+       "0.78",
+       "0.66",
+       "0.66",
+       "0.32"
+      ],
+      [
+       "Initial engagement score",
+       "50.48",
+       "50.42",
+       "50.48",
+       "0.75",
+       "0.99",
+       "0.73"
+      ],
+      [
+       "Observations",
+       "10,079",
+       "29,682",
+       "9,927",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "markdown": "**Panel C: Remote mode**\n| Variable | Human Interviewer (1) | AI Interviewer (2) | Choice of Interviewer (3) | H0: (1) = (2) p-value (4) | H0: (1) = (3) p-value (5) | H0: (2) = (3) p-value (6) |\n|---|---|---|---|---|---|---|\n| Gender (Women=1) | 0.62 | 0.61 | 0.62 | 0.15 | 0.48 | 0.02 |\n| Source is referral | 0.22 | 0.22 | 0.22 | 0.66 | 0.63 | 0.30 |\n| Source is digital ad | 0.77 | 0.77 | 0.78 | 0.66 | 0.66 | 0.32 |\n| Initial engagement score | 50.48 | 50.42 | 50.48 | 0.75 | 0.99 | 0.73 |\n| Observations | 10,079 | 29,682 | 9,927 |  |  |  |"
+    }
+   ],
+   "notes": "Columns (1) - (3) display mean values of variables for the three treatments. “Source is referral” and “Source is digital ad” are binary variables equal to one if the applicant applied through a referral or a digital job advertisement, respectively. Columns (4) - (6) display p-values obtained using pairwise t-tests (variable “Initial engagement score”) or proportion tests (all other variables).",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.5",
+   "page": 59,
+   "caption": "Treatment effect on key recruiting outcomes among all applicants",
+   "panels": [
+    {
+     "panel": "Panel A:",
+     "header": [
+      "Dependent variable:",
+      "Received job offer (1)",
+      "Received job offer (2)",
+      "Received job offer (3)",
+      "Started job (4)",
+      "Started job (5)",
+      "Started job (6)",
+      "Employed after one month (7)",
+      "Employed after one month (8)",
+      "Employed after one month (9)"
+     ],
+     "rows": [
+      [
+       "AI Interviewer",
+       "0.0104***",
+       "0.0101***",
+       "0.0101***",
+       "0.0106***",
+       "0.0102***",
+       "0.0102***",
+       "0.0091***",
+       "0.0088***",
+       "0.0088***"
+      ],
+      [
+       "AI Interviewer (SE)",
+       "(0.0028)",
+       "(0.0026)",
+       "(0.0037)",
+       "(0.0023)",
+       "(0.0023)",
+       "(0.0032)",
+       "(0.0022)",
+       "(0.0021)",
+       "(0.0031)"
+      ],
+      [
+       "Mean DV Human Interviewer",
+       "0.0870",
+       "0.0870",
+       "0.0870",
+       "0.0565",
+       "0.0571",
+       "0.0571",
+       "0.0498",
+       "0.0504",
+       "0.0504"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Clustering",
+       "App.",
+       "App.",
+       "Rec.",
+       "App.",
+       "App.",
+       "Rec.",
+       "App.",
+       "App.",
+       "Rec."
+      ],
+      [
+       "Observations",
+       "53,660",
+       "52,367",
+       "52,367",
+       "53,660",
+       "52,367",
+       "52,367",
+       "53,660",
+       "52,367",
+       "52,367"
+      ],
+      [
+       "R2",
+       "0.0002",
+       "0.1683",
+       "0.1683",
+       "0.0004",
+       "0.1098",
+       "0.1098",
+       "0.0003",
+       "0.0984",
+       "0.0984"
+      ]
+     ],
+     "markdown": "**Panel A:**\n| Dependent variable: | Received job offer (1) | Received job offer (2) | Received job offer (3) | Started job (4) | Started job (5) | Started job (6) | Employed after one month (7) | Employed after one month (8) | Employed after one month (9) |\n|---|---|---|---|---|---|---|---|---|---|\n| AI Interviewer | 0.0104*** | 0.0101*** | 0.0101*** | 0.0106*** | 0.0102*** | 0.0102*** | 0.0091*** | 0.0088*** | 0.0088*** |\n| AI Interviewer (SE) | (0.0028) | (0.0026) | (0.0037) | (0.0023) | (0.0023) | (0.0032) | (0.0022) | (0.0021) | (0.0031) |\n| Mean DV Human Interviewer | 0.0870 | 0.0870 | 0.0870 | 0.0565 | 0.0571 | 0.0571 | 0.0498 | 0.0504 | 0.0504 |\n| Controls and fixed effects | – | Yes | Yes | – | Yes | Yes | – | Yes | Yes |\n| Clustering | App. | App. | Rec. | App. | App. | Rec. | App. | App. | Rec. |\n| Observations | 53,660 | 52,367 | 52,367 | 53,660 | 52,367 | 52,367 | 53,660 | 52,367 | 52,367 |\n| R2 | 0.0002 | 0.1683 | 0.1683 | 0.0004 | 0.1098 | 0.1098 | 0.0003 | 0.0984 | 0.0984 |"
+    },
+    {
+     "panel": "Panel B:",
+     "header": [
+      "Dependent variable:",
+      "Employed after two months (1)",
+      "Employed after two months (2)",
+      "Employed after two months (3)",
+      "Employed after three months (4)",
+      "Employed after three months (5)",
+      "Employed after three months (6)",
+      "Employed after four months (7)",
+      "Employed after four months (8)",
+      "Employed after four months (9)"
+     ],
+     "rows": [
+      [
+       "AI Interviewer",
+       "0.0087***",
+       "0.0081***",
+       "0.0081***",
+       "0.0081***",
+       "0.0076***",
+       "0.0076***",
+       "0.0082***",
+       "0.0077***",
+       "0.0077***"
+      ],
+      [
+       "AI Interviewer (SE)",
+       "(0.0021)",
+       "(0.0021)",
+       "(0.0030)",
+       "(0.0021)",
+       "(0.0020)",
+       "(0.0028)",
+       "(0.0021)",
+       "(0.0020)",
+       "(0.0026)"
+      ],
+      [
+       "Mean DV Human Interviewer",
+       "0.0463",
+       "0.0469",
+       "0.0469",
+       "0.0442",
+       "0.0448",
+       "0.0448",
+       "0.0438",
+       "0.0444",
+       "0.0444"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Clustering",
+       "App.",
+       "App.",
+       "Rec.",
+       "App.",
+       "App.",
+       "Rec.",
+       "App.",
+       "App.",
+       "Rec."
+      ],
+      [
+       "Observations",
+       "53,660",
+       "52,367",
+       "52,367",
+       "53,660",
+       "52,367",
+       "52,367",
+       "53,660",
+       "52,367",
+       "52,367"
+      ],
+      [
+       "R2",
+       "0.0003",
+       "0.0893",
+       "0.0893",
+       "0.0003",
+       "0.0843",
+       "0.0843",
+       "0.0003",
+       "0.0836",
+       "0.0836"
+      ]
+     ],
+     "markdown": "**Panel B:**\n| Dependent variable: | Employed after two months (1) | Employed after two months (2) | Employed after two months (3) | Employed after three months (4) | Employed after three months (5) | Employed after three months (6) | Employed after four months (7) | Employed after four months (8) | Employed after four months (9) |\n|---|---|---|---|---|---|---|---|---|---|\n| AI Interviewer | 0.0087*** | 0.0081*** | 0.0081*** | 0.0081*** | 0.0076*** | 0.0076*** | 0.0082*** | 0.0077*** | 0.0077*** |\n| AI Interviewer (SE) | (0.0021) | (0.0021) | (0.0030) | (0.0021) | (0.0020) | (0.0028) | (0.0021) | (0.0020) | (0.0026) |\n| Mean DV Human Interviewer | 0.0463 | 0.0469 | 0.0469 | 0.0442 | 0.0448 | 0.0448 | 0.0438 | 0.0444 | 0.0444 |\n| Controls and fixed effects | – | Yes | Yes | – | Yes | Yes | – | Yes | Yes |\n| Clustering | App. | App. | Rec. | App. | App. | Rec. | App. | App. | Rec. |\n| Observations | 53,660 | 52,367 | 52,367 | 53,660 | 52,367 | 52,367 | 53,660 | 52,367 | 52,367 |\n| R2 | 0.0003 | 0.0893 | 0.0893 | 0.0003 | 0.0843 | 0.0843 | 0.0003 | 0.0836 | 0.0836 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates analyzing the treatment effect of receiving an AI voice agent instead of a human recruiter in an interview on several recruitment outcome variables. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are either clustered at the applicant level (“App.“ in row “Clustering”) or recruiter level (“Rec”). Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.6",
+   "page": 60,
+   "caption": "Treatment effect on key recruiting outcomes among applicants who accepted an offer",
+   "panels": [
+    {
+     "panel": "Panel A:",
+     "header": [
+      "Dependent variable:",
+      "Started job (4)",
+      "Started job (5)",
+      "Started job (6)",
+      "Employed after one month (7)",
+      "Employed after one month (8)",
+      "Employed after one month (9)"
+     ],
+     "rows": [
+      [
+       "AI Interviewer",
+       "0.0452***",
+       "0.0364**",
+       "0.0364*",
+       "0.0372**",
+       "0.0351**",
+       "0.0351*"
+      ],
+      [
+       "AI Interviewer (SE)",
+       "(0.0158)",
+       "(0.0156)",
+       "(0.0219)",
+       "(0.0167)",
+       "(0.0166)",
+       "(0.0194)"
+      ],
+      [
+       "Mean DV Human Interviewer",
+       "0.6884",
+       "0.6962",
+       "0.6962",
+       "0.6060",
+       "0.6132",
+       "0.6132"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Clustering",
+       "App.",
+       "App.",
+       "Rec.",
+       "App.",
+       "App.",
+       "Rec."
+      ],
+      [
+       "Observations",
+       "4,708",
+       "4,575",
+       "4,575",
+       "4,708",
+       "4,575",
+       "4,575"
+      ],
+      [
+       "R2",
+       "0.0018",
+       "0.0700",
+       "0.0700",
+       "0.0011",
+       "0.0611",
+       "0.0611"
+      ]
+     ],
+     "markdown": "**Panel A:**\n| Dependent variable: | Started job (4) | Started job (5) | Started job (6) | Employed after one month (7) | Employed after one month (8) | Employed after one month (9) |\n|---|---|---|---|---|---|---|\n| AI Interviewer | 0.0452*** | 0.0364** | 0.0364* | 0.0372** | 0.0351** | 0.0351* |\n| AI Interviewer (SE) | (0.0158) | (0.0156) | (0.0219) | (0.0167) | (0.0166) | (0.0194) |\n| Mean DV Human Interviewer | 0.6884 | 0.6962 | 0.6962 | 0.6060 | 0.6132 | 0.6132 |\n| Controls and fixed effects | – | Yes | Yes | – | Yes | Yes |\n| Clustering | App. | App. | Rec. | App. | App. | Rec. |\n| Observations | 4,708 | 4,575 | 4,575 | 4,708 | 4,575 | 4,575 |\n| R2 | 0.0018 | 0.0700 | 0.0700 | 0.0011 | 0.0611 | 0.0611 |"
+    },
+    {
+     "panel": "Panel B:",
+     "header": [
+      "Dependent variable:",
+      "Employed after two months (1)",
+      "Employed after two months (2)",
+      "Employed after two months (3)",
+      "Employed after three months (4)",
+      "Employed after three months (5)",
+      "Employed after three months (6)",
+      "Employed after four months (7)",
+      "Employed after four months (8)",
+      "Employed after four months (9)"
+     ],
+     "rows": [
+      [
+       "AI Interviewer",
+       "0.0359**",
+       "0.0326*",
+       "0.0326",
+       "0.0325*",
+       "0.0287*",
+       "0.0287",
+       "0.0334*",
+       "0.0297*",
+       "0.0297*"
+      ],
+      [
+       "AI Interviewer (SE)",
+       "(0.0170)",
+       "(0.0170)",
+       "(0.0201)",
+       "(0.0171)",
+       "(0.0171)",
+       "(0.0183)",
+       "(0.0171)",
+       "(0.0172)",
+       "(0.0172)"
+      ],
+      [
+       "Mean DV Human Interviewer",
+       "0.5634",
+       "0.5708",
+       "0.5708",
+       "0.5371",
+       "0.5443",
+       "0.5443",
+       "0.5326",
+       "0.5396",
+       "0.5396"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Clustering",
+       "App.",
+       "App.",
+       "Rec.",
+       "App.",
+       "App.",
+       "Rec.",
+       "App.",
+       "App.",
+       "Rec."
+      ],
+      [
+       "Observations",
+       "4,708",
+       "4,575",
+       "4,575",
+       "4,708",
+       "4,575",
+       "4,575",
+       "4,708",
+       "4,575",
+       "4,575"
+      ],
+      [
+       "R2",
+       "0.0010",
+       "0.0525",
+       "0.0525",
+       "0.0008",
+       "0.0518",
+       "0.0518",
+       "0.0008",
+       "0.0522",
+       "0.0522"
+      ]
+     ],
+     "markdown": "**Panel B:**\n| Dependent variable: | Employed after two months (1) | Employed after two months (2) | Employed after two months (3) | Employed after three months (4) | Employed after three months (5) | Employed after three months (6) | Employed after four months (7) | Employed after four months (8) | Employed after four months (9) |\n|---|---|---|---|---|---|---|---|---|---|\n| AI Interviewer | 0.0359** | 0.0326* | 0.0326 | 0.0325* | 0.0287* | 0.0287 | 0.0334* | 0.0297* | 0.0297* |\n| AI Interviewer (SE) | (0.0170) | (0.0170) | (0.0201) | (0.0171) | (0.0171) | (0.0183) | (0.0171) | (0.0172) | (0.0172) |\n| Mean DV Human Interviewer | 0.5634 | 0.5708 | 0.5708 | 0.5371 | 0.5443 | 0.5443 | 0.5326 | 0.5396 | 0.5396 |\n| Controls and fixed effects | – | Yes | Yes | – | Yes | Yes | – | Yes | Yes |\n| Clustering | App. | App. | Rec. | App. | App. | Rec. | App. | App. | Rec. |\n| Observations | 4,708 | 4,575 | 4,575 | 4,708 | 4,575 | 4,575 | 4,708 | 4,575 | 4,575 |\n| R2 | 0.0010 | 0.0525 | 0.0525 | 0.0008 | 0.0518 | 0.0518 | 0.0008 | 0.0522 | 0.0522 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates analyzing the treatment effect of receiving an AI voice agent instead of a human recruiter in an interview on several recruitment outcome variables. The sample is restricted to those applicants who accepted a job offer. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are either clustered at the applicant level (“App.“ in row “Clustering”) or recruiter level (“Rec”). Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.7",
+   "page": 61,
+   "caption": "Predicting job offer decisions with interview variables",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable: Received job offer (within Human Interviewer condition)",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)"
+     ],
+     "rows": [
+      [
+       "Interview score by recruiter",
+       "0.249 ***",
+       "0.193***",
+       "0.147***",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Interview score by recruiter (SE)",
+       "(0.008)",
+       "(0.016)",
+       "(0.018)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Sentiment of interview justification by recruiter",
+       "",
+       "",
+       "",
+       "0.194 ***",
+       "0.157***",
+       "0.095***"
+      ],
+      [
+       "Sentiment of interview justification by recruiter (SE)",
+       "",
+       "",
+       "",
+       "(0.009)",
+       "(0.014)",
+       "(0.015)"
+      ],
+      [
+       "Test completed",
+       "–",
+       "Yes",
+       "Yes",
+       "–",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Test scores included",
+       "–",
+       "–",
+       "Yes",
+       "–",
+       "–",
+       "Yes"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "–",
+       "Yes",
+       "–",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "4,661",
+       "2,477",
+       "2,477",
+       "3,430",
+       "1,880",
+       "1,880"
+      ],
+      [
+       "R2",
+       "0.179",
+       "0.049",
+       "0.237",
+       "0.139",
+       "0.059",
+       "0.248"
+      ]
+     ],
+     "markdown": "| Dependent variable: Received job offer (within Human Interviewer condition) | (1) | (2) | (3) | (4) | (5) | (6) |\n|---|---|---|---|---|---|---|\n| Interview score by recruiter | 0.249 *** | 0.193*** | 0.147*** |  |  |  |\n| Interview score by recruiter (SE) | (0.008) | (0.016) | (0.018) |  |  |  |\n| Sentiment of interview justification by recruiter |  |  |  | 0.194 *** | 0.157*** | 0.095*** |\n| Sentiment of interview justification by recruiter (SE) |  |  |  | (0.009) | (0.014) | (0.015) |\n| Test completed | – | Yes | Yes | – | Yes | Yes |\n| Test scores included | – | – | Yes | – | – | Yes |\n| Controls and fixed effects | – | – | Yes | – | – | Yes |\n| Observations | 4,661 | 2,477 | 2,477 | 3,430 | 1,880 | 1,880 |\n| R2 | 0.179 | 0.049 | 0.237 | 0.139 | 0.059 | 0.248 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates analyzing the predictive power of interview variables on job offer decisions in the Human Interviewer condition. The dependent variable is an indicator equal to one if an application leads to a job offer, and zero otherwise. “Interview score by recruiter” is the 1,2,3 score that recruiters assign to applicants’ interview performance, with higher values indicating higher performance. “Sentiment of interview text assessment by recruiter” is a 1, 0, -1 coded variable indicating whether the sentiment of the text with which recruiters describe applicants’ interview performance is positive, neutral or negative, respectively. In columns (2) and (4), we additionally include control variables, fixed effects, and applicants’ test scores in the standardized language and analytical test. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 25,
+   "cells_found": 25,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.8",
+   "page": 61,
+   "caption": "Treatment differences in the distance between average and actual recruiter question",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Topic",
+      "% of interviews covered (1)",
+      "AI Interviewer distance score (2)",
+      "Human Interviewer distance score (3)",
+      "H0: (2) = (3) p-value (4)"
+     ],
+     "rows": [
+      [
+       "Introduction",
+       "99.5%",
+       "0.103",
+       "0.217",
+       "p < 0.001"
+      ],
+      [
+       "Source verification",
+       "2.1%",
+       "0.486",
+       "0.364",
+       "p < 0.001"
+      ],
+      [
+       "Location and commute",
+       "65.7%",
+       "0.166",
+       "0.288",
+       "p < 0.001"
+      ],
+      [
+       "Motivation & attrition risks – Motivation and goals",
+       "58.4%",
+       "0.091",
+       "0.332",
+       "p < 0.001"
+      ],
+      [
+       "Motivation & attrition risks – Shifting schedule",
+       "56.9%",
+       "0.046",
+       "0.189",
+       "p < 0.001"
+      ],
+      [
+       "Motivation & attrition risks – Age verification",
+       "55.8%",
+       "0.041",
+       "0.330",
+       "p < 0.001"
+      ],
+      [
+       "Motivation & attrition risks – Training",
+       "51.0%",
+       "0.027",
+       "0.248",
+       "p < 0.001"
+      ],
+      [
+       "Motivation & attrition risks – Planned vacation",
+       "52.2%",
+       "0.031",
+       "0.101",
+       "p < 0.001"
+      ],
+      [
+       "Motivation & attrition risks – Other",
+       "55.4%",
+       "0.118",
+       "0.341",
+       "p < 0.001"
+      ],
+      [
+       "Education verification",
+       "53.8%",
+       "0.089",
+       "0.187",
+       "p < 0.001"
+      ],
+      [
+       "Compensation expectations",
+       "53.2%",
+       "0.035",
+       "0.208",
+       "p < 0.001"
+      ],
+      [
+       "Employment history",
+       "54.3%",
+       "0.141",
+       "0.272",
+       "p < 0.001"
+      ],
+      [
+       "Re-hire eligibility check",
+       "64.2%",
+       "0.041",
+       "0.270",
+       "p < 0.001"
+      ],
+      [
+       "Availability",
+       "52.2%",
+       "0.099",
+       "0.276",
+       "p < 0.001"
+      ],
+      [
+       "Data verification",
+       "51.7%",
+       "0.095",
+       "0.254",
+       "p < 0.001"
+      ],
+      [
+       "Needs assessment",
+       "0.50%",
+       "0.462",
+       "0.360",
+       "p < 0.05"
+      ],
+      [
+       "Profiling",
+       "8.3%",
+       "0.283",
+       "0.445",
+       "p < 0.001"
+      ],
+      [
+       "Further procedure",
+       "49.4%",
+       "0.064",
+       "0.326",
+       "p < 0.001"
+      ],
+      [
+       "Wrap-up & referrals – Referral",
+       "0.3%",
+       "0.412",
+       "0.341",
+       "p > 0.10"
+      ],
+      [
+       "Wrap-up & referrals – Closing",
+       "65.6%",
+       "0.191",
+       "0.301",
+       "p < 0.001"
+      ]
+     ],
+     "markdown": "| Topic | % of interviews covered (1) | AI Interviewer distance score (2) | Human Interviewer distance score (3) | H0: (2) = (3) p-value (4) |\n|---|---|---|---|---|\n| Introduction | 99.5% | 0.103 | 0.217 | p < 0.001 |\n| Source verification | 2.1% | 0.486 | 0.364 | p < 0.001 |\n| Location and commute | 65.7% | 0.166 | 0.288 | p < 0.001 |\n| Motivation & attrition risks – Motivation and goals | 58.4% | 0.091 | 0.332 | p < 0.001 |\n| Motivation & attrition risks – Shifting schedule | 56.9% | 0.046 | 0.189 | p < 0.001 |\n| Motivation & attrition risks – Age verification | 55.8% | 0.041 | 0.330 | p < 0.001 |\n| Motivation & attrition risks – Training | 51.0% | 0.027 | 0.248 | p < 0.001 |\n| Motivation & attrition risks – Planned vacation | 52.2% | 0.031 | 0.101 | p < 0.001 |\n| Motivation & attrition risks – Other | 55.4% | 0.118 | 0.341 | p < 0.001 |\n| Education verification | 53.8% | 0.089 | 0.187 | p < 0.001 |\n| Compensation expectations | 53.2% | 0.035 | 0.208 | p < 0.001 |\n| Employment history | 54.3% | 0.141 | 0.272 | p < 0.001 |\n| Re-hire eligibility check | 64.2% | 0.041 | 0.270 | p < 0.001 |\n| Availability | 52.2% | 0.099 | 0.276 | p < 0.001 |\n| Data verification | 51.7% | 0.095 | 0.254 | p < 0.001 |\n| Needs assessment | 0.50% | 0.462 | 0.360 | p < 0.05 |\n| Profiling | 8.3% | 0.283 | 0.445 | p < 0.001 |\n| Further procedure | 49.4% | 0.064 | 0.326 | p < 0.001 |\n| Wrap-up & referrals – Referral | 0.3% | 0.412 | 0.341 | p > 0.10 |\n| Wrap-up & referrals – Closing | 65.6% | 0.191 | 0.301 | p < 0.001 |"
+    }
+   ],
+   "notes": "P-values are obtained from pairwise t-tests and adjusted for multiple hypothesis testing using the Bonferroni correction.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.9",
+   "page": 62,
+   "caption": "Information elicited during interviews and applicant outcomes",
+   "panels": [
+    {
+     "panel": "Panel A: Response deficits",
+     "header": [
+      "Dependent variable:",
+      "Received job offer (1)",
+      "Received job offer (2)",
+      "30-day retention (3)",
+      "30-day retention (4)"
+     ],
+     "rows": [
+      [
+       "Specificity deficit (interview average)",
+       "-0.0425 ***",
+       "-0.0425*",
+       "-0.0209***",
+       "-0.0209"
+      ],
+      [
+       "Specificity deficit (interview average) (SE)",
+       "(0.0081)",
+       "(0.0223)",
+       "(0.0066)",
+       "(0.0135)"
+      ],
+      [
+       "Substantive response deficit (interview average)",
+       "-0.1084 ***",
+       "-0.1084***",
+       "-0.0681***",
+       "-0.0681***"
+      ],
+      [
+       "Substantive response deficit (interview average) (SE)",
+       "(0.0079)",
+       "(0.0165)",
+       "(0.0064)",
+       "(0.0112)"
+      ],
+      [
+       "Mean dependent variable",
+       "0.1476",
+       "0.1476",
+       "0.0902",
+       "0.0902"
+      ],
+      [
+       "Pre-treatment controls",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Fixed effects",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Clustering",
+       "App.",
+       "Rec.",
+       "App.",
+       "Rec."
+      ],
+      [
+       "Observations",
+       "25,136",
+       "25,136",
+       "25,136",
+       "25,136"
+      ],
+      [
+       "R2",
+       "0.1892",
+       "0.1892",
+       "0.1214",
+       "0.1214"
+      ]
+     ],
+     "markdown": "**Panel A: Response deficits**\n| Dependent variable: | Received job offer (1) | Received job offer (2) | 30-day retention (3) | 30-day retention (4) |\n|---|---|---|---|---|\n| Specificity deficit (interview average) | -0.0425 *** | -0.0425* | -0.0209*** | -0.0209 |\n| Specificity deficit (interview average) (SE) | (0.0081) | (0.0223) | (0.0066) | (0.0135) |\n| Substantive response deficit (interview average) | -0.1084 *** | -0.1084*** | -0.0681*** | -0.0681*** |\n| Substantive response deficit (interview average) (SE) | (0.0079) | (0.0165) | (0.0064) | (0.0112) |\n| Mean dependent variable | 0.1476 | 0.1476 | 0.0902 | 0.0902 |\n| Pre-treatment controls | Yes | Yes | Yes | Yes |\n| Fixed effects | Yes | Yes | Yes | Yes |\n| Clustering | App. | Rec. | App. | Rec. |\n| Observations | 25,136 | 25,136 | 25,136 | 25,136 |\n| R2 | 0.1892 | 0.1892 | 0.1214 | 0.1214 |"
+    },
+    {
+     "panel": "Panel B: Information collection",
+     "header": [
+      "Dependent variable:",
+      "Received job offer (1)",
+      "Received job offer (2)",
+      "30-day retention (3)",
+      "30-day retention (4)"
+     ],
+     "rows": [
+      [
+       "Unique information elements elicited",
+       "0.0064 ***",
+       "0.0064***",
+       "0.0040***",
+       "0.0040***"
+      ],
+      [
+       "Unique information elements elicited (SE)",
+       "(0.0002)",
+       "(0.0006)",
+       "(0.0002)",
+       "(0.0005)"
+      ],
+      [
+       "Mean dependent variable",
+       "0.1571",
+       "0.1571",
+       "0.0961",
+       "0.0961"
+      ],
+      [
+       "Pre-treatment controls",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Fixed effects",
+       "Yes",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "Clustering",
+       "App.",
+       "Rec.",
+       "App.",
+       "Rec."
+      ],
+      [
+       "Observations",
+       "23,396",
+       "23,396",
+       "23,396",
+       "23,396"
+      ],
+      [
+       "R2",
+       "0.1975",
+       "0.1975",
+       "0.1259",
+       "0.1259"
+      ]
+     ],
+     "markdown": "**Panel B: Information collection**\n| Dependent variable: | Received job offer (1) | Received job offer (2) | 30-day retention (3) | 30-day retention (4) |\n|---|---|---|---|---|\n| Unique information elements elicited | 0.0064 *** | 0.0064*** | 0.0040*** | 0.0040*** |\n| Unique information elements elicited (SE) | (0.0002) | (0.0006) | (0.0002) | (0.0005) |\n| Mean dependent variable | 0.1571 | 0.1571 | 0.0961 | 0.0961 |\n| Pre-treatment controls | Yes | Yes | Yes | Yes |\n| Fixed effects | Yes | Yes | Yes | Yes |\n| Clustering | App. | Rec. | App. | Rec. |\n| Observations | 23,396 | 23,396 | 23,396 | 23,396 |\n| R2 | 0.1975 | 0.1975 | 0.1259 | 0.1259 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates predicting applicant outcomes with interview-process measures. Panel A includes the interview-average specificity deficit and substantive response deficit across applicant responses. Panel B includes the number of unique information elements elicited during the interviews. “Received job offer” is an indicator equal to one if an applicant received a job offer. “30-day retention” is an indicator equal to one if the applicant met the 30-day retention threshold. All columns include an applicant’s gender, source of application, pre-treatment engagement score, and whether the applicant previously applied to any firm job posting, as well as week, recruiter, application site, and job posting fixed effects. Treatment is not included as a regressor. An observation is an application. Standard errors in parentheses are clustered at the applicant level in Columns (1) and (3), and at the recruiter level in Columns (2) and (4), in each panel. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 50,
+   "cells_found": 50,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.10",
+   "page": 63,
+   "caption": "Predicting job offer decisions of recruiters in the full sample",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable:",
+      "Job Offer Made (1)",
+      "Job Offer Made (2)"
+     ],
+     "rows": [
+      [
+       "Interview score (std.)",
+       "0.077 ***",
+       "0.088***"
+      ],
+      [
+       "Interview score (std.) (SE)",
+       "(0.010)",
+       "(0.010)"
+      ],
+      [
+       "Language test score (std.)",
+       "0.109 ***",
+       "0.111***"
+      ],
+      [
+       "Language test score (std.) (SE)",
+       "(0.010)",
+       "(0.009)"
+      ],
+      [
+       "Analytical test score (std.)",
+       "0.033 ***",
+       "0.029***"
+      ],
+      [
+       "Analytical test score (std.) (SE)",
+       "(0.010)",
+       "(0.010)"
+      ],
+      [
+       "Interview score (std.) × AI Interviewer",
+       "-0.038***",
+       "-0.026**"
+      ],
+      [
+       "Interview score (std.) × AI Interviewer (SE)",
+       "(0.011)",
+       "(0.011)"
+      ],
+      [
+       "Language test score (std.) × AI Interviewer",
+       "0.015",
+       "0.015"
+      ],
+      [
+       "Language test score (std.) × AI Interviewer (SE)",
+       "(0.011)",
+       "(0.010)"
+      ],
+      [
+       "Analytical test score (std.) × AI Interviewer",
+       "-0.003",
+       "0.001"
+      ],
+      [
+       "Analytical test score (std.) × AI Interviewer (SE)",
+       "(0.011)",
+       "(0.011)"
+      ],
+      [
+       "Mean DV in Human Interviewer",
+       "0.38",
+       "0.37"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "12,934",
+       "12,732"
+      ],
+      [
+       "R2",
+       "0.102",
+       "0.211"
+      ]
+     ],
+     "markdown": "| Dependent variable: | Job Offer Made (1) | Job Offer Made (2) |\n|---|---|---|\n| Interview score (std.) | 0.077 *** | 0.088*** |\n| Interview score (std.) (SE) | (0.010) | (0.010) |\n| Language test score (std.) | 0.109 *** | 0.111*** |\n| Language test score (std.) (SE) | (0.010) | (0.009) |\n| Analytical test score (std.) | 0.033 *** | 0.029*** |\n| Analytical test score (std.) (SE) | (0.010) | (0.010) |\n| Interview score (std.) × AI Interviewer | -0.038*** | -0.026** |\n| Interview score (std.) × AI Interviewer (SE) | (0.011) | (0.011) |\n| Language test score (std.) × AI Interviewer | 0.015 | 0.015 |\n| Language test score (std.) × AI Interviewer (SE) | (0.011) | (0.010) |\n| Analytical test score (std.) × AI Interviewer | -0.003 | 0.001 |\n| Analytical test score (std.) × AI Interviewer (SE) | (0.011) | (0.011) |\n| Mean DV in Human Interviewer | 0.38 | 0.37 |\n| Controls and fixed effects | – | Yes |\n| Observations | 12,934 | 12,732 |\n| R2 | 0.102 | 0.211 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates predicting job offer decisions of recruiters using standardized test scores and interview scores. The dependent variable is a dummy equal to one if an application led to a job offer. Test scores are standardized. “AI Interviewer” is a dummy equal to one if the application was in the AI Interviewer condition, and zero if the application was in the Human Interviewer condition. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 31,
+   "cells_found": 31,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.11",
+   "page": 64,
+   "caption": "Heterogeneity in predicting job offer decisions of recruiters",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable: Job Offer Made",
+      "Recruiters who consider interview ≤ test (survey) (1)",
+      "Recruiters who consider interview ≤ test (survey) (2)",
+      "Recruiters who consider interview > test (survey) (3)",
+      "Recruiters who consider interview > test (survey) (4)"
+     ],
+     "rows": [
+      [
+       "Interview score (std.)",
+       "0.087 ***",
+       "0.117***",
+       "0.142***",
+       "0.120***"
+      ],
+      [
+       "Interview score (std.) (SE)",
+       "(0.016)",
+       "(0.015)",
+       "(0.026)",
+       "(0.028)"
+      ],
+      [
+       "Language test score (std.)",
+       "0.067 ***",
+       "0.077***",
+       "0.107***",
+       "0.114***"
+      ],
+      [
+       "Language test score (std.) (SE)",
+       "(0.015)",
+       "(0.015)",
+       "(0.029)",
+       "(0.030)"
+      ],
+      [
+       "Analytical test score (std.)",
+       "0.027 *",
+       "0.012",
+       "0.026",
+       "0.016"
+      ],
+      [
+       "Analytical test score (std.) (SE)",
+       "(0.016)",
+       "(0.015)",
+       "(0.029)",
+       "(0.029)"
+      ],
+      [
+       "Interview score (std.) × AI Interviewer",
+       "-0.021",
+       "-0.024",
+       "-0.086***",
+       "-0.059*"
+      ],
+      [
+       "Interview score (std.) × AI Interviewer (SE)",
+       "(0.018)",
+       "(0.017)",
+       "(0.029)",
+       "(0.031)"
+      ],
+      [
+       "Language test score (std.) × AI Interviewer",
+       "0.042**",
+       "0.036**",
+       "0.045",
+       "0.038"
+      ],
+      [
+       "Language test score (std.) × AI Interviewer (SE)",
+       "(0.017)",
+       "(0.016)",
+       "(0.031)",
+       "(0.032)"
+      ],
+      [
+       "Analytical test score (std.) × AI Interviewer",
+       "-0.001",
+       "0.006",
+       "0.026",
+       "0.031"
+      ],
+      [
+       "Analytical test score (std.) × AI Interviewer (SE)",
+       "(0.018)",
+       "(0.017)",
+       "(0.032)",
+       "(0.031)"
+      ],
+      [
+       "Mean DV in Human Interviewer",
+       "0.32",
+       "0.32",
+       "0.42",
+       "0.41"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "4,574",
+       "4,538",
+       "2,147",
+       "2,091"
+      ],
+      [
+       "R2",
+       "0.101",
+       "0.243",
+       "0.152",
+       "0.242"
+      ]
+     ],
+     "markdown": "| Dependent variable: Job Offer Made | Recruiters who consider interview ≤ test (survey) (1) | Recruiters who consider interview ≤ test (survey) (2) | Recruiters who consider interview > test (survey) (3) | Recruiters who consider interview > test (survey) (4) |\n|---|---|---|---|---|\n| Interview score (std.) | 0.087 *** | 0.117*** | 0.142*** | 0.120*** |\n| Interview score (std.) (SE) | (0.016) | (0.015) | (0.026) | (0.028) |\n| Language test score (std.) | 0.067 *** | 0.077*** | 0.107*** | 0.114*** |\n| Language test score (std.) (SE) | (0.015) | (0.015) | (0.029) | (0.030) |\n| Analytical test score (std.) | 0.027 * | 0.012 | 0.026 | 0.016 |\n| Analytical test score (std.) (SE) | (0.016) | (0.015) | (0.029) | (0.029) |\n| Interview score (std.) × AI Interviewer | -0.021 | -0.024 | -0.086*** | -0.059* |\n| Interview score (std.) × AI Interviewer (SE) | (0.018) | (0.017) | (0.029) | (0.031) |\n| Language test score (std.) × AI Interviewer | 0.042** | 0.036** | 0.045 | 0.038 |\n| Language test score (std.) × AI Interviewer (SE) | (0.017) | (0.016) | (0.031) | (0.032) |\n| Analytical test score (std.) × AI Interviewer | -0.001 | 0.006 | 0.026 | 0.031 |\n| Analytical test score (std.) × AI Interviewer (SE) | (0.018) | (0.017) | (0.032) | (0.031) |\n| Mean DV in Human Interviewer | 0.32 | 0.32 | 0.42 | 0.41 |\n| Controls and fixed effects | – | Yes | – | Yes |\n| Observations | 4,574 | 4,538 | 2,147 | 2,091 |\n| R2 | 0.101 | 0.243 | 0.152 | 0.242 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates predicting job offer decisions of recruiters using standardized test scores and interview scores. The dependent variable is an indicator variable equal to one if an application led to a job offer. Test scores are standardized. “AI Interviewer” is an indicator variable equal to one if the application was in the AI Interviewer condition, and zero if the application was in the Human Interviewer condition. We split the sample by recruiters who state in the recruiter survey that interview scores are equally or less important than the test scores for offer decisions (columns (1)-(2)) and recruiters who state that interview scores are more important (columns (3)-(4)). Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.12",
+   "page": 65,
+   "caption": "Categories of open-ended survey responses",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Category",
+      "Definition",
+      "Example response"
+     ],
+     "rows": [
+      [
+       "Comfortable and positive experience",
+       "Applicant mentions that they had a comfortable and positive experience.",
+       "“Yes, thank you, I just want to say I really appreciated how welcoming and professional the interview felt. The questions were thoughtful, and it gave me a clear picture of the role and firm culture. It made me even more interested in being part of the team. Thanks again for the opportunity!”"
+      ],
+      [
+       "Short uninformative response",
+       "Applicant gave a short answer, expressing that they have nothing to add.",
+       "“Nothing else.”"
+      ],
+      [
+       "Problems with audio or questions",
+       "Applicant mentions a problematic interview experience due to misunderstanding of answers, frequent interruptions, or imperfect audio quality.",
+       "“The line is getting cut a lot and I haven’t answered the question yet but the interviewer is already asking another question.”"
+      ],
+      [
+       "Clear audio and instructions",
+       "Applicant mentions that instructions and speaker audio were clear.",
+       "“I love how AI speaks clearly and how he/she ask about specific questions that need to be clear.”"
+      ],
+      [
+       "Excitement to join firm",
+       "Applicant mentions their interest and excitement in joining the firm.",
+       "“It’s great and i hope I can join the team”"
+      ],
+      [
+       "Problems with AI voice agent",
+       "Applicant mentions problems with the AI voice agent, such as a lack of understanding of applicant input, clarity or emotional cues.",
+       "“AI is a useful tool for interviews and makes the process easier. However, it’s different from talking to a real person. Sometimes, when I reply, the AI doesn’t fully understand me, which can lead to misunderstandings. That makes communication a bit challenging at times.”"
+      ],
+      [
+       "Feeling nervous",
+       "Applicant mentions that they were nervous for their first job interview.",
+       "“It’s good, I didn’t really give my best answers to the interview since I was nervous because its my first time interview but for first timer it was good.”"
+      ],
+      [
+       "Feeling unfairly judged",
+       "Applicant feels or expresses concern about being unfairly judged by the interviewer",
+       "“Aside of not having a bpo experiences, there were questions that I felt and think may impact my application. I just hope my application be considered nor not discriminate of how I speak in English”"
+      ],
+      [
+       "Prefer human interviewer",
+       "Applicant prefers to be interviewed by a human interviewer.",
+       "“Sometimes, you would need to have human interaction on these types of interviews.”"
+      ],
+      [
+       "Discussed follow-up",
+       "Applicant discusses follow-up procedures.",
+       "“From the day i passed my final interview until now i didnt received any notification from you.”"
+      ],
+      [
+       "Other",
+       "Applicant responses that could not be classified into the other categories.",
+       "“What can you advice of the people got hired in BPO”"
+      ]
+     ],
+     "markdown": "| Category | Definition | Example response |\n|---|---|---|\n| Comfortable and positive experience | Applicant mentions that they had a comfortable and positive experience. | “Yes, thank you, I just want to say I really appreciated how welcoming and professional the interview felt. The questions were thoughtful, and it gave me a clear picture of the role and firm culture. It made me even more interested in being part of the team. Thanks again for the opportunity!” |\n| Short uninformative response | Applicant gave a short answer, expressing that they have nothing to add. | “Nothing else.” |\n| Problems with audio or questions | Applicant mentions a problematic interview experience due to misunderstanding of answers, frequent interruptions, or imperfect audio quality. | “The line is getting cut a lot and I haven’t answered the question yet but the interviewer is already asking another question.” |\n| Clear audio and instructions | Applicant mentions that instructions and speaker audio were clear. | “I love how AI speaks clearly and how he/she ask about specific questions that need to be clear.” |\n| Excitement to join firm | Applicant mentions their interest and excitement in joining the firm. | “It’s great and i hope I can join the team” |\n| Problems with AI voice agent | Applicant mentions problems with the AI voice agent, such as a lack of understanding of applicant input, clarity or emotional cues. | “AI is a useful tool for interviews and makes the process easier. However, it’s different from talking to a real person. Sometimes, when I reply, the AI doesn’t fully understand me, which can lead to misunderstandings. That makes communication a bit challenging at times.” |\n| Feeling nervous | Applicant mentions that they were nervous for their first job interview. | “It’s good, I didn’t really give my best answers to the interview since I was nervous because its my first time interview but for first timer it was good.” |\n| Feeling unfairly judged | Applicant feels or expresses concern about being unfairly judged by the interviewer | “Aside of not having a bpo experiences, there were questions that I felt and think may impact my application. I just hope my application be considered nor not discriminate of how I speak in English” |\n| Prefer human interviewer | Applicant prefers to be interviewed by a human interviewer. | “Sometimes, you would need to have human interaction on these types of interviews.” |\n| Discussed follow-up | Applicant discusses follow-up procedures. | “From the day i passed my final interview until now i didnt received any notification from you.” |\n| Other | Applicant responses that could not be classified into the other categories. | “What can you advice of the people got hired in BPO” |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table B.13",
+   "page": 66,
+   "caption": "Timing of survey invitation balance tests",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Survey fielded Post interview (1)",
+      "Survey fielded Post recruitment (2)",
+      "H0: (1) = (2) p-value (3)"
+     ],
+     "rows": [
+      [
+       "Net promoter score",
+       "8.98",
+       "8.91",
+       "0.37"
+      ],
+      [
+       "Perceived impact of AI index (direction)",
+       "0.28",
+       "0.26",
+       "0.77"
+      ],
+      [
+       "Perceived impact of AI index (magnitude)",
+       "2.37",
+       "2.35",
+       "0.63"
+      ],
+      [
+       "Perceived recruiter quality index",
+       "3.79",
+       "3.76",
+       "0.23"
+      ],
+      [
+       "Perceived interview quality index",
+       "3.77",
+       "3.75",
+       "0.73"
+      ],
+      [
+       "Knowledge of AI",
+       "2.48",
+       "2.35",
+       "0.10"
+      ],
+      [
+       "Usage of AI",
+       "6.74",
+       "6.45",
+       "0.19"
+      ],
+      [
+       "Observations",
+       "1,844",
+       "920",
+       ""
+      ]
+     ],
+     "markdown": "| Variable | Survey fielded Post interview (1) | Survey fielded Post recruitment (2) | H0: (1) = (2) p-value (3) |\n|---|---|---|---|\n| Net promoter score | 8.98 | 8.91 | 0.37 |\n| Perceived impact of AI index (direction) | 0.28 | 0.26 | 0.77 |\n| Perceived impact of AI index (magnitude) | 2.37 | 2.35 | 0.63 |\n| Perceived recruiter quality index | 3.79 | 3.76 | 0.23 |\n| Perceived interview quality index | 3.77 | 3.75 | 0.73 |\n| Knowledge of AI | 2.48 | 2.35 | 0.10 |\n| Usage of AI | 6.74 | 6.45 | 0.19 |\n| Observations | 1,844 | 920 |  |"
+    }
+   ],
+   "notes": "Columns (1) and (2) display mean values of the survey variables depending on the time in the recruitment process when the survey was sent to applicants. Column (3) displays p-values obtained using a t-test.",
+   "cells_checked": 23,
+   "cells_found": 23,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.14",
+   "page": 66,
+   "caption": "Predicting applicants’ interviewer choices",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable:",
+      "Choice of Interviewer (AI = 1) (1)",
+      "Choice of Interviewer (AI = 1) (2)"
+     ],
+     "rows": [
+      [
+       "Perceived impact of AI on applicant (direction)",
+       "0.058",
+       "0.108 **"
+      ],
+      [
+       "Perceived impact of AI on applicant (direction) (SE)",
+       "(0.040)",
+       "(0.043)"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "186",
+       "177"
+      ],
+      [
+       "R2",
+       "0.011",
+       "0.241"
+      ]
+     ],
+     "markdown": "| Dependent variable: | Choice of Interviewer (AI = 1) (1) | Choice of Interviewer (AI = 1) (2) |\n|---|---|---|\n| Perceived impact of AI on applicant (direction) | 0.058 | 0.108 ** |\n| Perceived impact of AI on applicant (direction) (SE) | (0.040) | (0.043) |\n| Controls and fixed effects | – | Yes |\n| Observations | 186 | 177 |\n| R2 | 0.011 | 0.241 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates predicting applicants’ interviewer choices in the Choice of interviewer treatment using their survey responses. The outcome variable is an indicator variable equal to one if an applicant chose the AI interviewer and zero otherwise. Higher values of “Perceived impact of AI on applicant” indicate a more positive impact of AI on applicants themselves. Controls include an applicant’s gender, source of application, and pre-treatment engagement score. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an applicant. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 9,
+   "cells_found": 9,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.15",
+   "page": 67,
+   "caption": "Differences in test scores depending on applicants’ choice of interviewer",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable:",
+      "Language test score (1-6) (1)",
+      "Language test score (1-6) (2)",
+      "Analytical test score (0-100) (3)",
+      "Analytical test score (0-100) (4)"
+     ],
+     "rows": [
+      [
+       "Has chosen AI",
+       "-0.227***",
+       "-0.170***",
+       "-2.228***",
+       "-1.665**"
+      ],
+      [
+       "Has chosen AI (SE)",
+       "(0.040)",
+       "(0.044)",
+       "(0.689)",
+       "(0.775)"
+      ],
+      [
+       "Mean DV when human is chosen",
+       "3.37",
+       "3.37",
+       "49.77",
+       "49.82"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "3,377",
+       "3,318",
+       "3,435",
+       "3,374"
+      ],
+      [
+       "R2",
+       "0.009",
+       "0.046",
+       "0.003",
+       "0.036"
+      ]
+     ],
+     "markdown": "| Dependent variable: | Language test score (1-6) (1) | Language test score (1-6) (2) | Analytical test score (0-100) (3) | Analytical test score (0-100) (4) |\n|---|---|---|---|---|\n| Has chosen AI | -0.227*** | -0.170*** | -2.228*** | -1.665** |\n| Has chosen AI (SE) | (0.040) | (0.044) | (0.689) | (0.775) |\n| Mean DV when human is chosen | 3.37 | 3.37 | 49.77 | 49.82 |\n| Controls and fixed effects | – | Yes | – | Yes |\n| Observations | 3,377 | 3,318 | 3,435 | 3,374 |\n| R2 | 0.009 | 0.046 | 0.003 | 0.036 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates predicting applicants’ test scores using their interviewer choice. “Has chosen AI” is an indicator variable equal to one if an applicant in the Choice of Interviewer condition chose the AI voice agent and zero if they chose the human interviewer. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 21,
+   "cells_found": 21,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.16",
+   "page": 68,
+   "caption": "Differences in test scores when applicants choose instead of being assigned either the human or AI interviewer",
+   "panels": [
+    {
+     "panel": "Panel A: Choice of AI versus assigned AI interviewer",
+     "header": [
+      "Dependent variable:",
+      "Language test score (1-6) (1)",
+      "Language test score (1-6) (2)",
+      "Analytical test score (0-100) (3)",
+      "Analytical test score (0-100) (4)"
+     ],
+     "rows": [
+      [
+       "Has chosen AI",
+       "-0.040*",
+       "-0.005",
+       "-1.179***",
+       "-0.686*"
+      ],
+      [
+       "Has chosen AI (SE)",
+       "(0.022)",
+       "(0.022)",
+       "(0.374)",
+       "(0.376)"
+      ],
+      [
+       "Mean DV in assigned AI",
+       "3.18",
+       "3.18",
+       "48.72",
+       "48.62"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "13,857",
+       "13,601",
+       "14,120",
+       "13,861"
+      ],
+      [
+       "R2",
+       "0.000",
+       "0.033",
+       "0.001",
+       "0.025"
+      ]
+     ],
+     "markdown": "**Panel A: Choice of AI versus assigned AI interviewer**\n| Dependent variable: | Language test score (1-6) (1) | Language test score (1-6) (2) | Analytical test score (0-100) (3) | Analytical test score (0-100) (4) |\n|---|---|---|---|---|\n| Has chosen AI | -0.040* | -0.005 | -1.179*** | -0.686* |\n| Has chosen AI (SE) | (0.022) | (0.022) | (0.374) | (0.376) |\n| Mean DV in assigned AI | 3.18 | 3.18 | 48.72 | 48.62 |\n| Controls and fixed effects | – | Yes | – | Yes |\n| Observations | 13,857 | 13,601 | 14,120 | 13,861 |\n| R2 | 0.000 | 0.033 | 0.001 | 0.025 |"
+    },
+    {
+     "panel": "Panel B: Choice of human versus assigned human interviewer",
+     "header": [
+      "Dependent variable:",
+      "Language test score (1-6) (1)",
+      "Language test score (1-6) (2)",
+      "Analytical test score (0-100) (3)",
+      "Analytical test score (0-100) (4)"
+     ],
+     "rows": [
+      [
+       "Has chosen human",
+       "0.099 **",
+       "0.036",
+       "0.598",
+       "-0.091"
+      ],
+      [
+       "Has chosen human (SE)",
+       "(0.039)",
+       "(0.040)",
+       "(0.683)",
+       "(0.713)"
+      ],
+      [
+       "Mean DV in assigned human",
+       "3.27",
+       "3.26",
+       "49.17",
+       "49.11"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "3,672",
+       "3,583",
+       "3,740",
+       "3,649"
+      ],
+      [
+       "R2",
+       "0.002",
+       "0.059",
+       "0.000",
+       "0.044"
+      ]
+     ],
+     "markdown": "**Panel B: Choice of human versus assigned human interviewer**\n| Dependent variable: | Language test score (1-6) (1) | Language test score (1-6) (2) | Analytical test score (0-100) (3) | Analytical test score (0-100) (4) |\n|---|---|---|---|---|\n| Has chosen human | 0.099 ** | 0.036 | 0.598 | -0.091 |\n| Has chosen human (SE) | (0.039) | (0.040) | (0.683) | (0.713) |\n| Mean DV in assigned human | 3.27 | 3.26 | 49.17 | 49.11 |\n| Controls and fixed effects | – | Yes | – | Yes |\n| Observations | 3,672 | 3,583 | 3,740 | 3,649 |\n| R2 | 0.002 | 0.059 | 0.000 | 0.044 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates predicting applicants’ test scores using their interviewer choice. In Panel A, “Has chosen AI” is an indicator variable equal to one if an application was in the Choice of Interviewer condition and the applicant chose the AI voice agent and zero if the application was in the AI interviewer condition instead, where applicants were interviewed by the AI voice agent without a choice. In Panel B, “Has chosen human” is an indicator variable equal to one if an application was in the Choice of Interviewer condition and the applicant chose the human interviewer and zero if the application was in the Human interviewer condition instead, where applicants were interviewed by a human recruiter without a choice. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 42,
+   "cells_found": 42,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table B.17",
+   "page": 69,
+   "caption": "Treatment differences on transcript data",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable:",
+      "Interview is comprehensive (1)",
+      "Interview is comprehensive (2)"
+     ],
+     "rows": [
+      [
+       "Direct AI Interview",
+       "0.0299***",
+       "0.0482***"
+      ],
+      [
+       "Direct AI Interview (SE)",
+       "(0.0116)",
+       "(0.0099)"
+      ],
+      [
+       "Mean DV in Human Interviewer",
+       "0.3879",
+       "0.3880"
+      ],
+      [
+       "Controls and fixed effects",
+       "–",
+       "Yes"
+      ],
+      [
+       "Observations",
+       "29,221",
+       "28,785"
+      ],
+      [
+       "R2",
+       "0.0002",
+       "0.2086"
+      ]
+     ],
+     "markdown": "| Dependent variable: | Interview is comprehensive (1) | Interview is comprehensive (2) |\n|---|---|---|\n| Direct AI Interview | 0.0299*** | 0.0482*** |\n| Direct AI Interview (SE) | (0.0116) | (0.0099) |\n| Mean DV in Human Interviewer | 0.3879 | 0.3880 |\n| Controls and fixed effects | – | Yes |\n| Observations | 29,221 | 28,785 |\n| R2 | 0.0002 | 0.2086 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates analyzing treatment differences between receiving an AI voice agent instead of a human recruiter in an interview on the type of interview. The dependent variable is an indicator variable equal to one if the interview is classified as Comprehensive interview and zero otherwise. Comprehensive interview means it opens and closes organically and covers at least eight canonical topics. Controls include an applicant’s gender, source of application, pre-treatment engagement score, and whether they have applied before to any of the firm’s job postings. Fixed effects include week, recruiter, application site, and job posting fixed effects. An observation is an application. Standard errors in parentheses are clustered at the applicant level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 11,
+   "cells_found": 11,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table D.1",
+   "page": 84,
+   "caption": "Transcript type classification",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Category",
+      "Definition",
+      "Duration",
+      "Topic Coverage"
+     ],
+     "rows": [
+      [
+       "Comprehensive Interview",
+       "Interview has a natural opening and closure, a high-quality engagement, and contains ≥ eight expected topics.",
+       "Average",
+       "High ( ≥ 8)"
+      ],
+      [
+       "AI Aversion",
+       "The candidate explicitly expresses an unwillingness to continue speaking with an AI recruiter.",
+       "Short",
+       "Low"
+      ],
+      [
+       "Early Screen-Out",
+       "Interview ends early because the candidate is immediately disqualified based on a non-negotiable requirement related to the job (e.g., location).",
+       "Short",
+       "Very Low (0–2)"
+      ],
+      [
+       "Midway Screen-Out",
+       "Interview ends after some initial engagement due to a mismatch discovered during the conversation (e.g., conflicting school plans).",
+       "Medium",
+       "Moderate (3–7)"
+      ],
+      [
+       "Late Screen-Out",
+       "Interview proceeds nearly to completion but the candidate fails a final, critical criterion (e.g., rehire status).",
+       "Long",
+       "High (8+)"
+      ],
+      [
+       "Telephony Failure",
+       "Interview ends due to issues with cellular network, signal loss, or VOIP instability.",
+       "Varies",
+       "Varies"
+      ],
+      [
+       "AI System Failure",
+       "LLM/voice agent stalls, crashes, or fails to respond in the interview.",
+       "Varies",
+       "Varies"
+      ],
+      [
+       "Disengaged Interaction",
+       "Applicant is disinterested, unresponsive, and/or distracted during the interview, and the interview has poor continuity.",
+       "Varies",
+       "Low-Moderate ( < 8)"
+      ],
+      [
+       "Candidate Unavailability",
+       "Applicant states they are unable to talk, and the interview ends for this reason.",
+       "Short",
+       "Very Low (0–2)"
+      ],
+      [
+       "Others",
+       "Interview type that does not fit in any other category.",
+       "Varies",
+       "Varies"
+      ]
+     ],
+     "markdown": "| Category | Definition | Duration | Topic Coverage |\n|---|---|---|---|\n| Comprehensive Interview | Interview has a natural opening and closure, a high-quality engagement, and contains ≥ eight expected topics. | Average | High ( ≥ 8) |\n| AI Aversion | The candidate explicitly expresses an unwillingness to continue speaking with an AI recruiter. | Short | Low |\n| Early Screen-Out | Interview ends early because the candidate is immediately disqualified based on a non-negotiable requirement related to the job (e.g., location). | Short | Very Low (0–2) |\n| Midway Screen-Out | Interview ends after some initial engagement due to a mismatch discovered during the conversation (e.g., conflicting school plans). | Medium | Moderate (3–7) |\n| Late Screen-Out | Interview proceeds nearly to completion but the candidate fails a final, critical criterion (e.g., rehire status). | Long | High (8+) |\n| Telephony Failure | Interview ends due to issues with cellular network, signal loss, or VOIP instability. | Varies | Varies |\n| AI System Failure | LLM/voice agent stalls, crashes, or fails to respond in the interview. | Varies | Varies |\n| Disengaged Interaction | Applicant is disinterested, unresponsive, and/or distracted during the interview, and the interview has poor continuity. | Varies | Low-Moderate ( < 8) |\n| Candidate Unavailability | Applicant states they are unable to talk, and the interview ends for this reason. | Short | Very Low (0–2) |\n| Others | Interview type that does not fit in any other category. | Varies | Varies |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 6,
+   "cells_found": 6,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table E.1",
+   "page": 88,
+   "caption": "Association of review experience with job offer rate among recruiters",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent variable:",
+      "Average job offer rate (%) (1)",
+      "Average job offer rate (%) (2)"
+     ],
+     "rows": [
+      [
+       "Number of applications assigned to recruiter",
+       "-0.00006***",
+       "-0.00013***"
+      ],
+      [
+       "Number of applications assigned to recruiter (SE)",
+       "(0.00001)",
+       "(0.00004)"
+      ],
+      [
+       "AI Interviewer",
+       "",
+       "0.01862"
+      ],
+      [
+       "AI Interviewer (SE)",
+       "",
+       "(0.02150)"
+      ],
+      [
+       "Number of applications assigned to recruiter × AI Interviewer",
+       "",
+       "0.00007**"
+      ],
+      [
+       "Number of applications assigned to recruiter × AI Interviewer (SE)",
+       "",
+       "(0.00003)"
+      ],
+      [
+       "Recruiters",
+       "112",
+       "112"
+      ],
+      [
+       "Observations",
+       "224",
+       "224"
+      ],
+      [
+       "R2",
+       "0.03181",
+       "0.04271"
+      ]
+     ],
+     "markdown": "| Dependent variable: | Average job offer rate (%) (1) | Average job offer rate (%) (2) |\n|---|---|---|\n| Number of applications assigned to recruiter | -0.00006*** | -0.00013*** |\n| Number of applications assigned to recruiter (SE) | (0.00001) | (0.00004) |\n| AI Interviewer |  | 0.01862 |\n| AI Interviewer (SE) |  | (0.02150) |\n| Number of applications assigned to recruiter × AI Interviewer |  | 0.00007** |\n| Number of applications assigned to recruiter × AI Interviewer (SE) |  | (0.00003) |\n| Recruiters | 112 | 112 |\n| Observations | 224 | 224 |\n| R2 | 0.03181 | 0.04271 |"
+    }
+   ],
+   "notes": "The table shows OLS estimates. The dependent variable is a recruiter’s job offer rate (0-1), i.e., the sum of offers a recruiter gave to applicants during the experiment divided by the total sum of applications evaluated by the recruiter. “Number of applications assigned to recruiter” is the total number of applications a recruiter received per treatment as part of the experiment. In column (1), we pool both AI interviewer and Human interviewer conditions. In column (2), we add an indicator variable indicating treatment status. An observation is a recruiter-treatment unit. Standard errors in parentheses are clustered at the recruiter level. Significance levels: * p < 0.1, ** p < 0.05, *** p < 0.01.",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 19,
+   "caption": "Treatment effect on key recruiting outcomes in the unconditional sample",
+   "numbers": [
+    {
+     "label": "Panel A p-value",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel B p-value",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel C p-value",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel D p-value",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel E p-value",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel F p-value",
+     "value": "p < 0.001"
+    }
+   ],
+   "note": "Treatment effect on key recruiting outcomes in the unconditional sample",
+   "numbers_checked": 6,
+   "numbers_found": 6
+  },
+  {
+   "id": "Figure 2",
+   "page": 24,
+   "caption": "Recruiter behavior with respect to standardization",
+   "numbers": [],
+   "note": "Recruiter behavior with respect to standardization",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 27,
+   "caption": "Recruiter behavior with respect to adaptiveness",
+   "numbers": [
+    {
+     "label": "Panel A p-value (No specificity deficit)",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel A p-value (Specificity deficit)",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel B p-value (No substantive deficit)",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel B p-value (Substantive deficit)",
+     "value": "p = 0.692"
+    },
+    {
+     "label": "Panel C p-value (Topic-opening question only)",
+     "value": "p < 0.001"
+    },
+    {
+     "label": "Panel C p-value (Topic-opening and follow-up questions)",
+     "value": "p < 0.001"
+    }
+   ],
+   "note": "Recruiter behavior with respect to adaptiveness",
+   "numbers_checked": 6,
+   "numbers_found": 6
+  },
+  {
+   "id": "Figure 4",
+   "page": 32,
+   "caption": "Transcript communication signals analysis",
+   "numbers": [],
+   "note": "Transcript communication signals analysis",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A.1",
+   "page": 45,
+   "caption": "Recruitment process",
+   "numbers": [],
+   "note": "Recruitment process",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A.2",
+   "page": 45,
+   "caption": "Distribution of applications by recruitment center location",
+   "numbers": [],
+   "note": "Distribution of applications by recruitment center location",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A.3",
+   "page": 46,
+   "caption": "Treatment effect on key recruiting outcomes in the conditional sample",
+   "numbers": [
+    {
+     "label": "Panel B p-value",
+     "value": "p = 0.0033"
+    },
+    {
+     "label": "Panel C p-value",
+     "value": "p = 0.025"
+    },
+    {
+     "label": "Panel D p-value",
+     "value": "p = 0.034"
+    },
+    {
+     "label": "Panel E p-value",
+     "value": "p = 0.057"
+    },
+    {
+     "label": "Panel F p-value",
+     "value": "p = 0.05"
+    }
+   ],
+   "note": "Treatment effect on key recruiting outcomes in the conditional sample",
+   "numbers_checked": 5,
+   "numbers_found": 5
+  },
+  {
+   "id": "Figure A.4",
+   "page": 47,
+   "caption": "Distribution of interviewers’ language averaged per interviewer across interviews",
+   "numbers": [],
+   "note": "Distribution of interviewers’ language averaged per interviewer across interviews",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A.5",
+   "page": 48,
+   "caption": "The distribution of hiring-relevant information pieces per treatment and question type",
+   "numbers": [],
+   "note": "The distribution of hiring-relevant information pieces per treatment and question type",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A.6",
+   "page": 49,
+   "caption": "Distribution of follow-up question rates averaged per interviewer across interviews",
+   "numbers": [],
+   "note": "Distribution of follow-up question rates averaged per interviewer across interviews",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A.7",
+   "page": 50,
+   "caption": "Transcript variables per treatment",
+   "numbers": [
+    {
+     "label": "Others (Human Interviewer)",
+     "value": "11%"
+    },
+    {
+     "label": "Others (AI Interviewer)",
+     "value": "1%"
+    },
+    {
+     "label": "Midway Screen-Out (Human Interviewer)",
+     "value": "10%"
+    },
+    {
+     "label": "Midway Screen-Out (AI Interviewer)",
+     "value": "1%"
+    },
+    {
+     "label": "Late Screen-Out (Human Interviewer)",
+     "value": "3%"
+    },
+    {
+     "label": "Late Screen-Out (AI Interviewer)",
+     "value": "2%"
+    },
+    {
+     "label": "Early Screen-Out (Human Interviewer)",
+     "value": "12%"
+    },
+    {
+     "label": "Early Screen-Out (AI Interviewer)",
+     "value": "4%"
+    },
+    {
+     "label": "AI Aversion (Human Interviewer)",
+     "value": "0%"
+    },
+    {
+     "label": "AI Aversion (AI Interviewer)",
+     "value": "5%"
+    },
+    {
+     "label": "AI System Failure (Human Interviewer)",
+     "value": "0%"
+    },
+    {
+     "label": "AI System Failure (AI Interviewer)",
+     "value": "7%"
+    },
+    {
+     "label": "Telephony Failure (Human Interviewer)",
+     "value": "10%"
+    },
+    {
+     "label": "Telephony Failure (AI Interviewer)",
+     "value": "11%"
+    },
+    {
+     "label": "Disengaged Interaction (Human Interviewer)",
+     "value": "7%"
+    },
+    {
+     "label": "Disengaged Interaction (AI Interviewer)",
+     "value": "12%"
+    },
+    {
+     "label": "Candidate Unavailability (Human Interviewer)",
+     "value": "9%"
+    },
+    {
+     "label": "Candidate Unavailability (AI Interviewer)",
+     "value": "14%"
+    },
+    {
+     "label": "Comprehensive Interview (Human Interviewer)",
+     "value": "39%"
+    },
+    {
+     "label": "Comprehensive Interview (AI Interviewer)",
+     "value": "42%"
+    }
+   ],
+   "note": "Transcript variables per treatment",
+   "numbers_checked": 20,
+   "numbers_found": 20
+  },
+  {
+   "id": "Figure A.8",
+   "page": 50,
+   "caption": "Distribution of interview scores across treatments",
+   "numbers": [
+    {
+     "label": "Panel A: Full sample (Human Interviewer) Score 1",
+     "value": "14%"
+    },
+    {
+     "label": "Panel A: Full sample (Human Interviewer) Score 2",
+     "value": "43%"
+    },
+    {
+     "label": "Panel A: Full sample (Human Interviewer) Score 3",
+     "value": "43%"
+    },
+    {
+     "label": "Panel A: Full sample (AI Interviewer) Score 1",
+     "value": "14%"
+    },
+    {
+     "label": "Panel A: Full sample (AI Interviewer) Score 2",
+     "value": "64%"
+    },
+    {
+     "label": "Panel A: Full sample (AI Interviewer) Score 3",
+     "value": "22%"
+    },
+    {
+     "label": "Panel B: Walk-in Mode (Human Interviewer) Score 1",
+     "value": "18%"
+    },
+    {
+     "label": "Panel B: Walk-in Mode (Human Interviewer) Score 2",
+     "value": "54%"
+    },
+    {
+     "label": "Panel B: Walk-in Mode (Human Interviewer) Score 3",
+     "value": "28%"
+    },
+    {
+     "label": "Panel B: Walk-in Mode (AI Interviewer) Score 1",
+     "value": "17%"
+    },
+    {
+     "label": "Panel B: Walk-in Mode (AI Interviewer) Score 2",
+     "value": "68%"
+    },
+    {
+     "label": "Panel B: Walk-in Mode (AI Interviewer) Score 3",
+     "value": "15%"
+    },
+    {
+     "label": "Panel C: Remote Mode (Human Interviewer) Score 1",
+     "value": "6%"
+    },
+    {
+     "label": "Panel C: Remote Mode (Human Interviewer) Score 2",
+     "value": "23%"
+    },
+    {
+     "label": "Panel C: Remote Mode (Human Interviewer) Score 3",
+     "value": "71%"
+    },
+    {
+     "label": "Panel C: Remote Mode (AI Interviewer) Score 1",
+     "value": "10%"
+    },
+    {
+     "label": "Panel C: Remote Mode (AI Interviewer) Score 2",
+     "value": "60%"
+    },
+    {
+     "label": "Panel C: Remote Mode (AI Interviewer) Score 3",
+     "value": "30%"
+    }
+   ],
+   "note": "Distribution of interview scores across treatments",
+   "numbers_checked": 18,
+   "numbers_found": 18
+  },
+  {
+   "id": "Figure A.9",
+   "page": 51,
+   "caption": "Average offer rate of recruiters across treatments",
+   "numbers": [],
+   "note": "Average offer rate of recruiters across treatments",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A.10",
+   "page": 52,
+   "caption": "Choices of interviewer in the Choice of interviewer condition over time",
+   "numbers": [
+    {
+     "label": "Panel A: Walk-in Mode Week 1 (Chosen Human)",
+     "value": "48%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 1 (Chosen AI)",
+     "value": "52%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 2 (Chosen Human)",
+     "value": "35%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 2 (Chosen AI)",
+     "value": "65%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 3 (Chosen Human)",
+     "value": "42%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 3 (Chosen AI)",
+     "value": "58%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 4 (Chosen Human)",
+     "value": "42%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 4 (Chosen AI)",
+     "value": "58%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 5 (Chosen Human)",
+     "value": "29%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 5 (Chosen AI)",
+     "value": "71%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 6 (Chosen Human)",
+     "value": "39%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 6 (Chosen AI)",
+     "value": "61%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 7 (Chosen Human)",
+     "value": "22%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 7 (Chosen AI)",
+     "value": "78%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 8 (Chosen Human)",
+     "value": "27%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 8 (Chosen AI)",
+     "value": "73%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 9 (Chosen Human)",
+     "value": "26%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 9 (Chosen AI)",
+     "value": "74%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 10 (Chosen Human)",
+     "value": "24%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 10 (Chosen AI)",
+     "value": "76%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 11 (Chosen Human)",
+     "value": "25%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 11 (Chosen AI)",
+     "value": "75%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 12 (Chosen Human)",
+     "value": "28%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 12 (Chosen AI)",
+     "value": "72%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 13 (Chosen Human)",
+     "value": "28%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 13 (Chosen AI)",
+     "value": "72%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 14 (Chosen Human)",
+     "value": "40%"
+    },
+    {
+     "label": "Panel A: Walk-in Mode Week 14 (Chosen AI)",
+     "value": "60%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 1 (Chosen Human)",
+     "value": "18%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 1 (Chosen AI)",
+     "value": "82%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 2 (Chosen Human)",
+     "value": "15%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 2 (Chosen AI)",
+     "value": "85%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 3 (Chosen Human)",
+     "value": "17%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 3 (Chosen AI)",
+     "value": "83%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 4 (Chosen Human)",
+     "value": "17%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 4 (Chosen AI)",
+     "value": "83%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 5 (Chosen Human)",
+     "value": "17%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 5 (Chosen AI)",
+     "value": "83%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 6 (Chosen Human)",
+     "value": "20%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 6 (Chosen AI)",
+     "value": "80%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 7 (Chosen Human)",
+     "value": "16%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 7 (Chosen AI)",
+     "value": "84%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 8 (Chosen Human)",
+     "value": "20%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 8 (Chosen AI)",
+     "value": "80%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 9 (Chosen Human)",
+     "value": "19%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 9 (Chosen AI)",
+     "value": "81%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 10 (Chosen Human)",
+     "value": "16%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 10 (Chosen AI)",
+     "value": "84%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 11 (Chosen Human)",
+     "value": "17%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 11 (Chosen AI)",
+     "value": "83%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 12 (Chosen Human)",
+     "value": "18%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 12 (Chosen AI)",
+     "value": "82%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 13 (Chosen Human)",
+     "value": "18%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 13 (Chosen AI)",
+     "value": "82%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 14 (Chosen Human)",
+     "value": "25%"
+    },
+    {
+     "label": "Panel B: Remote Mode Week 14 (Chosen AI)",
+     "value": "75%"
+    }
+   ],
+   "note": "Choices of interviewer in the Choice of interviewer condition over time",
+   "numbers_checked": 40,
+   "numbers_found": 40
+  },
+  {
+   "id": "Figure A.11",
+   "page": 53,
+   "caption": "Distribution of standardized test scores depending on applicants’ choice of interviewer",
+   "numbers": [],
+   "note": "Distribution of standardized test scores depending on applicants’ choice of interviewer",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 5,
+   "quote": "We conducted our natural field experiment in partnership with a recruitment firm involving 70,884 applications for entry-level customer service jobs.",
+   "about": "Total applications in the experiment",
+   "check": "near_page"
+  },
+  {
+   "page": 5,
+   "quote": "We find that applicants in the Human Interviewer condition receive a job offer in 8.70% of cases, compared with 9.73% in the AI Interviewer condition – a 12% higher likelihood of receiving a job offer.",
+   "about": "Job offer rates across conditions",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Among all applicants randomized into either treatment, applicants in the AI Interviewer condition also have an 18% higher likelihood of starting their job (p < 0.001) and an 18% higher likelihood of having an employment spell lasting at least one month ( p < 0.001).",
+   "about": "Job start and retention rates",
+   "check": "near_page"
+  },
+  {
+   "page": 6,
+   "quote": "These positive effects persist at longer horizons: applicants are 19% more likely to be employed after two months, 18% after three months, and 19% after four months.",
+   "about": "Longer horizon employment likelihoods",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Conditional on accepting an offer, applicants in the AI Interviewer condition have a 7% higher likelihood of starting their job (p = 0.003) and a 6% higher likelihood of still being employed after one month (p = 0.025), showing that the increases in retention are not solely driven by offer-stage selection.",
+   "about": "Job start and retention conditional on accepting offer",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "In addition, 96% of recruiters state in our recruiter survey that they consider interview performance at least as important as test scores in their offer decisions.",
+   "about": "Recruiter survey on importance of interview performance",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "A total of 131 recruiters evaluated applicants, with a core group of 43 handling most of them.",
+   "about": "Number of recruiters evaluating applicants",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "When given the choice, most applicants prefer an AI interviewer over a human recruiter: in the Choice of interviewer condition, 78% choose the AI voice agent.",
+   "about": "Preference for AI interviewer when given the choice",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "The jobs for which our firm recruits pay between Php 16,000 and Php 25,000 per month ( ≈ $280 to $435).",
+   "about": "Job pay range",
+   "check": "page"
+  },
+  {
+   "page": 12,
+   "quote": "A full-length interview takes between 10 and 20 minutes.",
+   "about": "Length of a full interview",
+   "check": "page"
+  },
+  {
+   "page": 12,
+   "quote": "There is a maximum of 14 topics that can be covered in each interview (see Appendix Table B.1 for details), and questions are a mix of verification and open-ended questions.",
+   "about": "Maximum topics covered in each interview",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "The test takes about 30 minutes and contains a language and a quantitative skill component, each featuring adaptive questions.",
+   "about": "Duration of the standardized test",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Our full sample consists of 70,884 applications that the firm received from March 7 to June 7, 2025.",
+   "about": "Full sample size and date range",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "In total, 17,621 applications are in the Walk-in mode and 53,263 in the Remote mode.",
+   "about": "Sample split by interview mode",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Applications were received for 48 different job postings and 41 different client accounts, which operate in technology, insurance, telecommunications, retail, finance, healthcare, and transportation (see Appendix Table B.3 for the full breakdown).",
+   "about": "Number of job postings and client accounts",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Applications were processed by 26 different application sites in 19 cities.",
+   "about": "Number of application sites and cities",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Of the 70,884 applications, 67,056 were found to be eligible and were therefore randomized to one of the three treatment conditions described above.",
+   "about": "Number of eligible applications randomized",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "In total, 40,103 applications (59.81%) were randomized into the AI Interviewer condition (10,421 in Walk-in, 29,682 in Remote), 13,557 applications (20.22%) were randomized into the Human Interviewer condition (3,478 in Walk-in, 10,079 in Remote), and 13,396 (19.98%) into the Choice of Interviewer condition (3,469 in Walk-in, 9,927 in Remote).",
+   "about": "Sample sizes across treatment conditions",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "In total, 6,319 applications received job offers, and 4,294 successfully started their job and passed the training so that we can match their applications with employee data.",
+   "about": "Number of job offers and successful job starts",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Of all applications, 64,556 were submitted by unique individuals, which means that 5,341 applicants submitted more than one application during the experiment.",
+   "about": "Unique individuals and duplicate applications",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "In total, 58% of applicants learn about the job through digital job postings, 19% of applications are submitted through referrals, and the rest through other sources such as word of mouth.",
+   "about": "Sources of job application",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "In total, 60% of applicants were female.",
+   "about": "Gender composition of applicants",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "The survey was sent to 19,200 applicants, of whom 2,764 completed it.",
+   "about": "Survey response rate among applicants",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Our sample of applications was assessed by a total of 131 recruiters.",
+   "about": "Number of recruiters assessing applications",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "On average, each recruiter had 512 applicants assigned to them throughout the experiment (Median = 121, SD = 1,153).",
+   "about": "Average applicants assigned per recruiter",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "A core team of 43 recruiters was assigned 90% of all applications.",
+   "about": "Applications assigned to the core team of recruiters",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "The survey was completed by 173 recruiters.",
+   "about": "Number of recruiters who completed the survey",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Of these, 133 evaluated AI-led interviews and 98 evaluated applicants who participated in the experiment.",
+   "about": "Recruiters evaluating AI-led and experimental interviews",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "These 98 recruiters evaluated 82% of the applicants in our experiment.",
+   "about": "Share of applicants evaluated by the surveyed recruiters",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "For offer rates, 36% of recruiters expected applicants to receive lower rates under AI, 49% expected equal rates, and 15% expected higher rates.",
+   "about": "Recruiter expectations for offer rates under AI",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "For retention, 48% expected workers hired through AI to have lower retention, 39% expected equal retention, and 13% expected higher retention.",
+   "about": "Recruiter expectations for retention under AI",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Moreover, 61% expected AI-led interviews to be of lower quality.",
+   "about": "Recruiter expectations on AI interview quality",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "The likelihood of receiving a job offer is 8.70% in the Human Interviewer condition (1,179 out of 13,557 applicants) and 9.73% in the AI Interviewer condition (3,904 out of 40,103 applicants).",
+   "about": "Offer rates by condition",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Thus, applicants interviewed by the AI voice agent have a 1.03 percentage point, or 12%, higher likelihood of receiving a job offer ( p < 0.001, two-sample proportion test).",
+   "about": "Increase in offer likelihood under AI",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "The same pattern appears for job starts: 5.65% of applicants in Human Interviewer (766) and 6.71% in AI Interviewer (2,691) start their job (p < 0.001, two-sample proportion test).",
+   "about": "Job start rates by condition",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "One month after starting, 4.98% of applicants in Human Interviewer (675) and 5.89% in AI Interviewer (2,363) are still employed.",
+   "about": "One-month retention rates by condition",
+   "check": "page"
+  },
+  {
+   "page": 19,
+   "quote": "In total, 8.14% of applicants in Human Interviewer accept a job offer (1,104), while this fraction is 8.99% in the AI Interviewer treatment (3,604).",
+   "about": "Offer acceptance rates by condition",
+   "check": "page"
+  },
+  {
+   "page": 19,
+   "quote": "Among applicants who accepted an offer, 68.84% in Human Interviewer and 73.36% in AI Interviewer successfully start their job.",
+   "about": "Job start rates conditional on offer acceptance",
+   "check": "page"
+  },
+  {
+   "page": 19,
+   "quote": "After one month, 60.60% and 64.32%, respectively, are still employed.",
+   "about": "One-month retention conditional on offer acceptance",
+   "check": "page"
+  },
+  {
+   "page": 20,
+   "quote": "The same pattern holds at longer horizons: after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed (p = 0.034); after three months, these numbers are 53.71% and 56.96% ( p = 0.057); and after four months, they are 53.26% and 56.60% ( p = 0.050).",
+   "about": "Longer horizon retention rates conditional on offer acceptance",
+   "check": "page"
+  },
+  {
+   "page": 20,
+   "quote": "Among employees who left their jobs, 58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition.",
+   "about": "Voluntary separation rates among exits",
+   "check": "page"
+  },
+  {
+   "page": 20,
+   "quote": "The corresponding involuntary separation rates are 41.75% and 41.19%, respectively.",
+   "about": "Involuntary separation rates among exits",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "Our dataset consists of raw verbatim transcripts from 34,109 interviews conducted in the Human Interviewer and AI Interviewer conditions.",
+   "about": "Number of interview transcripts analyzed",
+   "check": "other_page"
+  },
+  {
+   "page": 22,
+   "quote": "When asked about the importance of interview performance relative to test scores in determining offers, 33% of recruiters say interview performance is more important, 63% say they are equally important, and only 4% consider test scores more important.",
+   "about": "Recruiter survey on importance of interviews versus test scores",
+   "check": "other_page"
+  },
+  {
+   "page": 23,
+   "quote": "Each increase in interview score is associated with a 25 percentage-point increase in offer likelihood.",
+   "about": "Effect of interview score on offer likelihood",
+   "check": "other_page"
+  },
+  {
+   "page": 23,
+   "quote": "Conditional on test score performance and our other controls and fixed effects, the increase remains highly significant at 15 percentage points.",
+   "about": "Effect of interview score on offer likelihood with controls",
+   "check": "other_page"
+  },
+  {
+   "page": 25,
+   "quote": "Starting with Panels A and D, which display the percentage of topics covered, we find that an average AI-led interview covers 45% of all possible topics, while the average human-led interview covers 38%, a significant difference ( p < 0.001, two-sample t-test).",
+   "about": "Average topic coverage by condition",
+   "check": "page"
+  },
+  {
+   "page": 25,
+   "quote": "While the correlation between actual and guideline order is τ = 0.53 in AI Interviewer, it is τ = 0.33 in Human Interviewer (p < 0.001, two-sample t-test).",
+   "about": "Correlation of actual and guideline topic order by condition",
+   "check": "page"
+  },
+  {
+   "page": 25,
+   "quote": "The average similarity per interview is 0.59 in AI Interviewer and 0.43 in Human Interviewer, again a significant difference (p < 0.001, two-sample t-test).",
+   "about": "Similarity to guideline questions by condition",
+   "check": "page"
+  },
+  {
+   "page": 26,
+   "quote": "This produces a dataset containing 747,696 conversational moves.",
+   "about": "Total conversational moves in the dataset",
+   "check": "page"
+  },
+  {
+   "page": 27,
+   "quote": "Among all interviewer question types from the AI voice agent, 76.53% are Topic-opening questions, and 22.95% are Adaptive follow-up questions.",
+   "about": "AI question types distribution",
+   "check": "elsewhere"
+  },
+  {
+   "page": 27,
+   "quote": "Among human interviewers, these shares are 62.35% and 34.03%, respectively.",
+   "about": "Human interviewer question types distribution",
+   "check": "elsewhere"
+  },
+  {
+   "page": 27,
+   "quote": "In Human Interviewer, Topic-opening questions elicit an average of 8.26 unique information elements per interview; including Adaptive follow-up questions increases this number to 10.06.",
+   "about": "Information elements elicited in human interviews",
+   "check": "elsewhere"
+  },
+  {
+   "page": 27,
+   "quote": "In AI Interviewer, the corresponding numbers are 13.02 and 14.67.",
+   "about": "Information elements elicited in AI interviews",
+   "check": "elsewhere"
+  },
+  {
+   "page": 31,
+   "quote": "For a total of 15,303 applications (88% of all applications in Walk-in), we observe the interview score (1,2,3) with which a recruiter rated an applicant’s interview performance.",
+   "about": "Applications with observed interview scores in Walk-in mode",
+   "check": "other_page"
+  },
+  {
+   "page": 31,
+   "quote": "On average, applicants receive a score of 1.90 in the Human Interviewer condition and a score of 2.01 in AI Interviewer, a significant difference ( p < 0.001, two-sample t-test).",
+   "about": "Average interview score by condition",
+   "check": "other_page"
+  },
+  {
+   "page": 31,
+   "quote": "We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer condition.",
+   "about": "Positive sentiment in score justifications by condition",
+   "check": "elsewhere"
+  },
+  {
+   "page": 31,
+   "quote": "In contrast, the fraction of justifications that have negative sentiment is 28% in the former and 38% in the latter.",
+   "about": "Negative sentiment in score justifications by condition",
+   "check": "elsewhere"
+  },
+  {
+   "page": 32,
+   "quote": "Specifically, a one standard deviation increase in interview score is associated with an 8.9 percentage point higher likelihood of offer, keeping performance in language and analytical tests constant, controlling for baseline characteristics and including fixed effects.",
+   "about": "Predictive power of interview score for offers",
+   "check": "other_page"
+  },
+  {
+   "page": 32,
+   "quote": "In contrast, a one standard deviation increase in the language and analytical score is associated with an increase of 10.8 and 3.5 percentage points, respectively.",
+   "about": "Predictive power of test scores for offers",
+   "check": "other_page"
+  },
+  {
+   "page": 33,
+   "quote": "We focus on recruiters who were assigned to review at least 25 applications in Human Interviewer and at least 25 applications in AI Interviewer. This leaves us with 61 recruiters out of 131 in the full sample.",
+   "about": "Recruiters with sufficient evaluations in both conditions",
+   "check": "elsewhere"
+  },
+  {
+   "page": 33,
+   "quote": "In terms of aggregate offer behavior, we find that 69% of recruiters have a higher average offer rate when reviewing interviews conducted by the AI voice agent relative to reviewing human interviews, while 31% of recruiters have the reverse.",
+   "about": "Share of recruiters with higher offer rates for AI interviews",
+   "check": "elsewhere"
+  },
+  {
+   "page": 34,
+   "quote": "In total, of the 6,319 job offers made, applicants accepted 5,854, implying a 92.64% acceptance rate.",
+   "about": "Overall offer acceptance rate",
+   "check": "elsewhere"
+  },
+  {
+   "page": 34,
+   "quote": "In Human Interviewer, the acceptance rate is 93.64%.",
+   "about": "Offer acceptance rate in human condition",
+   "check": "elsewhere"
+  },
+  {
+   "page": 34,
+   "quote": "The rate is slightly lower in AI Interviewer, at 92.14%.",
+   "about": "Offer acceptance rate in AI condition",
+   "check": "elsewhere"
+  },
+  {
+   "page": 34,
+   "quote": "In the Choice of interviewer condition, 92.73% of applicants who chose the human interviewer accepted an offer, compared to 92.57% of those who chose the AI interviewer.",
+   "about": "Offer acceptance rates by choice",
+   "check": "elsewhere"
+  },
+  {
+   "page": 36,
+   "quote": "We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the",
+   "about": "Net Promoter Score by condition",
+   "model_quote": "We find that the average rating for applicants in the AI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the Human Interviewer condition.",
+   "check": "snapped"
+  },
+  {
+   "page": 35,
+   "quote": "In total, 9.60% of applicants in the Human Interviewer and AI Interviewer conditions provided a response.",
+   "about": "Response rate for open-ended feedback",
+   "check": "elsewhere"
+  },
+  {
+   "page": 35,
+   "quote": "We find that of those applicants who provide a response, in AI Interviewer 71% of the responses have a positive, 14% a negative, and the remaining 14% a neutral sentiment.",
+   "about": "Sentiment of open-ended feedback in AI condition",
+   "check": "elsewhere"
+  },
+  {
+   "page": 35,
+   "quote": "In contrast, in the Human Interviewer condition, 52%, 30%, and 19% of responses exhibit positive, negative, and neutral sentiment, respectively.",
+   "about": "Sentiment of open-ended feedback in human condition",
+   "check": "elsewhere"
+  },
+  {
+   "page": 36,
+   "quote": "In the Walk-in mode, out of the 3,469 applicants that were randomized into the Choice of Interviewer treatment, 3,420 (98.59%) made a choice between the human recruiter and the AI voice agent.",
+   "about": "Choice rate in Walk-in mode",
+   "check": "elsewhere"
+  },
+  {
+   "page": 36,
+   "quote": "Of those, 2,370 (69.30%) chose the AI voice agent as interviewer.",
+   "about": "Preference for AI in Walk-in mode",
+   "check": "elsewhere"
+  },
+  {
+   "page": 36,
+   "quote": "In the Remote mode, out of the 9,927 applicants that were randomized into the Choice of Interviewer treatment, 9,659 (97.30%) made a choice between the human interviewer and the AI voice agent.",
+   "about": "Choice rate in Remote mode",
+   "check": "elsewhere"
+  },
+  {
+   "page": 36,
+   "quote": "Of those making a choice, 7,885 (81.63%) chose the AI voice agent as the interviewer.",
+   "about": "Preference for AI in Remote mode",
+   "check": "elsewhere"
+  },
+  {
+   "page": 36,
+   "quote": "Aggregating across modes, we have that 78.41% of applicants choose the AI voice agent.",
+   "about": "Overall preference for AI",
+   "check": "elsewhere"
+  },
+  {
+   "page": 37,
+   "quote": "Among all survey respondents, 48% believe that AI will have a major impact on themselves personally, 34% believe that the impact is minor, and 18% believe that AI will have no impact.",
+   "about": "Survey on perceived impact of AI",
+   "check": "elsewhere"
+  },
+  {
+   "page": 37,
+   "quote": "A total of 47% of the survey respondents think that the impact of AI on them in the workplace will be positive, 34% think that the positive and negative impact will be roughly balanced, and only 19% think AI will have a negative impact on them.",
+   "about": "Survey on whether AI impact is positive or negative",
+   "check": "elsewhere"
+  },
+  {
+   "page": 37,
+   "quote": "Importantly, for those survey takers in the Choice of Interviewer condition, among those believing in a positive impact, 77% choose the AI voice agent, among those believing in a balanced impact, 72% choose the AI voice agent, and among those believing in a negative impact, 65% choose the AI voice agent.",
+   "about": "Choice of AI interviewer by attitude toward AI",
+   "check": "elsewhere"
+  },
+  {
+   "page": 37,
+   "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test and 47.54 (out of 100) on the analytical test.",
+   "about": "Test scores of applicants choosing AI",
+   "check": "elsewhere"
+  },
+  {
+   "page": 37,
+   "quote": "In contrast, applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77 on the language and analytical tests, respectively.",
+   "about": "Test scores of applicants choosing human",
+   "check": "elsewhere"
+  }
+ ]
+}

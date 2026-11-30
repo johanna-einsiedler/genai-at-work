@@ -1,0 +1,1210 @@
+{
+ "tasks": [
+  {
+   "quote": "We began by randomly sampling 10,000 existing users from the platform and collected their complete trading histories. We then restricted the sample to users who executed at least one trade during the observation period.",
+   "page": 13,
+   "task_id": "T1",
+   "name": "Polymarket user trading",
+   "description": "User participation and trading behavior on Polymarket before and after the introduction of AI-generated summaries.",
+   "sample": "6,967 existing users on Polymarket",
+   "check": "other_page"
+  },
+  {
+   "quote": "Each participant is asked to complete six prediction rounds based on six real-world prediction markets from Polymarket, with the first round serving as a practice round and the remaining five rounds serving as formal rounds.",
+   "page": 24,
+   "task_id": "T2",
+   "name": "Laboratory prediction task",
+   "description": "Participants complete prediction tasks based on real-world events with or without AI-generated summaries.",
+   "sample": "120 students",
+   "check": "other_page"
+  },
+  {
+   "quote": "The market-level dataset contains detailed information for markets on both platforms, including the market title, market category, start and end times, resolution rules, and the realized outcome.",
+   "page": 29,
+   "task_id": "T3",
+   "name": "Market-level forecasting",
+   "description": "Prediction accuracy and market efficiency across markets on Polymarket and Kalshi.",
+   "sample": "2,992 prediction markets on Polymarket and Kalshi",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The key independent variable (treatment) in our study is whether AIGS has been introduced on the platform in a given week.",
+   "page": 13,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "pre-AIGS",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Platform without AI-generated summaries",
+   "sample": "Users prior to the introduction of AIGS",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "On August 12, 2024, Polymarket began integrating AI-generated news summaries directly into the trading interface",
+   "page": 11,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "post-AIGS",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated news summaries of market-relevant news on the trading interface",
+   "sample": "Users after the introduction of AIGS",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Participants in the control condition view the identical news articles without AIGS.",
+   "page": 25,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control condition",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "News articles without AIGS",
+   "sample": "Students in the control group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "In the treatment condition, participants are additionally presented with an AI-generated summary positioned above the news articles.",
+   "page": 25,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Treatment condition",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated summary positioned above the news articles",
+   "sample": "Students in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Kalshi operates comparable markets across similar categories but did not introduce a similar AIGS feature during our observation window.",
+   "page": 29,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Kalshi",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Control platform without AIGS",
+   "sample": "Prediction markets on Kalshi",
+   "n": 1916,
+   "n_quote": "The final sample consists of 2,992 markets, with 1,076 treated markets and 1,916 control markets.",
+   "n_page": 30,
+   "check": "elsewhere",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "On August 12, 2024, Polymarket introduced AIGS",
+   "page": 29,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Polymarket",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Treated platform with AIGS",
+   "sample": "Prediction markets on Polymarket",
+   "n": 1076,
+   "n_quote": "The final sample consists of 2,992 markets, with 1,076 treated markets and 1,916 control markets.",
+   "n_page": 30,
+   "check": "other_page",
+   "n_check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Log(TradeNum)ut denotes the log-transformed number of trades executed by user u in week t, which captures the trading frequency",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "Number of trades",
+   "unit": "log count",
+   "direction": "up",
+   "how_measured": "platform logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Log(TradeAmount)ut denotes the log-transformed total trading amount (USD) of user u in week t, which captures the intensity of trading activity",
+   "page": 13,
+   "outcome_id": "O2",
+   "measure": "Total trading amount",
+   "unit": "log USD",
+   "direction": "up",
+   "how_measured": "platform logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading_volume",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Log(MarketNum)ut denotes the log-transformed number of unique markets in which user u participates during week t, capturing the breadth of market participation.",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Number of unique markets traded",
+   "unit": "log count",
+   "direction": "up",
+   "how_measured": "platform logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "market_breadth",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "when the market probability exceeds the upper threshold, trades in the YES direction are classified as pro-market trades",
+   "page": 21,
+   "outcome_id": "O4",
+   "measure": "Ratio of pro-market trades",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "calculated from trade direction and market prices",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading_direction",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Conversely, when the market probability falls below the lower threshold, trades in the NO direction are classified as pro-market trades and trades in the YES direction as counter-market trades.",
+   "page": 21,
+   "outcome_id": "O5",
+   "measure": "Ratio of counter-market trades",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "calculated from trade direction and market prices",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading_direction",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "we measure prediction accuracy using AccurateRatio, defined as the proportion of a user’s transactions that correctly predict the eventual market outcome during a given week.",
+   "page": 41,
+   "outcome_id": "O6",
+   "measure": "Prediction accuracy",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "platform logs against realized outcomes",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We measure trading profit using TotalProfit, defined as the total profit or loss generated from a user’s transactions during a given week",
+   "page": 41,
+   "outcome_id": "O7",
+   "measure": "Trading profit",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "platform logs",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "a binary indicator equal to one if participants choose either “Buy YES” or “Buy NO” and zero otherwise",
+   "page": 26,
+   "outcome_id": "O8",
+   "measure": "Choice to trade",
+   "unit": "binary",
+   "direction": "up",
+   "how_measured": "experimental system",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading_decision",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "They then decide whether to “Buy YES”, “Buy NO”, or “Do not trade”, and specify the amount to invest if they choose to trade.",
+   "page": 26,
+   "outcome_id": "O9",
+   "measure": "Trading amount",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "experimental system",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading_volume",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "we measure information acquisition and processing costs using the log-transformed time participants spent reviewing news articles during the information acquisition stage",
+   "page": 27,
+   "outcome_id": "O10",
+   "measure": "Time spent reviewing news",
+   "unit": "log time",
+   "direction": "down",
+   "how_measured": "automatically recorded by the experimental system",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "calculate each participant’s belief update (i.e., the difference between the second and the first reported beliefs) by retaining its original sign when the AIGS supports the YES outcome",
+   "page": 27,
+   "outcome_id": "O11",
+   "measure": "Shift in beliefs toward AIGS direction",
+   "unit": "probability difference",
+   "direction": "neutral",
+   "how_measured": "self-reported",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "belief_update",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "BrierScoreit is defined as the average squared error between the market-predicted probability and the realized outcome across trades in market i during week t",
+   "page": 31,
+   "outcome_id": "O12",
+   "measure": "Prediction accuracy (market level)",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "transaction prices and realized outcomes",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "squared_error",
+   "check": "other_page"
+  },
+  {
+   "quote": "we define market inefficiency as the absolute deviation of the variance ratio from one: MarketInefficiencyit = |VRit - 1|.",
+   "page": 32,
+   "outcome_id": "O13",
+   "measure": "Informational inefficiency",
+   "unit": "absolute deviation",
+   "direction": "down",
+   "how_measured": "calculated from asset returns",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "market_efficiency",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity",
+   "page": 31,
+   "outcome_id": "O14",
+   "measure": "Number of trades (market level)",
+   "unit": "log count",
+   "direction": "up",
+   "how_measured": "platform logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Table E.1. Market-level: Impact of AIGS on Trading Number and Volume",
+   "page": 42,
+   "outcome_id": "O15",
+   "measure": "Trading volume (market level)",
+   "unit": "log volume",
+   "direction": "up",
+   "how_measured": "platform logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "trading_volume",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "we employ a regression discontinuity in time (RDiT) design based on a temporal discontinuity in treatment",
+   "page": 14,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A.1",
+    "Figure 2"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of trades.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we employ a regression discontinuity in time (RDiT) design based on a temporal discontinuity in treatment",
+   "page": 14,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A.1",
+    "Figure 2"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Total trading amount.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we employ a regression discontinuity in time (RDiT) design based on a temporal discontinuity in treatment",
+   "page": 14,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A.1",
+    "Figure 2"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of unique markets traded.",
+   "check": "other_page"
+  },
+  {
+   "quote": "exclude one week on either side of the cutoff and re-estimate the main model.",
+   "page": 19,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Donut RDiT sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of trades, for Donut RDiT sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "exclude one week on either side of the cutoff and re-estimate the main model.",
+   "page": 19,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Donut RDiT sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Total trading amount, for Donut RDiT sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "exclude one week on either side of the cutoff and re-estimate the main model.",
+   "page": 19,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Donut RDiT sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of unique markets traded, for Donut RDiT sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "estimate the RDiT specification using only these residuals within a shorter window of six weeks before and six weeks after",
+   "page": 19,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Augmented local linear sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of trades, for Augmented local linear sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "estimate the RDiT specification using only these residuals within a shorter window of six weeks before and six weeks after",
+   "page": 19,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Augmented local linear sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Total trading amount, for Augmented local linear sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "estimate the RDiT specification using only these residuals within a shorter window of six weeks before and six weeks after",
+   "page": 19,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Augmented local linear sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of unique markets traded, for Augmented local linear sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "after excluding all user trading activities associated with election-related events.",
+   "page": 20,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Without election-related events",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of trades, for Without election-related events.",
+   "check": "other_page"
+  },
+  {
+   "quote": "after excluding all user trading activities associated with election-related events.",
+   "page": 20,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Without election-related events",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Total trading amount, for Without election-related events.",
+   "check": "other_page"
+  },
+  {
+   "quote": "after excluding all user trading activities associated with election-related events.",
+   "page": 20,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Without election-related events",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of unique markets traded, for Without election-related events.",
+   "check": "other_page"
+  },
+  {
+   "quote": "re-estimate the baseline RDiT specification using the same six-week bandwidth",
+   "page": 19,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Alternative bandwidth",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of trades, for Alternative bandwidth.",
+   "check": "other_page"
+  },
+  {
+   "quote": "re-estimate the baseline RDiT specification using the same six-week bandwidth",
+   "page": 19,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Alternative bandwidth",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Total trading amount, for Alternative bandwidth.",
+   "check": "other_page"
+  },
+  {
+   "quote": "re-estimate the baseline RDiT specification using the same six-week bandwidth",
+   "page": 19,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Alternative bandwidth",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of unique markets traded, for Alternative bandwidth.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We first classify trades using thresholds of 0.7/0.3 (i.e., the upper threshold of price is 0.7 while the lower threshold of price is 0.3)",
+   "page": 21,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "thresholds of 0.7/0.3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Ratio of pro-market trades, for thresholds of 0.7/0.3.",
+   "check": "other_page"
+  },
+  {
+   "quote": "and then examine the thresholds of 0.8/0.2 and 0.9/0.1 to ensure robustness to threshold choices.",
+   "page": 21,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "thresholds of 0.8/0.2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Ratio of pro-market trades, for thresholds of 0.8/0.2.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Importantly, the effects are consistently observed across all threshold specifications, including thresholds of 0.8/0.2 and 0.9/0.1, where the directional signals are expected to be clearer.",
+   "page": 21,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "thresholds of 0.9/0.1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Ratio of pro-market trades, for thresholds of 0.9/0.1.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We first classify trades using thresholds of 0.7/0.3 (i.e., the upper threshold of price is 0.7 while the lower threshold of price is 0.3)",
+   "page": 21,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "thresholds of 0.7/0.3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Ratio of counter-market trades, for thresholds of 0.7/0.3.",
+   "check": "other_page"
+  },
+  {
+   "quote": "and then examine the thresholds of 0.8/0.2 and 0.9/0.1 to ensure robustness to threshold choices.",
+   "page": 21,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "thresholds of 0.8/0.2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Ratio of counter-market trades, for thresholds of 0.8/0.2.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Importantly, the effects are consistently observed across all threshold specifications, including thresholds of 0.8/0.2 and 0.9/0.1, where the directional signals are expected to be clearer.",
+   "page": 21,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "thresholds of 0.9/0.1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Ratio of counter-market trades, for thresholds of 0.9/0.1.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We classify a category as experienced if a user has traded in that category prior to the observation window",
+   "page": 40,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experienced Categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of trades, for Experienced Categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We classify a category as experienced if a user has traded in that category prior to the observation window",
+   "page": 40,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Experienced Categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Total trading amount, for Experienced Categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We classify a category as experienced if a user has traded in that category prior to the observation window",
+   "page": 40,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Experienced Categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of unique markets traded, for Experienced Categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "participation in new categories captures activity in domains where users have limited prior experience on the platform.",
+   "page": 40,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "New Categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of trades, for New Categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "participation in new categories captures activity in domains where users have limited prior experience on the platform.",
+   "page": 40,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "New Categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Total trading amount, for New Categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "participation in new categories captures activity in domains where users have limited prior experience on the platform.",
+   "page": 40,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "New Categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Number of unique markets traded, for New Categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we measure prediction accuracy using AccurateRatio, defined as the proportion of a user’s transactions that correctly predict the eventual market outcome during a given week.",
+   "page": 41,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Prediction accuracy.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We measure trading profit using TotalProfit, defined as the total profit or loss generated from a user’s transactions during a given week",
+   "page": 41,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In Polymarket user trading, post-AIGS versus pre-AIGS on Trading profit.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results reveal that participants exposed to AIGS are significantly more likely to trade",
+   "page": 27,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Laboratory prediction task, Treatment condition versus Control condition on Choice to trade.",
+   "check": "other_page"
+  },
+  {
+   "quote": "and invest larger amounts",
+   "page": 27,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Laboratory prediction task, Treatment condition versus Control condition on Trading amount.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results reveal a significant negative effect on information acquisition and processing costs",
+   "page": 27,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Laboratory prediction task, Treatment condition versus Control condition on Time spent reviewing news.",
+   "check": "other_page"
+  },
+  {
+   "quote": "participants exposed to AIGS update their beliefs significantly more toward the direction conveyed by the AIGS",
+   "page": 28,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Laboratory prediction task, Treatment condition versus Control condition on Shift in beliefs toward AIGS direction.",
+   "check": "other_page"
+  },
+  {
+   "quote": "a relative time model to examine whether this assumption holds",
+   "page": 34,
+   "estimand_id": "E34",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8",
+    "Figure F.1"
+   ],
+   "statement": "In Market-level forecasting, Polymarket versus Kalshi on Prediction accuracy (market level).",
+   "model_quote": "employ a DID model to examine whether this assumption holds",
+   "check": "snapped"
+  },
+  {
+   "quote": "a relative time model to examine whether this assumption holds",
+   "page": 34,
+   "estimand_id": "E35",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8",
+    "Figure F.1"
+   ],
+   "statement": "In Market-level forecasting, Polymarket versus Kalshi on Informational inefficiency.",
+   "model_quote": "employ a DID model to examine whether this assumption holds",
+   "check": "snapped"
+  },
+  {
+   "quote": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity",
+   "page": 31,
+   "estimand_id": "E36",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Market-level forecasting, Polymarket versus Kalshi on Number of trades (market level).",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table E.1. Market-level: Impact of AIGS on Trading Number and Volume",
+   "page": 42,
+   "estimand_id": "E37",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Market-level forecasting, Polymarket versus Kalshi on Trading volume (market level).",
+   "check": "other_page"
+  },
+  {
+   "quote": "we compute the semantic similarity between market titles using the Sentence-BERT (SBERT) model and retain only market pairs with a similarity score greater than 0.7",
+   "page": 43,
+   "estimand_id": "E38",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O12",
+   "subgroup": "matched sample of comparable markets",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.1"
+   ],
+   "statement": "In Market-level forecasting, Polymarket versus Kalshi on Prediction accuracy (market level), for matched sample of comparable markets.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we compute the semantic similarity between market titles using the Sentence-BERT (SBERT) model and retain only market pairs with a similarity score greater than 0.7",
+   "page": 43,
+   "estimand_id": "E39",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O13",
+   "subgroup": "matched sample of comparable markets",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.1"
+   ],
+   "statement": "In Market-level forecasting, Polymarket versus Kalshi on Informational inefficiency, for matched sample of comparable markets.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "exclude one week on either side of the cutoff and re-estimate the main model.",
+   "page": 19,
+   "label": "Donut RDiT sample",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Exclude one week on either side of the cutoff",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "estimate the RDiT specification using only these residuals within a shorter window of six weeks before and six weeks after",
+   "page": 19,
+   "label": "Augmented local linear sample",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Shorter window of six weeks before and after cutoff",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "after excluding all user trading activities associated with election-related events.",
+   "page": 20,
+   "label": "Without election-related events",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Exclude user trading activities associated with election-related events",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "re-estimate the baseline RDiT specification using the same six-week bandwidth",
+   "page": 19,
+   "label": "Alternative bandwidth",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Six-week bandwidth",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We first classify trades using thresholds of 0.7/0.3 (i.e., the upper threshold of price is 0.7 while the lower threshold of price is 0.3)",
+   "page": 21,
+   "label": "thresholds of 0.7/0.3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Market probability upper threshold is 0.7 and lower threshold is 0.3",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "and then examine the thresholds of 0.8/0.2 and 0.9/0.1 to ensure robustness to threshold choices.",
+   "page": 21,
+   "label": "thresholds of 0.8/0.2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Market probability upper threshold is 0.8 and lower threshold is 0.2",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Importantly, the effects are consistently observed across all threshold specifications, including thresholds of 0.8/0.2 and 0.9/0.1, where the directional signals are expected to be clearer.",
+   "page": 21,
+   "label": "thresholds of 0.9/0.1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Market probability upper threshold is 0.9 and lower threshold is 0.1",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We classify a category as experienced if a user has traded in that category prior to the observation window",
+   "page": 40,
+   "label": "Experienced Categories",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Categories in which a user has traded prior to the observation window",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "participation in new categories captures activity in domains where users have limited prior experience on the platform.",
+   "page": 40,
+   "label": "New Categories",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Categories in which a user has not traded prior to the observation window",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "we compute the semantic similarity between market titles using the Sentence-BERT (SBERT) model and retain only market pairs with a similarity score greater than 0.7",
+   "page": 43,
+   "label": "matched sample of comparable markets",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Market pairs between platforms with high semantic similarity",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  }
+ ],
+ "horizons": []
+}

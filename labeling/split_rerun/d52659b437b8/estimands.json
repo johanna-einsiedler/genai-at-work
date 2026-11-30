@@ -1,0 +1,319 @@
+{
+ "tasks": [
+  {
+   "quote": "The participants then completed five more tasks during the experiment. The tasks were all short, taking almost exactly ten minutes to complete each on average.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Translation of five short texts",
+   "description": "Professional translators translated five short texts (business, academic, literary) from English to a target language (Spanish, Hindi, or Arabic), either with or without AI assistance.",
+   "sample": "300 professional translators",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "control group where they completed tasks without any AI assistance",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "completed tasks without any AI assistance",
+   "sample": "professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "treatment groups where they could utilize one of thirteen LLMs of differing model training compute to help them complete their task",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Any AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "utilize one of thirteen LLMs of differing model training compute to help them complete their task",
+   "sample": "professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "assigned either one of thirteen AI models to aid them",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI Reference (Base Compute)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "assigned either one of thirteen AI models to aid them",
+   "sample": "professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "access to a model with an increase in the amount of training compute of 10x",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI (10x Compute)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to a model with an increase in the amount of training compute of 10x",
+   "sample": "professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "average time taken by participants to conduct a task without access to any AI model",
+   "page": 6,
+   "outcome_id": "O1_TIME",
+   "measure": "Time taken",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "average time taken by participants to conduct a task",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "high-quality tasks as evaluated by three experienced professionals in the field",
+   "page": 2,
+   "outcome_id": "O2_QUALITY",
+   "measure": "Quality",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "evaluated by three experienced professionals in the field",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "total earnings per minute (inclusive of bonus payments for high-quality task completion)",
+   "page": 22,
+   "outcome_id": "O3_EARNINGS",
+   "measure": "Earnings per minute",
+   "unit": "$",
+   "direction": "up",
+   "how_measured": "total earnings per minute (inclusive of bonus payments for high-quality task completion)",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "With access to any AI model this was reduced to 413.8 seconds (p=0.000), a statistically significant reduction in time of 31.1%.",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_TIME",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table 2"
+   ],
+   "statement": "In T1, Any AI versus Control on Time taken.",
+   "check": "page"
+  },
+  {
+   "quote": "average grade without access to an AI model was 4.51. When participants were able to use an AI model this increased to 4.71",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2_QUALITY",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table 2"
+   ],
+   "statement": "In T1, Any AI versus Control on Quality.",
+   "check": "page"
+  },
+  {
+   "quote": "model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time in completing tasks",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_TIME",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table 3"
+   ],
+   "statement": "In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken.",
+   "check": "page"
+  },
+  {
+   "quote": "scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an order of magnitude greater",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_QUALITY",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table 4"
+   ],
+   "statement": "In T1, AI (10x Compute) versus AI Reference (Base Compute) on Quality.",
+   "check": "page"
+  },
+  {
+   "quote": "increased by $0.19 a minute for every 10x increase in compute the model they received was given in training",
+   "page": 9,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3_EARNINGS",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Table 5"
+   ],
+   "statement": "In T1, AI (10x Compute) versus AI Reference (Base Compute) on Earnings per minute.",
+   "check": "page"
+  },
+  {
+   "quote": "high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute",
+   "page": 11,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_TIME",
+   "subgroup": "high-skill",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for high-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "those with low-skill have a 21.1% reduction (p=0.017). These translate into 9% and 39.0% reductions in time taken",
+   "page": 11,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_TIME",
+   "subgroup": "low-skill",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for low-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "significant difference in the gains of using AI models with greater training compute by skill level.",
+   "page": 11,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_TIME",
+   "subgroup": "low-skill vs high-skill",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for low-skill vs high-skill.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "completed the baseline task in below median time were classed as high-skill",
+   "page": 11,
+   "label": "high-skill",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "completed the baseline task in below median time",
+   "ordered_by": "performance on the baseline task",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "whilst though who took above median time were classed as low-skill",
+   "page": 11,
+   "label": "low-skill",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "took above median time on the baseline task",
+   "ordered_by": "performance on the baseline task",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "The participants were split into two groups based on their performance on the baseline task.",
+   "page": 11,
+   "label": "low-skill vs high-skill",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "comparing low-skill (above median baseline time) to high-skill (below median baseline time)",
+   "ordered_by": "performance on the baseline task",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

@@ -1,0 +1,394 @@
+{
+ "tasks": [
+  {
+   "quote": "Using data on all Airbnb listings in New York City from the fourth quarter of 2021 through the fourth quarter of 2023, we construct a panel dataset of 32,773 listing–quarter observations.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Operation of Airbnb listings",
+   "description": "Hosts operating their Airbnb listings, including managing listing descriptions, updating host profiles, and responding to guest inquiries, measured over a panel of quarters.",
+   "sample": "Airbnb listings in New York City",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "leveraging the unexpected launch of ChatGPT in November 2022 as a quasi-natural experiment, we employ a generalized difference-in-differences design to compare changes in listing demand before and after the technological shock",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-ChatGPT",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "The period before the unexpected launch of ChatGPT, serving as the baseline.",
+   "sample": "Airbnb listings in New York City",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Postt is a time dummy variable defined based on the launch timeline of ChatGPT: Postt = 1 for observation periods in the fourth quarter of 2022 and later",
+   "page": 10,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-ChatGPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "The period after the launch of ChatGPT, where hosts have different levels of GAI penetration (HGAIP) derived from their off-platform occupations.",
+   "sample": "Airbnb listings in New York City",
+   "n": 32773,
+   "n_quote": "the final estimation sample consists of 5840 unique listings and 32,773 listing-quarter observations.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we use the cumulative number of reviews received by listing i by time t as a proxy variable for listing demand.",
+   "page": 10,
+   "outcome_id": "O1",
+   "measure": "Listing Demand",
+   "unit": "cumulative number of reviews (log transformed)",
+   "direction": "up",
+   "how_measured": "Cumulative number of reviews received by the listing as a proxy for bookings and listing demand.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "listing demand",
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "We proxy information volume by the logarithm of text length",
+   "page": 10,
+   "outcome_id": "O2",
+   "measure": "Text Length of Listing Description",
+   "unit": "words or characters (log transformed)",
+   "direction": "up",
+   "how_measured": "The logarithm of the text length of the listing description to proxy information volume.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "information volume",
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "and measure information diversity using Shannon entropy",
+   "page": 10,
+   "outcome_id": "O3",
+   "measure": "Shannon Entropy of Listing Description",
+   "unit": "Shannon entropy score",
+   "direction": "up",
+   "how_measured": "Information diversity measured using Shannon entropy based on the text of the listing description.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "Column (3) further investigates the joint effect of HGAIP × Post and the Text Length of Host's Description on Fig. 6. Parallel-trends",
+   "page": 12,
+   "outcome_id": "O4",
+   "measure": "Text Length of Host's Description",
+   "unit": "words or characters (log transformed)",
+   "direction": "up",
+   "how_measured": "The logarithm of the text length of the host's self-description.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "information volume",
+   "measure_kind_proposed": null,
+   "model_quote": "Column (3) further investigates the joint effect of HGAIP × Post and the Text Length of Host's Description on listing demand.",
+   "check": "snapped",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "Column (2) of Panel B in Table 6 reports the regression of HGAIP × Post on the Shannon Entropy of Hosts' Descriptions",
+   "page": 13,
+   "outcome_id": "O5",
+   "measure": "Shannon Entropy of Host's Description",
+   "unit": "Shannon entropy score",
+   "direction": "up",
+   "how_measured": "Information diversity measured using Shannon entropy based on the text of the host's description.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 reports the estimated effect of host GAI penetration on listing demand.",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Table 6",
+    "Fig. 6"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Table 3 reports how host's response efficiency moderates the relationship between host GAI penetration and listing demand.",
+   "page": 11,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "response time within 1 h vs otherwise",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for response time within 1 h vs otherwise.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the moderating effect of Host's Response Rate on the relationship between host GAI penetration and listing demand.",
+   "page": 11,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "higher vs lower response rate",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for higher vs lower response rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Column (2) of Panel A shows that the coefficient on HGAIP × Post in the regression for Text Length of Listing Description is 0.0201",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Text Length of Listing Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Column (2) of Panel B in Table 5 shows that the coefficient on HGAIP × Post in the regression for the Shannon Entropy of Listing Description is 0.0237",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Shannon Entropy of Listing Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Column (2) of Panel A shows that the coefficient of HGAIP × Post is 0.0156 ( p < 0.01), indicating that hosts' use of GAI significantly increases the information volume of their self-descriptions.",
+   "page": 12,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Text Length of Host's Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Column (2) of Panel B in Table 6 reports the regression of HGAIP × Post on the Shannon Entropy of Hosts' Descriptions",
+   "page": 13,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Shannon Entropy of Host's Description, for full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Table 7 reports the subgroup regression results by occupational category.",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Information Processing and Technical Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for Information Processing and Technical Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The strongest effect is observed among hosts in social interaction and service occupations",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Social Interaction and Service Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for Social Interaction and Service Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Further, the coefficient for on-site execution and physical occupations is not statistically significant",
+   "page": 14,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "On-Site Execution and Physical Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Operation of Airbnb listings, Post-ChatGPT versus Pre-ChatGPT on Listing Demand, for On-Site Execution and Physical Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Host's Response Efficiency is a dummy variable that equals 1 if the host's reported response time is within an hour and 0 otherwise.",
+   "page": 10,
+   "label": "response time within 1 h vs otherwise",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Host's Response Efficiency is a dummy variable that equals 1 if the host's reported response time is within an hour and 0 otherwise.",
+   "ordered_by": "response efficiency",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Moderatori denotes the moderating variable, operationalized using Host's Response Efficiency and Host's Response Rate.",
+   "page": 10,
+   "label": "higher vs lower response rate",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "A continuous measure of the host's response rate.",
+   "ordered_by": "response rate",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Information processing and technical occupations are characterized primarily by analytical judgment, information integration, data processing, and professional decision-making.",
+   "page": 13,
+   "label": "Information Processing and Technical Occupations",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Hosts whose primary occupation involves analytical judgment, information integration, data processing, and professional decision-making.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Social interaction and service occupations are defined primarily by communication, coordination, education and care, and service support.",
+   "page": 13,
+   "label": "Social Interaction and Service Occupations",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Hosts whose primary occupation involves communication, coordination, education and care, and service support.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "On-site execution and physical occupations are centered on field execution, equipment operation, manual production, and physical output.",
+   "page": 13,
+   "label": "On-Site Execution and Physical Occupations",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Hosts whose primary occupation involves field execution, equipment operation, manual production, and physical output.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

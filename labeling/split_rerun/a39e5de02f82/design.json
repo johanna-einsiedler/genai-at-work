@@ -1,0 +1,790 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "evaluate whether participants' orders align with disciplined local replenishment logic",
+   "page": 7,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "lab_rct",
+   "quote": "We conduct two Beer Game experiments that vary how AI advice is delivered",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "We randomly assign AI access to different segments of each four-role supply chain.",
+   "page": 2,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Participants were split into groups of one to three and randomly assigned to a role within a supply chain.",
+   "page": 8,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Our main outcome analysis is conducted at the role-by-week level",
+   "page": 10,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "two classroom Beer Game studies that vary how AI advice enters the decision process",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 204,
+   "quote": "we recruited 204 undergraduate students from a business school program",
+   "page": 17,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "yes",
+   "quote": "Our experiment, exclusion criteria, and analyses were preregistered",
+   "page": 8,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": "https://aspredicted.org/9hz3uv.pdf",
+   "quote": "https://aspredicted.org/9hz3uv.pdf",
+   "page": 8,
+   "_check": "page"
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "whether AI improves dynamic operational decision making, and when it instead risks amplifying coordination failures",
+   "page": 2,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "whether AI advice changes the behavioral mechanisms that drive supply-chain instability",
+   "page": 6,
+   "_check": "page"
+  },
+  "study_notes": "Paper includes two studies, but Study 2 is the largest (N=204). Study 1 assigned players in groups of 1-3 per role, whereas Study 2 had individual players per role.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Experimental details and sample sizes are clearly described in text."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Beer Game simulation",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "participants repeatedly place replenishment orders of cases of beer while observing only local information",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "11",
+    "quote": "Managers in interconnected systems rarely make one-off decisions.",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "no globally optimal policy is known for a focal agent seeking to minimize cost",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "through a standardized browser-based chat interface",
+    "page": 9,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Familiarity with the supply chain rules, including delays, holding costs, and backorder costs.",
+    "quote": "understanding of Beer Game dynamics, including the bullwhip effect, delayed feedback, and stabilizing ordering behavior",
+    "page": 8,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Finding the optimal amount of inventory to order to minimize holding and backlog costs given uncertain nonstationary demand.",
+    "quote": "minimize costs given the local game state",
+    "page": 9,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Actions propagate down and up the chain as delays occur, causing feedback loops based on orders placed by upstream/downstream partners.",
+    "quote": "one participant's actions become another participant's signals",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "resources_context": {
+    "value": "Local information about demand, incoming shipments, and current inventory/backlog.",
+    "quote": "observing only local information, facing delayed product and information flows, and bearing the consequences of their own prior choices",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Players took part in the Beer Game using a chat-based generative AI advisor.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "a role receives no AI advisor",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduates from a business school program",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "large public university",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "a role receives no AI advisor",
+      "quote": "a role receives no AI advisor",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "a role receives no AI advisor",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described control condition."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treatment 1 (Qualitative AI)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduates from a business school program",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "large public university",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "a role receives a qualitative AI advisor which provided directional guidance without an exact order quantity",
+      "quote": "a role receives a qualitative AI advisor... provided directional guidance without an exact order quantity",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI's GPT-5-mini through a standardized browser-based chat interface",
+      "quote": "OpenAI's GPT-5-mini through a standardized browser-based chat interface",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Interactions were free-form and multi-turn: participants initialized",
+      "page": 9,
+      "proposed": null,
+      "model_quote": "Interactions were free-form and multi-turn... consult at any point",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "consulted at any point during a round... decided when to consult the advisor",
+      "page": 9,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "the advisor had no direct access to the game state; it observed only the information each participant chose to share",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "participants in treated supply chain segments were given access",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Qualitative AI assistant clearly defined."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Treatment 2 (Quantitative AI)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduates from a business school program",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "189 undergraduates from a business school program",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "large public university",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "a role receives a quantitative AI advisor which provides explicit numerical ordering guidance",
+      "quote": "a role receives a quantitative AI advisor... provides explicit numerical ordering guidance",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI's GPT-5-mini through a standardized browser-based chat interface",
+      "quote": "OpenAI's GPT-5-mini through a standardized browser-based chat interface",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Interactions were free-form and multi-turn: participants initialized",
+      "page": 9,
+      "proposed": null,
+      "model_quote": "Interactions were free-form and multi-turn... consult at any point",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "consulted at any point during a round... decided when to consult the advisor",
+      "page": 9,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "the advisor had no direct access to the game state; it observed only the information each participant chose to share",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "participants in treated supply chain segments were given access",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Quantitative AI assistant clearly defined."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and labels map cleanly to the Beer Game setup."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task complexity parameters are derived directly from the explicit game rules described."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Beer Game simulation with custom interface",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "place replenishment orders of cases of beer",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "11",
+    "quote": "Managers in interconnected systems rarely make one-off decisions.",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "no globally optimal policy is known for a focal agent seeking to minimize cost",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "custom Beer Game application developed for this project",
+    "page": 17,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Familiarity with the supply chain rules, including delays, holding costs, and backorder costs.",
+    "quote": "same basic flow, delay, and cost structure",
+    "page": 17,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Finding the optimal amount of inventory to order to minimize holding and backlog costs given uncertain nonstationary demand.",
+    "quote": "minimize costs given the local game state",
+    "page": 9,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Actions propagate down and up the chain as delays occur, causing feedback loops based on orders placed by upstream/downstream partners.",
+    "quote": "each role's order becomes another role's demand signal",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Local information about demand, incoming shipments, and current inventory/backlog along with AI or algorithmic recommendations.",
+    "quote": "local game state... nonstationary demand",
+    "page": 18,
+    "_check": "fragments"
+   },
+   "task_notes": "Participants played via a custom interface displaying algorithmic and generative AI recommendations simultaneously.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "participants received no order recommendation and submitted weekly orders using only their local game state",
+      "page": 18,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduate students from a business school program",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "large public university",
+      "page": 17,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 17
+     },
+     "arm_description": {
+      "value": "participants received no order recommendation and submitted weekly orders using only their local game state",
+      "quote": "participants received no order recommendation and submitted weekly orders using only their local game state",
+      "page": 18
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "participants received no order recommendation",
+      "page": 18,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Control condition clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Treatment 1 (Std. Algorithm)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 18,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduate students from a business school program",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "large public university",
+      "page": 17,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 17
+     },
+     "arm_description": {
+      "value": "participants received a standard algorithmic order suggestion based on a transparent adaptive base-stock rule",
+      "quote": "participants received a standard algorithmic order suggestion based on a transparent adaptive base-stock rule",
+      "page": 18
+     },
+     "arm_notes": "This arm uses a non-AI algorithm as a baseline placebo tool.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "standard algorithmic order suggestion",
+      "page": 18,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 18
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "This condition has no generative AI tool."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Treatment 2 (Std. Algorithm with AI)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 18,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduate students from a business school program",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "204 undergraduate students from a business school program",
+      "page": 17,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "large public university",
+      "page": 17,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 17
+     },
+     "arm_description": {
+      "value": "participants received both the standard algorithmic suggestion and an AI-adjusted suggestion",
+      "quote": "participants received both the standard algorithmic suggestion and an AI-adjusted suggestion",
+      "page": 18
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI's GPT-5.4-mini model",
+      "quote": "OpenAI's GPT-5.4-mini model",
+      "page": 19,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "displayed alongside the standard algorithm recommendation before the participant submitted a final order",
+      "page": 20,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participants retained full decision authority and could submit any order quantity",
+      "page": 18,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The AI could preserve the benchmark recommendation or amend it upward or downward.",
+      "page": 19,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "participants received both the standard algorithmic suggestion and an AI-adjusted suggestion",
+      "page": 18,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment with AI-amended recommendation clearly specified."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly identifies the second study setup."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Simulation characteristics described in the text apply properly to Study 2 as well."
+    }
+   }
+  }
+ ]
+}

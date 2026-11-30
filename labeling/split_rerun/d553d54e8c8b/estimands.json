@@ -1,0 +1,516 @@
+{
+ "tasks": [
+  {
+   "quote": "First, participants completed a decision-making task targeting work design, assigning four additional tasks from a list of 11 to a new job position, which already included four predeﬁned tasks.",
+   "page": 6,
+   "task_id": "T1",
+   "name": "HR decision-making and text generation tasks",
+   "description": "Participants completed two HR-related tasks: a decision-making task where they assigned four additional tasks from a list to a new job position, and drafting a job advertisement for the position created.",
+   "sample": "German employees from various industries",
+   "check": "near_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "task completion without LLM use (instruction group 1: “Please complete these tasks without any aids”)",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No LLM use",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "task completion without LLM use",
+   "sample": "German employees",
+   "n": 153,
+   "n_quote": "(1) no LLM use n = 153",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "task completion with the explicit instruction to work with an LLM (group 2: “Please complete these tasks using ChatGPT”)",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Instructed LLM use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "task completion with explicit instruction to use ChatGPT",
+   "sample": "German employees",
+   "n": 178,
+   "n_quote": "2) instructed LLM use (3) voluntary",
+   "n_page": 8,
+   "check": "page",
+   "model_n_quote": "(2) instructed LLM use n = 178",
+   "n_check": "snapped"
+  },
+  {
+   "quote": "task completion with voluntary LLM use (group 3: “You are free to decide whether to use ChatGPT or to complete the tasks without any aids”)",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Voluntary LLM use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "task completion with the free choice to use ChatGPT",
+   "sample": "German employees",
+   "n": 174,
+   "n_quote": "3) voluntary LLM use n = 153 n = 178",
+   "n_page": 8,
+   "check": "page",
+   "model_n_quote": "(3) voluntary LLM use n = 174",
+   "n_check": "snapped"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "To verify the successful manipulation of voluntary LLM use, participants responded to three items assessing work methods autonomy.",
+   "page": 6,
+   "outcome_id": "O1",
+   "measure": "Work methods autonomy",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "three items assessing work methods autonomy from the Work Design Questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We used the 3-items scale assessing decision-making autonomy (“The tasks allowed me to make a lot of decisions on my own”, α = .89) from the validated German version",
+   "page": 6,
+   "outcome_id": "O2",
+   "measure": "Decision-making autonomy",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "3-items scale assessing decision-making autonomy from the Work Design Questionnaire",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "work characteristics",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We used the 4-items scale assessing information processing (“The tasks required me to monitor a great deal of information”, α = .83) from the validated German version",
+   "page": 6,
+   "outcome_id": "O3",
+   "measure": "Information processing",
+   "unit": "5-point Likert scale",
+   "direction": "neutral",
+   "how_measured": "4-items scale assessing information processing from the Work Design Questionnaire",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "work characteristics",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we assessed role overload using three items from the pace and amount of work subscale (“I had too much work to do”, α = .73) of the German version",
+   "page": 6,
+   "outcome_id": "O4",
+   "measure": "Role overload",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "three items from the Questionnaire on the Experience and Evaluation of Work 2.0",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "work characteristics",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Performance in the ﬁrst work task was operationalized by counting the number of enriching tasks selected (range: 0–4).",
+   "page": 7,
+   "outcome_id": "O5",
+   "measure": "Enriching task allocation",
+   "unit": "count of tasks",
+   "direction": "up",
+   "how_measured": "counting the number of enriching tasks selected",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "count of enriching choices",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Work methods autonomy was signiﬁcantly higher with voluntary use (M = 3.79, SD = .82) than with no LLM use",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T2 versus C1 on Work methods autonomy.",
+   "check": "page"
+  },
+  {
+   "quote": "Work methods autonomy was signiﬁcantly higher with voluntary use (M = 3.79, SD = .82) than with no LLM use ... or instructed use",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T2 versus T1 on Work methods autonomy.",
+   "check": "fragments"
+  },
+  {
+   "quote": "As predicted in H1, decision-making autonomy was signiﬁcantly lower with instructed LLM use than non-use, t(502) = -6.84, p < .001, d = .76.",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on Decision-making autonomy.",
+   "check": "page"
+  },
+  {
+   "quote": "decision-making autonomy was highest with voluntary LLM use and signiﬁcantly higher than with instructed use, t(502) = 8.48, p < .001, d = .91",
+   "page": 7,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus T1 on Decision-making autonomy.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signiﬁcantly higher than with non-use, t(502) = 1.35, p = .176, d = .15.",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus C1 on Decision-making autonomy.",
+   "check": "page"
+  },
+  {
+   "quote": "As postulated in H2, information processing was signiﬁcantly lower with instructed LLM use than non-use, t(502) = -4.41, p < .001, d = .49.",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on Information processing.",
+   "check": "page"
+  },
+  {
+   "quote": "Consistent with H4, information processing was signiﬁcantly higher with voluntary LLM use than instructed use, t(502) = 2.20, p = .028, d = .24.",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus T1 on Information processing.",
+   "check": "page"
+  },
+  {
+   "quote": "Regarding ERQ 2, information processing was higher with no LLM use than voluntary use, but this difference was not signiﬁcant at the adjusted level of α = .01",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus C1 on Information processing.",
+   "check": "page"
+  },
+  {
+   "quote": "Regarding ERQ 1, role overload was signiﬁcantly higher with no LLM use than instructed use, t(502) = -7.34, p < .001, d = .81.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on Role overload.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signiﬁcantly lower than with instructed use, t(502) = 1.81, p = .070, d = .19.",
+   "page": 8,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus T1 on Role overload.",
+   "check": "page"
+  },
+  {
+   "quote": "role overload was signiﬁcantly lower with voluntary LLM use than non-use, t(502) = -5.56, p < .001, d = .62",
+   "page": 8,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus C1 on Role overload.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Regarding ERQ 3, enriching task allocation was signiﬁcantly higher with no LLM use than instructed use, t(502) = -2.72, p = .007, d = .30.",
+   "page": 9,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on Enriching task allocation.",
+   "check": "page"
+  },
+  {
+   "quote": "enriching task allocation was signiﬁcantly higher with voluntary LLM use than instructed use, t(502) = 3.85, p = .005, d = .30",
+   "page": 9,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus T1 on Enriching task allocation.",
+   "check": "page"
+  },
+  {
+   "quote": "but did not differ signiﬁcantly from non-use, t(502) = 0.03, p = .977, d = .003.",
+   "page": 9,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In T1, T2 versus C1 on Enriching task allocation.",
+   "check": "page"
+  },
+  {
+   "quote": "interactions with contrasts between instructed and no LLM use (β = −.26, p < .001)",
+   "page": 8,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "higher vs lower need for autonomy",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 1"
+   ],
+   "statement": "In T1, T1 versus C1 on Decision-making autonomy, for higher vs lower need for autonomy.",
+   "check": "page"
+  },
+  {
+   "quote": "and voluntary and instructed LLM use (β = .16, p = .016) were signiﬁcant predictors of decision-making autonomy.",
+   "page": 8,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "higher vs lower need for autonomy",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 1"
+   ],
+   "statement": "In T1, T2 versus T1 on Decision-making autonomy, for higher vs lower need for autonomy.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction of need for autonomy with the group contrast between voluntary and no LLM use was not a signiﬁcant predictor, β = .07, p = .286.",
+   "page": 8,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "higher vs lower need for autonomy",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T2 versus C1 on Decision-making autonomy, for higher vs lower need for autonomy.",
+   "check": "page"
+  },
+  {
+   "quote": "the interaction of need for cognition with the group contrast was not a signiﬁcant predictor, β = .00, p = .994.",
+   "page": 8,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "higher vs lower need for cognition",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C1 on Information processing, for higher vs lower need for cognition.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We used a translated version of the 4-item scale developed by Van Yperen et al. to measure work-related need for autonomy",
+   "page": 6,
+   "label": "higher vs lower need for autonomy",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Need for autonomy (interaction effect treated continuously)",
+   "ordered_by": "Need for autonomy score",
+   "position": "high",
+   "check": "near_page"
+  },
+  {
+   "quote": "We used the German translation of the 6-item scale (NCS-6) from Lins De Holanda Coelho et al. to measure need for cognition",
+   "page": 7,
+   "label": "higher vs lower need for cognition",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Need for cognition (interaction effect treated continuously)",
+   "ordered_by": "Need for cognition score",
+   "position": "high",
+   "check": "near_page"
+  }
+ ],
+ "horizons": []
+}

@@ -1,0 +1,1795 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We provide large-sample, real-world evidence on how GenAI is integrated into accounting workflows at the individual accountant and task levels",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "Our empirical strategy combines three complementary approaches: survey evidence from a panel of professional accountants; detailed field data such as transaction-level records from a proprietary GenAI-based accounting platform... and a framed field experiment",
+   "page": 3,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "identification_strategy": {
+   "value": "regression_adjustment",
+   "quote": "ordinary least squares regressions with client and month fixed effects",
+   "page": 21,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "within-firm evidence on how these outcomes evolved over time",
+   "page": 19,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "individual accountant and task levels",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "worker_household_survey",
+    "private_admin_data",
+    "experimental_data"
+   ],
+   "quote": "survey evidence from a panel of professional accountants; detailed field data such as transaction-level records from a proprietary GenAI-based accounting platform... and a framed field experiment",
+   "page": 3,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "span January 2023 through March 2025",
+   "page": 18,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "span January 2023 through March 2025",
+   "page": 18,
+   "_check": "page"
+  },
+  "period_end_month": 3,
+  "sample_size": {
+   "value": 277,
+   "quote": "Our sample consists of 268 external accountants recruited through Prolific and Connect, and 9 internal accountants employed by the Partner Firm.",
+   "page": 8,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "yes",
+   "quote": "registered with the AEA RCT Registry (AEARCTR-0014740).",
+   "page": 1,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": "AEARCTR-0014740",
+   "quote": "registered with the AEA RCT Registry (AEARCTR-0014740).",
+   "page": 1,
+   "_check": "page"
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "compensation included a $20 base payment and up to a $20 performance-based bonus",
+   "page": 31,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "how it shapes productivity, time allocation, and reporting quality",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 3,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "observe integration at the individual accountant and task levels",
+   "page": 5,
+   "_check": "page"
+  },
+  "study_notes": "The paper uses multiple methodologies: an observational survey, proprietary administrative data analysis using fixed effects, and a framed field experiment which provides causal estimates.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Design elements are explicitly described in the methodology and results sections."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Survey of professional accountants",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 8,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "professional accountants actively working in the accounting field",
+    "page": 9,
+    "_check": "near_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "actively working in the accounting field",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "online panel survey (via Prolific and Connect)",
+    "page": 9,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "Professional accountants with education (often bachelor's degrees) and several years of accounting experience, working on daily accounting tasks like data entry, financial reporting, and quality assurance.",
+    "quote": "median survey participant holds a bachelor’s degree, has approximately seven years of accounting experience, and is CPA in progress",
+    "page": 11,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Respondents manage their own accounting workflows, allocating time across various tasks without a single pre-determined path.",
+    "quote": "measuring task allocation and workﬂow changes",
+    "page": 10,
+    "model_quote": "recording task allocation and workflow changes",
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Workflows consist of multiple interdependent steps from data collection to financial reporting.",
+    "quote": "time allocated to data entry declined, and the number of weekly clients supported rose",
+    "page": 20,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Accountants utilize accounting software and interact with client data to perform their regular duties.",
+    "quote": "use of GenAI tools in your work to reduce the concerns you chose above",
+    "page": 12,
+    "_check": "near_page"
+   },
+   "task_notes": "General accounting work analyzed via survey responses measuring time allocation.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Lower GenAI usage",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "ranging from no use to intensive use",
+      "page": 10,
+      "proposed": "lower GenAI usage intensity"
+     },
+     "sample_population": {
+      "value": "professional accountants",
+      "quote": "verified professionals actively working in the accounting field",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "verified professionals actively working in the accounting field",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "verified professionals actively working in the accounting field",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The survey sample may not be fully representative of the broader population",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "recruited through Prolific and Connect",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Lower or no use of GenAI reported in the survey",
+      "quote": "ranging from no use to intensive use",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "ranging from no use to intensive use",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "ranging from no use to intensive use",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Usage of AI in ACCT varies widely",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from varying self-reported usage levels in survey data."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Higher GenAI usage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "professional accountants",
+      "quote": "verified professionals actively working in the accounting field",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "verified professionals actively working in the accounting field",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "verified professionals actively working in the accounting field",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The survey sample may not be fully representative of the broader population",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "recruited through Prolific and Connect",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Higher intensity of GenAI usage reported in the survey",
+      "quote": "ranging from no use to intensive use",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GenAI",
+      "quote": "GenAI",
+      "page": 10,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GenAI tools into your workflow",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "ranging from no use to intensive use",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GenAI tools into your workflow",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Usage of AI in ACCT varies widely",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from varying self-reported usage levels in survey data."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure is clearly stated as a survey measuring ongoing professional accounting work."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Role and context are clearly described in relation to the survey of accountants."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Internal accountants' productivity and task allocation over time",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 19,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "internal accountants employed by the Partner Firm",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "end-to-end accounting workflows",
+    "page": 17,
+    "_check": "elsewhere"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "standard accounting software (e.g., QuickBooks) paired with the Partner Firm’s GenAI technology",
+    "page": 17,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Internal accountants performing end-to-end accounting workflows for SME clients.",
+    "quote": "responsible for this entire chain of activities for their assigned clients",
+    "page": 18,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Completing regular accounting workflows including auto-categorization, prepaid expenses, and closing-book analysis.",
+    "quote": "attention within the platform shifted away from the auto-categorization module, which corresponds to bookkeeping, toward other modules used for prepaid-expense schedules, accrued expenses, and closing-book analysis",
+    "page": 19,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "End-to-end workflows involve interdependent tasks from data intake to reporting.",
+    "quote": "interdependent tasks: (1) data collection... (5) financial reporting",
+    "page": 17,
+    "_check": "fragments"
+   },
+   "resources_context": {
+    "value": "Access to the Partner Firm's proprietary GenAI-enabled accounting platform and client financial records.",
+    "quote": "proprietary transaction-level field data from the Partner Firm",
+    "page": 19,
+    "_check": "page"
+   },
+   "task_notes": "General accounting work analyzed over time using pageview logs.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Earlier time periods",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "within-firm evidence on how these outcomes evolved over time",
+      "page": 19,
+      "proposed": "earlier time periods in a time trend"
+     },
+     "sample_population": {
+      "value": "internal accountants employed by the Partner Firm",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "in-house accounting team serving US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 9,
+      "quote": "9 internal accountants employed by the Partner Firm",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Earlier months in the observation period",
+      "quote": "within-firm evidence on how these outcomes evolved over time",
+      "page": 19
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's GenAI-enabled workflow",
+      "quote": "Partner Firm’s GenAI-enabled workflow",
+      "page": 19,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "accountants in both settings share similar qualifications, perform analogous functions, and use the same integrated toolset",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "product analytics’ pageview logs",
+      "page": 19,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from time-series observations of platform users."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Later time periods",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 19,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "internal accountants employed by the Partner Firm",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "in-house accounting team serving US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 9,
+      "quote": "9 internal accountants employed by the Partner Firm",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Later months in the observation period as the workflow matured",
+      "quote": "as the Partner Firm’s GenAI-enabled workflow matured over time",
+      "page": 19
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's GenAI-enabled workflow",
+      "quote": "Partner Firm’s GenAI-enabled workflow",
+      "page": 19,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "accountants in both settings share similar qualifications, perform analogous functions, and use the same integrated toolset",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "product analytics’ pageview logs",
+      "page": 19,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from time-series observations of platform users."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure is clearly stated."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Role and context are clearly described in the field data section."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Financial reporting quality",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 22,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "in-house accounting team serving US private companies",
+    "page": 18,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "quality of financial reporting",
+    "page": 22,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "proprietary transaction-level data from a GenAI-enabled accounting platform",
+    "page": 17,
+    "model_quote": "proprietary transaction-level records from a GenAI-based accounting platform",
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Producing financial reports, managing charts of accounts, and closing books for SME clients.",
+    "quote": "producing tailored financial statements... manage their chart of accounts",
+    "page": 18,
+    "_check": "not_found"
+   },
+   "goal_path_specification": {
+    "value": "Generating accurate and timely financial records for operational control and external financing.",
+    "quote": "quality of financial reporting... number of unique accounts in a client’s general ledger... reporting timeliness",
+    "page": 22,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Financial reporting relies on previously processed and categorized transaction data.",
+    "quote": "By automating transaction processing and supporting anomaly detection",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Utilizing the Partner Firm's GenAI-based accounting platform and client financial data.",
+    "quote": "proprietary transaction-level data from a GenAI-enabled accounting platform",
+    "page": 17,
+    "_check": "page"
+   },
+   "task_notes": "General work assessed through firm-level financial reporting quality outcomes.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Before AI adoption",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "first month a client begins using the Partner Firm’s AI system",
+      "page": 36,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US private firms served by boutique accounting teams",
+      "quote": "US private companies... The data span January 2023 through March 2025 and cover 79 firms",
+      "page": 18,
+      "_check": "fragments"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "US private companies... The data span January 2023 through March 2025 and cover 79 firms",
+      "page": 18,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "US private companies... The data span January 2023 through March 2025 and cover 79 firms",
+      "page": 18,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "cover 79 firms",
+      "page": 18,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 79,
+      "quote": "cover 79 firms",
+      "page": 18
+     },
+     "arm_description": {
+      "value": "Before utilizing the GenAI accounting platform",
+      "quote": "first month a client begins using the Partner Firm’s AI system",
+      "page": 36
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 36
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "first month a client begins using the Partner Firm’s AI system",
+      "page": 36,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 36
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 36
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 36
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms based on client-level panel data before and after adoption."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "After AI adoption",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 36,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US private firms served by boutique accounting teams",
+      "quote": "US private companies... The data span January 2023 through March 2025 and cover 79 firms",
+      "page": 18,
+      "_check": "fragments"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "US private companies... The data span January 2023 through March 2025 and cover 79 firms",
+      "page": 18,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "US private companies... The data span January 2023 through March 2025 and cover 79 firms",
+      "page": 18,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "cover 79 firms",
+      "page": 18,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 79,
+      "quote": "cover 79 firms",
+      "page": 18
+     },
+     "arm_description": {
+      "value": "Utilization of the GenAI accounting platform",
+      "quote": "all subsequent months",
+      "page": 36
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "Partner Firm’s AI system",
+      "page": 36,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "accountants in both settings share similar qualifications, perform analogous functions, and use the same integrated toolset",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of GenAI",
+      "page": 23,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms based on client-level panel data before and after adoption."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure is clearly stated as firm-level reporting quality."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Role and context are clearly described in the field data section."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Transaction-level human intervention",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "human accountant revised the categorization of the GenAI",
+    "page": 27,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "internal accountants employed by the Partner Firm",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "human accountant revised the categorization of the GenAI",
+    "page": 27,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "transaction-level data from the Partner Firm’s platform",
+    "page": 26,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Reviewing and finalizing AI-generated transaction categorizations based on accounting principles and client history.",
+    "quote": "whether an accountant subsequently modified the general ledger category",
+    "page": 24,
+    "_check": "near_page"
+   },
+   "goal_path_specification": {
+    "value": "Deciding whether to accept or override the AI's suggested categorization for each transaction.",
+    "quote": "accountants make targeted interventions in response to when the AI signals uncertainty",
+    "page": 27,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Transactions are categorized individually, but mistakes could propagate into faulty financial reports.",
+    "quote": "human accountant revised the categorization of the GenAI",
+    "page": 27,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Access to the transaction details (payee, description, amount) and the AI's confidence score within the accounting platform.",
+    "quote": "transaction features: (1) whether a transaction is automatically “matched”... (2) whether its description length... (3) the payee’s frequency",
+    "page": 24,
+    "_check": "fragments"
+   },
+   "task_notes": "Observational data analyzing accountants' interventions in AI-generated categories based on AI confidence scores.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Lower AI confidence score",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "decline in confidence score from 1.0 to 0.7",
+      "page": 27,
+      "proposed": "lower AI confidence score"
+     },
+     "sample_population": {
+      "value": "internal accountants employed by the Partner Firm",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "in-house accounting team serving US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 9,
+      "quote": "9 internal accountants employed by the Partner Firm",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "AI-generated recommendation with a lower confidence score",
+      "quote": "decline in confidence score from 1.0 to 0.7",
+      "page": 27
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "Partner Firm’s AI system",
+      "page": 36,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "human accountant revised the categorization of the GenAI",
+      "page": 27,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "transaction-level records with AI-generated categorizations, confidence scores, and subsequent human revisions",
+      "page": 18,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from variation in confidence scores within observational transaction data."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Higher AI confidence score",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 27,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "internal accountants employed by the Partner Firm",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "in-house accounting team serving US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 9,
+      "quote": "9 internal accountants employed by the Partner Firm",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "AI-generated recommendation with a higher confidence score",
+      "quote": "confidence score is 1",
+      "page": 27
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "Partner Firm’s AI system",
+      "page": 36,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "human accountant revised the categorization of the GenAI",
+      "page": 27,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "transaction-level records with AI-generated categorizations, confidence scores, and subsequent human revisions",
+      "page": 18,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from variation in confidence scores within observational transaction data."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure is clearly stated as human review of AI transaction categorizations."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Role and context are clearly described in the field data section."
+    }
+   }
+  },
+  {
+   "task_id": "T5",
+   "task_name": "AI utilization over time",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 28,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "internal accountants employed by the Partner Firm",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "utilization of GenAI",
+    "page": 28,
+    "_check": "not_found"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "utilization of GenAI",
+    "page": 28,
+    "_check": "not_found"
+   },
+   "knowledge_education": {
+    "value": "Accountants engaging with specific accounting platform modules like auto-categorization and accrued expenses.",
+    "quote": "GenAI utilization is observed at the task level, including transaction categorization, prepaid-expense recognition, and accrued-expense recognition",
+    "page": 28,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Utilizing AI tools to process journal entries over time.",
+    "quote": "AI utilization over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition",
+    "page": 29,
+    "_check": "near_page"
+   },
+   "interdependence": {
+    "value": "Using modules as part of the broader month-end close and reporting process.",
+    "quote": "GenAI utilization is observed at the task level, including transaction categorization, prepaid-expense recognition, and accrued-expense recognition",
+    "page": 28,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "The Partner Firm's AI-enabled accounting system and client data.",
+    "quote": "Partner Firm’s AI system",
+    "page": 36,
+    "_check": "page"
+   },
+   "task_notes": "Observational data analyzing accountants' utilization of AI modules over time.",
+   "arms": [
+    {
+     "arm_id": "C5",
+     "arm_label": "Earlier months",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "AI utilization over time",
+      "page": 29,
+      "proposed": "earlier time periods in a time trend"
+     },
+     "sample_population": {
+      "value": "internal accountants employed by the Partner Firm",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "in-house accounting team serving US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 9,
+      "quote": "9 internal accountants employed by the Partner Firm",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Earlier months in the observation period",
+      "quote": "AI utilization over time",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "Partner Firm’s AI system",
+      "page": 36,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "AI generated the initial journal entry for that function",
+      "page": 28,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "GenAI utilization is observed at the task level",
+      "page": 28,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from time-series observations of platform utilization."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Later months",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 29,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "internal accountants employed by the Partner Firm",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "internal accountants employed by the Partner Firm",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "in-house accounting team serving US private companies",
+      "page": 18,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 9,
+      "quote": "9 internal accountants employed by the Partner Firm",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Later months reflecting trend in GenAI utilization",
+      "quote": "strong positive trend to GenAI utilization",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "Partner Firm’s AI system",
+      "page": 36,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "AI generated the initial journal entry for that function",
+      "page": 28,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "embeds GenAI into these workflows within a human-in-the-loop architecture",
+      "page": 18,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "GenAI utilization is observed at the task level",
+      "page": 28,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from time-series observations of platform utilization."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure is clearly stated."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Role and context are clearly described in the field data section."
+    }
+   }
+  },
+  {
+   "task_id": "T6",
+   "task_name": "Framed field experiment of transaction categorization",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "classiﬁed the same set of 43 anonymized transactions",
+    "page": 31,
+    "proposed": null,
+    "model_quote": "classified a standardized set of 43 anonymized transactions",
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "recruited 99 professional accountants via the survey provider Connect",
+    "page": 30,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "prorated at $20/43 per correct classification",
+    "page": 31,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "recruited 99 professional accountants via the survey provider Connect",
+    "page": 30,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Classifying 43 anonymized transactions (credit card and bank) into a standardized chart of accounts with 153 categories.",
+    "quote": "classified the same set of 43 anonymized transactions... mapped into a standardized chart of accounts with 153 categories",
+    "page": 31,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "Choosing the single correct category for each transaction from the 153 options.",
+    "quote": "prorated at $20/43 per correct classification",
+    "page": 31,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Each of the 43 transactions is categorized independently.",
+    "quote": "classified the same set of 43 anonymized transactions",
+    "page": 31,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "A set of anonymized transactions and a standardized chart of accounts provided in an online platform.",
+    "quote": "classified the same set of 43 anonymized transactions... mapped into a standardized chart of accounts with 153 categories",
+    "page": 31,
+    "_check": "fragments"
+   },
+   "task_notes": "A framed field experiment evaluating accuracy, completion time, and efficiency.",
+   "arms": [
+    {
+     "arm_id": "C6",
+     "arm_label": "Control group (No AI)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "completed the tasks manually without automation",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "professional accountants",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited 99 professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 47,
+      "quote": "control group (47 accountants)",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "completed the tasks manually without automation",
+      "quote": "completed the tasks manually without automation",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "completed the tasks manually without automa19 Twenty-one",
+      "page": 30,
+      "proposed": null,
+      "model_quote": "completed the tasks manually without automation",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from the randomized framed field experiment."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Treatment group (AI-assisted)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "professional accountants",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited 99 professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 52,
+      "quote": "treatment group (52 accountants)",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "received AI-generated category recommendations",
+      "quote": "received AI-generated category recommendations",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "AI assistance provided by the Partner Firm’s platform",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "randomly assigned them to complete transaction-classification tasks with or without AI assistance",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from the randomized framed field experiment."
+      }
+     }
+    },
+    {
+     "arm_id": "C7",
+     "arm_label": "Majority AI suggestion",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "most frequently suggested category for a given transaction as the “majority” suggestion",
+      "page": 32,
+      "proposed": "majority AI suggestion"
+     },
+     "sample_population": {
+      "value": "professional accountants",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited 99 professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 52,
+      "quote": "treatment group (52 accountants)",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI provides the most frequently suggested (majority) category",
+      "quote": "most frequently suggested category for a given transaction as the “majority” suggestion",
+      "page": 32
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "AI assistance provided by the Partner Firm’s platform",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "randomly assigned them to complete transaction-classification tasks with or without AI assistance",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from analyzing reliance on variations in AI suggestions within the treated group."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Minority AI suggestion",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 32,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "professional accountants",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited 99 professional accountants via the survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "survey provider Connect",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 52,
+      "quote": "treatment group (52 accountants)",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI provides a minority (less accurate) category suggestion",
+      "quote": "all other suggested categories as “minority” suggestions",
+      "page": 32
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Partner Firm's AI system",
+      "quote": "AI assistance provided by the Partner Firm’s platform",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "received AI-generated category recommendations",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "randomly assigned them to complete transaction-classification tasks with or without AI assistance",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arms derived from analyzing reliance on variations in AI suggestions within the treated group."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure is clearly stated as a framed field experiment of categorization."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Role and context are clearly described in the field experiment section."
+    }
+   }
+  }
+ ]
+}

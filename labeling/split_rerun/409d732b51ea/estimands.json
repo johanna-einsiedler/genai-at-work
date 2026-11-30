@@ -1,0 +1,588 @@
+{
+ "tasks": [
+  {
+   "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Alternate Uses Task (AUT)",
+   "description": "Participants generated as many creative uses as possible for everyday objects (bottle and book) in a structured turn-taking format.",
+   "sample": "Prolific participants in dyads",
+   "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object",
+   "check": "snapped"
+  },
+  {
+   "quote": "In the creative short story task, participants constructed a narrative based on a given set of three words (“stamp-letter-send”) and alternate with their partner",
+   "page": 4,
+   "task_id": "T2",
+   "name": "Creative Short Story Task",
+   "description": "Participants constructed a narrative based on a set of three words, alternating with their partner to develop a coherent story.",
+   "sample": "Prolific participants in dyads",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Human-Human",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Collaborated with another human participant in a structured turn-taking format.",
+   "sample": "Prolific participants assigned to human-human dyads",
+   "n": 136,
+   "n_quote": "Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The study used prompt engineering to engage ChatGPT-4o as a creativity collaborator in the human-AI condition, tasking the model with generating original ideas",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Human-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Collaborated with ChatGPT-4o in a structured turn-taking format.",
+   "sample": "Prolific participants assigned to human-AI dyads",
+   "n": 72,
+   "n_quote": "Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Originality of AUT responses was assessed using Cross-Lingual Alternate Uses Scoring (CLAUS)",
+   "page": 4,
+   "outcome_id": "aut_originality",
+   "measure": "Originality of AUT responses",
+   "unit": "CLAUS score",
+   "direction": "up",
+   "how_measured": "Assessed using Cross-Lingual Alternate Uses Scoring (CLAUS), a transformer model fine-tuned to match human ratings.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Levene's test for the variance differences in AUT originality scores, and forward flow (hypothesis 2).",
+   "page": 4,
+   "outcome_id": "aut_diversity_variance",
+   "measure": "Variance in AUT originality scores",
+   "unit": "variance",
+   "direction": "up",
+   "how_measured": "Levene's test for the homogeneity of variance in originality scores.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "By measuring the semantic distance between consecutive thoughts, forward flow serves as a proxy for diversity and flexibility",
+   "page": 4,
+   "outcome_id": "aut_diversity_flow",
+   "measure": "Semantic distance between consecutive ideas (forward flow)",
+   "unit": "cosine distance",
+   "direction": "up",
+   "how_measured": "Cumulative semantic distance between consecutive responses using cosine similarity of sentence embeddings.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "semantic distance",
+   "check": "page"
+  },
+  {
+   "quote": "Elaboration is traditionally operationalized through word count or the number of added details, reflecting the degree of persistence and depth",
+   "page": 5,
+   "outcome_id": "aut_elaboration",
+   "measure": "Elaboration of AUT responses",
+   "unit": "word count",
+   "direction": "up",
+   "how_measured": "Operationalized through word count per response.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "elaboration",
+   "measure_kind_proposed": "word count",
+   "check": "page"
+  },
+  {
+   "quote": "Divergent semantic integration (DSI; Johnson et al., 2022) was used as a calculation of the story's creativity by computing the semantic distance between all pairs of words",
+   "page": 4,
+   "outcome_id": "story_originality",
+   "measure": "Originality of short stories",
+   "unit": "DSI score",
+   "direction": "up",
+   "how_measured": "Divergent semantic integration (DSI) based on semantic distance between pairs of words.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To assess the unique impact of each text, a diversity contribution score was computed by subtracting the group's diversity score (calculated without that text) from the total diversity score.",
+   "page": 5,
+   "outcome_id": "story_diversity_contribution",
+   "measure": "Diversity contribution score of short stories",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Subtracting the group's diversity score (calculated without that text) from the total diversity score.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "contribution score",
+   "check": "page"
+  },
+  {
+   "quote": "Exploratory forward flow analysis with the sequence of sentences in the creative short story task revealed no main effect of running sequence",
+   "page": 8,
+   "outcome_id": "story_diversity_flow",
+   "measure": "Semantic distance across sentences (forward flow)",
+   "unit": "cosine distance",
+   "direction": "up",
+   "how_measured": "Forward flow analysis across the sequence of sentences using sentence embeddings.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "semantic distance",
+   "check": "page"
+  },
+  {
+   "quote": "a separate linear mixed-effects model was conducted to examine elaboration, operationalized as story word count, with condition and participant role as predictors",
+   "page": 8,
+   "outcome_id": "story_elaboration",
+   "measure": "Elaboration of short stories",
+   "unit": "word count",
+   "direction": "up",
+   "how_measured": "Operationalized as the total word count of the story.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "elaboration",
+   "measure_kind_proposed": "word count",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The base model (Model 1) revealed a significant main effect of condition.",
+   "page": 5,
+   "estimand_id": "aut_orig_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_originality",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Fig. 3"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses.",
+   "check": "page"
+  },
+  {
+   "quote": "suggesting that the effect of condition varied depending on participant role.",
+   "page": 6,
+   "estimand_id": "aut_orig_role",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_originality",
+   "subgroup": "Role B vs Role A",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Fig. 3"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A.",
+   "check": "page"
+  },
+  {
+   "quote": "In this restricted sample, the condition effect re-emerged as significant",
+   "page": 6,
+   "estimand_id": "aut_orig_human",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_originality",
+   "subgroup": "Human responses only",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Human responses only.",
+   "check": "page"
+  },
+  {
+   "quote": "However, the condition × participant role interaction remained non-significant",
+   "page": 6,
+   "estimand_id": "aut_orig_human_role",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_originality",
+   "subgroup": "Role B vs Role A among human responses",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A among human responses.",
+   "check": "page"
+  },
+  {
+   "quote": "Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition",
+   "page": 7,
+   "estimand_id": "aut_orig_random_human",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_originality",
+   "subgroup": "Randomly selected human responses",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Randomly selected human responses.",
+   "check": "page"
+  },
+  {
+   "quote": "For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance",
+   "page": 7,
+   "estimand_id": "aut_div_var_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_diversity_variance",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores.",
+   "check": "page"
+  },
+  {
+   "quote": "However, removing the AI's responses indicated no difference",
+   "page": 7,
+   "estimand_id": "aut_div_var_human",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_diversity_variance",
+   "subgroup": "Human responses only",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores, for Human responses only.",
+   "check": "page"
+  },
+  {
+   "quote": "The model revealed a significant main effect of condition",
+   "page": 7,
+   "estimand_id": "aut_div_flow_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_diversity_flow",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow).",
+   "check": "page"
+  },
+  {
+   "quote": "The results from the model that focused only on the human ideas were similar to the analysis that included the AI responses",
+   "page": 7,
+   "estimand_id": "aut_div_flow_human",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_diversity_flow",
+   "subgroup": "Human responses only",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow), for Human responses only.",
+   "check": "page"
+  },
+  {
+   "quote": "The initial model (N = 2970 observations) with condition... revealed significant effects for all predictors",
+   "page": 7,
+   "estimand_id": "aut_elab_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_elaboration",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Fig. 6"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses.",
+   "check": "fragments"
+  },
+  {
+   "quote": "There were also significant positive effects for the scaled DAT score... and a condition × role interaction",
+   "page": 7,
+   "estimand_id": "aut_elab_role",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_elaboration",
+   "subgroup": "Role B vs Role A",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Fig. 6"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Results across all three variations of the model remain consistent",
+   "page": 7,
+   "estimand_id": "aut_elab_human",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_elaboration",
+   "subgroup": "Human responses only",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Human responses only.",
+   "check": "page"
+  },
+  {
+   "quote": "The human-only subset model (N = 2066) showed stronger condition × role interaction",
+   "page": 7,
+   "estimand_id": "aut_elab_human_role",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_elaboration",
+   "subgroup": "Role B vs Role A among human responses",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A among human responses.",
+   "check": "page"
+  },
+  {
+   "quote": "No significant main effects were found for condition",
+   "page": 8,
+   "estimand_id": "story_orig_full",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "story_originality",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 7"
+   ],
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between condition and participant role also became significant",
+   "page": 8,
+   "estimand_id": "story_orig_role",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "story_originality",
+   "subgroup": "Role B vs Role A",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 7"
+   ],
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories, for Role B vs Role A.",
+   "check": "page"
+  },
+  {
+   "quote": "The Mann-Whitney U test comparing differences in median of diversity contribution scores between Human-AI... and Human-Human... conditions found no significant difference",
+   "page": 8,
+   "estimand_id": "story_div_cont_full",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "story_diversity_contribution",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 8"
+   ],
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Diversity contribution score of short stories.",
+   "check": "fragments"
+  },
+  {
+   "quote": "As shown in Fig. 8b, human participants in Human-AI pairs demonstrated relatively stable semantic distance over the sentence sequence",
+   "page": 8,
+   "estimand_id": "story_div_flow_full",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "story_diversity_flow",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 8"
+   ],
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Semantic distance across sentences (forward flow).",
+   "check": "page"
+  },
+  {
+   "quote": "A significant main effect of the condition emerged",
+   "page": 8,
+   "estimand_id": "story_elab_full",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "story_elaboration",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 9"
+   ],
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories.",
+   "check": "page"
+  },
+  {
+   "quote": "However, the interaction between condition and participant role was not significant",
+   "page": 8,
+   "estimand_id": "story_elab_role",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "story_elaboration",
+   "subgroup": "Role B vs Role A",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 9"
+   ],
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories, for Role B vs Role A.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "a significant interaction between the Human-Human condition and participant role B was observed",
+   "page": 6,
+   "label": "Role B vs Role A",
+   "task_ids": [
+    "T_AUT",
+    "T_STORY"
+   ],
+   "definition": "The participant responding second (Role B) versus the participant initiating (Role A)",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "To specifically examine the effect of role in interactions in only human responses, we conducted an analysis excluding all AI-generated responses",
+   "page": 6,
+   "label": "Human responses only",
+   "task_ids": [
+    "T_AUT"
+   ],
+   "definition": "Analysis excluding all AI-generated responses",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the condition × participant role interaction remained non-significant ( B = 0.0119, SE = 0.0106, t = 1.12, p = .263), suggesting that partner role did not substantially moderate the effect of condition",
+   "page": 6,
+   "label": "Role B vs Role A among human responses",
+   "task_ids": [
+    "T_AUT"
+   ],
+   "definition": "Interaction between role and condition when excluding all AI-generated responses",
+   "ordered_by": null,
+   "position": null,
+   "model_quote": "In this restricted sample... the condition × participant role interaction remained non-significant, suggesting that partner role did not substantially moderate the effect of condition.",
+   "check": "snapped"
+  },
+  {
+   "quote": "the analysis was re-run with randomly selected humans in the human-human condition to compare with the human in the human-AI condition.",
+   "page": 7,
+   "label": "Randomly selected human responses",
+   "task_ids": [
+    "T_AUT"
+   ],
+   "definition": "Randomly selected humans in the human-human condition to compare with the human in the human-AI condition",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

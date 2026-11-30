@@ -1,0 +1,1241 @@
+{
+ "tasks": [
+  {
+   "quote": "Delivery workers on the Platform use motorbikes or e-bikes to transport food, groceries, and other items from restaurants, convenience stores, and pharmacies to customers.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Food delivery on the Platform",
+   "description": "Workers transport food and groceries from restaurants to customers. The platform records administrative data on their work, including time spent at different order stages, customer ratings, hours worked, deliveries completed, attrition, and generated profits. The AI tool's impact is estimated by comparing DHH workers with the tool to non-disabled workers without it over time.",
+   "sample": "43,605 newly registered delivery workers (4,284 deaf or hard of hearing and 39,321 non-disabled)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "relative to changes over the same period for non-disabled workers, who do not receive access to the tool",
+   "page": 23,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Non-disabled workers",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard app interface without the AI text-to-speech calling feature.",
+   "sample": "Non-disabled food delivery workers",
+   "n": 39321,
+   "n_quote": "39,321",
+   "n_page": 53,
+   "check": "elsewhere",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "Under the IOC feature, DHH workers make natural-sounding, automated calls to customers. The IOC provides workers with a set of default messages, as well as the option to create and customize messages",
+   "page": 21,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "DHH workers with TTS tool",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to the 'Intelligent Outbound Calling' (IOC) feature, an AI-based text-to-speech system that places automated, natural-sounding voice calls to customers.",
+   "sample": "Deaf or hard of hearing (DHH) workers",
+   "n": 4284,
+   "n_quote": "4,284",
+   "n_page": 53,
+   "check": "elsewhere",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Order Acceptance Time: minutes from customer payment to order acceptance",
+   "page": 54,
+   "outcome_id": "o1",
+   "measure": "Order Acceptance Time",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "administrative timestamps from the app",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Pickup Time: minutes from order acceptance to restaurant pickup",
+   "page": 54,
+   "outcome_id": "o2",
+   "measure": "Pickup Time",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "administrative timestamps from the app",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Delivery Time: minutes from restaurant pickup to customer delivery",
+   "page": 54,
+   "outcome_id": "o3",
+   "measure": "Delivery Time",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "administrative timestamps from the app",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Orders per Service Hour measures orders completed per service hour, and is calculated as 60 /(t1 + t2 + t3)",
+   "page": 42,
+   "outcome_id": "o4",
+   "measure": "Orders per Service Hour",
+   "unit": "orders per hour",
+   "direction": "up",
+   "how_measured": "calculated from the sum of average minutes spent in each stage",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Late Deliveries per 10k orders",
+   "page": 54,
+   "outcome_id": "o5",
+   "measure": "Late Deliveries",
+   "unit": "count per 10,000 orders",
+   "direction": "down",
+   "how_measured": "administrative system flag for deliveries beyond the expected window",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Bad Ratings per Week",
+   "page": 54,
+   "outcome_id": "o6",
+   "measure": "Bad Ratings",
+   "unit": "count per week",
+   "direction": "down",
+   "how_measured": "customer feedback button in the app",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Hours Online, in hours per week",
+   "page": 54,
+   "outcome_id": "o7",
+   "measure": "Hours Online",
+   "unit": "hours",
+   "direction": "neutral",
+   "how_measured": "time the worker is logged into the app",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "labor_supply",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Work Days per week",
+   "page": 54,
+   "outcome_id": "o8",
+   "measure": "Work Days",
+   "unit": "days",
+   "direction": "neutral",
+   "how_measured": "administrative count of active days per week",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "labor_supply",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Driver attrites from the Platform, 0 or 1",
+   "page": 54,
+   "outcome_id": "o9",
+   "measure": "Attrition",
+   "unit": "indicator",
+   "direction": "down",
+   "how_measured": "proxy based on having 0 orders for 8 weeks in a row",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Total Orders",
+   "page": 54,
+   "outcome_id": "o10",
+   "measure": "Total Orders",
+   "unit": "orders per week",
+   "direction": "up",
+   "how_measured": "administrative count of completed deliveries",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Driver Income, in CNY per week",
+   "page": 54,
+   "outcome_id": "o11",
+   "measure": "Driver Income",
+   "unit": "CNY per week",
+   "direction": "up",
+   "how_measured": "estimated using piece rate and completed orders",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Hourly Wage, in CNY per hour",
+   "page": 54,
+   "outcome_id": "o12",
+   "measure": "Hourly Wage",
+   "unit": "CNY per hour",
+   "direction": "up",
+   "how_measured": "total income divided by hours online",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Hourly Wage, excluding any bad rating penalties from income, in CNY per hour",
+   "page": 54,
+   "outcome_id": "o13",
+   "measure": "Hourly Wage excluding penalties",
+   "unit": "CNY per hour",
+   "direction": "up",
+   "how_measured": "wage constructed without bad rating monetary deductions",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Platform Profits from a driver, in CNY per week",
+   "page": 54,
+   "outcome_id": "o14",
+   "measure": "Platform Profits",
+   "unit": "CNY per week",
+   "direction": "up",
+   "how_measured": "per-order profit times completed orders, minus onboarding and bad ratings cost",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "profit",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "examine the impact of the tool on entry of DHH workers onto the Platform, using a group-by-week design",
+   "page": 25,
+   "outcome_id": "o15",
+   "measure": "DHH worker entry",
+   "unit": "percent change",
+   "direction": "up",
+   "how_measured": "group-by-week design of new registrations",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Worker surplus, % of pre-TTS earnings",
+   "page": 55,
+   "outcome_id": "o16",
+   "measure": "Worker surplus",
+   "unit": "percent of pre-TTS earnings",
+   "direction": "up",
+   "how_measured": "sufficient-statistic calculation based on changes in wages and hours",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Order Acceptance Time",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Pickup Time",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Delivery Time",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Orders per Service Hour",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Late Deliveries",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Bad Ratings",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Hours Online",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Work Days",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Attrition",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Total Orders",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Driver Income",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Hourly Wage",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Hourly Wage excluding penalties",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure shows DiD estimates of the impact of the TTS tool on DHH workers.",
+   "page": 44,
+   "estimand_id": "e14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In t1, t1 versus c1 on Platform Profits",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the tool increases entry of DHH workers by 27.5%",
+   "page": 26,
+   "estimand_id": "e15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on DHH worker entry",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The table reports the welfare gain to DHH workers from the TTS tool",
+   "page": 55,
+   "estimand_id": "e16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In t1, t1 versus c1 on Worker surplus",
+   "check": "page"
+  },
+  {
+   "quote": "The table reports the welfare gain to DHH workers from the TTS tool",
+   "page": 55,
+   "estimand_id": "e17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "Workers present pre- and post-TTS",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In t1, t1 versus c1 on Worker surplus, for Workers present pre- and post-TTS",
+   "check": "page"
+  },
+  {
+   "quote": "The table reports the welfare gain to DHH workers from the TTS tool",
+   "page": 55,
+   "estimand_id": "e18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "Profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In t1, t1 versus c1 on Worker surplus, for Profound HL",
+   "check": "page"
+  },
+  {
+   "quote": "The table reports the welfare gain to DHH workers from the TTS tool",
+   "page": 55,
+   "estimand_id": "e19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "Non-profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In t1, t1 versus c1 on Worker surplus, for Non-profound HL",
+   "check": "page"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Total Orders, for Profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Non-profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Total Orders, for Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Profound HL vs Non-profound HL",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Total Orders, for Profound HL vs Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Bad Ratings, for Profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Non-profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Bad Ratings, for Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Profound HL vs Non-profound HL",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Bad Ratings, for Profound HL vs Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "Profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Driver Income, for Profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "Non-profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Driver Income, for Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "Profound HL vs Non-profound HL",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Driver Income, for Profound HL vs Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "Profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Hourly Wage, for Profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "Non-profound HL",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Hourly Wage, for Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure examines how impacts of the TTS tool vary according to disability severity.",
+   "page": 50,
+   "estimand_id": "e31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "Profound HL vs Non-profound HL",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In t1, t1 versus c1 on Hourly Wage, for Profound HL vs Non-profound HL",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Effects are present for team workers (+8%), but are especially large for gig workers (+15%)",
+   "page": 26,
+   "estimand_id": "e32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Team worker",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Total Orders, for Team worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Effects are present for team workers (+8%), but are especially large for gig workers (+15%)",
+   "page": 26,
+   "estimand_id": "e33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Gig worker",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Total Orders, for Gig worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "though the difference by work model is not significant ( p = 0.29).",
+   "page": 26,
+   "estimand_id": "e34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Gig worker vs Team worker",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Total Orders, for Gig worker vs Team worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "reductions in delivery time are pronounced and economically similar for both gig workers and team workers.",
+   "page": 24,
+   "estimand_id": "e35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Team worker",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Delivery Time, for Team worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "reductions in delivery time are pronounced and economically similar for both gig workers and team workers.",
+   "page": 24,
+   "estimand_id": "e36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "Gig worker",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Delivery Time, for Gig worker",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The tool has no effect on late deliveries in high unemployment regions, while it reduces DHH late deliveries by 14% in low unemployment regions.",
+   "page": 30,
+   "estimand_id": "e37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "High unemployment region",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Late Deliveries, for High unemployment region",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The tool has no effect on late deliveries in high unemployment regions, while it reduces DHH late deliveries by 14% in low unemployment regions.",
+   "page": 30,
+   "estimand_id": "e38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "Low unemployment region",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Late Deliveries, for Low unemployment region",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we observe a significantly more beneficial effect in low unemployment rate regions.",
+   "page": 30,
+   "estimand_id": "e39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "Low unemployment region vs High unemployment region",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Late Deliveries, for Low unemployment region vs High unemployment region",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we perform our DiD analysis restricting the sample to a panel of “stayer” workers... weekly orders and income rise by 10%, while bad ratings fall by 20%.",
+   "page": 32,
+   "estimand_id": "e40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "Workers present pre- and post-TTS",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Total Orders, for Workers present pre- and post-TTS",
+   "check": "fragments"
+  },
+  {
+   "quote": "we perform our DiD analysis restricting the sample to a panel of “stayer” workers... weekly orders and income rise by 10%, while bad ratings fall by 20%.",
+   "page": 32,
+   "estimand_id": "e41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "Workers present pre- and post-TTS",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Driver Income, for Workers present pre- and post-TTS",
+   "check": "fragments"
+  },
+  {
+   "quote": "we perform our DiD analysis restricting the sample to a panel of “stayer” workers... weekly orders and income rise by 10%, while bad ratings fall by 20%.",
+   "page": 32,
+   "estimand_id": "e42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "Workers present pre- and post-TTS",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In t1, t1 versus c1 on Bad Ratings, for Workers present pre- and post-TTS",
+   "check": "fragments"
+  },
+  {
+   "quote": "This figure presents an event study analysis of the introduction of the TTS tool",
+   "page": 45,
+   "estimand_id": "e43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In t1, t1 versus c1 on Total Orders, at month 1",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure is similar to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online",
+   "page": 46,
+   "estimand_id": "e44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In t1, t1 versus c1 on Hours Online, at month 1",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This figure is similar to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online",
+   "page": 46,
+   "estimand_id": "e45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In t1, t1 versus c1 on Driver Income, at month 1",
+   "check": "elsewhere"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Level 1, which is hearing loss of greater than 90 decibels, abbreviated as > 90 dB HL.",
+   "page": 6,
+   "label": "Profound HL",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Workers who have Level 1 hearing loss, meaning hearing loss greater than 90 decibels.",
+   "ordered_by": "hearing loss severity",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "those with non-profound hearing loss (Levels 2–4)",
+   "page": 29,
+   "label": "Non-profound HL",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Workers with Levels 2-4 hearing loss.",
+   "ordered_by": "hearing loss severity",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "testing whether the two interactions are different, where Profound DHH i and Non-profound DHHi are dummies for having profound hearing loss (HL) and non-profound HL",
+   "page": 50,
+   "label": "Profound HL vs Non-profound HL",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "The differential effect for workers with profound hearing loss relative to those with non-profound hearing loss.",
+   "ordered_by": "hearing loss severity",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "team workers almost entirely depend on system-assigned orders.",
+   "page": 7,
+   "label": "Team worker",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Workers operating under the team work model relying on system-assigned orders.",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Gig workers primarily rely on independently selecting orders from the order pool.",
+   "page": 7,
+   "label": "Gig worker",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Workers operating as gig contractors selecting their own orders.",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "though the difference by work model is not significant ( p = 0.29).",
+   "page": 26,
+   "label": "Gig worker vs Team worker",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "The differential effect for gig workers relative to team workers.",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "low unemployment regions, where the 2021 average unemployment rates were... 2.5%",
+   "page": 30,
+   "label": "Low unemployment region",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Regions with an average unemployment rate of 2.5% in 2021.",
+   "ordered_by": "local unemployment rate",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "high and low unemployment regions, where the 2021 average unemployment rates were 3.6% and 2.5%",
+   "page": 30,
+   "label": "High unemployment region",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "Regions with an average unemployment rate of 3.6% in 2021.",
+   "ordered_by": "local unemployment rate",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "we observe a significantly more beneficial effect in low unemployment rate regions.",
+   "page": 30,
+   "label": "Low unemployment region vs High unemployment region",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "The differential effect in low unemployment regions relative to high unemployment regions.",
+   "ordered_by": "local unemployment rate",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "restricting to workers with at least one week of data both before and after the tool",
+   "page": 55,
+   "label": "Workers present pre- and post-TTS",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "A panel of workers observed at least one week before and one week after the introduction of the tool.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "The x-axis shows event time in months relative to the intervention, with 0 denoting the first month in which the tool is in effect.",
+   "page": 47,
+   "label": "month 0",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "The first 4-week period in which the TTS tool is in effect.",
+   "check": "page"
+  },
+  {
+   "quote": "The x-axis shows event time in months relative to the intervention, with 0 denoting the first month in which the tool is in effect.",
+   "page": 47,
+   "label": "month 1",
+   "task_ids": [
+    "t1"
+   ],
+   "definition": "1 month (4-week period) after the introduction of the tool.",
+   "check": "page"
+  }
+ ]
+}

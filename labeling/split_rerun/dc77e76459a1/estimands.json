@@ -1,0 +1,1198 @@
+{
+ "tasks": [
+  {
+   "quote": "public GitHub repositories provide a direct, real-time measurement of labor activity of software and code developers for millions of software and code developers worldwide",
+   "page": 4,
+   "task_id": "T1",
+   "name": "GitHub Output",
+   "description": "Software and code developers' activity on GitHub, including releases, pushes, pulls, and issues, around the time of the ChatGPT ban in Italy.",
+   "sample": "GitHub users in Italy, Austria, and France.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we obtain the number of Google searches on the topic of “Virtual Private Networks”.",
+   "page": 6,
+   "task_id": "T2",
+   "name": "Google Search of VPN",
+   "description": "Country-level daily Google searches for Virtual Private Networks around the time of the ChatGPT ban.",
+   "sample": "25 countries in the European Union.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we download information on the number of users of Tor, an open-source software for enabling anonymous communication.",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Tor Usage",
+   "description": "Country-level daily usage of Tor standard relays and Tor bridge relays around the time of the ChatGPT ban.",
+   "sample": "25 countries in the European Union.",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Italian GitHub users after the ban",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "ChatGPT was blocked by the Italian data protection authority.",
+   "sample": "GitHub users in Italy after April 1st 2023.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GitHub users with access to ChatGPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT without the ban.",
+   "sample": "GitHub users in Italy before the ban, and in Austria and France.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "focus on the period after the release of ChatGPT-4 on 13 March 2023 until the end of the work week after the ban on 7 April 2023.",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "label": "Italy after the ChatGPT ban",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "The period in Italy when ChatGPT was banned.",
+   "sample": "Internet users in Italy.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The counterfactual for the treated unit (Italy) is estimated using an interactive fixed effects model.",
+   "page": 9,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "label": "Unbanned access to ChatGPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT (counterfactual without ban).",
+   "sample": "Internet users in Italy before the ban and in other EU countries.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we create an indicator variable that switches to one if the user has recorded at least one release event during the respective time period",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Release",
+   "unit": "indicator",
+   "direction": "up",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We also use the (log of) number of total GitHub events by a user, Events",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Events",
+   "unit": "log count",
+   "direction": "up",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "an aggregate Output measure based on Holub and Thies (2023), which is the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Output",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the sum of Push and Pull events, PushPull",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "PushPull",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "For those type of activities we would not expect an systematic impact of the ban of",
+   "page": 9,
+   "outcome_id": "O5",
+   "measure": "Gollum",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "placebo activity",
+   "measure_kind_proposed": null,
+   "model_quote": "For those type of activities we would not expect an systematic impact of the ban of ChatGPT.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The result in Table A.2 show that the implementation has basically a null effect on those activities.",
+   "page": 8,
+   "outcome_id": "O6",
+   "measure": "Member",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "placebo activity",
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "While ChatGPT can have effects on GitHub events that require some productive activities",
+   "page": 8,
+   "outcome_id": "O7",
+   "measure": "Public",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "recorded by GitHub",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "placebo activity",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "First, we obtain the number of Google searches on the topic of “Virtual Private Networks”.",
+   "page": 6,
+   "outcome_id": "O8",
+   "measure": "Google searches on VPN",
+   "unit": "proportion of searches",
+   "direction": "neutral",
+   "how_measured": "Google Trends data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "circumvention search",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "we collect the number of users of “standard” Tor relays",
+   "page": 6,
+   "outcome_id": "O9",
+   "measure": "Standard Tor relay users",
+   "unit": "log count",
+   "direction": "neutral",
+   "how_measured": "Tor Metrics",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "circumvention usage",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "and of Tor bridge relays. The latter are not listed publicly and, therefore, more difficult to identify for firewalls",
+   "page": 6,
+   "outcome_id": "O10",
+   "measure": "Tor bridge relay users",
+   "unit": "log count",
+   "direction": "neutral",
+   "how_measured": "Tor Metrics",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "circumvention usage",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 05/06/11.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created prior 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created after 2016, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers <= 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 7,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers > 15, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 8,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users with Affiliation, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 8,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users with Affiliation, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 8,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users with Affiliation, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 8,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 8,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users w/o Affiliation, at Post 03/04.04",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results are presented in Figure 1 showing a statistically significant drop in release likelihood in the two first business days after the ChatGPT ban was initiated.",
+   "page": 7,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, at event study",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.",
+   "page": 10,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at event study",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.",
+   "page": 10,
+   "estimand_id": "E41",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "workweek average",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at workweek average",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 10,
+   "estimand_id": "E42",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at event study",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 10,
+   "estimand_id": "E43",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at event study",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 10,
+   "estimand_id": "E44",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "workweek average",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at workweek average",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 10,
+   "estimand_id": "E45",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "workweek average",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at workweek average",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Columns 1–4 present estimates for the sample of users with organisational affiliation",
+   "page": 7,
+   "label": "Users with Affiliation",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "Users with an organizational affiliation in their GitHub profile.",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "while columns 5–8 are the estimates for users without affiliation.",
+   "page": 7,
+   "label": "Users w/o Affiliation",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "Users without an organizational affiliation in their GitHub profile.",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "users who created their profile prior to 2016",
+   "page": 8,
+   "label": "Profile created prior 2016",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "Users whose GitHub profile was created before 2016.",
+   "ordered_by": "experience",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "the former results suggests that older users are more impacted by the ban.",
+   "page": 8,
+   "label": "Profile created after 2016",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "Users whose GitHub profile was created in or after 2016.",
+   "ordered_by": "experience",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "users with 15 followers or less.",
+   "page": 8,
+   "label": "GitHub Followers <= 15",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "Users with 15 or fewer GitHub followers.",
+   "ordered_by": "followers",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "While the latter could be an indicator for less skilled users",
+   "page": 8,
+   "label": "GitHub Followers > 15",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "Users with more than 15 GitHub followers.",
+   "ordered_by": "followers",
+   "position": "high",
+   "check": "other_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "the post period as the first Monday and Tuesday (April 3rd and 4th 2023) after the implementation of the ban.",
+   "page": 6,
+   "label": "Post 03/04.04",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "First two business days after the ban was initiated.",
+   "check": "other_page"
+  },
+  {
+   "quote": "the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "label": "Post 05/06/11.04",
+   "task_ids": [
+    "Task 1"
+   ],
+   "definition": "Three subsequent business days after the initial two post-ban days.",
+   "model_quote": "the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "The horizontal axis label denotes the days before and after the ChatGPT ban was implemented.",
+   "page": 8,
+   "label": "event study",
+   "task_ids": [
+    "Task 1",
+    "Task 2",
+    "Task 3"
+   ],
+   "definition": "Daily periods relative to the ban implementation date.",
+   "check": "page"
+  },
+  {
+   "quote": "the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.",
+   "page": 10,
+   "label": "workweek average",
+   "task_ids": [
+    "Task 2",
+    "Task 3"
+   ],
+   "definition": "Average effect over the workweek after the ban.",
+   "check": "other_page"
+  }
+ ]
+}

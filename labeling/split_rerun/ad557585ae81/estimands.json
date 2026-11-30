@@ -1,0 +1,1951 @@
+{
+ "tasks": [
+  {
+   "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions. Without having to complete the task... predict how long it would take",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Prediction of completion times",
+   "description": "Participants read task descriptions and predicted completion times for themselves and for using external assistance, without actually completing the tasks.",
+   "sample": "401 US adults from Prolific",
+   "check": "fragments"
+  },
+  {
+   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "task_id": "T2",
+   "name": "Completion of cognitive tasks",
+   "description": "Participants completed a randomized mix of easy and difficult cognitive tasks either independently or with AI assistance.",
+   "sample": "836 US adults from Prolific",
+   "check": "page"
+  },
+  {
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality, we fit the following linear mixed-effect model: time ∼ condition ∗ type + difficulty",
+   "page": 3,
+   "task_id": "T3",
+   "name": "Comparison of predicted and actual times",
+   "description": "Pooled over task_1 and task_2 to compare participants' predicted completion times with actual completion times.",
+   "sample": "1237 US adults from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Predict independent completion",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Predict how long it would take to complete the task independently",
+   "sample": "Prediction sample participants",
+   "n": 401,
+   "n_quote": "401 in the prediction sample",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "or with assistance from another human participant.",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Predict human assistance",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Predict how long it would take to complete the task with assistance from another human participant",
+   "sample": "Subset of prediction sample",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "and with AI assistance",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Predict AI assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Predict how long it would take to complete the task with AI assistance",
+   "sample": "Subset of prediction sample",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "arm_id": "C3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Independent completion",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Complete tasks independently without assistance",
+   "sample": "Completion sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "AI assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Complete tasks with an embedded chat interface with GPT-4o",
+   "sample": "Completion sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+   "page": 6,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Prompts not copied",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Prompts to the AI that were not directly copied from the instructions",
+   "sample": "Completion sample participants in the AI condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Prompts copied",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Prompts directly copied and pasted from the instructions",
+   "sample": "Completion sample participants in the AI condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "arm_id": "C5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Predicted independent time",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Prediction of independent completion time",
+   "sample": "Prediction sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "predicted time for the AI condition",
+   "page": 3,
+   "arm_id": "C6",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Predicted AI time",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Prediction of AI-assisted completion time",
+   "sample": "Prediction sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+   "page": 3,
+   "arm_id": "T4",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Actual independent time",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Actual completion times in the independent completion condition",
+   "sample": "Completion sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+   "page": 3,
+   "arm_id": "T5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Actual AI time",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Actual completion time in the AI assistance condition",
+   "sample": "Completion sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "participants predicted how long tasks would take (independently or with assistance)",
+   "page": 1,
+   "outcome_id": "out_t1_time",
+   "measure": "Predicted completion time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Self-reported prediction of how long tasks would take",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants also stated whether they would choose to complete the task independently or with the external assistance",
+   "page": 2,
+   "outcome_id": "out_t1_pref",
+   "measure": "Assistance preference",
+   "unit": "choice share",
+   "direction": "neutral",
+   "how_measured": "Self-reported choice of assistance type",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We used a hidden timer to record the completion time for each task.",
+   "page": 2,
+   "outcome_id": "out_t2_time",
+   "measure": "Actual completion time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Hidden timer recording completion time",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants answered the 5-question version of the NASA-TLX, a measure of subjective effort",
+   "page": 2,
+   "outcome_id": "out_t2_effort",
+   "measure": "Subjective mental effort (NASA-TLX)",
+   "unit": "7-point scale",
+   "direction": "down",
+   "how_measured": "5-question version of the NASA-TLX scale answered after task completion",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "where time is the prediction or completion times in seconds",
+   "page": 3,
+   "outcome_id": "out_t3_time",
+   "measure": "Completion time (predicted or actual)",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Self-reported predictions or hidden timer measurements pooled together",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "people expect AI assistance to reduce task completion times by 68.5 seconds",
+   "page": 2,
+   "estimand_id": "est_t1_ai_time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time",
+   "check": "page"
+  },
+  {
+   "quote": "(8 of the 24 tasks). dependent completion to take significantly longer than completion with the help of another participant",
+   "page": 3,
+   "estimand_id": "est_t1_human_time",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "human_vs_no_ai",
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_human versus arm_t1_indep on Predicted completion time",
+   "model_quote": "estimated independent completion to take significantly longer than completion with the help of another participant",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "the difference is significantly greater for AI assistance than for another participant",
+   "page": 3,
+   "estimand_id": "est_t1_ai_human_time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_t1_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai_vs_human_aid",
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_human on Predicted completion time",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "people preferred AI assistance more than assistance from another participant",
+   "page": 3,
+   "estimand_id": "est_t1_ai_human_pref",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_t1_pref",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai_vs_human_aid",
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_human on Assistance preference",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "difference between the predicted independent versus assisted completion times for item 3",
+   "page": 4,
+   "estimand_id": "est_t1_nfc3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "low NFC item 3 vs high NFC item 3",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time, for low NFC item 3 vs high NFC item 3",
+   "check": "page"
+  },
+  {
+   "quote": "and item 4 (“I would rather do something that requires little thought",
+   "page": 4,
+   "estimand_id": "est_t1_nfc4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "low NFC item 4 vs high NFC item 4",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time, for low NFC item 4 vs high NFC item 4",
+   "check": "page"
+  },
+  {
+   "quote": "which contradicted with people's prediction that AI assistance should speed up the task by more than 2 minutes",
+   "page": 4,
+   "estimand_id": "est_t1_logic",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "Logic problem",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time, for Logic problem",
+   "check": "page"
+  },
+  {
+   "quote": "task completion with AI assistance was faster by 26.14 seconds... on difficult tasks",
+   "page": 3,
+   "estimand_id": "est_t2_ai_diff",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "Difficult",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for Difficult",
+   "check": "fragments"
+  },
+  {
+   "quote": "but no difference between independent completion time and AI-assisted completion time was found for easy tasks",
+   "page": 3,
+   "estimand_id": "est_t2_ai_easy",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "Easy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for Easy",
+   "check": "page"
+  },
+  {
+   "quote": "For the same question, AI-assisted completion times were significantly longer",
+   "page": 4,
+   "estimand_id": "est_t2_logic",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "Logic problem",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for Logic problem",
+   "check": "page"
+  },
+  {
+   "quote": "NASA-TLX average (higher means more effortful) lowered by 0.61 points",
+   "page": 4,
+   "estimand_id": "est_t2_effort",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX)",
+   "check": "page"
+  },
+  {
+   "quote": "Copying and pasting did not significantly reduce completion time",
+   "page": 4,
+   "estimand_id": "est_t2_copy_time",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_t2_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai_copy versus arm_t2_ai_nocopy on Actual completion time",
+   "check": "page"
+  },
+  {
+   "quote": "but it reduced NASA-TLX (average) by 0.14 points",
+   "page": 4,
+   "estimand_id": "est_t2_copy_effort",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai_copy versus arm_t2_ai_nocopy on Subjective mental effort (NASA-TLX)",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left)",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q3G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q3G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "where 1 is easy",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "per task in terms of time",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "per task in terms of time (left) and NASA-TLX (right)",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "measured by NASA-TLX",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "C denotes category, Q denotes question",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "and G denotes difficulty level",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "where 1 is easy.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q1G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "effort in the independent and AI conditions",
+   "page": 4,
+   "estimand_id": "est_t2_time_C4Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q1G2",
+   "model_quote": "between independent and AI conditions",
+   "check": "snapped"
+  },
+  {
+   "quote": "for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q2G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right)",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "ordered by effect size. The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "(C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q3G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q3G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "(left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks. AI assistance leads to offloading",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "(measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q3G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question,",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q2G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size. The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "(C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q1G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q3G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "actual completion time was almost one minute greater than the predicted time",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual)",
+   "check": "page"
+  },
+  {
+   "quote": "no significant difference between the actual and predicted completion times in the independent completion condition",
+   "page": 3,
+   "estimand_id": "est_t3_indep_actual_pred",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_t3_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_3, arm_t3_comp_indep versus arm_t3_pred_indep on Completion time (predicted or actual)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The speedup illusion holds across all four task categories and both difficulty levels.",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_easy",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "Easy",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for Easy",
+   "check": "page"
+  },
+  {
+   "quote": "holds across all four task categories and both difficulty levels.",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_diff",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "Difficult",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for Difficult",
+   "check": "page"
+  },
+  {
+   "quote": "The speedup illusion holds across all four task categories",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C1",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C1",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C1",
+   "check": "page"
+  },
+  {
+   "quote": "across all four task categories",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C2",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C2",
+   "check": "page"
+  },
+  {
+   "quote": "The speedup illusion holds across all four task categories and both difficulty",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C3",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C3",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C3",
+   "check": "page"
+  },
+  {
+   "quote": "holds across all four task categories and both",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C4",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C4",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C4",
+   "check": "page"
+  },
+  {
+   "quote": "participants underestimated their completion time for C2",
+   "page": 3,
+   "estimand_id": "est_t3_indep_actual_pred_C2",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_indep versus arm_t3_pred_indep on Completion time (predicted or actual), for C2",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "but overestimated for C4",
+   "page": 3,
+   "estimand_id": "est_t3_indep_actual_pred_C4",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_indep versus arm_t3_pred_indep on Completion time (predicted or actual), for C4",
+   "check": "page",
+   "contrast_type_model": "other"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "where 1 is easy",
+   "page": 3,
+   "label": "Easy",
+   "task_ids": [
+    "task_2",
+    "task_3"
+   ],
+   "definition": "easy tasks / G denotes difficulty level, where 1 is easy",
+   "ordered_by": "Difficulty",
+   "position": "low",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "AI assistance only made difficult tasks faster",
+   "page": 3,
+   "label": "Difficult",
+   "task_ids": [
+    "task_2",
+    "task_3"
+   ],
+   "definition": "difficult tasks",
+   "ordered_by": "Difficulty",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "C1 – Information Seeking",
+   "page": 2,
+   "label": "C1",
+   "task_ids": [
+    "task_3"
+   ],
+   "definition": "Information Seeking",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "C2 – Information Processing & Synthesis",
+   "page": 2,
+   "label": "C2",
+   "task_ids": [
+    "task_3"
+   ],
+   "definition": "Information Processing & Synthesis",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "C3 – Procedural Guidance & Execution",
+   "page": 2,
+   "label": "C3",
+   "task_ids": [
+    "task_3"
+   ],
+   "definition": "Procedural Guidance & Execution",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "C4 – Content Creation & Transformation",
+   "page": 2,
+   "label": "C4",
+   "task_ids": [
+    "task_3"
+   ],
+   "definition": "Content Creation & Transformation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "item 3 (“thinking is not my idea of fun”)",
+   "page": 4,
+   "label": "low NFC item 3 vs high NFC item 3",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "Item 3 of the Need for Cognition scale: thinking is not my idea of fun",
+   "ordered_by": "Need for Cognition",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”)",
+   "page": 4,
+   "label": "low NFC item 4 vs high NFC item 4",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "Item 4 of the Need for Cognition scale",
+   "ordered_by": "Need for Cognition",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "On the other hand, we found that post-response processing took 113.9 seconds longer than prompting... on the logic problem.",
+   "page": 4,
+   "label": "Logic problem",
+   "task_ids": [
+    "task_1",
+    "task_2"
+   ],
+   "definition": "the logic problem",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C1Q1G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C1Q1G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C1Q2G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C1Q2G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C1Q3G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C1Q3G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C2Q1G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C2Q1G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C2Q2G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C2Q2G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C2Q3G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C2Q3G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C3Q1G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C3Q1G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C3Q2G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C3Q2G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C3Q3G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C3Q3G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C4Q1G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C4Q1G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C4Q2G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C4Q2G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C4Q3G1",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 3,
+   "label": "C4Q3G2",
+   "task_ids": [
+    "task_2"
+   ],
+   "definition": "Individual task (C denotes category, Q denotes question, and G denotes difficulty level)",
+   "ordered_by": null,
+   "position": null,
+   "check": "elsewhere"
+  }
+ ],
+ "horizons": []
+}

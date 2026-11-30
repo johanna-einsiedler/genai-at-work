@@ -1,0 +1,810 @@
+{
+ "tasks": [
+  {
+   "quote": "We performed identical prospective randomized controlled trials to assess the extent to which having access to an LLM increases physicians’ performance on clinical reasoning in three distinct national contexts: Indonesia, Kenya, and the Netherlands.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Clinical reasoning in Indonesia",
+   "description": "Physicians in Indonesia completed clinical reasoning tasks on fictional patient vignettes.",
+   "sample": "81 physicians in Indonesia",
+   "check": "page"
+  },
+  {
+   "quote": "Participating doctors were presented with sequential information flows on patients’ conditions that mimic real-life clinical settings.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Clinical reasoning in Kenya",
+   "description": "Physicians in Kenya completed clinical reasoning tasks on fictional patient vignettes.",
+   "sample": "60 physicians in Kenya",
+   "check": "page"
+  },
+  {
+   "quote": "Chosen cases simulated primary care scenarios on prevalent medical conditions.",
+   "page": 3,
+   "task_id": "T3",
+   "name": "Clinical reasoning in the Netherlands",
+   "description": "Physicians in the Netherlands completed clinical reasoning tasks on fictional patient vignettes.",
+   "sample": "108 physicians in the Netherlands",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the control group did not have access to the LLM.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Indonesia)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Conducted the clinical reasoning process without support.",
+   "sample": "Physicians in Indonesia",
+   "n": 40,
+   "n_quote": "Physicians 81  40  41  60  30  30  108  58  50",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For the intervention group, the survey provided integrated access to ChatGPT-4o, with the LLM hard-coded to ensure the same model was used throughout the study.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT-4o (Indonesia)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT-4o to assist their clinical reasoning.",
+   "sample": "Physicians in Indonesia",
+   "n": 41,
+   "n_quote": "Physicians 81  40  41  60  30  30  108  58  50",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control (Kenya)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Conducted the clinical reasoning process without support.",
+   "sample": "Physicians in Kenya",
+   "n": 30,
+   "n_quote": "Physicians 81  40  41  60  30  30  108  58  50",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Prior to randomisation, all participants received an instruction sheet on writing high-quality prompting provided in eTable 2 in Supplement 3; they were encouraged to use the LLM if they could.",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "ChatGPT-4o (Kenya)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT-4o to assist their clinical reasoning.",
+   "sample": "Physicians in Kenya",
+   "n": 30,
+   "n_quote": "Physicians 81  40  41  60  30  30  108  58  50",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We first compared quality scores between participants who were randomly assigned to use the LLM and those who were not.",
+   "page": 9,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Control (Netherlands)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Conducted the clinical reasoning process without support.",
+   "sample": "Physicians in the Netherlands",
+   "n": 58,
+   "n_quote": "Physicians 81  40  41  60  30  30  108  58  50",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).",
+   "page": 9,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "ChatGPT-4o (Netherlands)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT-4o to assist their clinical reasoning.",
+   "sample": "Physicians in the Netherlands",
+   "n": 50,
+   "n_quote": "Physicians 81  40  41  60  30  30  108  58  50",
+   "n_page": 19,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We combined the scores for the four diagnostic steps (vignette steps 1, 3, 5, and 7) to measure the average quality of diagnostic reasoning.",
+   "page": 7,
+   "outcome_id": "O1",
+   "measure": "Quality of diagnostic reasoning",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Combined scores for the four diagnostic steps.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The combined scores for the three information gathering steps (vignette steps 2, 4, and 6) measure the average quality of information gathering.",
+   "page": 7,
+   "outcome_id": "O2",
+   "measure": "Quality of information gathering",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Combined scores for the three information gathering steps.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We also find LLM access affected physicians’ scores in management steps",
+   "page": 10,
+   "outcome_id": "O3",
+   "measure": "Quality of management reasoning",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Combined scores for patient management steps.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "First, we measure the Quality Per Answer as the average rubric weight of present answers.",
+   "page": 8,
+   "outcome_id": "O4",
+   "measure": "Quality Per Answer",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Average rubric weight of present answers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Second, we measure the Number of Answers as the sum of present answers.",
+   "page": 8,
+   "outcome_id": "O5",
+   "measure": "Number of Answers",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "Sum of present answers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Third, we measure the Less Obvious Answers as answers that are assessed as present for a small proportion (<25%) of the control group only.",
+   "page": 8,
+   "outcome_id": "O6",
+   "measure": "Less Obvious Answers",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "Sum of less obvious answers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "diagnostic steps in Indonesia ( b=7.9%, CI: 4.0% to 11.8%, p<.001)",
+   "page": 10,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of diagnostic reasoning.",
+   "check": "page"
+  },
+  {
+   "quote": "Physicians with LLM access also perform better in investigative steps, in Indonesia",
+   "page": 10,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of information gathering.",
+   "check": "page"
+  },
+  {
+   "quote": "We also find LLM access affected physicians’ scores in management steps",
+   "page": 10,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of management reasoning.",
+   "check": "page"
+  },
+  {
+   "quote": "diagnostic steps in Indonesia ( b=7.9%, CI: 4.0% to 11.8%, p<.001) and Kenya",
+   "page": 10,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of diagnostic reasoning.",
+   "check": "page"
+  },
+  {
+   "quote": "Physicians with LLM access also perform better in investigative steps, in Indonesia ( b=10.7%, CI:  4.2% to 17.1%, p=.004), Kenya",
+   "page": 10,
+   "estimand_id": "E5",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of information gathering.",
+   "check": "page"
+  },
+  {
+   "quote": "We also find LLM access affected physicians’ scores in management steps",
+   "page": 10,
+   "estimand_id": "E6",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of management reasoning.",
+   "check": "page"
+  },
+  {
+   "quote": "but not the Netherlands ( b=1.4%, CI : -1.6% to 4.4%, p=1.00).",
+   "page": 10,
+   "estimand_id": "E7",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in the Netherlands, ChatGPT-4o (Netherlands) versus Control (Netherlands) on Quality of diagnostic reasoning.",
+   "check": "page"
+  },
+  {
+   "quote": "and the Netherlands ( b=11.9%, CI:  7.7% to 16.1%, p<.001).",
+   "page": 10,
+   "estimand_id": "E8",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in the Netherlands, ChatGPT-4o (Netherlands) versus Control (Netherlands) on Quality of information gathering.",
+   "check": "page"
+  },
+  {
+   "quote": "We also find LLM access affected physicians’ scores in management steps",
+   "page": 10,
+   "estimand_id": "E9",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Clinical reasoning in the Netherlands, ChatGPT-4o (Netherlands) versus Control (Netherlands) on Quality of management reasoning.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "standard vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of diagnostic reasoning, for standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps",
+   "page": 10,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "cognitively demanding vignette vs standard vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of diagnostic reasoning, for cognitively demanding vignette vs standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "standard vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of information gathering, for standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps",
+   "page": 10,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "cognitively demanding vignette vs standard vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of information gathering, for cognitively demanding vignette vs standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "standard vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of management reasoning, for standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps",
+   "page": 10,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "cognitively demanding vignette vs standard vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality of management reasoning, for cognitively demanding vignette vs standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "standard vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of diagnostic reasoning, for standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes",
+   "page": 10,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "cognitively demanding vignette vs standard vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of diagnostic reasoning, for cognitively demanding vignette vs standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "standard vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of information gathering, for standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps",
+   "page": 10,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "cognitively demanding vignette vs standard vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of information gathering, for cognitively demanding vignette vs standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 demonstrates that physicians on average achieved lower quality-of-care scores for the more cognitively demanding vignette across all steps of the clinical reasoning process in Indonesia and Kenya",
+   "page": 10,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "standard vignettes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of management reasoning, for standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps",
+   "page": 10,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "cognitively demanding vignette vs standard vignettes",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality of management reasoning, for cognitively demanding vignette vs standard vignettes.",
+   "check": "page"
+  },
+  {
+   "quote": "Having access to an LLM did not increase the probability of giving more high-quality answers in Indonesia, Kenya, or the Netherlands.",
+   "page": 11,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Quality Per Answer.",
+   "check": "page"
+  },
+  {
+   "quote": "In all countries, participants with LLM access had more rubric items assessed as present by reviewers than those that did not.",
+   "page": 11,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Number of Answers.",
+   "check": "page"
+  },
+  {
+   "quote": "LLM access also increased the probability of giving a less obvious answer.",
+   "page": 11,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in Indonesia, ChatGPT-4o (Indonesia) versus Control (Indonesia) on Less Obvious Answers.",
+   "check": "page"
+  },
+  {
+   "quote": "Having access to an LLM did not increase the probability of giving more high-quality answers in Indonesia, Kenya, or the Netherlands.",
+   "page": 11,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Quality Per Answer.",
+   "check": "page"
+  },
+  {
+   "quote": "In all countries, participants with LLM access had more rubric items assessed as present by reviewers than those that did not.",
+   "page": 11,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Number of Answers.",
+   "check": "page"
+  },
+  {
+   "quote": "LLM access also increased the probability of giving a less obvious answer.",
+   "page": 11,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in Kenya, ChatGPT-4o (Kenya) versus Control (Kenya) on Less Obvious Answers.",
+   "check": "page"
+  },
+  {
+   "quote": "Having access to an LLM did not increase the probability of giving more high-quality answers in Indonesia, Kenya, or the Netherlands.",
+   "page": 11,
+   "estimand_id": "E28",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in the Netherlands, ChatGPT-4o (Netherlands) versus Control (Netherlands) on Quality Per Answer.",
+   "check": "page"
+  },
+  {
+   "quote": "In all countries, participants with LLM access had more rubric items assessed as present by reviewers than those that did not.",
+   "page": 11,
+   "estimand_id": "E29",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in the Netherlands, ChatGPT-4o (Netherlands) versus Control (Netherlands) on Number of Answers.",
+   "check": "page"
+  },
+  {
+   "quote": "LLM access also increased the probability of giving a less obvious answer.",
+   "page": 11,
+   "estimand_id": "E30",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical reasoning in the Netherlands, ChatGPT-4o (Netherlands) versus Control (Netherlands) on Less Obvious Answers.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Four vignettes had a comparable difficulty level: representing conditions common in all countries with strong evidence-based guidelines, referred to as standard vignettes.",
+   "page": 5,
+   "label": "standard vignettes",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Four vignettes representing conditions common in all countries with strong evidence-based guidelines",
+   "ordered_by": "cognitive demand",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "A fifth vignette, field tested in the Netherlands and administered in Kenya and Indonesia, was designed to be more cognitively demanding",
+   "page": 5,
+   "label": "cognitively demanding vignette vs standard vignettes",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "A fifth vignette designed to be more cognitively demanding",
+   "ordered_by": "cognitive demand",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

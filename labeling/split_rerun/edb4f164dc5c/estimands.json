@@ -1,0 +1,656 @@
+{
+ "tasks": [
+  {
+   "quote": "The interface also structured data into chat/SMS communications, task lists, and patient goals to reduce time searching in narrative encounter notes.",
+   "page": 9,
+   "task_id": "T1",
+   "name": "Patient intake administration",
+   "description": "Care team staff performing intake administrative tasks, including finding relevant social services and automating prior authorization.",
+   "sample": "Care team staff",
+   "check": "page"
+  },
+  {
+   "quote": "The model we deployed includes teams of community health workers, social workers, care coordinators, and pharmacists who engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Medicaid early intervention program",
+   "description": "Rising-risk Medicaid patients receiving community-based early interventions from a multidisciplinary team supported by machine learning and generative AI tools.",
+   "sample": "Rising-risk Medicaid patients",
+   "check": "page"
+  },
+  {
+   "quote": "We prospectively monitored three sets of metrics: (1) patient engagement and goal completion, (2) health care quality as measured by HEDIS metrics, and (3) acute care utilization.",
+   "page": 12,
+   "task_id": "T3",
+   "name": "Quality metric monitoring",
+   "description": "Monitoring of preselected health care quality metrics in the targeted Medicaid population over time.",
+   "sample": "Targeted geography Medicaid population",
+   "check": "page"
+  },
+  {
+   "quote": "Of 15,768 patients outreached (29.3% due to acute care utilization, 20.3% due to gaps in care, and 50.5% due to being identified as rising risk by our machine learning models)",
+   "page": 12,
+   "task_id": "T4",
+   "name": "Patient outreach and engagement",
+   "description": "Contacting and engaging eligible Medicaid patients for the early intervention program.",
+   "sample": "Targeted Medicaid patients",
+   "check": "page"
+  },
+  {
+   "quote": "We performed a cost–benefit analysis given these first-year results (see supporting information in the Appendix).",
+   "page": 14,
+   "task_id": "T5",
+   "name": "Cost-benefit analysis",
+   "description": "Cost-benefit analysis of the early intervention program based on first-year results.",
+   "sample": "Early intervention program implementation",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes",
+   "page": 9,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Standard administrative processes",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Intake without the new technologies.",
+   "sample": "Care team staff",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We enhanced the platform using data reconciliation algorithms (e.g., identifying the most recent phone number across systems), and creating generative AI tools identifying relevant social services",
+   "page": 9,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Platform with generative AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Platform enhanced with data reconciliation algorithms and generative AI tools for identifying social services and automating prior authorizations.",
+   "sample": "Care team staff",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Matched control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Patients targeted for outreach who did not receive intervention, propensity score-matched.",
+   "sample": "Rising-risk Medicaid patients",
+   "n": 21631,
+   "n_quote": "Relative Reduction (%) in All-Cause and Ambulatory Care–Sensitive ED and Hospital Visit Rates Among Patients who Received the Intervention (n=1,652) Relative to a Matched Comparison Group (n=21,631)",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "received an intervention from the team, which spanned services such as a gap closure facilitation, medication assistance, behavioral therapy, and accompaniment to appointments.",
+   "page": 13,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Intervention group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Received an intervention from the team, which spanned services such as gap closure facilitation, medication assistance, behavioral therapy, and accompaniment to appointments, supported by AI tools.",
+   "sample": "Rising-risk Medicaid patients",
+   "n": 1652,
+   "n_quote": "Relative Reduction (%) in All-Cause and Ambulatory Care–Sensitive ED and Hospital Visit Rates Among Patients who Received the Intervention (n=1,652) Relative to a Matched Comparison Group (n=21,631)",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+   "page": 13,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Prior 3 years",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Quality metrics trajectory over the prior 3 years before intervention implementation.",
+   "sample": "Targeted geography Medicaid population",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Over the course of the first year of implementation (January 1, 2023, through December 31, 2023), n=64,278 unique Medicaid patients appeared at least once on monthly health plan eligibility files",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "First year of implementation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Implementation of the community-based early intervention program, supported by AI tools, over the first year.",
+   "sample": "Targeted geography Medicaid population",
+   "n": 64278,
+   "n_quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278",
+   "n_page": 13,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "arm_id": "C4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Health plan-led outreach efforts",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Typical health plan-led outreach efforts.",
+   "sample": "External norm",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "some in primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "arm_id": "C5",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Primary care-embedded efforts",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Typical primary care-embedded outreach efforts.",
+   "sample": "External norm",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We utilized ADT feeds to notify team members within 15 minutes of a patient arriving in the ED or hospital, aiding in-person engagement of patients in crisis",
+   "page": 9,
+   "arm_id": "T4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Waymark early intervention outreach",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Patient outreach and engagement by the multidisciplinary intervention team using predictive machine learning models for prioritization.",
+   "sample": "Targeted Medicaid patients",
+   "n": 15768,
+   "n_quote": "Of 15,768 patients outreached (29.3% due to acute care utilization...)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "estimated from a prior randomized trial (n=302 patients) of community health worker and social worker interventions focused on hospital rather than primary care integration.",
+   "page": 14,
+   "arm_id": "C6",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Prior randomized trial",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Community health worker and social worker interventions focused on hospital integration in a prior randomized trial.",
+   "sample": "External norm",
+   "n": 302,
+   "n_quote": "estimated from a prior randomized trial (n=302 patients)",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We accounted for inflation using the consumer price index, and incorporated utilization-based costs from all major categories including medical (emergency, inpatient, and outpatient) and pharmaceutical costs.",
+   "page": 14,
+   "arm_id": "T5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Waymark early intervention program",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Early intervention program implementation in the first year.",
+   "sample": "Early intervention program implementation",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.",
+   "page": 9,
+   "outcome_id": "O_time",
+   "measure": "Intake administrative time per patient",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Keystroke analysis",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Compared with a matched control group, the intervened population achieved a 22.9% reduction in all-cause ED and hospital events.",
+   "page": 2,
+   "outcome_id": "O_all_cause",
+   "measure": "All-cause acute events",
+   "unit": "events per 1,000 patient-months",
+   "direction": "down",
+   "how_measured": "Health plan claims and utilization data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "health utilization",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "ambulatory care–sensitive hospitalizations were defined by Prevention Quality Indicators by the Agency for Healthcare Research and Quality.",
+   "page": 14,
+   "outcome_id": "O_hosp",
+   "measure": "Ambulatory care–sensitive hospitalizations",
+   "unit": "events per 1,000 patient-months",
+   "direction": "down",
+   "how_measured": "Defined by Prevention Quality Indicators by the Agency for Healthcare Research and Quality",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "health utilization",
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006) to 61.0 from 76.6 per 1,000 patient-months, relative to the control group",
+   "page": 14,
+   "outcome_id": "O_ed",
+   "measure": "Ambulatory care–sensitive ED visits",
+   "unit": "events per 1,000 patient-months",
+   "direction": "down",
+   "how_measured": "Defined by a patched New York University algorithm",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "health utilization",
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Similar results were associated with all acute events (22.9% reduction); hospitalizations (39.4% reduction); and emergency visits (19.1% reduction).",
+   "page": 15,
+   "outcome_id": "O_hosp_all",
+   "measure": "All-cause hospitalizations",
+   "unit": "relative reduction (%)",
+   "direction": "down",
+   "how_measured": "Health plan claims data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "health utilization",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Similar results were associated with all acute events (22.9% reduction); hospitalizations (39.4% reduction); and emergency visits (19.1% reduction).",
+   "page": 15,
+   "outcome_id": "O_ed_all",
+   "measure": "All-cause emergency visits",
+   "unit": "relative reduction (%)",
+   "direction": "down",
+   "how_measured": "Health plan claims data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "health utilization",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "This figure compares the control group, which consisted of propensity score–matched patients targeted for outreach who did not receive intervention (n=21,631) and the intervention group (n=1,652) across six key metrics",
+   "page": 15,
+   "outcome_id": "O_acs_events",
+   "measure": "Ambulatory care–sensitive acute events",
+   "unit": "relative reduction (%)",
+   "direction": "down",
+   "how_measured": "Health plan claims data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "health utilization",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The group simultaneously improved quality metrics by an average of 11.8 absolute percentage points.",
+   "page": 2,
+   "outcome_id": "O_qual",
+   "measure": "Change in preselected quality metrics",
+   "unit": "percentage points",
+   "direction": "up",
+   "how_measured": "HEDIS metrics monitoring",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "6,494 (41.2%) were reached by either in-person and/or telephonic/SMS outreach.",
+   "page": 12,
+   "outcome_id": "O_reach",
+   "measure": "Reach rate",
+   "unit": "percentage of outreached patients",
+   "direction": "up",
+   "how_measured": "Program data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "engagement rate",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "1,652 (25.4%) received an intervention from the team, which spanned services such as a gap closure facilitation",
+   "page": 13,
+   "outcome_id": "O_interv",
+   "measure": "Intervention rate",
+   "unit": "percentage of reached patients",
+   "direction": "up",
+   "how_measured": "Program data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "engagement rate",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "capturing right-skewed cost distributions as shown in the Appendix, and resulting in an overall benefit to cost ratio of $3.73 benefit per $1 spent",
+   "page": 14,
+   "outcome_id": "O_roi",
+   "measure": "Benefit to cost ratio",
+   "unit": "dollars benefit per $1 spent",
+   "direction": "up",
+   "how_measured": "Cost-benefit analysis",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "return on investment",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.",
+   "page": 9,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Patient intake administration, Platform with generative AI versus Standard administrative processes on Intake administrative time per patient.",
+   "check": "page"
+  },
+  {
+   "quote": "Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction",
+   "page": 14,
+   "estimand_id": "E2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_all_cause",
+   "subgroup": "full sample",
+   "horizon": "6-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Medicaid early intervention program, Intervention group versus Matched control group on All-cause acute events, at 6-month follow-up.",
+   "check": "page"
+  },
+  {
+   "quote": "a 48.3% reduction in ambulatory care–sensitive hospitalizations",
+   "page": 14,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_hosp",
+   "subgroup": "full sample",
+   "horizon": "6-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Medicaid early intervention program, Intervention group versus Matched control group on Ambulatory care–sensitive hospitalizations, at 6-month follow-up.",
+   "check": "page"
+  },
+  {
+   "quote": "and 20.4% in ambulatory care–sensitive ED visits",
+   "page": 14,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ed",
+   "subgroup": "full sample",
+   "horizon": "6-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Medicaid early intervention program, Intervention group versus Matched control group on Ambulatory care–sensitive ED visits, at 6-month follow-up.",
+   "check": "page"
+  },
+  {
+   "quote": "hospitalizations (39.4% reduction); and emergency visits (19.1% reduction).",
+   "page": 15,
+   "estimand_id": "E5",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_hosp_all",
+   "subgroup": "full sample",
+   "horizon": "6-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Medicaid early intervention program, Intervention group versus Matched control group on All-cause hospitalizations, at 6-month follow-up.",
+   "check": "page"
+  },
+  {
+   "quote": "and emergency visits (19.1% reduction).",
+   "page": 15,
+   "estimand_id": "E6",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ed_all",
+   "subgroup": "full sample",
+   "horizon": "6-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Medicaid early intervention program, Intervention group versus Matched control group on All-cause emergency visits, at 6-month follow-up.",
+   "check": "page"
+  },
+  {
+   "quote": "Ambulatory care–sensitive acute events",
+   "page": 15,
+   "estimand_id": "E7",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_acs_events",
+   "subgroup": "full sample",
+   "horizon": "6-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Medicaid early intervention program, Intervention group versus Matched control group on Ambulatory care–sensitive acute events, at 6-month follow-up.",
+   "check": "page"
+  },
+  {
+   "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Quality metric monitoring, First year of implementation versus Prior 3 years on Change in preselected quality metrics.",
+   "check": "page"
+  },
+  {
+   "quote": "typically found in health plan–led outreach efforts (15.0% reach",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_reach",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Patient outreach and engagement, Waymark early intervention outreach versus Health plan-led outreach efforts on Reach rate.",
+   "check": "page"
+  },
+  {
+   "quote": "8.0% intervention)",
+   "page": 13,
+   "estimand_id": "E10",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_interv",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Patient outreach and engagement, Waymark early intervention outreach versus Health plan-led outreach efforts on Intervention rate.",
+   "check": "page"
+  },
+  {
+   "quote": "some in primary care–embedded efforts (64.9% reach",
+   "page": 13,
+   "estimand_id": "E11",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_reach",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Patient outreach and engagement, Waymark early intervention outreach versus Primary care-embedded efforts on Reach rate.",
+   "check": "page"
+  },
+  {
+   "quote": "40.0% intervention)",
+   "page": 13,
+   "estimand_id": "E12",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_interv",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Patient outreach and engagement, Waymark early intervention outreach versus Primary care-embedded efforts on Intervention rate.",
+   "check": "page"
+  },
+  {
+   "quote": "resulting in an overall benefit to cost ratio of $3.73 benefit per $1 spent",
+   "page": 14,
+   "estimand_id": "E13",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_roi",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Cost-benefit analysis, Waymark early intervention program versus Prior randomized trial on Benefit to cost ratio.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": [
+  {
+   "quote": "Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction",
+   "page": 14,
+   "label": "6-month follow-up",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "6-month follow-up period from the time of intervention for each patient",
+   "check": "page"
+  }
+ ]
+}
