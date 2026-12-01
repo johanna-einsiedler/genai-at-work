@@ -619,3 +619,15 @@ main > section[id] { scroll-margin-top: 14px; }
 .trace-hint .by-touch { display: none; }
 @media (hover: none), (pointer: coarse) { .trace-hint .by-mouse { display: none; } .trace-hint .by-touch { display: inline; } }
 
+
+/* ── the Exploratory tab (1 Dec 2026): a question box, the examples, and the fold that says how a figure was computed ── */
+.ask { margin: 4px 0 12px; }
+.askrow { display: flex; gap: 10px; margin-top: 6px; }
+.askrow input { flex: 1; min-width: 0; font: 16px var(--sans); padding: 11px 14px; border: 1px solid var(--stroke); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.askrow input:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 1px; }
+.askrow input:disabled { background: var(--surface-2); color: var(--muted); border-color: var(--line); }
+.askrow button { padding: 0 22px; }
+.askrow button:disabled { opacity: .45; cursor: default; }
+#ex-examples { border-top: 0; padding-top: 0; margin-bottom: 14px; }
+#ex-how .how-body ul { margin: 6px 0 10px 18px; padding: 0; font-size: 14px; }
+#ex-how pre.req { font: 12px/1.45 var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; max-width: 100%; }
