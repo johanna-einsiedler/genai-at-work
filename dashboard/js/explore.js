@@ -6,9 +6,10 @@ import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale, tidyAbout } from "./charts/shared.js";
 import { fieldsOf, valuesOf, validate, inWords } from "./explore/spec.js";
-import { runRequest } from "./calc/explore.js";
+import { runRequest, ROWS, MEASURES } from "./calc/explore.js";
 import { drawExplore } from "./charts/explore.js";
 import { traceHint, tapNearest } from "./trace.js";
+import { apiBase, plan } from "./explore/api.js";
 
 const $ = (s) => document.querySelector(s);
 
@@ -35,7 +36,7 @@ async function main() {
   const taskLabel = (k) => labelOf(tables.entries, "task_label", k);
   const tips = createTips({ release, panel: "#ex-panel" });
   const fig = $("#ex-figure"), how = $("#ex-how"), msg = $("#ex-msg");
-  const say = (text) => { msg.hidden = !text; msg.textContent = text || ""; };
+  const say = (text, kind = "err") => { msg.hidden = !text; msg.className = kind; msg.textContent = text || ""; };
 
   // a request, checked, computed and drawn; returns what the figure registered (its paragraph and numbers), or null
   function show(question, request) {
@@ -62,10 +63,40 @@ async function main() {
     fig.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }));
   // the question box: connected once a proxy is configured (data/config.json explore_api); until then the examples
-  const api = ctx.cfg.explore_api || null;
-  $("#ask-note").textContent = api ? "Questions are stored to improve this tool; do not enter personal details." : "The question box is not connected in this build. Choose one of the questions below; each is computed live from the data.";
+  const api = apiBase(ctx.cfg);
+  $("#ask-note").textContent = api ? "A language model turns your question into a request; the page computes the figure. Questions are stored to improve this tool: do not enter personal details."
+    : "The question box is not connected in this build. Choose one of the questions below; each is computed live from the data.";
   $("#q").disabled = !api; $("#ask-go").disabled = !api;
-  $("#ask").addEventListener("submit", (e) => { e.preventDefault(); });
+  // a typed question: the planner returns a request or says what the data lack; a request the page cannot compute goes back
+  // once with the reasons
+  let busy = false;
+  async function ask(question) {
+    question = question.replace(/\s+/g, " ").trim();
+    if (!api || busy || question.length < 3) return null;
+    busy = true; $("#ask-go").disabled = true; exBox.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
+    say("Reading the question…", "note");
+    let out = null;
+    try {
+      let ans = await plan(api, question);
+      if (ans.answerable) {
+        const v = validate(ans.request, F, values);
+        if (!v.ok) ans = await plan(api, question, { previous: ans.request, errors: v.errors });
+      }
+      if (!ans.answerable) {
+        fig.hidden = how.hidden = true;
+        msg.hidden = false; msg.className = "note";
+        msg.innerHTML = esc(ans.cannot || "The data cannot answer this question.") + ((ans.try_instead || []).length ? " Try instead: " + ans.try_instead.map((t) => `<button type="button" class="seg try">${esc(t)}</button>`).join(" ") : "");
+        msg.querySelectorAll("button.try").forEach((b) => b.addEventListener("click", () => { $("#q").value = b.textContent; ask(b.textContent); }));
+        out = { answerable: false, cannot: ans.cannot };
+      } else {
+        out = show(question, ans.request);
+        if (out) fig.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } catch (e) { say(`The question could not be read: ${e.message}.`); }
+    busy = false; $("#ask-go").disabled = false;
+    return out;
+  }
+  $("#ask").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
 
   // the pinned passage: beside the figure on a wide screen, under it on a narrow one (as on the analysis page)
   const side = $("#ex-panel"), narrow = () => window.matchMedia("(max-width: 900px)").matches;
@@ -77,7 +108,10 @@ async function main() {
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” with D3 and the Metalens dev kit.`;
   traceHint($("#ex-figure")); tapNearest($("main"));
   window.__model = model;
-  window.__explore = { F, values, show, examples: EXAMPLES };     // for the headless checks (snapshot.py) and the console
+  // what a request may name, as plain data: scripts/dashboard/explore_prompt.py reads it to build the planner's prompt
+  const dictionary = () => ({ release: ctx.cfg.release, n_studies: model.papers.length, rows: Object.keys(ROWS), measures: MEASURES, examples: EXAMPLES,
+    fields: Object.fromEntries(Object.entries(F).map(([k, f]) => [k, { label: f.label, level: f.level, values: values[k] }])) });
+  window.__explore = { F, values, show, ask, examples: EXAMPLES, dictionary };     // for the headless checks (snapshot.py), the prompt build and the console
 }
 
 main().catch((e) => { console.error(e); $("#status").innerHTML = `<span class="err">Could not load the release: ${esc(e.message)}.</span>`; });
