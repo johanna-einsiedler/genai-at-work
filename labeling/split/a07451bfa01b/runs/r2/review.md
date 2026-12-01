@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI adoption in human creative tasks: Experimental evidence (a07451bfa01b)
 
-Four passes run 2026-11-17 11:33 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 45,188 input and 12,956 output tokens, about $0.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:34 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 48,935 input and 13,044 output tokens, about $0.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,118 +8,140 @@ Four passes run 2026-11-17 11:33 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Creative Picture Generation Task | Participants completed two main creative tasks (the second and third tasks in the sequence). In each, they generated an idea for a creative picture and described it in fewer than 100 Chinese characters within 12 minutes based on a specific theme. The output was later rated by 30 independent external evaluators. (Note: participants also completed a Divergent Association Task as a pre- and post-test of creative potential, but it was unaided and is thus not a task for outcomes). | 302 university students | p. 2 ✓ “In each task, participants were asked to generate and describe their ideas in fewer than 100 Chinese characters within 12 minutes, based on a speciﬁc theme for creative picture generation.” |
+| T1 | Creative picture idea generation tasks | Participants generated an idea and a short description for a creative picture based on a given theme. Submissions were evaluated for creativity by independent raters. Participants also completed post-task questionnaires on willingness-to-pay for ChatGPT access, subjective experiences, and self-perceived skills. | University students | p. 2 ✓ “In each task, participants were asked to generate and describe their ideas in fewer than 100 Chinese characters within 12 minutes, based on a specific theme for creative picture generation.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control (HI) | Participants worked individually without access to ChatGPT or any other generative AI system. | University students | 63 | p. 4 ✓ “participants in the HI treatment (N = 63) continued to work individually” | p. 4 ✓ “participants in the HI treatment (N = 63) continued to work individually, while participants in the HAT treatment (N = 61) were able to interact with ChatGPT 3.5” |
-| C2 | T1 | yes | no_ai_concurrent | Human-Human Team (HHT) | Participants collaborated in anonymous pairs via text chat to agree on and submit a single shared idea, without access to ChatGPT. | University students | 122 | p. 4 ✓ “participants in the HHT treatment (N = 122) collaborated in anonymous pairs” | p. 2 ✓ “The remaining participants were assigned to the human-human team (HHT) treatment and randomly matched into anonymous pairs to work together in the second and third tasks.” |
-| C3 | T1 | yes | ai_alone | ChatGPT Standalone | The task instructions were directly inputted as prompts to ChatGPT 3.5 to independently generate the ideas without human intervention. | ChatGPT 3.5 via Poe.com |  |  | p. 12 ✓ “we evaluated ChatGPT’s standalone creative performance. ... For each theme, we generated ten ideas and included them in the evaluation process” |
-| T1 | T1 |  |  | Human-AI Team (HAT) | Participants worked individually with access to ChatGPT 3.5 via Poe.com to interact and develop their ideas. | University students | 61 | p. 4 ✓ “participants in the HAT treatment (N = 61) were able to interact with ChatGPT 3.5” | p. 4 ✓ “participants in the HAT treatment (N = 61) were able to interact with ChatGPT 3.5 when conducting the task.” |
-| T2 | T1 |  |  | Training | Participants worked individually with access to ChatGPT 3.5, but first attended three prior training sessions providing specific guidance and practice on prompting. | University students | 56 | p. 3 ✓ “added a Training treatment by recruiting an additional 56 participants.” | p. 3 ✓ “In the second wave of the experiment, we added a Training treatment by recruiting an additional 56 participants. They attended three training sessions” |
+| C | T1 | yes | no_ai_concurrent | Control (HI) | Completed the tasks individually without access to ChatGPT or other generative AI technologies. | University students | 63 | p. 4 ✓ “participants in the HI treatment (N = 63) continued to work individually” | p. 2 ✓ “A quarter of the participants were randomly assigned to the Control (or human individual, HI) treatment and continued to complete the second and third tasks individually.” |
+| T1 | T1 |  |  | Human-AI Team (HAT) | Completed the second and third tasks individually, with access to ChatGPT 3.5. | University students | 61 | p. 4 ✓ “participants in the HAT treatment (N = 61) were able to interact with ChatGPT 3.5 when conducting the task.” | p. 2 ✓ “Another quarter of participants were assigned to the human-AI team (HAT) treatment and completed the second and third tasks individually, with access to ChatGPT 3.5.” |
+| C2 | T1 | yes | no_ai_concurrent | Human-Human Team (HHT) | Randomly matched into anonymous pairs to work together in the second and third tasks. | University students | 122 | p. 4 ✓ “participants in the HHT treatment (N = 122) collaborated in anonymous pairs” | p. 2 ✓ “The remaining participants were assigned to the human-human team (HHT) treatment and randomly matched into anonymous pairs to work together in the second and third tasks.” |
+| T2 | T1 |  |  | Training | Attended three training sessions with ChatGPT 3.5 prior to the main experimental session, then completed tasks with access to ChatGPT 3.5. | University students | 56 | p. 3 ✓ “we recruited an additional 56 participants. They attended three training sessions in the week prior to the main experimental session.” | p. 3 ✓ “They attended three training sessions in the week prior to the main experimental session... following revised instructions that built on those from the original HAT treatment.” |
+| C3 | T1 | yes | ai_alone | Pure ChatGPT Outputs | Ten ideas directly generated by ChatGPT 3.5 using the experimental task instructions as prompts, without human involvement. | ChatGPT 3.5 |  |  | p. 2 ✓ “The submitted ideas, together with ten ideas directly generated by ChatGPT 3.5, served as prompts for a drawing AI (DALL-E 3) to generate pictures.” |
+| C4 | T1 | yes | no_ai_prior | Task 1 (pre-treatment) | Completed the first task individually, without access to ChatGPT or other generative AI technologies. | University students in HAT and Training groups |  |  | p. 2 ✓ “Next, they completed the first task individually, without access to ChatGPT or other generative AI technologies.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Image-text grades | 1-10 scale | up | performance | rating | productivity_quality | output | Average rating by 30 independent external evaluators based on the participant's submitted text alongside the image generated by DALL-E 3 from that text. | p. 6 ✓ “We report results based on both image-text and text-only grades, with the former serving as our primary outcome measure.” |
-| O2 | Text-only grades | 1-10 scale | up | performance | rating | productivity_quality | output | Average rating by 30 independent external evaluators based exclusively on the participant's submitted text without accompanying images. | p. 6 ✓ “We report results based on both image-text and text-only grades, with the former serving as our primary outcome measure.” |
-| O3 | Coefficient of variation of the grade | Ratio | down | performance | dispersion | performance_dispersion | output | Calculated as the ratio of the standard deviation to the mean of the grades within each treatment. | p. 10 ✓ “we also directly examine two treatment-level statistics related to performance inequality. One is the coeﬃcient of variation (CV) of the grades” |
-| O4 | Gini coefficient of potential payments | Index | down | performance | dispersion | performance_dispersion | output | Calculated for the inequality of hypothetical payments linear in the grade without a fixed component. | p. 10 ✓ “One is the coeﬃcient of variation (CV) of the grades, and the other is the Gini coeﬃcient of potential payments” |
-| O5 | Willingness to pay (WTP) for ChatGPT access | Yuan | neutral | behaviour |  | adoption_usage | worker | Elicited using the Becker-DeGroot-Marschak (BDM) mechanism out of a 10-Yuan budget prior to a fourth task. | p. 10 ✓ “Focusing on the directly elicited WTP for access to ChatGPT relative to working individually, we examine the treatment eﬀects.” |
-| O6 | Self-reported satisfaction | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported by participants in Questionnaire II upon completing the creative tasks. | p. 11 ✓ “Self-reported levels of satisfaction (scale of 1 to 10) increased from 6.73 points in the Control treatment by 0.37 points” |
-| O7 | Self-reported self-efficacy | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported by participants in Questionnaire II upon completing the creative tasks. | p. 11 ✓ “Similarly, self-reported levels of self-eﬃcacy (scale of 1 to 10) increased from 6.89 points in the Control treatment by 0.33 points” |
-| O8 | Perceived meaningfulness of the task | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported by participants in Questionnaire II upon completing the creative tasks. | p. 11 ✓ “As to the participants’ perceived levels regarding how meaningful the task is (on a scale of 1 to 10), teamwork increases it” |
-| O9 | Opinion: AI is creative | 1-10 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported agreement with the statement in Questionnaire II. | p. 12 ✓ “and W. Zou ChatGPT in the HAT treatment makes people less likely to believe that AI systems are creative” |
-| O10 | Opinion: AI replaces human in creativity | 1-10 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported agreement with the statement in Questionnaire II. | p. 12 ✓ “and less likely to believe that AI might replace human in creative sectors (a decrease from 5.10 points out of the 1–10 scale” |
-| O11 | Opinion: Optimistic about AI in creativity enhancement | 1-10 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported agreement with the statement in Questionnaire II. | p. 12 ✓ “Yet, no signiﬁcant treatment eﬀect is found on the extent of optimism for AI to enhance human creativity” |
-| O12 | Opinion: Optimistic about AI in general | 1-10 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported agreement with the statement in Questionnaire II. | p. 12 ✓ “or the extent of optimism regarding that AI systems can have an overall positive inﬂuence on human society” |
-| O13 | Self-rated skill: Creativity | Percentile | up | subjective |  | secondary_outcome | worker | Self-reported top percentile ranking among students at the university in Questionnaire II. | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration... After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases” |
-| O14 | Self-rated skill: Problem-solving | Percentile | up | subjective |  | secondary_outcome | worker | Self-reported top percentile ranking among students at the university in Questionnaire II. | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| O15 | Self-rated skill: Communication | Percentile | up | subjective |  | secondary_outcome | worker | Self-reported top percentile ranking among students at the university in Questionnaire II. | p. 12 ✓ “whereas it has no signiﬁcant impact on the self-reported communication skill. After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases” |
-| O16 | Self-rated skill: Collaboration | Percentile | up | subjective |  | secondary_outcome | worker | Self-reported top percentile ranking among students at the university in Questionnaire II. | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| O17 | Image-text > Text-only | Probability | neutral | performance | other | productivity_quality | output | A binary indicator for whether the image-text grade assigned by evaluators exceeded the text-only grade. | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade” |
-| O18 | Image-text minus Text-only | Points | neutral | performance | other | productivity_quality | output | The arithmetic difference between the average image-text grade and the average text-only grade. | p. 14 ✓ “as well as another variable indicating the diﬀerence between the image-text grade and the text-only grade for an idea.” |
+| O1 | Creative performance (Image-text grades) | 1-10 scale | up | performance | rating | productivity_quality | output | Average grade an idea receives from thirty external student evaluators based on the submitted texts and AI-generated images. | p. 6 ✓ “Each evaluator assessed all ideas for a given theme twice: once based solely on the submitted texts, and once based on both the texts and AI-generated images” |
+| O2 | Creative performance (Text-only grades) | 1-10 scale | up | performance | rating | productivity_quality | output | Average grade an idea receives from thirty external student evaluators based solely on the submitted texts. | p. 2 ✓ “The average grade an idea receives from different evaluators serves as our measure of creative performance” |
+| O3 | Coefficient of Variation of grades | Ratio | neutral | performance | dispersion | performance_dispersion | output | Ratio of the standard deviation to the mean of the grades. | p. 10 ✓ “The coefficient of variation of the grade is calculated as the ratio of the standard deviation to the mean.” |
+| O4 | Gini Coefficient of potential payments | Gini index | neutral | performance | dispersion | performance_dispersion | output | Inequality of the payments participants could receive, given a payment rule linear in the grade without a fixed payment. | p. 10 ✓ “The Gini coefficient concerns the inequality of the payments participants could receive, given a payment rule linear in the grade without a fixed payment.” |
+| O5 | Willingness to pay for access to ChatGPT | Yuan | up | behaviour |  | other | worker | Elicited using the Becker-DeGroot-Marschak (BDM) mechanism prior to the fourth task, relative to working individually. | p. 4 ✓ “we applied the Becker-DeGroot-Marschak (BDM) mechanism (Becker et al., 1964) to elicit all participants’ Willingness-to-pay (WTP) regarding the manner in which to complete the fourth task.” |
+| O6 | Self-reported satisfaction | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported perceived levels of satisfaction when conducting the task, collected in Questionnaire II. | p. 11 ✓ “Self-reported levels of satisfaction (scale of 1 to 10) increased from 6.73 points in the Control treatment” |
+| O7 | Self-reported self-efficacy | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported perceived levels of self-efficacy when conducting the task, collected in Questionnaire II. | p. 11 ✓ “Similarly, self-reported levels of self-efficacy (scale of 1 to 10) increased from 6.89 points in the Control treatment” |
+| O8 | Perceived meaningfulness of the task | 1-10 scale | up | subjective |  | secondary_outcome | worker | Participants' perceived levels regarding how meaningful the task is, collected in Questionnaire II. | p. 11 ✓ “As to the participants’ perceived levels regarding how meaningful the task is (on a scale of 1 to 10)” |
+| O9 | Belief that AI is creative | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported opinion regarding whether AI systems are creative, collected after the third creative task. | p. 12 ✓ “and W. Zou ChatGPT in the HAT treatment makes people less likely to believe that AI systems are creative” |
+| O10 | Belief that AI replaces human in creativity | 1-10 scale | neutral | subjective |  | secondary_outcome | worker | Self-reported opinion on how likely AI systems would replace human workers in creative sectors. | p. 12 ✓ “less likely to believe that AI might replace human in creative sectors (a decrease from 5.10 points out of the 1–10 scale in the Control treatment by 0.56 points, 0.28 SDs).” |
+| O11 | Optimism about AI in creativity enhancement | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported opinion on how optimistic it was for AI systems to enhance human work in creative sectors. | p. 12 ✓ “the extent of optimism for AI to enhance human creativity (the average values for the Control and HAT treatments equals 6.65 points and 6.34 points out of the 1–10 scale, respectively)” |
+| O12 | Optimism about AI in general | 1-10 scale | up | subjective |  | secondary_outcome | worker | Self-reported opinion on how optimistic it was for AI systems to have an overall positive influence on human society. | p. 12 ✓ “the extent of optimism regarding that AI systems can have an overall positive influence on human society” |
+| O13 | Self-rated skill: Creativity | Top percentile | up | subjective |  | secondary_outcome | worker | Self-reported ability measured as top percentile ranking among all students, collected in Questionnaire II. | p. 12 ✓ “After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases by 0.12 SDs” |
+| O14 | Self-rated skill: Problem-solving | Top percentile | up | subjective |  | secondary_outcome | worker | Self-reported ability measured as top percentile ranking among all students. | p. 12 ✓ “For the Training treatment, the self-rated creativity and problem-solving skills increase by 0.23 SDs and 0.19 SDs, respectively” |
+| O15 | Self-rated skill: Communication | Top percentile | up | subjective |  | secondary_outcome | worker | Self-reported ability measured as top percentile ranking among all students. | p. 12 ✓ “the self-rated communication skill decreases by 0.12 SDs, and there were no significant changes in the self-rated levels of the two other skills.” |
+| O16 | Self-rated skill: Collaboration | Top percentile | up | subjective |  | secondary_outcome | worker | Self-reported ability measured as top percentile ranking among all students. | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs, 0.17 SDs, and 0.10 SDs” |
+| O17 | Creativity: DAT score | Score | up | performance |  | secondary_outcome | worker | Semantic distance between 10 unrelated nouns generated by the participant, calculated using GloVe algorithm. | p. 16 ✓ “The Divergent Association Task (DAT) was also administered twice... to detect possible treatment effects in the post-treatment DAT score, if any.” |
+| O18 | Creativity: modified-DAT score | Score | up | performance |  | secondary_outcome | worker | Semantic distance between a given word and a generated word, averaged across six words. | p. 12 ✓ “experiencing ChatGPT access and experiencing teamwork both lead to an increase of 0.19 SDs in the modified-DAT score” |
+| O19 | Image-text grade > Text-only grade | Probability | up | performance |  | other | output | Dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade. | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade” |
+| O20 | Image-text grade minus Text-only grade | Points | up | performance |  | other | output | Difference between the image-text grade and the text-only grade for an idea. | p. 14 ✓ “as well as another variable indicating the difference between the image-text grade and the text-only grade for an idea.” |
+| O21 | Overlap percentage | Percentage | up | behaviour |  | adoption_usage | worker | Percentage of words in the submitted ideas that can be found in ChatGPT’s responses. | p. 7 ✓ “the percentage of words in the submitted ideas that can be found in ChatGPT’s responses equaled to 59.27%” |
+| O22 | Subjective evaluation of ChatGPT's contribution | Percentage | up | subjective |  | adoption_usage | worker | Participants' subjective estimation of ChatGPT's extent of contribution in percentage terms. | p. 7 ✓ “When participants were asked to subjectively evaluate ChatGPT’s extent of contribution in percentage terms, their estimation equaled to 39.10%” |
+| O23 | Time spent on the task | Minutes | down | performance | duration | productivity_time | worker | Time elapsed before submitting the finalized idea (within 12-minute limit). | p. 7 ✓ “The time spent on the task rose from an average of 10.33 (9.99) minutes in the first task to 11.23 (10.58) minutes in the second task” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 7, Fig. 1 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text grades, for Full sample | p. 7 ✓ “In the ﬁrst three columns of Table 3, where the independent variable is the image-text grades, the treatment dummies for each of the three non-control treatments are all statistically signiﬁcant” |
-| E2 | T1 | T2 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 7, Fig. 1 | In Creative Picture Generation Task, Training versus Control (HI) on Image-text grades, for Full sample | p. 7 ✓ “When we compare the wave-2 Training treatment to the wave-1 Control treatment, the diﬀerence in creative performance is similar to that between the Control and HHT treatments.” |
-| E3 | T1 | C2 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Fig. 1 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text grades, for Full sample | p. 7 ✓ “The treatment eﬀect is 0.31 points (0.41 SDs, p < . 01) for the HHT treatment.” |
-| E4 | T1 | T1 vs C2 | O1 | Full sample |  | ai_vs_no_ai |  |  | In Creative Picture Generation Task, Human-AI Team (HAT) versus Human-Human Team (HHT) on Image-text grades, for Full sample | p. 7 ✓ “The diﬀerence in the grades between the two wave-1 treatments is not statistically signiﬁcant (p = .353).” |
-| E5 | T1 | T2 vs C2 | O1 | Full sample |  | ai_vs_no_ai |  |  | In Creative Picture Generation Task, Training versus Human-Human Team (HHT) on Image-text grades, for Full sample | p. 7 ✓ “We ﬁnd no statistically signiﬁcant diﬀerences in the grades between the Training 8 Analogous statistics” |
-| E6 | T1 | T2 vs T1 | O1 | Full sample |  | dose |  |  | In Creative Picture Generation Task, Training versus Human-AI Team (HAT) on Image-text grades, for Full sample | p. 8 ✓ “or between the Training and HAT treatments (p = .166).” |
-| E7 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 7 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Text-only grades, for Full sample | p. 8 ✓ “In the last three columns of Table 3, we report estimation results that are analogous to those in the ﬁrst three columns but using the grades an idea received when only the submitted texts were provided for evaluation.” |
-| E8 | T1 | T2 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Table 7 | In Creative Picture Generation Task, Training versus Control (HI) on Text-only grades, for Full sample | p. 8 ✓ “In the last three columns of Table 3, we report estimation results that are analogous to those in the ﬁrst three columns but using the grades an idea received when only the submitted texts were provided for evaluation.” |
-| E9 | T1 | C2 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Text-only grades, for Full sample | p. 8 ✓ “In the last three columns of Table 3, we report estimation results that are analogous to those in the ﬁrst three columns but using the grades an idea received when only the submitted texts were provided for evaluation.” |
-| E10 | T1 | T1 vs C | O1 | by DAT score |  | interaction |  | Table 4, Fig. 2 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text grades, for by DAT score | p. 8 ✓ “To examine whether there exist heterogeneous treatment eﬀects on creative performance of having access to ChatGPT with respect to participants’ baseline creative potential” |
-| E11 | T1 | T2 vs C | O1 | by DAT score |  | interaction |  | Table 4, Fig. 2 | In Creative Picture Generation Task, Training versus Control (HI) on Image-text grades, for by DAT score | p. 8 ✓ “To examine whether there exist heterogeneous treatment eﬀects on creative performance of having access to ChatGPT with respect to participants’ baseline creative potential” |
-| E12 | T1 | T1 vs C | O2 | by DAT score |  | interaction |  | Table 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Text-only grades, for by DAT score | p. 9 ✓ “the pattern is also robust to using text-only grades instead (columns 3–4 of Table 4).” |
-| E13 | T1 | T2 vs C | O2 | by DAT score |  | interaction |  | Table 4 | In Creative Picture Generation Task, Training versus Control (HI) on Text-only grades, for by DAT score | p. 9 ✓ “the pattern is also robust to using text-only grades instead (columns 3–4 of Table 4).” |
-| E14 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Table 5 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Coefficient of variation of the grade, for Full sample | p. 10 ✓ “For both tasks, having access to ChatGPT on site reduces both the CV and the Gini coeﬃcient, and additional training leads to a further reduction.” |
-| E15 | T1 | T2 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Table 5 | In Creative Picture Generation Task, Training versus Control (HI) on Coefficient of variation of the grade, for Full sample | p. 10 ✓ “For both tasks, having access to ChatGPT on site reduces both the CV and the Gini coeﬃcient, and additional training leads to a further reduction.” |
-| E16 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Table 5 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Gini coefficient of potential payments, for Full sample | p. 10 ✓ “For both tasks, having access to ChatGPT on site reduces both the CV and the Gini coeﬃcient, and additional training leads to a further reduction.” |
-| E17 | T1 | T2 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Table 5 | In Creative Picture Generation Task, Training versus Control (HI) on Gini coefficient of potential payments, for Full sample | p. 10 ✓ “For both tasks, having access to ChatGPT on site reduces both the CV and the Gini coeﬃcient, and additional training leads to a further reduction.” |
-| E18 | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Table 6 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Willingness to pay (WTP) for ChatGPT access, for Full sample | p. 10 ✓ “Regression results presented in Table 6 indicate that only the experience of working in teams signiﬁcantly reduce the WTP for access to ChatGPT” |
-| E19 | T1 | T2 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Table 6 | In Creative Picture Generation Task, Training versus Control (HI) on Willingness to pay (WTP) for ChatGPT access, for Full sample | p. 10 ✓ “Regression results presented in Table 6 indicate that only the experience of working in teams signiﬁcantly reduce the WTP for access to ChatGPT” |
-| E20 | T1 | C2 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Table 6 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Willingness to pay (WTP) for ChatGPT access, for Full sample | p. 10 ✓ “Regression results presented in Table 6 indicate that only the experience of working in teams signiﬁcantly reduce the WTP for access to ChatGPT” |
-| E21 | T1 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-reported satisfaction, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E22 | T1 | T2 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Self-reported satisfaction, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E23 | T1 | C2 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-reported satisfaction, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E24 | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-reported self-efficacy, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E25 | T1 | T2 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Self-reported self-efficacy, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E26 | T1 | C2 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-reported self-efficacy, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E27 | T1 | T1 vs C | O8 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Perceived meaningfulness of the task, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E28 | T1 | T2 vs C | O8 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Perceived meaningfulness of the task, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E29 | T1 | C2 vs C | O8 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Perceived meaningfulness of the task, for Full sample | p. 11 ✓ “The estimated coeﬃcients from analyses analogical to that in Table 6 but with diﬀerent outcome variables are presented in Fig. 4a.” |
-| E30 | T1 | T1 vs C | O9 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: AI is creative, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E31 | T1 | T2 vs C | O9 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Opinion: AI is creative, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E32 | T1 | C2 vs C | O9 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: AI is creative, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E33 | T1 | T1 vs C | O10 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: AI replaces human in creativity, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E34 | T1 | T2 vs C | O10 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Opinion: AI replaces human in creativity, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E35 | T1 | C2 vs C | O10 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: AI replaces human in creativity, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E36 | T1 | T1 vs C | O11 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: Optimistic about AI in creativity enhancement, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E37 | T1 | T2 vs C | O11 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Opinion: Optimistic about AI in creativity enhancement, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E38 | T1 | C2 vs C | O11 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: Optimistic about AI in creativity enhancement, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E39 | T1 | T1 vs C | O12 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: Optimistic about AI in general, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E40 | T1 | T2 vs C | O12 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Opinion: Optimistic about AI in general, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E41 | T1 | C2 vs C | O12 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: Optimistic about AI in general, for Full sample | p. 11 ✓ “In Fig. 4a, we present the estimated treatment eﬀects on the post-treatment opinions, controlling for the corresponding pre-treatment opinion.” |
-| E42 | T1 | T1 vs C | O13 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Creativity, for Full sample | p. 12 ✓ “As reported in Fig. 4b, human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E43 | T1 | T2 vs C | O13 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Creativity, for Full sample | p. 12 ✓ “As reported in Fig. 4b, human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E44 | T1 | C2 vs C | O13 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Creativity, for Full sample | p. 12 ✓ “As reported in Fig. 4b, human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E45 | T1 | T1 vs C | O14 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Problem-solving, for Full sample | p. 12 ✓ “As reported in Fig. 4b, human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E46 | T1 | T2 vs C | O14 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Problem-solving, for Full sample | p. 12 ✓ “As reported in Fig. 4b, human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E47 | T1 | C2 vs C | O14 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Problem-solving, for Full sample | p. 12 ✓ “As reported in Fig. 4b, human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E48 | T1 | T1 vs C | O15 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Communication, for Full sample | p. 12 ✓ “whereas it has no signiﬁcant impact on the self-reported communication skill. After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases” |
-| E49 | T1 | T2 vs C | O15 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Communication, for Full sample | p. 12 ✓ “whereas it has no signiﬁcant impact on the self-reported communication skill. After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases” |
-| E50 | T1 | C2 vs C | O15 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Communication, for Full sample | p. 12 ✓ “whereas it has no signiﬁcant impact on the self-reported communication skill. After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases” |
-| E51 | T1 | T1 vs C | O16 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Collaboration, for Full sample | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E52 | T1 | T2 vs C | O16 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Collaboration, for Full sample | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E53 | T1 | C2 vs C | O16 | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Collaboration, for Full sample | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration” |
-| E54 | T1 | T1 vs C | O17 | Full sample |  | ai_vs_no_ai |  | Table 8 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text > Text-only, for Full sample | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade as well as another variable indicating the diﬀerence” |
-| E55 | T1 | T2 vs C | O17 | Full sample |  | ai_vs_no_ai |  | Table 8 | In Creative Picture Generation Task, Training versus Control (HI) on Image-text > Text-only, for Full sample | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade as well as another variable indicating the diﬀerence” |
-| E56 | T1 | C2 vs C | O17 | Full sample |  | ai_vs_no_ai |  | Table 8 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text > Text-only, for Full sample | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade as well as another variable indicating the diﬀerence” |
-| E57 | T1 | T1 vs C | O18 | Full sample |  | ai_vs_no_ai |  | Table 8 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text minus Text-only, for Full sample | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade as well as another variable indicating the diﬀerence” |
-| E58 | T1 | T2 vs C | O18 | Full sample |  | ai_vs_no_ai |  | Table 8 | In Creative Picture Generation Task, Training versus Control (HI) on Image-text minus Text-only, for Full sample | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade as well as another variable indicating the diﬀerence” |
-| E59 | T1 | C2 vs C | O18 | Full sample |  | ai_vs_no_ai |  | Table 8 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text minus Text-only, for Full sample | p. 14 ✓ “we construct a dummy variable indicating whether an idea received an image-text grade that is higher than its text-only grade as well as another variable indicating the diﬀerence” |
-| E60 | T1 | T1 vs C | O1 | by drawing AI experience |  | interaction |  | Table D.3 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text grades, for by drawing AI experience | p. 20 ✓ “Table D.3 The eﬀects of drawing AI experience on creative performance” |
-| E61 | T1 | T2 vs C | O1 | by drawing AI experience |  | interaction |  | Table D.3 | In Creative Picture Generation Task, Training versus Control (HI) on Image-text grades, for by drawing AI experience | p. 20 ✓ “Table D.3 The eﬀects of drawing AI experience on creative performance” |
-| E62 | T1 | C2 vs C | O1 | by drawing AI experience |  | interaction |  | Table D.3 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text grades, for by drawing AI experience | p. 20 ✓ “Table D.3 The eﬀects of drawing AI experience on creative performance” |
-| E63 | T1 | T1 vs C | O2 | by drawing AI experience |  | interaction |  | Table D.3 | In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Text-only grades, for by drawing AI experience | p. 20 ✓ “Table D.3 The eﬀects of drawing AI experience on creative performance” |
-| E64 | T1 | T2 vs C | O2 | by drawing AI experience |  | interaction |  | Table D.3 | In Creative Picture Generation Task, Training versus Control (HI) on Text-only grades, for by drawing AI experience | p. 20 ✓ “Table D.3 The eﬀects of drawing AI experience on creative performance” |
-| E65 | T1 | C2 vs C | O2 | by drawing AI experience |  | interaction |  | Table D.3 | In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Text-only grades, for by drawing AI experience | p. 20 ✓ “Table D.3 The eﬀects of drawing AI experience on creative performance” |
-| E66 | T1 | T1 vs C3 | O1 | Full sample |  | human_ai_vs_ai |  | Table D.4 | In Creative Picture Generation Task, Human-AI Team (HAT) versus ChatGPT Standalone on Image-text grades, for Full sample | p. 12 ✓ “We then compare these grades with those from the three other (HAT, Training, and HHT) treatments and ﬁnd no statistically signiﬁcant diﬀerences” |
-| E67 | T1 | T2 vs C3 | O1 | Full sample |  | human_ai_vs_ai |  | Table D.4 | In Creative Picture Generation Task, Training versus ChatGPT Standalone on Image-text grades, for Full sample | p. 12 ✓ “We then compare these grades with those from the three other (HAT, Training, and HHT) treatments and ﬁnd no statistically signiﬁcant diﬀerences” |
-| E68 | T1 | C2 vs C3 | O1 | Full sample |  | human_ai_vs_ai |  | Table D.4 | In Creative Picture Generation Task, Human-Human Team (HHT) versus ChatGPT Standalone on Image-text grades, for Full sample | p. 12 ✓ “We then compare these grades with those from the three other (HAT, Training, and HHT) treatments and ﬁnd no statistically signiﬁcant diﬀerences” |
-| E69 | T1 | C vs C3 | O1 | Full sample |  | human_ai_vs_ai |  | Table D.4 | In Creative Picture Generation Task, Control (HI) versus ChatGPT Standalone on Image-text grades, for Full sample | p. 12 ✓ “For image-text evaluations, the diﬀerence between the ideas generated by ChatGPT and those from the Control treatment is statistically signiﬁcant” |
-| E70 | T1 | T1 vs C3 | O2 | Full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative Picture Generation Task, Human-AI Team (HAT) versus ChatGPT Standalone on Text-only grades, for Full sample | p. 12 ✓ “We then compare these grades with those from the three other (HAT, Training, and HHT) treatments and ﬁnd no statistically signiﬁcant diﬀerences” |
-| E71 | T1 | T2 vs C3 | O2 | Full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative Picture Generation Task, Training versus ChatGPT Standalone on Text-only grades, for Full sample | p. 12 ✓ “We then compare these grades with those from the three other (HAT, Training, and HHT) treatments and ﬁnd no statistically signiﬁcant diﬀerences” |
-| E72 | T1 | C2 vs C3 | O2 | Full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative Picture Generation Task, Human-Human Team (HHT) versus ChatGPT Standalone on Text-only grades, for Full sample | p. 12 ✓ “We then compare these grades with those from the three other (HAT, Training, and HHT) treatments and ﬁnd no statistically signiﬁcant diﬀerences” |
-| E73 | T1 | C vs C3 | O2 | Full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative Picture Generation Task, Control (HI) versus ChatGPT Standalone on Text-only grades, for Full sample | p. 12 ✓ “For image-text evaluations, the diﬀerence between the ideas generated by ChatGPT and those from the Control treatment is statistically signiﬁcant” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Fig. 1 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades) | p. 7 ✓ “Comparing the grades in each of the three non-control treatments to that in the Control treatment, we find significant improvements in creative performance, whether standardized or not, based on text-image outputs” |
+| E2 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Fig. 1 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades) | p. 7 ✓ “When we compare the wave-2 Training treatment to the wave-1 Control treatment, the difference in creative performance is similar to that between the Control and HHT treatments.” |
+| E3 | T1 | C2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3, Fig. 1 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Image-text grades) | p. 7 ✓ “The treatment effect is 0.31 points (0.41 SDs, p < . 01) for the HHT treatment.” |
+| E4 | T1 | T1 vs C2 | O1 | full sample |  | ai_vs_no_ai |  |  | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Human-Human Team (HHT) on Creative performance (Image-text grades) | p. 7 ✓ “The difference in the grades between the two wave-1 treatments is not statistically significant (p = .353).” |
+| E5 | T1 | T2 vs T1 | O1 | full sample |  | ai_vs_ai |  |  | In Creative picture idea generation tasks, Training versus Human-AI Team (HAT) on Creative performance (Image-text grades) | p. 8 ✓ “We find no statistically significant differences in the grades... between the Training and HAT treatments (p = .166).” |
+| E6 | T1 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  |  | In Creative picture idea generation tasks, Training versus Human-Human Team (HHT) on Creative performance (Image-text grades) | p. 7 ✓ “We ﬁnd no statistically signiﬁcant diﬀerences in the grades between the Training 8 Analogous statistics” |
+| E7 | T1 | T1 vs C3 | O1 | full sample |  | human_ai_vs_ai |  |  | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Pure ChatGPT Outputs on Creative performance (Image-text grades) | p. 12 ✓ “We then compare these grades with those from the three other (HAT, Training, and HHT) treatments and find no statistically significant differences.” |
+| E8 | T1 | T2 vs C3 | O1 | full sample |  | human_ai_vs_ai |  |  | In Creative picture idea generation tasks, Training versus Pure ChatGPT Outputs on Creative performance (Image-text grades) | p. 12 ✓ “In general, ChatGPT performed quite well in comparison to human subjects in these tasks.” |
+| E9 | T1 | C vs C3 | O1 | full sample |  | human_ai_vs_ai |  | Table D.4 | In Creative picture idea generation tasks, Control (HI) versus Pure ChatGPT Outputs on Creative performance (Image-text grades) | p. 12 ✓ “For image-text evaluations, the difference between the ideas generated by ChatGPT and those from the Control treatment is statistically significant” |
+| E10 | T1 | C2 vs C3 | O1 | full sample |  | human_ai_vs_ai |  | Table D.4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Pure ChatGPT Outputs on Creative performance (Image-text grades) | p. 20 ✓ “Asterisks indicate significance levels based on the rank-sum test comparing the mean grades in the experimental groups with the ChatGPT ideas” |
+| E11 | T1 | T1 vs C | O1 | higher vs lower DAT score |  | interaction |  | Table 4, Fig. 2 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades), for higher vs lower DAT score | p. 9 ✓ “However, allowing for the treatment effect to vary in response to the DAT score in a non-linear manner, we find interesting patterns (column 2 of Table 4).” |
+| E12 | T1 | T2 vs C | O1 | higher vs lower DAT score |  | interaction |  | Table 4, Fig. 2 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades), for higher vs lower DAT score | p. 9 ✓ “The pattern for the Training treatment is similar (Fig. 2b)” |
+| E13 | T1 | T1 vs C | O1 | quadratic DAT score |  | interaction |  | Table 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades), for quadratic DAT score | p. 9 ✓ “HAT × DAT2 -0.003***” |
+| E14 | T1 | T2 vs C | O1 | quadratic DAT score |  | interaction |  | Table 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades), for quadratic DAT score | p. 9 ✓ “Training × DAT2 -0.003***” |
+| E15 | T1 | T1 vs C | O1 | prior experience with AI drawing tools vs no experience |  | interaction |  | Table D.3 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades), for prior experience with AI drawing tools vs no experience | p. 20 ✓ “HAT × Drawing AI Exp 0.015” |
+| E16 | T1 | T2 vs C | O1 | prior experience with AI drawing tools vs no experience |  | interaction |  | Table D.3 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades), for prior experience with AI drawing tools vs no experience | p. 20 ✓ “Training × Drawing AI Exp 0.185**” |
+| E17 | T1 | C2 vs C | O1 | prior experience with AI drawing tools vs no experience |  | interaction |  | Table D.3 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Image-text grades), for prior experience with AI drawing tools vs no experience | p. 20 ✓ “HHT × Drawing AI Exp -0.105” |
+| E18 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades) | p. 7 ✓ “Text-only grades show a similar pattern of improvement, though the effects are not always statistically significant.” |
+| E19 | T1 | T2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades) | p. 8 ✓ “In the last three columns of Table 3, we report estimation results that are analogous to those in the first three columns but using the grades an idea received when only the submitted texts were provided” |
+| E20 | T1 | C2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 3 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Text-only grades) | p. 8 ✓ “HHT 0.175**” |
+| E21 | T1 | T1 vs C3 | O2 | full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Pure ChatGPT Outputs on Creative performance (Text-only grades) | p. 20 ✓ “Asterisks indicate significance levels based on the rank-sum test comparing the mean grades in the experimental groups with the ChatGPT ideas: *p < . 1” |
+| E22 | T1 | T2 vs C3 | O2 | full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative picture idea generation tasks, Training versus Pure ChatGPT Outputs on Creative performance (Text-only grades) | p. 20 ✓ “Mean grades of ideas submitted by ChatGPT and human subjects (text-only evaluations).” |
+| E23 | T1 | C vs C3 | O2 | full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative picture idea generation tasks, Control (HI) versus Pure ChatGPT Outputs on Creative performance (Text-only grades) | p. 20 ✓ “Pure ChatGPT Outputs: Poe.com Version 3.5 \| Human Outputs: Individual without ChatGPT Access” |
+| E24 | T1 | C2 vs C3 | O2 | full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Pure ChatGPT Outputs on Creative performance (Text-only grades) | p. 20 ✗ “Human Outputs: Team of Two Participants” |
+| E25 | T1 | T1 vs C | O2 | higher vs lower DAT score |  | interaction |  | Table 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades), for higher vs lower DAT score | p. 10 ✓ “the pattern is also robust to using text-only grades instead (columns 3–4 of Table 4).” |
+| E26 | T1 | T2 vs C | O2 | higher vs lower DAT score |  | interaction |  | Table 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades), for higher vs lower DAT score | p. 9 ✓ “Training × DAT 0.383***” |
+| E27 | T1 | T1 vs C | O2 | quadratic DAT score |  | interaction |  | Table 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades), for quadratic DAT score | p. 9 ✓ “HAT × DAT2 -0.002***” |
+| E28 | T1 | T2 vs C | O2 | quadratic DAT score |  | interaction |  | Table 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades), for quadratic DAT score | p. 9 ✓ “Training × DAT2 -0.002***” |
+| E29 | T1 | T1 vs C | O2 | prior experience with AI drawing tools vs no experience |  | interaction |  | Table D.3 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades), for prior experience with AI drawing tools vs no experience | p. 20 ✓ “HAT × Drawing AI Exp 0.165” |
+| E30 | T1 | T2 vs C | O2 | prior experience with AI drawing tools vs no experience |  | interaction |  | Table D.3 | In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades), for prior experience with AI drawing tools vs no experience | p. 20 ✓ “Training × Drawing AI Exp 0.148*” |
+| E31 | T1 | C2 vs C | O2 | prior experience with AI drawing tools vs no experience |  | interaction |  | Table D.3 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Text-only grades), for prior experience with AI drawing tools vs no experience | p. 20 ✓ “HHT × Drawing AI Exp -0.106” |
+| E32 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 5 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Coefficient of Variation of grades | p. 10 ✓ “for both tasks, having access to ChatGPT on site reduces both the CV and the Gini coefficient” |
+| E33 | T1 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 5 | In Creative picture idea generation tasks, Training versus Control (HI) on Coefficient of Variation of grades | p. 10 ✓ “and additional training leads to a further reduction.” |
+| E34 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 5 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Gini Coefficient of potential payments | p. 10 ✓ “for both tasks, having access to ChatGPT on site reduces both the CV and the Gini coefficient” |
+| E35 | T1 | T2 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 5 | In Creative picture idea generation tasks, Training versus Control (HI) on Gini Coefficient of potential payments | p. 10 ✓ “and additional training leads to a further reduction.” |
+| E36 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 6 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Willingness to pay for access to ChatGPT | p. 10 ✓ “Regression results presented in Table 6 indicate that only the experience of working in teams significantly reduce the WTP for access to ChatGPT” |
+| E37 | T1 | T2 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 6 | In Creative picture idea generation tasks, Training versus Control (HI) on Willingness to pay for access to ChatGPT | p. 10 ✓ “while the experiences of interacting with ChatGPT in the treatment and training groups do not have significant effects.” |
+| E38 | T1 | C2 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 6 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Willingness to pay for access to ChatGPT | p. 10 ✓ “only the experience of working in teams significantly reduce the WTP for access to ChatGPT (0.34 SDs; p < . 05)” |
+| E39 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-reported satisfaction | p. 11 ✓ “by 0.37 points (0.17 SDs) and 0.45 points (0.21 SDs) in the HAT treatment and HHT treatment, respectively.” |
+| E40 | T1 | T2 vs C | O6 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Self-reported satisfaction | p. 11 ✓ “The effects of the Training treatment on these two variables are similar in the sign and magnitude to those of the treatment and team groups, but they are not statistically significant.” |
+| E41 | T1 | C2 vs C | O6 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-reported satisfaction | p. 11 ✓ “by 0.37 points (0.17 SDs) and 0.45 points (0.21 SDs) in the HAT treatment and HHT treatment, respectively.” |
+| E42 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-reported self-efficacy | p. 11 ✓ “by 0.33 points (0.15 SDs) and 0.54 points (0.25 SDs) in the HAT treatment and HHT treatment, respectively.” |
+| E43 | T1 | T2 vs C | O7 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Self-reported self-efficacy | p. 11 ✓ “The effects of the Training treatment on these two variables are similar in the sign and magnitude to those of the treatment and team groups” |
+| E44 | T1 | C2 vs C | O7 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-reported self-efficacy | p. 11 ✓ “by 0.33 points (0.15 SDs) and 0.54 points (0.25 SDs) in the HAT treatment and HHT treatment, respectively.” |
+| E45 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Perceived meaningfulness of the task | p. 11 ✓ “the effects of the HAT treatment and the Training treatment are both not statistically significant.” |
+| E46 | T1 | T2 vs C | O8 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Perceived meaningfulness of the task | p. 11 ✓ “the effects of the HAT treatment and the Training treatment are both not statistically significant.” |
+| E47 | T1 | C2 vs C | O8 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Perceived meaningfulness of the task | p. 11 ✓ “teamwork increases it by 0.44 points (0.19 SDs) compared to the Control treatment” |
+| E48 | T1 | T1 vs C | O9 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Belief that AI is creative | p. 11 ✓ “the experience of interacting with ChatGPT in the HAT treatment makes people less likely to believe that AI systems are creative (a decrease from 6.25 points out of the 1–10 scale in the Control treatment by 0.69 points, 0.35 SDs)” |
+| E49 | T1 | T2 vs C | O9 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Belief that AI is creative | p. 12 ✓ “In sharp contrast, the treatment effects on these opinion points for the Training treatment are all positive” |
+| E50 | T1 | C2 vs C | O9 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Belief that AI is creative | p. 11 ✓ “While the team experience showed no significant effects on these opinions” |
+| E51 | T1 | T1 vs C | O10 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Belief that AI replaces human in creativity | p. 12 ✓ “and less likely to believe that AI might replace human in creative sectors (a decrease from 5.10 points out of the 1–10 scale in the Control treatment by 0.56 points, 0.28 SDs).” |
+| E52 | T1 | T2 vs C | O10 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Belief that AI replaces human in creativity | p. 12 ✓ “they are all statistically significant except for the belief that AI might replace human in creative sectors.” |
+| E53 | T1 | C2 vs C | O10 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Belief that AI replaces human in creativity | p. 11 ✓ “While the team experience showed no significant effects on these opinions” |
+| E54 | T1 | T1 vs C | O11 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Optimism about AI in creativity enhancement | p. 12 ✓ “no significant treatment effect is found on the extent of optimism for AI to enhance human creativity” |
+| E55 | T1 | T2 vs C | O11 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Optimism about AI in creativity enhancement | p. 12 ✓ “The increases for the above-mentioned four opinion questions equal to... 0.32 points (0.17 SD)” |
+| E56 | T1 | C2 vs C | O11 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Optimism about AI in creativity enhancement | p. 11 ✓ “While the team experience showed no significant effects on these opinions” |
+| E57 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Optimism about AI in general | p. 12 ✓ “no significant treatment effect is found on... the extent of optimism regarding that AI systems can have an overall positive influence on human society” |
+| E58 | T1 | T2 vs C | O12 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Optimism about AI in general | p. 12 ✓ “The increases for the above-mentioned four opinion questions equal to... 0.24 points (0.13 SD), respectively.” |
+| E59 | T1 | C2 vs C | O12 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Optimism about AI in general | p. 11 ✓ “While the team experience showed no significant effects on these opinions” |
+| E60 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Creativity | p. 12 ✓ “After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases by 0.12 SDs” |
+| E61 | T1 | T2 vs C | O13 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Creativity | p. 12 ✓ “For the Training treatment, the self-rated creativity and problem-solving skills increase by 0.23 SDs and 0.19 SDs, respectively” |
+| E62 | T1 | C2 vs C | O13 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Creativity | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs, 0.17 SDs, and 0.10 SDs, respectively” |
+| E63 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Problem-solving | p. 12 ✓ “and there were no significant changes in the self-rated levels of the two other skills.” |
+| E64 | T1 | T2 vs C | O14 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Problem-solving | p. 12 ✓ “For the Training treatment, the self-rated creativity and problem-solving skills increase by 0.23 SDs and 0.19 SDs, respectively” |
+| E65 | T1 | C2 vs C | O14 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Problem-solving | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs, 0.17 SDs, and 0.10 SDs, respectively” |
+| E66 | T1 | T1 vs C | O15 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Communication | p. 12 ✓ “the self-rated communication skill decreases by 0.12 SDs” |
+| E67 | T1 | T2 vs C | O15 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Communication | p. 12 ✓ “and there are no significant changes in the self-reported levels of the other two skills.” |
+| E68 | T1 | C2 vs C | O15 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Communication | p. 12 ✓ “whereas it has no significant impact on the self-reported communication skill.” |
+| E69 | T1 | T1 vs C | O16 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Collaboration | p. 12 ✓ “and there were no significant changes in the self-rated levels of the two other skills.” |
+| E70 | T1 | T2 vs C | O16 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Collaboration | p. 12 ✓ “and there are no significant changes in the self-reported levels of the other two skills.” |
+| E71 | T1 | C2 vs C | O16 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Collaboration | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs, 0.17 SDs, and 0.10 SDs, respectively” |
+| E72 | T1 | T1 vs C | O17 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creativity: DAT score | p. 12 ✓ “their effect on the DAT score are not statistically significant.” |
+| E73 | T1 | T2 vs C | O17 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Creativity: DAT score | p. 12 ✓ “their effect on the DAT score are not statistically significant.” |
+| E74 | T1 | C2 vs C | O17 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creativity: DAT score | p. 12 ✓ “their effect on the DAT score are not statistically significant.” |
+| E75 | T1 | T1 vs C | O18 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creativity: modified-DAT score | p. 12 ✓ “experiencing ChatGPT access and experiencing teamwork both lead to an increase of 0.19 SDs in the modified-DAT score” |
+| E76 | T1 | T2 vs C | O18 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Training versus Control (HI) on Creativity: modified-DAT score | p. 12 ✓ “experiencing ChatGPT access and experiencing teamwork both lead to an increase of 0.19 SDs in the modified-DAT score” |
+| E77 | T1 | C2 vs C | O18 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creativity: modified-DAT score | p. 12 ✓ “experiencing ChatGPT access and experiencing teamwork both lead to an increase of 0.19 SDs in the modified-DAT score” |
+| E78 | T1 | T1 vs C | O19 | full sample |  | ai_vs_no_ai |  | Table 8 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Image-text grade > Text-only grade | p. 14 ✓ “we find evidence that all three treatments in our experiment, including the HHT treatment, have a positive effect on how the grades change when images are incorporated into the evaluation process.” |
+| E79 | T1 | T2 vs C | O19 | full sample |  | ai_vs_no_ai |  | Table 8 | In Creative picture idea generation tasks, Training versus Control (HI) on Image-text grade > Text-only grade | p. 14 ✓ “we find evidence that all three treatments in our experiment, including the HHT treatment, have a positive effect on how the grades change when images are incorporated into the evaluation process.” |
+| E80 | T1 | C2 vs C | O19 | full sample |  | ai_vs_no_ai |  | Table 8 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Image-text grade > Text-only grade | p. 14 ✓ “we find evidence that all three treatments in our experiment, including the HHT treatment, have a positive effect on how the grades change when images are incorporated into the evaluation process.” |
+| E81 | T1 | T1 vs C | O20 | full sample |  | ai_vs_no_ai |  | Table 8 | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Image-text grade minus Text-only grade | p. 14 ✓ “we find evidence that all three treatments in our experiment, including the HHT treatment, have a positive effect on how the grades change when images are incorporated into the evaluation process.” |
+| E82 | T1 | T2 vs C | O20 | full sample |  | ai_vs_no_ai |  | Table 8 | In Creative picture idea generation tasks, Training versus Control (HI) on Image-text grade minus Text-only grade | p. 14 ✓ “we find evidence that all three treatments in our experiment, including the HHT treatment, have a positive effect on how the grades change when images are incorporated into the evaluation process.” |
+| E83 | T1 | C2 vs C | O20 | full sample |  | ai_vs_no_ai |  | Table 8 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Image-text grade minus Text-only grade | p. 14 ✓ “we find evidence that all three treatments in our experiment, including the HHT treatment, have a positive effect on how the grades change when images are incorporated into the evaluation process.” |
+| E84 | T1 | T2 vs T1 | O21 | full sample |  | ai_vs_ai |  |  | In Creative picture idea generation tasks, Training versus Human-AI Team (HAT) on Overlap percentage | p. 7 ✓ “In the Training treatment, these two percentages significantly increased to 72.60% (2.82 SDs) and 56.27% (2.80 SDs), respectively.” |
+| E85 | T1 | T2 vs T1 | O22 | full sample |  | ai_vs_ai |  |  | In Creative picture idea generation tasks, Training versus Human-AI Team (HAT) on Subjective evaluation of ChatGPT's contribution | p. 7 ✓ “In the Training treatment, these two percentages significantly increased to 72.60% (2.82 SDs) and 56.27% (2.80 SDs), respectively.” |
+| E86 | T1 | T1 vs C4 | O23 | full sample | Task 2 | pre_vs_post |  |  | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Task 1 (pre-treatment) on Time spent on the task, at Task 2 | p. 7 ✓ “The changes across tasks are all statistically significant for the HAT treatment (Wilcoxon signed-rank test p < . 005)” |
+| E87 | T1 | T2 vs C4 | O23 | full sample | Task 2 | pre_vs_post |  |  | In Creative picture idea generation tasks, Training versus Task 1 (pre-treatment) on Time spent on the task, at Task 2 | p. 7 ✓ “whereas for the Training treatment, only the difference between the first and second tasks is statistically significant (Wilcoxon signed-rank test p = .015).” |
+| E88 | T1 | T1 vs C4 | O23 | full sample | Task 3 | pre_vs_post |  |  | In Creative picture idea generation tasks, Human-AI Team (HAT) versus Task 1 (pre-treatment) on Time spent on the task, at Task 3 | p. 7 ✓ “The changes across tasks are all statistically significant for the HAT treatment (Wilcoxon signed-rank test p < . 005)” |
+| E89 | T1 | C2 vs C3 | O2 | full sample |  | human_ai_vs_ai |  | Table D.5 | In Creative picture idea generation tasks, Human-Human Team (HHT) versus Pure ChatGPT Outputs on Creative performance (Text-only grades) | p. 20 ✗ “Human Outputs: Team of Two Participants” |
 
 ## b. The exhibits as printed
 
@@ -465,517 +487,706 @@ Histogram and empirical CDF comparing evaluator grading patterns, without explic
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text grades, for Full sample
+### E1 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_main | main | Table 3, col (2), row HAT | Random-effect models, clustered SEs, controlling for unbalanced variables |  | 5.93 |  |  |  |  | 548 | 0.240*** | 0.24 | regression_coefficient | points | 0.062 |  |  | *** |  | session level | p. 8 ✗ “HAT \| 0.240***” | p. 7 ✓ “improves creative performance by 0.24 points (0.32 SDs, p < . 01) relative to the control treatment” |
+| E1_T3_C2 | main | Table 3, col (2), row HAT | Random-effect model with controls for unbalanced variables |  | 5.93 |  |  |  |  | 548 | 0.240*** | 0.24 | regression_coefficient | points | 0.062 |  |  | *** |  | session level | p. 8 ✓ “0.240***” | p. 7 ✓ “providing access to ChatGPT in the HAT treatment improves creative performance by 0.24 points (0.32 SDs, p < . 01) relative to the control treatment” |
+| E1_T3_C1 | supporting | Table 3, col (1), row HAT | Random-effect model with no controls |  | 5.93 |  |  |  |  | 442 | 0.260*** | 0.26 | regression_coefficient | points | 0.052 |  |  | *** |  | session level | p. 8 ✓ “0.260***” |  |
+| E1_T3_C3 | supporting | Table 3, col (3), row HAT | Random-effect model with full controls |  | 5.93 |  |  |  |  | 548 | 0.229*** | 0.229 | regression_coefficient | points | 0.06 |  |  | *** |  | session level | p. 8 ✓ “0.229***” |  |
+| E1_text_SD | supporting | text | Standardized effect size |  | -0.14 |  |  |  |  |  | 0.32 | 0.32 | standardized_difference | SDs |  |  |  | < . 01 |  |  | p. 7 ✓ “0.32 SDs, p < . 01” | p. 7 ✓ “improves creative performance by 0.24 points (0.32 SDs, p < . 01) relative to the control treatment” |
+| E1_T2_raw | robustness | Table 2, panel Panel A. Image-text Submissions, col HAT, row Non-standardized Grades | Raw difference of means without controls | 116 | 5.93 | 2.3 | 116 | 6.18 | 2.2 |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “6.18” |  |
 
-*Why est_E1_main is the main estimate:* Column 2 contains the authors' preferred specification with unbalanced controls.
+*Why E1_T3_C2 is the main estimate:* This is the primary specification highlighted in the text, incorporating controls for unbalanced variables.
 
-### E2 — In Creative Picture Generation Task, Training versus Control (HI) on Image-text grades, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_main | main | Table 3, col (2), row Training | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 548 | 0.335*** | 0.335 | regression_coefficient | points | 0.045 |  |  | *** |  | session level | p. 8 ✓ “Training \| 0.335***” |  |
-
-*Why est_E2_main is the main estimate:* Column 2 contains the authors' preferred specification with unbalanced controls.
-
-### E3 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text grades, for Full sample
+### E2 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3_main | main | Table 3, col (2), row HHT | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 548 | 0.307*** | 0.307 | regression_coefficient | points | 0.066 |  |  | *** |  | session level | p. 8 ✗ “HHT \| 0.307***” | p. 7 ✓ “The treatment effect is 0.31 points (0.41 SDs, p < . 01) for the HHT treatment.” |
+| E2_T3_C2 | main | Table 3, col (2), row Training | Random-effect model with controls for unbalanced variables |  | 5.93 |  |  |  |  | 548 | 0.335*** | 0.335 | regression_coefficient | points | 0.045 |  |  | *** |  | session level | p. 8 ✓ “0.335***” | p. 3 ✓ “We do find a larger point estimate regarding the difference in the grade in comparison to the HI treatment (0.34 points” |
+| E2_text_SD | supporting | text | Standardized effect size |  | -0.14 |  |  |  |  |  | 0.44 | 0.44 | standardized_difference | SDs |  |  |  | < . 01 |  |  | p. 3 ✓ “0.44 SDs, p < . 01” | p. 3 ✓ “0.44 SDs, p < . 01” |
+| E2_T2_raw | robustness | Table 2, panel Panel A. Image-text Submissions, col Training, row Non-standardized Grades | Raw difference of means without controls | 116 | 5.93 | 2.3 | 104 | 6.28 | 2.15 |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “6.28” |  |
 
-*Why est_E3_main is the main estimate:* Column 2 contains the authors' preferred specification with unbalanced controls.
+*Why E2_T3_C2 is the main estimate:* Corresponding main specification with unbalanced controls.
 
-### E4 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Human-Human Team (HHT) on Image-text grades, for Full sample
+### E3 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E3_T3_C2 | main | Table 3, col (2), row HHT | Random-effect model with controls for unbalanced variables |  | 5.93 |  |  |  |  | 548 | 0.307*** | 0.307 | regression_coefficient | points | 0.066 |  |  | *** |  | session level | p. 8 ✓ “0.307***” | p. 7 ✓ “The treatment effect is 0.31 points” |
+| E3_text_SD | supporting | text | Standardized effect size |  | -0.14 |  |  |  |  |  | 0.41 | 0.41 | standardized_difference | SDs |  |  |  | < . 01 |  |  | p. 7 ✓ “0.41 SDs, p < . 01” | p. 7 ✓ “0.41 SDs, p < . 01” |
+| E3_T2_raw | robustness | Table 2, panel Panel A. Image-text Submissions, col HHT, row Non-standardized Grades | Raw difference of means without controls | 116 | 5.93 | 2.3 | 106 | 6.28 | 2.22 |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “6.28” |  |
+
+*Why E3_T3_C2 is the main estimate:* Corresponding main specification with unbalanced controls.
+
+### E4 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Human-Human Team (HHT) on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E4_text | main | text | Comparison between HAT and HHT grades |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.353 |  |  |  | p. 7 ✓ “The difference in the grades between the two wave-1 treatments is not statistically significant (p = .353).” |  |
+
+*Why E4_text is the main estimate:* Only estimate of this contrast.
+
+### E5 — In Creative picture idea generation tasks, Training versus Human-AI Team (HAT) on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E5_text | main | text | Comparison between Training and HAT grades |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.166 |  |  |  | p. 8 ✓ “between the Training and HAT treatments (p = .166)” |  |
+
+*Why E5_text is the main estimate:* Only estimate of this contrast.
+
+### E6 — In Creative picture idea generation tasks, Training versus Human-Human Team (HHT) on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E6_text | main | text | Comparison between Training and HHT grades |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.69 |  |  |  | p. 8 ✓ “between the Training and HHT treatments (p = .690)” |  |
+
+*Why E6_text is the main estimate:* Only estimate of this contrast.
+
+### E7 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Pure ChatGPT Outputs on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E7_here | main | Table D.4, col Human Outputs: Individual with ChatGPT Access, row Theme "here" | Raw difference of means |  | 6.93 |  |  | 6.71 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “6.71” |  |
+| E7_skill | supporting | Table D.4, col Human Outputs: Individual with ChatGPT Access, row Theme "skill" | Raw difference of means |  | 5.85 |  |  | 5.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “5.70” |  |
+
+*Why E7_here is the main estimate:* Estimate for one of the two tasks directly compared in the table.
+
+### E8 — In Creative picture idea generation tasks, Training versus Pure ChatGPT Outputs on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E8_here | main | Table D.4, col Human Outputs: Individual with ChatGPT and training, row Theme "here" | Raw difference of means |  | 6.93 |  |  | 6.72 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “6.72” |  |
+| E8_skill | supporting | Table D.4, col Human Outputs: Individual with ChatGPT and training, row Theme "skill" | Raw difference of means |  | 5.85 |  |  | 5.82 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “5.82” |  |
+
+*Why E8_here is the main estimate:* Estimate for one of the two tasks directly compared.
+
+### E9 — In Creative picture idea generation tasks, Control (HI) versus Pure ChatGPT Outputs on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E9_here | main | Table D.4, col Human Outputs: Individual without ChatGPT Access, row Theme "here" | Raw difference of means |  | 6.93 |  |  | 6.5 |  |  |  |  |  |  |  |  |  | *** |  |  | p. 20 ✓ “6.50***” |  |
+| E9_skill | supporting | Table D.4, col Human Outputs: Individual without ChatGPT Access, row Theme "skill" | Raw difference of means |  | 5.85 |  |  | 5.39 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “5.39” |  |
+
+*Why E9_here is the main estimate:* Estimate for one of the two tasks directly compared.
+
+### E10 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Pure ChatGPT Outputs on Creative performance (Image-text grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E10_here | main | Table D.4, col Human Outputs: Team of Two Participants, row Theme "here" | Raw difference of means |  | 6.93 |  |  | 6.64 |  |  |  |  |  |  |  |  |  | * |  |  | p. 20 ✓ “6.64*” |  |
+| E10_skill | supporting | Table D.4, col Human Outputs: Team of Two Participants, row Theme "skill" | Raw difference of means |  | 5.85 |  |  | 5.89 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “5.89” |  |
+
+*Why E10_here is the main estimate:* Estimate for one of the two tasks directly compared.
+
+### E11 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades), for higher vs lower DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E11_T4_C1 | main | Table 4, col (1), row HAT × DAT | Random-effect model with linear interaction |  | 5.93 |  |  |  |  | 336 | -0.010 | -0.01 | interaction | points | 0.014 |  |  |  |  | session level | p. 9 ✓ “-0.010” |  |
+
+*Why E11_T4_C1 is the main estimate:* The sole estimate provided for this exact subgroup (linear interaction term).
+
+### E12 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades), for higher vs lower DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E12_T4_C1 | main | Table 4, col (1), row Training × DAT | Random-effect model with linear interaction |  | 5.93 |  |  |  |  | 336 | -0.001 | -0.001 | interaction | points | 0.006 |  |  |  |  | session level | p. 9 ✓ “-0.001” |  |
+
+*Why E12_T4_C1 is the main estimate:* The sole estimate provided for this subgroup (linear interaction term).
+
+### E13 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades), for quadratic DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E13_T4_C2 | main | Table 4, col (2), row HAT × DAT2 | Random-effect model with quadratic interaction |  | 5.93 |  |  |  |  | 336 | -0.003*** | -0.003 | interaction | points | 0.001 |  |  | *** |  | session level | p. 9 ✓ “-0.003***” |  |
+
+*Why E13_T4_C2 is the main estimate:* The sole estimate for the quadratic interaction term.
+
+### E14 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades), for quadratic DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E14_T4_C2 | main | Table 4, col (2), row Training × DAT2 | Random-effect model with quadratic interaction |  | 5.93 |  |  |  |  | 336 | -0.003*** | -0.003 | interaction | points | 0.0 |  |  | *** |  | session level | p. 9 ✓ “-0.003***” |  |
+
+*Why E14_T4_C2 is the main estimate:* The sole estimate for the quadratic interaction term.
+
+### E15 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Image-text grades), for prior experience with AI drawing tools vs no experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_TD3_C2 | main | Table D.3, col (2), row HAT × Drawing AI Exp | Random-effect model interacting treatment with Drawing AI Exp dummy |  | 5.93 |  |  |  |  | 544 | 0.015 | 0.015 | interaction | points | 0.131 |  |  |  |  | session level | p. 20 ✓ “0.015” |  |
+
+*Why E15_TD3_C2 is the main estimate:* Only estimate of this interaction.
+
+### E16 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Image-text grades), for prior experience with AI drawing tools vs no experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_TD3_C2 | main | Table D.3, col (2), row Training × Drawing AI Exp | Random-effect model interacting treatment with Drawing AI Exp dummy |  | 5.93 |  |  |  |  | 544 | 0.185** | 0.185 | interaction | points | 0.089 |  |  | ** |  | session level | p. 20 ✓ “0.185**” |  |
+
+*Why E16_TD3_C2 is the main estimate:* Only estimate of this interaction.
+
+### E17 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Image-text grades), for prior experience with AI drawing tools vs no experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_TD3_C2 | main | Table D.3, col (2), row HHT × Drawing AI Exp | Random-effect model interacting treatment with Drawing AI Exp dummy |  | 5.93 |  |  |  |  | 544 | -0.105 | -0.105 | interaction | points | 0.126 |  |  |  |  | session level | p. 20 ✓ “-0.105” |  |
+
+*Why E17_TD3_C2 is the main estimate:* Only estimate of this interaction.
+
+### E18 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_T3_C5 | main | Table 3, col (5), row HAT | Random-effect model with controls for unbalanced variables |  | 6.1 |  |  |  |  | 600 | 0.090 | 0.09 | regression_coefficient | points | 0.094 |  |  |  |  | session level | p. 8 ✓ “0.090” |  |
+| E18_T2_raw | robustness | Table 2, panel Panel B. Text-only submissions, col HAT, row Non-standardized Grades | Raw difference of means without controls | 126 | 6.1 | 2.25 | 120 | 6.22 | 2.16 |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “6.22” |  |
+
+*Why E18_T3_C5 is the main estimate:* The main specification corresponding to the one highlighted in text for O1.
+
+### E19 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_T3_C5 | main | Table 3, col (5), row Training | Random-effect model with controls for unbalanced variables |  | 6.1 |  |  |  |  | 600 | 0.165* | 0.165 | regression_coefficient | points | 0.09 |  |  | * |  | session level | p. 8 ✓ “0.165*” |  |
+
+*Why E19_T3_C5 is the main estimate:* The main specification corresponding to the one highlighted in text for O1.
+
+### E20 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Text-only grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E20_T3_C5 | main | Table 3, col (5), row HHT | Random-effect model with controls for unbalanced variables |  | 6.1 |  |  |  |  | 600 | 0.185** | 0.185 | regression_coefficient | points | 0.091 |  |  | ** |  | session level | p. 8 ✓ “0.185**” |  |
+
+*Why E20_T3_C5 is the main estimate:* The main specification corresponding to the one highlighted in text for O1.
+
+### E21 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Pure ChatGPT Outputs on Creative performance (Text-only grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E21_here | main | Table D.5, col Human Outputs: Individual with ChatGPT Access, row Theme "here" | Raw difference of means |  | 6.9 |  |  | 6.84 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “6.84” |  |
+| E21_skill | supporting | Table D.5, col Human Outputs: Individual with ChatGPT Access, row Theme "skill" | Raw difference of means |  | 5.45 |  |  | 5.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “5.60” |  |
+
+*Why E21_here is the main estimate:* Estimate for one of the two tasks directly compared.
+
+### E22 — In Creative picture idea generation tasks, Training versus Pure ChatGPT Outputs on Creative performance (Text-only grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E22_here | main | Table D.5, col Human Outputs: Individual with ChatGPT and training, row Theme "here" | Raw difference of means |  | 6.9 |  |  | 6.91 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “6.91” |  |
+
+*Why E22_here is the main estimate:* Estimate for one of the two tasks directly compared.
+
+### E23 — In Creative picture idea generation tasks, Control (HI) versus Pure ChatGPT Outputs on Creative performance (Text-only grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_here | main | Table D.5, col Human Outputs: Individual without ChatGPT Access, row Theme "here" | Raw difference of means |  | 6.9 |  |  | 6.82 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “6.82” |  |
+
+*Why E23_here is the main estimate:* Estimate for one of the two tasks directly compared.
+
+### E24 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Pure ChatGPT Outputs on Creative performance (Text-only grades)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_here | main | Table D.5, col Human Outputs: Team of Two Participants, row Theme "here" | Raw difference of means |  | 6.9 |  |  | 6.85 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “6.85” |  |
+
+*Why E24_here is the main estimate:* Estimate for one of the two tasks directly compared.
+
+### E25 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades), for higher vs lower DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_T4_C3 | main | Table 4, col (3), row HAT × DAT | Random-effect model with linear interaction |  | 6.1 |  |  |  |  | 356 | 0.006 | 0.006 | interaction | points | 0.018 |  |  |  |  | session level | p. 9 ✓ “0.006” |  |
+
+*Why E25_T4_C3 is the main estimate:* Only estimate of this interaction.
+
+### E26 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades), for higher vs lower DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E26_T4_C3 | main | Table 4, col (3), row Training × DAT | Random-effect model with linear interaction |  | 6.1 |  |  |  |  | 356 | 0.006 | 0.006 | interaction | points | 0.009 |  |  |  |  | session level | p. 9 ✓ “0.006” |  |
+
+*Why E26_T4_C3 is the main estimate:* Only estimate of this interaction.
+
+### E27 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades), for quadratic DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E27_T4_C4 | main | Table 4, col (4), row HAT × DAT2 | Random-effect model with quadratic interaction |  | 6.1 |  |  |  |  | 356 | -0.002*** | -0.002 | interaction | points | 0.001 |  |  | *** |  | session level | p. 9 ✓ “-0.002***” |  |
+
+*Why E27_T4_C4 is the main estimate:* Only estimate for the quadratic interaction term.
+
+### E28 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades), for quadratic DAT score
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E28_T4_C4 | main | Table 4, col (4), row Training × DAT2 | Random-effect model with quadratic interaction |  | 6.1 |  |  |  |  | 356 | -0.002*** | -0.002 | interaction | points | 0.001 |  |  | *** |  | session level | p. 9 ✓ “-0.002***” |  |
+
+*Why E28_T4_C4 is the main estimate:* Only estimate for the quadratic interaction term.
+
+### E29 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creative performance (Text-only grades), for prior experience with AI drawing tools vs no experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E29_TD3_C4 | main | Table D.3, col (4), row HAT × Drawing AI Exp | Random-effect model interacting treatment with Drawing AI Exp dummy |  | 6.1 |  |  |  |  | 596 | 0.165 | 0.165 | interaction | points | 0.171 |  |  |  |  | session level | p. 20 ✓ “0.165” |  |
+
+*Why E29_TD3_C4 is the main estimate:* Only estimate of this interaction.
+
+### E30 — In Creative picture idea generation tasks, Training versus Control (HI) on Creative performance (Text-only grades), for prior experience with AI drawing tools vs no experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E30_TD3_C4 | main | Table D.3, col (4), row Training × Drawing AI Exp | Random-effect model interacting treatment with Drawing AI Exp dummy |  | 6.1 |  |  |  |  | 596 | 0.148* | 0.148 | interaction | points | 0.085 |  |  | * |  | session level | p. 20 ✓ “0.148*” |  |
+
+*Why E30_TD3_C4 is the main estimate:* Only estimate of this interaction.
+
+### E31 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creative performance (Text-only grades), for prior experience with AI drawing tools vs no experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E31_TD3_C4 | main | Table D.3, col (4), row HHT × Drawing AI Exp | Random-effect model interacting treatment with Drawing AI Exp dummy |  | 6.1 |  |  |  |  | 596 | -0.106 | -0.106 | interaction | points | 0.093 |  |  |  |  | session level | p. 20 ✓ “-0.106” |  |
+
+*Why E31_TD3_C4 is the main estimate:* Only estimate of this interaction.
+
+### E32 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Coefficient of Variation of grades
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E32_here | main | Table 5, col HAT, row Here | Group means of Coefficient of Variation |  | 0.072 |  |  | 0.062 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “0.062” |  |
+| E32_skill | supporting | Table 5, col HAT, row Skill | Group means of Coefficient of Variation |  | 0.155 |  |  | 0.137 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “0.137” |  |
+
+*Why E32_here is the main estimate:* Estimate for one of the two themes evaluated.
+
+### E33 — In Creative picture idea generation tasks, Training versus Control (HI) on Coefficient of Variation of grades
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E33_here | main | Table 5, col Training, row Here | Group means of Coefficient of Variation |  | 0.072 |  |  | 0.059 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “0.059” |  |
+
+*Why E33_here is the main estimate:* Estimate for one of the two themes evaluated.
+
+### E34 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Gini Coefficient of potential payments
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E34_here | main | Table 5, col HAT, row Here | Group means of Gini Coefficient |  | 0.04 |  |  | 0.035 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “0.035” |  |
+
+*Why E34_here is the main estimate:* Estimate for one of the two themes evaluated.
+
+### E35 — In Creative picture idea generation tasks, Training versus Control (HI) on Gini Coefficient of potential payments
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E35_here | main | Table 5, col Training, row Here | Group means of Gini Coefficient |  | 0.04 |  |  | 0.033 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “0.033” |  |
+
+*Why E35_here is the main estimate:* Estimate for one of the two themes evaluated.
+
+### E36 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Willingness to pay for access to ChatGPT
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E36_T6_C2 | main | Table 6, col (2), row HAT | OLS regression with controls for unbalanced variables |  | 1.53 |  |  |  |  | 302 | -0.517 | -0.517 | regression_coefficient | Yuan | 0.357 |  |  |  |  | session level | p. 11 ✓ “-0.517” |  |
+| E36_T6_C1 | supporting | Table 6, col (1), row HAT | OLS regression with no controls |  | 1.53 |  |  |  |  | 302 | -0.466 | -0.466 | regression_coefficient | Yuan | 0.324 |  |  |  |  | session level | p. 11 ✓ “-0.466” |  |
+
+*Why E36_T6_C2 is the main estimate:* The specification that controls for variables unbalanced across the experimental groups.
+
+### E37 — In Creative picture idea generation tasks, Training versus Control (HI) on Willingness to pay for access to ChatGPT
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E37_T6_C2 | main | Table 6, col (2), row Training | OLS regression with controls for unbalanced variables |  | 1.53 |  |  |  |  | 302 | -0.187 | -0.187 | regression_coefficient | Yuan | 0.42 |  |  |  |  | session level | p. 11 ✓ “-0.187” |  |
+
+*Why E37_T6_C2 is the main estimate:* The specification that controls for variables unbalanced across the experimental groups.
+
+### E38 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Willingness to pay for access to ChatGPT
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E38_T6_C2 | main | Table 6, col (2), row HHT | OLS regression with controls for unbalanced variables |  | 1.53 |  |  |  |  | 302 | -0.890* | -0.89 | regression_coefficient | Yuan | 0.424 |  |  | * |  | session level | p. 11 ✓ “-0.890*” |  |
+
+*Why E38_T6_C2 is the main estimate:* The specification that controls for variables unbalanced across the experimental groups.
+
+### E39 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-reported satisfaction
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E39_text_raw | main | text | Raw difference in points |  | 6.73 |  |  |  |  |  | 0.37 | 0.37 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “0.37 points” | p. 11 ✓ “Self-reported levels of satisfaction (scale of 1 to 10) increased from 6.73 points in the Control treatment by 0.37 points” |
+| E39_text_SD | supporting | text | Standardized difference |  |  |  |  |  |  |  | 0.17 | 0.17 | standardized_difference | SDs |  |  |  |  |  |  | p. 11 ✓ “0.17 SDs” | p. 11 ✓ “(0.17 SDs)” |
+
+*Why E39_text_raw is the main estimate:* The estimate explicitly reported in text as the main finding for this variable.
+
+### E40 — In Creative picture idea generation tasks, Training versus Control (HI) on Self-reported satisfaction
 
 *No estimate mapped.*
 
-### E5 — In Creative Picture Generation Task, Training versus Human-Human Team (HHT) on Image-text grades, for Full sample
+### E41 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-reported satisfaction
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E41_text_raw | main | text | Raw difference in points |  | 6.73 |  |  |  |  |  | 0.45 | 0.45 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “0.45 points” | p. 11 ✓ “and 0.45 points (0.21 SDs) in the HAT treatment and HHT treatment, respectively.” |
+| E41_text_SD | supporting | text | Standardized difference |  |  |  |  |  |  |  | 0.21 | 0.21 | standardized_difference | SDs |  |  |  |  |  |  | p. 11 ✓ “0.21 SDs” | p. 11 ✓ “(0.21 SDs)” |
+
+*Why E41_text_raw is the main estimate:* The estimate explicitly reported in text as the main finding for this variable.
+
+### E42 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-reported self-efficacy
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E42_text_raw | main | text | Raw difference in points |  | 6.89 |  |  |  |  |  | 0.33 | 0.33 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “0.33 points” | p. 11 ✓ “self-reported levels of self-efficacy (scale of 1 to 10) increased from 6.89 points in the Control treatment by 0.33 points” |
+| E42_text_SD | supporting | text | Standardized difference |  |  |  |  |  |  |  | 0.15 | 0.15 | standardized_difference | SDs |  |  |  |  |  |  | p. 11 ✓ “0.15 SDs” | p. 11 ✓ “(0.15 SDs)” |
+
+*Why E42_text_raw is the main estimate:* The estimate explicitly reported in text as the main finding for this variable.
+
+### E43 — In Creative picture idea generation tasks, Training versus Control (HI) on Self-reported self-efficacy
 
 *No estimate mapped.*
 
-### E6 — In Creative Picture Generation Task, Training versus Human-AI Team (HAT) on Image-text grades, for Full sample
+### E44 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-reported self-efficacy
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E44_text_raw | main | text | Raw difference in points |  | 6.89 |  |  |  |  |  | 0.54 | 0.54 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “0.54 points” | p. 11 ✓ “and 0.54 points (0.25 SDs) in the HAT treatment and HHT treatment, respectively.” |
+| E44_text_SD | supporting | text | Standardized difference |  |  |  |  |  |  |  | 0.25 | 0.25 | standardized_difference | SDs |  |  |  |  |  |  | p. 11 ✓ “0.25 SDs” | p. 11 ✓ “(0.25 SDs)” |
+
+*Why E44_text_raw is the main estimate:* The estimate explicitly reported in text as the main finding for this variable.
+
+### E45 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Perceived meaningfulness of the task
 
 *No estimate mapped.*
 
-### E7 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Text-only grades, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7_main | main | Table 3, col (5), row HAT | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 600 | 0.090 | 0.09 | regression_coefficient | points | 0.094 |  |  |  |  | session level | p. 8 ✗ “HAT \| 0.090” |  |
-
-*Why est_E7_main is the main estimate:* Column 5 is the text-only counterpart to the main specification.
-
-### E8 — In Creative Picture Generation Task, Training versus Control (HI) on Text-only grades, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8_main | main | Table 3, col (5), row Training | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 600 | 0.165* | 0.165 | regression_coefficient | points | 0.09 |  |  | * |  | session level | p. 8 ✓ “Training \| 0.165*” |  |
-
-*Why est_E8_main is the main estimate:* Column 5 is the text-only counterpart to the main specification.
-
-### E9 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Text-only grades, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9_main | main | Table 3, col (5), row HHT | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 600 | 0.185** | 0.185 | regression_coefficient | points | 0.091 |  |  | ** |  | session level | p. 8 ✗ “HHT \| 0.185**” |  |
-
-*Why est_E9_main is the main estimate:* Column 5 is the text-only counterpart to the main specification.
-
-### E10 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text grades, for by DAT score
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10_main | main | Table 4, col (2), row HAT × DAT | Random-effect models, clustered SEs, including quadratic interaction |  |  |  |  |  |  | 336 | 0.493*** | 0.493 | interaction | points | 0.103 |  |  | *** |  | session level | p. 9 ✓ “HAT × DAT \| 0.493***” |  |
-
-*Why est_E10_main is the main estimate:* Column 2 is highlighted in the text for capturing the non-linear relationship.
-
-### E11 — In Creative Picture Generation Task, Training versus Control (HI) on Image-text grades, for by DAT score
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11_main | main | Table 4, col (2), row Training × DAT | Random-effect models, clustered SEs, including quadratic interaction |  |  |  |  |  |  | 336 | 0.539*** | 0.539 | interaction | points | 0.071 |  |  | *** |  | session level | p. 9 ✓ “Training × DAT \| 0.539***” |  |
-
-*Why est_E11_main is the main estimate:* Column 2 is highlighted in the text for capturing the non-linear relationship.
-
-### E12 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Text-only grades, for by DAT score
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_main | main | Table 4, col (4), row HAT × DAT | Random-effect models, clustered SEs, including quadratic interaction |  |  |  |  |  |  | 356 | 0.392*** | 0.392 | interaction | points | 0.151 |  |  | *** |  | session level | p. 9 ✓ “HAT × DAT \| 0.392***” |  |
-
-*Why est_E12_main is the main estimate:* Column 4 is the text-only counterpart for the non-linear specification.
-
-### E13 — In Creative Picture Generation Task, Training versus Control (HI) on Text-only grades, for by DAT score
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13_main | main | Table 4, col (4), row Training × DAT | Random-effect models, clustered SEs, including quadratic interaction |  |  |  |  |  |  | 356 | 0.383*** | 0.383 | interaction | points | 0.134 |  |  | *** |  | session level | p. 9 ✓ “Training × DAT \| 0.383***” |  |
-
-*Why est_E13_main is the main estimate:* Column 4 is the text-only counterpart for the non-linear specification.
-
-### E14 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Coefficient of variation of the grade, for Full sample
+### E46 — In Creative picture idea generation tasks, Training versus Control (HI) on Perceived meaningfulness of the task
 
 *No estimate mapped.*
 
-### E15 — In Creative Picture Generation Task, Training versus Control (HI) on Coefficient of variation of the grade, for Full sample
+### E47 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Perceived meaningfulness of the task
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E47_1 | main | text | Difference of means |  | 6.6 |  |  |  |  |  | 0.44 | 0.44 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “As to the participants’ perceived levels regarding how meaningful the task is (on a scale of 1 to 10), teamwork increases it by 0.44 points (0.19 SDs) compared to the Control treatment, whose average level equals to 6.60 points” |  |
+| E47_2 | supporting | text | Difference of means in standard deviations |  | 6.6 |  |  |  |  |  | 0.19 | 0.19 | standardized_difference | SDs |  |  |  |  |  |  | p. 11 ✓ “teamwork increases it by 0.44 points (0.19 SDs) compared to the Control treatment” |  |
+
+*Why E47_1 is the main estimate:* Only estimate reported in raw outcome units
+
+### E48 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Belief that AI is creative
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E48_1 | main | text | Difference of means |  | 6.25 |  |  |  |  |  | 0.69 | -0.69 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “experience of interacting with ChatGPT in the HAT treatment makes people less likely to believe that AI systems are creative (a decrease from 6.25 points out of the 1–10 scale in the Control treatment by 0.69 points, 0.35 SDs)” |  |
+| E48_2 | supporting | text | Difference of means in standard deviations |  | 6.25 |  |  |  |  |  | 0.35 | -0.35 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “a decrease from 6.25 points out of the 1–10 scale in the Control treatment by 0.69 points, 0.35 SDs” |  |
+
+*Why E48_1 is the main estimate:* Only estimate reported in raw outcome units
+
+### E49 — In Creative picture idea generation tasks, Training versus Control (HI) on Belief that AI is creative
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E49_1 | main | text | Difference of means |  | 6.25 |  |  |  |  |  | 0.61 | 0.61 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “The increases for the above-mentioned four opinion questions equal to 0.61 points (0.30 SD), 0.13 points (0.07 SD), 0.32 points (0.17 SD), and 0.24 points (0.13 SD), respectively.” |  |
+| E49_2 | supporting | text | Difference of means in standard deviations |  | 6.25 |  |  |  |  |  | 0.30 | 0.3 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “0.61 points (0.30 SD)” |  |
+
+*Why E49_1 is the main estimate:* Only estimate reported in raw outcome units
+
+### E50 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Belief that AI is creative
 
 *No estimate mapped.*
 
-### E16 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Gini coefficient of potential payments, for Full sample
+### E51 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Belief that AI replaces human in creativity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E51_1 | main | text | Difference of means |  | 5.1 |  |  |  |  |  | 0.56 | -0.56 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “less likely to believe that AI might replace human in creative sectors (a decrease from 5.10 points out of the 1–10 scale in the Control treatment by 0.56 points, 0.28 SDs)” |  |
+| E51_2 | supporting | text | Difference of means in standard deviations |  | 5.1 |  |  |  |  |  | 0.28 | -0.28 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “a decrease from 5.10 points out of the 1–10 scale in the Control treatment by 0.56 points, 0.28 SDs” |  |
+
+*Why E51_1 is the main estimate:* Only estimate reported in raw outcome units
+
+### E52 — In Creative picture idea generation tasks, Training versus Control (HI) on Belief that AI replaces human in creativity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E52_1 | main | text | Difference of means |  | 5.1 |  |  |  |  |  | 0.13 | 0.13 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “The increases for the above-mentioned four opinion questions equal to 0.61 points (0.30 SD), 0.13 points (0.07 SD), 0.32 points (0.17 SD), and 0.24 points (0.13 SD), respectively.” |  |
+| E52_2 | supporting | text | Difference of means in standard deviations |  | 5.1 |  |  |  |  |  | 0.07 | 0.07 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “0.13 points (0.07 SD)” |  |
+
+*Why E52_1 is the main estimate:* Only estimate reported in raw outcome units
+
+### E53 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Belief that AI replaces human in creativity
 
 *No estimate mapped.*
 
-### E17 — In Creative Picture Generation Task, Training versus Control (HI) on Gini coefficient of potential payments, for Full sample
+### E54 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Optimism about AI in creativity enhancement
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E54_1 | main | text | Descriptive level comparison with no effect estimate printed |  | 6.65 |  |  | 6.34 |  |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “the average values for the Control and HAT treatments equals 6.65 points and 6.34 points out of the 1–10 scale, respectively” |  |
+
+*Why E54_1 is the main estimate:* Only estimate of this estimand reported in the text
+
+### E55 — In Creative picture idea generation tasks, Training versus Control (HI) on Optimism about AI in creativity enhancement
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E55_1 | main | text | Difference of means |  | 6.65 |  |  |  |  |  | 0.32 | 0.32 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “The increases for the above-mentioned four opinion questions equal to 0.61 points (0.30 SD), 0.13 points (0.07 SD), 0.32 points (0.17 SD), and 0.24 points (0.13 SD), respectively.” |  |
+| E55_2 | supporting | text | Difference of means in standard deviations |  | 6.65 |  |  |  |  |  | 0.17 | 0.17 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “0.32 points (0.17 SD)” |  |
+
+*Why E55_1 is the main estimate:* Only estimate reported in raw outcome units
+
+### E56 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Optimism about AI in creativity enhancement
 
 *No estimate mapped.*
 
-### E18 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Willingness to pay (WTP) for ChatGPT access, for Full sample
+### E57 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Optimism about AI in general
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_main | main | Table 6, col (2), row HAT | OLS regression models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 302 | -0.517 | -0.517 | regression_coefficient | Yuan | 0.357 |  |  |  |  | session level | p. 11 ✗ “HAT \| -0.517” |  |
+| E57_1 | main | text | Descriptive level comparison with no effect estimate printed |  | 7.3 |  |  | 7.49 |  |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “the mean values for the Control and HAT treatments equal to 7.30 points and 7.49 points out of the 1–10 scale, respectively” |  |
 
-*Why est_E18_main is the main estimate:* Column 2 includes the preferred control variables according to the text.
+*Why E57_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E19 — In Creative Picture Generation Task, Training versus Control (HI) on Willingness to pay (WTP) for ChatGPT access, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19_main | main | Table 6, col (2), row Training | OLS regression models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 302 | -0.187 | -0.187 | regression_coefficient | Yuan | 0.42 |  |  |  |  | session level | p. 11 ✓ “Training \| -0.187” |  |
-
-*Why est_E19_main is the main estimate:* Column 2 includes the preferred control variables according to the text.
-
-### E20 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Willingness to pay (WTP) for ChatGPT access, for Full sample
+### E58 — In Creative picture idea generation tasks, Training versus Control (HI) on Optimism about AI in general
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20_main | main | Table 6, col (2), row HHT | OLS regression models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 302 | -0.890* | -0.89 | regression_coefficient | Yuan | 0.424 |  |  | * |  | session level | p. 11 ✗ “HHT \| -0.890*” |  |
+| E58_1 | main | text | Difference of means |  | 7.3 |  |  |  |  |  | 0.24 | 0.24 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “The increases for the above-mentioned four opinion questions equal to 0.61 points (0.30 SD), 0.13 points (0.07 SD), 0.32 points (0.17 SD), and 0.24 points (0.13 SD), respectively.” |  |
+| E58_2 | supporting | text | Difference of means in standard deviations |  | 7.3 |  |  |  |  |  | 0.13 | 0.13 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “0.24 points (0.13 SD)” |  |
 
-*Why est_E20_main is the main estimate:* Column 2 includes the preferred control variables according to the text.
+*Why E58_1 is the main estimate:* Only estimate reported in raw outcome units
 
-### E21 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-reported satisfaction, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  | 6.73 |  |  |  |  |  | 0.37 | 0.37 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “increased from 6.73 points in the Control treatment by 0.37 points (0.17 SDs) and 0.45 points (0.21 SDs) in the HAT treatment” |  |
-
-*Why est_E21_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E22 — In Creative Picture Generation Task, Training versus Control (HI) on Self-reported satisfaction, for Full sample
+### E59 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Optimism about AI in general
 
 *No estimate mapped.*
 
-### E23 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-reported satisfaction, for Full sample
+### E60 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Creativity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E23_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  | 6.73 |  |  |  |  |  | 0.45 | 0.45 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “and 0.45 points (0.21 SDs) in the HAT treatment and HHT treatment, respectively.” |  |
+| E60_1 | main | text | Difference of means in standard deviations |  | 55.2 |  |  |  |  |  | 0.12 | 0.12 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “After interacting with ChatGPT in the HAT treatment, the self-rated creativity increases by 0.12 SDs” |  |
 
-*Why est_E23_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E60_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E24 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-reported self-efficacy, for Full sample
+### E61 — In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Creativity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E24_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  | 6.89 |  |  |  |  |  | 0.33 | 0.33 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “increased from 6.89 points in the Control treatment by 0.33 points (0.15 SDs)” |  |
+| E61_1 | main | text | Difference of means in standard deviations |  | 55.2 |  |  |  |  |  | 0.23 | 0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “For the Training treatment, the self-rated creativity and problem-solving skills increase by 0.23 SDs and 0.19 SDs, respectively” |  |
 
-*Why est_E24_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E61_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E25 — In Creative Picture Generation Task, Training versus Control (HI) on Self-reported self-efficacy, for Full sample
+### E62 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Creativity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E62_1 | main | text | Difference of means in standard deviations |  | 55.2 |  |  |  |  |  | 0.23 | 0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs, 0.17 SDs, and 0.10 SDs, respectively” |  |
+
+*Why E62_1 is the main estimate:* Only estimate of this estimand reported in the text
+
+### E63 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Problem-solving
 
 *No estimate mapped.*
 
-### E26 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-reported self-efficacy, for Full sample
+### E64 — In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Problem-solving
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E26_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  | 6.89 |  |  |  |  |  | 0.54 | 0.54 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “and 0.54 points (0.25 SDs) in the HAT treatment and HHT treatment, respectively.” |  |
+| E64_1 | main | text | Difference of means in standard deviations |  | 58.9 |  |  |  |  |  | 0.19 | 0.19 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “For the Training treatment, the self-rated creativity and problem-solving skills increase by 0.23 SDs and 0.19 SDs, respectively” |  |
 
-*Why est_E26_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E64_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E27 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Perceived meaningfulness of the task, for Full sample
+### E65 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Problem-solving
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E65_1 | main | text | Difference of means in standard deviations |  | 58.9 |  |  |  |  |  | 0.17 | 0.17 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs, 0.17 SDs, and 0.10 SDs, respectively” |  |
+
+*Why E65_1 is the main estimate:* Only estimate of this estimand reported in the text
+
+### E66 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Communication
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E66_1 | main | text | Difference of means in standard deviations |  | 60.2 |  |  |  |  |  | 0.12 | -0.12 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “the self-rated communication skill decreases by 0.12 SDs” |  |
+
+*Why E66_1 is the main estimate:* Only estimate of this estimand reported in the text
+
+### E67 — In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Communication
 
 *No estimate mapped.*
 
-### E28 — In Creative Picture Generation Task, Training versus Control (HI) on Perceived meaningfulness of the task, for Full sample
+### E68 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Communication
 
 *No estimate mapped.*
 
-### E29 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Perceived meaningfulness of the task, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E29_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  | 6.6 |  |  |  |  |  | 0.44 | 0.44 | mean_difference | points |  |  |  |  |  |  | p. 11 ✓ “teamwork increases it by 0.44 points (0.19 SDs) compared to the Control treatment” |  |
-
-*Why est_E29_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E30 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: AI is creative, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E30_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  | 6.25 |  |  |  |  |  | -0.69 | -0.69 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “makes people less likely to believe that AI systems are creative (a decrease from 6.25 points... by 0.69 points)” |  |
-
-*Why est_E30_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E31 — In Creative Picture Generation Task, Training versus Control (HI) on Opinion: AI is creative, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E31_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.61 | 0.61 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “The increases for the above-mentioned four opinion questions equal to 0.61 points (0.30 SD), 0.13 points...” |  |
-
-*Why est_E31_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E32 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: AI is creative, for Full sample
+### E69 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Collaboration
 
 *No estimate mapped.*
 
-### E33 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: AI replaces human in creativity, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E33_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  | 5.1 |  |  |  |  |  | -0.56 | -0.56 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “less likely to believe that AI might replace human in creative sectors (a decrease from 5.10 points... by 0.56 points)” |  |
-
-*Why est_E33_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E34 — In Creative Picture Generation Task, Training versus Control (HI) on Opinion: AI replaces human in creativity, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E34_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.13 | 0.13 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “0.13 points (0.07 SD)” |  |
-
-*Why est_E34_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E35 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: AI replaces human in creativity, for Full sample
+### E70 — In Creative picture idea generation tasks, Training versus Control (HI) on Self-rated skill: Collaboration
 
 *No estimate mapped.*
 
-### E36 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: Optimistic about AI in creativity enhancement, for Full sample
+### E71 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Collaboration
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E71_1 | main | text | Difference of means in standard deviations |  | 59.0 |  |  |  |  |  | 0.10 | 0.1 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “human-human collaboration boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs, 0.17 SDs, and 0.10 SDs, respectively” |  |
+
+*Why E71_1 is the main estimate:* Only estimate of this estimand reported in the text
+
+### E72 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creativity: DAT score
 
 *No estimate mapped.*
 
-### E37 — In Creative Picture Generation Task, Training versus Control (HI) on Opinion: Optimistic about AI in creativity enhancement, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E37_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.32 | 0.32 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “0.32 points (0.17 SD)” |  |
-
-*Why est_E37_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E38 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: Optimistic about AI in creativity enhancement, for Full sample
+### E73 — In Creative picture idea generation tasks, Training versus Control (HI) on Creativity: DAT score
 
 *No estimate mapped.*
 
-### E39 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Opinion: Optimistic about AI in general, for Full sample
+### E74 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creativity: DAT score
 
 *No estimate mapped.*
 
-### E40 — In Creative Picture Generation Task, Training versus Control (HI) on Opinion: Optimistic about AI in general, for Full sample
+### E75 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Creativity: modified-DAT score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E40_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.24 | 0.24 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “0.24 points (0.13 SD)” |  |
+| E75_1 | main | text | Difference of means in standard deviations |  | 81.6 |  |  |  |  |  | 0.19 | 0.19 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “Last, experiencing ChatGPT access and experiencing teamwork both lead to an increase of 0.19 SDs in the modified-DAT score” |  |
 
-*Why est_E40_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E75_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E41 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Opinion: Optimistic about AI in general, for Full sample
+### E76 — In Creative picture idea generation tasks, Training versus Control (HI) on Creativity: modified-DAT score
 
 *No estimate mapped.*
 
-### E42 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Creativity, for Full sample
+### E77 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Creativity: modified-DAT score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E42_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.12 | 0.12 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “self-rated creativity increases by 0.12 SDs” |  |
+| E77_1 | main | text | Difference of means in standard deviations |  | 81.6 |  |  |  |  |  | 0.19 | 0.19 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “Last, experiencing ChatGPT access and experiencing teamwork both lead to an increase of 0.19 SDs in the modified-DAT score” |  |
 
-*Why est_E42_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E77_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E43 — In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Creativity, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E43_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.23 | 0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “self-rated creativity and problem-solving skills increase by 0.23 SDs” |  |
-
-*Why est_E43_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E44 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Creativity, for Full sample
+### E78 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Image-text grade > Text-only grade
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E44_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.23 | 0.23 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “boosts self-rated skills in creativity, problem-solving, and collaboration by 0.23 SDs” |  |
+| E78_1 | main | Table 8, col Image-text > Text-only (1), row HAT | Random-effect logit models, average marginal effects, clustered SEs |  |  |  |  |  |  |  | 0.075* | 0.075 | regression_coefficient | proportion | 0.038 |  |  |  |  | session | p. 14 ✓ “HAT \| 0.075* \| 0.118** \|” |  |
 
-*Why est_E44_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E78_1 is the main estimate:* Main table reporting this outcome
 
-### E45 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Problem-solving, for Full sample
-
-*No estimate mapped.*
-
-### E46 — In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Problem-solving, for Full sample
+### E79 — In Creative picture idea generation tasks, Training versus Control (HI) on Image-text grade > Text-only grade
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E46_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.19 | 0.19 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “and 0.19 SDs, respectively” |  |
+| E79_1 | main | Table 8, col Image-text > Text-only (1), row Training | Random-effect logit models, average marginal effects, clustered SEs |  |  |  |  |  |  |  | 0.145*** | 0.145 | regression_coefficient | proportion | 0.043 |  |  |  |  | session | p. 14 ✓ “Training \| 0.145*** \| 0.171** \|” |  |
 
-*Why est_E46_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E79_1 is the main estimate:* Main table reporting this outcome
 
-### E47 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Problem-solving, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E47_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.17 | 0.17 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✗ “0.17 SDs” |  |
-
-*Why est_E47_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
-
-### E48 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Communication, for Full sample
+### E80 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Image-text grade > Text-only grade
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E48_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | -0.12 | -0.12 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “self-rated communication skill decreases by 0.12 SDs” |  |
+| E80_1 | main | Table 8, col Image-text > Text-only (1), row HHT | Random-effect logit models, average marginal effects, clustered SEs |  |  |  |  |  |  |  | 0.066** | 0.066 | regression_coefficient | proportion | 0.032 |  |  |  |  | session | p. 14 ✓ “HHT \| 0.066** \| 0.086 \|” |  |
 
-*Why est_E48_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E80_1 is the main estimate:* Main table reporting this outcome
 
-### E49 — In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Communication, for Full sample
-
-*No estimate mapped.*
-
-### E50 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Communication, for Full sample
-
-*No estimate mapped.*
-
-### E51 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Self-rated skill: Collaboration, for Full sample
-
-*No estimate mapped.*
-
-### E52 — In Creative Picture Generation Task, Training versus Control (HI) on Self-rated skill: Collaboration, for Full sample
-
-*No estimate mapped.*
-
-### E53 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Self-rated skill: Collaboration, for Full sample
+### E81 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Control (HI) on Image-text grade minus Text-only grade
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E53_main | main | text | Regression controlling for values reported pre-treatment and unbalanced variables |  |  |  |  |  |  |  | 0.10 | 0.1 | standardized_difference | SDs |  |  |  |  |  |  | p. 12 ✓ “and 0.10 SDs, respectively” |  |
+| E81_1 | main | Table 8, col Image-text minus Text-only (2), row HAT | Random-effects regression, clustered SEs |  |  |  |  |  |  |  | 0.118** | 0.118 | regression_coefficient | points | 0.053 |  |  |  |  | session | p. 14 ✓ “HAT \| 0.075* \| 0.118** \|” |  |
 
-*Why est_E53_main is the main estimate:* Number stated in text corresponding to the finding in Fig 4.
+*Why E81_1 is the main estimate:* Main table reporting this outcome
 
-### E54 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text > Text-only, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E54_main | main | Table 8, col (1), row HAT | Average marginal effects derived from random-effect logit models, clustered SEs |  |  |  |  |  |  | 548 | 0.075* | 0.075 | regression_coefficient | probability | 0.038 |  |  | * |  | session level | p. 14 ✗ “HAT \| 0.075*” |  |
-
-*Why est_E54_main is the main estimate:* Table 8 captures grade differences.
-
-### E55 — In Creative Picture Generation Task, Training versus Control (HI) on Image-text > Text-only, for Full sample
+### E82 — In Creative picture idea generation tasks, Training versus Control (HI) on Image-text grade minus Text-only grade
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E55_main | main | Table 8, col (1), row Training | Average marginal effects derived from random-effect logit models, clustered SEs |  |  |  |  |  |  | 548 | 0.145*** | 0.145 | regression_coefficient | probability | 0.043 |  |  | *** |  | session level | p. 14 ✓ “Training \| 0.145***” |  |
+| E82_1 | main | Table 8, col Image-text minus Text-only (2), row Training | Random-effects regression, clustered SEs |  |  |  |  |  |  |  | 0.171** | 0.171 | regression_coefficient | points | 0.069 |  |  |  |  | session | p. 14 ✓ “Training \| 0.145*** \| 0.171** \|” |  |
 
-*Why est_E55_main is the main estimate:* Table 8 captures grade differences.
+*Why E82_1 is the main estimate:* Main table reporting this outcome
 
-### E56 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text > Text-only, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E56_main | main | Table 8, col (1), row HHT | Average marginal effects derived from random-effect logit models, clustered SEs |  |  |  |  |  |  | 548 | 0.066** | 0.066 | regression_coefficient | probability | 0.032 |  |  | ** |  | session level | p. 14 ✗ “HHT \| 0.066**” |  |
-
-*Why est_E56_main is the main estimate:* Table 8 captures grade differences.
-
-### E57 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text minus Text-only, for Full sample
+### E83 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Control (HI) on Image-text grade minus Text-only grade
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E57_main | main | Table 8, col (2), row HAT | Random-effects estimates, clustered SEs |  |  |  |  |  |  | 548 | 0.118** | 0.118 | regression_coefficient | points | 0.053 |  |  | ** |  | session level | p. 14 ✗ “HAT \| 0.118**” |  |
+| E83_1 | main | Table 8, col Image-text minus Text-only (2), row HHT | Random-effects regression, clustered SEs |  |  |  |  |  |  |  | 0.086 | 0.086 | regression_coefficient | points | 0.055 |  |  |  |  | session | p. 14 ✓ “HHT \| 0.066** \| 0.086 \|” |  |
 
-*Why est_E57_main is the main estimate:* Table 8 captures grade differences.
+*Why E83_1 is the main estimate:* Main table reporting this outcome
 
-### E58 — In Creative Picture Generation Task, Training versus Control (HI) on Image-text minus Text-only, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E58_main | main | Table 8, col (2), row Training | Random-effects estimates, clustered SEs |  |  |  |  |  |  | 548 | 0.171** | 0.171 | regression_coefficient | points | 0.069 |  |  | ** |  | session level | p. 14 ✓ “Training \| 0.171**” |  |
-
-*Why est_E58_main is the main estimate:* Table 8 captures grade differences.
-
-### E59 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text minus Text-only, for Full sample
+### E84 — In Creative picture idea generation tasks, Training versus Human-AI Team (HAT) on Overlap percentage
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E59_main | main | Table 8, col (2), row HHT | Random-effects estimates, clustered SEs |  |  |  |  |  |  | 548 | 0.086 | 0.086 | regression_coefficient | points | 0.055 |  |  |  |  | session level | p. 14 ✗ “HHT \| 0.086” |  |
+| E84_1 | main | text | Descriptive level comparison with no effect estimate printed |  | 59.27 | 2.06 |  | 72.6 | 2.82 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “In the HAT treatment, the percentage of words in the submitted ideas that can be found in ChatGPT’s responses equaled to 59.27% (2.06 SDs); ... In the Training treatment, these two percentages significantly increased to 72.60% (2.82 SDs)” |  |
 
-*Why est_E59_main is the main estimate:* Table 8 captures grade differences.
+*Why E84_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E60 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Image-text grades, for by drawing AI experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E60_main | main | Table D.3, col (2), row HAT × Drawing AI Exp | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 544 | 0.015 | 0.015 | interaction | points | 0.131 |  |  |  |  | session level | p. 20 ✓ “HAT × Drawing AI Exp \| 0.015” |  |
-
-*Why est_E60_main is the main estimate:* Column 2 contains the authors' preferred specification based on table notes.
-
-### E61 — In Creative Picture Generation Task, Training versus Control (HI) on Image-text grades, for by drawing AI experience
+### E85 — In Creative picture idea generation tasks, Training versus Human-AI Team (HAT) on Subjective evaluation of ChatGPT's contribution
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E61_main | main | Table D.3, col (2), row Training × Drawing AI Exp | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 544 | 0.185** | 0.185 | interaction | points | 0.089 |  |  | ** |  | session level | p. 20 ✓ “Training × Drawing AI Exp \| 0.185**” |  |
+| E85_1 | main | text | Descriptive level comparison with no effect estimate printed |  | 39.1 | 1.74 |  | 56.27 | 2.8 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “When participants were asked to subjectively evaluate ChatGPT’s extent of contribution in percentage terms, their estimation equaled to 39.10% (1.74 SDs). In the Training treatment, these two percentages significantly increased to ... 56.27% (2.80 SDs), respectively.” |  |
 
-*Why est_E61_main is the main estimate:* Column 2 contains the authors' preferred specification based on table notes.
+*Why E85_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E62 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Image-text grades, for by drawing AI experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E62_main | main | Table D.3, col (2), row HHT × Drawing AI Exp | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 544 | -0.105 | -0.105 | interaction | points | 0.126 |  |  |  |  | session level | p. 20 ✓ “HHT × Drawing AI Exp \| -0.105” |  |
-
-*Why est_E62_main is the main estimate:* Column 2 contains the authors' preferred specification based on table notes.
-
-### E63 — In Creative Picture Generation Task, Human-AI Team (HAT) versus Control (HI) on Text-only grades, for by drawing AI experience
+### E86 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Task 1 (pre-treatment) on Time spent on the task, at Task 2
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E63_main | main | Table D.3, col (4), row HAT × Drawing AI Exp | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 596 | 0.165 | 0.165 | interaction | points | 0.171 |  |  |  |  | session level | p. 20 ✓ “HAT × Drawing AI Exp \| 0.165” |  |
+| E86_1 | main | text | Descriptive level comparison with no effect estimate printed |  | 10.33 |  |  | 11.23 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “The time spent on the task rose from an average of 10.33 (9.99) minutes in the first task to 11.23 (10.58) minutes in the second task when ChatGPT became available in the HAT (Training) treatment.” |  |
 
-*Why est_E63_main is the main estimate:* Column 4 is the text-only counterpart for the preferred specification.
+*Why E86_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E64 — In Creative Picture Generation Task, Training versus Control (HI) on Text-only grades, for by drawing AI experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E64_main | main | Table D.3, col (4), row Training × Drawing AI Exp | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 596 | 0.148* | 0.148 | interaction | points | 0.085 |  |  | * |  | session level | p. 20 ✓ “Training × Drawing AI Exp 0.185** 0.148” |  |
-
-*Why est_E64_main is the main estimate:* Column 4 is the text-only counterpart for the preferred specification.
-
-### E65 — In Creative Picture Generation Task, Human-Human Team (HHT) versus Control (HI) on Text-only grades, for by drawing AI experience
+### E87 — In Creative picture idea generation tasks, Training versus Task 1 (pre-treatment) on Time spent on the task, at Task 2
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E65_main | main | Table D.3, col (4), row HHT × Drawing AI Exp | Random-effect models, clustered SEs, controlling for unbalanced variables |  |  |  |  |  |  | 596 | -0.106 | -0.106 | interaction | points | 0.093 |  |  |  |  | session level | p. 20 ✓ “HHT × Drawing AI Exp \| -0.106” |  |
+| E87_1 | main | text | Descriptive level comparison with no effect estimate printed |  | 9.99 |  |  | 10.58 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “The time spent on the task rose from an average of 10.33 (9.99) minutes in the first task to 11.23 (10.58) minutes in the second task when ChatGPT became available in the HAT (Training) treatment.” |  |
 
-*Why est_E65_main is the main estimate:* Column 4 is the text-only counterpart for the preferred specification.
+*Why E87_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-### E66 — In Creative Picture Generation Task, Human-AI Team (HAT) versus ChatGPT Standalone on Image-text grades, for Full sample
+### E88 — In Creative picture idea generation tasks, Human-AI Team (HAT) versus Task 1 (pre-treatment) on Time spent on the task, at Task 3
 
-*No estimate mapped.*
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E88_1 | main | text | Descriptive level comparison with no effect estimate printed |  | 10.33 |  |  | 9.79 |  |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Then, time spent fell back to 9.79 (10.16) minutes in the third task.” |  |
 
-### E67 — In Creative Picture Generation Task, Training versus ChatGPT Standalone on Image-text grades, for Full sample
+*Why E88_1 is the main estimate:* Only estimate of this estimand reported in the text
 
-*No estimate mapped.*
-
-### E68 — In Creative Picture Generation Task, Human-Human Team (HHT) versus ChatGPT Standalone on Image-text grades, for Full sample
-
-*No estimate mapped.*
-
-### E69 — In Creative Picture Generation Task, Control (HI) versus ChatGPT Standalone on Image-text grades, for Full sample
-
-*No estimate mapped.*
-
-### E70 — In Creative Picture Generation Task, Human-AI Team (HAT) versus ChatGPT Standalone on Text-only grades, for Full sample
-
-*No estimate mapped.*
-
-### E71 — In Creative Picture Generation Task, Training versus ChatGPT Standalone on Text-only grades, for Full sample
-
-*No estimate mapped.*
-
-### E72 — In Creative Picture Generation Task, Human-Human Team (HHT) versus ChatGPT Standalone on Text-only grades, for Full sample
-
-*No estimate mapped.*
-
-### E73 — In Creative Picture Generation Task, Control (HI) versus ChatGPT Standalone on Text-only grades, for Full sample
+### E89 — In Creative picture idea generation tasks, Human-Human Team (HHT) versus Pure ChatGPT Outputs on Creative performance (Text-only grades)
 
 *No estimate mapped.*
 
 ### Estimands without a number
 
-- E4: No specification estimates the contrast between HAT and HHT directly.
-- E5: No specification estimates the contrast between Training and HHT directly.
-- E6: No specification estimates the contrast between Training and HAT directly.
-- E14: Table 5 reports by theme, not pooled for the full sample.
-- E15: Table 5 reports by theme, not pooled for the full sample.
-- E16: Table 5 reports by theme, not pooled for the full sample.
-- E17: Table 5 reports by theme, not pooled for the full sample.
-- E22: Text reports the effect is not statistically significant but prints no number.
-- E25: Text reports the effect is not statistically significant but prints no number.
-- E27: Text reports the effect is not statistically significant but prints no number.
-- E28: Text reports the effect is not statistically significant but prints no number.
-- E32: Text reports teamwork had no significant effect on this opinion.
-- E35: Text reports teamwork had no significant effect on this opinion.
-- E36: Text reports no significant effect but prints no number for the effect size.
-- E38: Text reports teamwork had no significant effect on this opinion.
-- E39: Text reports no significant effect but prints no number for the effect size.
-- E41: Text reports teamwork had no significant effect on this opinion.
-- E45: Text reports no significant change but prints no number.
-- E49: Text reports no significant change but prints no number.
-- E50: Text reports no significant impact but prints no number.
-- E51: Text reports no significant change but prints no number.
-- E52: Text reports no significant change but prints no number.
-- E66: Table D.4 reports grades by theme; text mentions difference without printing an effect number.
-- E67: Table D.4 reports grades by theme, not pooled for the full sample.
-- E68: Table D.4 reports grades by theme, not pooled for the full sample.
-- E69: Table D.4 reports grades by theme; text mentions difference without printing an effect number.
-- E70: Table D.5 reports grades by theme, not pooled for the full sample.
-- E71: Table D.5 reports grades by theme, not pooled for the full sample.
-- E72: Table D.5 reports grades by theme, not pooled for the full sample.
-- E73: Table D.5 reports grades by theme, not pooled for the full sample.
+- E40: Text states the effect is similar in sign and magnitude but not statistically significant, without reporting a specific number.
+- E43: Text states the effect is similar in sign and magnitude but not statistically significant, without reporting a specific number.
+- E45: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E46: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E50: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E53: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E56: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E59: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E63: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E67: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E68: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E69: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E70: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E72: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E73: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E74: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E76: Figure 4 plots the effects but prints no numbers, and the text mentions no numbers for this comparison.
+- E89: The exhibit (Table D.5) prints the comparison separately for each theme, and no pooled estimate is reported in the paper for the full sample on this outcome.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 2, All panels: Descriptive statistics of grades
-- Table 3, Columns (1), (3), (4), (6) and theme/task rows: Alternative specifications and theme/task effects
-- Table 4, Columns (1), (3) and theme/task rows: Alternative specifications and theme/task effects
-- Table 5, All rows: Unmatched estimands for coefficient of variation and Gini by theme
-- Table 6, Columns (1), (3): Alternative specifications for WTP
-- Table 7, All rows: Mediators and mechanism analyses
-- Table 8, Theme and task rows: Theme and task effects on grade differences
-- Table D.1, All rows: Balance check on DAT scores
-- Table D.2, All rows: Descriptive statistics
-- Table D.3, Columns (1), (3) and theme/task rows: Alternative specifications for subgroup by AI experience
-- Table D.4, All rows: Unmatched estimands for comparison with ChatGPT standalone by theme
-- Table D.5, All rows: Unmatched estimands for comparison with ChatGPT standalone by theme
+- Table 4, row HAT, columns (1) to (4): main effect of HAT for hypothetical participants with a DAT score of 0
+- Table 4, row Training, columns (1) to (4): main effect of Training for hypothetical participants with a DAT score of 0
+- Table D.3, row HAT, columns (2) and (4): effect of HAT for participants without prior drawing AI experience
+- Table D.3, row Training, columns (2) and (4): effect of Training for participants without prior drawing AI experience
+- Table D.3, row HHT, columns (2) and (4): effect of HHT for participants without prior drawing AI experience
+- Table 8, row HAT, columns (1) and (2): effect of HAT on Image-text vs Text-only grade differences (Estimands E78, E81)
+- Table 8, row Training, columns (1) and (2): effect of Training on Image-text vs Text-only grade differences (Estimands E79, E82)
+- Table 8, row HHT, columns (1) and (2): effect of HHT on Image-text vs Text-only grade differences (Estimands E80, E83)
+
+*Pass c was asked in 2 request(s) of 44, 45 estimands.*
 
 ## d. Study, task and arm variables
 
@@ -986,30 +1197,32 @@ Histogram and empirical CDF comparing evaluator grading patterns, without explic
 | identification_strategy | "random_assignment" (p. 2 ✓) |
 | experimental_design | "across_person" (p. 2 ✓) |
 | unit_of_analysis | "individual" (p. 7 ✓) |
-| data_source | ["experimental_data"] (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 6 ✓) |
 | period_start_year | 2023 (p. 6 ✓) |
 | period_start_month | 5 |
 | period_end_year | 2024 (p. 6 ✓) |
 | period_end_month | 5 |
-| sample_size | 302 (p. 2 ✓) |
-| preregistered | "yes" (p. 2 ✓) |
+| sample_size | 302 (p. 6 ✓) |
+| preregistered | "yes" (p. 6 ✓) |
+| preregistration_id | null |
+| also_reported_in | "Zhu and Zou, 2023" (p. 2 ✓) |
 | incentivized | "yes" (p. 5 ✓) |
 | focus_topic | "productivity" (p. 2 ✓) |
-| focus_topic_secondary | ["inequality", "substitute_complement"] (p. 2 ✓) |
+| focus_topic_secondary | ["substitute_complement", "inequality"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | null |
+| study_notes | "The study consists of two waves (wave 1 in May-June 2023, wave 2 in May 2024)." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Creative Picture Generation Task" |
-| task_label | "ideation" (p. 2 ✓) |
-| soc_major_group | "27" (p. 6 ✓) |
+| task_name | "Creative picture idea generation tasks" |
+| task_label | "thinking_creatively" (p. 5 ✓) |
+| soc_major_group | "27" (p. 5 ✓) |
 | task_structure | "open_ended" (p. 6 ✓) |
-| task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "Participants completed two tasks sequentially, their outputs evaluated on a 1-10 scale by 30 independent raters." |
+| task_embodiment | "remote" (p. 6 ✓) |
+| task_notes | "Participants submitted ideas in text. Evaluators rated creativity based on text alone and text+image (image generated by DALL-E 3 using the text)." |
 
 **Arm C**
 
@@ -1018,19 +1231,42 @@ Histogram and empirical CDF comparing evaluator grading patterns, without explic
 | arm_id | "C" |
 | arm_label | "Control (HI)" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "University students" (p. 2 ✓) |
-| sample_population_type | "students" (p. 2 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| control_type | "no_ai_concurrent" (p. 2 ✓) |
+| sample_population | "student participants" (p. 6 ✓) |
+| sample_population_type | "students" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 63 (p. 4 ✓) |
-| arm_description | "Participants worked individually without access to ChatGPT or any other generative AI system." (p. 4 ✓) |
+| arm_description | "Completed the tasks individually without access to ChatGPT or other generative AI technologies." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "Human-AI Team (HAT)" |
+| is_baseline | false |
+| control_type | null (p. 2 ✓) |
+| sample_population | "student participants" (p. 6 ✓) |
+| sample_population_type | "students" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| countries | ["China"] (p. 6 ✓) |
+| n_arm | 61 (p. 4 ✓) |
+| arm_description | "Completed the second and third tasks individually, with access to ChatGPT 3.5." (p. 2 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT 3.5" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| ai_use_required | "optional" (p. 4 ✓) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm C2**
 
@@ -1040,60 +1276,19 @@ Histogram and empirical CDF comparing evaluator grading patterns, without explic
 | arm_label | "Human-Human Team (HHT)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "University students" (p. 2 ✓) |
-| sample_population_type | "students" (p. 2 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_population | "student participants" (p. 6 ✓) |
+| sample_population_type | "students" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 122 (p. 4 ✓) |
-| arm_description | "Participants collaborated in anonymous pairs via text chat to agree on and submit a single shared idea, without access to ChatGPT." (p. 2 ✓) |
+| arm_description | "Randomly matched into anonymous pairs to work together in the second and third tasks." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "ChatGPT Standalone" |
-| is_baseline | true |
-| control_type | "ai_alone" (p. 12 ✓) |
-| sample_population | "ChatGPT 3.5 via Poe.com" (p. 12 ✓) |
-| sample_population_type | "other" [proposed: AI system] (p. 12 ✓) |
-| sample_expertise | "not_applicable" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["online, unspecified"] (p. 12 ✓) |
-| n_arm | null (p. 12 ✓) |
-| arm_description | "The task instructions were directly inputted as prompts to ChatGPT 3.5 to independently generate the ideas without human intervention." (p. 12 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT 3.5 via poe.com" (p. 6 ✓) |
-| ai_role | "ai_only" (p. 12 ✓) |
-| is_agentic | false (p. 12 ✓) |
-| ai_measure | "experimental_access" (p. 12 ✓) |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "Human-AI Team (HAT)" |
-| is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "University students" (p. 2 ✓) |
-| sample_population_type | "students" (p. 2 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["China"] (p. 6 ✓) |
-| n_arm | 61 (p. 4 ✓) |
-| arm_description | "Participants worked individually with access to ChatGPT 3.5 via Poe.com to interact and develop their ideas." (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT 3.5 via poe.com" (p. 6 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "experimental_access" (p. 4 ✓) |
 
 **Arm T2**
 
@@ -1103,153 +1298,275 @@ Histogram and empirical CDF comparing evaluator grading patterns, without explic
 | arm_label | "Training" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "University students" (p. 2 ✓) |
-| sample_population_type | "students" (p. 2 ✓) |
-| sample_expertise | "novice" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_population | "student participants" (p. 6 ✓) |
+| sample_population_type | "students" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
 | countries | ["China"] (p. 6 ✓) |
 | n_arm | 56 (p. 3 ✓) |
-| arm_description | "Participants worked individually with access to ChatGPT 3.5, but first attended three prior training sessions providing specific guidance and practice on prompting." (p. 3 ✓) |
+| arm_description | "Attended three training sessions with ChatGPT 3.5 prior to the main experimental session, then completed tasks with access to ChatGPT 3.5." (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT 3.5 via poe.com" (p. 6 ✓) |
+| ai_model | "ChatGPT 3.5" (p. 5 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_use_required | "optional" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "Pure ChatGPT Outputs" |
+| is_baseline | true |
+| control_type | "ai_alone" (p. 2 ✓) |
+| sample_population | "ChatGPT 3.5" (p. 6 ✓) |
+| sample_population_type | "ai_alone" (p. 6 ✓) |
+| sample_expertise | "not_applicable" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| countries | ["online, unspecified"] (p. 6 ✓) |
+| n_arm | null (p. 2 ✓) |
+| arm_description | "Ten ideas directly generated by ChatGPT 3.5 using the experimental task instructions as prompts, without human involvement." (p. 2 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT 3.5" (p. 6 ✓) |
+| ai_role | "ai_only" (p. 6 ✓) |
+| ai_use_required | null |
+| is_agentic | false (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "Task 1 (pre-treatment)" |
+| is_baseline | true |
+| control_type | "no_ai_prior" (p. 2 ✓) |
+| sample_population | "student participants" (p. 6 ✓) |
+| sample_population_type | "students" (p. 6 ✓) |
+| sample_expertise | "novice" (p. 6 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
+| countries | ["China"] (p. 6 ✓) |
+| n_arm | null (p. 2 ✓) |
+| arm_description | "Completed the first task individually, without access to ChatGPT or other generative AI technologies." (p. 2 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
 ## The assembled record and its checks
 
-1 task(s), 5 arm(s), 63 result row(s) (20 reference-arm rows, 63 marked main). Quotes found: 182/182.
+1 task(s), 6 arm(s), 131 result row(s) (33 reference-arm rows, 104 marked main). Quotes found: 317/317.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Image-text grades | Full sample |  | reference | ✓ |  | 5.93 |  |  |  |  | Table 3, col (2), row HAT |
-| T1 | T1 | C | Image-text grades | Full sample |  | main | ✓ |  |  |  | 0.240*** | 0.062 | *** | Table 3, col (2), row HAT |
-| T1 | T2 | C | Image-text grades | Full sample |  | main | ✓ |  |  |  | 0.335*** | 0.045 | *** | Table 3, col (2), row Training |
-| T1 | C2 | C | Image-text grades | Full sample |  | main | ✓ |  |  |  | 0.307*** | 0.066 | *** | Table 3, col (2), row HHT |
-| T1 | C |  | Text-only grades | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (5), row HAT |
-| T1 | T1 | C | Text-only grades | Full sample |  | main | ✓ |  |  |  | 0.090 | 0.094 |  | Table 3, col (5), row HAT |
-| T1 | T2 | C | Text-only grades | Full sample |  | main | ✓ |  |  |  | 0.165* | 0.09 | * | Table 3, col (5), row Training |
-| T1 | C2 | C | Text-only grades | Full sample |  | main | ✓ |  |  |  | 0.185** | 0.091 | ** | Table 3, col (5), row HHT |
-| T1 | C |  | Image-text grades | by DAT score |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2), row HAT × DAT |
-| T1 | T1 | C | Image-text grades | by DAT score |  | main | ✓ |  |  |  | 0.493*** | 0.103 | *** | Table 4, col (2), row HAT × DAT |
-| T1 | T2 | C | Image-text grades | by DAT score |  | main | ✓ |  |  |  | 0.539*** | 0.071 | *** | Table 4, col (2), row Training × DAT |
-| T1 | C |  | Text-only grades | by DAT score |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (4), row HAT × DAT |
-| T1 | T1 | C | Text-only grades | by DAT score |  | main | ✓ |  |  |  | 0.392*** | 0.151 | *** | Table 4, col (4), row HAT × DAT |
-| T1 | T2 | C | Text-only grades | by DAT score |  | main | ✓ |  |  |  | 0.383*** | 0.134 | *** | Table 4, col (4), row Training × DAT |
-| T1 | C |  | Willingness to pay (WTP) for ChatGPT access | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (2), row HAT |
-| T1 | T1 | C | Willingness to pay (WTP) for ChatGPT access | Full sample |  | main | ✓ |  |  |  | -0.517 | 0.357 |  | Table 6, col (2), row HAT |
-| T1 | T2 | C | Willingness to pay (WTP) for ChatGPT access | Full sample |  | main | ✓ |  |  |  | -0.187 | 0.42 |  | Table 6, col (2), row Training |
-| T1 | C2 | C | Willingness to pay (WTP) for ChatGPT access | Full sample |  | main | ✓ |  |  |  | -0.890* | 0.424 | * | Table 6, col (2), row HHT |
-| T1 | C |  | Self-reported satisfaction | Full sample |  | reference | ✓ |  | 6.73 |  |  |  |  | text |
-| T1 | T1 | C | Self-reported satisfaction | Full sample |  | main | ✓ |  |  |  | 0.37 |  |  | text |
-| T1 | C2 | C | Self-reported satisfaction | Full sample |  | main | ✓ |  |  |  | 0.45 |  |  | text |
-| T1 | C |  | Self-reported self-efficacy | Full sample |  | reference | ✓ |  | 6.89 |  |  |  |  | text |
-| T1 | T1 | C | Self-reported self-efficacy | Full sample |  | main | ✓ |  |  |  | 0.33 |  |  | text |
-| T1 | C2 | C | Self-reported self-efficacy | Full sample |  | main | ✓ |  |  |  | 0.54 |  |  | text |
-| T1 | C |  | Perceived meaningfulness of the task | Full sample |  | reference | ✓ |  | 6.6 |  |  |  |  | text |
-| T1 | C2 | C | Perceived meaningfulness of the task | Full sample |  | main | ✓ |  |  |  | 0.44 |  |  | text |
-| T1 | C |  | Opinion: AI is creative | Full sample |  | reference | ✓ |  | 6.25 |  |  |  |  | text |
-| T1 | T1 | C | Opinion: AI is creative | Full sample |  | main | ✓ |  |  |  | -0.69 |  |  | text |
-| T1 | T2 | C | Opinion: AI is creative | Full sample |  | main | ✓ |  |  |  | 0.61 |  |  | text |
-| T1 | C |  | Opinion: AI replaces human in creativity | Full sample |  | reference | ✓ |  | 5.1 |  |  |  |  | text |
-| T1 | T1 | C | Opinion: AI replaces human in creativity | Full sample |  | main | ✓ |  |  |  | -0.56 |  |  | text |
-| T1 | T2 | C | Opinion: AI replaces human in creativity | Full sample |  | main | ✓ |  |  |  | 0.13 |  |  | text |
-| T1 | C |  | Opinion: Optimistic about AI in creativity enhancement | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C | Opinion: Optimistic about AI in creativity enhancement | Full sample |  | main | ✓ |  |  |  | 0.32 |  |  | text |
-| T1 | C |  | Opinion: Optimistic about AI in general | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C | Opinion: Optimistic about AI in general | Full sample |  | main | ✓ |  |  |  | 0.24 |  |  | text |
-| T1 | C |  | Self-rated skill: Creativity | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Self-rated skill: Creativity | Full sample |  | main | ✓ |  |  |  | 0.12 |  |  | text |
-| T1 | T2 | C | Self-rated skill: Creativity | Full sample |  | main | ✓ |  |  |  | 0.23 |  |  | text |
-| T1 | C2 | C | Self-rated skill: Creativity | Full sample |  | main | ✓ |  |  |  | 0.23 |  |  | text |
-| T1 | C |  | Self-rated skill: Problem-solving | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C | Self-rated skill: Problem-solving | Full sample |  | main | ✓ |  |  |  | 0.19 |  |  | text |
-| T1 | C2 | C | Self-rated skill: Problem-solving | Full sample |  | main | ✓ |  |  |  | 0.17 |  |  | text |
-| T1 | C |  | Self-rated skill: Communication | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Self-rated skill: Communication | Full sample |  | main | ✓ |  |  |  | -0.12 |  |  | text |
-| T1 | C |  | Self-rated skill: Collaboration | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | C2 | C | Self-rated skill: Collaboration | Full sample |  | main | ✓ |  |  |  | 0.10 |  |  | text |
-| T1 | C |  | Image-text > Text-only | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1), row HAT |
-| T1 | T1 | C | Image-text > Text-only | Full sample |  | main | ✓ |  |  |  | 0.075* | 0.038 | * | Table 8, col (1), row HAT |
-| T1 | T2 | C | Image-text > Text-only | Full sample |  | main | ✓ |  |  |  | 0.145*** | 0.043 | *** | Table 8, col (1), row Training |
-| T1 | C2 | C | Image-text > Text-only | Full sample |  | main | ✓ |  |  |  | 0.066** | 0.032 | ** | Table 8, col (1), row HHT |
-| T1 | C |  | Image-text minus Text-only | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (2), row HAT |
-| T1 | T1 | C | Image-text minus Text-only | Full sample |  | main | ✓ |  |  |  | 0.118** | 0.053 | ** | Table 8, col (2), row HAT |
-| T1 | T2 | C | Image-text minus Text-only | Full sample |  | main | ✓ |  |  |  | 0.171** | 0.069 | ** | Table 8, col (2), row Training |
-| T1 | C2 | C | Image-text minus Text-only | Full sample |  | main | ✓ |  |  |  | 0.086 | 0.055 |  | Table 8, col (2), row HHT |
-| T1 | C |  | Image-text grades | by drawing AI experience |  | reference | ✓ |  |  |  |  |  |  | Table D.3, col (2), row HAT × Drawing AI Exp |
-| T1 | T1 | C | Image-text grades | by drawing AI experience |  | main | ✓ |  |  |  | 0.015 | 0.131 |  | Table D.3, col (2), row HAT × Drawing AI Exp |
-| T1 | T2 | C | Image-text grades | by drawing AI experience |  | main | ✓ |  |  |  | 0.185** | 0.089 | ** | Table D.3, col (2), row Training × Drawing AI Exp |
-| T1 | C2 | C | Image-text grades | by drawing AI experience |  | main | ✓ |  |  |  | -0.105 | 0.126 |  | Table D.3, col (2), row HHT × Drawing AI Exp |
-| T1 | C |  | Text-only grades | by drawing AI experience |  | reference | ✓ |  |  |  |  |  |  | Table D.3, col (4), row HAT × Drawing AI Exp |
-| T1 | T1 | C | Text-only grades | by drawing AI experience |  | main | ✓ |  |  |  | 0.165 | 0.171 |  | Table D.3, col (4), row HAT × Drawing AI Exp |
-| T1 | T2 | C | Text-only grades | by drawing AI experience |  | main | ✓ |  |  |  | 0.148* | 0.085 | * | Table D.3, col (4), row Training × Drawing AI Exp |
-| T1 | C2 | C | Text-only grades | by drawing AI experience |  | main | ✓ |  |  |  | -0.106 | 0.093 |  | Table D.3, col (4), row HHT × Drawing AI Exp |
+| T1 | C |  | Creative performance (Image-text grades) | full sample |  | reference | ✓ |  | 5.93 |  |  |  |  | Table 3, col (2), row HAT |
+| T1 | T1 | C | Creative performance (Image-text grades) | full sample |  | main | ✓ |  |  |  | 0.240*** | 0.062 | *** | Table 3, col (2), row HAT |
+| T1 | T1 | C | Creative performance (Image-text grades) | full sample |  | supporting |  |  |  |  | 0.260*** | 0.052 | *** | Table 3, col (1), row HAT |
+| T1 | T1 | C | Creative performance (Image-text grades) | full sample |  | supporting |  |  |  |  | 0.229*** | 0.06 | *** | Table 3, col (3), row HAT |
+| T1 | T1 | C | Creative performance (Image-text grades) | full sample |  | supporting |  |  |  |  | 0.32 |  | < . 01 | text |
+| T1 | T1 | C | Creative performance (Image-text grades) | full sample |  | robustness |  | 116 | 6.18 | 2.2 |  |  |  | Table 2, panel Panel A. Image-text Submissions, col HAT, row Non-standardized Grades |
+| T1 | T2 | C | Creative performance (Image-text grades) | full sample |  | main | ✓ |  |  |  | 0.335*** | 0.045 | *** | Table 3, col (2), row Training |
+| T1 | T2 | C | Creative performance (Image-text grades) | full sample |  | supporting |  |  |  |  | 0.44 |  | < . 01 | text |
+| T1 | T2 | C | Creative performance (Image-text grades) | full sample |  | robustness |  | 104 | 6.28 | 2.15 |  |  |  | Table 2, panel Panel A. Image-text Submissions, col Training, row Non-standardized Grades |
+| T1 | C2 | C | Creative performance (Image-text grades) | full sample |  | main | ✓ |  |  |  | 0.307*** | 0.066 | *** | Table 3, col (2), row HHT |
+| T1 | C2 | C | Creative performance (Image-text grades) | full sample |  | supporting |  |  |  |  | 0.41 |  | < . 01 | text |
+| T1 | C2 | C | Creative performance (Image-text grades) | full sample |  | robustness |  | 106 | 6.28 | 2.22 |  |  |  | Table 2, panel Panel A. Image-text Submissions, col HHT, row Non-standardized Grades |
+| T1 | C2 |  | Creative performance (Image-text grades) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Creative performance (Image-text grades) | full sample |  | main | ✓ |  |  |  |  |  | 0.353 | text |
+| T1 | T1 |  | Creative performance (Image-text grades) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | T1 | Creative performance (Image-text grades) | full sample |  | main | ✓ |  |  |  |  |  | 0.166 | text |
+| T1 | T2 | C2 | Creative performance (Image-text grades) | full sample |  | main | ✓ |  |  |  |  |  | 0.69 | text |
+| T1 | C3 |  | Creative performance (Image-text grades) | full sample |  | reference | ✓ |  | 6.93 |  |  |  |  | Table D.4, col Human Outputs: Individual with ChatGPT Access, row Theme "here" |
+| T1 | T1 | C3 | Creative performance (Image-text grades) | full sample |  | main | ✓ |  | 6.71 |  |  |  |  | Table D.4, col Human Outputs: Individual with ChatGPT Access, row Theme "here" |
+| T1 | T1 | C3 | Creative performance (Image-text grades) | full sample |  | supporting |  |  | 5.7 |  |  |  |  | Table D.4, col Human Outputs: Individual with ChatGPT Access, row Theme "skill" |
+| T1 | T2 | C3 | Creative performance (Image-text grades) | full sample |  | main | ✓ |  | 6.72 |  |  |  |  | Table D.4, col Human Outputs: Individual with ChatGPT and training, row Theme "here" |
+| T1 | T2 | C3 | Creative performance (Image-text grades) | full sample |  | supporting |  |  | 5.82 |  |  |  |  | Table D.4, col Human Outputs: Individual with ChatGPT and training, row Theme "skill" |
+| T1 | C | C3 | Creative performance (Image-text grades) | full sample |  | main | ✓ |  | 6.5 |  |  |  | *** | Table D.4, col Human Outputs: Individual without ChatGPT Access, row Theme "here" |
+| T1 | C | C3 | Creative performance (Image-text grades) | full sample |  | supporting |  |  | 5.39 |  |  |  |  | Table D.4, col Human Outputs: Individual without ChatGPT Access, row Theme "skill" |
+| T1 | C2 | C3 | Creative performance (Image-text grades) | full sample |  | main | ✓ |  | 6.64 |  |  |  | * | Table D.4, col Human Outputs: Team of Two Participants, row Theme "here" |
+| T1 | C2 | C3 | Creative performance (Image-text grades) | full sample |  | supporting |  |  | 5.89 |  |  |  |  | Table D.4, col Human Outputs: Team of Two Participants, row Theme "skill" |
+| T1 | C |  | Creative performance (Image-text grades) | higher vs lower DAT score |  | reference | ✓ |  | 5.93 |  |  |  |  | Table 4, col (1), row HAT × DAT |
+| T1 | T1 | C | Creative performance (Image-text grades) | higher vs lower DAT score |  | main | ✓ |  |  |  | -0.010 | 0.014 |  | Table 4, col (1), row HAT × DAT |
+| T1 | T2 | C | Creative performance (Image-text grades) | higher vs lower DAT score |  | main | ✓ |  |  |  | -0.001 | 0.006 |  | Table 4, col (1), row Training × DAT |
+| T1 | C |  | Creative performance (Image-text grades) | quadratic DAT score |  | reference | ✓ |  | 5.93 |  |  |  |  | Table 4, col (2), row HAT × DAT2 |
+| T1 | T1 | C | Creative performance (Image-text grades) | quadratic DAT score |  | main | ✓ |  |  |  | -0.003*** | 0.001 | *** | Table 4, col (2), row HAT × DAT2 |
+| T1 | T2 | C | Creative performance (Image-text grades) | quadratic DAT score |  | main | ✓ |  |  |  | -0.003*** | 0.0 | *** | Table 4, col (2), row Training × DAT2 |
+| T1 | C |  | Creative performance (Image-text grades) | prior experience with AI drawing tools vs no experience |  | reference | ✓ |  | 5.93 |  |  |  |  | Table D.3, col (2), row HAT × Drawing AI Exp |
+| T1 | T1 | C | Creative performance (Image-text grades) | prior experience with AI drawing tools vs no experience |  | main | ✓ |  |  |  | 0.015 | 0.131 |  | Table D.3, col (2), row HAT × Drawing AI Exp |
+| T1 | T2 | C | Creative performance (Image-text grades) | prior experience with AI drawing tools vs no experience |  | main | ✓ |  |  |  | 0.185** | 0.089 | ** | Table D.3, col (2), row Training × Drawing AI Exp |
+| T1 | C2 | C | Creative performance (Image-text grades) | prior experience with AI drawing tools vs no experience |  | main | ✓ |  |  |  | -0.105 | 0.126 |  | Table D.3, col (2), row HHT × Drawing AI Exp |
+| T1 | C |  | Creative performance (Text-only grades) | full sample |  | reference | ✓ |  | 6.1 |  |  |  |  | Table 3, col (5), row HAT |
+| T1 | T1 | C | Creative performance (Text-only grades) | full sample |  | main | ✓ |  |  |  | 0.090 | 0.094 |  | Table 3, col (5), row HAT |
+| T1 | T1 | C | Creative performance (Text-only grades) | full sample |  | robustness |  | 120 | 6.22 | 2.16 |  |  |  | Table 2, panel Panel B. Text-only submissions, col HAT, row Non-standardized Grades |
+| T1 | T2 | C | Creative performance (Text-only grades) | full sample |  | main | ✓ |  |  |  | 0.165* | 0.09 | * | Table 3, col (5), row Training |
+| T1 | C2 | C | Creative performance (Text-only grades) | full sample |  | main | ✓ |  |  |  | 0.185** | 0.091 | ** | Table 3, col (5), row HHT |
+| T1 | C3 |  | Creative performance (Text-only grades) | full sample |  | reference | ✓ |  | 6.9 |  |  |  |  | Table D.5, col Human Outputs: Individual with ChatGPT Access, row Theme "here" |
+| T1 | T1 | C3 | Creative performance (Text-only grades) | full sample |  | main | ✓ |  | 6.84 |  |  |  |  | Table D.5, col Human Outputs: Individual with ChatGPT Access, row Theme "here" |
+| T1 | T1 | C3 | Creative performance (Text-only grades) | full sample |  | supporting |  |  | 5.6 |  |  |  |  | Table D.5, col Human Outputs: Individual with ChatGPT Access, row Theme "skill" |
+| T1 | T2 | C3 | Creative performance (Text-only grades) | full sample |  | main | ✓ |  | 6.91 |  |  |  |  | Table D.5, col Human Outputs: Individual with ChatGPT and training, row Theme "here" |
+| T1 | C | C3 | Creative performance (Text-only grades) | full sample |  | main | ✓ |  | 6.82 |  |  |  |  | Table D.5, col Human Outputs: Individual without ChatGPT Access, row Theme "here" |
+| T1 | C2 | C3 | Creative performance (Text-only grades) | full sample |  | main | ✓ |  | 6.85 |  |  |  |  | Table D.5, col Human Outputs: Team of Two Participants, row Theme "here" |
+| T1 | C |  | Creative performance (Text-only grades) | higher vs lower DAT score |  | reference | ✓ |  | 6.1 |  |  |  |  | Table 4, col (3), row HAT × DAT |
+| T1 | T1 | C | Creative performance (Text-only grades) | higher vs lower DAT score |  | main | ✓ |  |  |  | 0.006 | 0.018 |  | Table 4, col (3), row HAT × DAT |
+| T1 | T2 | C | Creative performance (Text-only grades) | higher vs lower DAT score |  | main | ✓ |  |  |  | 0.006 | 0.009 |  | Table 4, col (3), row Training × DAT |
+| T1 | C |  | Creative performance (Text-only grades) | quadratic DAT score |  | reference | ✓ |  | 6.1 |  |  |  |  | Table 4, col (4), row HAT × DAT2 |
+| T1 | T1 | C | Creative performance (Text-only grades) | quadratic DAT score |  | main | ✓ |  |  |  | -0.002*** | 0.001 | *** | Table 4, col (4), row HAT × DAT2 |
+| T1 | T2 | C | Creative performance (Text-only grades) | quadratic DAT score |  | main | ✓ |  |  |  | -0.002*** | 0.001 | *** | Table 4, col (4), row Training × DAT2 |
+| T1 | C |  | Creative performance (Text-only grades) | prior experience with AI drawing tools vs no experience |  | reference | ✓ |  | 6.1 |  |  |  |  | Table D.3, col (4), row HAT × Drawing AI Exp |
+| T1 | T1 | C | Creative performance (Text-only grades) | prior experience with AI drawing tools vs no experience |  | main | ✓ |  |  |  | 0.165 | 0.171 |  | Table D.3, col (4), row HAT × Drawing AI Exp |
+| T1 | T2 | C | Creative performance (Text-only grades) | prior experience with AI drawing tools vs no experience |  | main | ✓ |  |  |  | 0.148* | 0.085 | * | Table D.3, col (4), row Training × Drawing AI Exp |
+| T1 | C2 | C | Creative performance (Text-only grades) | prior experience with AI drawing tools vs no experience |  | main | ✓ |  |  |  | -0.106 | 0.093 |  | Table D.3, col (4), row HHT × Drawing AI Exp |
+| T1 | C |  | Coefficient of Variation of grades | full sample |  | reference | ✓ |  | 0.072 |  |  |  |  | Table 5, col HAT, row Here |
+| T1 | T1 | C | Coefficient of Variation of grades | full sample |  | main | ✓ |  | 0.062 |  |  |  |  | Table 5, col HAT, row Here |
+| T1 | T1 | C | Coefficient of Variation of grades | full sample |  | supporting |  |  | 0.137 |  |  |  |  | Table 5, col HAT, row Skill |
+| T1 | T2 | C | Coefficient of Variation of grades | full sample |  | main | ✓ |  | 0.059 |  |  |  |  | Table 5, col Training, row Here |
+| T1 | C |  | Gini Coefficient of potential payments | full sample |  | reference | ✓ |  | 0.04 |  |  |  |  | Table 5, col HAT, row Here |
+| T1 | T1 | C | Gini Coefficient of potential payments | full sample |  | main | ✓ |  | 0.035 |  |  |  |  | Table 5, col HAT, row Here |
+| T1 | T2 | C | Gini Coefficient of potential payments | full sample |  | main | ✓ |  | 0.033 |  |  |  |  | Table 5, col Training, row Here |
+| T1 | C |  | Willingness to pay for access to ChatGPT | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (2), row HAT |
+| T1 | T1 | C | Willingness to pay for access to ChatGPT | full sample |  | main | ✓ |  |  |  | -0.517 | 0.357 |  | Table 6, col (2), row HAT |
+| T1 | T1 | C | Willingness to pay for access to ChatGPT | full sample |  | supporting |  |  |  |  | -0.466 | 0.324 |  | Table 6, col (1), row HAT |
+| T1 | T2 | C | Willingness to pay for access to ChatGPT | full sample |  | main | ✓ |  |  |  | -0.187 | 0.42 |  | Table 6, col (2), row Training |
+| T1 | C2 | C | Willingness to pay for access to ChatGPT | full sample |  | main | ✓ |  |  |  | -0.890* | 0.424 | * | Table 6, col (2), row HHT |
+| T1 | C |  | Self-reported satisfaction | full sample |  | reference | ✓ |  | 6.73 |  |  |  |  | text |
+| T1 | T1 | C | Self-reported satisfaction | full sample |  | main | ✓ |  |  |  | 0.37 |  |  | text |
+| T1 | T1 | C | Self-reported satisfaction | full sample |  | supporting |  |  |  |  | 0.17 |  |  | text |
+| T1 | C2 | C | Self-reported satisfaction | full sample |  | main | ✓ |  |  |  | 0.45 |  |  | text |
+| T1 | C2 | C | Self-reported satisfaction | full sample |  | supporting |  |  |  |  | 0.21 |  |  | text |
+| T1 | C |  | Self-reported self-efficacy | full sample |  | reference | ✓ |  | 6.89 |  |  |  |  | text |
+| T1 | T1 | C | Self-reported self-efficacy | full sample |  | main | ✓ |  |  |  | 0.33 |  |  | text |
+| T1 | T1 | C | Self-reported self-efficacy | full sample |  | supporting |  |  |  |  | 0.15 |  |  | text |
+| T1 | C2 | C | Self-reported self-efficacy | full sample |  | main | ✓ |  |  |  | 0.54 |  |  | text |
+| T1 | C2 | C | Self-reported self-efficacy | full sample |  | supporting |  |  |  |  | 0.25 |  |  | text |
+| T1 | C |  | Perceived meaningfulness of the task | full sample |  | reference | ✓ |  | 6.6 |  |  |  |  | text |
+| T1 | C2 | C | Perceived meaningfulness of the task | full sample |  | main | ✓ |  |  |  | 0.44 |  |  | text |
+| T1 | C2 | C | Perceived meaningfulness of the task | full sample |  | supporting |  |  |  |  | 0.19 |  |  | text |
+| T1 | C |  | Belief that AI is creative | full sample |  | reference | ✓ |  | 6.25 |  |  |  |  | text |
+| T1 | T1 | C | Belief that AI is creative | full sample |  | main | ✓ |  |  |  | 0.69 |  |  | text |
+| T1 | T1 | C | Belief that AI is creative | full sample |  | supporting |  |  |  |  | 0.35 |  |  | text |
+| T1 | T2 | C | Belief that AI is creative | full sample |  | main | ✓ |  |  |  | 0.61 |  |  | text |
+| T1 | T2 | C | Belief that AI is creative | full sample |  | supporting |  |  |  |  | 0.30 |  |  | text |
+| T1 | C |  | Belief that AI replaces human in creativity | full sample |  | reference | ✓ |  | 5.1 |  |  |  |  | text |
+| T1 | T1 | C | Belief that AI replaces human in creativity | full sample |  | main | ✓ |  |  |  | 0.56 |  |  | text |
+| T1 | T1 | C | Belief that AI replaces human in creativity | full sample |  | supporting |  |  |  |  | 0.28 |  |  | text |
+| T1 | T2 | C | Belief that AI replaces human in creativity | full sample |  | main | ✓ |  |  |  | 0.13 |  |  | text |
+| T1 | T2 | C | Belief that AI replaces human in creativity | full sample |  | supporting |  |  |  |  | 0.07 |  |  | text |
+| T1 | C |  | Optimism about AI in creativity enhancement | full sample |  | reference | ✓ |  | 6.65 |  |  |  |  | text |
+| T1 | T1 | C | Optimism about AI in creativity enhancement | full sample |  | main | ✓ |  | 6.34 |  |  |  |  | text |
+| T1 | T2 | C | Optimism about AI in creativity enhancement | full sample |  | main | ✓ |  |  |  | 0.32 |  |  | text |
+| T1 | T2 | C | Optimism about AI in creativity enhancement | full sample |  | supporting |  |  |  |  | 0.17 |  |  | text |
+| T1 | C |  | Optimism about AI in general | full sample |  | reference | ✓ |  | 7.3 |  |  |  |  | text |
+| T1 | T1 | C | Optimism about AI in general | full sample |  | main | ✓ |  | 7.49 |  |  |  |  | text |
+| T1 | T2 | C | Optimism about AI in general | full sample |  | main | ✓ |  |  |  | 0.24 |  |  | text |
+| T1 | T2 | C | Optimism about AI in general | full sample |  | supporting |  |  |  |  | 0.13 |  |  | text |
+| T1 | C |  | Self-rated skill: Creativity | full sample |  | reference | ✓ |  | 55.2 |  |  |  |  | text |
+| T1 | T1 | C | Self-rated skill: Creativity | full sample |  | main | ✓ |  |  |  | 0.12 |  |  | text |
+| T1 | T2 | C | Self-rated skill: Creativity | full sample |  | main | ✓ |  |  |  | 0.23 |  |  | text |
+| T1 | C2 | C | Self-rated skill: Creativity | full sample |  | main | ✓ |  |  |  | 0.23 |  |  | text |
+| T1 | C |  | Self-rated skill: Problem-solving | full sample |  | reference | ✓ |  | 58.9 |  |  |  |  | text |
+| T1 | T2 | C | Self-rated skill: Problem-solving | full sample |  | main | ✓ |  |  |  | 0.19 |  |  | text |
+| T1 | C2 | C | Self-rated skill: Problem-solving | full sample |  | main | ✓ |  |  |  | 0.17 |  |  | text |
+| T1 | C |  | Self-rated skill: Communication | full sample |  | reference | ✓ |  | 60.2 |  |  |  |  | text |
+| T1 | T1 | C | Self-rated skill: Communication | full sample |  | main | ✓ |  |  |  | 0.12 |  |  | text |
+| T1 | C |  | Self-rated skill: Collaboration | full sample |  | reference | ✓ |  | 59.0 |  |  |  |  | text |
+| T1 | C2 | C | Self-rated skill: Collaboration | full sample |  | main | ✓ |  |  |  | 0.10 |  |  | text |
+| T1 | C |  | Creativity: modified-DAT score | full sample |  | reference | ✓ |  | 81.6 |  |  |  |  | text |
+| T1 | T1 | C | Creativity: modified-DAT score | full sample |  | main | ✓ |  |  |  | 0.19 |  |  | text |
+| T1 | C2 | C | Creativity: modified-DAT score | full sample |  | main | ✓ |  |  |  | 0.19 |  |  | text |
+| T1 | C |  | Image-text grade > Text-only grade | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Image-text > Text-only (1), row HAT |
+| T1 | T1 | C | Image-text grade > Text-only grade | full sample |  | main | ✓ |  |  |  | 0.075* | 0.038 |  | Table 8, col Image-text > Text-only (1), row HAT |
+| T1 | T2 | C | Image-text grade > Text-only grade | full sample |  | main | ✓ |  |  |  | 0.145*** | 0.043 |  | Table 8, col Image-text > Text-only (1), row Training |
+| T1 | C2 | C | Image-text grade > Text-only grade | full sample |  | main | ✓ |  |  |  | 0.066** | 0.032 |  | Table 8, col Image-text > Text-only (1), row HHT |
+| T1 | C |  | Image-text grade minus Text-only grade | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Image-text minus Text-only (2), row HAT |
+| T1 | T1 | C | Image-text grade minus Text-only grade | full sample |  | main | ✓ |  |  |  | 0.118** | 0.053 |  | Table 8, col Image-text minus Text-only (2), row HAT |
+| T1 | T2 | C | Image-text grade minus Text-only grade | full sample |  | main | ✓ |  |  |  | 0.171** | 0.069 |  | Table 8, col Image-text minus Text-only (2), row Training |
+| T1 | C2 | C | Image-text grade minus Text-only grade | full sample |  | main | ✓ |  |  |  | 0.086 | 0.055 |  | Table 8, col Image-text minus Text-only (2), row HHT |
+| T1 | T1 |  | Overlap percentage | full sample |  | reference | ✓ |  | 59.27 | 2.06 |  |  |  | text |
+| T1 | T2 | T1 | Overlap percentage | full sample |  | main | ✓ |  | 72.6 | 2.82 |  |  |  | text |
+| T1 | T1 |  | Subjective evaluation of ChatGPT's contribution | full sample |  | reference | ✓ |  | 39.1 | 1.74 |  |  |  | text |
+| T1 | T2 | T1 | Subjective evaluation of ChatGPT's contribution | full sample |  | main | ✓ |  | 56.27 | 2.8 |  |  |  | text |
+| T1 | C4 |  | Time spent on the task | full sample | Task 2 | reference | ✓ |  | 10.33 |  |  |  |  | text |
+| T1 | T1 | C4 | Time spent on the task | full sample | Task 2 | main | ✓ |  | 11.23 |  |  |  |  | text |
+| T1 | T2 | C4 | Time spent on the task | full sample | Task 2 | main | ✓ |  | 10.58 |  |  |  |  | text |
+| T1 | C4 |  | Time spent on the task | full sample | Task 3 | reference | ✓ |  | 10.33 |  |  |  |  | text |
+| T1 | T1 | C4 | Time spent on the task | full sample | Task 3 | main | ✓ |  | 9.79 |  |  |  |  | text |
 
-### Checks: 2 failing, 145 warnings
+### Checks: 11 failing, 313 warnings
 
-- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 5.93 does not appear in its quote
-- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 6.6 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:sd` number_not_in_quote: sd = 2.2 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:sd` number_not_in_quote: sd = 2.15 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:sd` number_not_in_quote: sd = 2.22 does not appear in its quote
+- **fail** `tasks[0].results[38].stats:sd` number_not_in_quote: sd = 2.16 does not appear in its quote
+- **fail** `tasks[0].results[57].stats:mean` number_not_in_quote: mean = 0.072 does not appear in its quote
+- **fail** `tasks[0].results[61].stats:mean` number_not_in_quote: mean = 0.04 does not appear in its quote
+- **fail** `tasks[0].results[100].stats:mean` number_not_in_quote: mean = 55.2 does not appear in its quote
+- **fail** `tasks[0].results[104].stats:mean` number_not_in_quote: mean = 58.9 does not appear in its quote
+- **fail** `tasks[0].results[107].stats:mean` number_not_in_quote: mean = 60.2 does not appear in its quote
+- **fail** `tasks[0].results[109].stats:mean` number_not_in_quote: mean = 59.0 does not appear in its quote
+- **fail** `tasks[0].results[111].stats:mean` number_not_in_quote: mean = 81.6 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.062 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.045 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 442 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.052 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.066 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 600 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.094 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 600 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.09 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 600 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 336 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.103 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 336 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.071 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 356 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.151 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 356 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.134 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 302 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.357 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 302 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.42 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 302 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.424 is on the cited page but not in the quote
-- **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[48].effect:se` number_on_page_not_in_quote: se = 0.038 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.043 is on the cited page but not in the quote
-- **warn** `tasks[0].results[50].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[50].effect:se` number_on_page_not_in_quote: se = 0.032 is on the cited page but not in the quote
-- **warn** `tasks[0].results[52].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[52].effect:se` number_on_page_not_in_quote: se = 0.053 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:se` number_on_page_not_in_quote: se = 0.069 is on the cited page but not in the quote
-- **warn** `tasks[0].results[54].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
-- **warn** `tasks[0].results[54].effect:se` number_on_page_not_in_quote: se = 0.055 is on the cited page but not in the quote
-- **warn** `tasks[0].results[56].effect:n_obs` number_on_page_not_in_quote: n_obs = 544 is on the cited page but not in the quote
-- **warn** `tasks[0].results[56].effect:se` number_on_page_not_in_quote: se = 0.131 is on the cited page but not in the quote
-- **warn** `tasks[0].results[57].effect:n_obs` number_on_page_not_in_quote: n_obs = 544 is on the cited page but not in the quote
-- **warn** `tasks[0].results[57].effect:se` number_on_page_not_in_quote: se = 0.089 is on the cited page but not in the quote
-- **warn** `tasks[0].results[58].effect:n_obs` number_on_page_not_in_quote: n_obs = 544 is on the cited page but not in the quote
-- **warn** `tasks[0].results[58].effect:se` number_on_page_not_in_quote: se = 0.126 is on the cited page but not in the quote
-- **warn** `tasks[0].results[60].effect:n_obs` number_on_page_not_in_quote: n_obs = 596 is on the cited page but not in the quote
-- **warn** `tasks[0].results[60].effect:se` number_on_page_not_in_quote: se = 0.171 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:n_obs` number_on_page_not_in_quote: n_obs = 596 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:se` number_on_page_not_in_quote: se = 0.085 is on the cited page but not in the quote
-- **warn** `tasks[0].results[62].effect:n_obs` number_on_page_not_in_quote: n_obs = 596 is on the cited page but not in the quote
-- **warn** `tasks[0].results[62].effect:se` number_on_page_not_in_quote: se = 0.093 is on the cited page but not in the quote
-- **warn** `estimates[est_E1_main]` number_not_in_source_row: mean_ref = 5.93 is not in the cited row “HAT” nor its SE row
-- **info** `exhibits[Table 3].panels[0].rows[6]` exhibit_row_unreferenced: row “Theme A” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[8]` exhibit_row_unreferenced: row “Second Task” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].header[1]` exhibit_column_unreferenced: column “(1)” of Table 3 is never cited although the panel is in use
-- **warn** `exhibits[Table 3].panels[0].header[3]` exhibit_column_unreferenced: column “(3)” of Table 3 is never cited although the panel is in use
-- **warn** `exhibits[Table 3].panels[0].header[4]` exhibit_column_unreferenced: column “(4)” of Table 3 is never cited although the panel is in use
-- **warn** `exhibits[Table 3].panels[0].header[6]` exhibit_column_unreferenced: column “(6)” of Table 3 is never cited although the panel is in use
-- **warn** `exhibits[Table 4].panels[0].rows[0]` exhibit_row_unreferenced: row “DAT” of Table 4 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 4].panels[0].rows[2]` exhibit_row_unreferenced: row “HAT” of Table 4 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 4].panels[0].rows[6]` exhibit_row_unreferenced: row “Training” of Table 4 carries coefficients but no estimate cites it
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].stats:n` number_on_page_not_in_quote: n = 116 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.045 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 104 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 548 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.066 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].stats:n` number_on_page_not_in_quote: n = 106 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 336 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.014 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 336 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.006 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 336 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 336 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 544 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.131 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 544 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.089 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 544 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.126 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 600 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.094 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].stats:n` number_on_page_not_in_quote: n = 120 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 600 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.09 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 600 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 0.091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 356 is on the cited page but not in the quote
+- **warn** `tasks[0].results[48].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 356 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.009 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 356 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[52].effect:n_obs` number_on_page_not_in_quote: n_obs = 356 is on the cited page but not in the quote
+- **warn** `tasks[0].results[52].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[54].effect:n_obs` number_on_page_not_in_quote: n_obs = 596 is on the cited page but not in the quote
+- **warn** `tasks[0].results[54].effect:se` number_on_page_not_in_quote: se = 0.171 is on the cited page but not in the quote
+- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 596 is on the cited page but not in the quote
+- **warn** `tasks[0].results[55].effect:se` number_on_page_not_in_quote: se = 0.085 is on the cited page but not in the quote
+- **warn** `tasks[0].results[56].effect:n_obs` number_on_page_not_in_quote: n_obs = 596 is on the cited page but not in the quote
+- **warn** `tasks[0].results[56].effect:se` number_on_page_not_in_quote: se = 0.093 is on the cited page but not in the quote
+- **warn** `tasks[0].results[65].effect:n_obs` number_on_page_not_in_quote: n_obs = 302 is on the cited page but not in the quote
+- **warn** `tasks[0].results[65].effect:se` number_on_page_not_in_quote: se = 0.357 is on the cited page but not in the quote
+- **warn** `tasks[0].results[66].effect:n_obs` number_on_page_not_in_quote: n_obs = 302 is on the cited page but not in the quote
+- **warn** `tasks[0].results[66].effect:se` number_on_page_not_in_quote: se = 0.324 is on the cited page but not in the quote
+- **warn** `tasks[0].results[67].effect:n_obs` number_on_page_not_in_quote: n_obs = 302 is on the cited page but not in the quote
+- **warn** `tasks[0].results[67].effect:se` number_on_page_not_in_quote: se = 0.42 is on the cited page but not in the quote
+- **warn** `tasks[0].results[68].effect:n_obs` number_on_page_not_in_quote: n_obs = 302 is on the cited page but not in the quote
+- **warn** `tasks[0].results[68].effect:se` number_on_page_not_in_quote: se = 0.424 is on the cited page but not in the quote
+- **warn** `tasks[0].results[115].effect:se` number_on_page_not_in_quote: se = 0.038 is on the cited page but not in the quote
+- **warn** `tasks[0].results[116].effect:se` number_on_page_not_in_quote: se = 0.043 is on the cited page but not in the quote
+- **warn** `tasks[0].results[117].effect:se` number_on_page_not_in_quote: se = 0.032 is on the cited page but not in the quote
+- **warn** `tasks[0].results[119].effect:se` number_on_page_not_in_quote: se = 0.053 is on the cited page but not in the quote
 - …

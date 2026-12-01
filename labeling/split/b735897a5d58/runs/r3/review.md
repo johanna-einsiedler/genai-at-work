@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach (b735897a5d58)
 
-Four passes run 2026-11-17 06:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 22,316 input and 15,074 output tokens, about $0.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:33 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 26,038 input and 16,063 output tokens, about $0.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,68 +8,73 @@ Four passes run 2026-11-17 06:48 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Professional English writing course tasks | A 16-week intervention where university students completed professional English writing tasks with either a big data platform or traditional manual correction. | 244 third-year Business English majors from a university | p. 4 ✓ “This study adopted a randomized stratified controlled trial (RCT) to compare the intervention effects of two teaching modes.” |
-| T2 | Professional writing error correction benchmark | Testing the ProWritingBERT model against Grammarly on a set of 2,000 professional writing errors. | A test set of 2,000 professional writing errors | p. 5 ✓ “Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926” |
+| T1 | Professional English writing task | Students completed professional English writing tasks over 16 weeks, receiving either algorithmic feedback or traditional manual correction. | 244 third-year Business English majors | p. 4 ✓ “This study adopted a randomized stratified controlled trial (RCT) to compare the intervention effects of two teaching modes. The experimental group relied on the self-developed VocWriteBench platform” |
+| T2 | AI model error correction benchmark | An automated evaluation comparing the ProWritingBERT model against Grammarly on a test set of professional writing errors. | Test set of 2,000 professional writing errors | p. 5 ✓ “Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926” |
+| T3 | Teacher writing correction task | Teachers grading and providing feedback on student essays. | Teachers | p. 4 ✓ “The teacher correction efficiency refers to the average time (minutes per essay) required for teachers to complete individual writing task corrections” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control Group | traditional manual correction mode without technical support | third-year Business English majors | 118 | p. 4 ✓ “Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).” | p. 4 ✓ “while the control group adopted the traditional manual correction mode without technical support.” |
-| T1 | T1 |  |  | Experimental Group | self-developed VocWriteBench platform | third-year Business English majors | 126 | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6);” | p. 4 ✓ “The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommendation algorithm” |
-| C2 | T1 | yes | no_ai_prior | Pre-intervention Experimental Group | Before the VocWriteBench intervention | third-year Business English majors | 126 | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6);” | p. 3 ✓ “Through error data inversion combined with multimodal feature fusion, precise characterization of writing capabilities was achieved.” |
-| C3 | T1 | yes | no_ai_prior | Pre-intervention Control Group | Before traditional manual correction mode | third-year Business English majors | 118 | p. 4 ✓ “Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).” | p. 4 ✓ “Through random stratification to control confounding variables (stratification dimensions: grade level, Business English course grades), the final groupings were:” |
-| C4 | T1 | yes | external_norm | Ideal candidate profiles | Professional competency benchmarks annotated by corporate recruiters | Ideal candidate profiles | 2000 | p. 3 ✓ “Using a corpus of 2,000 “ideal candidate” profiles annotated by top 500 corporate recruiters, we established professional competency benchmarks:” | p. 3 ✓ “Using a corpus of 2,000 “ideal candidate” profiles annotated by top 500 corporate recruiters, we established professional competency benchmarks:” |
-| C5 | T2 | yes | other_ai | Grammarly | Grammarly | A test set of 2,000 professional writing errors | 2000 | p. 5 ✓ “using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set” | p. 5 ✓ “significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).” |
-| T2 | T2 |  |  | ProWritingBERT | domain-tuned BERT model (ProWritingBERT) | A test set of 2,000 professional writing errors | 2000 | p. 5 ✓ “using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set” | p. 5 ✓ “we developed a domain-tuned BERT model (ProWritingBERT).” |
+| C | T1 | yes | no_ai_concurrent | Control Group | Traditional manual correction mode without technical support | Business English majors | 118 | p. 4 ✓ “Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).” | p. 4 ✓ “while the control group adopted the traditional manual correction mode without technical support.” |
+| T1 | T1 |  |  | Experimental Group | VocWriteBench platform with intelligent feedback and strategy recommendation | Business English majors | 126 | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)” | p. 4 ✓ “The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommendation algorithm” |
+| C2 | T1 | yes | no_ai_prior | Pre-intervention | Before platform intervention | Students and trainees |  |  | p. 3 ✓ “By standardizing Z-score normalization on 9-dimensional data, we generated a “pre-intervention (blue) vs post-intervention (red)” radar chart” |
+| C3 | T1 | yes | external_norm | Corporate benchmark | Ideal candidate profiles from corporate recruiters | Corporate benchmarks | 2000 | p. 3 ✓ “Using a corpus of 2,000 “ideal candidate” profiles” | p. 3 ✓ “Using a corpus of 2,000 “ideal candidate” profiles annotated by top 500 corporate recruiters, we established professional competency benchmarks” |
+| C4 | T2 | yes | other_ai | Grammarly | Grammarly model | AI models |  |  | p. 5 ✓ “significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001). This improvement stems from the model’s reliance on industry-specific corpora” |
+| T2 | T2 |  |  | ProWritingBERT | ProWritingBERT model | AI models |  |  | p. 5 ✓ “we developed a domain-tuned BERT model (ProWritingBERT). Building upon the general BERT architecture, we conducted domain-adaptive pre-training using 1.2 million JD job descriptions” |
+| C5 | T3 | yes | no_ai_concurrent | Manual correction mode | Traditional manual correction mode | Teachers |  |  | p. 5 ✓ “reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes” |
+| T3 | T3 |  |  | Automated preprocessing | VocWriteBench platform with automated preprocessing | Teachers |  |  | p. 5 ✓ “/professional layer stratégical layer) VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_accuracy | Writing accuracy | score (0-100) | up | performance | rating | productivity_quality | output | calculated using a composite metric combining grammatical error density and lexical misuse rate | p. 4 ✓ “The standardized scores for writing accuracy were calculated using a composite metric combining grammatical error density (errors per 100 words) and lexical misuse rate” |
-| O_term_usage | Professional term usage | terms per text | up | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | output | based on the frequency of core terms extracted from the job-related terms database | p. 4 ✓ “The usage of professional terms was quantified using a “post-intervention vs. pre-intervention” ratio, based on the frequency of core terms” |
-| O_correction_efficiency | Teacher correction efficiency | minutes per essay | down | performance | duration | productivity_time | worker | average time required for teachers to complete individual writing task corrections | p. 4 ✓ “The teacher correction efficiency refers to the average time (minutes per essay) required for teachers to complete individual writing task corrections” |
-| O_strategy_adoption | Overall adoption rate of algorithmic recommendation strategies | percentage | up | behaviour |  | adoption_usage | worker | logged by the system during A/B test | p. 5 ✓ “The A/B test based on the two-dimensional adaptation model... demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies” |
-| O_grammar_error | Grammar error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion combined with multimodal feature fusion | p. 3 ✓ “-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)” |
-| O_vocab_misuse | Vocabulary misuse rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion combined with multimodal feature fusion | p. 3 ✓ “-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)” |
-| O_term_error | Industry-specific terminology error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion combined with multimodal feature fusion | p. 3 ✓ “-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)” |
-| O_logic_error | Logical coherence error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion combined with multimodal feature fusion | p. 3 ✓ “-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)” |
-| O_format_error | Format compliance error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion combined with multimodal feature fusion | p. 3 ✓ “-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)” |
-| O_cultural_error | Cross-cultural expression error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion combined with multimodal feature fusion | p. 3 ✓ “-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)” |
-| O_confidence_errors | Confidence level errors in revision hesitation | percentage reduction | down | subjective |  | secondary_outcome | worker | error data inversion combined with multimodal feature fusion | p. 3 ✓ “-Confidence level errors in revision hesitation were reduced by 35% post-intervention” |
-| O_decision_efficiency | Manual decision-making efficiency for error-strategy matching | minutes per essay | down | performance | duration | productivity_time | worker | time tracking | p. 6 ✓ “boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).” |
-| O_overall_teaching_eff | Overall teaching efficiency | percentage improvement | up | performance | other | productivity_time | worker | composite metrics measuring time cost and strategy effectiveness | p. 6 ✓ “overall teaching efficiency improves by 41.8%, breaking through the efficiency bottleneck of traditional manual grading.” |
-| O_self_efficacy | Self-efficacy scale scores | score (1-5 scale) | up | subjective |  | secondary_outcome | worker | Self-Efficacy Scale | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model” |
-| O_f1_score | F1 score in scenarios like professional term correction and format compliance verification | F1 score | up | performance | other | productivity_quality | output | tested on a set of 2,000 professional writing errors | p. 5 ✓ “demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction” |
-| O_format_compliance | Format compliance | percentage | up | performance | pass_rate | productivity_quality | output | post-experiment analysis of writing outputs | p. 5 ✓ “Post-experiment analysis shows students’ professional terminology usage increased by 2.8 times (5.2 sessions), while format compliance rose from 64% to 89%.” |
+| O_acc | Standardized scores for writing accuracy | score (0-100) | up | performance | rating | productivity_quality | output | composite metric combining grammatical error density and lexical misuse rate | p. 4 ✓ “The standardized scores for writing accuracy were calculated using a composite metric combining grammatical error density (errors per 100 words) and lexical misuse rate” |
+| O_term | Professional term usage | terms per text | up | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | output | frequency of core terms extracted from the JD corpus | p. 4 ✓ “The usage of professional terms was quantified using a “post-intervention vs. pre-intervention” ratio, based on the frequency of core terms” |
+| O_eff | Self-efficacy scale score | score (1-5) | up | subjective |  | secondary_outcome | worker | self-efficacy scale | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value” |
+| O_gram | Grammar error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion from writing tasks | p. 3 ✓ “-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)” |
+| O_vocab | Vocabulary misuse rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion | p. 3 ✓ “-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)” |
+| O_ind_term | Industry-specific terminology error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion | p. 3 ✓ “-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)” |
+| O_logic | Logical coherence error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion | p. 3 ✓ “-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)” |
+| O_format | Format compliance error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion | p. 3 ✓ “-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)” |
+| O_cross | Cross-cultural expression error rate | percentage | down | performance | error_count | productivity_quality | output | error data inversion | p. 3 ✓ “-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)” |
+| O_conf | Confidence level errors in revision hesitation | percentage | down | performance | other | productivity_quality | worker | revision hesitation metrics | p. 3 ✓ “-Confidence level errors in revision hesitation were reduced by 35% post-intervention” |
+| O_format_comp | Format compliance | percentage | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | platform compliance checker | p. 5 ✓ “Post-experiment analysis shows students’ professional terminology usage increased by 2.8 times (5.2 sessions), while format compliance rose from 64% to 89%.” |
+| O_adopt | Adoption rate of teaching strategies | percentage | up | behaviour |  | adoption_usage | worker | natural adoption versus algorithmic recommendation adoption behaviors | p. 5 ✓ “demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies” |
+| O_f1 | F1 score | score | up | performance | other | productivity_quality | output | comparison with test set annotations | p. 5 ✓ “achieved an F1 score of 0.926 in scenarios like professional term correction” |
+| O_time | Individual correction time | minutes per essay | down | performance | duration | productivity_time | worker | average time required for teachers to complete individual writing task corrections | p. 5 ✓ “reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.” |
+| O_eff2 | Manual decision-making time for error-strategy matching | minutes per essay | down | performance | duration | productivity_time | worker | time to match errors to strategies manually | p. 6 ✓ “boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).” |
+| O_teach_eff | Overall teaching efficiency | percentage | up | performance | other | productivity_time | worker | composite metrics measuring time cost and strategy effectiveness | p. 6 ✓ “Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O_accuracy | full sample | post-test | ai_vs_no_ai |  |  | In T1, T_vocwrite versus C_manual on writing accuracy scores, for the full sample, at post-test. | p. 4 ✓ “Independent samples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size)” |
-| E2 | T1 | T1 vs C | O_term_usage | full sample | post-test | ai_vs_no_ai |  |  | In T1, T_vocwrite versus C_manual on professional term usage, for the full sample, at post-test. | p. 4 ✓ “This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size) validates the effectiveness of the platform’s dynamic industry corpus” |
-| E3 | T1 | T1 vs C | O_correction_efficiency | full sample | post-test | ai_vs_no_ai |  |  | In T1, T_vocwrite versus C_manual on teacher correction efficiency, for the full sample, at post-test. | p. 5 ✓ “the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.” |
-| E4 | T1 | T1 vs C | O_strategy_adoption | full sample | post-test | ai_vs_no_ai |  | Figure 2 | In T1, T_vocwrite versus C_manual on overall adoption rate of algorithmic recommendation strategies, for the full sample, at post-test. | p. 5 ✓ “The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies” |
-| E5 | T1 | T1 vs C2 | O_grammar_error | full sample | post-intervention | pre_vs_post |  | Figure 1 | In T1, T_vocwrite versus C_prior on grammar error rate, for the full sample, at post-intervention. | p. 3 ✓ “-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)” |
-| E6 | T1 | T1 vs C2 | O_vocab_misuse | full sample | post-intervention | pre_vs_post |  | Figure 1 | In T1, T_vocwrite versus C_prior on vocabulary misuse rate, for the full sample, at post-intervention. | p. 3 ✓ “-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)” |
-| E7 | T1 | T1 vs C2 | O_term_error | full sample | post-intervention | pre_vs_post |  | Figure 1 | In T1, T_vocwrite versus C_prior on industry-specific terminology error rate, for the full sample, at post-intervention. | p. 3 ✓ “-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)” |
-| E8 | T1 | T1 vs C2 | O_logic_error | full sample | post-intervention | pre_vs_post |  | Figure 1 | In T1, T_vocwrite versus C_prior on logical coherence error rate, for the full sample, at post-intervention. | p. 3 ✓ “-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)” |
-| E9 | T1 | T1 vs C2 | O_format_error | full sample | post-intervention | pre_vs_post |  | Figure 1 | In T1, T_vocwrite versus C_prior on format compliance error rate, for the full sample, at post-intervention. | p. 3 ✓ “-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)” |
-| E10 | T1 | T1 vs C2 | O_cultural_error | full sample | post-intervention | pre_vs_post |  | Figure 1 | In T1, T_vocwrite versus C_prior on cross-cultural expression error rate, for the full sample, at post-intervention. | p. 3 ✓ “-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)” |
-| E11 | T1 | T1 vs C2 | O_confidence_errors | full sample | post-intervention | pre_vs_post |  | Figure 1 | In T1, T_vocwrite versus C_prior on confidence level errors in revision hesitation, for the full sample, at post-intervention. | p. 3 ✓ “-Confidence level errors in revision hesitation were reduced by 35% post-intervention (coordinated with decreased grammar/vocabulary errors).” |
-| E12 | T1 | T1 vs C4 | O_term_error | Technical trainees | post-intervention | vs_benchmark |  |  | In T1, T_vocwrite versus C_benchmark on industry-specific terminology error rate, for Technical trainees, at post-intervention. | p. 3 ✓ “Their error rate in terminology reached 78% before intervention, [ 5] showing significant **-level deviation from the benchmark, which improved to 22% post-intervention” |
-| E13 | T1 | T1 vs C4 | O_cultural_error | Liberal arts trainees | post-intervention | vs_benchmark |  |  | In T1, T_vocwrite versus C_benchmark on cross-cultural expression error rate, for Liberal arts trainees, at post-intervention. | p. 3 ✓ “Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05), but dropped to 10% post-intervention, eliminating the gap.” |
-| E14 | T2 | T2 vs C5 | O_f1_score | full sample |  | ai_vs_ai |  |  | In T2, T_prowritingbert versus C_grammarly on F1 score in scenarios like professional term correction and format compliance verification, for the full sample. | p. 5 ✓ “significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).” |
-| E15 | T1 | T1 vs C | O_decision_efficiency | full sample | post-test | ai_vs_no_ai |  |  | In T1, T_vocwrite versus C_manual on Manual decision-making efficiency for error-strategy matching, for the full sample, at post-test. | p. 6 ✓ “boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).” |
-| E16 | T1 | T1 vs C | O_overall_teaching_eff | full sample | post-test | ai_vs_no_ai |  |  | In T1, T_vocwrite versus C_manual on Overall teaching efficiency, for the full sample, at post-test. | p. 6 ✓ “overall teaching efficiency improves by 41.8%, breaking through the efficiency bottleneck of traditional manual grading.” |
-| E17 | T1 | T1 vs C2 | O_self_efficacy | full sample | post-test | pre_vs_post |  |  | In T1, T_vocwrite versus C_prior on Self-efficacy scale scores, for the full sample, at post-test. | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model” |
-| E18 | T1 | T1 vs C2 | O_format_compliance | full sample | post-intervention | pre_vs_post |  |  | In T1, T_vocwrite versus C_prior on Format compliance, for the full sample, at post-intervention. | p. 5 ✓ “Post-experiment analysis shows students’ professional terminology usage increased by 2.8 times (5.2 sessions), while format compliance rose from 64% to 89%.” |
-| E19 | T1 | T1 vs C2 | O_term_usage | full sample | post-intervention | pre_vs_post |  |  | In T1, T_vocwrite versus C_prior on Professional term usage, for the full sample, at post-intervention. | p. 5 ✓ “Post-experiment analysis shows students’ professional terminology usage increased by 2.8 times (5.2 sessions), while format compliance rose from 64% to 89%.” |
-| E20 | T1 | T1 vs C2 | O_accuracy | full sample | post-intervention | pre_vs_post |  |  | In T1, T_vocwrite versus C_prior on Writing accuracy, for the full sample, at post-intervention. | p. 4 ✓ “Experimental Group: Post-test scores increased by 37.2% compared to pre-test” |
-| E21 | T1 | C vs C3 | O_accuracy | full sample | post-intervention | pre_vs_post |  |  | In T1, C_manual versus C_prior_control on Writing accuracy, for the full sample, at post-intervention. | p. 4 ✓ “significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5).” |
-| E22 | T1 | C vs C3 | O_term_usage | full sample | post-intervention | pre_vs_post |  |  | In T1, C_manual versus C_prior_control on Professional term usage, for the full sample, at post-intervention. | p. 4 ✓ “significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3).” |
+| E1 | T1 | T1 vs C | O_acc | full sample | post-test | ai_vs_no_ai |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Standardized scores for writing accuracy, at post-test. | p. 4 ✓ “significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5).” |
+| E1b | T1 | T1 vs C2 | O_acc | full sample | post-test | pre_vs_post |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Standardized scores for writing accuracy, at post-test. | p. 4 ✓ “Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1)” |
+| E2 | T1 | T1 vs C | O_term | full sample | post-test | ai_vs_no_ai |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Professional term usage, at post-test. | p. 4 ✓ “significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3).” |
+| E2b | T1 | T1 vs C2 | O_term | full sample | post-test | pre_vs_post |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Professional term usage, at post-test. | p. 4 ✓ “The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test” |
+| E3 | T1 | T1 vs C2 | O_eff | full sample |  | pre_vs_post |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Self-efficacy scale score. | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value” |
+| E4 | T1 | T1 vs C2 | O_gram | full sample |  | pre_vs_post |  | Figure 1 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Grammar error rate. | p. 3 ✓ “-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)” |
+| E5 | T1 | T1 vs C2 | O_vocab | full sample |  | pre_vs_post |  | Figure 1 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Vocabulary misuse rate. | p. 3 ✓ “-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)” |
+| E6 | T1 | T1 vs C2 | O_ind_term | full sample |  | pre_vs_post |  | Figure 1 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Industry-specific terminology error rate. | p. 3 ✓ “-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)” |
+| E7 | T1 | T1 vs C2 | O_logic | full sample |  | pre_vs_post |  | Figure 1 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Logical coherence error rate. | p. 3 ✓ “-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)” |
+| E8 | T1 | T1 vs C2 | O_format | full sample |  | pre_vs_post |  | Figure 1 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Format compliance error rate. | p. 3 ✓ “-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)” |
+| E9 | T1 | T1 vs C2 | O_cross | full sample |  | pre_vs_post |  | Figure 1 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Cross-cultural expression error rate. | p. 3 ✓ “-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)” |
+| E10 | T1 | T1 vs C2 | O_conf | full sample |  | pre_vs_post |  | Figure 1 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Confidence level errors in revision hesitation. | p. 3 ✓ “-Confidence level errors in revision hesitation were reduced by 35% post-intervention” |
+| E11 | T1 | T1 vs C2 | O_ind_term | Technical trainees |  | pre_vs_post |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Industry-specific terminology error rate, for Technical trainees. | p. 3 ✓ “Their error rate in terminology reached 78% before intervention... which improved to 22% post-intervention.” |
+| E12 | T1 | C2 vs C3 | O_ind_term | Technical trainees | pre-intervention | vs_benchmark |  |  | In Professional English writing task, Arm A_T1_Pre versus Arm A_T1_Bench on Industry-specific terminology error rate, for Technical trainees, at pre-intervention. | p. 3 ✓ “showing significant **-level deviation from the benchmark” |
+| E13 | T1 | T1 vs C2 | O_cross | Liberal arts trainees |  | pre_vs_post |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Cross-cultural expression error rate, for Liberal arts trainees. | p. 3 ✓ “Cultural errors initially stood at 30%... but dropped to 10% post-intervention, eliminating the gap.” |
+| E14 | T1 | C2 vs C3 | O_cross | Liberal arts trainees | pre-intervention | vs_benchmark |  |  | In Professional English writing task, Arm A_T1_Pre versus Arm A_T1_Bench on Cross-cultural expression error rate, for Liberal arts trainees, at pre-intervention. | p. 3 ✓ “Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05)” |
+| E15 | T1 | T1 vs C2 | O_format_comp | full sample |  | pre_vs_post |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Format compliance. | p. 5 ✓ “while format compliance rose from 64% to 89%.” |
+| E18 | T1 | T1 vs C | O_adopt | full sample |  | ai_vs_no_ai |  |  | In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies. | p. 5 ✓ “demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies” |
+| E19 | T1 | T1 vs C | O_adopt | Professional layer |  | ai_vs_no_ai |  | Figure 2 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Professional layer. | p. 5 ✓ “the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%.” |
+| E20 | T1 | T1 vs C | O_adopt | Strategical layer |  | ai_vs_no_ai |  | Figure 2 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Strategical layer. | p. 5 ✓ “platform delivered challenging tasks to high-performing learners, activating an additional 25.3% adoption rate growth.” |
+| E21 | T1 | T1 vs C | O_adopt | Basic layer |  | ai_vs_no_ai |  | Figure 2 | In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Basic layer. | p. 5 ✓ “The algorithm’s efficiency enhancement only achieved marginal improvement (+7.2%).” |
+| E16 | T2 | T2 vs C4 | O_f1 | full sample |  | ai_vs_ai |  |  | In AI model error correction benchmark, Arm A_T2_T versus Arm A_T2_C on F1 score. | p. 5 ✓ “achieved an F1 score of 0.926 in scenarios like professional term correction... significantly outperforming Grammarly’s 0.812” |
+| E17 | T3 | T3 vs C5 | O_time | full sample |  | ai_vs_no_ai |  |  | In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Individual correction time. | p. 5 ✓ “the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes” |
+| E24 | T3 | T3 vs C5 | O_eff2 | full sample |  | ai_vs_no_ai |  |  | In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Manual decision-making time for error-strategy matching. | p. 6 ✓ “boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).” |
+| E25 | T3 | T3 vs C5 | O_teach_eff | full sample |  | ai_vs_no_ai |  |  | In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Overall teaching efficiency. | p. 6 ✓ “Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%” |
 
 ## b. The exhibits as printed
 
@@ -137,7 +142,7 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 - p. 4 ✓ “The independent sample t-test showed that there was no significant difference between the groups in the pre-test writing performance (p=0.78) and self-efficacy (p =0.42) (p<0.05), [ 8] which ensured the baseline comparability.” — T-test p-values confirming baseline comparability between groups.
 - p. 4 ✓ “Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5).” — Improvement in accuracy scores from pre-test to post-test for the experimental and control groups.
 - p. 4 ✓ “The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3).” — Differences in the multiple increase of professional term usage for both groups.
-- p. 5 ✓ “/professional layer stratégical layer) VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving” — Reduction in single-essay correction time and total time-saving rate.
+- p. 5 ✓ “Through automated preprocessing via the VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.” — Reduction in single-essay correction time and total time-saving rate.
 - p. 5 ✓ “At the foundational layer, grammar correction demonstrated higher acceptance rates (82.5%) due to its inherent necessity for writing quality and ease of manual verification. The algorithm’s efficiency enhancement only achieved marginal improvement (+7.2%).” — Acceptance rate for grammar correction at the basic level and corresponding marginal algorithmic efficiency improvement.
 - p. 5 ✓ “While traditional methods required teachers to manually review 1.2 million JD.com corpora to identify “industry-specific phrase gaps, ” the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%.” — Size of manually reviewed corpora replaced by the dynamic industry platform and the subsequent increase in adoption rates.
 - p. 5 ✓ “Leveraging metaphor detection models (Section 4.2, GPT-4 few-shot training) and learner confidence profiles (Section 4.1), the platform delivered challenging tasks to high-performing learners, activating an additional 25.3% adoption rate growth.” — Adoption rate growth attributed to delivering challenging tasks triggered by the detection models.
@@ -157,178 +162,211 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T_vocwrite versus C_manual on writing accuracy scores, for the full sample, at post-test.
+### E1 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Standardized scores for writing accuracy, at post-test.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1 | main | text | Independent samples t-test on post-test writing accuracy | 118 | 58.4 | 7.5 | 126 | 72.2 | 6.1 |  | 1.23 | 1.23 | standardized_difference | SDs |  |  |  | <0.001 |  |  | p. 4 ✓ “Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5). Independent samples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size)” |  |
+| est_E1 | main | text | Independent samples t-test |  | 58.4 | 7.5 |  |  |  |  | 1.23 | 1.23 | standardized_difference | SDs |  |  |  | <0.001 |  |  | p. 4 ✓ “Independent samples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size)” |  |
 
-*Why est_E1 is the main estimate:* Main experimental result showing accuracy improvement compared to control
+*Why est_E1 is the main estimate:* Cohen's d is reported in the text as the primary effect size for the main T vs C comparison.
 
-### E2 — In T1, T_vocwrite versus C_manual on professional term usage, for the full sample, at post-test.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2 | main | text | Independent samples t-test on professional term usage | 118 | 5.3 |  | 126 | 12.1 |  |  | 0.97 | 0.97 | standardized_difference | SDs |  |  | 0.003 | =0.003 |  |  | p. 4 ✓ “The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3). This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size)” |  |
-
-*Why est_E2 is the main estimate:* Main experimental result showing term usage difference
-
-### E3 — In T1, T_vocwrite versus C_manual on teacher correction efficiency, for the full sample, at post-test.
+### E1b — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Standardized scores for writing accuracy, at post-test.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3 | main | text | Comparison of individual correction time |  | 12.5 |  |  | 4.0 |  |  | 68% | 68 | percent_change | percent |  |  |  |  |  |  | p. 5 ✓ “the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving” |  |
+| est_E1b | main | text | Pre-post comparison |  | 52.6 | 7.8 |  | 72.2 | 6.1 |  | 37.2% | 37.2 | percent_change | percent |  |  |  |  |  |  | p. 4 ✓ “Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1)” |  |
 
-*Why est_E3 is the main estimate:* Main result for correction efficiency improvement
+*Why est_E1b is the main estimate:* Reported in text as main outcome improvement.
 
-### E4 — In T1, T_vocwrite versus C_manual on overall adoption rate of algorithmic recommendation strategies, for the full sample, at post-test.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4 | main | text | A/B test of strategy recommendation | 118 |  |  | 126 |  |  |  | 53% | 53 | percent_change | percent |  |  |  |  |  |  | p. 5 ✓ “The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies” |  |
-
-*Why est_E4 is the main estimate:* Main result for strategy adoption in A/B test
-
-### E5 — In T1, T_vocwrite versus C_prior on grammar error rate, for the full sample, at post-intervention.
+### E2 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Professional term usage, at post-test.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5 | main | text | Pre-vs-post comparison on grammar error rate |  | 52 |  |  | 20 |  |  | 32 percentage points improvement | 32 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)” |  |
+| est_E2 | main | text | Independent samples t-test |  | 5.3 |  |  |  |  |  | 0.97 | 0.97 | standardized_difference | SDs |  |  |  | 0.003 |  |  | p. 4 ✓ “This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size)” |  |
 
-*Why est_E5 is the main estimate:* Radar chart dimension result in text
+*Why est_E2 is the main estimate:* Cohen's d is reported in the text as the primary effect size for this comparison.
 
-### E6 — In T1, T_vocwrite versus C_prior on vocabulary misuse rate, for the full sample, at post-intervention.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6 | main | text | Pre-vs-post comparison on vocabulary misuse rate |  | 42 |  |  | 15 |  |  | 27 percentage points improvement | 27 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)” |  |
-
-*Why est_E6 is the main estimate:* Radar chart dimension result in text
-
-### E7 — In T1, T_vocwrite versus C_prior on industry-specific terminology error rate, for the full sample, at post-intervention.
+### E2b — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Professional term usage, at post-test.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7 | main | text | Pre-vs-post comparison on term error rate |  | 78 |  |  | 22 |  |  | 56 percentage points improvement | 56 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)” |  |
+| est_E2b | main | text | Pre-post comparison |  | 3.2 |  |  | 12.1 |  |  | 2.8 | 2.8 | ratio | fold |  |  |  |  |  |  | p. 4 ✓ “The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text)” |  |
 
-*Why est_E7 is the main estimate:* Radar chart dimension result in text
+*Why est_E2b is the main estimate:* Reported in text as main outcome improvement for term usage.
 
-### E8 — In T1, T_vocwrite versus C_prior on logical coherence error rate, for the full sample, at post-intervention.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8 | main | text | Pre-vs-post comparison on logic error rate |  | 39 |  |  | 14 |  |  | 25 percentage points improvement | 25 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)” |  |
-
-*Why est_E8 is the main estimate:* Radar chart dimension result in text
-
-### E9 — In T1, T_vocwrite versus C_prior on format compliance error rate, for the full sample, at post-intervention.
+### E3 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Self-efficacy scale score.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9 | main | text | Pre-vs-post comparison on format error rate |  | 64 |  |  | 28 |  |  | 36 percentage points improvement | 36 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)” |  |
+| est_E3 | main | text | Pre-post comparison |  | 3.2 |  |  | 3.8 |  |  | +19.4% | 19.4 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05)” |  |
 
-*Why est_E9 is the main estimate:* Radar chart dimension result in text
+*Why est_E3 is the main estimate:* Reported in text as the result for self-efficacy.
 
-### E10 — In T1, T_vocwrite versus C_prior on cross-cultural expression error rate, for the full sample, at post-intervention.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10 | main | text | Pre-vs-post comparison on cultural error rate |  | 30 |  |  | 10 |  |  | 20 percentage points improvement | 20 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)” |  |
-
-*Why est_E10 is the main estimate:* Radar chart dimension result in text
-
-### E11 — In T1, T_vocwrite versus C_prior on confidence level errors in revision hesitation, for the full sample, at post-intervention.
+### E4 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Grammar error rate.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11 | main | text | Pre-vs-post comparison on confidence level errors |  |  |  |  |  |  |  | 35% | 35 | percent_change | percent |  |  |  |  |  |  | p. 3 ✓ “-Confidence level errors in revision hesitation were reduced by 35% post-intervention (coordinated with decreased grammar/vocabulary errors).” |  |
+| est_E4 | main | text | Pre-post comparison |  | 52.0 |  |  | 20.0 |  |  | 32 | 32.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)” |  |
 
-*Why est_E11 is the main estimate:* Radar chart dimension result in text
+*Why est_E4 is the main estimate:* Reported in text.
 
-### E12 — In T1, T_vocwrite versus C_benchmark on industry-specific terminology error rate, for Technical trainees, at post-intervention.
+### E5 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Vocabulary misuse rate.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E5 | main | text | Pre-post comparison |  | 42.0 |  |  | 15.0 |  |  | 27 | 27.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)” |  |
+
+*Why est_E5 is the main estimate:* Reported in text.
+
+### E6 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Industry-specific terminology error rate.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E6 | main | text | Pre-post comparison |  | 78.0 |  |  | 22.0 |  |  | 56 | 56.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)” |  |
+
+*Why est_E6 is the main estimate:* Reported in text.
+
+### E7 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Logical coherence error rate.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E7 | main | text | Pre-post comparison |  | 39.0 |  |  | 14.0 |  |  | 25 | 25.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)” |  |
+
+*Why est_E7 is the main estimate:* Reported in text.
+
+### E8 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Format compliance error rate.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E8 | main | text | Pre-post comparison |  | 64.0 |  |  | 28.0 |  |  | 36 | 36.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)” |  |
+
+*Why est_E8 is the main estimate:* Reported in text.
+
+### E9 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Cross-cultural expression error rate.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E9 | main | text | Pre-post comparison |  | 30.0 |  |  | 10.0 |  |  | 20 | 20.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 3 ✓ “-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)” |  |
+
+*Why est_E9 is the main estimate:* Reported in text.
+
+### E10 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Confidence level errors in revision hesitation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E10 | main | text | Pre-post comparison |  |  |  |  |  |  |  | 35% | 35.0 | percent_change | percent |  |  |  |  |  |  | p. 3 ✓ “-Confidence level errors in revision hesitation were reduced by 35% post-intervention” |  |
+
+*Why est_E10 is the main estimate:* Reported in text.
+
+### E11 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Industry-specific terminology error rate, for Technical trainees.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E11 | main | text | Pre-post comparison |  | 78.0 |  |  | 22.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 3 ✓ “Their error rate in terminology reached 78% before intervention, [ 5] showing significant **-level deviation from the benchmark, which improved to 22% post-intervention.” |  |
+
+*Why est_E11 is the main estimate:* Reported in text for this subgroup.
+
+### E12 — In Professional English writing task, Arm A_T1_Pre versus Arm A_T1_Bench on Industry-specific terminology error rate, for Technical trainees, at pre-intervention.
 
 *No estimate mapped.*
 
-### E13 — In T1, T_vocwrite versus C_benchmark on cross-cultural expression error rate, for Liberal arts trainees, at post-intervention.
-
-*No estimate mapped.*
-
-### E14 — In T2, T_prowritingbert versus C_grammarly on F1 score in scenarios like professional term correction and format compliance verification, for the full sample.
+### E13 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Cross-cultural expression error rate, for Liberal arts trainees.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14 | main | text | Comparative experiment on test set | 2000 | 0.812 |  | 2000 | 0.926 |  |  |  |  | mean_difference |  |  |  |  | <0.001 | t=7.34 |  | p. 5 ✓ “Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).” |  |
+| est_E13 | main | text | Pre-post comparison |  | 30.0 |  |  | 10.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 3 ✓ “Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05), but dropped to 10% post-intervention, eliminating the gap.” |  |
 
-*Why est_E14 is the main estimate:* Model benchmark result
+*Why est_E13 is the main estimate:* Reported in text for this subgroup.
 
-### E15 — In T1, T_vocwrite versus C_manual on Manual decision-making efficiency for error-strategy matching, for the full sample, at post-test.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15 | main | text | Comparison of manual decision-making efficiency |  | 12 |  |  | 3.4 |  |  | 72% | 72 | percent_change | percent |  |  |  |  |  |  | p. 6 ✓ “boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).” |  |
-
-*Why est_E15 is the main estimate:* Teaching efficiency outcome
-
-### E16 — In T1, T_vocwrite versus C_manual on Overall teaching efficiency, for the full sample, at post-test.
+### E14 — In Professional English writing task, Arm A_T1_Pre versus Arm A_T1_Bench on Cross-cultural expression error rate, for Liberal arts trainees, at pre-intervention.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16 | main | text | Composite metrics comparison |  |  |  |  |  |  |  | 41.8% | 41.8 | percent_change | percent |  |  |  |  |  |  | p. 6 ✓ “Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%, breaking through the efficiency bottleneck of traditional manual grading.” |  |
+| est_E14 | main | text | Compared against benchmark |  |  |  |  | 30.0 |  |  | 5% | 5.0 | mean_difference | % |  |  |  | <0.05 |  |  | p. 3 ✓ “Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05)” |  |
 
-*Why est_E16 is the main estimate:* Overall teaching efficiency metric
+*Why est_E14 is the main estimate:* Reported in text as deviation from benchmark.
 
-### E17 — In T1, T_vocwrite versus C_prior on Self-efficacy scale scores, for the full sample, at post-test.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17 | main | text | Pre-vs-post self-efficacy scale scores |  | 3.2 |  |  | 3.8 |  |  | +19.4% | 19.4 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05)” |  |
-
-*Why est_E17 is the main estimate:* Self-efficacy improvement
-
-### E18 — In T1, T_vocwrite versus C_prior on Format compliance, for the full sample, at post-intervention.
+### E15 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Format compliance.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18 | main | text | Pre-vs-post format compliance |  | 64 |  |  | 89 |  |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 5 ✓ “Post-experiment analysis shows students’ professional terminology usage increased by 2.8 times (5.2 sessions), while format compliance rose from 64% to 89%.” |  |
+| est_E15 | main | text | Pre-post comparison |  | 64.0 |  |  | 89.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 5 ✓ “while format compliance rose from 64% to 89%.” |  |
 
-*Why est_E18 is the main estimate:* Format compliance improvement
+*Why est_E15 is the main estimate:* Reported in text.
 
-### E19 — In T1, T_vocwrite versus C_prior on Professional term usage, for the full sample, at post-intervention.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19 | main | text | Pre-vs-post professional term usage |  | 3.2 |  |  | 12.1 |  |  | 2.8-fold increase | 2.8 | ratio | fold |  |  |  |  |  |  | p. 4 ✓ “The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text)” |  |
-
-*Why est_E19 is the main estimate:* Term usage improvement
-
-### E20 — In T1, T_vocwrite versus C_prior on Writing accuracy, for the full sample, at post-intervention.
+### E18 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20 | main | text | Pre-vs-post writing accuracy |  | 52.6 | 7.8 |  | 72.2 | 6.1 |  | 37.2% | 37.2 | percent_change | percent |  |  |  |  |  |  | p. 4 ✓ “Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1)” |  |
+| est_E18 | main | text | A/B test |  |  |  |  |  |  |  | 53% | 53.0 | percent_change | percent |  |  |  |  |  |  | p. 5 ✓ “The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies (Occupational Level + 26.2%, Strategy Level + 25.3%), with mid-to-high-level strategies (Occupational/Strategy Level) showing over 25% adoption growth.” |  |
 
-*Why est_E20 is the main estimate:* Pre-vs-post accuracy improvement
+*Why est_E18 is the main estimate:* Reported in text as main finding for adoption rate.
 
-### E21 — In T1, C_manual versus C_prior_control on Writing accuracy, for the full sample, at post-intervention.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21 | main | text | Pre-vs-post writing accuracy in control |  | 51.9 | 8.2 |  | 58.4 | 7.5 |  | +12.5% | 12.5 | percent_change | percent |  |  |  |  |  |  | p. 4 ✓ “control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5)” |  |
-
-*Why est_E21 is the main estimate:* Pre-vs-post accuracy for control
-
-### E22 — In T1, C_manual versus C_prior_control on Professional term usage, for the full sample, at post-intervention.
+### E19 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Professional layer.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22 | main | text | Pre-vs-post professional term usage in control |  | 3.1 |  |  | 5.3 |  |  | 0.7-fold increase | 0.7 | ratio | fold |  |  |  |  |  |  | p. 4 ✓ “control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3)” |  |
+| est_E19 | main | text | A/B test |  |  |  |  |  |  |  | 26.2% | 26.2 | mean_difference | % |  |  |  |  |  |  | p. 5 ✓ “While traditional methods required teachers to manually review 1.2 million JD.com corpora to identify “industry-specific phrase gaps, ” the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%.” |  |
 
-*Why est_E22 is the main estimate:* Pre-vs-post term usage for control
+*Why est_E19 is the main estimate:* Reported in text for this layer.
+
+### E20 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Strategical layer.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E20 | main | text | A/B test |  |  |  |  |  |  |  | 25.3% | 25.3 | mean_difference | % |  |  |  |  |  |  | p. 5 ✓ “Leveraging metaphor detection models (Section 4.2, GPT-4 few-shot training) and learner confidence profiles (Section 4.1), the platform delivered challenging tasks to high-performing learners, activating an additional 25.3% adoption rate growth.” |  |
+
+*Why est_E20 is the main estimate:* Reported in text for this layer.
+
+### E21 — In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Basic layer.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E21 | main | text | A/B test |  |  |  |  |  |  |  | +7.2% | 7.2 | mean_difference | % |  |  |  |  |  |  | p. 5 ✓ “The algorithm’s efficiency enhancement only achieved marginal improvement (+7.2%).” |  |
+
+*Why est_E21 is the main estimate:* Reported in text for this layer.
+
+### E16 — In AI model error correction benchmark, Arm A_T2_T versus Arm A_T2_C on F1 score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E16 | main | text | Automated evaluation against Grammarly |  | 0.812 |  |  | 0.926 |  | 2000 |  |  |  |  |  |  |  | <0.001 | t=7.34 |  | p. 5 ✓ “Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).” |  |
+
+*Why est_E16 is the main estimate:* Reported as the primary result for benchmark task.
+
+### E17 — In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Individual correction time.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E17 | main | text | Efficiency comparison |  | 12.5 |  |  | 4.0 |  |  | 68% | 68.0 | percent_change | percent |  |  |  |  |  |  | p. 5 ✓ “Through automated preprocessing via the VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.” |  |
+
+*Why est_E17 is the main estimate:* Reported in text.
+
+### E24 — In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Manual decision-making time for error-strategy matching.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E24 | main | text | Efficiency comparison |  | 12.0 |  |  | 3.4 |  |  | 72% | 72.0 | percent_change | percent |  |  |  |  |  |  | p. 6 ✓ “By integrating Spark stream processing (real-time process data analysis), intelligent feedback generation (multi-strategy collaborative model), and reinforcement learning recommendation algorithms, it reduces teachers’ grading time by 68% (from 12.5 minutes per essay to 4.0 minutes, 5.2 sessions) while boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).” |  |
+
+*Why est_E24 is the main estimate:* Reported in text.
+
+### E25 — In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Overall teaching efficiency.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E25 | main | text | Efficiency comparison |  |  |  |  |  |  |  | 41.8% | 41.8 | percent_change | percent |  |  |  |  |  |  | p. 6 ✓ “Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%, breaking through the efficiency bottleneck of traditional manual grading.” |  |
+
+*Why est_E25 is the main estimate:* Reported in text.
 
 ### Estimands without a number
 
-- E12: The text says 'improved to 22% post-intervention' but does not explicitly quantify the post-intervention difference with the benchmark, only mentioning that the gap was narrowed.
-- E13: The text states the gap was eliminated ('eliminating the gap') but does not print a specific numerical estimate for the post-intervention difference with the benchmark.
+- E12: The text states 'showing significant **-level deviation from the benchmark' but does not print the benchmark error rate or the actual effect size.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- text, page 4, 'the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5)': Control group vs Pre-test on Standardized scores for writing accuracy
+- text, page 4, 'the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3)': Control group vs Pre-test on Professional term usage
+- text, page 6, 'grammatical error density decreases by 37.2%': Pre-post on grammatical error density (potentially reusing the 37.2% figure from writing accuracy scores)
 
 ## d. Study, task and arm variables
 
@@ -345,23 +383,25 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | period_end_year | 2024 (p. 4 ✓) |
 | period_end_month | 1 |
 | sample_size | 244 (p. 4 ✓) |
-| preregistered | "not_stated" (p. 4 ✓) |
-| incentivized | "not_stated" (p. 4 ✓) |
-| focus_topic | "productivity" (p. 4 ✓) |
-| focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 6 ✓) |
-| study_notes | "The study looks at both student learning outcomes (writing accuracy) and teacher grading efficiency." |
+| preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "not_stated" |
+| focus_topic | "other" [proposed: education] (p. 1 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 6 ✓) |
+| focus_dimension | ["supply"] (p. 4 ✓) |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Professional English writing tasks" |
-| task_label | "writing" (p. 4 ✓) |
+| task_name | "Professional English writing task" |
+| task_label | "writing_editing" (p. 4 ✓) |
 | soc_major_group | "not_applicable" (p. 4 ✓) |
-| task_structure | "open_ended" (p. 1 ✗) |
-| task_embodiment | "remote" (p. 1 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 4 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -372,16 +412,17 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | arm_label | "Control Group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "third-year Business English majors from a university" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
+| sample_population_type | "students" (p. 1 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 4 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 118 (p. 4 ✓) |
-| arm_description | "traditional manual correction mode without technical support" (p. 4 ✓) |
+| arm_description | "Traditional manual correction mode without technical support" (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -393,16 +434,17 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | arm_label | "Experimental Group" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "third-year Business English majors from a university" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
+| sample_population_type | "students" (p. 1 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 4 ✓) |
+| countries | ["China"] (p. 1 ✓) |
 | n_arm | 126 (p. 4 ✓) |
-| arm_description | "self-developed VocWriteBench platform" (p. 4 ✓) |
+| arm_description | "VocWriteBench platform with intelligent feedback and strategy recommendation" (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | "VocWriteBench platform" (p. 4 ✓) |
 | ai_role | "ai_review" (p. 4 ✓) |
+| ai_use_required | "required" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
@@ -411,19 +453,20 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Pre-intervention Experimental Group" |
+| arm_label | "Pre-intervention" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 3 ✓) |
-| sample_population | "third-year Business English majors from a university" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
+| sample_population | "third-year Business English majors" (p. 4 ✓) |
+| sample_population_type | "students" (p. 1 ✓) |
 | sample_expertise | "intermediate" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 4 ✓) |
-| n_arm | 126 (p. 4 ✓) |
-| arm_description | "Before the VocWriteBench intervention" (p. 3 ✓) |
+| countries | ["China"] (p. 1 ✓) |
+| n_arm | null (p. 3 ✓) |
+| arm_description | "Before platform intervention" (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -432,40 +475,20 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | field | value |
 |---|---|
 | arm_id | "C3" |
-| arm_label | "Pre-intervention Control Group" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 4 ✓) |
-| sample_population | "third-year Business English majors from a university" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["China"] (p. 4 ✓) |
-| n_arm | 118 (p. 4 ✓) |
-| arm_description | "Before traditional manual correction mode" (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C4**
-
-| field | value |
-|---|---|
-| arm_id | "C4" |
-| arm_label | "Ideal candidate profiles" |
+| arm_label | "Corporate benchmark" |
 | is_baseline | true |
 | control_type | "external_norm" (p. 3 ✓) |
-| sample_population | "“ideal candidate” profiles annotated by top 500 corporate recruiters" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: corpus profiles] (p. 3 ✓) |
+| sample_population | "ideal candidate profiles" (p. 3 ✓) |
+| sample_population_type | "other" [proposed: job descriptions] (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["unspecified"] (p. 3 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
 | n_arm | 2000 (p. 3 ✓) |
-| arm_description | "Professional competency benchmarks annotated by corporate recruiters" (p. 3 ✓) |
-| arm_notes | "Benchmark derived from a corpus rather than live participants." |
+| arm_description | "Ideal candidate profiles from corporate recruiters" (p. 3 ✓) |
+| arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -474,31 +497,32 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Professional writing error correction benchmark" |
-| task_label | "editing_feedback" (p. 5 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
+| task_name | "AI model error correction benchmark" |
+| task_label | "evaluating_classifying" (p. 5 ✓) |
+| soc_major_group | "not_applicable" (p. 5 ✗) |
 | task_structure | "closed" (p. 5 ✓) |
-| task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "This task is a benchmark comparison of AI models without human participants." |
+| task_embodiment | "remote" (p. 5 ✗) |
+| task_notes | null |
 
-**Arm C5**
+**Arm C4**
 
 | field | value |
 |---|---|
-| arm_id | "C5" |
+| arm_id | "C4" |
 | arm_label | "Grammarly" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 5 ✓) |
-| sample_population | "test set of 2,000 professional writing errors" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: benchmark dataset] (p. 5 ✓) |
+| sample_population | "AI models" (p. 5 ✓) |
+| sample_population_type | "ai_alone" (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["unspecified"] (p. 5 ✓) |
-| n_arm | 2000 (p. 5 ✓) |
-| arm_description | "Grammarly" (p. 5 ✓) |
-| arm_notes | "AI only performance benchmark." |
+| sample_representativeness | "not_applicable" (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 5 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Grammarly model" (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | "Grammarly" (p. 5 ✓) |
-| ai_role | "ai_alone" (p. 5 ✓) |
+| ai_role | "ai_only" (p. 5 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
@@ -510,123 +534,197 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | arm_label | "ProWritingBERT" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "test set of 2,000 professional writing errors" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: benchmark dataset] (p. 5 ✓) |
+| sample_population | "AI models" (p. 5 ✓) |
+| sample_population_type | "ai_alone" (p. 5 ✓) |
 | sample_expertise | "not_applicable" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["unspecified"] (p. 5 ✓) |
-| n_arm | 2000 (p. 5 ✓) |
-| arm_description | "domain-tuned BERT model (ProWritingBERT)" (p. 5 ✓) |
-| arm_notes | "AI only performance benchmark." |
+| sample_representativeness | "not_applicable" (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 5 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "ProWritingBERT model" (p. 5 ✓) |
+| arm_notes | null |
 | ai_model | "ProWritingBERT" (p. 5 ✓) |
-| ai_role | "ai_alone" (p. 5 ✓) |
+| ai_role | "ai_only" (p. 5 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
+### Task T3
+
+| field | value |
+|---|---|
+| task_id | "T3" |
+| task_name | "Teacher writing correction task" |
+| task_label | "evaluating_classifying" (p. 4 ✓) |
+| soc_major_group | "25" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
+| task_embodiment | "remote" (p. 4 ✗) |
+| task_notes | null |
+
+**Arm C5**
+
+| field | value |
+|---|---|
+| arm_id | "C5" |
+| arm_label | "Manual correction mode" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 5 ✓) |
+| sample_population | "teachers" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["China"] (p. 1 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Traditional manual correction mode" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "Automated preprocessing" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "teachers" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["China"] (p. 1 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "VocWriteBench platform with automated preprocessing" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "VocWriteBench platform" (p. 4 ✓) |
+| ai_role | "ai_prepares_inputs" (p. 4 ✓) |
+| ai_use_required | "required" (p. 4 ✗) |
+| is_agentic | false (p. 4 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✗) |
+
 ## The assembled record and its checks
 
-2 task(s), 7 arm(s), 40 result row(s) (20 reference-arm rows, 40 marked main). Quotes found: 156/157.
+3 task(s), 8 arm(s), 48 result row(s) (24 reference-arm rows, 48 marked main). Quotes found: 188/196.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Writing accuracy | full sample | post-test | reference | ✓ | 118 | 58.4 | 7.5 |  |  |  | text |
-| T1 | T1 | C | Writing accuracy | full sample | post-test | main | ✓ | 126 | 72.2 | 6.1 | 1.23 |  | <0.001 | text |
-| T1 | C |  | Professional term usage | full sample | post-test | reference | ✓ | 118 | 5.3 |  |  |  |  | text |
-| T1 | T1 | C | Professional term usage | full sample | post-test | main | ✓ | 126 | 12.1 |  | 0.97 |  | 0.003 | text |
-| T1 | C |  | Teacher correction efficiency | full sample | post-test | reference | ✓ |  | 12.5 |  |  |  |  | text |
-| T1 | T1 | C | Teacher correction efficiency | full sample | post-test | main | ✓ |  | 4.0 |  | 68% |  |  | text |
-| T1 | C |  | Overall adoption rate of algorithmic recommendation strategies | full sample | post-test | reference | ✓ | 118 |  |  |  |  |  | text |
-| T1 | T1 | C | Overall adoption rate of algorithmic recommendation strategies | full sample | post-test | main | ✓ | 126 |  |  | 53% |  |  | text |
-| T1 | C2 |  | Grammar error rate | full sample | post-intervention | reference | ✓ |  | 52 |  |  |  |  | text |
-| T1 | T1 | C2 | Grammar error rate | full sample | post-intervention | main | ✓ |  | 20 |  | 32 percentage points improvement |  |  | text |
-| T1 | C2 |  | Vocabulary misuse rate | full sample | post-intervention | reference | ✓ |  | 42 |  |  |  |  | text |
-| T1 | T1 | C2 | Vocabulary misuse rate | full sample | post-intervention | main | ✓ |  | 15 |  | 27 percentage points improvement |  |  | text |
-| T1 | C2 |  | Industry-specific terminology error rate | full sample | post-intervention | reference | ✓ |  | 78 |  |  |  |  | text |
-| T1 | T1 | C2 | Industry-specific terminology error rate | full sample | post-intervention | main | ✓ |  | 22 |  | 56 percentage points improvement |  |  | text |
-| T1 | C2 |  | Logical coherence error rate | full sample | post-intervention | reference | ✓ |  | 39 |  |  |  |  | text |
-| T1 | T1 | C2 | Logical coherence error rate | full sample | post-intervention | main | ✓ |  | 14 |  | 25 percentage points improvement |  |  | text |
-| T1 | C2 |  | Format compliance error rate | full sample | post-intervention | reference | ✓ |  | 64 |  |  |  |  | text |
-| T1 | T1 | C2 | Format compliance error rate | full sample | post-intervention | main | ✓ |  | 28 |  | 36 percentage points improvement |  |  | text |
-| T1 | C2 |  | Cross-cultural expression error rate | full sample | post-intervention | reference | ✓ |  | 30 |  |  |  |  | text |
-| T1 | T1 | C2 | Cross-cultural expression error rate | full sample | post-intervention | main | ✓ |  | 10 |  | 20 percentage points improvement |  |  | text |
-| T1 | C2 |  | Confidence level errors in revision hesitation | full sample | post-intervention | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Confidence level errors in revision hesitation | full sample | post-intervention | main | ✓ |  |  |  | 35% |  |  | text |
-| T1 | C |  | Manual decision-making efficiency for error-strategy matching | full sample | post-test | reference | ✓ |  | 12 |  |  |  |  | text |
-| T1 | T1 | C | Manual decision-making efficiency for error-strategy matching | full sample | post-test | main | ✓ |  | 3.4 |  | 72% |  |  | text |
-| T1 | C |  | Overall teaching efficiency | full sample | post-test | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Overall teaching efficiency | full sample | post-test | main | ✓ |  |  |  | 41.8% |  |  | text |
-| T1 | C2 |  | Self-efficacy scale scores | full sample | post-test | reference | ✓ |  | 3.2 |  |  |  |  | text |
-| T1 | T1 | C2 | Self-efficacy scale scores | full sample | post-test | main | ✓ |  | 3.8 |  | +19.4% |  | <0.05 | text |
-| T1 | C2 |  | Format compliance | full sample | post-intervention | reference | ✓ |  | 64 |  |  |  |  | text |
-| T1 | T1 | C2 | Format compliance | full sample | post-intervention | main | ✓ |  | 89 |  |  |  |  | text |
-| T1 | C2 |  | Professional term usage | full sample | post-intervention | reference | ✓ |  | 3.2 |  |  |  |  | text |
-| T1 | T1 | C2 | Professional term usage | full sample | post-intervention | main | ✓ |  | 12.1 |  | 2.8-fold increase |  |  | text |
-| T1 | C2 |  | Writing accuracy | full sample | post-intervention | reference | ✓ |  | 52.6 | 7.8 |  |  |  | text |
-| T1 | T1 | C2 | Writing accuracy | full sample | post-intervention | main | ✓ |  | 72.2 | 6.1 | 37.2% |  |  | text |
-| T1 | C3 |  | Writing accuracy | full sample | post-intervention | reference | ✓ |  | 51.9 | 8.2 |  |  |  | text |
-| T1 | C | C3 | Writing accuracy | full sample | post-intervention | main | ✓ |  | 58.4 | 7.5 | +12.5% |  |  | text |
-| T1 | C3 |  | Professional term usage | full sample | post-intervention | reference | ✓ |  | 3.1 |  |  |  |  | text |
-| T1 | C | C3 | Professional term usage | full sample | post-intervention | main | ✓ |  | 5.3 |  | 0.7-fold increase |  |  | text |
-| T2 | C5 |  | F1 score in scenarios like professional term correction and format compliance verification | full sample |  | reference | ✓ | 2000 | 0.812 |  |  |  |  | text |
-| T2 | T2 | C5 | F1 score in scenarios like professional term correction and format compliance verification | full sample |  | main | ✓ | 2000 | 0.926 |  |  |  | <0.001 | text |
+| T1 | C |  | Standardized scores for writing accuracy | full sample | post-test | reference | ✓ |  | 58.4 | 7.5 |  |  |  | text |
+| T1 | T1 | C | Standardized scores for writing accuracy | full sample | post-test | main | ✓ |  |  |  | 1.23 |  | <0.001 | text |
+| T1 | C2 |  | Standardized scores for writing accuracy | full sample | post-test | reference | ✓ |  | 52.6 | 7.8 |  |  |  | text |
+| T1 | T1 | C2 | Standardized scores for writing accuracy | full sample | post-test | main | ✓ |  | 72.2 | 6.1 | 37.2% |  |  | text |
+| T1 | C |  | Professional term usage | full sample | post-test | reference | ✓ |  | 5.3 |  |  |  |  | text |
+| T1 | T1 | C | Professional term usage | full sample | post-test | main | ✓ |  |  |  | 0.97 |  | 0.003 | text |
+| T1 | C2 |  | Professional term usage | full sample | post-test | reference | ✓ |  | 3.2 |  |  |  |  | text |
+| T1 | T1 | C2 | Professional term usage | full sample | post-test | main | ✓ |  | 12.1 |  | 2.8 |  |  | text |
+| T1 | C2 |  | Self-efficacy scale score | full sample |  | reference | ✓ |  | 3.2 |  |  |  |  | text |
+| T1 | T1 | C2 | Self-efficacy scale score | full sample |  | main | ✓ |  | 3.8 |  | +19.4% |  | <0.05 | text |
+| T1 | C2 |  | Grammar error rate | full sample |  | reference | ✓ |  | 52.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Grammar error rate | full sample |  | main | ✓ |  | 20.0 |  | 32 |  |  | text |
+| T1 | C2 |  | Vocabulary misuse rate | full sample |  | reference | ✓ |  | 42.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Vocabulary misuse rate | full sample |  | main | ✓ |  | 15.0 |  | 27 |  |  | text |
+| T1 | C2 |  | Industry-specific terminology error rate | full sample |  | reference | ✓ |  | 78.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Industry-specific terminology error rate | full sample |  | main | ✓ |  | 22.0 |  | 56 |  |  | text |
+| T1 | C2 |  | Logical coherence error rate | full sample |  | reference | ✓ |  | 39.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Logical coherence error rate | full sample |  | main | ✓ |  | 14.0 |  | 25 |  |  | text |
+| T1 | C2 |  | Format compliance error rate | full sample |  | reference | ✓ |  | 64.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Format compliance error rate | full sample |  | main | ✓ |  | 28.0 |  | 36 |  |  | text |
+| T1 | C2 |  | Cross-cultural expression error rate | full sample |  | reference | ✓ |  | 30.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Cross-cultural expression error rate | full sample |  | main | ✓ |  | 10.0 |  | 20 |  |  | text |
+| T1 | C2 |  | Confidence level errors in revision hesitation | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Confidence level errors in revision hesitation | full sample |  | main | ✓ |  |  |  | 35% |  |  | text |
+| T1 | C2 |  | Industry-specific terminology error rate | Technical trainees |  | reference | ✓ |  | 78.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Industry-specific terminology error rate | Technical trainees |  | main | ✓ |  | 22.0 |  |  |  |  | text |
+| T1 | C2 |  | Cross-cultural expression error rate | Liberal arts trainees |  | reference | ✓ |  | 30.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Cross-cultural expression error rate | Liberal arts trainees |  | main | ✓ |  | 10.0 |  |  |  |  | text |
+| T1 | C3 |  | Cross-cultural expression error rate | Liberal arts trainees | pre-intervention | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | C2 | C3 | Cross-cultural expression error rate | Liberal arts trainees | pre-intervention | main | ✓ |  | 30.0 |  | 5% |  | <0.05 | text |
+| T1 | C2 |  | Format compliance | full sample |  | reference | ✓ |  | 64.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Format compliance | full sample |  | main | ✓ |  | 89.0 |  |  |  |  | text |
+| T1 | C |  | Adoption rate of teaching strategies | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Adoption rate of teaching strategies | full sample |  | main | ✓ |  |  |  | 53% |  |  | text |
+| T1 | C |  | Adoption rate of teaching strategies | Professional layer |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Adoption rate of teaching strategies | Professional layer |  | main | ✓ |  |  |  | 26.2% |  |  | text |
+| T1 | C |  | Adoption rate of teaching strategies | Strategical layer |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Adoption rate of teaching strategies | Strategical layer |  | main | ✓ |  |  |  | 25.3% |  |  | text |
+| T1 | C |  | Adoption rate of teaching strategies | Basic layer |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Adoption rate of teaching strategies | Basic layer |  | main | ✓ |  |  |  | +7.2% |  |  | text |
+| T2 | C4 |  | F1 score | full sample |  | reference | ✓ |  | 0.812 |  |  |  |  | text |
+| T2 | T2 | C4 | F1 score | full sample |  | main | ✓ |  | 0.926 |  |  |  | <0.001 | text |
+| T3 | C5 |  | Individual correction time | full sample |  | reference | ✓ |  | 12.5 |  |  |  |  | text |
+| T3 | T3 | C5 | Individual correction time | full sample |  | main | ✓ |  | 4.0 |  | 68% |  |  | text |
+| T3 | C5 |  | Manual decision-making time for error-strategy matching | full sample |  | reference | ✓ |  | 12.0 |  |  |  |  | text |
+| T3 | T3 | C5 | Manual decision-making time for error-strategy matching | full sample |  | main | ✓ |  | 3.4 |  | 72% |  |  | text |
+| T3 | C5 |  | Overall teaching efficiency | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T3 | T3 | C5 | Overall teaching efficiency | full sample |  | main | ✓ |  |  |  | 41.8% |  |  | text |
 
-### Checks: 11 failing, 45 warnings
+### Checks: 18 failing, 47 warnings
 
-- **fail** `tasks[0].task_structure` quote_not_found: quote not found in the PDF text (p. 1): "writing tasks with either a big data platform or traditional manual correction"
-- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 2488 exceeds sample_size 244
-- **fail** `tasks[0].results[9]` sign_disagrees: effect_value 32 has the opposite sign of mean difference -32
-- **fail** `tasks[0].results[11]` sign_disagrees: effect_value 27 has the opposite sign of mean difference -27
-- **fail** `tasks[0].results[13]` sign_disagrees: effect_value 56 has the opposite sign of mean difference -56
-- **fail** `tasks[0].results[15]` sign_disagrees: effect_value 25 has the opposite sign of mean difference -25
-- **fail** `tasks[0].results[17]` sign_disagrees: effect_value 36 has the opposite sign of mean difference -36
-- **fail** `tasks[0].results[19]` sign_disagrees: effect_value 20 has the opposite sign of mean difference -20
-- **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 4000 exceeds sample_size 244
-- **fail** `tasks[1].arms[0].ai_role` not_in_options: 'ai_alone' is not a category of ai_role
-- **fail** `tasks[1].arms[1].ai_role` not_in_options: 'ai_alone' is not a category of ai_role
-- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 118 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 126 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].stats:n` number_on_page_not_in_quote: n = 118 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 126 is on the cited page but not in the quote
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_self_efficacy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_format_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_format_compliance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_confidence_errors
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_grammar_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_cultural_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_term_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_vocab_misuse
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_logic_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_decision_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_correction_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_overall_teaching_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_strategy_adoption
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_self_efficacy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_format_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_decision_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_format_compliance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_accuracy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_correction_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_confidence_errors
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_overall_teaching_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_grammar_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_strategy_adoption
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_term_usage
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_cultural_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_term_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_vocab_misuse
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_logic_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_self_efficacy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_format_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_decision_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_format_compliance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_accuracy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_correction_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_confidence_errors
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_overall_teaching_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_grammar_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_strategy_adoption
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_term_usage
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_vocab_misuse
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_logic_error
+- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 1): "writing tasks over 16 weeks"
+- **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 5): "AI models"
+- **fail** `tasks[1].task_embodiment` quote_not_found: quote not found in the PDF text (p. 5): "test set"
+- **fail** `tasks[1].knowledge_education` quote_not_found: quote not found in the PDF text (p. 5): "AI model"
+- **fail** `tasks[2].task_embodiment` quote_not_found: quote not found in the PDF text (p. 4): "automated preprocessing via the VocWriteBench platform"
+- **fail** `tasks[2].resources_context` quote_not_found: quote not found in the PDF text (p. 4): "automated preprocessing via the VocWriteBench platform"
+- **fail** `tasks[2].arms[1].ai_use_required` quote_not_found: quote not found in the PDF text (p. 4): "automated preprocessing via the VocWriteBench platform"
+- **fail** `tasks[2].arms[1].ai_measure` quote_not_found: quote not found in the PDF text (p. 4): "automated preprocessing via the VocWriteBench platform"
+- **fail** `study.period_start_year` number_not_in_quote: period_start_year = 2023 does not appear in its quote
+- **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
+- **fail** `tasks[0].results[11]` sign_disagrees: effect_value 32.0 has the opposite sign of mean difference -32
+- **fail** `tasks[0].results[13]` sign_disagrees: effect_value 27.0 has the opposite sign of mean difference -27
+- **fail** `tasks[0].results[15]` sign_disagrees: effect_value 56.0 has the opposite sign of mean difference -56
+- **fail** `tasks[0].results[17]` sign_disagrees: effect_value 25.0 has the opposite sign of mean difference -25
+- **fail** `tasks[0].results[19]` sign_disagrees: effect_value 36.0 has the opposite sign of mean difference -36
+- **fail** `tasks[0].results[21]` sign_disagrees: effect_value 20.0 has the opposite sign of mean difference -20
+- **fail** `tasks[1].arms[0].sample_representativeness` not_in_options: 'not_applicable' is not a category of sample_representativeness
+- **fail** `tasks[1].arms[1].sample_representativeness` not_in_options: 'not_applicable' is not a category of sample_representativeness
+- **info** `tasks[2].results[1].effect_value` sign_corrected: the sign of the percent change was corrected from the two arms' means (see result_notes)
+- **info** `tasks[2].results[3].effect_value` sign_corrected: the sign of the percent change was corrected from the two arms' means (see result_notes)
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_gram
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_logic
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_vocab
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_conf
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_format
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_cross
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_ind_term
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_format_comp
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_adopt
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_gram
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_logic
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_vocab
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_acc
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_conf
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_term
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_format
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_cross
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_ind_term
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_format_comp
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_adopt
+- **warn** `estimates[est_E1b]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **info** `estimates[est_E1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E1b]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E1b]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E2]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E2b]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E2b]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E3]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E4]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E5]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E6]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E7]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E8]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E9]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E11]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E13]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E14]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E15]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_E19]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E19]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E20]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E20]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E21]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it

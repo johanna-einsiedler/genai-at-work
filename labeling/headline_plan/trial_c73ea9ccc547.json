@@ -1,17 +1,17 @@
 {
  "record_id": "c73ea9ccc547",
  "title": "News",
- "at": "2026-11-17 16:16",
+ "at": "2026-11-30 23:55",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 7201,
-  "output_tokens": 2341,
-  "thinking_tokens": 7395
+  "input_tokens": 7204,
+  "output_tokens": 2389,
+  "thinking_tokens": 8429
  },
- "cost": 0.131234,
+ "cost": 0.144224,
  "tasks": [
   {
-   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work",
+   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average",
    "page": 1,
    "task_id": "T1",
    "name": "Creative tasks",
@@ -31,7 +31,7 @@
  ],
  "arms": [
   {
-   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access",
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
    "page": 1,
    "arm_id": "C",
    "task_ids": [
@@ -49,7 +49,7 @@
    "check": "page"
   },
   {
-   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT)",
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
    "page": 1,
    "arm_id": "T1",
    "task_ids": [
@@ -74,7 +74,7 @@
     "T1",
     "T2"
    ],
-   "label": "GPT-4 AI access after 30 minutes of training",
+   "label": "GPT-4 AI access after training",
    "is_reference": false,
    "control_type": null,
    "treatment": "GPT-4 AI access after 30 minutes of training",
@@ -87,13 +87,13 @@
  ],
  "outcomes": [
   {
-   "quote": "produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "quote": "produced work that independent human evaluators rated about 40% better on average",
    "page": 1,
    "outcome_id": "O1",
-   "measure": "Quality",
-   "unit": "Percentage better",
+   "measure": "Work quality",
+   "unit": "% better",
    "direction": "up",
-   "how_measured": "Rated by independent human evaluators",
+   "how_measured": "rated by independent human evaluators",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -107,9 +107,9 @@
    "page": 1,
    "outcome_id": "O2",
    "measure": "Time taken",
-   "unit": "Percentage faster",
+   "unit": "% faster",
    "direction": "down",
-   "how_measured": "Measured by time to complete tasks",
+   "how_measured": "time taken to complete task",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -119,13 +119,13 @@
    "check": "page"
   },
   {
-   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot",
    "page": 1,
    "outcome_id": "O3",
    "measure": "Correctness",
-   "unit": "Percentage of time correct",
+   "unit": "% of the time",
    "direction": "up",
-   "how_measured": "Correct rate on analytical tasks",
+   "how_measured": "percentage of time correct",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -149,7 +149,7 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Quality, for full sample",
+   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Work quality.",
    "check": "page"
   },
   {
@@ -165,7 +165,7 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Time taken, for full sample",
+   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Time taken.",
    "check": "page"
   },
   {
@@ -181,7 +181,7 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Analytical tasks, GPT-4 AI access versus No AI access on Correctness, for full sample",
+   "statement": "In Analytical tasks, GPT-4 AI access versus No AI access on Correctness.",
    "check": "page"
   },
   {
@@ -197,16 +197,16 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Analytical tasks, GPT-4 AI access after 30 minutes of training versus No AI access on Correctness, for full sample",
+   "statement": "In Analytical tasks, GPT-4 AI access after training versus No AI access on Correctness.",
    "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_1",
+   "estimate_id": "E1_1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "why_role": "The only estimate reported in the text for this estimand.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -214,7 +214,7 @@
     "row": null,
     "page": 1
    },
-   "specification": "Raw comparison",
+   "specification": "Percentage change reported in text",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -238,6 +238,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
    "page": 1,
    "text_quote": null,
@@ -245,10 +253,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_2",
+   "estimate_id": "E2_1",
    "estimand_id": "E2",
    "role": "main",
-   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "why_role": "The only estimate reported in the text for this estimand.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -256,7 +264,7 @@
     "row": null,
     "page": 1
    },
-   "specification": "Raw comparison",
+   "specification": "Percentage change reported in text",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -265,7 +273,7 @@
    "sd_treat": null,
    "n_obs": null,
    "effect_reported": "20%",
-   "effect_value": -20,
+   "effect_value": 20,
    "effect_type": "percent_change",
    "effect_units": "percent",
    "se": null,
@@ -280,6 +288,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
    "page": 1,
    "text_quote": null,
@@ -287,10 +303,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_3",
+   "estimate_id": "E3_1",
    "estimand_id": "E3",
    "role": "main",
-   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "why_role": "The only estimate reported in the text for this estimand.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -298,7 +314,7 @@
     "row": null,
     "page": 1
    },
-   "specification": "Raw rates per arm",
+   "specification": "Raw per-arm means",
    "n_ref": null,
    "mean_ref": 84.5,
    "sd_ref": null,
@@ -322,6 +338,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
    "page": 1,
    "text_quote": null,
@@ -329,10 +353,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_4",
+   "estimate_id": "E4_1",
    "estimand_id": "E4",
    "role": "main",
-   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "why_role": "The only estimate reported in the text for this estimand.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -340,7 +364,7 @@
     "row": null,
     "page": 1
    },
-   "specification": "Raw rates per arm",
+   "specification": "Raw per-arm means",
    "n_ref": null,
    "mean_ref": 84.5,
    "sd_ref": null,
@@ -364,6 +388,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
    "page": 1,
    "text_quote": null,
@@ -389,7 +421,7 @@
     "E1"
    ],
    "estimates": [
-    "est_1"
+    "E1_1"
    ],
    "attributes": {
     "level": "individual",
@@ -426,7 +458,7 @@
       "arm_id": "T1",
       "label": "GPT-4 AI access",
       "is_reference": false,
-      "ai_model": "GPT-4 AI access (i.e. ChatGPT)",
+      "ai_model": "GPT-4 (ChatGPT)",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
@@ -455,7 +487,7 @@
     "E2"
    ],
    "estimates": [
-    "est_2"
+    "E2_1"
    ],
    "attributes": {
     "level": "individual",
@@ -492,7 +524,7 @@
       "arm_id": "T1",
       "label": "GPT-4 AI access",
       "is_reference": false,
-      "ai_model": "GPT-4 AI access (i.e. ChatGPT)",
+      "ai_model": "GPT-4 (ChatGPT)",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
@@ -526,8 +558,8 @@
     "E4"
    ],
    "estimates": [
-    "est_3",
-    "est_4"
+    "E3_1",
+    "E4_1"
    ],
    "attributes": {
     "level": "individual",
@@ -564,7 +596,7 @@
       "arm_id": "T1",
       "label": "GPT-4 AI access",
       "is_reference": false,
-      "ai_model": "GPT-4 AI access (i.e. ChatGPT)",
+      "ai_model": "GPT-4 (ChatGPT)",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
@@ -575,9 +607,9 @@
      },
      {
       "arm_id": "T2",
-      "label": "GPT-4 AI access after 30 minutes of training",
+      "label": "GPT-4 AI access after training",
       "is_reference": false,
-      "ai_model": "GPT-4 AI access",
+      "ai_model": "GPT-4 (ChatGPT)",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
@@ -598,9 +630,10 @@
     "text": "ChatGPT gets a work appraisal The first systematic study of how ChatGPT might affect the white-collar workplace has found that AI may be more useful for creative tasks than analytical ones. Currently under review at a scientific journal, the study (tinyurl.com/yc25bkbs) examines the performance implications of AI on “realistic, complex, and knowledgeintensive” professional tasks at Boston Consulting Group, one of the world’s largest management-consulting firms, which had previously banned its consultants from using AI bots in their work. A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
     "found": true,
     "informs": [
+     "what_was_done",
      "knowledge_education",
-     "resources_context",
-     "what_was_done"
+     "interdependence",
+     "resources_context"
     ],
     "words": 111
    },
@@ -610,9 +643,8 @@
     "text": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster. However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help. Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training. Authors said their findings “bring in a nuanced response to the ongoing debate on whether organizations should adopt AI for high-end knowledge work. ” New stats hub for US Department of Homeland Security World Travel and Tourism Council/flickr.com News SIGNIFICANCE 02 March 2024 © 2024 The Royal Statistical Society NOTEBOOK",
     "found": true,
     "informs": [
-     "goal_path_specification",
-     "interdependence",
-     "what_was_done"
+     "what_was_done",
+     "goal_path_specification"
     ],
     "words": 136
    }
@@ -624,9 +656,10 @@
     "text": "ChatGPT gets a work appraisal The first systematic study of how ChatGPT might affect the white-collar workplace has found that AI may be more useful for creative tasks than analytical ones. Currently under review at a scientific journal, the study (tinyurl.com/yc25bkbs) examines the performance implications of AI on “realistic, complex, and knowledgeintensive” professional tasks at Boston Consulting Group, one of the world’s largest management-consulting firms, which had previously banned its consultants from using AI bots in their work. A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
     "found": true,
     "informs": [
+     "what_was_done",
      "knowledge_education",
-     "resources_context",
-     "what_was_done"
+     "interdependence",
+     "resources_context"
     ],
     "words": 111
    },
@@ -636,10 +669,10 @@
     "text": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster. However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help. Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training. Authors said their findings “bring in a nuanced response to the ongoing debate on whether organizations should adopt AI for high-end knowledge work. ” New stats hub for US Department of Homeland Security World Travel and Tourism Council/flickr.com News SIGNIFICANCE 02 March 2024 © 2024 The Royal Statistical Society NOTEBOOK",
     "found": true,
     "informs": [
+     "what_was_done",
      "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 136
    }
@@ -860,10 +893,10 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_1",
-    "est_2",
-    "est_3",
-    "est_4"
+    "E1_1",
+    "E2_1",
+    "E3_1",
+    "E4_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -924,18 +957,18 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_1",
-    "est_2"
+    "E1_1",
+    "E2_1"
    ],
    "coverage": "exact",
-   "why": "40% in est_1, 20% in est_2",
+   "why": "40% matched in E1_1; 20% matched in E2_1.",
    "number_checks": [
     {
      "number": "40%",
      "value": 40.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1",
+     "in": "E1_1",
      "field": "effect_reported"
     },
     {
@@ -943,7 +976,7 @@
      "value": 20.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1",
+     "in": "E1_1",
      "field": "quote"
     }
    ],
@@ -963,8 +996,8 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_3",
-    "est_4"
+    "E3_1",
+    "E4_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -989,18 +1022,18 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_3",
-    "est_4"
+    "E3_1",
+    "E4_1"
    ],
    "coverage": "exact",
-   "why": "84.5% and 70% in est_3, 60% in est_4",
+   "why": "84.5 and 70 matched E3_1's means; 60 matched E4_1's mean.",
    "number_checks": [
     {
      "number": "84.5%",
      "value": 84.5,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3",
+     "in": "E3_1",
      "field": "mean_ref"
     },
     {
@@ -1008,7 +1041,7 @@
      "value": 70.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3",
+     "in": "E3_1",
      "field": "mean_treat"
     },
     {
@@ -1016,7 +1049,7 @@
      "value": 60.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3",
+     "in": "E3_1",
      "field": "quote"
     }
    ],
@@ -1133,7 +1166,7 @@
    "note": "Year 2023 excluded as a time period size.",
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks any estimates about the cost of living or the CPI.",
+   "why": "The record lacks estimates on the UK cost of living or the CPI.",
    "number_checks": [
     {
      "number": "8.2%",
@@ -1252,7 +1285,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks any estimates about university degrees.",
+   "why": "The record lacks estimates on education statistics or university degrees.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1273,7 +1306,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks any estimates about university degrees.",
+   "why": "The record lacks estimates on university degrees in statistics.",
    "number_checks": [
     {
      "number": "15%",
@@ -1394,7 +1427,7 @@
    "note": "Text in I3 and I4 is visibly jumbled due to PDF extraction artifacts but together state the same finding.",
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks any estimates about television shows or viewing hours.",
+   "why": "The record lacks estimates on TV series viewing hours.",
    "number_checks": [
     {
      "number": "812",
@@ -1432,7 +1465,7 @@
    "note": "Excluded '6' from 6-monthly as a horizon duration.",
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks any estimates about television shows or viewing percentages.",
+   "why": "The record lacks estimates on non-English TV viewing.",
    "number_checks": [
     {
      "number": "30%",
@@ -1530,7 +1563,7 @@
   {
    "id": "C1",
    "sentence_id": "A13",
-   "statement": "AI was found to be generally useful for creative tasks, improving performance.",
+   "statement": "AI was found to be more useful for creative tasks.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -1545,7 +1578,7 @@
   {
    "id": "C2",
    "sentence_id": "A13",
-   "statement": "AI was found to be less useful for analytical tasks compared to creative ones.",
+   "statement": "AI was found to be less useful for analytical tasks.",
    "unit_id": "U3",
    "number": null,
    "direction": "worse",
@@ -1560,7 +1593,7 @@
   {
    "id": "C3",
    "sentence_id": "A16",
-   "statement": "For creative tasks, the output quality of consultants assisted by ChatGPT was rated higher by evaluators on average.",
+   "statement": "Output quality on creative tasks was rated about 40% better when consultants were assisted by ChatGPT.",
    "unit_id": "U1",
    "number": "40%",
    "direction": "better",
@@ -1575,7 +1608,7 @@
   {
    "id": "C4",
    "sentence_id": "A16",
-   "statement": "Consultants completed creative tasks faster when assisted by ChatGPT.",
+   "statement": "Time taken on creative tasks was over 20% faster for consultants using ChatGPT.",
    "unit_id": "U2",
    "number": "20%",
    "direction": "better",
@@ -1590,7 +1623,7 @@
   {
    "id": "C5",
    "sentence_id": "A17",
-   "statement": "For analytical tasks involving evidence-based reasoning, AI assistance negatively impacted output quality.",
+   "statement": "AI acted as a hindrance rather than a help for output quality on analytical tasks requiring evidence-based reasoning.",
    "unit_id": "U3",
    "number": null,
    "direction": "worse",
@@ -1605,7 +1638,7 @@
   {
    "id": "C6",
    "sentence_id": "A18",
-   "statement": "Correctness on analytical tasks was lower for consultants using ChatGPT, and even lower for those using it after training, compared to those not using AI.",
+   "statement": "Correctness on analytical tasks dropped to 70% with ChatGPT and to 60% with ChatGPT after training, compared to an 84.5% success rate for those not using the bot.",
    "unit_id": "U3",
    "number": "84.5%, 70%, 60%",
    "direction": "worse",
@@ -1620,7 +1653,7 @@
   {
    "id": "C7",
    "sentence_id": "A25",
-   "statement": "The cost of living for the average UK family rose at a rate higher than that recorded by the CPI.",
+   "statement": "The cost of living for the average UK family rose by 8.2%, exceeding the 6.7% recorded by the CPI.",
    "unit_id": null,
    "number": "8.2%, 6.7%",
    "direction": "unclear",
@@ -1658,7 +1691,7 @@
   {
    "id": "C9",
    "sentence_id": "A32",
-   "statement": "The number of bachelor's degrees in statistics grew, but there was a drop in master's degrees in the same field.",
+   "statement": "The number of master's degrees in statistics decreased by 15%, despite growth in the number of bachelor's degrees.",
    "unit_id": null,
    "number": "15%",
    "direction": "unclear",
@@ -1673,7 +1706,7 @@
   {
    "id": "C10",
    "sentence_id": "A38",
-   "statement": "The thriller The Night Agent was the most watched title in the first data drop, accumulating hundreds of millions of viewing hours.",
+   "statement": "The thriller The Night Agent was watched for 812 million hours.",
    "unit_id": null,
    "number": "812 million",
    "direction": "unclear",
@@ -1704,7 +1737,7 @@
   {
    "id": "C11",
    "sentence_id": "A39",
-   "statement": "Non-English stories received a significant proportion of all viewing based on the 6-monthly report.",
+   "statement": "Non-English stories accounted for 30% of all viewing.",
    "unit_id": null,
    "number": "30%",
    "direction": "unclear",
@@ -1725,21 +1758,21 @@
    "number": "40%",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "For creative tasks, the output quality of consultants assisted by ChatGPT was rated higher by evaluators on average."
+   "statement": "Output quality on creative tasks was rated about 40% better when consultants were assisted by ChatGPT."
   },
   {
    "claim_id": "C4",
    "number": "20%",
    "unit_id": "U2",
    "from": "abstract",
-   "statement": "Consultants completed creative tasks faster when assisted by ChatGPT."
+   "statement": "Time taken on creative tasks was over 20% faster for consultants using ChatGPT."
   },
   {
    "claim_id": "C6",
    "number": "84.5%, 70%, 60%",
    "unit_id": "U3",
    "from": "abstract",
-   "statement": "Correctness on analytical tasks was lower for consultants using ChatGPT, and even lower for those using it after training, compared to those not using AI."
+   "statement": "Correctness on analytical tasks dropped to 70% with ChatGPT and to 60% with ChatGPT after training, compared to an 84.5% success rate for those not using the bot."
   }
  ],
  "chains": [
@@ -1747,22 +1780,22 @@
    "claim_id": "C3",
    "number": "40%",
    "estimate_ids": [
-    "est_1"
+    "E1_1"
    ],
-   "printed_in": "est_1.effect_reported",
+   "printed_in": "E1_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The 40% increase in output quality is printed directly as the reported effect for the ChatGPT group.",
+   "why": "The 40% increase in output quality on creative tasks is printed directly as the effect value in E1_1.",
    "unit_id": "U1",
    "claimed_value": 40.0,
-   "verified": false,
-   "computed": null,
+   "verified": true,
+   "computed": 40.0,
    "cells": [
     {
-     "name": "effect_reported",
-     "estimate_id": "est_1",
-     "field": "effect_reported",
-     "value": "40%",
+     "name": "effect_value",
+     "estimate_id": "E1_1",
+     "field": "effect_value",
+     "value": 40,
      "source": "text",
      "page": 1
     }
@@ -1772,22 +1805,22 @@
    "claim_id": "C4",
    "number": "20%",
    "estimate_ids": [
-    "est_2"
+    "E2_1"
    ],
-   "printed_in": "est_2.effect_reported",
+   "printed_in": "E2_1.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The 20% reduction in time taken is printed directly as the reported effect for the ChatGPT group.",
+   "why": "The 20% reduction in time taken on creative tasks is printed directly as the effect value in E2_1.",
    "unit_id": "U2",
    "claimed_value": 20.0,
-   "verified": false,
-   "computed": null,
+   "verified": true,
+   "computed": 20.0,
    "cells": [
     {
-     "name": "effect_reported",
-     "estimate_id": "est_2",
-     "field": "effect_reported",
-     "value": "20%",
+     "name": "effect_value",
+     "estimate_id": "E2_1",
+     "field": "effect_value",
+     "value": 20,
      "source": "text",
      "page": 1
     }
@@ -1797,12 +1830,12 @@
    "claim_id": "C6",
    "number": "84.5%",
    "estimate_ids": [
-    "est_3"
+    "E3_1"
    ],
-   "printed_in": "est_3.mean_ref",
+   "printed_in": "E3_1.mean_ref",
    "formula": null,
    "inputs": [],
-   "why": "The 84.5% correctness for those not using AI is printed directly as the reference mean.",
+   "why": "The 84.5% success rate for those not using the bot is printed directly as the reference mean in E3_1.",
    "unit_id": "U3",
    "claimed_value": 84.5,
    "verified": true,
@@ -1810,7 +1843,7 @@
    "cells": [
     {
      "name": "mean_ref",
-     "estimate_id": "est_3",
+     "estimate_id": "E3_1",
      "field": "mean_ref",
      "value": 84.5,
      "source": "text",
@@ -1822,12 +1855,12 @@
    "claim_id": "C6",
    "number": "70%",
    "estimate_ids": [
-    "est_3"
+    "E3_1"
    ],
-   "printed_in": "est_3.mean_treat",
+   "printed_in": "E3_1.mean_treat",
    "formula": null,
    "inputs": [],
-   "why": "The 70% correctness for consultants using ChatGPT is printed directly as the treatment mean.",
+   "why": "The 70% success rate with ChatGPT is printed directly as the treatment mean in E3_1.",
    "unit_id": "U3",
    "claimed_value": 70.0,
    "verified": true,
@@ -1835,7 +1868,7 @@
    "cells": [
     {
      "name": "mean_treat",
-     "estimate_id": "est_3",
+     "estimate_id": "E3_1",
      "field": "mean_treat",
      "value": 70,
      "source": "text",
@@ -1847,12 +1880,12 @@
    "claim_id": "C6",
    "number": "60%",
    "estimate_ids": [
-    "est_4"
+    "E4_1"
    ],
-   "printed_in": "est_4.mean_treat",
+   "printed_in": "E4_1.mean_treat",
    "formula": null,
    "inputs": [],
-   "why": "The 60% correctness for consultants using ChatGPT after training is printed directly as the treatment mean.",
+   "why": "The 60% success rate with ChatGPT after training is printed directly as the treatment mean in E4_1.",
    "unit_id": "U3",
    "claimed_value": 60.0,
    "verified": true,
@@ -1860,7 +1893,7 @@
    "cells": [
     {
      "name": "mean_treat",
-     "estimate_id": "est_4",
+     "estimate_id": "E4_1",
      "field": "mean_treat",
      "value": 60,
      "source": "text",
@@ -1881,7 +1914,7 @@
    ],
    "branch": "several claims, one numeric → prefer it → printed",
    "main": [
-    "est_1"
+    "E1_1"
    ],
    "chain": "C3",
    "note": ""
@@ -1896,7 +1929,7 @@
    ],
    "branch": "one claim, numeric → printed",
    "main": [
-    "est_2"
+    "E2_1"
    ],
    "chain": "C4",
    "note": ""
@@ -1913,7 +1946,7 @@
    ],
    "branch": "several claims, one numeric → prefer it → printed",
    "main": [
-    "est_3"
+    "E3_1"
    ],
    "chain": "C6",
    "note": ""

@@ -31,7 +31,7 @@ const posText = (v) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
 function describeTask(t, cx, labelName) {
   return {
     title: `${t.study} · ${t.name}`,
-    subtitle: `${labelName(t.label)}${t.components && t.components.length ? `: ${t.components.map(labelName).join(", ")}` : ""} · rank ${t.rank} of ${cx.tasks.length}`,
+    subtitle: `${labelName(t.label)}${t.components && t.components.length ? `: ${t.components.map(labelName).join(", ")}` : ""} · rank ${t.rank} of ${cx.ranked || cx.tasks.length}`,
     values: DIMS.map((c) => ({ label: dimTitle(cx, c), text: `${posText(t[c])} ± ${t[c + "_se"].toFixed(2)}` })).concat([{ label: "mean", text: posText(t.mean) }]),
     note: [t.what ? `What was done: ${t.what}` : "", t.who ? `Who did it: ${t.who}` : ""].filter(Boolean).join("\n") || undefined,
   };
@@ -42,7 +42,7 @@ function drawDefs(root, cx) {
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "The four dimensions"; root.appendChild(h);
   const intro = document.createElement("p"); intro.className = "cx-intro";
-  intro.innerHTML = `Each task is placed on four dimensions of complexity, by a model comparing tasks two at a time. A task's <b>position</b> on a dimension says how much more or less complex it is than the other ${cx.tasks.length} tasks: 0 is the centre, and a task one unit higher is judged the more complex one in about three comparisons out of four. A task is more complex when:`;
+  intro.innerHTML = `Each task is placed on four dimensions of complexity, by a model comparing tasks two at a time. A task's <b>position</b> on a dimension says how much more or less complex it is than the other ${cx.tasks.length} tasks: 0 is the centre, and a task one unit higher is judged the more complex one in about three comparisons out of four. A task is more complex when:${cx.ranked && cx.carried < cx.ranked ? ` <b>Shown are ${cx.carried} of the ${cx.ranked} ranked tasks</b>: the extraction was run again on 30 November 2026 and names its tasks anew, and the ranking has not yet been repeated on the new task descriptions; a task is carried over only where the same task is found in the new records.` : ""}`;
   root.appendChild(intro);
   const short = { K: "the task needs specialised knowledge, beyond what a first-year university student brings", G: "the way to a good result is hard to see, and a wrong route makes the task fail",
     I: "the task combines different kinds of work, and an early mistake is hard to spot and costly to undo", R: "the task needs much more than what is handed to the person: large materials to work through, special tools or context-specific knowledge" };
@@ -231,7 +231,7 @@ function drawRank(root, cx, tasks, tips, labelName) {
     tips.mark(dots, (t) => describeTask(t, cx, labelName));
   });
   const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} tasks as a table</summary><div class="tablewrap"><table><thead><tr><th>Rank here</th><th>Rank of ${cx.tasks.length}</th><th>Study</th><th>Task</th>${DIMS.map((c) => `<th>${esc(dimTitle(cx, c))}</th>`).join("")}<th>Mean</th></tr></thead><tbody>`
+  det.innerHTML = `<summary>The ${rows.length} tasks as a table</summary><div class="tablewrap"><table><thead><tr><th>Rank here</th><th>Rank of ${cx.ranked || cx.tasks.length}</th><th>Study</th><th>Task</th>${DIMS.map((c) => `<th>${esc(dimTitle(cx, c))}</th>`).join("")}<th>Mean</th></tr></thead><tbody>`
     + rows.map((t, i) => `<tr><td class="n">${i + 1}</td><td class="n">${t.rank}</td><td>${esc(t.study)}</td><td>${esc(t.name)}</td>${DIMS.map((c) => `<td class="n">${posText(t[c])} ± ${t[c + "_se"].toFixed(2)}</td>`).join("")}<td class="n">${posText(t.mean)}</td></tr>`).join("") + "</tbody></table></div>";
   body.appendChild(det);
   about(root, "The tasks of the chosen type, ranked by the mean of their four positions. Each column is one dimension on the same scale for every task type, so a type's tasks can be read against the whole set; the line is ±1 standard error of the position. The rank of all tasks is in the table and on hover.");

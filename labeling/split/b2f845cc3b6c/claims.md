@@ -1,6 +1,6 @@
 # The abstract's claims — LLM Randomness and Creativity: An Experiment on Human-AI Collaboration (b2f845cc3b6c)
 
-Two calls run 2026-11-17 13:04 with gemini-3.1-pro-preview, prompt version de773e57b5; 1,411 input and 3,014 output tokens, about $0.04. The abstract from the pool (not found in the PDF); the introduction pp. 2–6 (20,070 characters, ending at end of text), 2 sentences.
+Two calls run 2026-11-30 23:29 with gemini-3.1-pro-preview, prompt version de773e57b5; 1,411 input and 3,014 output tokens, about $0.04. The abstract from the pool (not found in the PDF); the introduction pp. 2–6 (20,070 characters, ending at end of text), 2 sentences.
 
 9 sentences, 0 results: 0 with a number, 0 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 0 consistent, 0 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 
@@ -20,21 +20,21 @@ Two calls run 2026-11-17 13:04 with gemini-3.1-pro-preview, prompt version de773
 
 ## Main estimates no claim rests on
 
-- est_1: In T1, T1 versus C on @ "   !    % ", for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row @ "   !    % ")
-- est_2: In T1, T2 versus C on @ "   !    % ", for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row @ "   !    % ")
-- est_3: In T1, T1 versus C on ,  "  !    % ", for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row ,  "  !    % ")
-- est_4: In T1, T2 versus C on ,  "  !    % ", for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row ,  "  !    % ")
-- est_5: In T1, T1 versus C on @ "      %% , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row @ "      %% )
-- est_6: In T1, T2 versus C on @ "      %% , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row @ "      %% )
-- est_7: In T1, T1 versus C on ,3    #  , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row ,3    # )
-- est_8: In T1, T2 versus C on ,3    #  , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row ,3    # )
-- est_9: In T1, T1 versus C on        "          , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row ")
-- est_10: In T1, T2 versus C on        "          , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row ")
-- est_11: In T1, T1 versus C on      %    &       , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row %    & )
-- est_12: In T1, T2 versus C on      %    &       , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row %    & )
-- est_13: In T1, T1 versus C on         &       , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row & )
-- est_14: In T1, T2 versus C on         &       , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+, row & )
-- est_15: In T1, T1 versus C on             , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+)
-- est_16: In T1, T2 versus C on             , for full sample — None () $      !'    Q  ! ) ) !)  !  $Q  )  !R  ) Q@    +-      ,+- ) ,+)
-- est_17_1: In T1, T3 versus C on !' )!  D,    '), for full sample — A E8< () $           ?  !! ,+     !' )!  D,    ') , col !   4        /, row .   "  /)
-- est_18_1: In T1, T3 versus C on !' )!  D,     ), for full sample — A CCG () $            ?  !! ,+     !' )!  D,     ) , col ! , row .   "  /)
+- E1_1: In '),   &#     	 
+   versus Control on !   4        /         . — A AAF () $           ?  !! ,+     !' )!  D,    ') , col !   4        /, row &#)
+- E2_1: In '),   &#     	 
+   versus Control on & 4        /         . — A A58 () $           ?  !! ,+     !' )!  D,    ') , col & 4        /, row &#)
+- E3_1: In '),   &#     	 
+   versus Control on 5       4            6        . — A A>C () $           ?  !! ,+     !' )!  D,    ') , col 5       4            6, row &#)
+- E4_1: In '),   &#     	 
+   versus Control on 4            6         "          . — A A5B () $           ?  !! ,+     !' )!  D,    ') , col 4            6         ", row &#)
+- E5_1: In '),   &#     	 
+   versus Control on            . — A ACB () $           ?  !! ,+     !' )!  D,    ') , row &#)
+- E6_1: In  ),   &#     	 
+   versus Control on !         . — A AB> () $            ?  !! ,+     !' )!  D,     ) , col !, row &#)
+- E7_1: In  ),   &#     	 
+   versus Control on 5       4            6        . — A AA> () $            ?  !! ,+     !' )!  D,     ) , col 5       4            6, row &#)
+- E8_1: In  ),   &#     	 
+   versus Control on 4            6         "          . — A A<A () $            ?  !! ,+     !' )!  D,     ) , col 4            6         ", row &#)
+- E9_1: In  ),   &#     	 
+   versus Control on            . — A 5>8 () $            ?  !! ,+     !' )!  D,     ) , row &#)

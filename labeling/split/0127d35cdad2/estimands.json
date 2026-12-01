@@ -4,42 +4,24 @@
    "quote": "To assess the impact of receiving an AI reply, we track both groups’ commenting behaviors on posts published by the same influencer throughout the observation window.",
    "page": 9,
    "task_id": "T1",
-   "name": "User Commenting Behavior Tracking",
-   "description": "Users who commented on an influencer's first-day post were tracked to count the number of posts from the same influencer they commented on each day.",
-   "sample": "Users commenting on influencers' first-day posts on Weibo",
+   "name": "User engagement with influencer posts",
+   "description": "Users who commented on an influencer's first-day post with the AI agent feature activated, tracked over time for their engagement.",
+   "sample": "Users who commented on influencers' first-day posts on Weibo",
    "check": "page"
   },
   {
-   "quote": "we conduct an influencer-level DID analysis comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts, and (c) promotional posts",
+   "quote": "we conduct an influencer-level DID analysis comparing content creation patterns between adopting influencers and a matched set of nonadopters",
    "page": 14,
    "task_id": "T2",
-   "name": "Influencer Content Creation Tracking",
-   "description": "Influencers' content creation patterns were compared between those who adopted the AI agent and a matched set of nonadopters.",
-   "sample": "Influencers on Weibo",
-   "check": "page"
-  },
-  {
-   "quote": "we identified 91 influencers who activated the feature in January–February 2025, well after the initial launch, and replicated our analysis for this later-adopting cohort.",
-   "page": 10,
-   "task_id": "T3",
-   "name": "User Commenting Behavior Tracking (Later-adopting cohort)",
-   "description": "Replication of the main analysis with influencers who activated the AI agent feature in January-February 2025.",
-   "sample": "Users commenting on later-adopting influencers' first-day posts",
-   "check": "table_cells"
-  },
-  {
-   "quote": "we analyzed posts published by the same influencers several months later (November–December 2024), when audiences had become familiar with AI replies.",
-   "page": 13,
-   "task_id": "T4",
-   "name": "User Commenting Behavior Tracking (Several months later)",
-   "description": "Analysis of posts published by the same influencers several months later to test if the engagement effect persists after novelty wears off.",
-   "sample": "Users commenting on influencers' posts several months later",
+   "name": "Influencer content creation",
+   "description": "Influencers who adopted the AI agent feature compared to matched nonadopters, tracked for their content creation productivity.",
+   "sample": "Top influencers on Weibo",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "while those who commented on the same post but never received an AI reply throughout the observation period serve as the control group.",
+   "quote": "treatment group, while those who commented on the same post but never received an AI reply throughout the observation period",
    "page": 9,
    "arm_id": "C",
    "task_ids": [
@@ -49,11 +31,12 @@
    "is_reference": true,
    "control_type": "no_ai_concurrent",
    "treatment": "Did not receive an AI reply",
-   "sample": "Users who commented on the first-day post but never received an AI reply",
+   "sample": "Users who commented on the same post but never received an AI reply",
    "n": 21407,
    "n_quote": "This procedure leads to 448 first-day posts, 1,238 treated users, and 21,407 control users.",
    "n_page": 9,
-   "check": "page",
+   "model_quote": "the control group consists of users who commented on the same post but never received an AI reply throughout the observation period",
+   "check": "snapped",
    "n_check": "page"
   },
   {
@@ -67,7 +50,7 @@
    "is_reference": false,
    "control_type": null,
    "treatment": "Received an AI reply from the influencer's social AI agent",
-   "sample": "Users who commented on the first-day post and received an AI reply",
+   "sample": "Users who commented on first-day posts and received an AI reply",
    "n": 1238,
    "n_quote": "This procedure leads to 448 first-day posts, 1,238 treated users, and 21,407 control users.",
    "n_page": 9,
@@ -82,10 +65,10 @@
    "task_ids": [
     "T2"
    ],
-   "label": "Non-adopting influencers",
+   "label": "Matched nonadopters",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Did not adopt the AI agent",
+   "treatment": "Did not adopt the AI agent feature",
    "sample": "Matched set of nonadopting influencers",
    "n": null,
    "n_quote": null,
@@ -93,8 +76,8 @@
    "check": "page"
   },
   {
-   "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters",
-   "page": 14,
+   "quote": "adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies",
+   "page": 15,
    "arm_id": "T2",
    "task_ids": [
     "T2"
@@ -102,76 +85,8 @@
    "label": "Adopting influencers",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Adopted the AI agent",
-   "sample": "Influencers who adopted the AI agent",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "replicated our analysis for this later-adopting cohort. Results in Table E.6 in the Online Appendix continue to show a significant positive effect",
-   "page": 11,
-   "arm_id": "C3",
-   "task_ids": [
-    "T3"
-   ],
-   "label": "Control users (later cohort)",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "Did not receive an AI reply",
-   "sample": "Users who commented on later-adopting influencers' first-day posts but never received an AI reply",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "replicated our analysis for this later-adopting cohort. Results in Table E.6 in the Online Appendix continue to show a significant positive effect",
-   "page": 11,
-   "arm_id": "T3",
-   "task_ids": [
-    "T3"
-   ],
-   "label": "Treated users (later cohort)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Received an AI reply",
-   "sample": "Users who commented on later-adopting influencers' first-day posts and received an AI reply",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "users who received AI replies on these later posts still experienced a significant increase in their commenting frequency (Table I.2 in the Online Appendix)",
-   "page": 13,
-   "arm_id": "C4",
-   "task_ids": [
-    "T4"
-   ],
-   "label": "Control users (later posts)",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "Did not receive an AI reply",
-   "sample": "Users who commented on later posts but did not receive an AI reply",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "users who received AI replies on these later posts still experienced a significant increase in their commenting frequency",
-   "page": 13,
-   "arm_id": "T4",
-   "task_ids": [
-    "T4"
-   ],
-   "label": "Treated users (later posts)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Received an AI reply",
-   "sample": "Users who received AI replies on later posts",
+   "treatment": "Adopted the AI agent feature",
+   "sample": "Influencers who activated the AI agent feature",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -182,7 +97,7 @@
   {
    "quote": "Our outcome variable, CommentedPosts, captures user commenting behavior, measured by the daily number of posts from an influencer that a user comments on.",
    "page": 9,
-   "outcome_id": "O_CommentedPosts",
+   "outcome_id": "O_commented_posts",
    "measure": "CommentedPosts",
    "unit": "posts per day",
    "direction": "up",
@@ -191,66 +106,66 @@
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we construct two outcome variables: CommentedSponsoredPosts and CommentedNonSponsoredPosts, which capture the number of sponsored and nonsponsored posts a user comments on, respectively.",
+   "quote": "Using this classification, we construct two outcome variables: CommentedSponsoredPosts and CommentedNonSponsoredPosts",
    "page": 14,
-   "outcome_id": "O_CommentedSponsoredPosts",
+   "outcome_id": "O_sponsored_posts",
    "measure": "CommentedSponsoredPosts",
    "unit": "posts per day",
    "direction": "up",
-   "how_measured": "number of sponsored posts a user comments on each day",
+   "how_measured": "capture the number of sponsored posts a user comments on",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we construct two outcome variables: CommentedSponsoredPosts and CommentedNonSponsoredPosts, which capture the number of sponsored and nonsponsored posts a user comments on, respectively.",
+   "quote": "which capture the number of sponsored and nonsponsored posts a user comments on, respectively.",
    "page": 14,
-   "outcome_id": "O_CommentedNonSponsoredPosts",
+   "outcome_id": "O_nonsponsored_posts",
    "measure": "CommentedNonSponsoredPosts",
    "unit": "posts per day",
    "direction": "up",
-   "how_measured": "number of nonsponsored posts a user comments on each day",
+   "how_measured": "capture the number of nonsponsored posts a user comments on",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we construct the variable RepostedPosts, capturing the number of posts a user reposts from the influencer each day",
+   "quote": "the variable RepostedPosts, capturing the number of posts a user reposts from the influencer each day",
    "page": 14,
-   "outcome_id": "O_RepostedPosts",
+   "outcome_id": "O_reposted_posts",
    "measure": "RepostedPosts",
    "unit": "posts per day",
    "direction": "up",
-   "how_measured": "number of posts a user reposts from the influencer each day",
+   "how_measured": "capturing the number of posts a user reposts from the influencer each day",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
+   "finding_type_proposed": "user_engagement",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts",
    "page": 14,
-   "outcome_id": "O_OriginalPosts",
+   "outcome_id": "O_original_posts",
    "measure": "Original posts",
-   "unit": "posts",
+   "unit": "posts per period",
    "direction": "up",
-   "how_measured": "frequency of original posts produced by the influencer",
+   "how_measured": "number of original posts they produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -260,13 +175,13 @@
    "check": "page"
   },
   {
-   "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts",
+   "quote": "(b) video posts, and (c) promotional posts they produced.",
    "page": 14,
-   "outcome_id": "O_VideoPosts",
+   "outcome_id": "O_video_posts",
    "measure": "Video posts",
-   "unit": "posts",
+   "unit": "posts per period",
    "direction": "up",
-   "how_measured": "frequency of video posts produced by the influencer",
+   "how_measured": "number of video posts they produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -276,47 +191,31 @@
    "check": "page"
   },
   {
-   "quote": "comparing content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts, and (c) promotional posts",
-   "page": 14,
-   "outcome_id": "O_PromotionalPosts",
+   "quote": "reflected in higher frequencies of all three post types.",
+   "page": 15,
+   "outcome_id": "O_promotional_posts",
    "measure": "Promotional posts",
-   "unit": "posts",
+   "unit": "posts per period",
    "direction": "up",
-   "how_measured": "frequency of promotional posts produced by the influencer",
+   "how_measured": "number of promotional posts they produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "we transform our outcome into a binary variable, and find that receiving an AI reply significantly increases commenting likelihood as well",
-   "page": 10,
-   "outcome_id": "O_CommentingLikelihood",
-   "measure": "Commenting likelihood",
-   "unit": "probability",
-   "direction": "up",
-   "how_measured": "binary variable indicating whether the user commented",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "user engagement",
    "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 2 presents the estimation results. Columns (1) and (2) report findings based on the full sample",
+   "quote": "Table 2 presents the estimation results.",
    "page": 9,
-   "estimand_id": "E1",
+   "estimand_id": "E_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
+   "outcome_id": "O_commented_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -324,182 +223,125 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts.",
    "check": "page"
   },
   {
-   "quote": "Table 4 presents the results when replacing AIReply with AIReplyContentRelevance and AIReplyStyleAlignment in model (1).",
-   "page": 11,
-   "estimand_id": "E2",
+   "quote": "first, receiving an AI reply has a more pronounced positive effect on engagement for fans",
+   "page": 13,
+   "estimand_id": "E_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "treatment effect by reply content relevance",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, estimating the treatment effect by reply content relevance.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Table 4 presents the results when replacing AIReply with AIReplyContentRelevance and AIReplyStyleAlignment in model (1).",
-   "page": 11,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "treatment effect by reply style alignment",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, estimating the treatment effect by reply style alignment.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "We replace AIReply with AIReplyLatency in model (1) and include a squared term of AIReplyLatency to capture potential nonlinearity. As shown in Table 4",
-   "page": 11,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "treatment effect by reply latency",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, estimating the treatment effect by reply latency.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Table 5 presents results from the full sample... receiving an AI reply has a more pronounced positive effect on engagement for fans",
-   "page": 12,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "loyal fans vs. non-loyal fans",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "loyal fan vs non-fan",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for loyal fans vs. non-loyal fans.",
-   "check": "fragments"
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for loyal fan vs non-fan.",
+   "check": "page"
   },
   {
-   "quote": "Table 5 presents results from the full sample... the effect diminishes for commercialized influencers",
-   "page": 12,
-   "estimand_id": "E6",
+   "quote": "Second, the effect diminishes for commercialized influencers, as users may interpret AI replies from these accounts as a commercial strategy",
+   "page": 13,
+   "estimand_id": "E_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "commercialized vs. non-commercialized influencers",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "commercialized vs non-commercialized influencer",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for commercialized vs. non-commercialized influencers.",
-   "check": "fragments"
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for commercialized vs non-commercialized influencer.",
+   "check": "page"
   },
   {
-   "quote": "Table 5 presents results from the full sample... receiving an AI reply has a weaker effect for technology influencers compared with nontechnology influencers",
-   "page": 12,
-   "estimand_id": "E7",
+   "quote": "Third, receiving an AI reply has a weaker effect for technology influencers compared with nontechnology influencers",
+   "page": 13,
+   "estimand_id": "E_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "tech vs. non-tech influencers",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "technology vs non-technology influencer",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for tech vs. non-tech influencers.",
-   "check": "fragments"
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for technology vs non-technology influencer.",
+   "check": "page"
   },
   {
    "quote": "The negative coefficient of the interaction term AIReply × InfluencerPrevReplyRate indicates that the treatment effect is stronger when influencers have low previous reply rates",
    "page": 13,
-   "estimand_id": "E8",
+   "estimand_id": "E_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "variation in influencer prior reply rate",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "high vs low influencer previous reply rate",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for variation in influencer prior reply rate.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for high vs low influencer previous reply rate.",
    "check": "page"
   },
   {
-   "quote": "In addition, the coefficient of AIReply × InfluencerReplied is also negative. When influencer-authored replies are present in the focal post’s comments, AI replies’ engagement boosting effect weakens",
+   "quote": "In addition, the coefficient of AIReply × InfluencerReplied is also negative.",
    "page": 13,
-   "estimand_id": "E9",
+   "estimand_id": "E_6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "influencer replied vs. did not reply in focal post",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "influencer personally replied vs did not reply in focal post",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for influencer replied vs. did not reply in focal post.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for influencer personally replied vs did not reply in focal post.",
    "check": "page"
   },
   {
-   "quote": "Results in column (6) of Table 5 also show that AI reply effectiveness weakens as AI replies become more prevalent in the focal post’s comment section",
+   "quote": "Results in column (6) of Table 5 also show that AI reply effectiveness weakens as AI replies become more prevalent",
    "page": 13,
-   "estimand_id": "E10",
+   "estimand_id": "E_7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "variation in AI reply prevalence",
+   "outcome_id": "O_commented_posts",
+   "subgroup": "high vs low AI reply prevalence",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for variation in AI reply prevalence.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedPosts, for high vs low AI reply prevalence.",
    "check": "page"
   },
   {
    "quote": "Results in Table 6 show that the coefficients of AIReply are positive and statistically significant for both types of content",
    "page": 14,
-   "estimand_id": "E11",
+   "estimand_id": "E_8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedSponsoredPosts",
+   "outcome_id": "O_sponsored_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -507,17 +349,17 @@
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedSponsoredPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedSponsoredPosts.",
    "check": "page"
   },
   {
-   "quote": "Results in Table 6 show that the coefficients of AIReply are positive and statistically significant for both types of content",
+   "quote": "suggesting that receiving an AI reply boosts user engagement with influencer posts regardless of sponsorship",
    "page": 14,
-   "estimand_id": "E12",
+   "estimand_id": "E_9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_CommentedNonSponsoredPosts",
+   "outcome_id": "O_nonsponsored_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -525,17 +367,17 @@
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedNonSponsoredPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on CommentedNonSponsoredPosts.",
    "check": "page"
   },
   {
-   "quote": "As shown in Table 7, the coefficients on AIReply are positive and statistically significant across all specifications.",
+   "quote": "As shown in Table 7 , the coefficients on AIReply are positive and statistically significant across all specifications.",
    "page": 14,
-   "estimand_id": "E13",
+   "estimand_id": "E_10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_RepostedPosts",
+   "outcome_id": "O_reposted_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -543,17 +385,17 @@
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on RepostedPosts, for full sample.",
+   "statement": "In User engagement with influencer posts, Treated users versus Control users on RepostedPosts.",
    "check": "page"
   },
   {
-   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types",
+   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
    "page": 15,
-   "estimand_id": "E14",
+   "estimand_id": "E_11",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_OriginalPosts",
+   "outcome_id": "O_original_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -561,18 +403,17 @@
    "exhibits": [
     "Table 8"
    ],
-   "statement": "In Influencer Content Creation Tracking, Adopting influencers versus Non-adopting influencers on Original posts, for full sample.",
-   "model_quote": "The estimates in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
-   "check": "snapped"
+   "statement": "In Influencer content creation, Adopting influencers versus Matched nonadopters on Original posts.",
+   "check": "page"
   },
   {
-   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types",
+   "quote": "demonstrating the additional value of AI agent adoption.",
    "page": 15,
-   "estimand_id": "E15",
+   "estimand_id": "E_12",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_VideoPosts",
+   "outcome_id": "O_video_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -580,18 +421,17 @@
    "exhibits": [
     "Table 8"
    ],
-   "statement": "In Influencer Content Creation Tracking, Adopting influencers versus Non-adopting influencers on Video posts, for full sample.",
-   "model_quote": "The estimates in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
-   "check": "snapped"
+   "statement": "In Influencer content creation, Adopting influencers versus Matched nonadopters on Video posts.",
+   "check": "page"
   },
   {
-   "quote": "in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types",
+   "quote": "adopting the AI agent significantly increases influencers’ content productivity",
    "page": 15,
-   "estimand_id": "E16",
+   "estimand_id": "E_13",
    "task_id": "T2",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O_PromotionalPosts",
+   "outcome_id": "O_promotional_posts",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -599,105 +439,83 @@
    "exhibits": [
     "Table 8"
    ],
-   "statement": "In Influencer Content Creation Tracking, Adopting influencers versus Non-adopting influencers on Promotional posts, for full sample.",
-   "model_quote": "The estimates in Table 8 show that adopting the AI agent significantly increases influencers’ content productivity, reflected in higher frequencies of all three post types.",
-   "check": "snapped"
-  },
-  {
-   "quote": "we transform our outcome into a binary variable, and find that receiving an AI reply significantly increases commenting likelihood as well",
-   "page": 10,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentingLikelihood",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on Commenting likelihood, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "replicated our analysis for this later-adopting cohort. Results in Table E.6 in the Online Appendix continue to show a significant positive effect of receiving an AI reply on subsequent engagement",
-   "page": 11,
-   "estimand_id": "E18",
-   "task_id": "T3",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking (Later-adopting cohort), Treated users (later cohort) versus Control users (later cohort) on CommentedPosts, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "we conduct a subsample analysis focusing exclusively on posts where no human replies from influencers are present. Table E.7 in the Online Appendix shows that receiving an AI reply significantly increases user commenting behavior",
-   "page": 11,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "posts without human replies",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for posts without human replies.",
-   "check": "page"
-  },
-  {
-   "quote": "we examined whether users who received a second AI reply from the same influencer still demonstrated increased engagement with the focal influencers.",
-   "page": 13,
-   "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "users receiving a second AI reply",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for users receiving a second AI reply.",
-   "check": "page"
-  },
-  {
-   "quote": "users who received AI replies on these later posts still experienced a significant increase in their commenting frequency",
-   "page": 13,
-   "estimand_id": "E21",
-   "task_id": "T4",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking (Several months later), Treated users (later posts) versus Control users (later posts) on CommentedPosts, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "we also conducted subsample analyses comparing treatment effects based on whether the influencer’s human replies precede AI replies.",
-   "page": 13,
-   "estimand_id": "E22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_CommentedPosts",
-   "subgroup": "AI reply preceded vs. followed human reply",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In User Commenting Behavior Tracking, Treated users versus Control users on CommentedPosts, for AI reply preceded vs. followed human reply.",
+   "statement": "In Influencer content creation, Adopting influencers versus Matched nonadopters on Promotional posts.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "UserIsFan is a binary variable indicating whether the user is a loyal fan of the influencer",
+   "page": 12,
+   "label": "loyal fan vs non-fan",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "UserIsFan is a binary variable indicating whether the user is a loyal fan of the influencer",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "InfluencerCommercialized, capturing whether the influencer monetizes through premium services",
+   "page": 12,
+   "label": "commercialized vs non-commercialized influencer",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "InfluencerCommercialized, capturing whether the influencer monetizes through premium services",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "TechInfluencer, indicating whether the influencer’s content domain is mainly technology-related",
+   "page": 12,
+   "label": "technology vs non-technology influencer",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "TechInfluencer, indicating whether the influencer’s content domain is mainly technology-related",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "InfluencerPrevReplyRate to capture influencers’ pre-adoption reply patterns",
+   "page": 12,
+   "label": "high vs low influencer previous reply rate",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "InfluencerPrevReplyRate to capture influencers’ pre-adoption reply patterns",
+   "ordered_by": "influencer previous reply rate",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "InfluencerReplied, which equals one if the influencer personally replied in the focal post’s comment section",
+   "page": 12,
+   "label": "influencer personally replied vs did not reply in focal post",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "InfluencerReplied, which equals one if the influencer personally replied in the focal post’s comment section",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "AIReplyPrevalence, measured as the number of comments that received AI replies under the focal post.",
+   "page": 12,
+   "label": "high vs low AI reply prevalence",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "AIReplyPrevalence, measured as the number of comments that received AI replies under the focal post.",
+   "ordered_by": "AI reply prevalence",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

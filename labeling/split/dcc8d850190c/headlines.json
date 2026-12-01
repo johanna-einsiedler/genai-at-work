@@ -3,12 +3,12 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "productivity_quality",
+   "kind": "other",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 8,
-   "headline": "est_s1_act_ai_only_ols",
+   "candidates": 12,
+   "headline": "E1_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -18,47 +18,22 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → one number in the restatements",
-    "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+    "named": 16,
+    "in_record": 8,
+    "in_tier": 4
    },
-   "outcome": "out_active_eng",
-   "measure": "Active Engagement (Commenting)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 6,
-   "headline": "est_s1_ncom_ai_only_ols",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
-    "named": 8,
-    "in_record": 4,
-    "in_tier": 2
-   },
-   "outcome": "out_num_comments",
-   "measure": "Number of Comments",
+   "outcome": "O1_T1",
+   "measure": "Likelihood of receiving a comment",
    "horizon": null
   },
   {
    "kind": "productivity_quality",
    "task": "T1",
    "arm": "T1",
-   "vs_arm": "T2",
+   "vs_arm": "C",
    "candidates": 2,
-   "headline": "est_s1_read_ai_ai",
+   "headline": "E9_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -68,13 +43,38 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, none numeric → one number in the restatements",
-    "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 4,
+    "in_record": 2,
+    "in_tier": 2
    },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
+   "outcome": "O5_T1",
+   "measure": "Shannon entropy",
+   "horizon": null
+  },
+  {
+   "kind": "other",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C",
+   "candidates": 13,
+   "headline": "E3_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+    "named": 16,
+    "in_record": 8,
+    "in_tier": 4
+   },
+   "outcome": "O1_T1",
+   "measure": "Likelihood of receiving a comment",
    "horizon": null
   },
   {
@@ -82,33 +82,8 @@
    "task": "T1",
    "arm": "T2",
    "vs_arm": "C",
-   "candidates": 8,
-   "headline": "est_s1_pass_ai_assist_ols",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "several claims, none numeric → one number in the restatements",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "out_passive_eng",
-   "measure": "Passive Engagement (Reacting)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C",
-   "candidates": 6,
-   "headline": "est_s1_ncom_ai_assist_ols",
+   "candidates": 2,
+   "headline": "E11_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -118,13 +93,13 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
-    "named": 8,
-    "in_record": 4,
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 4,
+    "in_record": 2,
     "in_tier": 2
    },
-   "outcome": "out_num_comments",
-   "measure": "Number of Comments",
+   "outcome": "O5_T1",
+   "measure": "Shannon entropy",
    "horizon": null
   },
   {
@@ -133,7 +108,7 @@
    "arm": "T3",
    "vs_arm": "C2",
    "candidates": 2,
-   "headline": "est_s2g_read_only",
+   "headline": "E21_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -148,8 +123,8 @@
     "in_record": 2,
     "in_tier": 2
    },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
+   "outcome": "O1_T2",
+   "measure": "Shannon entropy",
    "horizon": null
   },
   {
@@ -158,7 +133,7 @@
    "arm": "T3",
    "vs_arm": "T4",
    "candidates": 2,
-   "headline": "est_s2g_read_ai_ai",
+   "headline": "E25_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -173,8 +148,8 @@
     "in_record": 2,
     "in_tier": 2
    },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
+   "outcome": "O1_T2",
+   "measure": "Shannon entropy",
    "horizon": null
   },
   {
@@ -183,7 +158,7 @@
    "arm": "T4",
    "vs_arm": "C2",
    "candidates": 2,
-   "headline": "est_s2g_read_assist",
+   "headline": "E23_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -198,217 +173,17 @@
     "in_record": 2,
     "in_tier": 2
    },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
+   "outcome": "O1_T2",
+   "measure": "Shannon entropy",
    "horizon": null
   },
   {
-   "kind": "productivity_quality",
+   "kind": "other",
    "task": "T3",
    "arm": "T5",
    "vs_arm": "C3",
-   "candidates": 11,
-   "headline": "est_s2e_act_main_full",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 8,
-    "in_record": 8,
-    "in_tier": 5
-   },
-   "outcome": "out_active_eng",
-   "measure": "Active Engagement (Commenting)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T4",
-   "arm": "T6",
-   "vs_arm": "C4",
-   "candidates": 2,
-   "headline": "est_s3g_read_only",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 8,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T4",
-   "arm": "T6",
-   "vs_arm": "T7",
-   "candidates": 2,
-   "headline": "est_s3g_read_ai_ai",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 8,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T4",
-   "arm": "T7",
-   "vs_arm": "C4",
-   "candidates": 2,
-   "headline": "est_s3g_read_assist",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 8,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T4",
-   "arm": "T9",
-   "vs_arm": "C5",
-   "candidates": 2,
-   "headline": "est_s3g_read_choice",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": false
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 8,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "out_readability",
-   "measure": "Complexity (Readability score)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T5",
-   "arm": "C7",
-   "vs_arm": "C6",
-   "candidates": 3,
-   "headline": "est_s3e_comp_chum",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": false
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
-    "named": 28,
-    "in_record": 3,
-    "in_tier": 3
-   },
-   "outcome": "out_comp_scale",
-   "measure": "Complexity",
-   "horizon": null
-  },
-  {
-   "kind": "secondary_outcome",
-   "task": "T5",
-   "arm": "C7",
-   "vs_arm": "C6",
-   "candidates": 1,
-   "headline": "est_s3e_aid_chum",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": false
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
-    "named": 1,
-    "in_record": 0,
-    "in_tier": 0
-   },
-   "outcome": "out_ai_detection",
-   "measure": "Perceived AI Detection Score",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T5",
-   "arm": "T10",
-   "vs_arm": "C6",
-   "candidates": 7,
-   "headline": "est_s3e_pass_only",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
-    "named": 28,
-    "in_record": 7,
-    "in_tier": 5
-   },
-   "outcome": "out_passive_eng",
-   "measure": "Passive Engagement (Reacting)",
-   "horizon": null
-  },
-  {
-   "kind": "secondary_outcome",
-   "task": "T5",
-   "arm": "T10",
-   "vs_arm": "C6",
-   "candidates": 1,
-   "headline": "est_s3e_aid_only",
+   "candidates": 12,
+   "headline": "E29_marginal",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -418,13 +193,213 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
+    "branch": "one claim, not numeric → intro/conclusion give one number",
     "named": 1,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "out_ai_detection",
-   "measure": "Perceived AI Detection Score",
+   "outcome": "O3_T3",
+   "measure": "Likelihood of reacting",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T3",
+   "arm": "T5",
+   "vs_arm": "C3",
+   "candidates": 5,
+   "headline": "E27_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 4,
+    "in_record": 4,
+    "in_tier": 3
+   },
+   "outcome": "O1_T3",
+   "measure": "Perceived engagement",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T4",
+   "arm": "T6",
+   "vs_arm": "C4",
+   "candidates": 2,
+   "headline": "E35_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 8,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O1_T4",
+   "measure": "Shannon entropy",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T4",
+   "arm": "T6",
+   "vs_arm": "T7",
+   "candidates": 2,
+   "headline": "E39_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 8,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O1_T4",
+   "measure": "Shannon entropy",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T4",
+   "arm": "T7",
+   "vs_arm": "C4",
+   "candidates": 2,
+   "headline": "E37_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 8,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O1_T4",
+   "measure": "Shannon entropy",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T4",
+   "arm": "T9",
+   "vs_arm": "C5",
+   "candidates": 2,
+   "headline": "E41_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 8,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O1_T4",
+   "measure": "Shannon entropy",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T5",
+   "arm": "C7",
+   "vs_arm": "C6",
+   "candidates": 7,
+   "headline": "E68_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 21,
+    "in_record": 3,
+    "in_tier": 3
+   },
+   "outcome": "O6_T5",
+   "measure": "Perceived AI involvement",
+   "horizon": null
+  },
+  {
+   "kind": "other",
+   "task": "T5",
+   "arm": "T10",
+   "vs_arm": "C6",
+   "candidates": 4,
+   "headline": "E44_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+    "named": 4,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O2_T5",
+   "measure": "Likelihood of reacting",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T5",
+   "arm": "T10",
+   "vs_arm": "C6",
+   "candidates": 9,
+   "headline": "E43_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 21,
+    "in_record": 5,
+    "in_tier": 4
+   },
+   "outcome": "O1_T5",
+   "measure": "Perceived engagement",
    "horizon": null
   },
   {
@@ -433,7 +408,7 @@
    "arm": "T10",
    "vs_arm": "T13",
    "candidates": 1,
-   "headline": "est_s3e_aid_chai_vs_only",
+   "headline": "E70_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -443,22 +418,22 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
-    "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 21,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "out_ai_detection",
-   "measure": "Perceived AI Detection Score",
+   "outcome": "O6_T5",
+   "measure": "Perceived AI involvement",
    "horizon": null
   },
   {
-   "kind": "productivity_quality",
+   "kind": "other",
    "task": "T5",
    "arm": "T11",
    "vs_arm": "C6",
-   "candidates": 7,
-   "headline": "est_s3e_pass_assist",
+   "candidates": 4,
+   "headline": "E46_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -469,12 +444,12 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → several numbers in the restatements → results lead",
-    "named": 28,
-    "in_record": 7,
-    "in_tier": 5
+    "named": 4,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "out_passive_eng",
-   "measure": "Passive Engagement (Reacting)",
+   "outcome": "O2_T5",
+   "measure": "Likelihood of reacting",
    "horizon": null
   },
   {
@@ -482,8 +457,8 @@
    "task": "T5",
    "arm": "T11",
    "vs_arm": "C6",
-   "candidates": 1,
-   "headline": "est_s3e_aid_assist",
+   "candidates": 9,
+   "headline": "E45_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -493,22 +468,22 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
-    "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 21,
+    "in_record": 5,
+    "in_tier": 4
    },
-   "outcome": "out_ai_detection",
-   "measure": "Perceived AI Detection Score",
+   "outcome": "O1_T5",
+   "measure": "Perceived engagement",
    "horizon": null
   },
   {
-   "kind": "productivity_quality",
+   "kind": "other",
    "task": "T5",
    "arm": "T12",
    "vs_arm": "C6",
    "candidates": 4,
-   "headline": "est_s3e_pass_choice",
+   "headline": "E48_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -519,37 +494,37 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → several numbers in the restatements → results lead",
-    "named": 28,
-    "in_record": 4,
-    "in_tier": 2
+    "named": 4,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "out_passive_eng",
-   "measure": "Passive Engagement (Reacting)",
+   "outcome": "O2_T5",
+   "measure": "Likelihood of reacting",
    "horizon": null
   },
   {
-   "kind": "productivity_quality",
+   "kind": "secondary_outcome",
    "task": "T5",
-   "arm": "T13",
+   "arm": "T12",
    "vs_arm": "C6",
-   "candidates": 3,
-   "headline": "est_s3e_comp_chai",
+   "candidates": 2,
+   "headline": "E47_main",
    "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
-    "itt": false
+    "itt": true
    },
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, not numeric → several numbers in the restatements → results lead",
-    "named": 28,
-    "in_record": 3,
-    "in_tier": 3
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 21,
+    "in_record": 2,
+    "in_tier": 1
    },
-   "outcome": "out_comp_scale",
-   "measure": "Complexity",
+   "outcome": "O1_T5",
+   "measure": "Perceived engagement",
    "horizon": null
   },
   {
@@ -557,77 +532,102 @@
    "task": "T5",
    "arm": "T13",
    "vs_arm": "C6",
-   "candidates": 1,
-   "headline": "est_s3e_aid_chai",
+   "candidates": 7,
+   "headline": "E69_main",
    "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
-    "itt": false
+    "itt": true
    },
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
-    "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 21,
+    "in_record": 3,
+    "in_tier": 3
    },
-   "outcome": "out_ai_detection",
-   "measure": "Perceived AI Detection Score",
+   "outcome": "O6_T5",
+   "measure": "Perceived AI involvement",
    "horizon": null
   },
   {
-   "kind": "productivity_quality",
+   "kind": "other",
    "task": "T5",
    "arm": "T13",
    "vs_arm": "C7",
    "candidates": 4,
-   "headline": "est_s3e_pass_chai",
+   "headline": "E50_main",
    "rule": "order",
    "tier": {
     "composite": false,
     "full_sample": true,
-    "itt": false
+    "itt": true
    },
    "composite": null,
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → several numbers in the restatements → results lead",
-    "named": 28,
-    "in_record": 4,
-    "in_tier": 2
+    "named": 4,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "out_passive_eng",
-   "measure": "Passive Engagement (Reacting)",
+   "outcome": "O2_T5",
+   "measure": "Likelihood of reacting",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T5",
+   "arm": "T13",
+   "vs_arm": "C7",
+   "candidates": 2,
+   "headline": "E49_main",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 21,
+    "in_record": 2,
+    "in_tier": 1
+   },
+   "outcome": "O1_T5",
+   "measure": "Perceived engagement",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_s1_act_ai_only_ols",
-  "est_s1_ncom_ai_only_ols",
-  "est_s1_read_ai_ai",
-  "est_s1_pass_ai_assist_ols",
-  "est_s1_ncom_ai_assist_ols",
-  "est_s2g_read_only",
-  "est_s2g_read_ai_ai",
-  "est_s2g_read_assist",
-  "est_s2e_act_main_full",
-  "est_s3g_read_only",
-  "est_s3g_read_ai_ai",
-  "est_s3g_read_assist",
-  "est_s3g_read_choice",
-  "est_s3e_comp_chum",
-  "est_s3e_aid_chum",
-  "est_s3e_pass_only",
-  "est_s3e_aid_only",
-  "est_s3e_aid_chai_vs_only",
-  "est_s3e_pass_assist",
-  "est_s3e_aid_assist",
-  "est_s3e_pass_choice",
-  "est_s3e_comp_chai",
-  "est_s3e_aid_chai",
-  "est_s3e_pass_chai"
+  "E1_main",
+  "E9_main",
+  "E3_main",
+  "E11_main",
+  "E21_main",
+  "E25_main",
+  "E23_main",
+  "E29_marginal",
+  "E27_main",
+  "E35_main",
+  "E39_main",
+  "E37_main",
+  "E41_main",
+  "E68_main",
+  "E44_main",
+  "E43_main",
+  "E70_main",
+  "E46_main",
+  "E45_main",
+  "E48_main",
+  "E47_main",
+  "E69_main",
+  "E50_main",
+  "E49_main"
  ],
  "excluded": [],
  "ai_alone_units": []

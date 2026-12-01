@@ -3,11 +3,11 @@
  "status": "ok",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "2a89be03a7",
- "written_at": "2026-11-23T04:27:02",
- "summary": "A field experiment randomized 225 knowledge workers performing standard tasks to work without AI or with minimal autocomplete, moderate AI drafts, full AI generation, or dynamically adapted AI assistance. Compared to the control group's 6.44 tasks/hr, productivity significantly increased to 8.31, 9.04, and 8.89 tasks/hr with moderate, full, and dynamic support respectively, while minimal support reached an untested 7.12 tasks/hr. Output quality also increased from 6.91 in 0-10 scale without AI to a statistically significant 7.89, 8.14, and 8.44 for the moderate, full, and dynamic arms, with the minimal arm scoring an untested 7.38. However, AI over-reliance worsened significantly from 1.48 proportion in the control group to 3.14, 4.87, and 2.31 proportion in the moderate, full, and dynamic arms, while the minimal arm had an untested 1.91 proportion. Without reported statistical tests, dynamic assistance resulted in slightly lower productivity than full assistance at 8.89 versus 9.04 tasks/hr, but improved output quality at 8.44 versus 8.14 in 0-10 scale and reduced over-reliance at 2.31 versus 4.87 proportion.",
+ "written_at": "2026-12-01T00:17:41",
+ "summary": "In a field experiment, 225 knowledge workers completed consulting, software development, or academic writing tasks over six months, using either no AI tools or varying levels of AI assistance, from basic autocomplete to adaptive support. Compared to the baseline, overall AI access significantly improved productivity (+1.80 tasks/hr) and the cognitive load index (–1.27 points), but significantly worsened the error detection rate (–7.6%) and the AI over-reliance index (+2.17 points). Compared to the concurrent control group's 6.44 tasks/hr, productivity was not significantly different with low AI support at 7.12 tasks/hr, but was significantly higher with moderate, high, and adaptive support at 8.31, 9.04, and 8.89 tasks/hr, respectively. For output quality, moderate and high AI support resulted in significantly worse error detection rates of 66.8% and 58.3% compared to the control group's 72.1%, whereas low and adaptive support showed no significant differences at 70.4% and 69.7%. Finally, compared to the control group's 1.48 on the AI over-reliance index, moderate, high, and adaptive support led to significantly worse scores of 3.14, 4.87, and 2.31 respectively, while low support showed no significant difference at 1.91.",
  "sentences": [
   {
-   "text": "A field experiment randomized 225 knowledge workers performing standard tasks to work without AI or with minimal autocomplete, moderate AI drafts, full AI generation, or dynamically adapted AI assistance.",
+   "text": "In a field experiment, 225 knowledge workers completed consulting, software development, or academic writing tasks over six months, using either no AI tools or varying levels of AI assistance, from basic autocomplete to adaptive support.",
    "estimate_ids": [],
    "numbers": [
     {
@@ -15,20 +15,67 @@
      "in_record": true,
      "in_cited": null,
      "ok": true
+    },
+    {
+     "number": "six",
+     "in_record": null,
+     "in_cited": null,
+     "ok": true
     }
    ]
   },
   {
-   "text": "Compared to the control group's 6.44 tasks/hr, productivity significantly increased to 8.31, 9.04, and 8.89 tasks/hr with moderate, full, and dynamic support respectively, while minimal support reached an untested 7.12 tasks/hr.",
+   "text": "Compared to the baseline, overall AI access significantly improved productivity (+1.80 tasks/hr) and the cognitive load index (–1.27 points), but significantly worsened the error detection rate (–7.6%) and the AI over-reliance index (+2.17 points).",
    "estimate_ids": [
-    "est_E1_1",
-    "est_E2_1",
-    "est_E3_1",
-    "est_E4_1"
+    "est_prepost_prod",
+    "est_prepost_cog",
+    "est_prepost_err",
+    "est_prepost_aoi"
+   ],
+   "numbers": [
+    {
+     "number": "1.80",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "–1.27",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "–7.6%",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "2.17",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "text": "Compared to the concurrent control group's 6.44 tasks/hr, productivity was not significantly different with low AI support at 7.12 tasks/hr, but was significantly higher with moderate, high, and adaptive support at 8.31, 9.04, and 8.89 tasks/hr, respectively.",
+   "estimate_ids": [
+    "est_prod_c1_c0",
+    "est_prod_c2_c0",
+    "est_prod_c3_c0",
+    "est_prod_c4_c0"
    ],
    "numbers": [
     {
      "number": "6.44",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "7.12",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -50,62 +97,44 @@
      "in_record": true,
      "in_cited": true,
      "ok": true
-    },
-    {
-     "number": "7.12",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
     }
    ]
   },
   {
-   "text": "Output quality also increased from 6.91 in 0-10 scale without AI to a statistically significant 7.89, 8.14, and 8.44 for the moderate, full, and dynamic arms, with the minimal arm scoring an untested 7.38.",
+   "text": "For output quality, moderate and high AI support resulted in significantly worse error detection rates of 66.8% and 58.3% compared to the control group's 72.1%, whereas low and adaptive support showed no significant differences at 70.4% and 69.7%.",
    "estimate_ids": [
-    "est_E5_1",
-    "est_E6_1",
-    "est_E7_1",
-    "est_E8_1"
+    "est_err_c2_c0",
+    "est_err_c3_c0",
+    "est_err_c1_c0",
+    "est_err_c4_c0"
    ],
    "numbers": [
     {
-     "number": "6.91",
+     "number": "66.8%",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "0",
+     "number": "58.3%",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "10",
+     "number": "72.1%",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "7.89",
+     "number": "70.4%",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "8.14",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "8.44",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "7.38",
+     "number": "69.7%",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -113,12 +142,12 @@
    ]
   },
   {
-   "text": "However, AI over-reliance worsened significantly from 1.48 proportion in the control group to 3.14, 4.87, and 2.31 proportion in the moderate, full, and dynamic arms, while the minimal arm had an untested 1.91 proportion.",
+   "text": "Finally, compared to the control group's 1.48 on the AI over-reliance index, moderate, high, and adaptive support led to significantly worse scores of 3.14, 4.87, and 2.31 respectively, while low support showed no significant difference at 1.91.",
    "estimate_ids": [
-    "est_E9_1",
-    "est_E10_1",
-    "est_E11_1",
-    "est_E12_1"
+    "est_aoi_c2_c0",
+    "est_aoi_c3_c0",
+    "est_aoi_c4_c0",
+    "est_aoi_c1_c0"
    ],
    "numbers": [
     {
@@ -152,73 +181,15 @@
      "ok": true
     }
    ]
-  },
-  {
-   "text": "Without reported statistical tests, dynamic assistance resulted in slightly lower productivity than full assistance at 8.89 versus 9.04 tasks/hr, but improved output quality at 8.44 versus 8.14 in 0-10 scale and reduced over-reliance at 2.31 versus 4.87 proportion.",
-   "estimate_ids": [
-    "est_E13_1",
-    "est_E14_1",
-    "est_E15_1"
-   ],
-   "numbers": [
-    {
-     "number": "8.89",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "9.04",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "8.44",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "8.14",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "0",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "10",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "2.31",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "4.87",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    }
-   ]
   }
  ],
  "unknown_ids": [],
  "number_fails": [],
  "usage": {
-  "input_tokens": 3937,
-  "output_tokens": 582,
-  "thinking_tokens": 3386,
+  "input_tokens": 7936,
+  "output_tokens": 639,
+  "thinking_tokens": 8535,
   "model_version": "gemini-3.1-pro-preview"
  },
- "cost": 0.05549
+ "cost": 0.12596
 }

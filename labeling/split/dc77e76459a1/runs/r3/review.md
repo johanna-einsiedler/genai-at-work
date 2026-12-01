@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Unintended Consequences of Censoring Digital Technology - Evidence from Italy's ChatGPT Ban (dc77e76459a1)
 
-Four passes run 2026-11-17 11:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 25,394 input and 14,122 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:29 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 29,300 input and 13,577 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,82 +8,83 @@ Four passes run 2026-11-17 11:39 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | GitHub Developer Output | Analysis of the real-time activity data from GitHub users in Italy, Austria, and France to estimate the effect of the ChatGPT ban on software developers' output. | GitHub users in Italy, Austria, and France | p. 5 ✓ “We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy” |
-| T2 | Adaptation to ChatGPT Ban | Analysis of daily data from Google Trends and Tor Metrics to examine how Italian internet users adapted to the ChatGPT ban using VPNs and Tor to circumvent it. | Internet users in Italy and other EU countries | p. 6 ✓ “To examine how Italian ChatGPT users adapt after the ban, we collect daily data from two sources Google Trends and Tor Metrics for all 25 countries in the European Union.” |
+| T1 | GitHub Output | Software and code developers' activity on GitHub, including releases, pushes, pulls, and issues, around the time of the ChatGPT ban in Italy. | GitHub users in Italy, Austria, and France. | p. 4 ✓ “public GitHub repositories provide a direct, real-time measurement of labor activity of software and code developers for millions of software and code developers worldwide” |
+| T2 | Google Search of VPN | Country-level daily Google searches for Virtual Private Networks around the time of the ChatGPT ban. | 25 countries in the European Union. | p. 6 ✓ “we obtain the number of Google searches on the topic of “Virtual Private Networks”.” |
+| T3 | Tor Usage | Country-level daily usage of Tor standard relays and Tor bridge relays around the time of the ChatGPT ban. | 25 countries in the European Union. | p. 6 ✓ “we download information on the number of users of Tor, an open-source software for enabling anonymous communication.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_after | Italy Post-Ban (Reference) | No ChatGPT access due to the ban | Italian GitHub users |  |  | p. 4 ✓ “On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot, citing privacy concerns.” |
-| T1 | T1 |  |  | Italy Pre-Ban | Unrestricted access to ChatGPT | Italian GitHub users |  |  | p. 5 ✓ “We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy” |
-| C2 | T2 | yes | no_ai_after | Italy Post-Ban (Reference) | No ChatGPT access due to the ban | Italian Internet users |  |  | p. 4 ✓ “On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot, citing privacy concerns.” |
-| T2 | T2 |  |  | Italy Pre-Ban | Unrestricted access to ChatGPT | Italian Internet users |  |  | p. 7 ✓ “We focus on the period after the release of ChatGPT-4 on 13 March 2023 until the end of the work week after the ban on 7 April 2023.” |
+| C | T1 | yes | no_ai_after | Italian GitHub users after the ban | ChatGPT was blocked by the Italian data protection authority. | GitHub users in Italy after April 1st 2023. |  |  | p. 3 ✓ “On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot” |
+| T1 | T1 |  |  | GitHub users with access to ChatGPT | Access to ChatGPT without the ban. | GitHub users in Italy before the ban, and in Austria and France. |  |  | p. 4 ✓ “We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy” |
+| C2 | T2, T3 | yes | no_ai_after | Italy after the ChatGPT ban | The period in Italy when ChatGPT was banned. | Internet users in Italy. |  |  | p. 6 ✓ “focus on the period after the release of ChatGPT-4 on 13 March 2023 until the end of the work week after the ban on 7 April 2023.” |
+| T2 | T2, T3 |  |  | Unbanned access to ChatGPT | Access to ChatGPT (counterfactual without ban). | Internet users in Italy before the ban and in other EU countries. |  |  | p. 9 ✓ “The counterfactual for the treated unit (Italy) is estimated using an interactive fixed effects model.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_Release | Release likelihood | indicator | up | performance | output_count | productivity_time | worker | an indicator variable that switches to one if the user has recorded at least one release event during the respective time period | p. 6 ✓ “we create an indicator variable that switches to one if the user has recorded at least one release event during the respective time period (hour or day).” |
-| O_Events | GitHub events | log number | up | performance | output_count | productivity_time | worker | the (log of) number of total GitHub events by a user | p. 6 ✓ “We also use the (log of) number of total GitHub events by a user, Events” |
-| O_Output | Aggregate Output | count | up | performance | output_count | productivity_time | worker | the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues. | p. 6 ✓ “an aggregate Output measure based on Holub and Thies (2023), which is the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.” |
-| O_PushPull | Push and Pull events | count | up | performance | output_count | productivity_time | worker | the sum of Push and Pull events | p. 6 ✓ “the sum of Push and Pull events, PushPull” |
-| O_Gollum | Gollum events | indicator | neutral | performance | output_count | productivity_time | worker | indicator variables that switch to one if an event of a specific type occurred | p. 16 ✓ “All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.” |
-| O_Member | Member events | indicator | neutral | performance | output_count | productivity_time | worker | indicator variables that switch to one if an event of a specific type occurred | p. 16 ✓ “All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.” |
-| O_Public | Public events | indicator | neutral | performance | output_count | productivity_time | worker | indicator variables that switch to one if an event of a specific type occurred | p. 16 ✓ “All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.” |
-| O_VPN | Google queries on the topic of VPNs | normalized share | neutral | behaviour |  | adoption_usage | worker | Google normalizes the number of searches by the total number of searches in the selected country | p. 7 ✓ “Google normalizes the number of searches by the total number of searches in the selected country and period and our outcome measure, therefore, is bounded between 0” |
-| O_TorRelay | standard Tor relay users | log number | neutral | behaviour |  | adoption_usage | worker | We apply a log transformation to both user numbers. | p. 7 ✓ “we collect the number of users of “standard” Tor relays... We apply a log transformation to both user numbers.” |
-| O_TorBridge | Tor bridge relay users | log number | neutral | behaviour |  | adoption_usage | worker | We apply a log transformation to both user numbers. | p. 7 ✓ “and of Tor bridge relays. The latter are not listed publicly and, therefore, more difficult to identify for firewalls... We apply a log transformation to both user numbers.” |
+| O1 | Release | indicator | up | performance | output_count | productivity_time | worker | recorded by GitHub | p. 5 ✓ “we create an indicator variable that switches to one if the user has recorded at least one release event during the respective time period” |
+| O2 | Events | log count | up | performance | output_count | productivity_time | worker | recorded by GitHub | p. 5 ✓ “We also use the (log of) number of total GitHub events by a user, Events” |
+| O3 | Output | count | up | performance | output_count | productivity_time | worker | recorded by GitHub | p. 5 ✓ “an aggregate Output measure based on Holub and Thies (2023), which is the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.” |
+| O4 | PushPull | count | up | performance | output_count | productivity_time | worker | recorded by GitHub | p. 5 ✓ “the sum of Push and Pull events, PushPull” |
+| O5 | Gollum | indicator | neutral | performance |  | other | worker | recorded by GitHub | p. 9 ✓ “For those type of activities we would not expect an systematic impact of the ban of” |
+| O6 | Member | indicator | neutral | performance |  | other | worker | recorded by GitHub | p. 8 ✓ “The result in Table A.2 show that the implementation has basically a null effect on those activities.” |
+| O7 | Public | indicator | neutral | performance |  | other | worker | recorded by GitHub | p. 8 ✓ “While ChatGPT can have effects on GitHub events that require some productive activities” |
+| O8 | Google searches on VPN | proportion of searches | neutral | behaviour |  | other | worker | Google Trends data | p. 6 ✓ “First, we obtain the number of Google searches on the topic of “Virtual Private Networks”.” |
+| O9 | Standard Tor relay users | log count | neutral | behaviour |  | other | worker | Tor Metrics | p. 6 ✓ “we collect the number of users of “standard” Tor relays” |
+| O10 | Tor bridge relay users | log count | neutral | behaviour |  | other | worker | Tor Metrics | p. 6 ✓ “and of Tor bridge relays. The latter are not listed publicly and, therefore, more difficult to identify for firewalls” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O_Events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E2 | T1 | T1 vs C | O_Release | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E3 | T1 | T1 vs C | O_Output | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E4 | T1 | T1 vs C | O_PushPull | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E5 | T1 | T1 vs C | O_Events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E6 | T1 | T1 vs C | O_Release | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E7 | T1 | T1 vs C | O_Output | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E8 | T1 | T1 vs C | O_PushPull | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 7 ✓ “We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.” |
-| E9 | T1 | T1 vs C | O_Events | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E10 | T1 | T1 vs C | O_Release | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E11 | T1 | T1 vs C | O_Output | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E12 | T1 | T1 vs C | O_PushPull | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E13 | T1 | T1 vs C | O_Events | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E14 | T1 | T1 vs C | O_Release | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E15 | T1 | T1 vs C | O_Output | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E16 | T1 | T1 vs C | O_PushPull | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04 | p. 8 ✓ “Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th” |
-| E17 | T1 | T1 vs C | O_Events | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E18 | T1 | T1 vs C | O_Release | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E19 | T1 | T1 vs C | O_Output | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E20 | T1 | T1 vs C | O_PushPull | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E21 | T1 | T1 vs C | O_Events | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E22 | T1 | T1 vs C | O_Release | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E23 | T1 | T1 vs C | O_Output | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E24 | T1 | T1 vs C | O_PushPull | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E25 | T1 | T1 vs C | O_Events | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E26 | T1 | T1 vs C | O_Release | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E27 | T1 | T1 vs C | O_Output | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E28 | T1 | T1 vs C | O_PushPull | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E29 | T1 | T1 vs C | O_Events | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E30 | T1 | T1 vs C | O_Release | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E31 | T1 | T1 vs C | O_Output | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E32 | T1 | T1 vs C | O_PushPull | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04 | p. 8 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
-| E33 | T1 | T1 vs C | O_Gollum | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 9 ✓ “In Table A.2 we report the result of a placebo test.” |
-| E34 | T1 | T1 vs C | O_Member | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 9 ✓ “In Table A.2 we report the result of a placebo test.” |
-| E35 | T1 | T1 vs C | O_Public | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 9 ✓ “In Table A.2 we report the result of a placebo test.” |
-| E36 | T1 | T1 vs C | O_Gollum | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 9 ✓ “In Table A.2 we report the result of a placebo test.” |
-| E37 | T1 | T1 vs C | O_Member | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 9 ✓ “In Table A.2 we report the result of a placebo test.” |
-| E38 | T1 | T1 vs C | O_Public | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04 | p. 9 ✓ “In Table A.2 we report the result of a placebo test.” |
-| E39 | T1 | T1 vs C | O_Release | full sample | daily event study | ai_vs_no_ai |  | Figure 1 | In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for full sample, at daily event study | p. 7 ✓ “The results are presented in Figure 1 showing a statistically significant drop in release likelihood in the two first business days after the ChatGPT ban was initiated.” |
-| E40 | T2 | T2 vs C2 | O_VPN | full sample | daily event study | ai_vs_no_ai |  | Figure 2 | In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at daily event study | p. 11 ✓ “Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.” |
-| E41 | T2 | T2 vs C2 | O_VPN | full sample | average ATT over the workweek | ai_vs_no_ai |  | Figure 2 | In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at average ATT over the workweek | p. 11 ✓ “Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.” |
-| E42 | T2 | T2 vs C2 | O_TorRelay | full sample | daily event study | ai_vs_no_ai |  | Figure 3 | In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at daily event study | p. 11 ✓ “The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.” |
-| E43 | T2 | T2 vs C2 | O_TorRelay | full sample | average ATT over the workweek | ai_vs_no_ai |  | Figure 3 | In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at average ATT over the workweek | p. 12 ✓ “Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.” |
-| E44 | T2 | T2 vs C2 | O_TorBridge | full sample | daily event study | ai_vs_no_ai |  | Figure 3 | In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at daily event study | p. 11 ✓ “The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.” |
-| E45 | T2 | T2 vs C2 | O_TorBridge | full sample | average ATT over the workweek | ai_vs_no_ai |  | Figure 3 | In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at average ATT over the workweek | p. 12 ✓ “Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.” |
+| E1 | T1 | T1 vs C | O2 | Users with Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E2 | T1 | T1 vs C | O1 | Users with Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E3 | T1 | T1 vs C | O3 | Users with Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E4 | T1 | T1 vs C | O4 | Users with Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E5 | T1 | T1 vs C | O2 | Users w/o Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E6 | T1 | T1 vs C | O1 | Users w/o Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E7 | T1 | T1 vs C | O3 | Users w/o Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E8 | T1 | T1 vs C | O4 | Users w/o Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 03/04.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E9 | T1 | T1 vs C | O2 | Users with Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E10 | T1 | T1 vs C | O1 | Users with Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E11 | T1 | T1 vs C | O3 | Users with Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E12 | T1 | T1 vs C | O4 | Users with Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E13 | T1 | T1 vs C | O2 | Users w/o Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E14 | T1 | T1 vs C | O1 | Users w/o Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E15 | T1 | T1 vs C | O3 | Users w/o Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E16 | T1 | T1 vs C | O4 | Users w/o Affiliation | Post 05/06/11.04 | ai_vs_no_ai |  | Table 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 05/06/11.04 | p. 7 ✓ “The results are presented in Table 1.” |
+| E17 | T1 | T1 vs C | O2 | Profile created prior 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created prior 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E18 | T1 | T1 vs C | O1 | Profile created prior 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created prior 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E19 | T1 | T1 vs C | O3 | Profile created prior 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created prior 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E20 | T1 | T1 vs C | O4 | Profile created prior 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created prior 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E21 | T1 | T1 vs C | O2 | Profile created after 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created after 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E22 | T1 | T1 vs C | O1 | Profile created after 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created after 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E23 | T1 | T1 vs C | O3 | Profile created after 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created after 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E24 | T1 | T1 vs C | O4 | Profile created after 2016 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created after 2016, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E25 | T1 | T1 vs C | O2 | GitHub Followers <= 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers <= 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E26 | T1 | T1 vs C | O1 | GitHub Followers <= 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers <= 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E27 | T1 | T1 vs C | O3 | GitHub Followers <= 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers <= 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E28 | T1 | T1 vs C | O4 | GitHub Followers <= 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers <= 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E29 | T1 | T1 vs C | O2 | GitHub Followers > 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers > 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E30 | T1 | T1 vs C | O1 | GitHub Followers > 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers > 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E31 | T1 | T1 vs C | O3 | GitHub Followers > 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers > 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E32 | T1 | T1 vs C | O4 | GitHub Followers > 15 | Post 03/04.04 | ai_vs_no_ai |  | Table 2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers > 15, at Post 03/04.04 | p. 7 ✓ “Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.” |
+| E33 | T1 | T1 vs C | O5 | Users with Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users with Affiliation, at Post 03/04.04 | p. 8 ✓ “In Table A.2 we report the result of a placebo test.” |
+| E34 | T1 | T1 vs C | O6 | Users with Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users with Affiliation, at Post 03/04.04 | p. 8 ✓ “In Table A.2 we report the result of a placebo test.” |
+| E35 | T1 | T1 vs C | O7 | Users with Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users with Affiliation, at Post 03/04.04 | p. 8 ✓ “In Table A.2 we report the result of a placebo test.” |
+| E36 | T1 | T1 vs C | O5 | Users w/o Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users w/o Affiliation, at Post 03/04.04 | p. 8 ✓ “In Table A.2 we report the result of a placebo test.” |
+| E37 | T1 | T1 vs C | O6 | Users w/o Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users w/o Affiliation, at Post 03/04.04 | p. 8 ✓ “In Table A.2 we report the result of a placebo test.” |
+| E38 | T1 | T1 vs C | O7 | Users w/o Affiliation | Post 03/04.04 | ai_vs_no_ai |  | Table A.2 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users w/o Affiliation, at Post 03/04.04 | p. 8 ✓ “In Table A.2 we report the result of a placebo test.” |
+| E39 | T1 | T1 vs C | O1 | full sample | event study | ai_vs_no_ai |  | Figure 1 | In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, at event study | p. 7 ✓ “The results are presented in Figure 1 showing a statistically significant drop in release likelihood in the two first business days after the ChatGPT ban was initiated.” |
+| E40 | T2 | T2 vs C2 | O8 | full sample | event study | ai_vs_no_ai |  | Figure 2 | In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at event study | p. 10 ✓ “Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.” |
+| E41 | T2 | T2 vs C2 | O8 | full sample | workweek average | ai_vs_no_ai |  | Figure 2 | In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at workweek average | p. 10 ✓ “Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.” |
+| E42 | T3 | T2 vs C2 | O9 | full sample | event study | ai_vs_no_ai |  | Figure 3 | In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at event study | p. 10 ✓ “The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.” |
+| E43 | T3 | T2 vs C2 | O10 | full sample | event study | ai_vs_no_ai |  | Figure 3 | In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at event study | p. 10 ✓ “The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.” |
+| E44 | T3 | T2 vs C2 | O9 | full sample | workweek average | ai_vs_no_ai |  | Figure 3 | In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at workweek average | p. 10 ✓ “The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.” |
+| E45 | T3 | T2 vs C2 | O10 | full sample | workweek average | ai_vs_no_ai |  | Figure 3 | In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at workweek average | p. 10 ✓ “The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.” |
 
 ## b. The exhibits as printed
 
@@ -221,412 +222,412 @@ Notes: Panel structure of data sets used in analysis in Section 5. Note that the
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E1 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (1), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 18332 | 0.115 | 0.115 | difference_in_differences |  | 0.109 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
+| est_1 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (1), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 18332 | 0.115 | 0.115 | difference_in_differences | log points | 0.109 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E1 is the main estimate:* The text focuses on Release likelihood as the main outcome.
+*Why est_1 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E2 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 18332 | -0.012** | -0.012 | difference_in_differences |  | 0.005 |  |  | ** |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” | p. 8 ✓ “Considering the mean of Release in the sample of 0.024, the point translates into an approx. 50% reduction in the likelihood that a developer will have a release event recorded on GitHub in the first two business days after the ban.” |
-
-*Why est_E2 is the main estimate:* The text explicitly leads with and interprets this exact result as the main finding for productivity.
-
-### E3 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E2 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (3), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 18332 | -0.278 | -0.278 | difference_in_differences |  | 0.295 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
+| est_2 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post | difference-in-differences, user fixed effects |  | 0.024 |  |  |  |  | 18332 | -0.012** | -0.012 | difference_in_differences | indicator | 0.005 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E3 is the main estimate:* Other columns of the main table are supporting.
+*Why est_2 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E4 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (4), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 18332 | -0.227 | -0.227 | difference_in_differences |  | 0.207 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
-
-*Why est_E4 is the main estimate:* Other columns of the main table are supporting.
-
-### E5 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E3 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (5), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 14496 | 0.005 | 0.005 | difference_in_differences |  | 0.12 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
+| est_3 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (3), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 18332 | -0.278 | -0.278 | difference_in_differences | count | 0.295 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E5 is the main estimate:* Other columns of the main table are supporting.
+*Why est_3 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E6 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (6), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 14496 | -0.003 | -0.003 | difference_in_differences |  | 0.005 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
-
-*Why est_E6 is the main estimate:* Other columns of the main table are supporting.
-
-### E7 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E4 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (7), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 14496 | 0.188 | 0.188 | difference_in_differences |  | 0.221 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
+| est_4 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (4), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 18332 | -0.227 | -0.227 | difference_in_differences | count | 0.207 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E7 is the main estimate:* Other columns of the main table are supporting.
+*Why est_4 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E8 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (8), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 14496 | 0.192 | 0.192 | difference_in_differences |  | 0.189 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
-
-*Why est_E8 is the main estimate:* Other columns of the main table are supporting.
-
-### E9 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
+### E5 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (1), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 31983 | 0.048 | 0.048 | difference_in_differences |  | 0.09 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
+| est_5 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (5), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 14496 | 0.005 | 0.005 | difference_in_differences | log points | 0.12 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E9 is the main estimate:* Alternative time horizon in Panel B.
+*Why est_5 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E10 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (2), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 31983 | -0.003 | -0.003 | difference_in_differences |  | 0.004 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
-
-*Why est_E10 is the main estimate:* Alternative time horizon in Panel B.
-
-### E11 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
+### E6 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (3), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 31983 | 0.135 | 0.135 | difference_in_differences |  | 0.223 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
+| est_6 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (6), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 14496 | -0.003 | -0.003 | difference_in_differences | indicator | 0.005 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E11 is the main estimate:* Alternative time horizon in Panel B.
+*Why est_6 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E12 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (4), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 31983 | 0.073 | 0.073 | difference_in_differences |  | 0.163 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
-
-*Why est_E12 is the main estimate:* Alternative time horizon in Panel B.
-
-### E13 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
+### E7 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (5), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 25368 | 0.003 | 0.003 | difference_in_differences |  | 0.101 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
+| est_7 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (7), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 14496 | 0.188 | 0.188 | difference_in_differences | count | 0.221 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E13 is the main estimate:* Alternative time horizon in Panel B.
+*Why est_7 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E14 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (6), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 25368 | 0.000 | 0.0 | difference_in_differences |  | 0.004 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
-
-*Why est_E14 is the main estimate:* Alternative time horizon in Panel B.
-
-### E15 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
+### E8 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (7), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 25368 | 0.067 | 0.067 | difference_in_differences |  | 0.175 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
+| est_8 | main | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (8), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 14496 | 0.192 | 0.192 | difference_in_differences | count | 0.189 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.115 \| -0.012** \| -0.278 \| -0.227 \| 0.005 \| -0.003 \| 0.188 \| 0.192 \|” |  |
 
-*Why est_E15 is the main estimate:* Alternative time horizon in Panel B.
+*Why est_8 is the main estimate:* Primary results table for this outcome and subgroup.
 
-### E16 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (8), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 25368 | 0.058 | 0.058 | difference_in_differences |  | 0.142 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
-
-*Why est_E16 is the main estimate:* Alternative time horizon in Panel B.
-
-### E17 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04
+### E9 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users with Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (1), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 10192 | 0.068 | 0.068 | difference_in_differences |  | 0.144 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+| est_9 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (1), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 31983 | 0.048 | 0.048 | difference_in_differences | log points | 0.09 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E17 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_9 is the main estimate:* Alternative horizon check (different period).
 
-### E18 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (2), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 10192 | -0.015** | -0.015 | difference_in_differences |  | 0.007 |  |  | ** |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
-
-*Why est_E18 is the main estimate:* Subsample heterogeneity analysis.
-
-### E19 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04
+### E10 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users with Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (3), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 10192 | -0.131 | -0.131 | difference_in_differences |  | 0.461 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+| est_10 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (2), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 31983 | -0.003 | -0.003 | difference_in_differences | indicator | 0.004 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E19 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_10 is the main estimate:* Alternative horizon check (different period).
 
-### E20 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (4), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 10192 | -0.082 | -0.082 | difference_in_differences |  | 0.293 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
-
-*Why est_E20 is the main estimate:* Subsample heterogeneity analysis.
-
-### E21 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04
+### E11 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users with Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (5), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 8728 | 0.157 | 0.157 | difference_in_differences |  | 0.16 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+| est_11 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (3), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 31983 | 0.135 | 0.135 | difference_in_differences | count | 0.223 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E21 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_11 is the main estimate:* Alternative horizon check (different period).
 
-### E22 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (6), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 8728 | -0.008 | -0.008 | difference_in_differences |  | 0.006 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
-
-*Why est_E22 is the main estimate:* Subsample heterogeneity analysis.
-
-### E23 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04
+### E12 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users with Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E23 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (7), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 8728 | -0.457 | -0.457 | difference_in_differences |  | 0.326 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+| est_12 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (4), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 31983 | 0.073 | 0.073 | difference_in_differences | count | 0.163 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E23 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_12 is the main estimate:* Alternative horizon check (different period).
 
-### E24 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E24 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (8), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 8728 | -0.404 | -0.404 | difference_in_differences |  | 0.273 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
-
-*Why est_E24 is the main estimate:* Subsample heterogeneity analysis.
-
-### E25 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04
+### E13 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Users w/o Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E25 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (1), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9532 | 0.092 | 0.092 | difference_in_differences |  | 0.158 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+| est_13 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (5), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 25368 | 0.003 | 0.003 | difference_in_differences | log points | 0.101 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E25 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_13 is the main estimate:* Alternative horizon check (different period).
 
-### E26 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E26 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (2), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9532 | -0.011** | -0.011 | difference_in_differences |  | 0.005 |  |  | ** |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
-
-*Why est_E26 is the main estimate:* Subsample heterogeneity analysis.
-
-### E27 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04
+### E14 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Users w/o Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E27 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (3), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9532 | -0.879* | -0.879 | difference_in_differences |  | 0.461 |  |  | * |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+| est_14 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (6), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 25368 | 0.000 | 0.0 | difference_in_differences | indicator | 0.004 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E27 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_14 is the main estimate:* Alternative horizon check (different period).
 
-### E28 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E28 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (4), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9532 | -0.601* | -0.601 | difference_in_differences |  | 0.322 |  |  | * |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
-
-*Why est_E28 is the main estimate:* Subsample heterogeneity analysis.
-
-### E29 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04
+### E15 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Users w/o Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E29 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (5), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9388 | 0.131 | 0.131 | difference_in_differences |  | 0.143 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+| est_15 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (7), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 25368 | 0.067 | 0.067 | difference_in_differences | count | 0.175 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E29 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_15 is the main estimate:* Alternative horizon check (different period).
 
-### E30 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E30 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (6), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9388 | -0.011 | -0.011 | difference_in_differences |  | 0.008 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
-
-*Why est_E30 is the main estimate:* Subsample heterogeneity analysis.
-
-### E31 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04
+### E16 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Users w/o Affiliation, at Post 05/06/11.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E31 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (7), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9388 | 0.359 | 0.359 | difference_in_differences |  | 0.321 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+| est_16 | main | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (8), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 25368 | 0.058 | 0.058 | difference_in_differences | count | 0.142 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.048 \| -0.003 \| 0.135 \| 0.073 \| 0.003 \| 0.000 \| 0.067 \| 0.058 \|” |  |
 
-*Why est_E31 is the main estimate:* Subsample heterogeneity analysis.
+*Why est_16 is the main estimate:* Alternative horizon check (different period).
 
-### E32 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E32 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (8), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 9388 | 0.158 | 0.158 | difference_in_differences |  | 0.228 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
-
-*Why est_E32 is the main estimate:* Subsample heterogeneity analysis.
-
-### E33 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E17 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created prior 2016, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E33 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (1), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 18332 | -0.001 | -0.001 | difference_in_differences |  | 0.002 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+| est_17 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (1), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 10192 | 0.068 | 0.068 | difference_in_differences | log points | 0.144 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
 
-*Why est_E33 is the main estimate:* Placebo test for unrelated outcomes.
+*Why est_17 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
 
-### E34 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E34 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (2), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 18332 | -0.001 | -0.001 | difference_in_differences |  | 0.003 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
-
-*Why est_E34 is the main estimate:* Placebo test for unrelated outcomes.
-
-### E35 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E18 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created prior 2016, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E35 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (3), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 18332 | -0.000 | 0.0 | difference_in_differences |  | 0.003 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+| est_18 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (2), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 10192 | -0.015** | -0.015 | difference_in_differences | indicator | 0.007 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
 
-*Why est_E35 is the main estimate:* Placebo test for unrelated outcomes.
+*Why est_18 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
 
-### E36 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E36 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (4), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 14496 | -0.001 | -0.001 | difference_in_differences |  | 0.002 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
-
-*Why est_E36 is the main estimate:* Placebo test for unrelated outcomes.
-
-### E37 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E19 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created prior 2016, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E37 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (5), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 14496 | 0.000 | 0.0 | difference_in_differences |  | 0.004 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+| est_19 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (3), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 10192 | -0.131 | -0.131 | difference_in_differences | count | 0.461 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
 
-*Why est_E37 is the main estimate:* Placebo test for unrelated outcomes.
+*Why est_19 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
 
-### E38 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04
+### E20 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created prior 2016, at Post 03/04.04
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E38 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (6), row Treat×Post | Difference-in-differences with user fixed effects |  |  |  |  |  |  | 14496 | -0.001 | -0.001 | difference_in_differences |  | 0.004 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+| est_20 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (4), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 10192 | -0.082 | -0.082 | difference_in_differences | count | 0.293 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
 
-*Why est_E38 is the main estimate:* Placebo test for unrelated outcomes.
+*Why est_20 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
 
-### E39 — In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for full sample, at daily event study
+### E21 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for Profile created after 2016, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_21 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (5), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 8728 | 0.157 | 0.157 | difference_in_differences | log points | 0.16 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+
+*Why est_21 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E22 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for Profile created after 2016, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_22 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (6), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 8728 | -0.008 | -0.008 | difference_in_differences | indicator | 0.006 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+
+*Why est_22 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E23 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for Profile created after 2016, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_23 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (7), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 8728 | -0.457 | -0.457 | difference_in_differences | count | 0.326 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+
+*Why est_23 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E24 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for Profile created after 2016, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_24 | main | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (8), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 8728 | -0.404 | -0.404 | difference_in_differences | count | 0.273 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.068 \| -0.015** \| -0.131 \| -0.082 \| 0.157 \| -0.008 \| -0.457 \| -0.404 \|” |  |
+
+*Why est_24 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E25 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers <= 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_25 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (1), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9532 | 0.092 | 0.092 | difference_in_differences | log points | 0.158 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_25 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E26 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers <= 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_26 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (2), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9532 | -0.011** | -0.011 | difference_in_differences | indicator | 0.005 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_26 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E27 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers <= 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_27 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (3), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9532 | -0.879* | -0.879 | difference_in_differences | count | 0.461 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_27 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E28 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers <= 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_28 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (4), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9532 | -0.601* | -0.601 | difference_in_differences | count | 0.322 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_28 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E29 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Events, for GitHub Followers > 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_29 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (5), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9388 | 0.131 | 0.131 | difference_in_differences | log points | 0.143 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_29 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E30 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, for GitHub Followers > 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_30 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (6), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9388 | -0.011 | -0.011 | difference_in_differences | indicator | 0.008 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_30 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E31 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Output, for GitHub Followers > 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_31 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (7), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9388 | 0.359 | 0.359 | difference_in_differences | count | 0.321 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_31 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E32 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on PushPull, for GitHub Followers > 15, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_32 | main | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (8), row Treat×Post | difference-in-differences, user fixed effects |  |  |  |  |  |  | 9388 | 0.158 | 0.158 | difference_in_differences | count | 0.228 |  |  |  |  | user-level | p. 9 ✓ “Treat×Post \| 0.092 \| -0.011** \| -0.879* \| -0.601* \| 0.131 \| -0.011 \| 0.359 \| 0.158 \|” |  |
+
+*Why est_32 is the main estimate:* Main estimate for this subgroup from the heterogeneity table.
+
+### E33 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users with Affiliation, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_33 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (1), row Treat×Post | Linear Probability Model, user fixed effects |  |  |  |  |  |  | 18332 | -0.001 | -0.001 | difference_in_differences | indicator | 0.002 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+
+*Why est_33 is the main estimate:* Placebo test.
+
+### E34 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users with Affiliation, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_34 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (2), row Treat×Post | Linear Probability Model, user fixed effects |  |  |  |  |  |  | 18332 | -0.001 | -0.001 | difference_in_differences | indicator | 0.003 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+
+*Why est_34 is the main estimate:* Placebo test.
+
+### E35 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users with Affiliation, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_35 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (3), row Treat×Post | Linear Probability Model, user fixed effects |  |  |  |  |  |  | 18332 | -0.000 | 0.0 | difference_in_differences | indicator | 0.003 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+
+*Why est_35 is the main estimate:* Placebo test.
+
+### E36 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Gollum, for Users w/o Affiliation, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_36 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (4), row Treat×Post | Linear Probability Model, user fixed effects |  |  |  |  |  |  | 14496 | -0.001 | -0.001 | difference_in_differences | indicator | 0.002 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+
+*Why est_36 is the main estimate:* Placebo test.
+
+### E37 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Member, for Users w/o Affiliation, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_37 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (5), row Treat×Post | Linear Probability Model, user fixed effects |  |  |  |  |  |  | 14496 | 0.000 | 0.0 | difference_in_differences | indicator | 0.004 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+
+*Why est_37 is the main estimate:* Placebo test.
+
+### E38 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Public, for Users w/o Affiliation, at Post 03/04.04
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_38 | main | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (6), row Treat×Post | Linear Probability Model, user fixed effects |  |  |  |  |  |  | 14496 | -0.001 | -0.001 | difference_in_differences | indicator | 0.004 |  |  |  |  | user-level | p. 16 ✓ “Treat×Post \| -0.001 \| -0.001 \| -0.000 \| -0.001 \| 0.000 \| -0.001 \|” |  |
+
+*Why est_38 is the main estimate:* Placebo test.
+
+### E39 — In Task 1, GitHub users with access to ChatGPT versus Italian GitHub users after the ban on Release, at event study
 
 *No estimate mapped.*
 
-### E40 — In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at daily event study
-
-*No estimate mapped.*
-
-### E41 — In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at average ATT over the workweek
+### E40 — In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at event study
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E41 | main | text | Interactive fixed effects model (generalized synthetic control) |  |  |  |  |  |  |  | 20.6 | 20.6 | other | percentage points |  |  |  |  |  |  | p. 11 ✓ “On average, the share of queries on VPNs was 20.6 percentage points higher in Italy over the workweek.” |  |
+| est_39 | main | text | generalized synthetic control method |  |  |  |  |  |  |  | 52.2 | 52.2 | other | percentage points |  |  |  |  |  |  | p. 11 ✓ “The estimated effect on April 3rd is sizeable: the share of searches on VPNs increases by 52.2 percentage points.” |  |
 
-*Why est_E41 is the main estimate:* The text states this as the main ATT estimate for VPN queries over the workweek.
+*Why est_39 is the main estimate:* Text states a specific day's point estimate from the event study.
 
-### E42 — In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at daily event study
-
-*No estimate mapped.*
-
-### E43 — In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at average ATT over the workweek
-
-*No estimate mapped.*
-
-### E44 — In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at daily event study
-
-*No estimate mapped.*
-
-### E45 — In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at average ATT over the workweek
+### E41 — In Task 2, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Google searches on VPN, at workweek average
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E45 | main | text | Interactive fixed effects model (generalized synthetic control) |  |  |  |  |  |  |  | 9.4 | 9.4 | other | percentage points |  |  |  |  |  |  | p. 12 ✓ “for the entire workweek, with an increase in user numbers–on average–of about 9.4 percentage points” |  |
+| est_40 | main | text | generalized synthetic control method |  |  |  |  |  |  |  | 20.6 | 20.6 | other | percentage points |  |  |  |  |  |  | p. 11 ✓ “On average, the share of queries on VPNs was 20.6 percentage points higher in Italy over the workweek.” |  |
 
-*Why est_E45 is the main estimate:* The text states this as the main ATT estimate for Tor bridge users over the workweek.
+*Why est_40 is the main estimate:* Text provides the average effect for the workweek.
+
+### E42 — In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at event study
+
+*No estimate mapped.*
+
+### E43 — In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at event study
+
+*No estimate mapped.*
+
+### E44 — In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Standard Tor relay users, at workweek average
+
+*No estimate mapped.*
+
+### E45 — In Task 3, Unbanned access to ChatGPT versus Italy after the ChatGPT ban on Tor bridge relay users, at workweek average
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_41 | main | text | generalized synthetic control method |  |  |  |  |  |  |  | 9.4 | 9.4 | other | percentage points |  |  |  |  |  |  | p. 12 ✓ “for the entire workweek, with an increase in user numbers–on average–of about 9.4 percentage points” |  |
+
+*Why est_41 is the main estimate:* Text provides the average effect for the workweek.
 
 ### Estimands without a number
 
-- E39: Figure 1 provides a daily event study plot but no point estimates are printed.
-- E40: Figure 2 provides a daily event study plot but no explicit values for each day are printed in the figure.
-- E42: Figure 3 provides a daily event study plot but no point estimates are printed.
-- E43: The text mentions a minor increase but prints no exact number for the average ATT of standard Tor relay users.
-- E44: Figure 3 provides a daily event study plot but no explicit values for each day are printed in the figure.
-
-### Effect estimates in the exhibits that belong to no estimand
-
-- Table 1, Row 'Post': Time trend (Post-period effect) across all users
-- Table 2, Row 'Post': Time trend (Post-period effect)
-- Table A.2, Row 'Post': Time trend (Post-period effect) for placebo outcomes
+- E39: Figure 1 is an event study graph but the values are not printed as numbers.
+- E42: Figure 3 is an event study graph but the values are not printed as numbers.
+- E43: Figure 3 is an event study graph but the values are not printed as numbers.
+- E44: The text states it shows a minor increase but no number is printed.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 13 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "natural_experiment" (p. 2 ✓) |
 | identification_strategy | "difference_in_differences" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 9 ✓) |
-| unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["online_platform_data"] (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 3 ✓) |
+| data_source | ["online_platform_data", "other"] [proposed: Google Trends and Tor Metrics] (p. 5 ✓) |
 | period_start_year | 2023 (p. 5 ✓) |
 | period_start_month | 3 |
 | period_end_year | 2023 (p. 5 ✓) |
 | period_end_month | 4 |
 | sample_size | 8193 (p. 16 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" |
 | focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The paper uses a natural experiment (ban of ChatGPT in Italy) combined with a difference-in-differences design using neighboring countries as controls. For the purpose of the AI extraction framework, the pre-ban period in Italy is treated as the 'treatment' arm (with AI access) and the post-ban period as the 'reference' arm (no AI), capturing the effect of removing the technology." |
+| study_notes | "The paper uses both individual GitHub data (work task) and country-level Google Trends / Tor data (adaptation metrics)." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "labor activity of software and code developers" |
-| task_label | "programming" (p. 5 ✓) |
-| soc_major_group | "15" (p. 5 ✓) |
+| task_name | "Software and code developers' activity on GitHub" |
+| task_label | "programming" (p. 3 ✓) |
+| soc_major_group | "15" (p. 3 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "The task encompasses pushing code and producing releases on GitHub. The ban on ChatGPT removed a tool developers were using for this task." |
+| task_notes | "The study uses a removal design (ban) where ChatGPT is taken away from Italian users." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Italy Post-Ban (Reference)" |
+| arm_label | "Italian GitHub users after the ban" |
 | is_baseline | true |
-| control_type | "no_ai_after" (p. 4 ✓) |
+| control_type | "no_ai_after" (p. 3 ✓) |
 | sample_population | "GitHub users in Italy" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["Italy"] (p. 5 ✓) |
-| n_arm | null (p. 4 ✓) |
-| arm_description | "No ChatGPT access due to the ban" (p. 4 ✓) |
+| n_arm | null (p. 3 ✓) |
+| arm_description | "ChatGPT was blocked by the Italian data protection authority." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 4 ✓) |
+| ai_role | "none" |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -635,52 +636,54 @@ Notes: Panel structure of data sets used in analysis in Section 5. Note that the
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Italy Pre-Ban" |
+| arm_label | "GitHub users with access to ChatGPT" |
 | is_baseline | false |
-| control_type | null (p. 5 ✓) |
-| sample_population | "GitHub users in Italy" (p. 5 ✓) |
+| control_type | null (p. 4 ✓) |
+| sample_population | "GitHub users in Italy (treatment), Austria and France (control)" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["Italy"] (p. 5 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Unrestricted access to ChatGPT" (p. 5 ✓) |
+| countries | ["Italy", "Austria", "France"] (p. 5 ✓) |
+| n_arm | null (p. 4 ✓) |
+| arm_description | "Access to ChatGPT without the ban." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT" (p. 4 ✓) |
+| ai_model | "ChatGPT" (p. 2 ✓) |
 | ai_role | "open_ended_assistance" (p. 4 ✓) |
+| ai_use_required | "optional" (p. 4 ✓) |
 | is_agentic | false (p. 4 ✓) |
-| ai_measure | "adoption" (p. 4 ✓) |
+| ai_measure | "adoption" (p. 2 ✓) |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "searching for VPNs and using Tor" |
-| task_label | "information_search" (p. 7 ✓) |
-| soc_major_group | "not_applicable" (p. 2 ✗) |
-| task_structure | "open_ended" (p. 10 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Measures how general internet users bypass censorship through VPNs and Tor tools." |
+| task_name | "Google Search of VPN" |
+| task_label | null (p. 7 ✓) |
+| soc_major_group | "not_applicable" (p. 7 ✓) |
+| task_structure | null (p. 7 ✓) |
+| task_embodiment | null (p. 7 ✓) |
+| task_notes | "This entry measures adaptation to the ban (VPN search) and is not a work task." |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Italy Post-Ban (Reference)" |
+| arm_label | "Italy after the ChatGPT ban" |
 | is_baseline | true |
-| control_type | "no_ai_after" (p. 4 ✓) |
-| sample_population | "Italian internet users" (p. 2 ✗) |
-| sample_population_type | "general_population" (p. 2 ✗) |
-| sample_expertise | "novice" (p. 2 ✗) |
-| sample_representativeness | "population_wide" (p. 6 ✓) |
-| countries | ["Italy"] (p. 2 ✗) |
-| n_arm | null (p. 4 ✓) |
-| arm_description | "No ChatGPT access due to the ban" (p. 4 ✓) |
+| control_type | "no_ai_after" (p. 6 ✓) |
+| sample_population | "treated unit (Italy)" (p. 11 ✓) |
+| sample_population_type | "general_population" (p. 11 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "population_wide" (p. 7 ✓) |
+| countries | ["Italy"] (p. 11 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "The period in Italy when ChatGPT was banned." (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 4 ✓) |
+| ai_role | "none" |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -689,123 +692,172 @@ Notes: Panel structure of data sets used in analysis in Section 5. Note that the
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Italy Pre-Ban" |
+| arm_label | "Unbanned access to ChatGPT" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "Italian internet users" (p. 2 ✗) |
-| sample_population_type | "general_population" (p. 2 ✗) |
-| sample_expertise | "novice" (p. 2 ✗) |
-| sample_representativeness | "population_wide" (p. 6 ✓) |
-| countries | ["Italy"] (p. 2 ✗) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Unrestricted access to ChatGPT" (p. 7 ✓) |
+| control_type | null (p. 9 ✓) |
+| sample_population | "all 25 countries in the European Union" (p. 6 ✓) |
+| sample_population_type | "general_population" (p. 11 ✓) |
+| sample_expertise | "not_applicable" (p. 11 ✓) |
+| sample_representativeness | "population_wide" (p. 7 ✓) |
+| countries | ["Austria", "France", "Italy", "other EU countries"] (p. 6 ✓) |
+| n_arm | null (p. 9 ✓) |
+| arm_description | "Access to ChatGPT (counterfactual without ban)." (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
-| ai_measure | "adoption" (p. 4 ✓) |
+| ai_model | "ChatGPT" (p. 11 ✓) |
+| ai_role | "open_ended_assistance" (p. 11 ✓) |
+| ai_use_required | "optional" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
+| ai_measure | "adoption" (p. 11 ✓) |
+
+### Task T3
+
+| field | value |
+|---|---|
+| task_id | "T3" |
+| task_name | "Tor Usage" |
+| task_label | null (p. 7 ✓) |
+| soc_major_group | "not_applicable" (p. 7 ✓) |
+| task_structure | null (p. 7 ✓) |
+| task_embodiment | null (p. 7 ✓) |
+| task_notes | "This entry measures adaptation to the ban (Tor usage) and is not a work task." |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Italy after the ChatGPT ban" |
+| is_baseline | true |
+| control_type | "no_ai_after" (p. 6 ✓) |
+| sample_population | "treated unit (Italy)" (p. 12 ✓) |
+| sample_population_type | "general_population" (p. 12 ✓) |
+| sample_expertise | "not_applicable" (p. 12 ✓) |
+| sample_representativeness | "population_wide" (p. 7 ✓) |
+| countries | ["Italy"] (p. 12 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "The period in Italy when ChatGPT was banned." (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "Unbanned access to ChatGPT" |
+| is_baseline | false |
+| control_type | null (p. 9 ✓) |
+| sample_population | "all 25 countries in the European Union" (p. 6 ✓) |
+| sample_population_type | "general_population" (p. 7 ✓) |
+| sample_expertise | "not_applicable" (p. 7 ✓) |
+| sample_representativeness | "population_wide" (p. 7 ✓) |
+| countries | ["Austria", "France", "Italy", "other EU countries"] (p. 6 ✓) |
+| n_arm | null (p. 9 ✓) |
+| arm_description | "Access to ChatGPT (counterfactual without ban)." (p. 9 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT" (p. 11 ✓) |
+| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| ai_use_required | "optional" (p. 12 ✓) |
+| is_agentic | false (p. 12 ✓) |
+| ai_measure | "adoption" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 80 result row(s) (40 reference-arm rows, 80 marked main). Quotes found: 179/189.
+3 task(s), 6 arm(s), 82 result row(s) (41 reference-arm rows, 82 marked main). Quotes found: 221/221.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | GitHub events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (1), row Treat×Post |
-| T1 | T1 | C | GitHub events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.115 | 0.109 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (1), row Treat×Post |
-| T1 | C |  | Release likelihood | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post |
-| T1 | T1 | C | Release likelihood | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.012** | 0.005 | ** | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post |
-| T1 | C |  | Aggregate Output | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (3), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.278 | 0.295 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (3), row Treat×Post |
-| T1 | C |  | Push and Pull events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (4), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.227 | 0.207 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (4), row Treat×Post |
-| T1 | C |  | GitHub events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (5), row Treat×Post |
-| T1 | T1 | C | GitHub events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.005 | 0.12 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (5), row Treat×Post |
-| T1 | C |  | Release likelihood | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (6), row Treat×Post |
-| T1 | T1 | C | Release likelihood | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.003 | 0.005 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (6), row Treat×Post |
-| T1 | C |  | Aggregate Output | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (7), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.188 | 0.221 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (7), row Treat×Post |
-| T1 | C |  | Push and Pull events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (8), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.192 | 0.189 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (8), row Treat×Post |
-| T1 | C |  | GitHub events | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (1), row Treat×Post |
-| T1 | T1 | C | GitHub events | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | 0.048 | 0.09 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (1), row Treat×Post |
-| T1 | C |  | Release likelihood | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (2), row Treat×Post |
-| T1 | T1 | C | Release likelihood | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | -0.003 | 0.004 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (2), row Treat×Post |
-| T1 | C |  | Aggregate Output | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (3), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | 0.135 | 0.223 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (3), row Treat×Post |
-| T1 | C |  | Push and Pull events | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (4), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | Users with Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | 0.073 | 0.163 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (4), row Treat×Post |
-| T1 | C |  | GitHub events | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (5), row Treat×Post |
-| T1 | T1 | C | GitHub events | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | 0.003 | 0.101 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (5), row Treat×Post |
-| T1 | C |  | Release likelihood | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (6), row Treat×Post |
-| T1 | T1 | C | Release likelihood | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | 0.000 | 0.004 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (6), row Treat×Post |
-| T1 | C |  | Aggregate Output | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (7), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | 0.067 | 0.175 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (7), row Treat×Post |
-| T1 | C |  | Push and Pull events | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (8), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | Users w/o Affiliation | Pre 27/28/29.03 - Post 05/06/11.04 | main | ✓ |  |  |  | 0.058 | 0.142 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (8), row Treat×Post |
-| T1 | C |  | GitHub events | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (1), row Treat×Post |
-| T1 | T1 | C | GitHub events | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.068 | 0.144 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (1), row Treat×Post |
-| T1 | C |  | Release likelihood | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (2), row Treat×Post |
-| T1 | T1 | C | Release likelihood | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.015** | 0.007 | ** | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (2), row Treat×Post |
-| T1 | C |  | Aggregate Output | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (3), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.131 | 0.461 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (3), row Treat×Post |
-| T1 | C |  | Push and Pull events | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (4), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | Profile created prior 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.082 | 0.293 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (4), row Treat×Post |
-| T1 | C |  | GitHub events | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (5), row Treat×Post |
-| T1 | T1 | C | GitHub events | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.157 | 0.16 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (5), row Treat×Post |
-| T1 | C |  | Release likelihood | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (6), row Treat×Post |
-| T1 | T1 | C | Release likelihood | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.008 | 0.006 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (6), row Treat×Post |
-| T1 | C |  | Aggregate Output | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (7), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.457 | 0.326 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (7), row Treat×Post |
-| T1 | C |  | Push and Pull events | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (8), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | Profile created after 2016 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.404 | 0.273 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (8), row Treat×Post |
-| T1 | C |  | GitHub events | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (1), row Treat×Post |
-| T1 | T1 | C | GitHub events | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.092 | 0.158 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (1), row Treat×Post |
-| T1 | C |  | Release likelihood | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (2), row Treat×Post |
-| T1 | T1 | C | Release likelihood | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.011** | 0.005 | ** | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (2), row Treat×Post |
-| T1 | C |  | Aggregate Output | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (3), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.879* | 0.461 | * | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (3), row Treat×Post |
-| T1 | C |  | Push and Pull events | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (4), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | GitHub Followers <= 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.601* | 0.322 | * | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (4), row Treat×Post |
-| T1 | C |  | GitHub events | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (5), row Treat×Post |
-| T1 | T1 | C | GitHub events | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.131 | 0.143 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (5), row Treat×Post |
-| T1 | C |  | Release likelihood | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (6), row Treat×Post |
-| T1 | T1 | C | Release likelihood | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.011 | 0.008 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (6), row Treat×Post |
-| T1 | C |  | Aggregate Output | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (7), row Treat×Post |
-| T1 | T1 | C | Aggregate Output | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.359 | 0.321 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (7), row Treat×Post |
-| T1 | C |  | Push and Pull events | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (8), row Treat×Post |
-| T1 | T1 | C | Push and Pull events | GitHub Followers > 15 | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.158 | 0.228 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (8), row Treat×Post |
-| T1 | C |  | Gollum events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (1), row Treat×Post |
-| T1 | T1 | C | Gollum events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.002 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (1), row Treat×Post |
-| T1 | C |  | Member events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (2), row Treat×Post |
-| T1 | T1 | C | Member events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.003 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (2), row Treat×Post |
-| T1 | C |  | Public events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (3), row Treat×Post |
-| T1 | T1 | C | Public events | Users with Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.000 | 0.003 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (3), row Treat×Post |
-| T1 | C |  | Gollum events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (4), row Treat×Post |
-| T1 | T1 | C | Gollum events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.002 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (4), row Treat×Post |
-| T1 | C |  | Member events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (5), row Treat×Post |
-| T1 | T1 | C | Member events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | 0.000 | 0.004 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (5), row Treat×Post |
-| T1 | C |  | Public events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (6), row Treat×Post |
-| T1 | T1 | C | Public events | Users w/o Affiliation | Pre 27/28.03 - Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.004 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (6), row Treat×Post |
-| T2 | C2 |  | Google queries on the topic of VPNs | full sample | average ATT over the workweek | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T2 | C2 | Google queries on the topic of VPNs | full sample | average ATT over the workweek | main | ✓ |  |  |  | 20.6 |  |  | text |
-| T2 | C2 |  | Tor bridge relay users | full sample | average ATT over the workweek | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T2 | C2 | Tor bridge relay users | full sample | average ATT over the workweek | main | ✓ |  |  |  | 9.4 |  |  | text |
+| T1 | C |  | Events | Users with Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (1), row Treat×Post |
+| T1 | T1 | C | Events | Users with Affiliation | Post 03/04.04 | main | ✓ |  |  |  | 0.115 | 0.109 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (1), row Treat×Post |
+| T1 | C |  | Release | Users with Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post |
+| T1 | T1 | C | Release | Users with Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.012** | 0.005 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (2), row Treat×Post |
+| T1 | C |  | Output | Users with Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (3), row Treat×Post |
+| T1 | T1 | C | Output | Users with Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.278 | 0.295 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (3), row Treat×Post |
+| T1 | C |  | PushPull | Users with Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (4), row Treat×Post |
+| T1 | T1 | C | PushPull | Users with Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.227 | 0.207 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (4), row Treat×Post |
+| T1 | C |  | Events | Users w/o Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (5), row Treat×Post |
+| T1 | T1 | C | Events | Users w/o Affiliation | Post 03/04.04 | main | ✓ |  |  |  | 0.005 | 0.12 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Events (5), row Treat×Post |
+| T1 | C |  | Release | Users w/o Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (6), row Treat×Post |
+| T1 | T1 | C | Release | Users w/o Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.003 | 0.005 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Release (6), row Treat×Post |
+| T1 | C |  | Output | Users w/o Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (7), row Treat×Post |
+| T1 | T1 | C | Output | Users w/o Affiliation | Post 03/04.04 | main | ✓ |  |  |  | 0.188 | 0.221 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col Output (7), row Treat×Post |
+| T1 | C |  | PushPull | Users w/o Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (8), row Treat×Post |
+| T1 | T1 | C | PushPull | Users w/o Affiliation | Post 03/04.04 | main | ✓ |  |  |  | 0.192 | 0.189 |  | Table 1, panel A: Pre 27/28.03 - Post 03/04.04, col PushPull (8), row Treat×Post |
+| T1 | C |  | Events | Users with Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (1), row Treat×Post |
+| T1 | T1 | C | Events | Users with Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | 0.048 | 0.09 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (1), row Treat×Post |
+| T1 | C |  | Release | Users with Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (2), row Treat×Post |
+| T1 | T1 | C | Release | Users with Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | -0.003 | 0.004 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (2), row Treat×Post |
+| T1 | C |  | Output | Users with Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (3), row Treat×Post |
+| T1 | T1 | C | Output | Users with Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | 0.135 | 0.223 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (3), row Treat×Post |
+| T1 | C |  | PushPull | Users with Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (4), row Treat×Post |
+| T1 | T1 | C | PushPull | Users with Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | 0.073 | 0.163 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (4), row Treat×Post |
+| T1 | C |  | Events | Users w/o Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (5), row Treat×Post |
+| T1 | T1 | C | Events | Users w/o Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | 0.003 | 0.101 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Events (5), row Treat×Post |
+| T1 | C |  | Release | Users w/o Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (6), row Treat×Post |
+| T1 | T1 | C | Release | Users w/o Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | 0.000 | 0.004 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Release (6), row Treat×Post |
+| T1 | C |  | Output | Users w/o Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (7), row Treat×Post |
+| T1 | T1 | C | Output | Users w/o Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | 0.067 | 0.175 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col Output (7), row Treat×Post |
+| T1 | C |  | PushPull | Users w/o Affiliation | Post 05/06/11.04 | reference | ✓ |  |  |  |  |  |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (8), row Treat×Post |
+| T1 | T1 | C | PushPull | Users w/o Affiliation | Post 05/06/11.04 | main | ✓ |  |  |  | 0.058 | 0.142 |  | Table 1, panel B: Pre 27/28/29.03 - Post 05/06/11.04, col PushPull (8), row Treat×Post |
+| T1 | C |  | Events | Profile created prior 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (1), row Treat×Post |
+| T1 | T1 | C | Events | Profile created prior 2016 | Post 03/04.04 | main | ✓ |  |  |  | 0.068 | 0.144 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (1), row Treat×Post |
+| T1 | C |  | Release | Profile created prior 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (2), row Treat×Post |
+| T1 | T1 | C | Release | Profile created prior 2016 | Post 03/04.04 | main | ✓ |  |  |  | -0.015** | 0.007 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (2), row Treat×Post |
+| T1 | C |  | Output | Profile created prior 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (3), row Treat×Post |
+| T1 | T1 | C | Output | Profile created prior 2016 | Post 03/04.04 | main | ✓ |  |  |  | -0.131 | 0.461 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (3), row Treat×Post |
+| T1 | C |  | PushPull | Profile created prior 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (4), row Treat×Post |
+| T1 | T1 | C | PushPull | Profile created prior 2016 | Post 03/04.04 | main | ✓ |  |  |  | -0.082 | 0.293 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (4), row Treat×Post |
+| T1 | C |  | Events | Profile created after 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (5), row Treat×Post |
+| T1 | T1 | C | Events | Profile created after 2016 | Post 03/04.04 | main | ✓ |  |  |  | 0.157 | 0.16 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Events (5), row Treat×Post |
+| T1 | C |  | Release | Profile created after 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (6), row Treat×Post |
+| T1 | T1 | C | Release | Profile created after 2016 | Post 03/04.04 | main | ✓ |  |  |  | -0.008 | 0.006 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Release (6), row Treat×Post |
+| T1 | C |  | Output | Profile created after 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (7), row Treat×Post |
+| T1 | T1 | C | Output | Profile created after 2016 | Post 03/04.04 | main | ✓ |  |  |  | -0.457 | 0.326 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col Output (7), row Treat×Post |
+| T1 | C |  | PushPull | Profile created after 2016 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (8), row Treat×Post |
+| T1 | T1 | C | PushPull | Profile created after 2016 | Post 03/04.04 | main | ✓ |  |  |  | -0.404 | 0.273 |  | Table 2, panel Profile created prior 2016 (1-4) / Profile created after 2016 (5-8), col PushPull (8), row Treat×Post |
+| T1 | C |  | Events | GitHub Followers <= 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (1), row Treat×Post |
+| T1 | T1 | C | Events | GitHub Followers <= 15 | Post 03/04.04 | main | ✓ |  |  |  | 0.092 | 0.158 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (1), row Treat×Post |
+| T1 | C |  | Release | GitHub Followers <= 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (2), row Treat×Post |
+| T1 | T1 | C | Release | GitHub Followers <= 15 | Post 03/04.04 | main | ✓ |  |  |  | -0.011** | 0.005 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (2), row Treat×Post |
+| T1 | C |  | Output | GitHub Followers <= 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (3), row Treat×Post |
+| T1 | T1 | C | Output | GitHub Followers <= 15 | Post 03/04.04 | main | ✓ |  |  |  | -0.879* | 0.461 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (3), row Treat×Post |
+| T1 | C |  | PushPull | GitHub Followers <= 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (4), row Treat×Post |
+| T1 | T1 | C | PushPull | GitHub Followers <= 15 | Post 03/04.04 | main | ✓ |  |  |  | -0.601* | 0.322 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (4), row Treat×Post |
+| T1 | C |  | Events | GitHub Followers > 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (5), row Treat×Post |
+| T1 | T1 | C | Events | GitHub Followers > 15 | Post 03/04.04 | main | ✓ |  |  |  | 0.131 | 0.143 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Events (5), row Treat×Post |
+| T1 | C |  | Release | GitHub Followers > 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (6), row Treat×Post |
+| T1 | T1 | C | Release | GitHub Followers > 15 | Post 03/04.04 | main | ✓ |  |  |  | -0.011 | 0.008 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Release (6), row Treat×Post |
+| T1 | C |  | Output | GitHub Followers > 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (7), row Treat×Post |
+| T1 | T1 | C | Output | GitHub Followers > 15 | Post 03/04.04 | main | ✓ |  |  |  | 0.359 | 0.321 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col Output (7), row Treat×Post |
+| T1 | C |  | PushPull | GitHub Followers > 15 | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (8), row Treat×Post |
+| T1 | T1 | C | PushPull | GitHub Followers > 15 | Post 03/04.04 | main | ✓ |  |  |  | 0.158 | 0.228 |  | Table 2, panel GitHub Followers ≤ 15 (1-4) / GitHub Followers > 15 (5-8), col PushPull (8), row Treat×Post |
+| T1 | C |  | Gollum | Users with Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (1), row Treat×Post |
+| T1 | T1 | C | Gollum | Users with Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.002 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (1), row Treat×Post |
+| T1 | C |  | Member | Users with Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (2), row Treat×Post |
+| T1 | T1 | C | Member | Users with Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.003 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (2), row Treat×Post |
+| T1 | C |  | Public | Users with Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (3), row Treat×Post |
+| T1 | T1 | C | Public | Users with Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.000 | 0.003 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (3), row Treat×Post |
+| T1 | C |  | Gollum | Users w/o Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (4), row Treat×Post |
+| T1 | T1 | C | Gollum | Users w/o Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.002 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Gollum (4), row Treat×Post |
+| T1 | C |  | Member | Users w/o Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (5), row Treat×Post |
+| T1 | T1 | C | Member | Users w/o Affiliation | Post 03/04.04 | main | ✓ |  |  |  | 0.000 | 0.004 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Member (5), row Treat×Post |
+| T1 | C |  | Public | Users w/o Affiliation | Post 03/04.04 | reference | ✓ |  |  |  |  |  |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (6), row Treat×Post |
+| T1 | T1 | C | Public | Users w/o Affiliation | Post 03/04.04 | main | ✓ |  |  |  | -0.001 | 0.004 |  | Table A.2, panel A: Pre 27/28.03 - Post 03/04.04, col Public (6), row Treat×Post |
+| T2 | C2 |  | Google searches on VPN | full sample | event study | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T2 | C2 | Google searches on VPN | full sample | event study | main | ✓ |  |  |  | 52.2 |  |  | text |
+| T2 | C2 |  | Google searches on VPN | full sample | workweek average | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T2 | C2 | Google searches on VPN | full sample | workweek average | main | ✓ |  |  |  | 20.6 |  |  | text |
+| T3 | C2 |  | Tor bridge relay users | full sample | workweek average | reference | ✓ |  |  |  |  |  |  | text |
+| T3 | T2 | C2 | Tor bridge relay users | full sample | workweek average | main | ✓ |  |  |  | 9.4 |  |  | text |
 
-### Checks: 10 failing, 78 warnings
+### Checks: 0 failing, 120 warnings
 
-- **fail** `tasks[1].soc_major_group` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban"
-- **fail** `tasks[1].knowledge_education` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban by an increased use of VPN"
-- **fail** `tasks[1].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban"
-- **fail** `tasks[1].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban"
-- **fail** `tasks[1].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban"
-- **fail** `tasks[1].arms[0].countries` quote_not_found: quote not found in the PDF text (p. 2): "Italy"
-- **fail** `tasks[1].arms[1].sample_population` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban"
-- **fail** `tasks[1].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban"
-- **fail** `tasks[1].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 2): "how Italian internet users adapted to the ChatGPT ban"
-- **fail** `tasks[1].arms[1].countries` quote_not_found: quote not found in the PDF text (p. 2): "Italy"
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 18332 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.109 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 18332 is on the cited page but not in the quote

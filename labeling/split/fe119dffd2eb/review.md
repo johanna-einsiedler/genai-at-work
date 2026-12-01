@@ -1,6 +1,6 @@
 # Split extraction, a trial — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Four passes run 2026-11-18 00:49 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 99,589 input and 75,732 output tokens, about $1.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 87,002 input and 72,312 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,75 +8,75 @@ Four passes run 2026-11-18 00:49 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Mock public comment drafting | Participants read an executive summary of a proposed environmental rule and wrote a mock public comment in response. Their output and experience were evaluated through self-reports, human graders, and an AI grader. | 386 participants recruited online via Prolific | p. 4 ✓ “In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019...” |
+| T1 | Mock public comment drafting | Participants read the 2019 Repeal of the Clean Power Plan and drafted a mock public comment, which was subsequently evaluated by human judges and ChatGPT. | Participants recruited online via Prolific | p. 2 ✓ “We developed a survey experiment that tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control group | Completed the reading and writing process without the aid of LLMs | Participants recruited online via Prolific | 193 | p. 4 ✓ “half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.” | p. 4 ✓ “the other half (N = 193) completing the same task without access to AI tools.” |
-| T1 | T1 |  |  | Treatment group | Instructed to use ChatGPT to support the reading and writing process | Participants recruited online via Prolific | 193 | p. 4 ✓ “half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.” | p. 4 ✓ “half of the participants (N = 193) having access to ChatGPT” |
+| C | T1 | yes | no_ai_concurrent | Control (without AI) | Completed the reading and writing task without access to generative AI tools. | Participants recruited online via Prolific | 193 | p. 4 ✓ “In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.” | p. 4 ✓ “...and the other half (N = 193) completing the same task without access to AI tools.” |
+| T1 | T1 |  |  | Treatment (ChatGPT) | Provided access to ChatGPT to support reading the policy and writing the comment. | Participants recruited online via Prolific | 193 | p. 4 ✓ “In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.” | p. 4 ✓ “Participants in the treatment group were instructed to use ChatGPT, a popular and publicly available LLM developed by OpenAI, to support the reading and writing process...” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Self-reported comprehension of the policy document | 1-5 Likert scale | up | subjective |  | secondary_outcome | worker | Survey question | p. 6 ✓ “We compared responses to the question “How well did you understand the policy document you read? ”” |
-| O2 | Self-reported ease of writing a comment | 1-5 Likert scale | up | subjective |  | secondary_outcome | worker | Survey question | p. 7 ✓ “We also compared responses to the question, “How easy was it for you to write a comment in response to the policy document? ”” |
-| O3 | Inability to accurately summarize the proposed policy | Share of participants | down | performance | error_count | productivity_quality | worker | Coding of open-ended responses | p. 8 ✓ “We coded responses that were confused ( “idk”), vague ( “clean power plan ” or “policy draft”) or incorrect” |
-| O4 | Comprehension challenges: Too many/unclear acronyms/abbreviations | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme” |
-| O5 | Comprehension challenges: Length of policy | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme” |
-| O6 | Comprehension challenges: Unfamiliarity of topic | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme” |
-| O7 | Comprehension challenges: Jargon/legalese/verbiage | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme” |
-| O8 | Comprehension challenges: Formatting | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme” |
-| O9 | Comprehension challenges: No challenge | Frequency (% of comments) | up | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme” |
-| O10 | Writing challenges: Not understanding original policy/ uninformed | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes” |
-| O11 | Writing challenges: Trouble deciding opinion | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes” |
-| O12 | Writing challenges: Trouble formulating opinion | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes” |
-| O13 | Writing challenges: Finding evidence | Frequency (% of comments) | down | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes” |
-| O14 | Writing challenges: No challenges | Frequency (% of comments) | up | subjective |  | secondary_outcome | worker | Coding of open-ended survey question | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes” |
-| O15 | Overall comment quality (Human evaluators) | 1-4 scale | up | performance | rating | productivity_quality | output | Rated by human evaluators on a standard rubric | p. 6 ✓ “we asked our “elite” participants to rate the overall quality of the comments on a 1 –4 scale.” |
-| O16 | Comment introduction score | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Rated by human evaluators | p. 6 ✓ “Participants were also asked to score each comment on ﬁve qualities of a strong comment... Using a Likert scale from 1 to 5” |
-| O17 | Comment argumentation score | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Rated by human evaluators | p. 6 ✓ “Participants were also asked to score each comment on ﬁve qualities of a strong comment... Using a Likert scale from 1 to 5” |
-| O18 | Comment use of evidence score | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Rated by human evaluators | p. 6 ✓ “Participants were also asked to score each comment on ﬁve qualities of a strong comment... Using a Likert scale from 1 to 5” |
-| O19 | Comment assessment of trade-offs score | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Rated by human evaluators | p. 6 ✓ “Participants were also asked to score each comment on ﬁve qualities of a strong comment... Using a Likert scale from 1 to 5” |
-| O20 | Comment conclusions score | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Rated by human evaluators | p. 6 ✓ “Participants were also asked to score each comment on ﬁve qualities of a strong comment... Using a Likert scale from 1 to 5” |
-| O21 | Overall comment quality (AI evaluator) | 1-4 scale | up | performance | rating | productivity_quality | output | Rated by ChatGPT | p. 6 ✓ “By way of comparison, we also tasked ChatGPT with reviewing the comments, giving it the same rubric” |
+| O1 | Self-reported understanding of the policy document | 1-5 Likert scale | up | subjective |  | secondary_outcome | worker | Participants self-reported how well they understood the policy document on a scale from 1 (Not well at all) to 5 (Extremely well). | p. 6 ✓ “In this sample, we compared responses to the question “How well did you understand the policy document you read? ”” |
+| O2 | Self-reported ease of writing a comment | 1-5 Likert scale | up | subjective |  | secondary_outcome | worker | Participants self-reported how easy it was to write a comment on a scale from 1 to 5. | p. 7 ✓ “We also compared responses to the question, “How easy was it for you to write a comment in response to the policy document? ”” |
+| O3 | Inaccurate or vague policy summary | Percentage of participants | down | performance | error_count | productivity_quality | output | Coded open-ended responses summarizing the main policies; classified as confused, vague, or incorrect. | p. 8 ✓ “We coded responses that were confused ( “idk”), vague ( “clean power plan ” or “policy draft”) or incorrect ( “Air Heater and Duct Leakage Control”)...” |
+| O4_1 | Reported comprehension challenge: Too many/unclear acronyms/abbreviations | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while reading the policy into categories. | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
+| O4_2 | Reported comprehension challenge: Length of policy | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while reading the policy into categories. | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
+| O4_3 | Reported comprehension challenge: Unfamiliarity of topic | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while reading the policy into categories. | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
+| O4_4 | Reported comprehension challenge: Jargon/legalese/verbiage | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while reading the policy into categories. | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
+| O4_5 | Reported comprehension challenge: Formatting | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while reading the policy into categories. | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
+| O4_6 | Reported comprehension challenge: No challenge | Percentage of comments | up | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while reading the policy into categories. | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
+| O5_1 | Reported writing challenge: Not understanding original policy/uninformed | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while writing the comment into categories. | p. 9 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
+| O5_2 | Reported writing challenge: Trouble deciding opinion | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while writing the comment into categories. | p. 9 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
+| O5_3 | Reported writing challenge: Trouble formulating opinion | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while writing the comment into categories. | p. 9 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
+| O5_4 | Reported writing challenge: Finding evidence | Percentage of comments | down | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while writing the comment into categories. | p. 9 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
+| O5_5 | Reported writing challenge: No challenges | Percentage of comments | up | subjective |  | secondary_outcome | worker | Coded open-ended responses about challenges faced while writing the comment into categories. | p. 9 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
+| O6 | Overall quality of comments (Human evaluated) | 1-4 Likert scale | up | performance | rating | productivity_quality | output | Independent human evaluators rated the overall quality of comments using a rubric on a 1-4 scale. | p. 6 ✓ “Using the same rubric that was provided to comment-writers in Study 1, we asked our “elite” participants to rate the overall quality of the comments on a 1 –4 scale.” |
+| O7_1 | Comment quality: Introduction (Human evaluated) | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Human evaluators rated whether the comment's introduction met the rubric's standard on a 1-5 scale. | p. 6 ✓ “Using a Likert scale from 1 to 5, these questions asked participants to what degree they agreed or disagreed that the comment ’s introduction, argumentation, reasoning based on evidence, acknowledgment of trade-offs, and conclusion met the rubrics standard of a “strong” comment.” |
+| O7_2 | Comment quality: Argumentation (Human evaluated) | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Human evaluators rated whether the comment's argumentation met the rubric's standard on a 1-5 scale. | p. 6 ✓ “Using a Likert scale from 1 to 5, these questions asked participants to what degree they agreed or disagreed that the comment ’s introduction, argumentation, reasoning based on evidence, acknowledgment of trade-offs, and conclusion met the rubrics standard of a “strong” comment.” |
+| O7_3 | Comment quality: Reasoning based on evidence (Human evaluated) | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Human evaluators rated whether the comment's reasoning based on evidence met the rubric's standard on a 1-5 scale. | p. 6 ✓ “Using a Likert scale from 1 to 5, these questions asked participants to what degree they agreed or disagreed that the comment ’s introduction, argumentation, reasoning based on evidence, acknowledgment of trade-offs, and conclusion met the rubrics standard of a “strong” comment.” |
+| O7_4 | Comment quality: Acknowledgment of trade-offs (Human evaluated) | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Human evaluators rated whether the comment's acknowledgment of trade-offs met the rubric's standard on a 1-5 scale. | p. 6 ✓ “Using a Likert scale from 1 to 5, these questions asked participants to what degree they agreed or disagreed that the comment ’s introduction, argumentation, reasoning based on evidence, acknowledgment of trade-offs, and conclusion met the rubrics standard of a “strong” comment.” |
+| O7_5 | Comment quality: Conclusion (Human evaluated) | 1-5 Likert scale | up | performance | rating | productivity_quality | output | Human evaluators rated whether the comment's conclusion met the rubric's standard on a 1-5 scale. | p. 6 ✓ “Using a Likert scale from 1 to 5, these questions asked participants to what degree they agreed or disagreed that the comment ’s introduction, argumentation, reasoning based on evidence, acknowledgment of trade-offs, and conclusion met the rubrics standard of a “strong” comment.” |
+| O8 | Overall quality of comments (AI evaluated) | 1-4 Likert scale | up | performance | rating | productivity_quality | output | ChatGPT evaluated the overall quality of comments using the same rubric provided to human reviewers. | p. 6 ✓ “By way of comparison, we also tasked ChatGPT with reviewing the comments, giving it the same rubric that we had given the human evaluators.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for full sample | p. 6 ✓ “participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group” |
-| E2 | T1 | T1 vs C | O1 | High-educated |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for High-educated | p. 6 ✓ “High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT” |
-| E3 | T1 | T1 vs C | O1 | Low-educated |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for Low-educated | p. 6 ✓ “Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access” |
-| E4 | T1 | T1 vs C | O1 | interaction between education and ChatGPT access |  | interaction |  |  | In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for interaction between education and ChatGPT access | p. 7 ✓ “While these descriptive ﬁndings suggest that AI access may have assisted comprehension for both experimental groups, there was no statistically signiﬁcant interaction between education and ChatGPT access.” |
-| E5 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment group versus Control group on Self-reported ease of writing a comment, for full sample | p. 7 ✓ “Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group” |
-| E6 | T1 | T1 vs C | O2 | High-educated |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment group versus Control group on Self-reported ease of writing a comment, for High-educated | p. 7 ✓ “Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI” |
-| E7 | T1 | T1 vs C | O2 | Low-educated |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment group versus Control group on Self-reported ease of writing a comment, for Low-educated | p. 7 ✓ “while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).” |
-| E8 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment group versus Control group on Inability to accurately summarize the proposed policy, for full sample | p. 8 ✓ “ﬁnding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize” |
-| E9 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Too many/unclear acronyms/abbreviations, for full sample | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
-| E10 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Length of policy, for full sample | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
-| E11 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Unfamiliarity of topic, for full sample | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
-| E12 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Jargon/legalese/verbiage, for full sample | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
-| E13 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Formatting, for full sample | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
-| E14 | T1 | T1 vs C | O9 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: No challenge, for full sample | p. 8 ✓ “Next, we asked participants, “What challenges, if any, did you face while reading the policy?, ” classifying responses by theme and counting them as shown in Table 1.” |
-| E15 | T1 | T1 vs C | O10 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Not understanding original policy/ uninformed, for full sample | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
-| E16 | T1 | T1 vs C | O11 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Trouble deciding opinion, for full sample | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
-| E17 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Trouble formulating opinion, for full sample | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
-| E18 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Finding evidence, for full sample | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
-| E19 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment group versus Control group on Writing challenges: No challenges, for full sample | p. 8 ✓ “When it came to writing the mock comments, answers to the question “What challenges, if any, did you face while writing your comment? ” also revealed common themes and patterns, as illustrated in Table 2.” |
-| E20 | T1 | T1 vs C | O15 | full sample |  | ai_vs_no_ai |  | Figure 2 | In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for full sample | p. 9 ✓ “Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT ’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.” |
-| E21 | T1 | T1 vs C | O15 | more than a high school education |  | ai_vs_no_ai |  | Figure 2 | In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for more than a high school education | p. 9 ✓ “Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88” |
-| E22 | T1 | T1 vs C | O15 | less than a high school education |  | ai_vs_no_ai |  | Figure 2 | In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for less than a high school education | p. 9 ✓ “Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69” |
-| E23 | T1 | T1 vs C | O15 | interaction between educational attainment and treatment |  | interaction |  |  | In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for interaction between educational attainment and treatment | p. 9 ✓ “We also tested this relationship by interacting the educational attainment and treatment variables, ﬁnding that the effect of access to ChatGPT does not vary based on educational attainment” |
-| E24 | T1 | T1 vs C | O16 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment group versus Control group on Comment introduction score, for full sample | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |
-| E25 | T1 | T1 vs C | O17 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment group versus Control group on Comment argumentation score, for full sample | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |
-| E26 | T1 | T1 vs C | O18 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment group versus Control group on Comment use of evidence score, for full sample | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |
-| E27 | T1 | T1 vs C | O19 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment group versus Control group on Comment assessment of trade-offs score, for full sample | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |
-| E28 | T1 | T1 vs C | O20 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment group versus Control group on Comment conclusions score, for full sample | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |
-| E29 | T1 | T1 vs C | O21 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (AI evaluator), for full sample | p. 10 ✓ “Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).” |
-| E30 | T1 | T1 vs C | O21 | interaction between commenter education and treatment |  | interaction |  |  | In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (AI evaluator), for interaction between commenter education and treatment | p. 10 ✓ “Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coef ﬁcient of −0.304 ( p = 0.018*), suggesting that the positive effect of ChatGPT access on comment quality is signi ﬁcantly larger” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document. | p. 6 ✓ “Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61” |
+| E2 | T1 | T1 vs C | O1 | low education |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document, for low education. | p. 6 ✓ “Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41” |
+| E3 | T1 | T1 vs C | O1 | high education |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document, for high education. | p. 6 ✓ “High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT” |
+| E4 | T1 | T1 vs C | O1 | low education vs high education |  | interaction |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document, for low education vs high education. | p. 7 ✓ “While these descriptive ﬁndings suggest that AI access may have assisted comprehension for both experimental groups, there was no statistically signiﬁcant interaction between education and ChatGPT access.” |
+| E5 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported ease of writing a comment. | p. 7 ✓ “A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatment group assignment as the independent variable generated a coefﬁcient of 0.53” |
+| E6 | T1 | T1 vs C | O2 | low education |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported ease of writing a comment, for low education. | p. 7 ✓ “...while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).” |
+| E7 | T1 | T1 vs C | O2 | high education |  | ai_vs_no_ai |  | Figure 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported ease of writing a comment, for high education. | p. 7 ✓ “Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI” |
+| E8 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Inaccurate or vague policy summary. | p. 8 ✓ “...ﬁnding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize the proposed policy they had read.” |
+| E9 | T1 | T1 vs C | O4_1 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Too many/unclear acronyms/abbreviations. | p. 8 ✓ “Table 1. Comprehension challenges reported by treatment and control group participants.” |
+| E10 | T1 | T1 vs C | O4_2 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Length of policy. | p. 8 ✓ “Table 1. Comprehension challenges reported by treatment and control group participants.” |
+| E11 | T1 | T1 vs C | O4_3 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Unfamiliarity of topic. | p. 8 ✓ “Table 1. Comprehension challenges reported by treatment and control group participants.” |
+| E12 | T1 | T1 vs C | O4_4 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Jargon/legalese/verbiage. | p. 8 ✓ “Table 1. Comprehension challenges reported by treatment and control group participants.” |
+| E13 | T1 | T1 vs C | O4_5 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Formatting. | p. 8 ✓ “Table 1. Comprehension challenges reported by treatment and control group participants.” |
+| E14 | T1 | T1 vs C | O4_6 | full sample |  | ai_vs_no_ai |  | Table 1 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: No challenge. | p. 8 ✓ “Table 1. Comprehension challenges reported by treatment and control group participants.” |
+| E15 | T1 | T1 vs C | O5_1 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Not understanding original policy/uninformed. | p. 9 ✓ “Table 2. Writing challenges reported by treatment and control group participants.” |
+| E16 | T1 | T1 vs C | O5_2 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Trouble deciding opinion. | p. 9 ✓ “Table 2. Writing challenges reported by treatment and control group participants.” |
+| E17 | T1 | T1 vs C | O5_3 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Trouble formulating opinion. | p. 9 ✓ “Table 2. Writing challenges reported by treatment and control group participants.” |
+| E18 | T1 | T1 vs C | O5_4 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Finding evidence. | p. 9 ✓ “Table 2. Writing challenges reported by treatment and control group participants.” |
+| E19 | T1 | T1 vs C | O5_5 | full sample |  | ai_vs_no_ai |  | Table 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: No challenges. | p. 9 ✓ “Table 2. Writing challenges reported by treatment and control group participants.” |
+| E20 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Figure 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated). | p. 9 ✓ “...this model provides a more precise estimate of ChatGPT’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.” |
+| E21 | T1 | T1 vs C | O6 | low education |  | ai_vs_no_ai |  | Figure 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated), for low education. | p. 9 ✓ “Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).” |
+| E22 | T1 | T1 vs C | O6 | high education |  | ai_vs_no_ai |  | Figure 2 | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated), for high education. | p. 9 ✓ “Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signiﬁcantly higher at 2.88 (SD = 1.08, N = 53).” |
+| E23 | T1 | T1 vs C | O6 | low education vs high education |  | interaction |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated), for low education vs high education. | p. 9 ✓ “We also tested this relationship by interacting the educational attainment and treatment variables, ﬁnding that the effect of access to ChatGPT does not vary based on educational attainment” |
+| E24 | T1 | T1 vs C | O7_1 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Introduction (Human evaluated). | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions” |
+| E25 | T1 | T1 vs C | O7_2 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Argumentation (Human evaluated). | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions” |
+| E26 | T1 | T1 vs C | O7_3 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Reasoning based on evidence (Human evaluated). | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions” |
+| E27 | T1 | T1 vs C | O7_4 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Acknowledgment of trade-offs (Human evaluated). | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions” |
+| E28 | T1 | T1 vs C | O7_5 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Conclusion (Human evaluated). | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions” |
+| E29 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (AI evaluated). | p. 10 ✓ “Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).” |
+| E30 | T1 | T1 vs C | O8 | low education vs high education |  | interaction |  |  | In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (AI evaluated), for low education vs high education. | p. 10 ✓ “Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coefﬁcient of −0.304” |
 
 ## b. The exhibits as printed
 
@@ -171,253 +171,249 @@ Numbers found on the page: 4/4.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for full sample
+### E1 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_1 | main | text | Comparison of raw means | 193 | 2.46 | 1.02 | 193 | 2.61 | 1.01 |  |  |  | mean_difference |  |  |  | 0.092 | 0.092 |  |  | p. 6 ✓ “Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher” |  |
-| est_E1_2 | supporting | text | Bivariate regression model |  |  |  |  |  |  |  | 0.155 | 0.155 | regression_coefficient |  |  |  | 0.135 | 0.135 |  |  | p. 6 ✓ “Similarly, a bivariate regression model assessing the relationship between LLM access and self-reported understanding produced a coef ﬁcient of 0.155 (p = 0.135), further indicating that the treatment had no statistically signi ﬁcant effect on participants ’ self-reported comprehension.” |  |
+| E1_est1 | supporting | text | Descriptive difference in means and Wilcoxon rank-sum test. | 193 | 2.46 | 1.02 | 193 | 2.61 | 1.01 |  |  |  |  |  |  |  | 0.092 | 0.092 |  |  | p. 6 ✓ “Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.” |  |
+| E1_est2 | main | text | Bivariate regression assessing the relationship between LLM access and comprehension. |  | 2.46 |  |  |  |  |  | 0.155 | 0.155 | regression_coefficient | points |  |  | 0.135 | 0.135 |  |  | p. 6 ✓ “Similarly, a bivariate regression model assessing the relationship between LLM access and self-reported understanding produced a coef ﬁcient of 0.155 (p = 0.135), further indicating that the treatment had no statistically signi ﬁcant effect on participants ’ self-reported comprehension.” |  |
 
-*Why est_E1_1 is the main estimate:* It is the primary unadjusted group comparison reported first.
+*Why E1_est2 is the main estimate:* The text explicitly presents this regression coefficient to assess the treatment effect.
 
-### E2 — In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for High-educated
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_1 | main | text | Comparison of raw means | 93 | 2.51 | 0.97 | 92 | 2.79 | 0.97 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 6 ✓ “High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.” |  |
-
-*Why est_E2_1 is the main estimate:* Only estimate reported for this subgroup.
-
-### E3 — In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for Low-educated
+### E2 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document, for low education.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3_1 | main | text | Comparison of raw means | 100 | 2.41 | 1.06 | 101 | 2.45 | 1.03 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 6 ✓ “Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).” |  |
+| E2_est1 | main | text | Descriptive comparison of means for low-educated participants. | 100 | 2.41 | 1.06 | 101 | 2.45 | 1.03 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).” |  |
 
-*Why est_E3_1 is the main estimate:* Only estimate reported for this subgroup.
+*Why E2_est1 is the main estimate:* Sole descriptive estimate for the low education subgroup on this outcome.
 
-### E4 — In Mock public comment drafting, Treatment group versus Control group on Self-reported comprehension of the policy document, for interaction between education and ChatGPT access
+### E3 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document, for high education.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E3_est1 | main | text | Descriptive comparison of means for high-educated participants. | 93 | 2.51 | 0.97 | 92 | 2.79 | 0.97 |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.” |  |
+
+*Why E3_est1 is the main estimate:* Sole descriptive estimate for the high education subgroup on this outcome.
+
+### E4 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported understanding of the policy document, for low education vs high education.
 
 *No estimate mapped.*
 
-### E5 — In Mock public comment drafting, Treatment group versus Control group on Self-reported ease of writing a comment, for full sample
+### E5 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported ease of writing a comment.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5_1 | main | text | Comparison of raw means with Wilcoxon test | 193 | 2.6 | 1.16 | 193 | 3.13 | 1.3 |  |  |  | mean_difference |  |  |  |  | 4.77 × 10−5*** |  |  | p. 7 ✓ “Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group, and a Wilcoxon rank-sum test yielded a p-value of 4.77 × 10−5***.” |  |
-| est_E5_2 | supporting | text | Bivariate linear regression |  |  |  |  |  |  |  | 0.53 | 0.53 | regression_coefficient |  |  |  |  | 2.79× 10−5*** |  |  | p. 7 ✓ “A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatmentgroup assignment as the independent variable generated a coef ﬁcient of 0.53 ( p = 2.79× 10−5***), further demonstrating that ChatGPT access had a highly signiﬁcant positive effect on participants’ perceived ability to write comments.” |  |
-| est_E5_3 | robustness | text | Regression controlling for education |  |  |  |  |  |  |  | 0.53 | 0.53 | regression_coefficient |  |  |  |  | 2.3 × 10−5*** |  |  | p. 7 ✓ “Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable...” |  |
+| E5_est1 | supporting | text | Descriptive difference in means and Wilcoxon rank-sum test. | 193 | 2.6 | 1.16 | 193 | 3.13 | 1.3 |  |  |  |  |  |  |  | 4.77e-05 | 4.77 × 10−5*** |  |  | p. 7 ✓ “Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group, and a Wilcoxon rank-sum test yielded a p-value of 4.77 × 10−5***.” |  |
+| E5_est2 | main | text | Bivariate linear regression of ease of writing on treatment group assignment. |  | 2.6 |  |  |  |  |  | 0.53 | 0.53 | regression_coefficient | points |  |  | 2.79e-05 | 2.79× 10−5*** |  |  | p. 7 ✓ “A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatmentgroup assignment as the independent variable generated a coef ﬁcient of 0.53 ( p = 2.79× 10−5***), further demonstrating that ChatGPT access had a highly signiﬁcant positive effect on participants’ perceived ability to write comments.” |  |
+| E5_est3 | robustness | text | Linear regression adding educational achievement as a control. |  | 2.6 |  |  |  |  |  | 0.53 | 0.53 | regression_coefficient | points |  |  | 2.3e-05 | 2.3 × 10−5*** |  |  | p. 7 ✓ “Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable and a coefﬁcient of 0.049 ( p = 0.153) for education, indicating that while LLM access strongly in ﬂuenced participants ’ self-reported ease of writing, educational attainment did not have a signi ﬁcant effect.” |  |
 
-*Why est_E5_1 is the main estimate:* Primary comparison of raw means reported first.
+*Why E5_est2 is the main estimate:* The text explicitly presents this bivariate linear regression coefficient for the effect.
 
-### E6 — In Mock public comment drafting, Treatment group versus Control group on Self-reported ease of writing a comment, for High-educated
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6_1 | main | text | Comparison of raw means | 93 | 2.62 | 1.11 | 92 | 3.25 | 1.27 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 7 ✓ “Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI” |  |
-
-*Why est_E6_1 is the main estimate:* Only estimate reported for this subgroup.
-
-### E7 — In Mock public comment drafting, Treatment group versus Control group on Self-reported ease of writing a comment, for Low-educated
+### E6 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported ease of writing a comment, for low education.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7_1 | main | text | Comparison of raw means | 100 | 2.58 | 1.21 | 101 | 3.02 | 1.33 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 7 ✓ “while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).” |  |
+| E6_est1 | main | text | Descriptive comparison of means for low-educated participants. | 100 | 2.58 | 1.21 | 101 | 3.02 | 1.33 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).” |  |
 
-*Why est_E7_1 is the main estimate:* Only estimate reported for this subgroup.
+*Why E6_est1 is the main estimate:* Sole descriptive estimate for the low education subgroup.
 
-### E8 — In Mock public comment drafting, Treatment group versus Control group on Inability to accurately summarize the proposed policy, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8_1 | main | text | Comparison of group percentages |  | 31.6 |  |  | 21.2 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 8 ✓ “We coded responses that were confused ( “idk”), vague ( “clean power plan ” or “policy draft”) or incorrect ( “Air Heater and Duct Leakage Control”), ﬁnding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize the proposed policy they had read.” |  |
-
-*Why est_E8_1 is the main estimate:* Only estimate reported for this outcome.
-
-### E9 — In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Too many/unclear acronyms/abbreviations, for full sample
+### E7 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Self-reported ease of writing a comment, for high education.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9_1 | main | Table 1, col Treatment group Frequency (% of comments), row Too many/unclear acronyms/ abbreviations | Group percentages |  | 14.5 |  |  | 10.8 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 8 ✓ “Too many/unclear acronyms/ abbreviations \| 28 (14.5%) \| 21 (10.8%)” |  |
+| E7_est1 | main | text | Descriptive comparison of means for high-educated participants. | 93 | 2.62 | 1.11 | 92 | 3.25 | 1.27 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).” |  |
 
-*Why est_E9_1 is the main estimate:* Only estimate reported for this outcome in the table.
+*Why E7_est1 is the main estimate:* Sole descriptive estimate for the high education subgroup.
 
-### E10 — In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Length of policy, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10_1 | main | Table 1, col Treatment group Frequency (% of comments), row Length of policy | Group percentages |  | 27.4 |  |  | 27.9 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 8 ✓ “Length of policy \| 53 (27.4%) \| 54 (27.9%)” |  |
-
-*Why est_E10_1 is the main estimate:* Only estimate reported for this outcome in the table.
-
-### E11 — In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Unfamiliarity of topic, for full sample
+### E8 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Inaccurate or vague policy summary.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11_1 | main | Table 1, col Treatment group Frequency (% of comments), row Unfamiliarity of topic | Group percentages |  | 9.8 |  |  | 6.7 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 8 ✓ “Unfamiliarity of topic \| 19 (9.8%) \| 13 (6.7%)” |  |
+| E8_est1 | main | text | Descriptive percentages for inaccurate or vague policy summary. |  | 31.6 |  |  | 21.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “We coded responses that were confused ( “idk”), vague ( “clean power plan ” or “policy draft”) or incorrect ( “Air Heater and Duct Leakage Control”), ﬁnding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize the proposed policy they had read.” |  |
 
-*Why est_E11_1 is the main estimate:* Only estimate reported for this outcome in the table.
+*Why E8_est1 is the main estimate:* Sole descriptive estimate reporting the percentage of inaccurate summaries.
 
-### E12 — In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Jargon/legalese/verbiage, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_1 | main | Table 1, col Treatment group Frequency (% of comments), row Jargon/legalese/verbiage | Group percentages |  | 33.6 |  |  | 29.5 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 8 ✓ “Jargon/legalese/verbiage \| 65 (33.6%) \| 57 (29.5%)” |  |
-
-*Why est_E12_1 is the main estimate:* Only estimate reported for this outcome in the table.
-
-### E13 — In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: Formatting, for full sample
+### E9 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Too many/unclear acronyms/abbreviations.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13_1 | main | Table 1, col Treatment group Frequency (% of comments), row Formatting | Group percentages |  | 9.8 |  |  | 7.7 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 8 ✓ “Formatting \| 19 (9.8%) \| 15 (7.7%)” |  |
+| E9_est1 | main | Table 1, row Too many/unclear acronyms/ abbreviations | Raw percentage of comments by group. |  | 14.5 |  |  | 10.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “Too many/unclear acronyms/ abbreviations \| 28 (14.5%) \| 21 (10.8%)” |  |
 
-*Why est_E13_1 is the main estimate:* Only estimate reported for this outcome in the table.
+*Why E9_est1 is the main estimate:* Sole percentage comparison for this category in Table 1.
 
-### E14 — In Mock public comment drafting, Treatment group versus Control group on Comprehension challenges: No challenge, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14_1 | main | Table 1, col Treatment group Frequency (% of comments), row No challenge | Group percentages |  | 15.02 |  |  | 18.6 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 8 ✓ “No challenge \| 29 (15.02%) \| 36 (18.6%)” |  |
-
-*Why est_E14_1 is the main estimate:* Only estimate reported for this outcome in the table.
-
-### E15 — In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Not understanding original policy/ uninformed, for full sample
+### E10 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Length of policy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15_1 | main | Table 2, col Treatment group Frequency (% of comments), row Not understanding original policy/ uninformed | Group percentages |  | 30.5 |  |  | 17.6 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 9 ✓ “Not understanding original policy/ uninformed \| 59 (30.5%) \| 34 (17.6%)” |  |
+| E10_est1 | main | Table 1, row Length of policy | Raw percentage of comments by group. |  | 27.4 |  |  | 27.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “Length of policy \| 53 (27.4%) \| 54 (27.9%)” |  |
 
-*Why est_E15_1 is the main estimate:* Only estimate reported for this outcome in the table.
+*Why E10_est1 is the main estimate:* Sole percentage comparison for this category in Table 1.
 
-### E16 — In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Trouble deciding opinion, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16_1 | main | Table 2, col Treatment group Frequency (% of comments), row Trouble deciding opinion | Group percentages |  | 10.3 |  |  | 6.7 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 9 ✓ “Trouble deciding opinion \| 20 (10.3%) \| 13 (6.7%)” |  |
-
-*Why est_E16_1 is the main estimate:* Only estimate reported for this outcome in the table.
-
-### E17 — In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Trouble formulating opinion, for full sample
+### E11 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Unfamiliarity of topic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17_1 | main | Table 2, col Treatment group Frequency (% of comments), row Trouble formulating opinion | Group percentages |  | 22.7 |  |  | 16.5 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 9 ✓ “Trouble formulating opinion \| 44 (22.7%) \| 32 (16.5%)” |  |
+| E11_est1 | main | Table 1, row Unfamiliarity of topic | Raw percentage of comments by group. |  | 9.8 |  |  | 6.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “Unfamiliarity of topic \| 19 (9.8%) \| 13 (6.7%)” |  |
 
-*Why est_E17_1 is the main estimate:* Only estimate reported for this outcome in the table.
+*Why E11_est1 is the main estimate:* Sole percentage comparison for this category in Table 1.
 
-### E18 — In Mock public comment drafting, Treatment group versus Control group on Writing challenges: Finding evidence, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_1 | main | Table 2, col Treatment group Frequency (% of comments), row Finding evidence | Group percentages |  | 3.6 |  |  | 1.5 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 9 ✓ “Finding evidence \| 7 (3.6%) \| 3 (1.5%)” |  |
-
-*Why est_E18_1 is the main estimate:* Only estimate reported for this outcome in the table.
-
-### E19 — In Mock public comment drafting, Treatment group versus Control group on Writing challenges: No challenges, for full sample
+### E12 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Jargon/legalese/verbiage.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19_1 | main | Table 2, col Treatment group Frequency (% of comments), row No challenges | Group percentages |  | 27.4 |  |  | 43 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 9 ✓ “No challenges \| 53 (27.4%) \| 83 (43%)” |  |
+| E12_est1 | main | Table 1, row Jargon/legalese/verbiage | Raw percentage of comments by group. |  | 33.6 |  |  | 29.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “Jargon/legalese/verbiage \| 65 (33.6%) \| 57 (29.5%)” |  |
 
-*Why est_E19_1 is the main estimate:* Only estimate reported for this outcome in the table.
+*Why E12_est1 is the main estimate:* Sole percentage comparison for this category in Table 1.
 
-### E20 — In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20_1 | main | text | Bivariate cumulative link mixed model |  |  |  |  |  |  |  | 1.37 | 1.37 | regression_coefficient |  |  |  |  |  |  |  | p. 9 ✓ “Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT ’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.” |  |
-
-*Why est_E20_1 is the main estimate:* The primary effect estimate from the mixed model reported in the text.
-
-### E21 — In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for more than a high school education
+### E13 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: Formatting.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21_1 | main | text | Comparison of raw means | 53 | 2.0 | 1.17 | 53 | 2.88 | 1.08 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 9 ✓ “Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).” |  |
+| E13_est1 | main | Table 1, row Formatting | Raw percentage of comments by group. |  | 9.8 |  |  | 7.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “Formatting \| 19 (9.8%) \| 15 (7.7%)” |  |
 
-*Why est_E21_1 is the main estimate:* Only estimate reported for this subgroup.
+*Why E13_est1 is the main estimate:* Sole percentage comparison for this category in Table 1.
 
-### E22 — In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for less than a high school education
+### E14 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported comprehension challenge: No challenge.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22_1 | main | text | Comparison of raw means | 66 | 1.9 | 1.09 | 69 | 2.69 | 1.12 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 9 ✓ “Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).” |  |
+| E14_est1 | main | Table 1, row No challenge | Raw percentage of comments by group. |  | 15.02 |  |  | 18.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “No challenge \| 29 (15.02%) \| 36 (18.6%)” |  |
 
-*Why est_E22_1 is the main estimate:* Only estimate reported for this subgroup.
+*Why E14_est1 is the main estimate:* Sole percentage comparison for this category in Table 1.
 
-### E23 — In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (Human evaluators), for interaction between educational attainment and treatment
+### E15 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Not understanding original policy/uninformed.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_est1 | main | Table 2, row Not understanding original policy/ uninformed | Raw percentage of comments by group. |  | 30.5 |  |  | 17.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “Not understanding original policy/ uninformed \| 59 (30.5%) \| 34 (17.6%)” |  |
+
+*Why E15_est1 is the main estimate:* Sole percentage comparison for this category in Table 2.
+
+### E16 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Trouble deciding opinion.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_est1 | main | Table 2, row Trouble deciding opinion | Raw percentage of comments by group. |  | 10.3 |  |  | 6.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “Trouble deciding opinion \| 20 (10.3%) \| 13 (6.7%)” |  |
+
+*Why E16_est1 is the main estimate:* Sole percentage comparison for this category in Table 2.
+
+### E17 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Trouble formulating opinion.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_est1 | main | Table 2, row Trouble formulating opinion | Raw percentage of comments by group. |  | 22.7 |  |  | 16.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “Trouble formulating opinion \| 44 (22.7%) \| 32 (16.5%)” |  |
+
+*Why E17_est1 is the main estimate:* Sole percentage comparison for this category in Table 2.
+
+### E18 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: Finding evidence.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_est1 | main | Table 2, row Finding evidence | Raw percentage of comments by group. |  | 3.6 |  |  | 1.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “Finding evidence \| 7 (3.6%) \| 3 (1.5%)” |  |
+
+*Why E18_est1 is the main estimate:* Sole percentage comparison for this category in Table 2.
+
+### E19 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Reported writing challenge: No challenges.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_est1 | main | Table 2, row No challenges | Raw percentage of comments by group. |  | 27.4 |  |  | 43 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “No challenges \| 53 (27.4%) \| 83 (43%)” |  |
+
+*Why E19_est1 is the main estimate:* Sole percentage comparison for this category in Table 2.
+
+### E20 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E20_est1 | main | text | Mixed model providing a precise estimate of impact on overall comment quality. |  |  |  |  |  |  |  | 1.37 | 1.37 | regression_coefficient | units |  |  |  |  |  |  | p. 9 ✓ “Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT ’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.” |  |
+
+*Why E20_est1 is the main estimate:* The text explicitly states this model provides a precise estimate of impact on quality.
+
+### E21 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated), for low education.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E21_est1 | main | text | Descriptive comparison of means for low-educated participants. | 66 | 1.9 | 1.09 | 69 | 2.69 | 1.12 |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).” |  |
+
+*Why E21_est1 is the main estimate:* Sole descriptive estimate for the low education subgroup.
+
+### E22 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated), for high education.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E22_est1 | main | text | Descriptive comparison of means for high-educated participants. | 53 | 2.0 | 1.17 | 53 | 2.88 | 1.08 |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).” |  |
+
+*Why E22_est1 is the main estimate:* Sole descriptive estimate for the high education subgroup.
+
+### E23 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (Human evaluated), for low education vs high education.
 
 *No estimate mapped.*
 
-### E24 — In Mock public comment drafting, Treatment group versus Control group on Comment introduction score, for full sample
+### E24 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Introduction (Human evaluated).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E24_1 | main | text | Mixed model regression |  |  |  |  |  |  |  | 1.12 | 1.12 | regression_coefficient |  |  |  |  | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
+| E24_est1 | main | text | Regression coefficient for the effect on Introduction quality. |  |  |  |  |  |  |  | 1.12 | 1.12 | regression_coefficient | units |  |  | 0.001 | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
 
-*Why est_E24_1 is the main estimate:* Only estimate reported for this specific comment quality.
+*Why E24_est1 is the main estimate:* Sole estimate for this specific quality sub-dimension.
 
-### E25 — In Mock public comment drafting, Treatment group versus Control group on Comment argumentation score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E25_1 | main | text | Mixed model regression |  |  |  |  |  |  |  | 1.25 | 1.25 | regression_coefficient |  |  |  |  | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
-
-*Why est_E25_1 is the main estimate:* Only estimate reported for this specific comment quality.
-
-### E26 — In Mock public comment drafting, Treatment group versus Control group on Comment use of evidence score, for full sample
+### E25 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Argumentation (Human evaluated).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E26_1 | main | text | Mixed model regression |  |  |  |  |  |  |  | 1.21 | 1.21 | regression_coefficient |  |  |  |  | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
+| E25_est1 | main | text | Regression coefficient for the effect on Argumentation quality. |  |  |  |  |  |  |  | 1.25 | 1.25 | regression_coefficient | units |  |  | 0.001 | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
 
-*Why est_E26_1 is the main estimate:* Only estimate reported for this specific comment quality.
+*Why E25_est1 is the main estimate:* Sole estimate for this specific quality sub-dimension.
 
-### E27 — In Mock public comment drafting, Treatment group versus Control group on Comment assessment of trade-offs score, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E27_1 | main | text | Mixed model regression |  |  |  |  |  |  |  | 1.44 | 1.44 | regression_coefficient |  |  |  |  | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
-
-*Why est_E27_1 is the main estimate:* Only estimate reported for this specific comment quality.
-
-### E28 — In Mock public comment drafting, Treatment group versus Control group on Comment conclusions score, for full sample
+### E26 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Reasoning based on evidence (Human evaluated).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E28_1 | main | text | Mixed model regression |  |  |  |  |  |  |  | 1.34 | 1.34 | regression_coefficient |  |  |  |  | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
+| E26_est1 | main | text | Regression coefficient for the effect on Reasoning based on evidence quality. |  |  |  |  |  |  |  | 1.21 | 1.21 | regression_coefficient | units |  |  | 0.001 | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
 
-*Why est_E28_1 is the main estimate:* Only estimate reported for this specific comment quality.
+*Why E26_est1 is the main estimate:* Sole estimate for this specific quality sub-dimension.
 
-### E29 — In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (AI evaluator), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E29_1 | main | text | Comparison of raw means | 119 | 2.4 | 0.48 | 122 | 2.83 | 0.65 |  |  |  | mean_difference |  |  |  |  |  |  |  | p. 10 ✓ “Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).” |  |
-| est_E29_2 | supporting | text | Regression model |  |  |  |  |  |  |  |  |  | regression_coefficient |  |  |  |  | 2.53 × 10−7*** |  |  | p. 10 ✓ “As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***) whereas participant education had no signiﬁcant effect.” |  |
-
-*Why est_E29_1 is the main estimate:* The primary comparison of raw means for the AI evaluator.
-
-### E30 — In Mock public comment drafting, Treatment group versus Control group on Overall comment quality (AI evaluator), for interaction between commenter education and treatment
+### E27 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Acknowledgment of trade-offs (Human evaluated).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E30_1 | main | text | Interaction model |  |  |  |  |  |  |  | −0.304 | -0.304 | interaction |  |  |  |  | 0.018* |  |  | p. 10 ✓ “Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coef ﬁcient of −0.304 ( p = 0.018*), suggesting that the positive effect of ChatGPT access on comment quality is signi ﬁcantly larger for Figure 2. Impact of AI on evaluator ratings. Note” |  |
+| E27_est1 | main | text | Regression coefficient for the effect on Acknowledgment of trade-offs quality. |  |  |  |  |  |  |  | 1.44 | 1.44 | regression_coefficient | units |  |  | 0.001 | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
 
-*Why est_E30_1 is the main estimate:* Only estimate reported for this interaction.
+*Why E27_est1 is the main estimate:* Sole estimate for this specific quality sub-dimension.
+
+### E28 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Comment quality: Conclusion (Human evaluated).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E28_est1 | main | text | Regression coefficient for the effect on Conclusion quality. |  |  |  |  |  |  |  | 1.34 | 1.34 | regression_coefficient | units |  |  | 0.001 | < 0.001 |  |  | p. 9 ✓ “On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.” |  |
+
+*Why E28_est1 is the main estimate:* Sole estimate for this specific quality sub-dimension.
+
+### E29 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (AI evaluated).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E29_est1 | main | text | Descriptive comparison of means and test for significant predictor. | 119 | 2.4 | 0.48 | 122 | 2.83 | 0.65 |  |  |  |  |  |  |  | 2.53e-07 | 2.53 × 10−7*** |  |  | p. 10 ✓ “Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)” |  |
+
+*Why E29_est1 is the main estimate:* Sole descriptive estimate for AI evaluated overall quality.
+
+### E30 — In Mock public comment drafting, Treatment (ChatGPT) versus Control (without AI) on Overall quality of comments (AI evaluated), for low education vs high education.
+
+*No estimate mapped.*
 
 ### Estimands without a number
 
-- E4: The text mentions there was no statistically significant interaction but does not print the number.
-- E23: The text states the effect does not vary based on educational attainment but prints no number for the interaction.
+- E4: The text describes an interaction between education and ChatGPT access but prints no specific numbers.
+- E23: The text states the interaction effect was tested and found not to vary by education, but reports no number.
+- E30: The text on page 10 prints the interaction coefficient (-0.304) and p-value, but it was missed in the transcribed Pass B exhibits.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 2 ✓) |
-| research_design | "online_rct" (p. 4 ✓) |
+| research_design | "online_rct" (p. 2 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
 | unit_of_analysis | "individual" (p. 4 ✓) |
@@ -428,11 +424,13 @@ Numbers found on the page: 4/4.
 | period_end_month | null |
 | sample_size | 386 (p. 4 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" |
 | focus_topic | "inequality" (p. 2 ✓) |
 | focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "Study 2 evaluates comments generated from Study 1 using both human evaluators ('policy elites') and an AI grader." |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The paper includes a second study where the comments were evaluated by humans acting as proxies for policymakers, which supports the outcome measures of the task." |
 
 ### Task T1
 
@@ -440,30 +438,31 @@ Numbers found on the page: 4/4.
 |---|---|
 | task_id | "T1" |
 | task_name | "Mock public comment drafting" |
-| task_label | "persuasion_negotiation" (p. 5 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✓) |
+| task_label | "writing_editing" (p. 2 ✓) |
+| soc_major_group | "not_applicable" (p. 2 ✓) |
 | task_structure | "open_ended" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 4 ✓) |
-| task_notes | "Study 2 then had a separate sample of 43 'policy elite' evaluators (students/staff from a top 20 NE university) grade a subset of these comments. A sample of comments was also graded by ChatGPT." |
+| task_notes | null |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control group" |
+| arm_label | "Control (without AI)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "Participants recruited online via Prolific" (p. 4 ✓) |
+| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
+| sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 193 (p. 4 ✓) |
-| arm_description | "Completed the reading and writing process without the aid of LLMs" (p. 4 ✓) |
+| arm_description | "Completed the reading and writing task without access to generative AI tools." (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -472,108 +471,106 @@ Numbers found on the page: 4/4.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment group" |
+| arm_label | "Treatment (ChatGPT)" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
-| sample_population | "Participants recruited online via Prolific" (p. 4 ✓) |
+| sample_population | "participants recruited online, using Prolific" (p. 4 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 4 ✓) |
-| sample_expertise | "novice" (p. 5 ✓) |
+| sample_expertise | "novice" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["online, unspecified"] (p. 4 ✓) |
 | n_arm | 193 (p. 4 ✓) |
-| arm_description | "Instructed to use ChatGPT to support the reading and writing process" (p. 4 ✓) |
+| arm_description | "Provided access to ChatGPT to support reading the policy and writing the comment." (p. 4 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT 3.5" (p. 4 ✓) |
+| ai_model | "ChatGPT 3.5" (p. 8 ✓) |
 | ai_role | "open_ended_assistance" (p. 5 ✓) |
+| ai_use_required | "required" (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 60 result row(s) (28 reference-arm rows, 56 marked main). Quotes found: 130/130.
+1 task(s), 2 arm(s), 57 result row(s) (27 reference-arm rows, 52 marked main). Quotes found: 126/126.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Self-reported comprehension of the policy document | full sample |  | reference | ✓ | 193 | 2.46 | 1.02 |  |  |  | text |
-| T1 | T1 | C | Self-reported comprehension of the policy document | full sample |  | main | ✓ | 193 | 2.61 | 1.01 |  |  | 0.092 | text |
-| T1 | T1 | C | Self-reported comprehension of the policy document | full sample |  | supporting |  |  |  |  | 0.155 |  | 0.135 | text |
-| T1 | C |  | Self-reported comprehension of the policy document | High-educated |  | reference | ✓ | 93 | 2.51 | 0.97 |  |  |  | text |
-| T1 | T1 | C | Self-reported comprehension of the policy document | High-educated |  | main | ✓ | 92 | 2.79 | 0.97 |  |  |  | text |
-| T1 | C |  | Self-reported comprehension of the policy document | Low-educated |  | reference | ✓ | 100 | 2.41 | 1.06 |  |  |  | text |
-| T1 | T1 | C | Self-reported comprehension of the policy document | Low-educated |  | main | ✓ | 101 | 2.45 | 1.03 |  |  |  | text |
-| T1 | C |  | Self-reported ease of writing a comment | full sample |  | reference | ✓ | 193 | 2.6 | 1.16 |  |  |  | text |
-| T1 | T1 | C | Self-reported ease of writing a comment | full sample |  | main | ✓ | 193 | 3.13 | 1.3 |  |  | 4.77 × 10−5*** | text |
-| T1 | T1 | C | Self-reported ease of writing a comment | full sample |  | supporting |  |  |  |  | 0.53 |  | 2.79× 10−5*** | text |
+| T1 | C |  | Self-reported understanding of the policy document | full sample |  | reference |  | 193 | 2.46 | 1.02 |  |  |  | text |
+| T1 | T1 | C | Self-reported understanding of the policy document | full sample |  | supporting |  | 193 | 2.61 | 1.01 |  |  | 0.092 | text |
+| T1 | T1 | C | Self-reported understanding of the policy document | full sample |  | main | ✓ |  |  |  | 0.155 |  | 0.135 | text |
+| T1 | C |  | Self-reported understanding of the policy document | low education |  | reference | ✓ | 100 | 2.41 | 1.06 |  |  |  | text |
+| T1 | T1 | C | Self-reported understanding of the policy document | low education |  | main | ✓ | 101 | 2.45 | 1.03 |  |  |  | text |
+| T1 | C |  | Self-reported understanding of the policy document | high education |  | reference | ✓ | 93 | 2.51 | 0.97 |  |  |  | text |
+| T1 | T1 | C | Self-reported understanding of the policy document | high education |  | main | ✓ | 92 | 2.79 | 0.97 |  |  |  | text |
+| T1 | C |  | Self-reported ease of writing a comment | full sample |  | reference |  | 193 | 2.6 | 1.16 |  |  |  | text |
+| T1 | T1 | C | Self-reported ease of writing a comment | full sample |  | supporting |  | 193 | 3.13 | 1.3 |  |  | 4.77 × 10−5*** | text |
+| T1 | T1 | C | Self-reported ease of writing a comment | full sample |  | main | ✓ |  |  |  | 0.53 |  | 2.79× 10−5*** | text |
 | T1 | T1 | C | Self-reported ease of writing a comment | full sample |  | robustness |  |  |  |  | 0.53 |  | 2.3 × 10−5*** | text |
-| T1 | C |  | Self-reported ease of writing a comment | High-educated |  | reference | ✓ | 93 | 2.62 | 1.11 |  |  |  | text |
-| T1 | T1 | C | Self-reported ease of writing a comment | High-educated |  | main | ✓ | 92 | 3.25 | 1.27 |  |  |  | text |
-| T1 | C |  | Self-reported ease of writing a comment | Low-educated |  | reference | ✓ | 100 | 2.58 | 1.21 |  |  |  | text |
-| T1 | T1 | C | Self-reported ease of writing a comment | Low-educated |  | main | ✓ | 101 | 3.02 | 1.33 |  |  |  | text |
-| T1 | C |  | Inability to accurately summarize the proposed policy | full sample |  | reference | ✓ |  | 31.6 |  |  |  |  | text |
-| T1 | T1 | C | Inability to accurately summarize the proposed policy | full sample |  | main | ✓ |  | 21.2 |  |  |  |  | text |
-| T1 | C |  | Comprehension challenges: Too many/unclear acronyms/abbreviations | full sample |  | reference | ✓ |  | 14.5 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Too many/unclear acronyms/ abbreviations |
-| T1 | T1 | C | Comprehension challenges: Too many/unclear acronyms/abbreviations | full sample |  | main | ✓ |  | 10.8 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Too many/unclear acronyms/ abbreviations |
-| T1 | C |  | Comprehension challenges: Length of policy | full sample |  | reference | ✓ |  | 27.4 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Length of policy |
-| T1 | T1 | C | Comprehension challenges: Length of policy | full sample |  | main | ✓ |  | 27.9 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Length of policy |
-| T1 | C |  | Comprehension challenges: Unfamiliarity of topic | full sample |  | reference | ✓ |  | 9.8 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Unfamiliarity of topic |
-| T1 | T1 | C | Comprehension challenges: Unfamiliarity of topic | full sample |  | main | ✓ |  | 6.7 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Unfamiliarity of topic |
-| T1 | C |  | Comprehension challenges: Jargon/legalese/verbiage | full sample |  | reference | ✓ |  | 33.6 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Jargon/legalese/verbiage |
-| T1 | T1 | C | Comprehension challenges: Jargon/legalese/verbiage | full sample |  | main | ✓ |  | 29.5 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Jargon/legalese/verbiage |
-| T1 | C |  | Comprehension challenges: Formatting | full sample |  | reference | ✓ |  | 9.8 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Formatting |
-| T1 | T1 | C | Comprehension challenges: Formatting | full sample |  | main | ✓ |  | 7.7 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row Formatting |
-| T1 | C |  | Comprehension challenges: No challenge | full sample |  | reference | ✓ |  | 15.02 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row No challenge |
-| T1 | T1 | C | Comprehension challenges: No challenge | full sample |  | main | ✓ |  | 18.6 |  |  |  |  | Table 1, col Treatment group Frequency (% of comments), row No challenge |
-| T1 | C |  | Writing challenges: Not understanding original policy/ uninformed | full sample |  | reference | ✓ |  | 30.5 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Not understanding original policy/ uninformed |
-| T1 | T1 | C | Writing challenges: Not understanding original policy/ uninformed | full sample |  | main | ✓ |  | 17.6 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Not understanding original policy/ uninformed |
-| T1 | C |  | Writing challenges: Trouble deciding opinion | full sample |  | reference | ✓ |  | 10.3 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Trouble deciding opinion |
-| T1 | T1 | C | Writing challenges: Trouble deciding opinion | full sample |  | main | ✓ |  | 6.7 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Trouble deciding opinion |
-| T1 | C |  | Writing challenges: Trouble formulating opinion | full sample |  | reference | ✓ |  | 22.7 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Trouble formulating opinion |
-| T1 | T1 | C | Writing challenges: Trouble formulating opinion | full sample |  | main | ✓ |  | 16.5 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Trouble formulating opinion |
-| T1 | C |  | Writing challenges: Finding evidence | full sample |  | reference | ✓ |  | 3.6 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Finding evidence |
-| T1 | T1 | C | Writing challenges: Finding evidence | full sample |  | main | ✓ |  | 1.5 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row Finding evidence |
-| T1 | C |  | Writing challenges: No challenges | full sample |  | reference | ✓ |  | 27.4 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row No challenges |
-| T1 | T1 | C | Writing challenges: No challenges | full sample |  | main | ✓ |  | 43 |  |  |  |  | Table 2, col Treatment group Frequency (% of comments), row No challenges |
-| T1 | C |  | Overall comment quality (Human evaluators) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Overall comment quality (Human evaluators) | full sample |  | main | ✓ |  |  |  | 1.37 |  |  | text |
-| T1 | C |  | Overall comment quality (Human evaluators) | more than a high school education |  | reference | ✓ | 53 | 2.0 | 1.17 |  |  |  | text |
-| T1 | T1 | C | Overall comment quality (Human evaluators) | more than a high school education |  | main | ✓ | 53 | 2.88 | 1.08 |  |  |  | text |
-| T1 | C |  | Overall comment quality (Human evaluators) | less than a high school education |  | reference | ✓ | 66 | 1.9 | 1.09 |  |  |  | text |
-| T1 | T1 | C | Overall comment quality (Human evaluators) | less than a high school education |  | main | ✓ | 69 | 2.69 | 1.12 |  |  |  | text |
-| T1 | C |  | Comment introduction score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Comment introduction score | full sample |  | main | ✓ |  |  |  | 1.12 |  | < 0.001 | text |
-| T1 | C |  | Comment argumentation score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Comment argumentation score | full sample |  | main | ✓ |  |  |  | 1.25 |  | < 0.001 | text |
-| T1 | C |  | Comment use of evidence score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Comment use of evidence score | full sample |  | main | ✓ |  |  |  | 1.21 |  | < 0.001 | text |
-| T1 | C |  | Comment assessment of trade-offs score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Comment assessment of trade-offs score | full sample |  | main | ✓ |  |  |  | 1.44 |  | < 0.001 | text |
-| T1 | C |  | Comment conclusions score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Comment conclusions score | full sample |  | main | ✓ |  |  |  | 1.34 |  | < 0.001 | text |
-| T1 | C |  | Overall comment quality (AI evaluator) | full sample |  | reference | ✓ | 119 | 2.4 | 0.48 |  |  |  | text |
-| T1 | T1 | C | Overall comment quality (AI evaluator) | full sample |  | main | ✓ | 122 | 2.83 | 0.65 |  |  |  | text |
-| T1 | T1 | C | Overall comment quality (AI evaluator) | full sample |  | supporting |  |  |  |  |  |  | 2.53 × 10−7*** | text |
-| T1 | C |  | Overall comment quality (AI evaluator) | interaction between commenter education and treatment |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Overall comment quality (AI evaluator) | interaction between commenter education and treatment |  | main | ✓ |  |  |  | −0.304 |  | 0.018* | text |
+| T1 | C |  | Self-reported ease of writing a comment | low education |  | reference | ✓ | 100 | 2.58 | 1.21 |  |  |  | text |
+| T1 | T1 | C | Self-reported ease of writing a comment | low education |  | main | ✓ | 101 | 3.02 | 1.33 |  |  |  | text |
+| T1 | C |  | Self-reported ease of writing a comment | high education |  | reference | ✓ | 93 | 2.62 | 1.11 |  |  |  | text |
+| T1 | T1 | C | Self-reported ease of writing a comment | high education |  | main | ✓ | 92 | 3.25 | 1.27 |  |  |  | text |
+| T1 | C |  | Inaccurate or vague policy summary | full sample |  | reference | ✓ |  | 31.6 |  |  |  |  | text |
+| T1 | T1 | C | Inaccurate or vague policy summary | full sample |  | main | ✓ |  | 21.2 |  |  |  |  | text |
+| T1 | C |  | Reported comprehension challenge: Too many/unclear acronyms/abbreviations | full sample |  | reference | ✓ |  | 14.5 |  |  |  |  | Table 1, row Too many/unclear acronyms/ abbreviations |
+| T1 | T1 | C | Reported comprehension challenge: Too many/unclear acronyms/abbreviations | full sample |  | main | ✓ |  | 10.8 |  |  |  |  | Table 1, row Too many/unclear acronyms/ abbreviations |
+| T1 | C |  | Reported comprehension challenge: Length of policy | full sample |  | reference | ✓ |  | 27.4 |  |  |  |  | Table 1, row Length of policy |
+| T1 | T1 | C | Reported comprehension challenge: Length of policy | full sample |  | main | ✓ |  | 27.9 |  |  |  |  | Table 1, row Length of policy |
+| T1 | C |  | Reported comprehension challenge: Unfamiliarity of topic | full sample |  | reference | ✓ |  | 9.8 |  |  |  |  | Table 1, row Unfamiliarity of topic |
+| T1 | T1 | C | Reported comprehension challenge: Unfamiliarity of topic | full sample |  | main | ✓ |  | 6.7 |  |  |  |  | Table 1, row Unfamiliarity of topic |
+| T1 | C |  | Reported comprehension challenge: Jargon/legalese/verbiage | full sample |  | reference | ✓ |  | 33.6 |  |  |  |  | Table 1, row Jargon/legalese/verbiage |
+| T1 | T1 | C | Reported comprehension challenge: Jargon/legalese/verbiage | full sample |  | main | ✓ |  | 29.5 |  |  |  |  | Table 1, row Jargon/legalese/verbiage |
+| T1 | C |  | Reported comprehension challenge: Formatting | full sample |  | reference | ✓ |  | 9.8 |  |  |  |  | Table 1, row Formatting |
+| T1 | T1 | C | Reported comprehension challenge: Formatting | full sample |  | main | ✓ |  | 7.7 |  |  |  |  | Table 1, row Formatting |
+| T1 | C |  | Reported comprehension challenge: No challenge | full sample |  | reference | ✓ |  | 15.02 |  |  |  |  | Table 1, row No challenge |
+| T1 | T1 | C | Reported comprehension challenge: No challenge | full sample |  | main | ✓ |  | 18.6 |  |  |  |  | Table 1, row No challenge |
+| T1 | C |  | Reported writing challenge: Not understanding original policy/uninformed | full sample |  | reference | ✓ |  | 30.5 |  |  |  |  | Table 2, row Not understanding original policy/ uninformed |
+| T1 | T1 | C | Reported writing challenge: Not understanding original policy/uninformed | full sample |  | main | ✓ |  | 17.6 |  |  |  |  | Table 2, row Not understanding original policy/ uninformed |
+| T1 | C |  | Reported writing challenge: Trouble deciding opinion | full sample |  | reference | ✓ |  | 10.3 |  |  |  |  | Table 2, row Trouble deciding opinion |
+| T1 | T1 | C | Reported writing challenge: Trouble deciding opinion | full sample |  | main | ✓ |  | 6.7 |  |  |  |  | Table 2, row Trouble deciding opinion |
+| T1 | C |  | Reported writing challenge: Trouble formulating opinion | full sample |  | reference | ✓ |  | 22.7 |  |  |  |  | Table 2, row Trouble formulating opinion |
+| T1 | T1 | C | Reported writing challenge: Trouble formulating opinion | full sample |  | main | ✓ |  | 16.5 |  |  |  |  | Table 2, row Trouble formulating opinion |
+| T1 | C |  | Reported writing challenge: Finding evidence | full sample |  | reference | ✓ |  | 3.6 |  |  |  |  | Table 2, row Finding evidence |
+| T1 | T1 | C | Reported writing challenge: Finding evidence | full sample |  | main | ✓ |  | 1.5 |  |  |  |  | Table 2, row Finding evidence |
+| T1 | C |  | Reported writing challenge: No challenges | full sample |  | reference | ✓ |  | 27.4 |  |  |  |  | Table 2, row No challenges |
+| T1 | T1 | C | Reported writing challenge: No challenges | full sample |  | main | ✓ |  | 43 |  |  |  |  | Table 2, row No challenges |
+| T1 | C |  | Overall quality of comments (Human evaluated) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Overall quality of comments (Human evaluated) | full sample |  | main | ✓ |  |  |  | 1.37 |  |  | text |
+| T1 | C |  | Overall quality of comments (Human evaluated) | low education |  | reference | ✓ | 66 | 1.9 | 1.09 |  |  |  | text |
+| T1 | T1 | C | Overall quality of comments (Human evaluated) | low education |  | main | ✓ | 69 | 2.69 | 1.12 |  |  |  | text |
+| T1 | C |  | Overall quality of comments (Human evaluated) | high education |  | reference | ✓ | 53 | 2.0 | 1.17 |  |  |  | text |
+| T1 | T1 | C | Overall quality of comments (Human evaluated) | high education |  | main | ✓ | 53 | 2.88 | 1.08 |  |  |  | text |
+| T1 | C |  | Comment quality: Introduction (Human evaluated) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Comment quality: Introduction (Human evaluated) | full sample |  | main | ✓ |  |  |  | 1.12 |  | < 0.001 | text |
+| T1 | C |  | Comment quality: Argumentation (Human evaluated) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Comment quality: Argumentation (Human evaluated) | full sample |  | main | ✓ |  |  |  | 1.25 |  | < 0.001 | text |
+| T1 | C |  | Comment quality: Reasoning based on evidence (Human evaluated) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Comment quality: Reasoning based on evidence (Human evaluated) | full sample |  | main | ✓ |  |  |  | 1.21 |  | < 0.001 | text |
+| T1 | C |  | Comment quality: Acknowledgment of trade-offs (Human evaluated) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Comment quality: Acknowledgment of trade-offs (Human evaluated) | full sample |  | main | ✓ |  |  |  | 1.44 |  | < 0.001 | text |
+| T1 | C |  | Comment quality: Conclusion (Human evaluated) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Comment quality: Conclusion (Human evaluated) | full sample |  | main | ✓ |  |  |  | 1.34 |  | < 0.001 | text |
+| T1 | C |  | Overall quality of comments (AI evaluated) | full sample |  | reference | ✓ | 119 | 2.4 | 0.48 |  |  |  | text |
+| T1 | T1 | C | Overall quality of comments (AI evaluated) | full sample |  | main | ✓ | 122 | 2.83 | 0.65 |  |  | 2.53 × 10−7*** | text |
 
-### Checks: 0 failing, 4 warnings
+### Checks: 0 failing, 10 warnings
 
-- **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.092 is on the cited page but not in the quote
 - **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “Control group Frequency (% of comments)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Treatment group Frequency (% of comments)” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “Control group Frequency (% of comments)” of Table 2 is never cited although the panel is in use
-- **warn** `estimates[est_E5_3]` duplicate_estimate: same numbers as est_E5_2 under estimand E5
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Treatment group Frequency (% of comments)” of Table 2 is never cited although the panel is in use
+- **info** `estimates[E20_est1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E24_est1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E25_est1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E26_est1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E27_est1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E28_est1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 21 of 21
 - estimands: 30 in both runs, 0 only here, 0 only in r2
-- estimates: 27 stable, 2 with a differing field, 3 without a counterpart in r2, 5 extra in r2
+- estimates: 30 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
 - design cells equal: study 14/14, tasks 4/4, arms 16/16
-- design cells over 0 runs and the primary: 33 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
-
-Disagreements:
-
-- `tasks[0].results[16]`: estimate est_E8_1: run r2 gives n_ref=61, n_treat=41
-- `tasks[0].results[38]`: estimate est_E19_1: run r2 gives mean_treat=43.0
-- `tasks[0].task_label`: 'persuasion_negotiation' by 2 of 3 readings; also writing (1)
+- design cells over 0 runs and the primary: 34 agree, 0 settled by a majority (uncertainty marker), 0 unsettled (for a coder)

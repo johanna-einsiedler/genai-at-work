@@ -3,37 +3,12 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "other",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "est_E7",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "O7",
-   "measure": "虚拟阶段调试方案尝试次数",
-   "horizon": null
-  },
-  {
    "kind": "productivity_quality",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 7,
-   "headline": "est_E1",
+   "candidates": 1,
+   "headline": "est_E1_1",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -43,22 +18,22 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, one numeric → prefer it → derived",
+    "branch": "one claim, not numeric → intro/conclusion give one number",
     "named": 1,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O1",
-   "measure": "系统部署成功率",
+   "outcome": "O1_1",
+   "measure": "前沿技术认知准确率",
    "horizon": null
   },
   {
-   "kind": "secondary_outcome",
-   "task": "T1",
+   "kind": "adoption_usage",
+   "task": "T2",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E9",
+   "headline": "est_E2_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -73,17 +48,42 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O9",
-   "measure": "课程满意度",
+   "outcome": "O2_1",
+   "measure": "虚拟阶段调试方案尝试次数",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T2",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 5,
+   "headline": "est_E2_5",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, numeric → derived by formula",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O2_5",
+   "measure": "系统部署成功率",
    "horizon": null
   },
   {
    "kind": "productivity_time",
    "task": "T2",
-   "arm": "T2",
-   "vs_arm": "C2",
+   "arm": "T1",
+   "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E10",
+   "headline": "est_E2_4",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -98,42 +98,67 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O10",
-   "measure": "教师备课周均耗时",
-   "horizon": null
-  },
-  {
-   "kind": "other",
-   "task": "T3",
-   "arm": "T3",
-   "vs_arm": "C3",
-   "candidates": 1,
-   "headline": "est_E11",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "O11",
-   "measure": "设备运维成本",
+   "outcome": "O2_4",
+   "measure": "正常操作次数",
    "horizon": null
   },
   {
    "kind": "productivity_quality",
    "task": "T3",
-   "arm": "T3",
-   "vs_arm": "C3",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 4,
+   "headline": "est_E3_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 3,
+    "in_record": 3,
+    "in_tier": 3
+   },
+   "outcome": "O3_1",
+   "measure": "期末考试平均成绩",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T4",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 4,
+   "headline": "est_E4_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 4,
+    "in_record": 4,
+    "in_tier": 4
+   },
+   "outcome": "O4_1",
+   "measure": "系统架构设计得分",
+   "horizon": null
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T5",
+   "arm": "T1",
+   "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E12",
+   "headline": "est_E5_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -148,19 +173,158 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O12",
-   "measure": "系统设计能力达标率",
+   "outcome": "O5_1",
+   "measure": "课程满意度",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T6",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 2,
+   "headline": "est_E6_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O6_1",
+   "measure": "后续专业课程平均 GPA",
+   "horizon": "2年纵向追踪"
+  },
+  {
+   "kind": "wages_earnings",
+   "task": "T6",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "est_E6_3",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O6_3",
+   "measure": "起薪差异",
+   "horizon": "2年纵向追踪"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T7",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 2,
+   "headline": "est_E7_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O7_1",
+   "measure": "教师备课周均耗时",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T8",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "est_E8_1",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, numeric → printed",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O8_1",
+   "measure": "指导效率",
+   "horizon": null
+  },
+  {
+   "kind": "other",
+   "task": "T11",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "est_E11_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O11_1",
+   "measure": "设备运维成本",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_E7",
-  "est_E1",
-  "est_E9",
-  "est_E10",
-  "est_E11",
-  "est_E12"
+  "est_E1_1",
+  "est_E2_1",
+  "est_E2_5",
+  "est_E2_4",
+  "est_E3_1",
+  "est_E4_1",
+  "est_E5_1",
+  "est_E6_1",
+  "est_E6_3",
+  "est_E7_1",
+  "est_E8_1",
+  "est_E11_1"
  ],
  "excluded": [],
- "ai_alone_units": []
+ "ai_alone_units": [
+  {
+   "kind": "productivity_time",
+   "task": "T10",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1
+  }
+ ]
 }

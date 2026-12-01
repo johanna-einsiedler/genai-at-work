@@ -2,15 +2,15 @@
  "record_id": "9c6cbe69fcb0",
  "title": "Ambient AI Scribes in Clinical Practice: A Randomized Trial",
  "status": "done",
- "at": "2026-11-17 12:57",
+ "at": "2026-11-30 23:29",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 14081,
-  "output_tokens": 1566,
-  "thinking_tokens": 9338
+  "input_tokens": 11155,
+  "output_tokens": 1512,
+  "thinking_tokens": 11831
  },
- "cost": 0.15901,
+ "cost": 0.182426,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -131,33 +131,30 @@
    "intro": [],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [
-    "est_71",
-    "est_72"
-   ],
-   "coverage": "exact",
-   "why": "The 33.5% usage for 24,696 visits for DAX and 29.5% usage for 23,653 visits for Nabla are printed in est_71 and est_72.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks usage statistics, such as the percentage of visits or total number of visits where the AI scribes were used.",
    "number_checks": [
     {
      "number": "33.5%",
      "value": 33.5,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_71",
-     "field": "mean_treat"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "29.5%",
      "value": 29.5,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_72",
-     "field": "mean_treat"
+     "found": null,
+     "in": null,
+     "field": null
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "2/2",
+   "numbers_found": "0/2",
    "flag": null
   },
   {
@@ -180,18 +177,18 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_1",
-    "est_2"
+    "est_1_main",
+    "est_2_main"
    ],
    "coverage": "partial",
-   "why": "The record captures the decreases in time-in-note and matches the p-values (0.02 and 0.66), but prints the effects and confidence intervals as rounded proportional changes (e.g., -0.10, -0.02) rather than the exact percentages stated (-9.5%, -1.7%).",
+   "why": "The record reports the effects on time-in-note as decimal differences (-0.10 and -0.02) rather than the percentage changes stated in the claim, though the p-values (0.02 and 0.66) match exactly.",
    "number_checks": [
     {
      "number": "9.5%",
      "value": 9.5,
      "from": "abstract",
      "found": "exact",
-     "in": "est_2",
+     "in": "est_2_main",
      "field": "text_quote"
     },
     {
@@ -199,7 +196,7 @@
      "value": 17.2,
      "from": "abstract",
      "found": "exact",
-     "in": "est_2",
+     "in": "est_2_main",
      "field": "text_quote"
     },
     {
@@ -207,7 +204,7 @@
      "value": 1.8,
      "from": "abstract",
      "found": "exact",
-     "in": "est_2",
+     "in": "est_2_main",
      "field": "text_quote"
     },
     {
@@ -215,7 +212,7 @@
      "value": 0.02,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1",
+     "in": "est_1_main",
      "field": "effect_reported"
     },
     {
@@ -223,7 +220,7 @@
      "value": 1.7,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1",
+     "in": "est_1_main",
      "field": "text_quote"
     },
     {
@@ -231,7 +228,7 @@
      "value": 9.4,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1",
+     "in": "est_1_main",
      "field": "text_quote"
     },
     {
@@ -239,7 +236,7 @@
      "value": 5.9,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1",
+     "in": "est_1_main",
      "field": "text_quote"
     },
     {
@@ -247,7 +244,7 @@
      "value": 0.66,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1",
+     "in": "est_1_main",
      "field": "p_value"
     }
    ],
@@ -286,22 +283,22 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_13",
-    "est_14",
-    "est_15",
-    "est_16",
-    "est_17",
-    "est_18"
+    "est_13_main",
+    "est_14_main",
+    "est_15_main",
+    "est_16_main",
+    "est_17_main",
+    "est_18_main"
    ],
    "coverage": "partial",
-   "why": "The record perfectly matches the numbers for the Mini-Z composites, but reports the PTL estimates with two decimal places (e.g., -39.89) rather than the rounded versions stated (-39.9), and shows the DAX PFI-WE effect as -0.32 whereas the abstract states it as a positive 0.32 reduction.",
+   "why": "The PTL scores stated in the claim (-39.9 and -31.7) are rounded versions of the estimates in the record (-39.89 and -31.69), and the DAX PFI-WE score (0.32) lacks the negative sign printed in the record (-0.32).",
    "number_checks": [
     {
      "number": "2.83",
      "value": 2.83,
      "from": "abstract",
      "found": "exact",
-     "in": "est_13",
+     "in": "est_13_main",
      "field": "effect_reported"
     },
     {
@@ -309,7 +306,7 @@
      "value": 1.28,
      "from": "abstract",
      "found": "exact",
-     "in": "est_13",
+     "in": "est_13_main",
      "field": "ci_low"
     },
     {
@@ -317,7 +314,7 @@
      "value": 4.37,
      "from": "abstract",
      "found": "exact",
-     "in": "est_13",
+     "in": "est_13_main",
      "field": "ci_high"
     },
     {
@@ -325,7 +322,7 @@
      "value": 2.69,
      "from": "abstract",
      "found": "exact",
-     "in": "est_13",
+     "in": "est_13_main",
      "field": "quote"
     },
     {
@@ -333,7 +330,7 @@
      "value": 1.14,
      "from": "abstract",
      "found": "exact",
-     "in": "est_13",
+     "in": "est_13_main",
      "field": "quote"
     },
     {
@@ -341,7 +338,7 @@
      "value": 4.23,
      "from": "abstract",
      "found": "exact",
-     "in": "est_13",
+     "in": "est_13_main",
      "field": "quote"
     },
     {
@@ -349,7 +346,7 @@
      "value": 39.9,
      "from": "abstract",
      "found": "rounded",
-     "in": "est_17",
+     "in": "est_17_main",
      "field": "effect_reported"
     },
     {
@@ -357,7 +354,7 @@
      "value": 71.9,
      "from": "abstract",
      "found": "rounded",
-     "in": "est_17",
+     "in": "est_17_main",
      "field": "ci_low"
     },
     {
@@ -365,7 +362,7 @@
      "value": 7.9,
      "from": "abstract",
      "found": "exact",
-     "in": "est_17",
+     "in": "est_17_main",
      "field": "ci_high"
     },
     {
@@ -373,7 +370,7 @@
      "value": 31.7,
      "from": "abstract",
      "found": "rounded",
-     "in": "est_17",
+     "in": "est_17_main",
      "field": "quote"
     },
     {
@@ -381,7 +378,7 @@
      "value": 63.8,
      "from": "abstract",
      "found": "rounded",
-     "in": "est_17",
+     "in": "est_17_main",
      "field": "quote"
     },
     {
@@ -389,7 +386,7 @@
      "value": 0.4,
      "from": "abstract",
      "found": "rounded",
-     "in": "est_17",
+     "in": "est_17_main",
      "field": "quote"
     },
     {
@@ -397,7 +394,7 @@
      "value": 0.32,
      "from": "abstract",
      "found": "exact",
-     "in": "est_15",
+     "in": "est_15_main",
      "field": "effect_reported"
     },
     {
@@ -405,7 +402,7 @@
      "value": 0.55,
      "from": "abstract",
      "found": "exact",
-     "in": "est_15",
+     "in": "est_15_main",
      "field": "ci_low"
     },
     {
@@ -413,7 +410,7 @@
      "value": 0.08,
      "from": "abstract",
      "found": "exact",
-     "in": "est_15",
+     "in": "est_15_main",
      "field": "ci_high"
     },
     {
@@ -421,7 +418,7 @@
      "value": 0.23,
      "from": "abstract",
      "found": "exact",
-     "in": "est_15",
+     "in": "est_15_main",
      "field": "quote"
     },
     {
@@ -429,7 +426,7 @@
      "value": 0.46,
      "from": "abstract",
      "found": "exact",
-     "in": "est_15",
+     "in": "est_15_main",
      "field": "quote"
     },
     {
@@ -437,7 +434,7 @@
      "value": 0.01,
      "from": "abstract",
      "found": "exact",
-     "in": "est_15",
+     "in": "est_15_main",
      "field": "quote"
     }
    ],
@@ -466,65 +463,64 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_25",
-    "est_26"
+    "est_27_main"
    ],
    "coverage": "partial",
-   "why": "The record exactly matches the clinically significant inaccuracy Likert scores for DAX and Nabla, but it lacks any outcome or estimate for adverse events.",
+   "why": "The mean inaccuracy scores for DAX and Nabla are printed in est_27_main, but the record lacks their confidence intervals and the count of adverse events.",
    "number_checks": [
     {
      "number": "one",
      "value": 1.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_25",
-     "field": "quote"
+     "in": "est_27_main",
+     "field": "sd_ref"
     },
     {
      "number": "2.7",
      "value": 2.7,
      "from": "abstract",
      "found": "exact",
-     "in": "est_25",
+     "in": "est_27_main",
      "field": "mean_treat"
     },
     {
      "number": "2.4",
      "value": 2.4,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_25",
-     "field": "ci_low"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "3.0",
      "value": 3.0,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_25",
-     "field": "ci_high"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "2.8",
      "value": 2.8,
      "from": "abstract",
      "found": "exact",
-     "in": "est_25",
-     "field": "quote"
+     "in": "est_27_main",
+     "field": "mean_ref"
     },
     {
      "number": "2.6",
      "value": 2.6,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_25",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "6/6",
-   "flag": "every stated number printed, but not called exact"
+   "numbers_found": "3/6",
+   "flag": null
   },
   {
    "id": "A10",
@@ -537,7 +533,7 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_2"
+    "est_2_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -658,105 +654,76 @@
   }
  ],
  "estimates_claimed": {
-  "est_71": [
-   "A6"
-  ],
-  "est_72": [
-   "A6"
-  ],
-  "est_1": [
+  "est_1_main": [
    "A7"
   ],
-  "est_2": [
+  "est_2_main": [
    "A7",
    "A10"
   ],
-  "est_13": [
+  "est_13_main": [
    "A8"
   ],
-  "est_14": [
+  "est_14_main": [
    "A8"
   ],
-  "est_15": [
+  "est_15_main": [
    "A8"
   ],
-  "est_16": [
+  "est_16_main": [
    "A8"
   ],
-  "est_17": [
+  "est_17_main": [
    "A8"
   ],
-  "est_18": [
+  "est_18_main": [
    "A8"
   ],
-  "est_25": [
-   "A9"
-  ],
-  "est_26": [
+  "est_27_main": [
    "A9"
   ]
  },
  "main_unclaimed": [
-  "est_3",
-  "est_4",
-  "est_5",
-  "est_6",
-  "est_7",
-  "est_8",
-  "est_9",
-  "est_10",
-  "est_11",
-  "est_12",
-  "est_19",
-  "est_20",
-  "est_21",
-  "est_22",
-  "est_23",
-  "est_24",
-  "est_27",
-  "est_28",
-  "est_29",
-  "est_30",
-  "est_31",
-  "est_32",
-  "est_33",
-  "est_34",
-  "est_35",
-  "est_36",
-  "est_37",
-  "est_38",
-  "est_39",
-  "est_40",
-  "est_41",
-  "est_42",
-  "est_43",
-  "est_44",
-  "est_45",
-  "est_46",
-  "est_47",
-  "est_48",
-  "est_49",
-  "est_50",
-  "est_51",
-  "est_52",
-  "est_53",
-  "est_54",
-  "est_55",
-  "est_56",
-  "est_57",
-  "est_58",
-  "est_59",
-  "est_60",
-  "est_61",
-  "est_62",
-  "est_63",
-  "est_64",
-  "est_65",
-  "est_66",
-  "est_67",
-  "est_68",
-  "est_69",
-  "est_70"
+  "est_3_supp",
+  "est_4_supp",
+  "est_5_main",
+  "est_6_main",
+  "est_7_main",
+  "est_8_main",
+  "est_9_main",
+  "est_10_main",
+  "est_11_main",
+  "est_12_main",
+  "est_19_main",
+  "est_20_main",
+  "est_21_main",
+  "est_22_main",
+  "est_23_main",
+  "est_24_main",
+  "est_25_main",
+  "est_26_main",
+  "est_28_main",
+  "est_29_main",
+  "est_30_main",
+  "est_31_main",
+  "est_32_main",
+  "est_33_main",
+  "est_34_main",
+  "est_35_main",
+  "est_36_main",
+  "est_37_main",
+  "est_38_main",
+  "est_39_main",
+  "est_40_main",
+  "est_41_main",
+  "est_42_main",
+  "est_43_main",
+  "est_44_main",
+  "est_45_main",
+  "est_46_main",
+  "est_47_main",
+  "est_48_main",
+  "est_49_main"
  ],
  "counts": {
   "sentences": 15,
@@ -765,11 +732,11 @@
   "without_number": 1,
   "intro_gives_number": 0,
   "restated": 0,
-  "exact": 1,
+  "exact": 0,
   "consistent": 1,
   "partial": 3,
-  "none": 0,
+  "none": 1,
   "numbers_stated": 34,
-  "numbers_found": 34
+  "numbers_found": 29
  }
 }

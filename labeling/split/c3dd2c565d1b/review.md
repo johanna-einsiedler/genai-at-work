@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts (c3dd2c565d1b)
 
-Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 107,529 input and 76,218 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 92,836 input and 74,176 output tokens, about $1.08. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,71 +8,75 @@ Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Academic writing task | Participants completed academic writing tasks on education policy topics under two conditions (with and without AI) in counterbalanced order. A delayed post-test without AI was conducted one week later to measure learning transfer and retention, which is not listed as a separate outcome here. | 240 university students from eight countries | p. 5 ✓ “Participants completed academic writing tasks under two experimental conditions: with ChatGPT access and without AI assistance.” |
+| T1 | Academic writing tasks | Participants completed two academic writing tasks per session focused on education policy under counterbalanced conditions (with and without ChatGPT). Includes an error detection assessment during the AI condition and a delayed post-test without AI to measure learning transfer. | 240 university students from eight countries | p. 7 ✓ “In each session, participants completed two academic writing tasks focused on education policy topics such as standardized testing, school choice, technology in education, and higher education funding.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Without AI | wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems | 240 university students | 240 | p. 5 ✓ “A total of 240 students participated in the study” | p. 7 ✓ “In the no-AI condition, participants wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems.” |
-| C2 | T1 | yes | none | No comparison (AI-only descriptive) | N/A | 240 university students |  |  | p. 5 ✓ “interaction logs captured how participants used AI during the AI-enabled condition.” |
-| T1 | T1 |  |  | With ChatGPT access | unrestricted access to ChatGPT-4 (GPT-4 model, version as of October 2024) through a custom interface | 240 university students | 240 | p. 5 ✓ “A total of 240 students participated in the study” | p. 7 ✓ “In the AI condition, participants had unrestricted access to ChatGPT-4 (GPT-4 model, version as of October 2024) through a custom interface” |
+| C | T1 | yes | no_ai_concurrent | Without AI | Standard word-processing software with basic spell-check tools but without access to generative AI. | 240 university students | 240 | p. 5 ✓ “A total of 240 students participated in the study” | p. 7 ✓ “In the no-AI condition, participants wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems.” |
+| T1 | T1 |  |  | With ChatGPT-4 | Unrestricted access to ChatGPT-4 for idea generation, drafting, editing, or grammar checking. | 240 university students | 240 | p. 5 ✓ “A total of 240 students participated in the study” | p. 7 ✓ “In the AI condition, participants had unrestricted access to ChatGPT-4 (GPT-4 model, version as of October 2024) through a custom interface that logged all prompts and responses.” |
+| C2 | T1 | yes | none | Descriptive (No comparison) | No comparison condition; metrics recorded only within the AI condition. | 240 university students | 240 | p. 5 ✓ “A total of 240 students participated in the study” | p. 9 ✓ “Error detection was assessed during the AI condition by introducing controlled grammatical and factual errors in AI-generated text” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_WritingQuality | Writing quality | points | up | performance | rating | productivity_quality | output | evaluated by two independent expert raters on a validated rubric (10-point scale) | p. 8 ✓ “Writing quality was evaluated by two independent expert raters who were blind to participant characteristics and experimental conditions.” |
-| O_Time | Time on task | minutes | down | performance | duration | productivity_time | worker | measured the total time taken from task presentation to final submission, recorded automatically by the experimental software | p. 9 ✓ “Time on task measured the total time taken from task presentation to final submission, recorded automatically by the experimental software.” |
-| O_SelfEfficacy | Self-efficacy | points | up | subjective |  | secondary_outcome | worker | measured using three 7-point Likert scale items assessing participants' confidence | p. 9 ✓ “Self-efficacy was measured using three 7-point Likert scale items assessing participants’ confidence in their writing, organization of ideas, and grammatical accuracy.” |
-| O_ErrorDetection | Error detection rate | percentage | up | performance | pass_rate | productivity_quality | output | percentage of seeded errors corrected by participants in their final submission | p. 9 ✓ “Error detection rate was calculated as the percentage of seeded errors corrected by participants in their final submission.” |
-| O_UncorrectedErrors | Uncorrected errors in final submissions | errors | down | performance | error_count | productivity_quality | output | number of uncorrected errors in final submissions | p. 13 ✓ “The number of uncorrected errors in final submissions followed a similar pattern: native speakers left 0.7 errors” |
-| O_Accessibility | Accessibility barriers | points | down | subjective |  | other | worker | assessed using a 5-item scale developed for this study measuring perceived barriers in using the AI interface | p. 9 ✓ “Accessibility barriers were assessed using a 5-item scale developed for this study measuring perceived barriers in using the AI interface.” |
+| O1 | Writing quality | points | up | performance | rating | productivity_quality | output | scored on a validated rubric assessing argumentation, organization, evidence use, and mechanics using a 10-point scale | p. 8 ✓ “Writing quality was evaluated by two independent expert raters who were blind to participant characteristics and experimental conditions.” |
+| O2 | Time on task | minutes | down | performance | duration | productivity_time | worker | total time taken from task presentation to final submission, recorded automatically | p. 9 ✓ “Time on task measured the total time taken from task presentation to final submission, recorded automatically by the experimental software.” |
+| O3 | Self-efficacy | score | up | subjective |  | secondary_outcome | worker | three 7-point Likert scale items assessing participants' confidence | p. 9 ✓ “Self-efficacy was measured using three 7-point Likert scale items assessing participants’ confidence in their writing, organization of ideas, and grammatical accuracy.” |
+| O4 | Error detection rate | percentage | up | performance | pass_rate | productivity_quality | worker | percentage of seeded errors corrected by participants in their final submission | p. 9 ✓ “Error detection rate was calculated as the percentage of seeded errors corrected by participants in their final submission.” |
+| O5 | Uncorrected errors | count | down | performance | error_count | productivity_quality | output | number of uncorrected errors in final submissions | p. 13 ✓ “The number of uncorrected errors in final submissions followed a similar pattern” |
+| O6 | Accessibility barriers | score | down | subjective |  | other | worker | 5-item scale developed for this study measuring perceived barriers | p. 9 ✓ “Accessibility barriers were assessed using a 5-item scale developed for this study measuring perceived barriers in using the AI interface.” |
+| O7 | Acceptance of AI suggestions without modification | percentage | neutral | behaviour |  | adoption_usage | worker | percentage of time AI suggestions were accepted without modification | p. 17 ✗ “They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O_WritingQuality | full sample |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for full sample | p. 11 ✓ “Across all participants, ChatGPT access significantly improved writing quality (mean difference = + 1.8 points, 95% CI [1.5, 2.1], Cohen’s d = 1.2, p < 0.001).” |
-| E2 | T1 | T1 vs C | O_WritingQuality | low-SES students |  | ai_vs_no_ai |  | Fig. 1 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for low-SES students | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students” |
-| E3 | T1 | T1 vs C | O_WritingQuality | middle-SES students |  | ai_vs_no_ai |  | Fig. 1 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for middle-SES students | p. 12 ✓ “followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least” |
-| E4 | T1 | T1 vs C | O_WritingQuality | high-SES students |  | ai_vs_no_ai |  | Fig. 1 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for high-SES students | p. 12 ✓ “while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).” |
-| E5 | T1 | T1 vs C | O_WritingQuality | SES |  | interaction |  |  | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for SES | p. 12 ✓ “When digital literacy was entered as a covariate, the condition × SES interaction was substantially reduced but remained significant” |
-| E6 | T1 | T1 vs C | O_WritingQuality | non-native developing speakers |  | ai_vs_no_ai |  | Fig. 2 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for non-native developing speakers | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5)” |
-| E7 | T1 | T1 vs C | O_WritingQuality | non-native proficient speakers |  | ai_vs_no_ai |  | Fig. 2 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for non-native proficient speakers | p. 13 ✓ “followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4)” |
-| E8 | T1 | T1 vs C | O_WritingQuality | native speakers |  | ai_vs_no_ai |  | Fig. 2 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for native speakers | p. 13 ✓ “while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).” |
-| E9 | T1 | T1 vs C | O_WritingQuality | language status |  | interaction |  |  | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for language status | p. 13 ✓ “The condition × language status interaction was significant (F(2237) = 12.4, p < 0.001, η² = 0.09, 95% CI [0.05, 0.13]).” |
-| E10 | T1 | T1 vs C | O_WritingQuality | students with disabilities |  | ai_vs_no_ai |  | Fig. 3 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for students with disabilities | p. 13 ✓ “Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities” |
-| E11 | T1 | T1 vs C | O_WritingQuality | students without disabilities |  | ai_vs_no_ai |  | Fig. 3 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for students without disabilities | p. 13 ✓ “than students without disabilities (+ 2.0 points, from 6.4 to 8.4), but this difference was not statistically significant” |
-| E12 | T1 | T1 vs C | O_WritingQuality | disability status |  | interaction |  |  | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for disability status | p. 13 ✓ “but this difference was not statistically significant (F(1,238) = 3.2, p = 0.08, η² = 0.01, 95% CI [0.00, 0.04]).” |
-| E13 | T1 | T1 vs C | O_WritingQuality | low-SES students with above-median digital literacy |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for low-SES students with above-median digital literacy | p. 12 ✓ “Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average” |
-| E14 | T1 | T1 vs C | O_WritingQuality | low-SES students with below-median digital literacy |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for low-SES students with below-median digital literacy | p. 12 ✓ “whereas those with below-median digital literacy gained only + 2.1 points.” |
-| E15 | T1 | T1 vs C | O_WritingQuality | students with multiple disadvantaged statuses |  | ai_vs_no_ai |  | Fig. 5 | In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for students with multiple disadvantaged statuses | p. 15 ✓ “Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains” |
-| E16 | T1 | T1 vs C | O_Time | full sample |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Time on task, for full sample | p. 11 ✓ “Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).” |
-| E17 | T1 | T1 vs C | O_Time | students with disabilities |  | ai_vs_no_ai |  | Fig. 3 | In Academic writing task, With ChatGPT access versus Without AI on Time on task, for students with disabilities | p. 14 ✓ “Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI” |
-| E18 | T1 | T1 vs C | O_Time | students without disabilities |  | ai_vs_no_ai |  | Fig. 3 | In Academic writing task, With ChatGPT access versus Without AI on Time on task, for students without disabilities | p. 14 ✓ “In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without” |
-| E19 | T1 | T1 vs C | O_Time | disability status |  | interaction |  |  | In Academic writing task, With ChatGPT access versus Without AI on Time on task, for disability status | p. 14 ✓ “The condition × disability status interaction was significant (F(1,238) = 18.4, p < 0.001, η² = 0.07, 95% CI [0.04, 0.10]).” |
-| E20 | T1 | T1 vs C | O_SelfEfficacy | full sample |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for full sample | p. 11 ✓ “Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).” |
-| E21 | T1 | T1 vs C | O_SelfEfficacy | students with disabilities |  | ai_vs_no_ai |  | Fig. 3 | In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with disabilities | p. 14 ✓ “Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities” |
-| E22 | T1 | T1 vs C | O_SelfEfficacy | students without disabilities |  | ai_vs_no_ai |  | Fig. 3 | In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students without disabilities | p. 14 ✓ “Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).” |
-| E23 | T1 | T1 vs C | O_SelfEfficacy | disability status |  | interaction |  |  | In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for disability status | p. 14 ✓ “The condition × disability status interaction was significant (F(1,238) = 24.6, p < 0.001, η² = 0.09, 95% CI [0.05, 0.13]).” |
-| E24 | T1 | T1 vs C | O_SelfEfficacy | students with dyslexia |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with dyslexia | p. 14 ✓ “This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2)” |
-| E25 | T1 | T1 vs C | O_SelfEfficacy | students with ADHD |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with ADHD | p. 14 ✓ “This effect was particularly pronounced for students with dyslexia (+ 2.4) and ADHD (+ 2.2)” |
-| E26 | T1 | T1 vs C | O_SelfEfficacy | students with autism spectrum disorder |  | ai_vs_no_ai |  |  | In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with autism spectrum disorder | p. 14 ✓ “and somewhat smaller for students with autism spectrum disorder (+ 1.4).” |
-| E27 | T1 | T1 vs C2 | O_ErrorDetection | native speakers |  | other |  | Fig. 2 | In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for native speakers | p. 13 ✓ “Native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62%” |
-| E28 | T1 | T1 vs C2 | O_ErrorDetection | non-native proficient speakers |  | other |  | Fig. 2 | In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for non-native proficient speakers | p. 13 ✓ “non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41%” |
-| E29 | T1 | T1 vs C2 | O_ErrorDetection | non-native developing speakers |  | other |  | Fig. 2 | In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for non-native developing speakers | p. 13 ✓ “non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41% (SD = 16%).” |
-| E30 | T1 | T1 vs C2 | O_ErrorDetection | language status |  | other |  |  | In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for language status | p. 13 ✓ “Error detection rates differed significantly by language status (F(2,237) = 18.2, p < 0.001, η² = 0.13, 95% CI [0.08, 0.18]).” |
-| E31 | T1 | T1 vs C2 | O_ErrorDetection | students with multiple disadvantaged statuses |  | other |  | Fig. 5 | In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for students with multiple disadvantaged statuses | p. 15 ✓ “their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses)” |
-| E32 | T1 | T1 vs C2 | O_ErrorDetection | students with no disadvantaged statuses |  | other |  | Fig. 5 | In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for students with no disadvantaged statuses | p. 15 ✓ “their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses)” |
-| E33 | T1 | T1 vs C2 | O_ErrorDetection | equity dimensions |  | other |  |  | In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for equity dimensions | p. 15 ✓ “A three-way ANOVA examining interactions among all three equity dimensions revealed a significant three-way interaction for error detection” |
-| E34 | T1 | T1 vs C2 | O_UncorrectedErrors | native speakers |  | other |  | Fig. 2 | In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for native speakers | p. 13 ✓ “native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors” |
-| E35 | T1 | T1 vs C2 | O_UncorrectedErrors | non-native proficient speakers |  | other |  | Fig. 2 | In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for non-native proficient speakers | p. 13 ✓ “non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors” |
-| E36 | T1 | T1 vs C2 | O_UncorrectedErrors | non-native developing speakers |  | other |  | Fig. 2 | In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for non-native developing speakers | p. 13 ✓ “and non-native developing speakers left 2.3 errors (SD = 1.2), F(2,237) = 15.8, p < 0.001” |
-| E37 | T1 | T1 vs C2 | O_UncorrectedErrors | language status |  | other |  |  | In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for language status | p. 13 ✓ “The number of uncorrected errors in final submissions followed a similar pattern: native speakers left 0.7 errors” |
-| E38 | T1 | T1 vs C2 | O_UncorrectedErrors | students with multiple disadvantaged statuses |  | other |  | Fig. 5 | In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for students with multiple disadvantaged statuses | p. 15 ✓ “their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).” |
-| E39 | T1 | T1 vs C2 | O_UncorrectedErrors | students with no disadvantaged statuses |  | other |  | Fig. 5 | In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for students with no disadvantaged statuses | p. 15 ✓ “their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61%).” |
-| E40 | T1 | T1 vs C2 | O_Accessibility | disability status |  | other |  |  | In Academic writing task, With ChatGPT access versus No comparison on Accessibility barriers, for disability status | p. 10 ✓ “Path a (Disability status → Accessibility barriers): β = 1.35, p < 0.001” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Writing quality for the full sample. | p. 11 ✓ “Across all participants, ChatGPT access significantly improved writing quality” |
+| E2 | T1 | T1 vs C | O1 | Low-SES |  | ai_vs_no_ai |  | Fig. 1 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Low-SES. | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0)” |
+| E3 | T1 | T1 vs C | O1 | Middle-SES |  | ai_vs_no_ai |  | Fig. 1 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Middle-SES. | p. 12 ✓ “followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1)” |
+| E4 | T1 | T1 vs C | O1 | High-SES |  | ai_vs_no_ai |  | Fig. 1 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for High-SES. | p. 12 ✓ “while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).” |
+| E5 | T1 | T1 vs C | O1 | low-SES vs high-SES |  | interaction |  |  | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES vs high-SES. | p. 12 ✓ “accounting for 56% of the differential gain between low- and high-SES students.” |
+| E6 | T1 | T1 vs C | O1 | Non-native developing |  | ai_vs_no_ai |  | Fig. 2 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native developing. | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5)” |
+| E7 | T1 | T1 vs C | O1 | Non-native proficient |  | ai_vs_no_ai |  | Fig. 2 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native proficient. | p. 13 ✓ “followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4)” |
+| E8 | T1 | T1 vs C | O1 | Native English |  | ai_vs_no_ai |  | Fig. 2 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Native English. | p. 13 ✓ “while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).” |
+| E9 | T1 | T1 vs C | O1 | non-native developing vs native English |  | interaction |  |  | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for non-native developing vs native English. | p. 13 ✓ “With AI access, non-native developing speakers nearly closed the gap with native speakers” |
+| E10 | T1 | T1 vs C | O1 | With disability |  | ai_vs_no_ai |  | Fig. 3 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for With disability. | p. 13 ✓ “Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2)” |
+| E11 | T1 | T1 vs C | O1 | Without disability |  | ai_vs_no_ai |  | Fig. 3 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Without disability. | p. 13 ✓ “than students without disabilities (+ 2.0 points, from 6.4 to 8.4)” |
+| E12 | T1 | T1 vs C | O1 | with disability vs without disability |  | interaction |  |  | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for with disability vs without disability. | p. 13 ✓ “students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities” |
+| E13 | T1 | T1 vs C | O1 | low-SES with below-median digital literacy |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with below-median digital literacy. | p. 12 ✓ “whereas those with below-median digital literacy gained only + 2.1 points.” |
+| E14 | T1 | T1 vs C | O1 | low-SES with above-median digital literacy |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with above-median digital literacy. | p. 12 ✓ “Low-SES students with above-median digital literacy gained + 3.2 points” |
+| E15 | T1 | T1 vs C | O1 | multiple disadvantaged statuses |  | ai_vs_no_ai |  | Fig. 5 | In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for multiple disadvantaged statuses. | p. 15 ✓ “Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains” |
+| E16 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Time on task for the full sample. | p. 11 ✓ “Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).” |
+| E17 | T1 | T1 vs C | O2 | With disability |  | ai_vs_no_ai |  | Fig. 3 | In Task 1, With ChatGPT-4 versus Without AI on Time on task, for With disability. | p. 14 ✓ “Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).” |
+| E18 | T1 | T1 vs C | O2 | Without disability |  | ai_vs_no_ai |  | Fig. 3 | In Task 1, With ChatGPT-4 versus Without AI on Time on task, for Without disability. | p. 14 ✓ “students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).” |
+| E19 | T1 | T1 vs C | O2 | with disability vs without disability |  | interaction |  |  | In Task 1, With ChatGPT-4 versus Without AI on Time on task, for with disability vs without disability. | p. 14 ✓ “The condition × disability status interaction was significant (F(1,238) = 18.4, p < 0.001, η² = 0.07, 95% CI [0.04, 0.10]).” |
+| E20 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy for the full sample. | p. 11 ✓ “Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).” |
+| E21 | T1 | T1 vs C | O3 | With disability |  | ai_vs_no_ai |  | Fig. 3 | In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for With disability. | p. 14 ✓ “Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9)” |
+| E22 | T1 | T1 vs C | O3 | Without disability |  | ai_vs_no_ai |  | Fig. 3 | In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Without disability. | p. 14 ✓ “than students without disabilities (+ 0.9, from 5.2 to 6.1).” |
+| E23 | T1 | T1 vs C | O3 | with disability vs without disability |  | interaction |  |  | In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for with disability vs without disability. | p. 14 ✓ “The condition × disability status interaction was significant (F(1,238) = 24.6, p < 0.001, η² = 0.09, 95% CI [0.05, 0.13]).” |
+| E24 | T1 | T1 vs C | O3 | Dyslexia |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Dyslexia. | p. 14 ✓ “This effect was particularly pronounced for students with dyslexia (+ 2.4)” |
+| E25 | T1 | T1 vs C | O3 | ADHD |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for ADHD. | p. 14 ✓ “and ADHD (+ 2.2),” |
+| E26 | T1 | T1 vs C | O3 | Autism spectrum disorder |  | ai_vs_no_ai |  |  | In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Autism spectrum disorder. | p. 14 ✓ “and somewhat smaller for students with autism spectrum disorder (+ 1.4).” |
+| E27 | T1 | T1 vs C2 | O4 | Native English |  | other |  | Fig. 2 | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Native English. | p. 13 ✓ “Native speakers detected 78% (SD = 14%) of seeded errors” |
+| E28 | T1 | T1 vs C2 | O4 | Non-native proficient |  | other |  | Fig. 2 | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native proficient. | p. 13 ✓ “non-native proficient speakers detected 62% (SD = 18%);” |
+| E29 | T1 | T1 vs C2 | O4 | Non-native developing |  | other |  | Fig. 2 | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native developing. | p. 13 ✓ “and non-native developing speakers detected only 41% (SD = 16%).” |
+| E30 | T1 | T1 vs C2 | O4 | native English vs non-native proficient |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native proficient. | p. 13 ✓ “native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62%” |
+| E31 | T1 | T1 vs C2 | O4 | native English vs non-native developing |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native developing. | p. 13 ✓ “native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors” |
+| E32 | T1 | T1 vs C2 | O4 | non-native proficient vs non-native developing |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for non-native proficient vs non-native developing. | p. 13 ✓ “non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41%” |
+| E33 | T1 | T1 vs C2 | O4 | multiple disadvantaged statuses |  | other |  | Fig. 5 | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for multiple disadvantaged statuses. | p. 15 ✓ “their error detection rates were lowest (32%,” |
+| E34 | T1 | T1 vs C2 | O4 | no disadvantaged statuses |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for no disadvantaged statuses. | p. 15 ✓ “compared to 68% for students with no disadvantaged statuses)” |
+| E35 | T1 | T1 vs C2 | O5 | Native English |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Native English. | p. 13 ✓ “native speakers left 0.7 errors (SD = 0.8)” |
+| E36 | T1 | T1 vs C2 | O5 | Non-native proficient |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native proficient. | p. 13 ✓ “non-native proficient speakers left 1.1 errors (SD = 1.0)” |
+| E37 | T1 | T1 vs C2 | O5 | Non-native developing |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native developing. | p. 13 ✓ “and non-native developing speakers left 2.3 errors (SD = 1.2)” |
+| E38 | T1 | T1 vs C2 | O5 | multiple disadvantaged statuses |  | other |  | Fig. 5 | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for multiple disadvantaged statuses. | p. 15 ✓ “their uncorrected errors highest (3.1,” |
+| E39 | T1 | T1 vs C2 | O5 | no disadvantaged statuses |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for no disadvantaged statuses. | p. 15 ✓ “compared to 0.6)” |
+| E40 | T1 | T1 vs C2 | O6 | with disability vs without disability |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Accessibility barriers, for with disability vs without disability. | p. 10 ✓ “Path a (Disability status → Accessibility barriers): β = 1.35, p < 0.001” |
+| E41 | T1 | T1 vs C2 | O7 | Non-native developing |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Non-native developing. | p. 17 ✗ “They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers) and asked few follow-up questions.” |
+| E42 | T1 | T1 vs C2 | O7 | Native English |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Native English. | p. 17 ✓ “31% for native speakers” |
+| E43 | T1 | T1 vs C2 | O7 | non-native developing vs native English |  | other |  |  | In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for non-native developing vs native English. | p. 17 ✗ “accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)” |
 
 ## b. The exhibits as printed
 
@@ -160,310 +164,314 @@ Figure visualizing intersectional effects, no printed numbers available in text 
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for full sample
+### E1 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality for the full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_1 | main | text | Difference in means |  |  |  |  |  |  |  | + 1.8 | 1.8 | mean_difference | points |  | [1.5, 2.1] |  | < 0.001 | Cohen’s d = 1.2 |  | p. 11 ✓ “Across all participants, ChatGPT access significantly improved writing quality (mean difference = + 1.8 points, 95% CI [1.5, 2.1], Cohen’s d = 1.2, p < 0.001” |  |
+| est_E1_1 | main | text | Raw difference |  |  |  |  |  |  | 240 | + 1.8 | 1.8 | mean_difference | points |  | [1.5, 2.1] |  | < 0.001 |  |  | p. 11 ✓ “Across all participants, ChatGPT access significantly improved writing quality (mean difference = + 1.8 points, 95% CI [1.5, 2.1], Cohen’s d = 1.2, p < 0.001).” |  |
+| est_E1_2 | supporting | text | Standardized difference |  |  |  |  |  |  | 240 | 1.2 | 1.2 | standardized_difference | SDs |  |  |  |  |  |  | p. 11 ✓ “Across all participants, ChatGPT access significantly improved writing quality (mean difference = + 1.8 points, 95% CI [1.5, 2.1], Cohen’s d = 1.2, p < 0.001).” |  |
 
-*Why est_E1_1 is the main estimate:* Primary estimate reported in the text.
+*Why est_E1_1 is the main estimate:* Reports the overall main effect of ChatGPT access on writing quality.
 
-### E2 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for low-SES students
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_1 | main | text | Difference in means |  | 5.2 |  |  | 8.0 |  |  | + 2.8 | 2.8 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8” |  |
-
-*Why est_E2_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E3 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for middle-SES students
+### E2 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Low-SES.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3_1 | main | text | Difference in means |  | 6.4 |  |  | 8.1 |  |  | + 1.7 | 1.7 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8” |  |
+| est_E2_1 | main | text | Raw difference |  | 5.2 |  |  | 8.0 |  |  | + 2.8 | 2.8 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).” |  |
 
-*Why est_E3_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E2_1 is the main estimate:* Reports the subgroup effect for Low-SES.
 
-### E4 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for high-SES students
+### E3 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Middle-SES.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4_1 | main | text | Difference in means |  | 7.6 |  |  | 8.8 |  |  | + 1.2 | 1.2 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8” |  |
+| est_E3_1 | main | text | Raw difference |  | 6.4 |  |  | 8.1 |  |  | + 1.7 | 1.7 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).” |  |
 
-*Why est_E4_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E3_1 is the main estimate:* Reports the subgroup effect for Middle-SES.
 
-### E5 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for SES
+### E4 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for High-SES.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E4_1 | main | text | Raw difference |  | 7.6 |  |  | 8.8 |  |  | + 1.2 | 1.2 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students gained the most from AI access (+ 2.8 points, from 5.2 to 8.0), followed by middle-SES students (+ 1.7 points, from 6.4 to 8.1), while high-SES students gained the least (+ 1.2 points, from 7.6 to 8.8).” |  |
+
+*Why est_E4_1 is the main estimate:* Reports the subgroup effect for High-SES.
+
+### E5 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES vs high-SES.
 
 *No estimate mapped.*
 
-### E6 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for non-native developing speakers
+### E6 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native developing.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6_1 | main | text | Difference in means |  | 5.1 |  |  | 8.5 |  |  | + 3.4 | 3.4 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6” |  |
+| est_E6_1 | main | text | Raw difference |  | 5.1 |  |  | 8.5 |  |  | + 3.4 | 3.4 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).” |  |
 
-*Why est_E6_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E6_1 is the main estimate:* Reports the subgroup effect for Non-native developing speakers.
 
-### E7 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for non-native proficient speakers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7_1 | main | text | Difference in means |  | 6.4 |  |  | 8.4 |  |  | + 2.0 | 2.0 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6” |  |
-
-*Why est_E7_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E8 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for native speakers
+### E7 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Non-native proficient.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8_1 | main | text | Difference in means |  | 7.2 |  |  | 8.6 |  |  | + 1.4 | 1.4 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6” |  |
+| est_E7_1 | main | text | Raw difference |  | 6.4 |  |  | 8.4 |  |  | + 2.0 | 2.0 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).” |  |
 
-*Why est_E8_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E7_1 is the main estimate:* Reports the subgroup effect for Non-native proficient speakers.
 
-### E9 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for language status
+### E8 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Native English.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E8_1 | main | text | Raw difference |  | 7.2 |  |  | 8.6 |  |  | + 1.4 | 1.4 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Non-native developing speakers gained the most in writing quality (+ 3.4 points, from 5.1 to 8.5), followed by non-native proficient speakers (+ 2.0 points, from 6.4 to 8.4), while native speakers gained the least (+ 1.4 points, from 7.2 to 8.6).” |  |
+
+*Why est_E8_1 is the main estimate:* Reports the subgroup effect for Native English speakers.
+
+### E9 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for non-native developing vs native English.
 
 *No estimate mapped.*
 
-### E10 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for students with disabilities
+### E10 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for With disability.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10_1 | main | text | Difference in means |  | 5.8 |  |  | 8.2 |  |  | + 2.4 | 2.4 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4), but this difference was not statistically significant (F(1,238) = 3.2, p = 0.08, η² = 0.01, 95% CI [0.00, 0.04” |  |
+| est_E10_1 | main | text | Raw difference |  | 5.8 |  |  | 8.2 |  |  | + 2.4 | 2.4 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...” |  |
 
-*Why est_E10_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E10_1 is the main estimate:* Reports the subgroup effect for students with disabilities.
 
-### E11 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for students without disabilities
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11_1 | main | text | Difference in means |  | 6.4 |  |  | 8.4 |  |  | + 2.0 | 2.0 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4), but this difference was not statistically significant (F(1,238) = 3.2, p = 0.08, η² = 0.01, 95% CI [0.00, 0.04” |  |
-
-*Why est_E11_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E12 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for disability status
+### E11 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for Without disability.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_1 | main | text | Difference in differences |  |  |  |  |  |  |  | 0.01 | 0.01 | other |  |  | [0.0, 0.04] | 0.08 |  | F(1,238) = 3.2 |  | p. 13 ✓ “Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4), but this difference was not statistically significant (F(1,238) = 3.2, p = 0.08, η² = 0.01, 95% CI [0.00, 0.04” |  |
+| est_E11_1 | main | text | Raw difference |  | 6.4 |  |  | 8.4 |  |  | + 2.0 | 2.0 | mean_difference | points |  |  |  |  |  |  | p. 13 ✓ “Students with disabilities gained slightly more in writing quality (+ 2.4 points, from 5.8 to 8.2) than students without disabilities (+ 2.0 points, from 6.4 to 8.4)...” |  |
 
-*Why est_E12_1 is the main estimate:* Primary interaction test reported in the text.
+*Why est_E11_1 is the main estimate:* Reports the subgroup effect for students without disabilities.
 
-### E13 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for low-SES students with above-median digital literacy
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13_1 | main | text | Difference in means |  |  |  |  |  |  |  | + 3.2 | 3.2 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points” |  |
-
-*Why est_E13_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E14 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for low-SES students with below-median digital literacy
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14_1 | main | text | Difference in means |  |  |  |  |  |  |  | + 2.1 | 2.1 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points” |  |
-
-*Why est_E14_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E15 — In Academic writing task, With ChatGPT access versus Without AI on Writing quality, for students with multiple disadvantaged statuses
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15_1 | main | text | Difference in means |  | 4.8 |  |  | 8.4 |  |  | + 3.6 | 3.6 | mean_difference | points |  |  |  |  |  |  | p. 15 ✓ “Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains (+ 3.6 points, from 4.8 to 8.4) but also faced the greatest risks” |  |
-
-*Why est_E15_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E16 — In Academic writing task, With ChatGPT access versus Without AI on Time on task, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16_1 | main | text | Difference in means |  |  |  |  |  |  |  | − 3.2 | -3.2 | mean_difference | min |  | [-6.1, -0.3] | 0.04 |  |  |  | p. 11 ✓ “p < 0.001). Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04” |  |
-
-*Why est_E16_1 is the main estimate:* Primary overall effect estimate reported in the text.
-
-### E17 — In Academic writing task, With ChatGPT access versus Without AI on Time on task, for students with disabilities
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17_1 | main | text | Difference in means |  | 52.0 | 12.0 |  | 58.0 | 14.0 |  |  |  | mean_difference | min |  |  |  |  |  |  | p. 14 ✓ “Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12” |  |
-
-*Why est_E17_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E18 — In Academic writing task, With ChatGPT access versus Without AI on Time on task, for students without disabilities
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_1 | main | text | Difference in means |  | 45.0 | 12.0 |  | 42.0 | 11.0 |  |  |  | mean_difference | min |  |  |  |  |  |  | p. 14 ✓ “12). In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12” |  |
-
-*Why est_E18_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E19 — In Academic writing task, With ChatGPT access versus Without AI on Time on task, for disability status
+### E12 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for with disability vs without disability.
 
 *No estimate mapped.*
 
-### E20 — In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for full sample
+### E13 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with below-median digital literacy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20_1 | main | text | Difference in means |  |  |  |  |  |  |  | + 1.1 | 1.1 | mean_difference | points |  | [0.9, 1.3] |  | < 0.001 |  |  | p. 11 ✓ “p = 0.04). Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001” |  |
+| est_E13_1 | main | text | Raw difference |  |  |  |  |  |  |  | + 2.1 | 2.1 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.” |  |
 
-*Why est_E20_1 is the main estimate:* Primary overall effect estimate reported in the text.
+*Why est_E13_1 is the main estimate:* Reports the subgroup effect for Low-SES students with below-median digital literacy.
 
-### E21 — In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with disabilities
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21_1 | main | text | Difference in means |  | 3.8 |  |  | 5.9 |  |  | + 2.1 | 2.1 | mean_difference | points |  |  |  |  |  |  | p. 14 ✓ “Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1” |  |
-
-*Why est_E21_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E22 — In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students without disabilities
+### E14 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for low-SES with above-median digital literacy.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22_1 | main | text | Difference in means |  | 5.2 |  |  | 6.1 |  |  | + 0.9 | 0.9 | mean_difference | points |  |  |  |  |  |  | p. 14 ✓ “Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1” |  |
+| est_E14_1 | main | text | Raw difference |  |  |  |  |  |  |  | + 3.2 | 3.2 | mean_difference | points |  |  |  |  |  |  | p. 12 ✓ “Low-SES students with above-median digital literacy gained + 3.2 points, comparable to the overall group average, whereas those with below-median digital literacy gained only + 2.1 points.” |  |
 
-*Why est_E22_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E14_1 is the main estimate:* Reports the subgroup effect for Low-SES students with above-median digital literacy.
 
-### E23 — In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for disability status
+### E15 — In Task 1, With ChatGPT-4 versus Without AI on Writing quality, for multiple disadvantaged statuses.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E15_1 | main | text | Raw difference |  | 4.8 |  |  | 8.4 |  |  | + 3.6 | 3.6 | mean_difference | points |  |  |  |  |  |  | p. 15 ✓ “Students with multiple disadvantaged statuses (e.g., low-SES, non-native developing, with disability) showed the largest immediate gains (+ 3.6 points, from 4.8 to 8.4)...” |  |
+
+*Why est_E15_1 is the main estimate:* Reports the intersectional subgroup effect for multiple disadvantaged statuses.
+
+### E16 — In Task 1, With ChatGPT-4 versus Without AI on Time on task for the full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E16_1 | main | text | Raw difference |  |  |  |  |  |  |  | - 3.2 | -3.2 | mean_difference | minutes |  | [-6.1, -0.3] | 0.04 |  |  |  | p. 11 ✓ “Time on task decreased slightly but significantly (− 3.2 min, 95% CI [− 6.1, − 0.3], p = 0.04).” |  |
+
+*Why est_E16_1 is the main estimate:* Reports the overall main effect on time on task.
+
+### E17 — In Task 1, With ChatGPT-4 versus Without AI on Time on task, for With disability.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E17_1 | main | text | Subgroup means |  | 52 | 12 |  | 58 | 14 |  |  |  |  |  |  |  |  |  |  |  | p. 14 ✓ “Students with disabilities required significantly more time to complete tasks with AI (58 min, SD = 14) than without AI (52 min, SD = 12).” |  |
+
+*Why est_E17_1 is the main estimate:* Reports the subgroup means for students with disabilities on time on task.
+
+### E18 — In Task 1, With ChatGPT-4 versus Without AI on Time on task, for Without disability.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E18_1 | main | text | Subgroup means |  | 45 | 12 |  | 42 | 11 |  |  |  |  |  |  |  |  |  |  |  | p. 14 ✓ “In contrast, students without disabilities completed tasks slightly faster with AI (42 min, SD = 11) than without (45 min, SD = 12).” |  |
+
+*Why est_E18_1 is the main estimate:* Reports the subgroup means for students without disabilities on time on task.
+
+### E19 — In Task 1, With ChatGPT-4 versus Without AI on Time on task, for with disability vs without disability.
 
 *No estimate mapped.*
 
-### E24 — In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with dyslexia
+### E20 — In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy for the full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E20_1 | main | text | Raw difference |  |  |  |  |  |  |  | + 1.1 | 1.1 | mean_difference | points |  | [0.9, 1.3] |  | < 0.001 |  |  | p. 11 ✓ “Self-efficacy increased from pre- to post-task (mean = + 1.1, 95% CI [0.9, 1.3], p < 0.001).” |  |
+
+*Why est_E20_1 is the main estimate:* Reports the overall main effect on self-efficacy.
+
+### E21 — In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for With disability.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E21_1 | main | text | Raw difference |  | 3.8 |  |  | 5.9 |  |  | + 2.1 | 2.1 | mean_difference | points |  |  |  |  |  |  | p. 14 ✓ “Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).” |  |
+
+*Why est_E21_1 is the main estimate:* Reports the subgroup effect for students with disabilities on self-efficacy.
+
+### E22 — In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Without disability.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E22_1 | main | text | Raw difference |  | 5.2 |  |  | 6.1 |  |  | + 0.9 | 0.9 | mean_difference | points |  |  |  |  |  |  | p. 14 ✓ “Students with disabilities showed substantially larger self-efficacy gains (+ 2.1, from 3.8 to 5.9) than students without disabilities (+ 0.9, from 5.2 to 6.1).” |  |
+
+*Why est_E22_1 is the main estimate:* Reports the subgroup effect for students without disabilities on self-efficacy.
+
+### E23 — In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for with disability vs without disability.
 
 *No estimate mapped.*
 
-### E25 — In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with ADHD
+### E24 — In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Dyslexia.
 
 *No estimate mapped.*
 
-### E26 — In Academic writing task, With ChatGPT access versus Without AI on Self-efficacy, for students with autism spectrum disorder
+### E25 — In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for ADHD.
 
 *No estimate mapped.*
 
-### E27 — In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for native speakers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E27_1 | main | text | Mean in AI condition |  |  |  |  | 78.0 | 14.0 |  |  |  | other | percent |  |  |  |  |  |  | p. 13 ✓ “18]). Native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41% (SD = 16” |  |
-
-*Why est_E27_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E28 — In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for non-native proficient speakers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E28_1 | main | text | Mean in AI condition |  |  |  |  | 62.0 | 18.0 |  |  |  | other | percent |  |  |  |  |  |  | p. 13 ✓ “18]). Native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41% (SD = 16” |  |
-
-*Why est_E28_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E29 — In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for non-native developing speakers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E29_1 | main | text | Mean in AI condition |  |  |  |  | 41.0 | 16.0 |  |  |  | other | percent |  |  |  |  |  |  | p. 13 ✓ “18]). Native speakers detected 78% (SD = 14%) of seeded errors; non-native proficient speakers detected 62% (SD = 18%); and non-native developing speakers detected only 41% (SD = 16” |  |
-
-*Why est_E29_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E30 — In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for language status
+### E26 — In Task 1, With ChatGPT-4 versus Without AI on Self-efficacy, for Autism spectrum disorder.
 
 *No estimate mapped.*
 
-### E31 — In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for students with multiple disadvantaged statuses
+### E27 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Native English.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E31_1 | main | text | Mean in AI condition |  |  |  |  | 32.0 |  |  |  |  | other | percent |  |  |  |  |  |  | p. 15 ✓ “Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61” |  |
+| est_E27_1 | main | text | Descriptive mean |  |  |  |  | 78 | 14 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Native speakers detected 78% (SD = 14%) of seeded errors;” |  |
 
-*Why est_E31_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E27_1 is the main estimate:* Reports the descriptive mean for the Native English subgroup on error detection.
 
-### E32 — In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for students with no disadvantaged statuses
+### E28 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native proficient.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E32_1 | main | text | Mean in AI condition |  |  |  |  | 68.0 |  |  |  |  | other | percent |  |  |  |  |  |  | p. 15 ✓ “Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61” |  |
+| est_E28_1 | main | text | Descriptive mean |  |  |  |  | 62 | 18 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “non-native proficient speakers detected 62% (SD = 18%);” |  |
 
-*Why est_E32_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E28_1 is the main estimate:* Reports the descriptive mean for the Non-native proficient subgroup on error detection.
 
-### E33 — In Academic writing task, With ChatGPT access versus No comparison on Error detection rate, for equity dimensions
+### E29 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for Non-native developing.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E29_1 | main | text | Descriptive mean |  |  |  |  | 41 | 16 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “and non-native developing speakers detected only 41% (SD = 16%).” |  |
+
+*Why est_E29_1 is the main estimate:* Reports the descriptive mean for the Non-native developing subgroup on error detection.
+
+### E30 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native proficient.
 
 *No estimate mapped.*
 
-### E34 — In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for native speakers
+### E31 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for native English vs non-native developing.
+
+*No estimate mapped.*
+
+### E32 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for non-native proficient vs non-native developing.
+
+*No estimate mapped.*
+
+### E33 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for multiple disadvantaged statuses.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E34_1 | main | text | Mean in AI condition |  |  |  |  | 0.7 | 0.8 |  |  |  | other | errors |  |  |  |  |  |  | p. 13 ✓ “p < 0.001). The number of uncorrected errors in final submissions followed a similar pattern: native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors (SD = 1.2), F(2,237) = 15.8, p < 0.001, η² = 0.12, 95% CI [0.07, 0.17” |  |
+| est_E33_1 | main | text | Descriptive mean |  |  |  |  | 32 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses)” |  |
 
-*Why est_E34_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E33_1 is the main estimate:* Reports the descriptive mean for students with multiple disadvantaged statuses.
 
-### E35 — In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for non-native proficient speakers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E35_1 | main | text | Mean in AI condition |  |  |  |  | 1.1 | 1.0 |  |  |  | other | errors |  |  |  |  |  |  | p. 13 ✓ “p < 0.001). The number of uncorrected errors in final submissions followed a similar pattern: native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors (SD = 1.2), F(2,237) = 15.8, p < 0.001, η² = 0.12, 95% CI [0.07, 0.17” |  |
-
-*Why est_E35_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
-
-### E36 — In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for non-native developing speakers
+### E34 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Error detection rate, for no disadvantaged statuses.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E36_1 | main | text | Mean in AI condition |  |  |  |  | 2.3 | 1.2 |  |  |  | other | errors |  |  |  |  |  |  | p. 13 ✓ “p < 0.001). The number of uncorrected errors in final submissions followed a similar pattern: native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors (SD = 1.2), F(2,237) = 15.8, p < 0.001, η² = 0.12, 95% CI [0.07, 0.17” |  |
+| est_E34_1 | main | text | Descriptive mean |  |  |  |  | 68 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses)” |  |
 
-*Why est_E36_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E34_1 is the main estimate:* Reports the descriptive mean for students with no disadvantaged statuses.
 
-### E37 — In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for language status
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E37_1 | main | text | Difference test across groups |  |  |  |  |  |  |  | 0.12 | 0.12 | other |  |  | [0.07, 0.17] |  | < 0.001 | F(2,237) = 15.8 |  | p. 13 ✓ “p < 0.001). The number of uncorrected errors in final submissions followed a similar pattern: native speakers left 0.7 errors (SD = 0.8), non-native proficient speakers left 1.1 errors (SD = 1.0), and non-native developing speakers left 2.3 errors (SD = 1.2), F(2,237) = 15.8, p < 0.001, η² = 0.12, 95% CI [0.07, 0.17” |  |
-
-*Why est_E37_1 is the main estimate:* Primary difference test reported in the text.
-
-### E38 — In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for students with multiple disadvantaged statuses
+### E35 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Native English.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E38_1 | main | text | Mean in AI condition |  |  |  |  | 3.1 |  |  |  |  | other | errors |  |  |  |  |  |  | p. 15 ✓ “Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61” |  |
+| est_E35_1 | main | text | Descriptive mean |  |  |  |  | 0.7 | 0.8 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “native speakers left 0.7 errors (SD = 0.8),” |  |
 
-*Why est_E38_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E35_1 is the main estimate:* Reports the descriptive mean for the Native English subgroup on uncorrected errors.
 
-### E39 — In Academic writing task, With ChatGPT access versus No comparison on Uncorrected errors in final submissions, for students with no disadvantaged statuses
+### E36 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native proficient.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E39_1 | main | text | Mean in AI condition |  |  |  |  | 0.6 |  |  |  |  | other | errors |  |  |  |  |  |  | p. 15 ✓ “Their error detection rates were lowest (32%, compared to 68% for students with no disadvantaged statuses), their uncorrected errors highest (3.1, compared to 0.6), and their learning retention lowest (31%, compared to 61” |  |
+| est_E36_1 | main | text | Descriptive mean |  |  |  |  | 1.1 | 1.0 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “non-native proficient speakers left 1.1 errors (SD = 1.0),” |  |
 
-*Why est_E39_1 is the main estimate:* Primary estimate reported in the text for this subgroup.
+*Why est_E36_1 is the main estimate:* Reports the descriptive mean for the Non-native proficient subgroup on uncorrected errors.
 
-### E40 — In Academic writing task, With ChatGPT access versus No comparison on Accessibility barriers, for disability status
+### E37 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for Non-native developing.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E37_1 | main | text | Descriptive mean |  |  |  |  | 2.3 | 1.2 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “and non-native developing speakers left 2.3 errors (SD = 1.2),” |  |
+
+*Why est_E37_1 is the main estimate:* Reports the descriptive mean for the Non-native developing subgroup on uncorrected errors.
+
+### E38 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for multiple disadvantaged statuses.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E38_1 | main | text | Descriptive mean |  |  |  |  | 3.1 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “their uncorrected errors highest (3.1, compared to 0.6),” |  |
+
+*Why est_E38_1 is the main estimate:* Reports the descriptive mean for students with multiple disadvantaged statuses on uncorrected errors.
+
+### E39 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Uncorrected errors, for no disadvantaged statuses.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E39_1 | main | text | Descriptive mean |  |  |  |  | 0.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “their uncorrected errors highest (3.1, compared to 0.6),” |  |
+
+*Why est_E39_1 is the main estimate:* Reports the descriptive mean for students with no disadvantaged statuses on uncorrected errors.
+
+### E40 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Accessibility barriers, for with disability vs without disability.
+
+*No estimate mapped.*
+
+### E41 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Non-native developing.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E41_1 | main | text | Descriptive mean |  |  |  |  | 67 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✗ “They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)” |  |
+
+*Why est_E41_1 is the main estimate:* Reports the descriptive mean for the Non-native developing subgroup on acceptance of AI suggestions.
+
+### E42 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for Native English.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E42_1 | main | text | Descriptive mean |  |  |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✗ “They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)” |  |
+
+*Why est_E42_1 is the main estimate:* Reports the descriptive mean for the Native English subgroup on acceptance of AI suggestions.
+
+### E43 — In Task 1, With ChatGPT-4 versus Descriptive (No comparison) on Acceptance of AI suggestions without modification, for non-native developing vs native English.
 
 *No estimate mapped.*
 
 ### Estimands without a number
 
-- E5: The interaction effect value is not explicitly printed as a single number in the given text quotes.
-- E9: The interaction effect value is not explicitly printed as a single number in the given text quotes.
-- E19: The interaction effect value is not explicitly printed as a single number in the given text quotes.
-- E23: The interaction effect value is not explicitly printed as a single number in the given text quotes.
-- E24: The self-efficacy gain for students with dyslexia is mentioned in the full text but is missing from the compiled list of numbers stated in the text.
-- E25: The self-efficacy gain for students with ADHD is mentioned in the full text but is missing from the compiled list of numbers stated in the text.
-- E26: The self-efficacy gain for students with ASD is mentioned in the full text but is missing from the compiled list of numbers stated in the text.
-- E30: No explicit difference number or significance test for language status on error detection is given in the text quotes.
-- E33: No explicit difference number or significance test for equity dimensions on error detection is given in the text quotes.
-- E40: No explicit number for accessibility barriers by disability status is given in the text quotes.
-
-### Effect estimates in the exhibits that belong to no estimand
-
-- text, page 12: Digital literacy scores by SES
-- text, page 12: Indirect effect of digital literacy on AI gain for low-SES students
-- text, page 12: Gap reduction between low and high SES students
-- text, page 13: Gap reduction for non-native developing speakers
-- text, page 14: Comparison of task completion times with AI
-- text, page 14: Learning transfer retention for low-SES students
-- text, page 14: Learning transfer retention for high-SES students
-- text, page 14: Learning transfer retention for non-native developing speakers
-- text, page 15: Learning transfer retention by disability status
+- E5: The text states the reduction in the achievement gap but does not explicitly report a calculated interaction difference-in-differences.
+- E9: The text describes non-native developing speakers nearly closing the gap and gives an omnibus F-test but no explicit interaction term effect size.
+- E12: The text states the difference was not statistically significant and provides an F-test but does not print the interaction estimate.
+- E19: The text reports an omnibus F-test for the interaction but no explicit coefficient.
+- E23: The text reports an omnibus F-test for the interaction but no explicit coefficient.
+- E24: The text contains a printed number (+ 2.4) for students with dyslexia but this was omitted from the explicit numbers listed in the pass b transcribed bullets.
+- E25: The text contains a printed number (+ 2.2) for students with ADHD but this was omitted from the pass b transcribed bullets.
+- E26: The text contains a printed number (+ 1.4) for students with autism spectrum disorder but this was omitted from the pass b transcribed bullets.
+- E30: Group differences in error detection were reported with omnibus F-tests and pairwise significance flags but explicit difference numbers were not stated.
+- E31: Group differences in error detection were reported with omnibus F-tests and pairwise significance flags but explicit difference numbers were not stated.
+- E32: Group differences in error detection were reported with omnibus F-tests and pairwise significance flags but explicit difference numbers were not stated.
+- E40: The paper states that two-thirds of students with disabilities reported accessibility barriers but no formal mean score or comparative estimate was reported.
+- E43: Differences between non-native developing and native English speakers in accepting AI suggestions were described conceptually using the two group percentages without a specific interaction term or difference estimate calculated.
 
 ## d. Study, task and arm variables
 
@@ -474,30 +482,32 @@ Figure visualizing intersectional effects, no printed numbers available in text 
 | identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 5 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
-| data_source | ["experimental_data"] (p. 1 ✓) |
+| data_source | ["experimental_data"] (p. 5 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 9 |
 | period_end_year | 2025 (p. 7 ✓) |
 | period_end_month | 2 |
 | sample_size | 240 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
-| incentivized | "no" (p. 7 ✓) |
+| preregistration_id | "https://osf.io/q7km3/" (p. 5 ✓) |
+| also_reported_in | null |
+| incentivized | "not_stated" (p. 7 ✓) |
 | focus_topic | "inequality" (p. 2 ✓) |
-| focus_topic_secondary | [] |
+| focus_topic_secondary | ["productivity"] (p. 5 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper employs a counterbalanced within-subjects design to estimate causal effects of AI on academic writing." |
+| study_notes | "Online within-subjects experiment with university students." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Academic writing task" |
-| task_label | "writing" (p. 7 ✓) |
+| task_name | "Academic writing tasks" |
+| task_label | "writing_editing" (p. 7 ✓) |
 | soc_major_group | "not_applicable" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 8 ✓) |
 | task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | "The writing tasks were focused on education policy topics." |
+| task_notes | "Participants completed two academic writing tasks per session." |
 
 **Arm C**
 
@@ -507,37 +517,17 @@ Figure visualizing intersectional effects, no printed numbers available in text 
 | arm_label | "Without AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
-| sample_population | "university students" (p. 1 ✓) |
-| sample_population_type | "students" (p. 1 ✓) |
-| sample_expertise | "novice" (p. 7 ✓) |
+| sample_population | "university students" (p. 5 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
-| arm_description | "wrote essays using standard word-processing software with basic spell-check tools but without access to generative AI systems" (p. 7 ✓) |
+| arm_description | "Standard word-processing software with basic spell-check tools but without access to generative AI." (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 7 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "No comparison (AI-only descriptive)" |
-| is_baseline | true |
-| control_type | "none" (p. 5 ✓) |
-| sample_population | "university students" (p. 1 ✓) |
-| sample_population_type | "students" (p. 1 ✓) |
-| sample_expertise | "novice" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "N/A" (p. 5 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 1 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -546,25 +536,48 @@ Figure visualizing intersectional effects, no printed numbers available in text 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "With ChatGPT access" |
+| arm_label | "With ChatGPT-4" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "university students" (p. 1 ✓) |
-| sample_population_type | "students" (p. 1 ✓) |
-| sample_expertise | "novice" (p. 7 ✓) |
+| sample_population | "university students" (p. 5 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
 | n_arm | 240 (p. 5 ✓) |
-| arm_description | "unrestricted access to ChatGPT-4 (GPT-4 model, version as of October 2024) through a custom interface" (p. 7 ✓) |
+| arm_description | "Unrestricted access to ChatGPT-4 for idea generation, drafting, editing, or grammar checking." (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT-4 (GPT-4 model, version as of October 2024)" (p. 7 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 7 ✓) |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Descriptive (No comparison)" |
+| is_baseline | true |
+| control_type | "none" (p. 9 ✓) |
+| sample_population | "university students" (p. 5 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["South Africa", "Mexico", "Norway", "India", "Qatar", "United States", "United Kingdom", "Australia"] (p. 5 ✓) |
+| n_arm | 240 (p. 5 ✓) |
+| arm_description | "No comparison condition; metrics recorded only within the AI condition." (p. 9 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT-4 (GPT-4 model, version as of October 2024)" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 60 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 141/141.
+1 task(s), 3 arm(s), 61 result row(s) (30 reference-arm rows, 60 marked main). Quotes found: 146/150.
 
 ### Result rows
 
@@ -572,110 +585,131 @@ Figure visualizing intersectional effects, no printed numbers available in text 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T1 | C |  | Writing quality | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Writing quality | full sample |  | main | ✓ |  |  |  | + 1.8 |  | < 0.001 | text |
-| T1 | C |  | Writing quality | low-SES students |  | reference | ✓ |  | 5.2 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | low-SES students |  | main | ✓ |  | 8.0 |  | + 2.8 |  |  | text |
-| T1 | C |  | Writing quality | middle-SES students |  | reference | ✓ |  | 6.4 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | middle-SES students |  | main | ✓ |  | 8.1 |  | + 1.7 |  |  | text |
-| T1 | C |  | Writing quality | high-SES students |  | reference | ✓ |  | 7.6 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | high-SES students |  | main | ✓ |  | 8.8 |  | + 1.2 |  |  | text |
-| T1 | C |  | Writing quality | non-native developing speakers |  | reference | ✓ |  | 5.1 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | non-native developing speakers |  | main | ✓ |  | 8.5 |  | + 3.4 |  |  | text |
-| T1 | C |  | Writing quality | non-native proficient speakers |  | reference | ✓ |  | 6.4 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | non-native proficient speakers |  | main | ✓ |  | 8.4 |  | + 2.0 |  |  | text |
-| T1 | C |  | Writing quality | native speakers |  | reference | ✓ |  | 7.2 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | native speakers |  | main | ✓ |  | 8.6 |  | + 1.4 |  |  | text |
-| T1 | C |  | Writing quality | students with disabilities |  | reference | ✓ |  | 5.8 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | students with disabilities |  | main | ✓ |  | 8.2 |  | + 2.4 |  |  | text |
-| T1 | C |  | Writing quality | students without disabilities |  | reference | ✓ |  | 6.4 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | students without disabilities |  | main | ✓ |  | 8.4 |  | + 2.0 |  |  | text |
-| T1 | C |  | Writing quality | disability status |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | disability status |  | main | ✓ |  |  |  | 0.01 |  | 0.08 | text |
-| T1 | C |  | Writing quality | low-SES students with above-median digital literacy |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | low-SES students with above-median digital literacy |  | main | ✓ |  |  |  | + 3.2 |  |  | text |
-| T1 | C |  | Writing quality | low-SES students with below-median digital literacy |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | low-SES students with below-median digital literacy |  | main | ✓ |  |  |  | + 2.1 |  |  | text |
-| T1 | C |  | Writing quality | students with multiple disadvantaged statuses |  | reference | ✓ |  | 4.8 |  |  |  |  | text |
-| T1 | T1 | C | Writing quality | students with multiple disadvantaged statuses |  | main | ✓ |  | 8.4 |  | + 3.6 |  |  | text |
+| T1 | T1 | C | Writing quality | full sample |  | supporting |  |  |  |  | 1.2 |  |  | text |
+| T1 | C |  | Writing quality | Low-SES |  | reference | ✓ |  | 5.2 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | Low-SES |  | main | ✓ |  | 8.0 |  | + 2.8 |  |  | text |
+| T1 | C |  | Writing quality | Middle-SES |  | reference | ✓ |  | 6.4 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | Middle-SES |  | main | ✓ |  | 8.1 |  | + 1.7 |  |  | text |
+| T1 | C |  | Writing quality | High-SES |  | reference | ✓ |  | 7.6 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | High-SES |  | main | ✓ |  | 8.8 |  | + 1.2 |  |  | text |
+| T1 | C |  | Writing quality | Non-native developing |  | reference | ✓ |  | 5.1 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | Non-native developing |  | main | ✓ |  | 8.5 |  | + 3.4 |  |  | text |
+| T1 | C |  | Writing quality | Non-native proficient |  | reference | ✓ |  | 6.4 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | Non-native proficient |  | main | ✓ |  | 8.4 |  | + 2.0 |  |  | text |
+| T1 | C |  | Writing quality | Native English |  | reference | ✓ |  | 7.2 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | Native English |  | main | ✓ |  | 8.6 |  | + 1.4 |  |  | text |
+| T1 | C |  | Writing quality | With disability |  | reference | ✓ |  | 5.8 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | With disability |  | main | ✓ |  | 8.2 |  | + 2.4 |  |  | text |
+| T1 | C |  | Writing quality | Without disability |  | reference | ✓ |  | 6.4 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | Without disability |  | main | ✓ |  | 8.4 |  | + 2.0 |  |  | text |
+| T1 | C |  | Writing quality | low-SES with below-median digital literacy |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | low-SES with below-median digital literacy |  | main | ✓ |  |  |  | + 2.1 |  |  | text |
+| T1 | C |  | Writing quality | low-SES with above-median digital literacy |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | low-SES with above-median digital literacy |  | main | ✓ |  |  |  | + 3.2 |  |  | text |
+| T1 | C |  | Writing quality | multiple disadvantaged statuses |  | reference | ✓ |  | 4.8 |  |  |  |  | text |
+| T1 | T1 | C | Writing quality | multiple disadvantaged statuses |  | main | ✓ |  | 8.4 |  | + 3.6 |  |  | text |
 | T1 | C |  | Time on task | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Time on task | full sample |  | main | ✓ |  |  |  | − 3.2 |  | 0.04 | text |
-| T1 | C |  | Time on task | students with disabilities |  | reference | ✓ |  | 52.0 | 12.0 |  |  |  | text |
-| T1 | T1 | C | Time on task | students with disabilities |  | main | ✓ |  | 58.0 | 14.0 |  |  |  | text |
-| T1 | C |  | Time on task | students without disabilities |  | reference | ✓ |  | 45.0 | 12.0 |  |  |  | text |
-| T1 | T1 | C | Time on task | students without disabilities |  | main | ✓ |  | 42.0 | 11.0 |  |  |  | text |
+| T1 | T1 | C | Time on task | full sample |  | main | ✓ |  |  |  | - 3.2 |  | 0.04 | text |
+| T1 | C |  | Time on task | With disability |  | reference | ✓ |  | 52 | 12 |  |  |  | text |
+| T1 | T1 | C | Time on task | With disability |  | main | ✓ |  | 58 | 14 |  |  |  | text |
+| T1 | C |  | Time on task | Without disability |  | reference | ✓ |  | 45 | 12 |  |  |  | text |
+| T1 | T1 | C | Time on task | Without disability |  | main | ✓ |  | 42 | 11 |  |  |  | text |
 | T1 | C |  | Self-efficacy | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Self-efficacy | full sample |  | main | ✓ |  |  |  | + 1.1 |  | < 0.001 | text |
-| T1 | C |  | Self-efficacy | students with disabilities |  | reference | ✓ |  | 3.8 |  |  |  |  | text |
-| T1 | T1 | C | Self-efficacy | students with disabilities |  | main | ✓ |  | 5.9 |  | + 2.1 |  |  | text |
-| T1 | C |  | Self-efficacy | students without disabilities |  | reference | ✓ |  | 5.2 |  |  |  |  | text |
-| T1 | T1 | C | Self-efficacy | students without disabilities |  | main | ✓ |  | 6.1 |  | + 0.9 |  |  | text |
-| T1 | C2 |  | Error detection rate | native speakers |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Error detection rate | native speakers |  | main | ✓ |  | 78.0 | 14.0 |  |  |  | text |
-| T1 | C2 |  | Error detection rate | non-native proficient speakers |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Error detection rate | non-native proficient speakers |  | main | ✓ |  | 62.0 | 18.0 |  |  |  | text |
-| T1 | C2 |  | Error detection rate | non-native developing speakers |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Error detection rate | non-native developing speakers |  | main | ✓ |  | 41.0 | 16.0 |  |  |  | text |
-| T1 | C2 |  | Error detection rate | students with multiple disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Error detection rate | students with multiple disadvantaged statuses |  | main | ✓ |  | 32.0 |  |  |  |  | text |
-| T1 | C2 |  | Error detection rate | students with no disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Error detection rate | students with no disadvantaged statuses |  | main | ✓ |  | 68.0 |  |  |  |  | text |
-| T1 | C2 |  | Uncorrected errors in final submissions | native speakers |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Uncorrected errors in final submissions | native speakers |  | main | ✓ |  | 0.7 | 0.8 |  |  |  | text |
-| T1 | C2 |  | Uncorrected errors in final submissions | non-native proficient speakers |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Uncorrected errors in final submissions | non-native proficient speakers |  | main | ✓ |  | 1.1 | 1.0 |  |  |  | text |
-| T1 | C2 |  | Uncorrected errors in final submissions | non-native developing speakers |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Uncorrected errors in final submissions | non-native developing speakers |  | main | ✓ |  | 2.3 | 1.2 |  |  |  | text |
-| T1 | C2 |  | Uncorrected errors in final submissions | language status |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Uncorrected errors in final submissions | language status |  | main | ✓ |  |  |  | 0.12 |  | < 0.001 | text |
-| T1 | C2 |  | Uncorrected errors in final submissions | students with multiple disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Uncorrected errors in final submissions | students with multiple disadvantaged statuses |  | main | ✓ |  | 3.1 |  |  |  |  | text |
-| T1 | C2 |  | Uncorrected errors in final submissions | students with no disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | Uncorrected errors in final submissions | students with no disadvantaged statuses |  | main | ✓ |  | 0.6 |  |  |  |  | text |
+| T1 | C |  | Self-efficacy | With disability |  | reference | ✓ |  | 3.8 |  |  |  |  | text |
+| T1 | T1 | C | Self-efficacy | With disability |  | main | ✓ |  | 5.9 |  | + 2.1 |  |  | text |
+| T1 | C |  | Self-efficacy | Without disability |  | reference | ✓ |  | 5.2 |  |  |  |  | text |
+| T1 | T1 | C | Self-efficacy | Without disability |  | main | ✓ |  | 6.1 |  | + 0.9 |  |  | text |
+| T1 | C2 |  | Error detection rate | Native English |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Error detection rate | Native English |  | main | ✓ |  | 78 | 14 |  |  |  | text |
+| T1 | C2 |  | Error detection rate | Non-native proficient |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Error detection rate | Non-native proficient |  | main | ✓ |  | 62 | 18 |  |  |  | text |
+| T1 | C2 |  | Error detection rate | Non-native developing |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Error detection rate | Non-native developing |  | main | ✓ |  | 41 | 16 |  |  |  | text |
+| T1 | C2 |  | Error detection rate | multiple disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Error detection rate | multiple disadvantaged statuses |  | main | ✓ |  | 32 |  |  |  |  | text |
+| T1 | C2 |  | Error detection rate | no disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Error detection rate | no disadvantaged statuses |  | main | ✓ |  | 68 |  |  |  |  | text |
+| T1 | C2 |  | Uncorrected errors | Native English |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Uncorrected errors | Native English |  | main | ✓ |  | 0.7 | 0.8 |  |  |  | text |
+| T1 | C2 |  | Uncorrected errors | Non-native proficient |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Uncorrected errors | Non-native proficient |  | main | ✓ |  | 1.1 | 1.0 |  |  |  | text |
+| T1 | C2 |  | Uncorrected errors | Non-native developing |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Uncorrected errors | Non-native developing |  | main | ✓ |  | 2.3 | 1.2 |  |  |  | text |
+| T1 | C2 |  | Uncorrected errors | multiple disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Uncorrected errors | multiple disadvantaged statuses |  | main | ✓ |  | 3.1 |  |  |  |  | text |
+| T1 | C2 |  | Uncorrected errors | no disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Uncorrected errors | no disadvantaged statuses |  | main | ✓ |  | 0.6 |  |  |  |  | text |
+| T1 | C2 |  | Acceptance of AI suggestions without modification | Non-native developing |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Acceptance of AI suggestions without modification | Non-native developing |  | main | ✓ |  | 67 |  |  |  |  | text |
+| T1 | C2 |  | Acceptance of AI suggestions without modification | Native English |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Acceptance of AI suggestions without modification | Native English |  | main | ✓ |  | 31 |  |  |  |  | text |
 
-### Checks: 1 failing, 7 warnings
+### Checks: 4 failing, 43 warnings
 
-- **fail** `tasks[0].arms[1].confidence.arm` low_confidence: Descriptive arm required by prompt format but absent as independent group in experimental design.
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_UncorrectedErrors
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Accessibility
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_ErrorDetection
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_SelfEfficacy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Time
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_WritingQuality
+- **fail** `tasks[0].results[58].stats` quote_not_found: quote not found in the PDF text (p. 17): "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)"
+- **fail** `tasks[0].results[58].effect` quote_not_found: quote not found in the PDF text (p. 17): "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)"
+- **fail** `tasks[0].results[60].stats` quote_not_found: quote not found in the PDF text (p. 17): "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)"
+- **fail** `tasks[0].results[60].effect` quote_not_found: quote not found in the PDF text (p. 17): "They accepted AI suggestions without modification 67% of the time (vs. 31% for native speakers)"
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 240 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 240 is on the cited page but not in the quote
+- **warn** `tasks[0].arms` baseline_ai_role: a no-AI reference arm has an AI role
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
 - **warn** `estimates[est_E7_1]` duplicate_numbers_across_estimands: the same numbers (effect_value = 2, mean_treat = 8.4, mean_ref = 6.4) under estimands E11, E7: est_E7_1, est_E11_1
+- **info** `estimates[est_E1_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E2_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E3_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E4_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E6_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E7_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E8_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E10_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E11_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E13_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E13_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E14_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E14_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E15_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E16_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E17_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E18_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E20_1]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_E21_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E22_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E27_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E28_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E29_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E33_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E34_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E35_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E36_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E37_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E38_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E39_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E41_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_E42_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 3 of 3; outcomes 6 of 6
-- estimands: 40 in both runs, 0 only here, 2 only in r2
-- estimates: 9 stable, 21 with a differing field, 0 without a counterpart in r2, 8 extra in r2 (1 matched by their cell under another estimand)
-- design cells equal: study 12/14, tasks 4/4, arms 22/24
-- design cells over 0 runs and the primary: 36 agree, 6 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 1 of 1 aligned (1 in r2); arms 3 of 3; outcomes 7 of 7
+- estimands: 43 in both runs, 0 only here, 0 only in r2
+- estimates: 31 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 13/14, tasks 4/4, arms 20/24
+- design cells over 0 runs and the primary: 33 agree, 8 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate est_E1_1: run r2 gives n_obs=240
-- `tasks[0].results[3]`: estimate est_E2_1: run r2 gives n_obs=80
-- `tasks[0].results[5]`: estimate est_E3_1: run r2 gives n_obs=80
-- `tasks[0].results[7]`: estimate est_E4_1: run r2 gives n_obs=80
-- `tasks[0].results[9]`: estimate est_E6_1: run r2 gives n_obs=80
-- `tasks[0].results[11]`: estimate est_E7_1: run r2 gives n_obs=80
-- `tasks[0].results[13]`: estimate est_E8_1: run r2 gives n_obs=80
-- `tasks[0].results[15]`: estimate est_E10_1: run r2 gives n_obs=80
-- `tasks[0].results[17]`: estimate est_E11_1: run r2 gives n_obs=160
-- `tasks[0].results[27]`: estimate est_E16_1: run r2 gives n_obs=240
-- `tasks[0].results[29]`: estimate est_E17_1: run r2 gives n_obs=80
-- `tasks[0].results[31]`: estimate est_E18_1: run r2 gives n_obs=160
-- `tasks[0].results[33]`: estimate est_E20_1: run r2 gives n_obs=240
-- `tasks[0].results[35]`: estimate est_E21_1: run r2 gives n_obs=80
-- `tasks[0].results[37]`: estimate est_E22_1: run r2 gives n_obs=160
-- `tasks[0].results[39]`: estimate est_E27_1: run r2 gives n_obs=80
-- `tasks[0].results[41]`: estimate est_E28_1: run r2 gives n_obs=80
-- `tasks[0].results[43]`: estimate est_E29_1: run r2 gives n_obs=80
-- `tasks[0].results[49]`: estimate est_E34_1: run r2 gives n_obs=80
-- `tasks[0].results[51]`: estimate est_E35_1: run r2 gives n_obs=80
-- `tasks[0].results[53]`: estimate est_E36_1: run r2 gives n_obs=80
-- `study.incentivized`: 'no' by 2 of 3 readings; also not_stated (1)
-- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('productivity',) (1)
-- `tasks[0].arms[0].control_type`: 'no_ai_concurrent' by 2 of 3 readings; also other (1)
-- `tasks[0].arms[0].sample_expertise`: 'novice' by 2 of 3 readings; also intermediate (1)
-- `tasks[0].arms[1].sample_expertise`: 'novice' by 2 of 3 readings; also intermediate (1)
-- `tasks[0].arms[2].sample_expertise`: 'novice' by 2 of 3 readings; also intermediate (1)
+- `study.incentivized`: 'not_stated' by 2 of 3 readings; also no (1)
+- `study.focus_topic_secondary`: ('productivity',) by 2 of 3 readings; also () (1)
+- `tasks[0].arms[0].sample_expertise`: 'intermediate' by 2 of 3 readings; also novice (1)
+- `tasks[0].arms[1].sample_expertise`: 'intermediate' by 2 of 3 readings; also novice (1)
+- `tasks[0].arms[2].sample_expertise`: 'intermediate' by 2 of 3 readings; also novice (1)
+- `tasks[0].arms[2].ai_role`: 'open_ended_assistance' by 2 of 3 readings; also none (1)
+- `tasks[0].arms[2].is_agentic`: False by 2 of 3 readings; also None (1)
+- `tasks[0].arms[2].ai_measure`: 'experimental_access' by 2 of 3 readings; also None (1)

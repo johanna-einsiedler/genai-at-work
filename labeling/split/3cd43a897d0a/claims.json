@@ -2,15 +2,15 @@
  "record_id": "3cd43a897d0a",
  "title": "The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot",
  "status": "done",
- "at": "2026-11-17 12:37",
+ "at": "2026-11-30 23:25",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 3955,
-  "output_tokens": 517,
-  "thinking_tokens": 2512
+  "input_tokens": 4493,
+  "output_tokens": 528,
+  "thinking_tokens": 2231
  },
- "cost": 0.044258,
+ "cost": 0.042094,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -89,36 +89,36 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E2_1",
-    "E2_2",
-    "E6_1",
-    "E6_3"
+    "est_ms_pr_dur_1",
+    "est_ms_pr_dur_2",
+    "est_acc_pr_dur_2",
+    "est_acc_pr_dur_3"
    ],
    "coverage": "exact",
-   "why": "12.92% and 21.83% match estimates E2_2 and E2_1 for pull requests at Microsoft, and 7.51% and 8.69% match estimates E6_3 and E6_1 for pull requests at Accenture.",
+   "why": "The numbers 12.92%, 21.83%, 7.51%, and 8.69% exactly match the effects on pull requests at Microsoft and Accenture across different specifications.",
    "number_checks": [
     {
      "number": "12.92%",
      "value": 12.92,
      "from": "abstract",
      "found": "exact",
-     "in": "E2_1",
-     "field": "quote"
+     "in": "est_ms_pr_dur_1",
+     "field": "effect_reported"
     },
     {
      "number": "21.83%",
      "value": 21.83,
      "from": "abstract",
      "found": "exact",
-     "in": "E2_1",
-     "field": "effect_reported"
+     "in": "est_ms_pr_dur_1",
+     "field": "quote"
     },
     {
      "number": "7.51%",
      "value": 7.51,
      "from": "abstract",
      "found": "exact",
-     "in": "E2_1",
+     "in": "est_ms_pr_dur_1",
      "field": "quote"
     },
     {
@@ -126,7 +126,7 @@
      "value": 8.69,
      "from": "abstract",
      "found": "exact",
-     "in": "E2_1",
+     "in": "est_ms_pr_dur_1",
      "field": "quote"
     },
     {
@@ -134,23 +134,23 @@
      "value": 12.92,
      "from": "I15",
      "found": "exact",
-     "in": "E2_1",
-     "field": "quote"
+     "in": "est_ms_pr_dur_1",
+     "field": "effect_reported"
     },
     {
      "number": "21.83%",
      "value": 21.83,
      "from": "I15",
      "found": "exact",
-     "in": "E2_1",
-     "field": "effect_reported"
+     "in": "est_ms_pr_dur_1",
+     "field": "quote"
     },
     {
      "number": "7.51%",
      "value": 7.51,
      "from": "I15",
      "found": "exact",
-     "in": "E2_1",
+     "in": "est_ms_pr_dur_1",
      "field": "quote"
     },
     {
@@ -158,7 +158,7 @@
      "value": 8.69,
      "from": "I15",
      "found": "exact",
-     "in": "E2_1",
+     "in": "est_ms_pr_dur_1",
      "field": "quote"
     }
    ],
@@ -195,7 +195,7 @@
    "note": "The introduction mentions the poor precision (power) and its causes, but does not explicitly restate the finding about needing to weight periods differently to reach statistical significance.",
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record only contains point estimates and lacks data on the precision of the estimates, statistical significance under different specifications, compliance rates, or organizational changes.",
+   "why": "The claim discusses qualitative details about experimental compliance, organizational changes, sample size power, and statistical significance depending on weighting (like the SLATE specification), which are not captured in the outcome estimates themselves.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -321,25 +321,23 @@
   }
  ],
  "estimates_claimed": {
-  "E2_1": [
+  "est_ms_pr_dur_1": [
    "A3"
   ],
-  "E2_2": [
+  "est_ms_pr_dur_2": [
    "A3"
   ],
-  "E6_1": [
+  "est_acc_pr_dur_2": [
    "A3"
   ],
-  "E6_3": [
+  "est_acc_pr_dur_3": [
    "A3"
   ]
  },
  "main_unclaimed": [
-  "E1_1",
-  "E4_1",
-  "E5_1",
-  "E7_1",
-  "E8_1"
+  "est_ms_loc_dur_1",
+  "est_acc_commits_dur_1",
+  "est_acc_builds_dur_2"
  ],
  "counts": {
   "sentences": 4,

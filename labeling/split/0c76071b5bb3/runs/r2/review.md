@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (0c76071b5bb3)
 
-Four passes run 2026-11-17 04:51 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 159,739 input and 102,709 output tokens, about $1.55. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:22 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 50,034 input and 11,539 output tokens, about $0.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,89 +8,73 @@ Four passes run 2026-11-17 04:51 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Customer Support Chat | Agents provide chat-based technical support to US-based small business owners using business process software. Agents diagnose technical problems and attempt to resolve issues while maintaining high customer satisfaction. | 5,179 customer support agents | p. 3 ✓ “We study the adoption of a generative AI tool that provides conversational guidance for customer support agents. ... data from 5,000 agents working for a Fortune 500 software firm” |
+| T1 | Customer support chat | Providing technical support to customers via chat. | 5,179 customer support agents working for a Fortune 500 enterprise software company | p. 9 ✓ “answering technical support questions from US-based small business owners.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | No AI (Never Treated and Pre-Treatment) | Agents handle customer chats without access to the AI tool (combines never-treated agents and the pre-rollout periods of eventually treated agents). | Agents not yet given access or never given access | 3523 | p. 53 ✓ “Agents \| 5,179 (All) \| 3,523 (Never Treated) \| 1,341 (Treated, Pre)” | p. 13 ✓ “Table 1 provides details on sample characteristics, divided into three groups: agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access” |
-| C2 | T1 | yes | none | No comparison (Descriptive) | Used as a baseline for purely descriptive outcomes within the treatment arm, such as adherence over time. | Treated agents | 1636 | p. 53 ✓ “1,636 (Treated, Post)” | p. 20 ✓ “The AI tool we study makes suggestions, but agents are ultimately responsible for what they say to the customer.” |
-| T1 | T1 |  |  | AI Assistant | Agents are given access to an AI assistant that monitors chats and provides real-time text suggestions and links to technical documentation. | Treated agents post-rollout | 1636 | p. 53 ✓ “1,636 (Treated, Post)” | p. 13 ✓ “The AI system we study is designed to augment, rather than replace, human agents. The output is shown only to the agent, who has full discretion over whether to incorporate” |
+| C | T1 | yes | no_ai_prior | No AI access (Control) | Standard customer support work without generative AI recommendations. | Customer service agents before receiving the AI tool or who never receive it | 5179 | p. 11 ✓ “3 million chats by 5,179 agents.” | p. 11 ✓ “agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)” |
+| T1 | T1 |  |  | AI model deployed | Access to generative AI recommendations for customer responses and technical links. | Customer service agents who receive access to the AI tool | 1636 | p. 11 ✓ “we observe 1.2 million chats by 1,636 agents in the post-AI period.” | p. 2 ✓ “monitors customer chats and provides agents with real-time suggestions for how to respond.” |
+| T2 | T1 |  |  | AI system outage | Periods during which the AI system fails to provide recommendations to agents who otherwise have access. | Agents experiencing a software outage after deployment |  |  | p. 20 ✓ “periods in which a significant fraction of chats are impacted by outages.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Resolutions Per Hour | chats per hour | up | performance | throughput | productivity_time | worker | Extracted from firm's internal software systems and chat logs. | p. 14 ✓ “Our primary measure of productivity is resolutions per hour (RPH), the number of chats a worker is able to successfully resolve per hour.” |
-| O2 | Average Handle Time | minutes | down | performance | duration | productivity_time | worker | Extracted from firm's internal software systems and chat logs. | p. 14 ✗ “We measure these individually as, respectively, average handle time (AHT), the average time an agent takes to finish a chat” |
-| O3 | Chats Per Hour | chats per hour | up | performance | throughput | productivity_time | worker | Extracted from firm's internal software systems and chat logs. | p. 14 ✓ “conversation, the number of conversations they are able to handle per hour” |
-| O4 | Resolution Rate | share | up | performance | pass_rate | productivity_quality | worker | Extracted from firm's internal software systems and chat logs. | p. 12 ✓ “resolution rate,” the share of conversations that the agent successfully resolves” |
-| O5 | Customer Satisfaction (NPS) | score | up | performance | rating | productivity_quality | recipient | Calculated by randomly surveying customers after a chat and assessing recommendations. | p. 14 ✓ “net promoter score (NPS), which is collected by the firm from post-call customer surveys.” |
-| O6 | Customer Sentiment | score (-1 to 1) | up | behaviour |  | secondary_outcome | recipient | Calculated using SiEBERT sentiment analysis on chat text. | p. 5 ✓ “how customers treat agents, as measured by the sentiment of their chat messages.” |
-| O7 | Agent Sentiment | score (-1 to 1) | up | behaviour |  | secondary_outcome | worker | Calculated using SiEBERT sentiment analysis on chat text. | p. 26 ✓ “In a given conversation, we compute separate sentiment scores for both” |
-| O8 | Chat Escalation | share | down | performance | error_count | productivity_quality | worker | Extracted from firm's internal chat logs. | p. 27 ✓ “The outcome variable we focus on is the share of an agent’s chats in which a customer requests to speak to a manager or supervisor” |
-| O9 | Worker Attrition | probability | down | labour_market |  | employment_hiring | worker | Extracted from firm's employment records. | p. 37 ✗ “Graphs the effect of AI assistance on the likelihood of worker attrition” |
-| O10 | AI Adherence | share | up | behaviour |  | adoption_usage | worker | Extracted from AI software interaction logs. | p. 20 ✓ “We measure “adherence” starting at the chat level, using the share of AI recommendations that each agent follows.” |
-| O11 | Within-Person Textual Similarity | cosine similarity | neutral | behaviour |  | performance_dispersion | worker | Cosine similarity of text embeddings using all-MiniLM-L6-v2. | p. 37 ✗ “within-person textual similarity relative to the pre-AI window, and textual change separated by high and low skill.” |
-| O12 | Across-Person Textual Similarity | cosine similarity | neutral | behaviour |  | performance_dispersion | worker | Cosine similarity of text embeddings using all-MiniLM-L6-v2. | p. 49 ✓ “plots the average text similarity between the top and bottom quintile of agents. The blue line” |
+| o_rph | Resolutions per hour (RPH) | chats per hour | up | performance | throughput | productivity_time | worker | calculated by our data firm based on resolution and handling metrics | p. 12 ✓ “the number of chats a worker is able to successfully resolve per hour” |
+| o_log_rph | Log Resolutions per hour | log chats per hour | up | performance | throughput | productivity_time | worker | calculated by taking the natural log of RPH | p. 14 ✓ “Columns 4 through 6 produce these same patterns and magnitudes for the log of RPH.” |
+| o_aht | Average handle time (AHT) | minutes | down | performance | duration | productivity_time | worker | average length of time an agent takes to finish a chat | p. 12 ✓ “the average time an agent takes to finish a chat” |
+| o_log_aht | Log Average handle time | log minutes | down | performance | duration | productivity_time | worker | log transformation of handle time | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| o_cph | Chats per hour (CPH) | chats per hour | up | performance | throughput | productivity_time | worker | accounting for multiple simultaneous conversations | p. 12 ✓ “the number of conversations they are able to handle per hour” |
+| o_log_cph | Log Chats per hour | log chats per hour | up | performance | throughput | productivity_time | worker | log transformation of chats per hour | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| o_rr | Resolution rate | share | up | performance | pass_rate | productivity_quality | worker | share of conversations that the agent successfully resolves | p. 12 ✓ “the share of conversations that the agent successfully resolves” |
+| o_log_rr | Log Resolution rate | log share | up | performance | pass_rate | productivity_quality | worker | log transformation of resolution rate | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| o_nps | Net promoter score (NPS) | score | up | subjective |  | secondary_outcome | recipient | randomly surveying customers after a chat | p. 12 ✓ “percentage of customers who would recommend an agent minus the percentage who would not.” |
+| o_log_nps | Log Net promoter score | log score | up | subjective |  | secondary_outcome | recipient | log transformation of net promoter score | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| o_cust_sent | Mean customer sentiment | index -1 to 1 | up | subjective |  | secondary_outcome | recipient | using SiEBERT, an LLM fine-tuned for sentiment analysis | p. 24 ✗ “We compute separate sentiment scores for both agent and customer text.” |
+| o_agent_sent | Mean agent sentiment | index -1 to 1 | up | subjective |  | secondary_outcome | worker | using SiEBERT sentiment analysis | p. 26 ✓ “In a given conversation, we compute separate sentiment scores for both” |
+| o_manager | Share of chats requesting manager assistance | percentage | down | behaviour |  | productivity_quality | recipient | share of an agent's chats in which a customer requests to speak to a manager | p. 25 ✓ “the share of an agent’s chats in which a customer requests to speak to a manager or supervisor” |
+| o_attrition | Attrition Likelihood | percentage | down | labour_market |  | employment_hiring | worker | tracking if agents leave the firm | p. 26 ✓ “compare attrition rates among treated agents to those of untreated agents with the same tenure.” |
+| o_call_duration | Call duration | log minutes | down | performance | duration | productivity_time | worker | chat level duration during outages | p. 20 ✓ “decline in the duration of individual chats” |
+| o_text_sim | Within-person textual similarity | cosine similarity | neutral | performance | dispersion | performance_dispersion | worker | cosine similarities of their associated vectors using all-MiniLM-L6-v2 | p. 22 ✓ “compare the similarity of conversations by looking at the cosine similarities of their associated vectors” |
+| o_text_diff | Textual Difference Pre vs Post AI | difference in cosine similarity | neutral | behaviour |  | other | worker | difference between pre-AI corpus and post-AI corpus | p. 23 ✓ “pre- versus post-deployment change in textual content” |
+| o_text_sim_hl | Across-person text similarity (High vs Low Skill) | cosine similarity | up | performance | dispersion | performance_dispersion | worker | cosine similarity between high- and low-skill agents | p. 23 ✓ “cosine similarity between high- and low-skill agents at specific moments in calendar time” |
+| o_adherence | AI Percent Adherence | percentage | up | behaviour |  | adoption_usage | worker | clicking to copy suggested text or inputting something similar | p. 18 ✓ “share of AI recommendations that each agent follows.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 2, Table A.1 | In T1, T1_AI versus C1 on RPH, for Full sample. | p. 16 ✓ “Table 2 examines the impact of the deployment of the AI model on our primary measure of productivity” |
-| E2 | T1 | T1 vs C | O1 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 3, Figure A.3 | In T1, T1_AI versus C1 on RPH, for Full sample, at Months -10 to 5. | p. 16 ✓ “Figure 3 shows the accompanying IW event study estimates of Sun and Abraham (2021) for the impact of AI assistance on RPH” |
-| E3 | T1 | T1 vs C | O1 | Skill quintiles |  | ai_vs_no_ai |  | Figure 5 | In T1, T1_AI versus C1 on RPH, for Skill quintiles. | p. 40 ✓ “plot the impacts of AI model deployment on log(resolutions per hour) for different” |
-| E4 | T1 | T1 vs C | O1 | Tenure groups |  | ai_vs_no_ai |  | Figure 5 | In T1, T1_AI versus C1 on RPH, for Tenure groups. | p. 40 ✓ “plot the impacts of AI model deployment on log(resolutions per hour) for different groups” |
-| E5 | T1 | T1 vs C | O1 | Deployment cohorts | Tenure 0 to 10 Months | ai_vs_no_ai |  | Figure 8 | In T1, T1_AI versus C1 on RPH, for Deployment cohorts, at Tenure 0 to 10 Months. | p. 43 ✗ “Plots the relationship between productivity (resolutions per hour) and job tenure across different deployment cohorts.” |
-| E6 | T1 | T1 vs C | O1 | Initial Adherence quintiles |  | ai_vs_no_ai |  | Figure 9 | In T1, T1_AI versus C1 on RPH, for Initial Adherence quintiles. | p. 44 ✗ “Shows the distribution of AI adherence and the heterogeneous impact of AI on resolutions per hour by initial adherence quintiles.” |
-| E7 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 3 | In T1, T1_AI versus C1 on AHT, for Full sample. | p. 16 ✓ “In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.” |
-| E8 | T1 | T1 vs C | O2 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 4 | In T1, T1_AI versus C1 on AHT, for Full sample, at Months -10 to 5. | p. 17 ✓ “Figure 4 presents the accompanying event studies for additional outcomes. We see immediate impacts on average handle time” |
-| E9 | T1 | T1 vs C | O2 | Skill quintiles |  | ai_vs_no_ai |  | Figure 6 | In T1, T1_AI versus C1 on AHT, for Skill quintiles. | p. 41 ✗ “Shows the impacts of AI deployment on additional productivity metrics broken down by pre-deployment worker skill quintiles.” |
-| E10 | T1 | T1 vs C | O2 | Tenure groups |  | ai_vs_no_ai |  | Figure 7 | In T1, T1_AI versus C1 on AHT, for Tenure groups. | p. 42 ✗ “Plots the impacts of AI deployment on additional productivity metrics broken down by pre-AI worker tenure groups.” |
-| E11 | T1 | T1 vs C | O2 | Deployment cohorts | Tenure 0 to 10 Months | ai_vs_no_ai |  | Figure A.4 | In T1, T1_AI versus C1 on AHT, for Deployment cohorts, at Tenure 0 to 10 Months. | p. 61 ✗ “Plots the experience curves mapping various productivity outcomes over job tenure across different deployment cohorts.” |
-| E12 | T1 | T1 vs C | O2 | Initial Adherence quintiles |  | ai_vs_no_ai |  | Figure A.5 | In T1, T1_AI versus C1 on AHT, for Initial Adherence quintiles. | p. 62 ✓ “plot the impact of AI model deployment on additional measures of performance by quintile of initial adherence, the share” |
-| E13 | T1 | T1 vs C | O2 | Non-outage periods | Weeks -20 to 20 | ai_vs_no_ai |  | Figure 11 | In T1, T1_AI versus C1 on AHT, for Non-outage periods, at Weeks -20 to 20. | p. 22 ✓ “Figure 11 examines the impact of access to the AI system for chats that occur during and outside these outage periods.” |
-| E14 | T1 | T1 vs C | O2 | Outage periods | Weeks -20 to 20 | ai_vs_no_ai |  | Figure 11 | In T1, T1_AI versus C1 on AHT, for Outage periods, at Weeks -20 to 20. | p. 22 ✓ “Figure 11 examines the impact of access to the AI system for chats that occur during and outside these outage periods.” |
-| E15 | T1 | T1 vs C | O2 | High Initial Adherence during outages | Weeks -20 to 20 | ai_vs_no_ai |  | Figure 12 | In T1, T1_AI versus C1 on AHT, for High Initial Adherence during outages, at Weeks -20 to 20. | p. 23 ✓ “In Figure 12, we split our main outage event studies by worker’s initial AI adherence” |
-| E16 | T1 | T1 vs C | O2 | Low Initial Adherence during outages | Weeks -20 to 20 | ai_vs_no_ai |  | Figure 12 | In T1, T1_AI versus C1 on AHT, for Low Initial Adherence during outages, at Weeks -20 to 20. | p. 23 ✓ “In Figure 12, we split our main outage event studies by worker’s initial AI adherence” |
-| E17 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Table 3 | In T1, T1_AI versus C1 on CPH, for Full sample. | p. 16 ✓ “In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.” |
-| E18 | T1 | T1 vs C | O3 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 4 | In T1, T1_AI versus C1 on CPH, for Full sample, at Months -10 to 5. | p. 17 ✓ “Figure 4 presents the accompanying event studies for additional outcomes.” |
-| E19 | T1 | T1 vs C | O3 | Skill quintiles |  | ai_vs_no_ai |  | Figure 6 | In T1, T1_AI versus C1 on CPH, for Skill quintiles. | p. 41 ✗ “Shows the impacts of AI deployment on additional productivity metrics broken down by pre-deployment worker skill quintiles.” |
-| E20 | T1 | T1 vs C | O3 | Tenure groups |  | ai_vs_no_ai |  | Figure 7 | In T1, T1_AI versus C1 on CPH, for Tenure groups. | p. 42 ✗ “Plots the impacts of AI deployment on additional productivity metrics broken down by pre-AI worker tenure groups.” |
-| E21 | T1 | T1 vs C | O3 | Deployment cohorts | Tenure 0 to 10 Months | ai_vs_no_ai |  | Figure A.4 | In T1, T1_AI versus C1 on CPH, for Deployment cohorts, at Tenure 0 to 10 Months. | p. 61 ✗ “Plots the experience curves mapping various productivity outcomes over job tenure across different deployment cohorts.” |
-| E22 | T1 | T1 vs C | O3 | Initial Adherence quintiles |  | ai_vs_no_ai |  | Figure A.5 | In T1, T1_AI versus C1 on CPH, for Initial Adherence quintiles. | p. 62 ✓ “plot the impact of AI model deployment on additional measures of performance by quintile of initial adherence, the share” |
-| E23 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Table 3 | In T1, T1_AI versus C1 on RR, for Full sample. | p. 16 ✓ “In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.” |
-| E24 | T1 | T1 vs C | O4 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 4 | In T1, T1_AI versus C1 on RR, for Full sample, at Months -10 to 5. | p. 17 ✓ “Figure 4 presents the accompanying event studies for additional outcomes.” |
-| E25 | T1 | T1 vs C | O4 | Skill quintiles |  | ai_vs_no_ai |  | Figure 6 | In T1, T1_AI versus C1 on RR, for Skill quintiles. | p. 41 ✗ “Shows the impacts of AI deployment on additional productivity metrics broken down by pre-deployment worker skill quintiles.” |
-| E26 | T1 | T1 vs C | O4 | Tenure groups |  | ai_vs_no_ai |  | Figure 7 | In T1, T1_AI versus C1 on RR, for Tenure groups. | p. 42 ✗ “Plots the impacts of AI deployment on additional productivity metrics broken down by pre-AI worker tenure groups.” |
-| E27 | T1 | T1 vs C | O4 | Deployment cohorts | Tenure 0 to 10 Months | ai_vs_no_ai |  | Figure A.4 | In T1, T1_AI versus C1 on RR, for Deployment cohorts, at Tenure 0 to 10 Months. | p. 61 ✗ “Plots the experience curves mapping various productivity outcomes over job tenure across different deployment cohorts.” |
-| E28 | T1 | T1 vs C | O4 | Initial Adherence quintiles |  | ai_vs_no_ai |  | Figure A.5 | In T1, T1_AI versus C1 on RR, for Initial Adherence quintiles. | p. 62 ✓ “plot the impact of AI model deployment on additional measures of performance by quintile of initial adherence, the share” |
-| E29 | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Table 3 | In T1, T1_AI versus C1 on NPS, for Full sample. | p. 16 ✓ “In Table 3, we report additional results using our preferred specification with year-month, agent, and agent tenure fixed effects.” |
-| E30 | T1 | T1 vs C | O5 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 4 | In T1, T1_AI versus C1 on NPS, for Full sample, at Months -10 to 5. | p. 17 ✓ “Figure 4 presents the accompanying event studies for additional outcomes.” |
-| E31 | T1 | T1 vs C | O5 | Skill quintiles |  | ai_vs_no_ai |  | Figure 6 | In T1, T1_AI versus C1 on NPS, for Skill quintiles. | p. 41 ✗ “Shows the impacts of AI deployment on additional productivity metrics broken down by pre-deployment worker skill quintiles.” |
-| E32 | T1 | T1 vs C | O5 | Tenure groups |  | ai_vs_no_ai |  | Figure 7 | In T1, T1_AI versus C1 on NPS, for Tenure groups. | p. 42 ✗ “Plots the impacts of AI deployment on additional productivity metrics broken down by pre-AI worker tenure groups.” |
-| E33 | T1 | T1 vs C | O5 | Deployment cohorts | Tenure 0 to 10 Months | ai_vs_no_ai |  | Figure A.4 | In T1, T1_AI versus C1 on NPS, for Deployment cohorts, at Tenure 0 to 10 Months. | p. 61 ✗ “Plots the experience curves mapping various productivity outcomes over job tenure across different deployment cohorts.” |
-| E34 | T1 | T1 vs C | O5 | Initial Adherence quintiles |  | ai_vs_no_ai |  | Figure A.5 | In T1, T1_AI versus C1 on NPS, for Initial Adherence quintiles. | p. 62 ✓ “plot the impact of AI model deployment on additional measures of performance by quintile of initial adherence, the share” |
-| E35 | T1 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T1_AI versus C1 on Customer Sentiment, for Full sample. | p. 27 ✓ “Column 1 of Table 4, access to AI improves the mean customer sentiments” |
-| E36 | T1 | T1 vs C | O6 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 15 | In T1, T1_AI versus C1 on Customer Sentiment, for Full sample, at Months -10 to 5. | p. 27 ✓ “In Panel C, we see an immediate and persistent improvement in customer sentiment.” |
-| E37 | T1 | T1 vs C | O6 | Tenure groups |  | ai_vs_no_ai |  | Figure A.8 | In T1, T1_AI versus C1 on Customer Sentiment, for Tenure groups. | p. 27 ✓ “Appendix Figure A.8 examines whether access to AI has different impacts for across agents.” |
-| E38 | T1 | T1 vs C | O6 | Skill quintiles |  | ai_vs_no_ai |  | Figure A.8 | In T1, T1_AI versus C1 on Customer Sentiment, for Skill quintiles. | p. 27 ✓ “Appendix Figure A.8 examines whether access to AI has different impacts for across agents.” |
-| E39 | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T1_AI versus C1 on Agent Sentiment, for Full sample. | p. 27 ✓ “Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points” |
-| E40 | T1 | T1 vs C | O7 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 15 | In T1, T1_AI versus C1 on Agent Sentiment, for Full sample, at Months -10 to 5. | p. 27 ✓ “In Panel D, we see no detectable effect for agent sentiment” |
-| E41 | T1 | T1 vs C | O8 | Full sample | Months -10 to 5 | ai_vs_no_ai |  | Figure 16 | In T1, T1_AI versus C1 on Chat Escalation, for Full sample, at Months -10 to 5. | p. 27 ✓ “In Figure 16, consider the impact of access to AI-assistance on the frequency of chat escalation.” |
-| E42 | T1 | T1 vs C | O8 | Skill quintiles |  | ai_vs_no_ai |  | Figure A.9 | In T1, T1_AI versus C1 on Chat Escalation, for Skill quintiles. | p. 28 ✓ “In Appendix Figure A.9, we consider how these patterns change by the skill and experience of the worker.” |
-| E43 | T1 | T1 vs C | O8 | Tenure groups |  | ai_vs_no_ai |  | Figure A.9 | In T1, T1_AI versus C1 on Chat Escalation, for Tenure groups. | p. 28 ✓ “In Appendix Figure A.9, we consider how these patterns change by the skill and experience of the worker.” |
-| E44 | T1 | T1 vs C | O9 | Tenure groups |  | ai_vs_no_ai |  | Figure 17 | In T1, T1_AI versus C1 on Worker Attrition, for Tenure groups. | p. 28 ✓ “Figure 17 plots the impact of AI access on attrition: Panel A considers how this varies by agent tenure” |
-| E45 | T1 | T1 vs C | O9 | Skill quintiles |  | ai_vs_no_ai |  | Figure 17 | In T1, T1_AI versus C1 on Worker Attrition, for Skill quintiles. | p. 28 ✓ “Figure 17 plots the impact of AI access on attrition: Panel A considers how this varies by agent tenure” |
-| E46 | T1 | T1 vs C2 | O10 | Full sample |  | other |  | Figure 9 | In T1, T1_AI versus C2 on AI Adherence, for Full sample. | p. 20 ✓ “Panel A of Figure 9 shows the distribution of average agent-month-level adherence for our post-AI sample” |
-| E47 | T1 | T1 vs C2 | O10 | Initial Adherence terciles | Months 0 to 5 | other |  | Figure 10, Figure A.6 | In T1, T1_AI versus C2 on AI Adherence, for Initial Adherence terciles, at Months 0 to 5. | p. 21 ✓ “Figure 10 plots the evolution of AI adherence over time, for various categories of agents.” |
-| E48 | T1 | T1 vs C2 | O10 | Tenure terciles | Months 0 to 5 | other |  | Figure 10, Figure A.6 | In T1, T1_AI versus C2 on AI Adherence, for Tenure terciles, at Months 0 to 5. | p. 21 ✓ “Figure 10 plots the evolution of AI adherence over time, for various categories of agents.” |
-| E49 | T1 | T1 vs C2 | O10 | Skill terciles | Months 0 to 5 | other |  | Figure 10, Figure A.6 | In T1, T1_AI versus C2 on AI Adherence, for Skill terciles, at Months 0 to 5. | p. 21 ✓ “Figure 10 plots the evolution of AI adherence over time, for various categories of agents.” |
-| E50 | T1 | T1 vs C | O11 | Full sample | Weeks -10 to 10 | ai_vs_no_ai |  | Figure 13 | In T1, T1_AI versus C1 on Within-Person Textual Similarity, for Full sample, at Weeks -10 to 10. | p. 24 ✓ “Panel A of Figure 13 plots the cosine similarity associated with these comparisons, We find that textual similarity to the pre-AI window is stable” |
-| E51 | T1 | T1 vs C | O11 | Low and High Skill |  | interaction |  | Figure 13 | In T1, T1_AI versus C1 on Within-Person Textual Similarity, for Low and High Skill. | p. 25 ✓ “Next, Panel B of Figure 13 compares the magnitude of this pre- versus post-deployment change in textual content varies by pre-AI worker skill.” |
-| E52 | T1 | T1 vs C | O12 | Full sample |  | ai_vs_no_ai |  | Figure 14 | In T1, T1_AI versus C1 on Across-Person Textual Similarity, for Full sample. | p. 25 ✓ “Figure 14 considers whether individual level changes in communication lead low- and high-skill workers to sound more alike.” |
+| est_rph_full | T1 | T1 vs C | o_rph | full sample |  | ai_vs_no_ai |  | Table 2 | In Customer support chat, AI model deployed versus No AI access (Control) on Resolutions per hour (RPH) | p. 14 ✓ “access to AI recommendations increases resolutions per hour by 0.47 chats” |
+| est_log_rph_full | T1 | T1 vs C | o_log_rph | full sample |  | ai_vs_no_ai |  | Table 2, Table A.1, Figure A.3 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour | p. 14 ✓ “Columns 4 through 6 produce these same patterns and magnitudes for the log of RPH.” |
+| est_aht_full | T1 | T1 vs C | o_aht | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Average handle time (AHT) | p. 14 ✓ “Column 1 documents a 3.8 minute decrease in the average duration of customer chats” |
+| est_cph_full | T1 | T1 vs C | o_cph | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Chats per hour (CPH) | p. 14 ✓ “Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.” |
+| est_rr_full | T1 | T1 vs C | o_rr | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Resolution rate | p. 14 ✓ “Column 3 of Table 3 indicates a small 1.3 percentage point increase in chat resolution rates” |
+| est_nps_full | T1 | T1 vs C | o_nps | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Net promoter score (NPS) | p. 15 ✓ “Column 4 finds no economically significant change in customer satisfaction” |
+| est_log_aht_full | T1 | T1 vs C | o_log_aht | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Average handle time | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| est_log_cph_full | T1 | T1 vs C | o_log_cph | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Chats per hour | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| est_log_rr_full | T1 | T1 vs C | o_log_rr | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolution rate | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| est_log_nps_full | T1 | T1 vs C | o_log_nps | full sample |  | ai_vs_no_ai |  | Table 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Net promoter score | p. 15 ✓ “Columns 5 through 8 report these results for logged outcomes.” |
+| est_cust_sent_full | T1 | T1 vs C | o_cust_sent | full sample |  | ai_vs_no_ai |  | Table 4 | In Customer support chat, AI model deployed versus No AI access (Control) on Mean customer sentiment | p. 25 ✓ “access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points” |
+| est_agent_sent_full | T1 | T1 vs C | o_agent_sent | full sample |  | ai_vs_no_ai |  | Table 4 | In Customer support chat, AI model deployed versus No AI access (Control) on Mean agent sentiment | p. 25 ✓ “Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points” |
+| est_log_rph_skill_q1 | T1 | T1 vs C | o_log_rph | Lowest skill quintile |  | ai_vs_no_ai |  | Figure 5 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for Lowest skill quintile | p. 15 ✓ “productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile” |
+| est_log_rph_skill_q5 | T1 | T1 vs C | o_log_rph | Highest skill quintile |  | ai_vs_no_ai |  | Figure 5 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for Highest skill quintile | p. 15 ✓ “AI assistance does not lead to any productivity increase for the most skilled workers” |
+| est_log_rph_tenure_0 | T1 | T1 vs C | o_log_rph | 0 Mos. tenure |  | ai_vs_no_ai |  | Figure 5 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for 0 Mos. tenure | p. 16 ✓ “Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points” |
+| est_log_rph_tenure_12plus | T1 | T1 vs C | o_log_rph | >12 Mos. tenure |  | ai_vs_no_ai |  | Figure 5 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for >12 Mos. tenure | p. 16 ✓ “we see no effect for agents with more than a year of tenure.” |
+| est_log_rph_adh_q1 | T1 | T1 vs C | o_log_rph | Lowest initial adherence quintile |  | ai_vs_no_ai |  | Figure 9 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for Lowest initial adherence quintile | p. 19 ✓ “steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile” |
+| est_log_rph_m0 | T1 | T1 vs C | o_log_rph | full sample | Month 0 | ai_vs_no_ai |  | Figure 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, at Month 0 | p. 14 ✓ “immediate increase in productivity in the first month of deployment.” |
+| est_log_rph_m1 | T1 | T1 vs C | o_log_rph | full sample | Month 1 | ai_vs_no_ai |  | Figure 3 | In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, at Month 1 | p. 14 ✓ “This effect grows slightly in the second month” |
+| est_adh_low_m0 | T1 | T1 vs C | o_adherence | Low initial adherence (bottom tercile) | Month 0 | association |  | Figure 10 | In Customer support chat, AI model deployed versus No AI access (Control) on AI Percent Adherence, for Low initial adherence (bottom tercile), at Month 0 | p. 19 ✓ “those in the bottom tercile initially follow recommendations less than 20% of the time” |
+| est_adh_low_m5 | T1 | T1 vs C | o_adherence | Low initial adherence (bottom tercile) | Month 5 | association |  | Figure 10 | In Customer support chat, AI model deployed versus No AI access (Control) on AI Percent Adherence, for Low initial adherence (bottom tercile), at Month 5 | p. 19 ✓ “by month five, their compliance rates have increased by over 50%” |
+| est_dur_outage_w0 | T1 | T2 vs C | o_call_duration | full sample | Week 0 | ai_vs_no_ai |  | Figure 11 | In Customer support chat, AI system outage versus No AI access (Control) on Call duration, at Week 0 | p. 21 ✓ “we see an immediate decline in the duration of individual chats” |
+| est_dur_outage_w15 | T1 | T2 vs C | o_call_duration | full sample | Week 15 | ai_vs_no_ai |  | Figure 11 | In Customer support chat, AI system outage versus No AI access (Control) on Call duration, at Week 15 | p. 21 ✓ “Panel B shows that the benefit of exposure to AI assistance increases with time during outage periods.” |
+| est_dur_outage_adh_high_w15 | T1 | T2 vs C | o_call_duration | High initial adherence (top tercile) | Week 15 | ai_vs_no_ai |  | Figure 12 | In Customer support chat, AI system outage versus No AI access (Control) on Call duration, for High initial adherence (top tercile), at Week 15 | p. 21 ✓ “Panel A shows that workers with high initial AI adherence see large and fast declines” |
+| est_text_sim_w5 | T1 | T1 vs C | o_text_sim | full sample | Week 5 | pre_vs_post |  | Figure 13 | In Customer support chat, AI model deployed versus No AI access (Control) on Within-person textual similarity, at Week 5 | p. 22 ✓ “conversations 12 to 5 weeks before deployment are quite similar to conversations 4 to 1 week before, but conversations 0 to 12 weeks after are all less similar.” |
+| est_text_diff_q1 | T1 | T1 vs C | o_text_diff | Lowest skill quintile |  | pre_vs_post |  | Figure 13 | In Customer support chat, AI model deployed versus No AI access (Control) on Textual Difference Pre vs Post AI, for Lowest skill quintile | p. 23 ✓ “lower-skill agents (those in the bottom quintile of the pre-AI skill distribution) experience greater textual change” |
+| est_text_sim_hl_full | T1 | T1 vs C | o_text_sim_hl | High skill vs Low skill |  | ai_vs_no_ai |  | Figure 14 | In Customer support chat, AI model deployed versus No AI access (Control) on Across-person text similarity (High vs Low Skill), for High skill vs Low skill | p. 49 ✓ “average text similarity between the top and bottom quintile of agents. The blue line” |
+| est_manager_m5 | T1 | T1 vs C | o_manager | full sample | Month 5 | ai_vs_no_ai |  | Figure 16 | In Customer support chat, AI model deployed versus No AI access (Control) on Share of chats requesting manager assistance, at Month 5 | p. 26 ✓ “almost 25% decline in customer requests to speak to a manager.” |
+| est_attrition_tenure_0 | T1 | T1 vs C | o_attrition | 0 Mos. tenure |  | ai_vs_no_ai |  | Figure 17 | In Customer support chat, AI model deployed versus No AI access (Control) on Attrition Likelihood, for 0 Mos. tenure | p. 26 ✓ “strongest reductions in attrition among newer agents, those with less than 6 months of experience.” |
 
 ## b. The exhibits as printed
 
@@ -122,17 +106,19 @@ Cells found on the page: 31/31 (table_cells).
 |---|---|---|---|---|---|---|
 | Post AI X Ever Treated | 0.468*** | 0.371*** | 0.301*** | 0.221*** | 0.180*** | 0.138*** |
 | Post AI X Ever Treated (SE) | (0.0542) | (0.0520) | (0.0498) | (0.0211) | (0.0188) | (0.0199) |
-| Ever Treated | 0.109* |  | 0.0572* |  |  |  |
-| Ever Treated (SE) | (0.0582) |  | (0.0316) |  |  |  |
+| Ever Treated | 0.109* |  |  | 0.0572* |  |  |
+| Ever Treated (SE) | (0.0582) |  |  | (0.0316) |  |  |
 | Observations | 13,225 | 12,328 | 12,328 | 12,776 | 11,904 | 11,904 |
 | R-squared | 0.250 | 0.563 | 0.575 | 0.260 | 0.571 | 0.592 |
 | Year Month FE | YES | YES | YES | YES | YES | YES |
 | Location FE | YES | YES | YES | YES | YES | YES |
 | Agent FE | - | YES | YES | - | YES | YES |
 | Agent Tenure FE | - | - | YES | - | - | YES |
-| DV Mean | 2.121 |  | 2.174 |  |  | 2.174 |
+| DV Mean | 2.121 | 2.174 | 2.174 |  |  |  |
 
-*Notes:* Robust standard errors in parentheses *** p<0.01, ** p<0.05, * p<0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on our main measure of productivity, resolutions per hour, the number of technical support problems resolved by an agent per hour (res/hour). Columns 1 and 4 include agent geographic location and year-by-month fixed effects. Columns 2 and 5 include agent-level fixed effects, and columns 3 and 6, our preferred specification, also control for agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.
+*Notes:* Robust standard errors in parentheses
+*** p<0.01, ** p<0.05, * p<0.10
+Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on our main measure of productivity, resolutions per hour, the number of technical support problems resolved by an agent per hour (res/hour). Columns 1 and 4 include agent geographic location and year-by-month fixed effects. Columns 2 and 5 include agent-level fixed effects, and columns 3 and 6, our preferred specification, also control for agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.
 
 ### Table 3 (p. 55) — Main Effects: Additional Outcomes
 
@@ -150,7 +136,9 @@ Cells found on the page: 36/36 (table_cells).
 | Agent Tenure FE | YES | YES | YES | YES | YES | YES | YES | YES |
 | DV Mean | 40.65 | 2.557 | 0.821 | 79.58 |  |  |  |  |
 
-*Notes:* Robust standard errors in parentheses *** p<0.01, ** p<0.05, * p<0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of productivity and agent performance. Post AI X Treated measures the impact of AI model deployment after deployment on treated agents for average handle time or average call duration, chats per hour, the number of chats an agent handles per hour, resolution rate, the share of technical support problems they can resolve and net promoter score (NPS), an estimate of customer satisfaction, and each metrics corresponding natural log equivalents. All specifications include agent fixed effects and chat year and month fixed effects, as well as controls for agent location and agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.
+*Notes:* Robust standard errors in parentheses
+*** p<0.01, ** p<0.05, * p<0.10
+Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of productivity and agent performance. Post AI X Treated measures the impact of AI model deployment after deployment on treated agents for average handle time or average call duration, chats per hour, the number of chats an agent handles per hour, resolution rate, the share of technical support problems they can resolve and net promoter score (NPS), an estimate of customer satisfaction, and each metrics corresponding natural log equivalents. All specifications include agent fixed effects and chat year and month fixed effects, as well as controls for agent location and agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.
 
 ### Table 4 (p. 56) — Agent and Customer Sentiment
 
@@ -168,7 +156,9 @@ Cells found on the page: 10/10 (table_cells).
 | Agent Tenure FE | YES | YES |
 | DV Mean | 0.141 | 0.896 |
 
-*Notes:* Robust standard errors in parentheses *** p<0.01, ** p<0.05, * p<0.10 Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of conversation sentiment. All specifications include agent fixed effects and chat year and month fixed effects, as well as agent location and agent tenure, which account for differing likelihood of attrition by agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.
+*Notes:* Robust standard errors in parentheses
+*** p<0.01, ** p<0.05, * p<0.10
+Notes: This table presents the results of difference-in-difference regressions estimating the impact of AI model deployment on measures of conversation sentiment. All specifications include agent fixed effects and chat year and month fixed effects, as well as agent location and agent tenure, which account for differing likelihood of attrition by agent tenure. All standard errors are clustered at the agent location level. All data come from the firm’s internal software systems.
 
 ### Table A.1 (p. 67) — Main Effects: Productivity (Log(Resolutions per Hour)), Alternative Difference-in-Difference Estimators
 
@@ -182,663 +172,364 @@ Cells found on the page: 20/20 (table_cells).
 | DeChaisemartin-D’Haultfoeuille | 0.116 | 0.021 | 0.075 | 0.156 |
 | Sun-Abraham | 0.237 | 0.037 | 0.165 | 0.308 |
 
-*Notes:* Notes: This table shows the impact of AI model deployment on the log of our main productivity outcome, resolutions per hour, using robust difference-in-differences estimators introduced in Borusyak et al. (2022), Callaway and Sant’Anna (2021), de Chaisemartin and D’Haultfœuille (2020) and Sun and Abraham (2021). All regressions include agent level, chat-year fixed effects and controls for agent tenure. The standard errors are clustered at the agent level.
+*Notes:* Notes: This table shows the impact of AI model deployment on the log of our main productivity outcome, resolutions per hour, using robust difference-in-differences estimators introduced in Borusyak et al.(2022), Callaway and Sant’Anna(2021), de Chaisemartin and D’Haultfœuille(2020) and Sun and Abraham(2021). All regressions include agent level, chat-year fixed effects and controls for agent tenure. The standard errors are clustered at the agent level.
 
-### Figure 1 (p. 36) — Figure 1: Sample AI Output
+### Figure 1 (p. 36) — Sample AI Output
 
-Shows an example of suggested output generated by the AI model in the chat interface.
+A sample illustration of AI-generated responses in a chat interface
 
-### Figure 2 (p. 37) — Figure 2: Raw Productivity Distributions, by AI Treatment
+### Figure 2 (p. 37) — Raw Productivity Distributions, by AI Treatment
 
-Plots the raw distribution of various outcome measures for Pre AI, Post AI, and Never AI groups.
+Kernel density plots of productivity outcomes by AI treatment group
 
-| label | value |
-|---|---|
-| Resolutions Per Hour | 0, 1, 2, 3, 4, 5 |
-| Average Handle Time | 0, 20, 40, 60, 80 |
-| Chats Per Hour | 0, 2, 4, 6 |
-| Share Resolved | 0, .2, .4, .6, .8, 1 |
-| Customer Satisfaction (NPS) | 0, 20, 40, 60, 80, 100 |
+### Figure 3 (p. 38) — Event Studies, Resolutions Per Hour
 
-Numbers found on the page: 5/5.
+Event study coefficients and confidence intervals for resolutions per hour over event time
 
-### Figure 3 (p. 38) — Figure 3: Event Studies, Resolutions Per Hour
+### Figure 4 (p. 39) — Event Studies, Additional Outcomes
 
-Plots the coefficients and 95% confidence intervals from event study regressions of AI model deployment on resolutions per hour.
+Event study coefficients and confidence intervals for additional outcomes over event time
 
-| label | value |
-|---|---|
-| Months to/from AI Deployment | -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5 |
-| Change in Resolutions Per Hour | -.2, 0, .2, .4, .6, .8 |
-| Change in Log(Resolutions Per Hour) | -.1, 0, .1, .2, .3, .4 |
+### Figure 5 (p. 40) — Heterogeneity of AI Impact, by Skill and Tenure
 
-Numbers found on the page: 2/3.
+Point estimates of the AI impact on resolutions per hour across different skill and tenure groups
 
-### Figure 4 (p. 39) — Figure 4: Event Studies, Additional Outcomes
+### Figure 6 (p. 41) — Heterogeneity of AI Impact by pre-AI Worker Skill and Controlling for Tenure, Additional Outcomes
 
-Event studies estimating the impact of AI deployment on average handle time, chats per hour, resolution rate, and customer satisfaction.
+Point estimates for additional outcomes across different agent skill quintiles
 
-| label | value |
-|---|---|
-| Change in Log(Average Handle Time) | -.2, -.1, 0, .1 |
-| Change in Log(Chats Per Hour) | -.1, 0, .1, .2, .3 |
-| Change in Log(Share Resolved) | -.05, 0, .05, .1, .15 |
-| Change in Log(Customer Satisfaction) | -.1, -.05, 0, .05, .1 |
+### Figure 7 (p. 42) — Heterogeneity of AI Impact by pre-AI Worker Tenure Controlling for Skill, Additional Outcomes
 
-Numbers found on the page: 4/4.
+Point estimates for additional outcomes across different agent tenure bins
 
-### Figure 5 (p. 40) — Figure 5: Heterogeneity of AI Impact, by Skill and Tenure
+### Figure 8 (p. 43) — Experience Curves by Deployment Cohort
 
-Plots the impacts of AI deployment on log resolutions per hour by agent skill and tenure at deployment.
+Resolutions per hour plotted over job tenure for different deployment cohorts
 
-| label | value |
-|---|---|
-| Change in Log(Resolutions Per Hour) | -.1, 0, .1, .2, .3 |
-| Change in Log(RPH) | -.1, 0, .1, .2, .3, .4 |
+### Figure 9 (p. 44) — Heterogeneity of AI Impact, by AI Adherence
 
-Numbers found on the page: 2/2.
+Distribution of AI adherence and AI impact estimates by initial adherence quintile
 
-### Figure 6 (p. 41) — Figure 6: Heterogeneity of AI Impact by pre-AI Worker Skill and Controlling for Tenure, Additional Outcomes
+### Figure 10 (p. 45) — AI Adherence over Time
 
-Shows the impacts of AI deployment on additional productivity metrics broken down by pre-deployment worker skill quintiles.
+Share of AI recommendations followed over time, categorized by initial adherence, tenure, and skill
 
-| label | value |
-|---|---|
-| Change in Log(Average Handle Time) | -.15, -.1, -.05, 0, .05 |
-| Change in Log(Chats Per Hour) | 0, .05, .1, .15, .2, .25 |
-| Change in Log(Share Resolved) | -.1, -.05, 0, .05, .1, .15 |
-| Change in Log(Customer Satisfaction) | -.05, 0, .05, .1 |
+### Figure 11 (p. 46) — Productivity during AI System Outages
 
-Numbers found on the page: 4/4.
+Event study plots of chat duration during outage and non-outage periods
 
-### Figure 7 (p. 42) — Figure 7: Heterogeneity of AI Impact by pre-AI Worker Tenure Controlling for Skill, Additional Outcomes
+### Figure 12 (p. 47) — Productivity during AI system Outages, by Initial AI Adherence
 
-Plots the impacts of AI deployment on additional productivity metrics broken down by pre-AI worker tenure groups.
+Event study plots for the impact of AI outages on call duration by initial AI adherence subgroups
 
-| label | value |
-|---|---|
-| Change in Log(AHT) | -.2, -.15, -.1, -.05, 0 |
-| Change in Log(CPH) | 0, .1, .2, .3, .4 |
-| Change in Log(Share Resolved) | -.05, 0, .05, .1, .15 |
-| Change in Log(CSAT) | -.05, 0, .05, .1, .15 |
+### Figure 13 (p. 48) — Within Agent Textual Analysis
 
-Numbers found on the page: 4/4.
+Within-person text similarity over event time and textual difference by skill group
 
-### Figure 8 (p. 43) — Figure 8: Experience Curves by Deployment Cohort
+### Figure 14 (p. 49) — Text Similarity Between Low-Skill and High-Skill Workers, Pre and Post AI
 
-Plots the relationship between productivity (resolutions per hour) and job tenure across different deployment cohorts.
+Average text similarity between the top and bottom skill quintiles over calendar time
 
-| label | value |
-|---|---|
-| Resolutions Per Hour | 1, 2, 3, 4 |
-| Agent Tenure, Months | 0, 2, 4, 6, 8, 10 |
+### Figure 15 (p. 50) — Conversation Sentiment
 
-Numbers found on the page: 2/2.
+Distributions and event studies of customer and agent sentiments
 
-### Figure 9 (p. 44) — Figure 9: Heterogeneity of AI Impact, by AI Adherence
+### Figure 16 (p. 51) — Impact of AI on Chat Escalation
 
-Shows the distribution of AI adherence and the heterogeneous impact of AI on resolutions per hour by initial adherence quintiles.
+Event study coefficients and confidence intervals for requests for manager assistance
 
-| label | value |
-|---|---|
-| AI Percent Adherance | 0, 20, 40, 60, 80, 100 |
-| Change in Log(RPH) | .05, .1, .15, .2, .25, .3 |
+### Figure 17 (p. 52) — Impact of AI Model Deployment on Worker Attrition
 
-Numbers found on the page: 2/2.
+Point estimates of AI impact on worker attrition likelihood across tenure and skill groups
 
-### Figure 10 (p. 45) — Figure 10: AI Adherence over Time
+### Figure A.1 (p. 58) — Sample AI Technical Suggestion
 
-Plots the share of AI suggestions followed over time by adherence at deployment, agent tenure, and agent skill.
+Sample AI-generated technical link visible to agents
 
-| label | value |
-|---|---|
-| AI Percent Adherence (Panel A) | 10, 20, 30, 40, 50, 60, 70 |
-| AI Percent Adherance (Panels B and C) | 25, 30, 35, 40, 45, 50 |
-| Months Since AI Deployment | 0, 1, 2, 3, 4, 5 |
+### Figure A.2 (p. 59) — Deployment Timeline
 
-Numbers found on the page: 3/3.
+Share of agents onboarded onto the AI system over the study period
 
-### Figure 11 (p. 46) — Figure 11: Productivity during AI System Outages
+### Figure A.3 (p. 60) — Event Studies, Resolutions Per Hour
 
-Event studies comparing the impact of AI deployment on chat times during post-treatment non-outage periods versus outage periods.
+Event studies using robust difference-in-differences estimators for resolutions per hour
 
-| label | value |
-|---|---|
-| Change in Log(Call Duration) (Panel A) | -.4, -.3, -.2, -.1, 0, .1, .2 |
-| Change in Log(Call Duration) (Panel B) | -.4, -.2, 0, .2 |
-| Weeks to/from AI Deployment | -20, -15, -10, -5, 0, 5, 10, 15, 20 |
+### Figure A.4 (p. 61) — Experience Curves by Deployment Cohort, Additional Outcomes
 
-Numbers found on the page: 3/3.
+Performance over tenure for different cohorts across additional productivity metrics
 
-### Figure 12 (p. 47) — Figure 12: Productivity during AI system Outages, by Initial AI Adherence
+### Figure A.5 (p. 62) — Heterogeneity of AI Impact by Initial AI Adherence, Additional Outcomes
 
-Plots event studies for chat duration during system outages, split by high and low initial AI adherence.
+Estimates for additional performance metrics by quintile of initial AI adherence
 
-| label | value |
-|---|---|
-| Impact of AI Access on Log(Call Duration) (Panel A) | -.6, -.4, -.2, 0, .2 |
-| Impact of AI Access on Log(Call Duration) (Panel B) | -1, -.5, 0, .5 |
+### Figure A.6 (p. 63) — Within-agent AI Adherence over Time
 
-Numbers found on the page: 2/2.
+Residualized percentage of AI suggestions followed over time by different subgroups
 
-### Figure 13 (p. 48) — Figure 13: Within Agent Textual Analysis
+### Figure A.7 (p. 64) — Sample AI Outage
 
-Shows the within-person textual similarity relative to the pre-AI window, and textual change separated by high and low skill.
+Share of post-treatment chats with no AI suggestions during an outage period
 
-| label | value |
-|---|---|
-| Within Agent Similarity to Pre AI Window | .62, .64, .66, .68 |
-| Text Difference, Within Worker Pre vs. Post AI | 0, .1, .2, .3 |
+### Figure A.8 (p. 65) — Heterogeneity in Customer Sentiment
 
-Numbers found on the page: 2/2.
+Impact of AI on customer sentiment by agent tenure and ex-ante productivity
 
-### Figure 14 (p. 49) — Figure 14: Text Similarity Between Low-Skill and High-Skill Workers, Pre and Post AI
+### Figure A.9 (p. 66) — Escalation, Heterogeneity by Worker Tenure and Skill
 
-Plots the average text similarity between the top and bottom quintile of agents over time, by AI access.
-
-| label | value |
-|---|---|
-| Text Similarity, High vs. Low Skill Workers | .5, .55, .6, .65 |
-
-Numbers found on the page: 1/1.
-
-### Figure 15 (p. 50) — Figure 15: Conversation Sentiment
-
-Shows distributions of customer and agent sentiments alongside event studies mapping the impact of AI access on those sentiments.
-
-| label | value |
-|---|---|
-| Mean(Customer Sentiment) | -1, -.5, 0, .5, 1 |
-| Mean(Agent Sentiment) | -1, -.5, 0, .5, 1 |
-| Change in Mean(Customer Sentiment) | -.1, 0, .1, .2, .3 |
-| Change in Mean(Agent Sentiment) | -.04, -.02, 0, .02, .04 |
-
-Numbers found on the page: 4/4.
-
-### Figure 16 (p. 51) — Figure 16: Impact of AI on Chat Escalation
-
-Plots the event study coefficients showing the impact of AI model deployment on the share of customer requests for a manager.
-
-| label | value |
-|---|---|
-| Change in Share Req. Manager | -.03, -.02, -.01, 0, .01 |
-
-Numbers found on the page: 1/1.
-
-### Figure 17 (p. 52) — Figure 17: Impact of AI Model Deployment on Worker Attrition
-
-Graphs the effect of AI assistance on the likelihood of worker attrition, split by agent tenure and agent skill at deployment.
-
-| label | value |
-|---|---|
-| Change in Attrition Likelihood (Panel A) | -.2, -.1, 0, .1 |
-| Change in Attrition Likelihood (Panel B) | -.15, -.1, -.05, 0 |
-
-Numbers found on the page: 2/2.
-
-### Figure A.1 (p. 58) — Figure A.1: Sample AI Technical Suggestion
-
-Displays a sample of an AI-generated technical documentation link presented to the agent.
-
-### Figure A.2 (p. 59) — Figure A.2: Deployment Timeline
-
-A graph documenting the proportion of eventual AI users who received access to the system over time.
-
-| label | value |
-|---|---|
-| Share of Agents Onboarded | 0, 20, 40, 60, 80, 100 |
-
-Numbers found on the page: 1/1.
-
-### Figure A.3 (p. 60) — Figure A.3: Event Studies, Resolutions Per Hour
-
-Presents event studies for resolutions per hour using several robust dynamic difference-in-differences estimators.
-
-| label | value |
-|---|---|
-| Change in Resolutions Per Hour | -.6, -.4, -.2, 0, .2, .4, .6, .8, 1, 1.2 |
-| Change in Log(Res. Per Hour) | -.2, 0, .2, .4, .6 |
-
-Numbers found on the page: 2/2.
-
-### Figure A.4 (p. 61) — Figure A.4: Experience Curves by Deployment Cohort, Additional Outcomes
-
-Plots the experience curves mapping various productivity outcomes over job tenure across different deployment cohorts.
-
-| label | value |
-|---|---|
-| Average Handle Time | 30, 35, 40, 45, 50 |
-| Chats Per Hour | 1.5, 2, 2.5, 3, 3.5, 4 |
-| Share Resolved | .7, .75, .8, .85, .9, .95 |
-| Customer Satisfaction (NPS) | 65, 70, 75, 80, 85 |
-
-Numbers found on the page: 4/4.
-
-### Figure A.5 (p. 62) — Figure A.5: Heterogeneity of AI Impact by Initial AI Adherence, Additional Outcomes
-
-Plots the impact of AI model deployment on additional measures of performance by initial adherence quintiles.
-
-| label | value |
-|---|---|
-| Change in Log(AHT) | -.2, -.15, -.1, -.05, 0 |
-| Change in Log(CPH) | 0, .05, .1, .15, .2, .25 |
-| Change in Log(Share Resolved) | -.02, 0, .02, .04, .06 |
-| Change in Log(CSAT) | -.04, -.02, 0, .02, .04, .06 |
-
-Numbers found on the page: 4/4.
-
-### Figure A.6 (p. 63) — Figure A.6: Within-agent AI Adherence over Time
-
-Plots the residualized adherence to AI suggestions over time (controlling for agent fixed effects) by initial adherence, tenure, and skill.
-
-| label | value |
-|---|---|
-| AI Percent Adherence | 30, 35, 40, 45 |
-
-Numbers found on the page: 1/1.
-
-### Figure A.7 (p. 64) — Figure A.7: Sample AI Outage
-
-Graphs the share of post-treatment chats that occurred without AI suggestions during a documented software outage.
-
-| label | value |
-|---|---|
-| Share of AI-Enabled Chats with no AI | 0, 20, 40, 60, 80, 100 |
-
-Numbers found on the page: 1/1.
-
-### Figure A.8 (p. 65) — Figure A.8: Heterogeneity in Customer Sentiment
-
-Plots the impact of AI deployment on the mean customer sentiment by agent tenure and ex-ante agent productivity.
-
-| label | value |
-|---|---|
-| Change in Mean(Cust Sent) | .05, .1, .15, .2, .25 |
-
-Numbers found on the page: 1/1.
-
-### Figure A.9 (p. 66) — Figure A.9: Escalation, Heterogeneity by Worker Tenure and Skill
-
-Shows the effects of AI on customer requests for manager assistance by pre-AI agent skill and pre-AI agent tenure.
-
-| label | value |
-|---|---|
-| Change in Share Req. Manager (Panel A) | -.02, -.015, -.01, -.005, 0, .005 |
-| Change in Share Req. Manager (Panel B) | -.02, -.01, 0, .01 |
-
-Numbers found on the page: 2/2.
+Impact of AI on customer requests for manager assistance by skill and tenure
 
 ### Numbers stated in the text
 
-- p. 3 ✓ “We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.” — Productivity increase
-- p. 4 ✓ “First, AI assistance increases worker productivity, resulting in a 14% increase in the number of chats that an agent successfully resolves per hour.” — Productivity increase
-- p. 4 ✓ “We find that less-skilled and less-experienced workers improve significantly across all productivity measures we consider, including a 34% increase in the number of issues they are able to resolve per hour.” — Productivity increase for low-skilled workers
-- p. 11 ✓ “The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.” — Sample size for the pilot
-- p. 13 ✓ “In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.” — Overall sample size
-- p. 13 ✓ “Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.” — Post-AI sample size
-- p. 13 ✓ “Most agents in our sample, 89%, are located outside of the United States, primarily in the Philippines.” — Sample location demographics
-- p. 14 ✓ “Panel A of Figure 2 and Table 1 show that never-treated agents resolve an average of 1.7 chats per hour, whereas post-treatment agents resolve 2.5 chats per hour.” — Raw resolutions per hour by arm
-- p. 16 ✓ “In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.” — Effect on resolutions per hour
-- p. 16 ✓ “As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.” — Effect on resolutions per hour with controls
-- p. 16 ✓ “Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).” — Effect on average handle time
-- p. 16 ✓ “Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.” — Effect on chats per hour
-- p. 16 ✓ “Relative to a baseline mean of 2.6, this represents an increase of roughly 14%.” — Percent effect on chats per hour
-- p. 16 ✓ “Column 3 of Table 3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.” — Effect on chat resolution rates
-- p. 17 ✓ “Finally, Column 4 finds no economically significant change in customer satisfaction, as measured by net promoter scores: the coefficient is -0.13 percentage points and the mean is 79.6%.” — Effect on customer satisfaction
-- p. 17 ✓ “In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.” — Productivity effect by worker skill
-- p. 18 ✓ “Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).” — Productivity effect by worker tenure
-- p. 19 ✓ “We see that all agents begin with around 2.0 resolutions per hour.” — Baseline resolutions per hour
-- p. 19 ✓ “Workers who are never treated (blue line) slowly improve their productivity with experience, reaching approximately 2.5 resolutions per hour 8 to 10 months later.” — Productivity progression for never treated arm
-- p. 19 ✓ “In contrast, workers who always have access to AI assistance (red line) increase their productivity to 2.5 resolutions per hour after only two months and continue to improve until they are resolving more than 3 chats per hour after five months of tenure.” — Productivity progression for treated arm
-- p. 19 ✓ “We show that workers are selective about the recommendations they adopt, following the recommendations 35% on average.” — Average adherence to AI recommendations
-- p. 20 ✓ “The average adherence rate is 38%, with an interquartile range of 23% to 50%: agents frequently ignore recommendations.” — Average adherence and interquartile range
-- p. 21 ✓ “We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity, but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.” — Returns to productivity by adherence rate
-- p. 21 ✓ “The most initially compliant agents continue to comply at the same rates (just above 50%).” — Adherence rate over time for compliant agents
-- p. 21 ✓ “More senior workers are initially less likely to follow AI recommendations: 30% for those with more than a year of tenure compared to 37% for those with less than three months of tenure.” — Adherence by worker tenure
-- p. 22 ✓ “During non-outage periods, the share of chats without AI recommendations is typically 30-40%.” — Share of chats without recommendations during normal conditions
-- p. 23 ✓ “Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.” — Effect on chat duration in outage analysis
-- p. 25 ✓ “Focusing on the blue dots, we see that the average textual similarity between high- and low-productivity workers is 0.55 among workers who do not have access to AI assistance.” — Baseline textual similarity without AI
-- p. 25 ✓ “The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.” — Effect on textual similarity with AI
-- p. 27 ✓ “On average, customer sentiments in our data are mildly positive and normally distributed around a mean of 0.14, except for a mass of very positive and very negative scores.” — Baseline average customer sentiment
-- p. 27 ✓ “Panel B shows the distribution of sentiments associated with agents: agents are unfailingly positive, with a mean sentiment score of 0.89.” — Baseline average agent sentiment
-- p. 27 ✓ “This effect is economically large: according to Column 1 of Table 4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.” — Effect on customer sentiment
-- p. 27 ✓ “Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.” — Effect on agent sentiment
-- p. 28 ✓ “Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.” — Effect on customer requests for escalation
-- p. 28 ✓ “The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.” — Effect on worker attrition
+- p. 3 ✓ “We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.” — Increase in agent productivity due to AI assistance
+- p. 4 ✓ “First, AI assistance increases worker productivity, resulting in a 14% increase in the number of chats that an agent successfully resolves per hour.” — Percentage increase in resolved chats per hour from AI assistance
+- p. 4 ✓ “We find that less-skilled and less-experienced workers improve significantly across all productivity measures we consider, including a 34% increase in the number of issues they are able to resolve per hour.” — Productivity increase for less-skilled workers
+- p. 7 ✓ “The GPT-3 model included 175 billion parameters, was trained on 300 billion tokens, and generated approximately $5 million dollars in computing costs alone; the GPT-4 model, meanwhile, is estimated to include 1.8 trillion parameters, trained on 13 trillion tokens, at a rumored computing-only cost of $ 65 million (Li,2020; Brown et al., 2020; Patel and Wong,2023)” — Specifications and costs of GPT-3 and GPT-4 models
+- p. 10 ✓ “At the same time, turnover is high: industry estimates suggest that 60% of agents in contact centers leave each year, costing firms $10,000 to $20,000 dollars per agent (Buesing et al.,2020; Gretz and Jacobson,2018).” — Turnover rates and costs per agent in contact centers
+- p. 10 ✓ “To address these workforce challenges, the average supervisor spends at least 20 hours per week coaching agents with lower performance (Berg et al.,2018).” — Time spent coaching agents by supervisors
+- p. 11 ✓ “Chats are randomly assigned, and support sessions are relatively lengthy, averaging 40 minutes, with much of the conversation spent trying to diagnose the underlying technical problem.” — Average length of customer support sessions
+- p. 13 ✓ “The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot featuring 50 agents.” — Length and size of the initial randomized pilot
+- p. 13 ✓ “In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.” — Total sample size of chats and agents
+- p. 13 ✓ “Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.” — Sample size in the post-AI period
+- p. 13 ✓ “Most agents in our sample, 89%, are located outside of the United States, primarily in the Philippines.” — Percentage of agents located outside the US
+- p. 14 ✓ “Panel A of Figure 2 and Table 1 show that never-treated agents resolve an average of 1.7 chats per hour, whereas post-treatment agents resolve 2.5 chats per hour.” — Average resolutions per hour for never-treated vs post-treatment agents
+- p. 16 ✓ “In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.” — Effect of AI access on resolutions per hour without agent FE
+- p. 16 ✓ “As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.” — Effect of AI access on resolutions per hour with full controls
+- p. 16 ✓ “Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).” — Decrease in average duration of customer chats due to AI
+- p. 16 ✓ “Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.” — Increase in chats an agent handles per hour
+- p. 16 ✓ “Relative to a baseline mean of 2.6, this represents an increase of roughly 14%.” — Percentage increase in chats handled per hour
+- p. 16 ✓ “Column 3 of Table 3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.” — Increase in chat resolution rates
+- p. 17 ✓ “Finally, Column 4 finds no economically significant change in customer satisfaction, as measured by net promoter scores: the coefficient is -0.13 percentage points and the mean is 79.6%.” — Effect of AI on customer satisfaction (Net Promoter Score)
+- p. 17 ✓ “In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.” — Productivity increase for workers in the lowest skill quintile
+- p. 18 ✓ “Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).” — Productivity increase for least experienced agents
+- p. 19 ✓ “We see that all agents begin with around 2.0 resolutions per hour.” — Baseline resolutions per hour for starting agents
+- p. 19 ✓ “Workers who are never treated (blue line) slowly improve their productivity with experience, reaching approximately 2.5 resolutions per hour 8 to 10 months later.” — Productivity of never treated agents after 8-10 months
+- p. 19 ✓ “In contrast, workers who always have access to AI assistance (red line) increase their productivity to 2.5 resolutions per hour after only two months and continue to improve until they are resolving more than 3 chats per hour after five months of tenure.” — Productivity of always-treated agents over time
+- p. 19 ✓ “We show that workers are selective about the recommendations they adopt, following the recommendations 35% on average.” — Average adherence rate to AI recommendations
+- p. 20 ✓ “The average adherence rate is 38%, with an interquartile range of 23% to 50%: agents frequently ignore recommendations.” — Summary statistics of agent adherence to AI recommendations
+- p. 21 ✓ “We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity, but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.” — Productivity gains across different adherence quintiles
+- p. 21 ✓ “The most initially compliant agents continue to comply at the same rates (just above 50%).” — Compliance rate over time for most initially compliant agents
+- p. 21 ✓ “Less initially compliant agents increase their compliance over time: those in the bottom tercile initially follow recommendations less than 20% of the time but, by month five, their compliance rates have increased by over 50%, to just over half of the time.” — Change in adherence over time for less initially compliant agents
+- p. 21 ✓ “More senior workers are initially less likely to follow AI recommendations: 30% for those with more than a year of tenure compared to 37% for those with less than three months of tenure.” — Initial adherence rates by worker tenure
+- p. 22 ✓ “During non-outage periods, the share of chats without AI recommendations is typically 30-40%.” — Typical share of chats without AI recommendations during normal function
+- p. 23 ✓ “Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.” — Decline in individual chat duration in non-outage periods
+- p. 23 ✓ “We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).” — Estimated chat duration decline during AI outage periods
+- p. 24 ✓ “For context, the sentences “Can you help me with logging in?” and “Why is my login not working?” have a cosine similarity of 0.68 in our model.” — Example of cosine similarity score between two sentences
+- p. 25 ✓ “On average, customer sentiments in our data are mildly positive and normally distributed around a mean of 0.14, except for a mass of very positive and very negative scores.” — Distribution and mean of customer sentiments
+- p. 25 ✓ “Panel B shows the distribution of sentiments associated with agents: agents are unfailingly positive, with a mean sentiment score of 0.89.” — Mean sentiment score for agents
+- p. 25 ✓ “This effect is economically large: according to Column 1 of Table 4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.” — Impact of AI access on customer sentiment
+- p. 25 ✓ “Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.” — Impact of AI access on agent sentiment
+- p. 28 ✓ “Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.” — Reduction in customer requests for manager escalation due to AI
+- p. 28 ✓ “The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.” — Reduction in attrition for newer agents due to AI access
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1_AI versus C1 on RPH, for Full sample.
+### est_rph_full — In Customer support chat, AI model deployed versus No AI access (Control) on Resolutions per hour (RPH)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_1 | supporting | Table 1, col Never Treated, row Resolutions Per Hour | Descriptive means |  | 1.7 |  |  | 2.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “Resolutions Per Hour \| 2.1 \| 1.7 \| 2 \| 2.5” | p. 14 ✓ “Panel A of Figure 2 and Table 1 show that never-treated agents resolve an average of 1.7 chats per hour, whereas post-treatment agents resolve 2.5 chats per hour.” |
-| E1_2 | supporting | Table 2, col (1) Res./Hr, row Post AI X Ever Treated | TWFE OLS with Location and Year-Month FE |  | 2.121 |  |  |  |  | 13225 | 0.468*** | 0.468 | difference_in_differences | chats | 0.0542 |  |  | *** |  | agent location | p. 54 ✓ “Post AI X Ever Treated \| 0.468***” | p. 16 ✓ “In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.” |
-| E1_3 | supporting | Table 2, col (2) Res./Hr, row Post AI X Ever Treated | TWFE OLS with Location, Year-Month, and Agent FE |  |  |  |  |  |  | 12328 | 0.371*** | 0.371 | difference_in_differences | chats | 0.052 |  |  | *** |  | agent location | p. 54 ✓ “Post AI X Ever Treated \| 0.468*** \| 0.371***” |  |
-| E1_4 | main | Table 2, col (3) Res./Hr, row Post AI X Ever Treated | TWFE OLS with Location, Year-Month, Agent, and Tenure FE |  | 2.174 |  |  |  |  | 12328 | 0.301*** | 0.301 | difference_in_differences | chats | 0.0498 |  |  | *** |  | agent location | p. 54 ✓ “Post AI X Ever Treated \| 0.468*** \| 0.371*** \| 0.301***” | p. 16 ✓ “As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.” |
-| E1_5 | supporting | Table 2, col (4) Log(Res./Hr), row Post AI X Ever Treated | TWFE OLS with Location and Year-Month FE (log outcome) |  |  |  |  |  |  | 12776 | 0.221*** | 0.221 | difference_in_differences | log points | 0.0211 |  |  | *** |  | agent location | p. 54 ✓ “Post AI X Ever Treated \| 0.468*** \| 0.371*** \| 0.301*** \| 0.221***” |  |
-| E1_6 | supporting | Table 2, col (5) Log(Res./Hr), row Post AI X Ever Treated | TWFE OLS with Location, Year-Month, and Agent FE (log outcome) |  |  |  |  |  |  | 11904 | 0.180*** | 0.18 | difference_in_differences | log points | 0.0188 |  |  | *** |  | agent location | p. 54 ✓ “Post AI X Ever Treated \| 0.468*** \| 0.371*** \| 0.301*** \| 0.221*** \| 0.180***” |  |
-| E1_7 | supporting | Table 2, col (6) Log(Res./Hr), row Post AI X Ever Treated | TWFE OLS with Location, Year-Month, Agent, and Tenure FE (log outcome) |  | 2.174 |  |  |  |  | 11904 | 0.138*** | 0.138 | difference_in_differences | log points | 0.0199 |  |  | *** |  | agent location | p. 54 ✓ “Post AI X Ever Treated \| 0.468*** \| 0.371*** \| 0.301*** \| 0.221*** \| 0.180*** \| 0.138***” | p. 16 ✗ “or 13.8%.” |
-| E1_8 | robustness | Table A.1, col Point Estimate, row TWFE-OLS | TWFE OLS |  |  |  |  |  |  |  | 0.137 | 0.137 | difference_in_differences | log points | 0.014 | [0.108, 0.165] |  |  |  | agent | p. 67 ✓ “TWFE-OLS \| 0.137 \| 0.014 \| 0.108 \| 0.165” |  |
-| E1_9 | robustness | Table A.1, col Point Estimate, row Borusyak-Jaravel-Spiess | Borusyak-Jaravel-Spiess estimator |  |  |  |  |  |  |  | 0.257 | 0.257 | difference_in_differences | log points | 0.028 | [0.203, 0.311] |  |  |  | agent | p. 67 ✓ “Borusyak-Jaravel-Spiess \| 0.257 \| 0.028 \| 0.203 \| 0.311” |  |
-| E1_10 | robustness | Table A.1, col Point Estimate, row Callaway-Sant’Anna | Callaway-Sant’Anna estimator |  |  |  |  |  |  |  | 0.239 | 0.239 | difference_in_differences | log points | 0.025 | [0.189, 0.289] |  |  |  | agent | p. 67 ✓ “Callaway-Sant’Anna \| 0.239 \| 0.025 \| 0.189 \| 0.289” |  |
-| E1_11 | robustness | Table A.1, col Point Estimate, row DeChaisemartin-D’Haultfoeuille | DeChaisemartin-D’Haultfoeuille estimator |  |  |  |  |  |  |  | 0.116 | 0.116 | difference_in_differences | log points | 0.021 | [0.075, 0.156] |  |  |  | agent | p. 67 ✓ “DeChaisemartin-D’Haultfoeuille \| 0.116 \| 0.021 \| 0.075 \| 0.156” |  |
-| E1_12 | robustness | Table A.1, col Point Estimate, row Sun-Abraham | Sun-Abraham estimator |  |  |  |  |  |  |  | 0.237 | 0.237 | difference_in_differences | log points | 0.037 | [0.165, 0.308] |  |  |  | agent | p. 67 ✓ “Sun-Abraham \| 0.237 \| 0.037 \| 0.165 \| 0.308” |  |
+| est_rph_full_1 | supporting | Table 2, col (1) Res./Hr, row Post AI X Ever Treated | TWFE without agent or tenure fixed effects |  | 2.121 |  |  |  |  | 13225 | 0.468*** | 0.468 | difference_in_differences | outcome_units | 0.0542 |  |  | *** |  | agent location level | p. 54 ✓ “P ost AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221” | p. 16 ✓ “In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.” |
+| est_rph_full_2 | supporting | Table 2, col (2) Res./Hr, row Post AI X Ever Treated | TWFE with agent FE but no tenure FE |  | 2.174 |  |  |  |  | 12328 | 0.371*** | 0.371 | difference_in_differences | outcome_units | 0.052 |  |  | *** |  | agent location level | p. 54 ✓ “P ost AI X Ever Treated 0.468*** 0.371*** 0.301*** 0.221” |  |
+| est_rph_full_3 | main | Table 2, col (3) Res./Hr, row Post AI X Ever Treated | TWFE with agent and tenure fixed effects |  | 2.174 |  |  |  |  | 12328 | 0.301*** | 0.301 | difference_in_differences | outcome_units | 0.0498 |  |  | *** |  | agent location level | p. 56 ✓ “Post AI X Ever Treated 0.177*** 0.0198*** (0.0133” | p. 16 ✓ “As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.” |
 
-*Why E1_4 is the main estimate:* The text calls this the preferred specification with agent and tenure fixed effects
+*Why est_rph_full_3 is the main estimate:* The table notes state 'columns 3 and 6, our preferred specification'.
 
-### E2 — In T1, T1_AI versus C1 on RPH, for Full sample, at Months -10 to 5.
-
-*No estimate mapped.*
-
-### E3 — In T1, T1_AI versus C1 on RPH, for Skill quintiles.
+### est_log_rph_full — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_1 | main | text | TWFE OLS for lowest skill quintile |  |  |  |  |  |  |  | .29 | 0.29 | difference_in_differences | log points |  |  |  |  |  |  | p. 17 ✓ “In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.” |  |
+| est_log_rph_full_1 | supporting | Table 2, col (4) Log(Res./Hr), row Post AI X Ever Treated | TWFE without agent or tenure fixed effects |  |  |  |  |  |  | 12776 | 0.221*** | 0.221 | difference_in_differences | log_points | 0.0211 |  |  | *** |  | agent location level | p. 56 ✓ “Post AI X Ever Treated 0.177*** 0.0198*** (0.0133” |  |
+| est_log_rph_full_2 | supporting | Table 2, col (5) Log(Res./Hr), row Post AI X Ever Treated | TWFE with agent FE but no tenure FE |  |  |  |  |  |  | 11904 | 0.180*** | 0.18 | difference_in_differences | log_points | 0.0188 |  |  | *** |  | agent location level | p. 54 ✓ “P ost AI X Ever Treated 0.468*** 0.371*** 0.301” |  |
+| est_log_rph_full_3 | main | Table 2, col (6) Log(Res./Hr), row Post AI X Ever Treated | TWFE with agent and tenure fixed effects |  |  |  |  |  |  | 11904 | 0.138*** | 0.138 | difference_in_differences | log_points | 0.0199 |  |  | *** |  | agent location level | p. 54 ✓ “P ost AI X Ever Treated 0.468*** 0.371*** 0.301” | p. 3 ✓ “We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.” |
+| est_log_rph_full_4 | robustness | Table A.1, col Point Estimate, row TWFE-OLS | TWFE-OLS |  |  |  |  |  |  |  | 0.137 | 0.137 | difference_in_differences | log_points | 0.014 | [0.108, 0.165] |  |  |  | agent level | p. 67 ✓ “TWFE-OLS 0.137 0.014 0.108 0.165” |  |
+| est_log_rph_full_5 | robustness | Table A.1, col Point Estimate, row Borusyak-Jaravel-Spiess | Borusyak-Jaravel-Spiess estimator |  |  |  |  |  |  |  | 0.257 | 0.257 | difference_in_differences | log_points | 0.028 | [0.203, 0.311] |  |  |  | agent level | p. 67 ✓ “Borusyak-Jaravel-Spiess 0.257 0.028 0.203 0.311” |  |
+| est_log_rph_full_6 | robustness | Table A.1, col Point Estimate, row Callaway-Sant’Anna | Callaway-Sant’Anna estimator |  |  |  |  |  |  |  | 0.239 | 0.239 | difference_in_differences | log_points | 0.025 | [0.189, 0.289] |  |  |  | agent level | p. 67 ✓ “Callaway-Sant’Anna 0.239 0.025 0.189 0.289” |  |
+| est_log_rph_full_7 | robustness | Table A.1, col Point Estimate, row DeChaisemartin-D’Haultfoeuille | DeChaisemartin-D’Haultfoeuille estimator |  |  |  |  |  |  |  | 0.116 | 0.116 | difference_in_differences | log_points | 0.021 | [0.075, 0.156] |  |  |  | agent level | p. 67 ✓ “DeChaisemartin-D’Haultfoeuille 0.116 0.021 0.075 0.156” |  |
+| est_log_rph_full_8 | robustness | Table A.1, col Point Estimate, row Sun-Abraham | Sun-Abraham estimator |  |  |  |  |  |  |  | 0.237 | 0.237 | difference_in_differences | log_points | 0.037 | [0.165, 0.308] |  |  |  | agent level | p. 67 ✓ “Sun-Abraham 0.237 0.037 0.165 0.308” |  |
 
-*Why E3_1 is the main estimate:* Text highlights this subgroup finding
+*Why est_log_rph_full_3 is the main estimate:* The table notes state 'columns 3 and 6, our preferred specification'.
 
-### E4 — In T1, T1_AI versus C1 on RPH, for Tenure groups.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_1 | main | text | TWFE OLS for less than 1 month tenure |  |  |  |  |  |  |  | .38 | 0.38 | difference_in_differences | log points |  |  |  |  |  |  | p. 18 ✓ “Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).” |  |
-
-*Why E4_1 is the main estimate:* Text highlights this subgroup finding
-
-### E5 — In T1, T1_AI versus C1 on RPH, for Deployment cohorts, at Tenure 0 to 10 Months.
-
-*No estimate mapped.*
-
-### E6 — In T1, T1_AI versus C1 on RPH, for Initial Adherence quintiles.
+### est_aht_full — In Customer support chat, AI model deployed versus No AI access (Control) on Average handle time (AHT)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_1 | main | text | TWFE OLS for lowest adherence quintile |  |  |  |  |  |  |  | 10% | 0.1 | percent_change | percent |  |  |  |  |  |  | p. 21 ✓ “among agents in the lowest quintile, we still see a 10% gain in productivity, but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.” |  |
+| est_aht_full_1 | main | Table 3, col (1) AHT, row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  | 40.65 |  |  |  |  | 21885 | -3.750*** | -3.75 | difference_in_differences | outcome_units | 0.476 |  |  | *** |  | agent location level | p. 55 ✓ “Post AI X Ever Treated -3.750*** (0.476)” | p. 16 ✓ “Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).” |
 
-*Why E6_1 is the main estimate:* Text highlights this subgroup finding
+*Why est_aht_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E7 — In T1, T1_AI versus C1 on AHT, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_1 | supporting | Table 1, col Never Treated, row Average Handle Time (Min) | Descriptive means |  | 43 |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “Average Handle Time (Min) \| 41 \| 43 \| 43 \| 35” |  |
-| E7_2 | main | Table 3, col (1) AHT, row Post AI X Ever Treated | TWFE OLS with preferred controls |  | 40.65 |  |  |  |  | 21885 | -3.750*** | -3.75 | difference_in_differences | minutes | 0.476 |  |  | *** |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750***” | p. 16 ✓ “Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).” |
-| E7_3 | supporting | Table 3, col (5) Log(AHT), row Post AI X Ever Treated | TWFE OLS with preferred controls (log outcome) |  |  |  |  |  |  | 21885 | -0.0851*** | -0.0851 | difference_in_differences | log points | 0.011 |  |  | *** |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750*** \| 0.366*** \| 0.0128* \| -0.128 \| -0.0851***” |  |
-
-*Why E7_2 is the main estimate:* Primary difference-in-differences result for AHT
-
-### E8 — In T1, T1_AI versus C1 on AHT, for Full sample, at Months -10 to 5.
-
-*No estimate mapped.*
-
-### E9 — In T1, T1_AI versus C1 on AHT, for Skill quintiles.
-
-*No estimate mapped.*
-
-### E10 — In T1, T1_AI versus C1 on AHT, for Tenure groups.
-
-*No estimate mapped.*
-
-### E11 — In T1, T1_AI versus C1 on AHT, for Deployment cohorts, at Tenure 0 to 10 Months.
-
-*No estimate mapped.*
-
-### E12 — In T1, T1_AI versus C1 on AHT, for Initial Adherence quintiles.
-
-*No estimate mapped.*
-
-### E13 — In T1, T1_AI versus C1 on AHT, for Non-outage periods, at Weeks -20 to 20.
+### est_cph_full — In Customer support chat, AI model deployed versus No AI access (Control) on Chats per hour (CPH)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_1 | main | text | Event study chat duration |  |  |  |  |  |  |  | -10% to -15% |  | percent_change | percent |  |  |  |  |  |  | p. 23 ✓ “Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.” |  |
+| est_cph_full_1 | main | Table 3, col (2) Calls/Hr, row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  | 2.557 |  |  |  |  | 21885 | 0.366*** | 0.366 | difference_in_differences | outcome_units | 0.0363 |  |  | *** |  | agent location level | p. 55 ✓ “P ost AI X Ever Treated -3.750*** 0.366*** 0.0128” | p. 16 ✓ “Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.” |
 
-*Why E13_1 is the main estimate:* Text highlights this subgroup finding
+*Why est_cph_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E14 — In T1, T1_AI versus C1 on AHT, for Outage periods, at Weeks -20 to 20.
-
-*No estimate mapped.*
-
-### E15 — In T1, T1_AI versus C1 on AHT, for High Initial Adherence during outages, at Weeks -20 to 20.
-
-*No estimate mapped.*
-
-### E16 — In T1, T1_AI versus C1 on AHT, for Low Initial Adherence during outages, at Weeks -20 to 20.
-
-*No estimate mapped.*
-
-### E17 — In T1, T1_AI versus C1 on CPH, for Full sample.
+### est_rr_full — In Customer support chat, AI model deployed versus No AI access (Control) on Resolution rate
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_1 | main | Table 3, col (2) Calls/Hr, row Post AI X Ever Treated | TWFE OLS with preferred controls |  | 2.557 |  |  |  |  | 21885 | 0.366*** | 0.366 | difference_in_differences | chats | 0.0363 |  |  | *** |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750*** \| 0.366***” | p. 16 ✓ “Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.” |
-| E17_2 | supporting | Table 3, col (6) Log(Calls/Hr), row Post AI X Ever Treated | TWFE OLS with preferred controls (log outcome) |  |  |  |  |  |  | 21885 | 0.149*** | 0.149 | difference_in_differences | log points | 0.0142 |  |  | *** |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750*** \| 0.366*** \| 0.0128* \| -0.128 \| -0.0851*** \| 0.149***” |  |
+| est_rr_full_1 | main | Table 3, col (3) Res. Rate, row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  | 0.821 |  |  |  |  | 12328 | 0.0128* | 0.0128 | difference_in_differences | outcome_units | 0.00717 |  |  | * |  | agent location level | p. 55 ✓ “P ost AI X Ever Treated -3.750*** 0.366*** 0.0128* -0.128” | p. 16 ✓ “Column 3 of Table 3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.” |
 
-*Why E17_1 is the main estimate:* Primary difference-in-differences result for CPH
+*Why est_rr_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E18 — In T1, T1_AI versus C1 on CPH, for Full sample, at Months -10 to 5.
-
-*No estimate mapped.*
-
-### E19 — In T1, T1_AI versus C1 on CPH, for Skill quintiles.
-
-*No estimate mapped.*
-
-### E20 — In T1, T1_AI versus C1 on CPH, for Tenure groups.
-
-*No estimate mapped.*
-
-### E21 — In T1, T1_AI versus C1 on CPH, for Deployment cohorts, at Tenure 0 to 10 Months.
-
-*No estimate mapped.*
-
-### E22 — In T1, T1_AI versus C1 on CPH, for Initial Adherence quintiles.
-
-*No estimate mapped.*
-
-### E23 — In T1, T1_AI versus C1 on RR, for Full sample.
+### est_nps_full — In Customer support chat, AI model deployed versus No AI access (Control) on Net promoter score (NPS)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_1 | supporting | Table 1, col Never Treated, row Resolution Rate | Descriptive means |  | 0.78 |  |  | 0.84 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “Resolution Rate \| .82 \| .78 \| .82 \| .84” |  |
-| E23_2 | main | Table 3, col (3) Res. Rate, row Post AI X Ever Treated | TWFE OLS with preferred controls |  | 0.821 |  |  |  |  | 12328 | 0.0128* | 0.0128 | difference_in_differences | share | 0.00717 |  |  | * |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750*** \| 0.366*** \| 0.0128*” | p. 16 ✓ “Column 3 of Table 3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.” |
-| E23_3 | supporting | Table 3, col (7) Log(Res. Rate), row Post AI X Ever Treated | TWFE OLS with preferred controls (log outcome) |  |  |  |  |  |  | 11904 | 0.00973* | 0.00973 | difference_in_differences | log points | 0.00529 |  |  | * |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750*** \| 0.366*** \| 0.0128* \| -0.128 \| -0.0851*** \| 0.149*** \| 0.00973*” |  |
+| est_nps_full_1 | main | Table 3, col (4) NPS, row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  | 79.58 |  |  |  |  | 12578 | -0.128 | -0.128 | difference_in_differences | outcome_units | 0.66 |  |  |  |  | agent location level | p. 54 ✓ “P ost AI X Ever Treated 0.468*** 0.371*** 0” | p. 17 ✓ “Finally, Column 4 finds no economically significant change in customer satisfaction, as measured by net promoter scores: the coefficient is -0.13 percentage points and the mean is 79.6%.” |
 
-*Why E23_2 is the main estimate:* Primary difference-in-differences result for Resolution Rate
+*Why est_nps_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E24 — In T1, T1_AI versus C1 on RR, for Full sample, at Months -10 to 5.
-
-*No estimate mapped.*
-
-### E25 — In T1, T1_AI versus C1 on RR, for Skill quintiles.
-
-*No estimate mapped.*
-
-### E26 — In T1, T1_AI versus C1 on RR, for Tenure groups.
-
-*No estimate mapped.*
-
-### E27 — In T1, T1_AI versus C1 on RR, for Deployment cohorts, at Tenure 0 to 10 Months.
-
-*No estimate mapped.*
-
-### E28 — In T1, T1_AI versus C1 on RR, for Initial Adherence quintiles.
-
-*No estimate mapped.*
-
-### E29 — In T1, T1_AI versus C1 on NPS, for Full sample.
+### est_log_aht_full — In Customer support chat, AI model deployed versus No AI access (Control) on Log Average handle time
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_1 | supporting | Table 1, col Never Treated, row Customer Satisfaction (NPS) | Descriptive means |  | 78 |  |  | 80 |  |  |  |  |  |  |  |  |  |  |  |  | p. 53 ✓ “Customer Satisfaction (NPS) \| 79 \| 78 \| 80 \| 80” |  |
-| E29_2 | main | Table 3, col (4) NPS, row Post AI X Ever Treated | TWFE OLS with preferred controls |  | 79.58 |  |  |  |  | 12578 | -0.128 | -0.128 | difference_in_differences | score | 0.66 |  |  |  |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750*** \| 0.366*** \| 0.0128* \| -0.128” | p. 17 ✓ “Finally, Column 4 finds no economically significant change in customer satisfaction, as measured by net promoter scores: the coefficient is -0.13 percentage points and the mean is 79.6%.” |
-| E29_3 | supporting | Table 3, col (8) Log(NPS), row Post AI X Ever Treated | TWFE OLS with preferred controls (log outcome) |  |  |  |  |  |  | 12188 | -0.000406 | -0.000406 | difference_in_differences | log points | 0.00915 |  |  |  |  | agent location | p. 55 ✓ “Post AI X Ever Treated \| -3.750*** \| 0.366*** \| 0.0128* \| -0.128 \| -0.0851*** \| 0.149*** \| 0.00973* \| -0.000406” |  |
+| est_log_aht_full_1 | main | Table 3, col (5) Log(AHT), row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  |  |  |  |  |  | 21885 | -0.0851*** | -0.0851 | difference_in_differences | log_points | 0.011 |  |  | *** |  | agent location level | p. 54 ✓ “P ost AI X Ever Treated 0.468*** 0.371*** 0.301*** 0” |  |
 
-*Why E29_2 is the main estimate:* Primary difference-in-differences result for NPS
+*Why est_log_aht_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E30 — In T1, T1_AI versus C1 on NPS, for Full sample, at Months -10 to 5.
-
-*No estimate mapped.*
-
-### E31 — In T1, T1_AI versus C1 on NPS, for Skill quintiles.
-
-*No estimate mapped.*
-
-### E32 — In T1, T1_AI versus C1 on NPS, for Tenure groups.
-
-*No estimate mapped.*
-
-### E33 — In T1, T1_AI versus C1 on NPS, for Deployment cohorts, at Tenure 0 to 10 Months.
-
-*No estimate mapped.*
-
-### E34 — In T1, T1_AI versus C1 on NPS, for Initial Adherence quintiles.
-
-*No estimate mapped.*
-
-### E35 — In T1, T1_AI versus C1 on Customer Sentiment, for Full sample.
+### est_log_cph_full — In Customer support chat, AI model deployed versus No AI access (Control) on Log Chats per hour
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_1 | main | Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated | TWFE OLS with preferred controls |  | 0.141 |  |  |  |  | 21218 | 0.177*** | 0.177 | difference_in_differences | score | 0.0133 |  |  | *** |  | agent location | p. 56 ✓ “Post AI X Ever Treated \| 0.177***” | p. 27 ✓ “This effect is economically large: according to Column 1 of Table 4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.” |
+| est_log_cph_full_1 | main | Table 3, col (6) Log(Calls/Hr), row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  |  |  |  |  |  | 21885 | 0.149*** | 0.149 | difference_in_differences | log_points | 0.0142 |  |  | *** |  | agent location level | p. 55 ✓ “P ost AI X Ever Treated -3.750*** 0.366*** 0.0128” |  |
 
-*Why E35_1 is the main estimate:* Primary difference-in-differences result for Customer Sentiment
+*Why est_log_cph_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E36 — In T1, T1_AI versus C1 on Customer Sentiment, for Full sample, at Months -10 to 5.
-
-*No estimate mapped.*
-
-### E37 — In T1, T1_AI versus C1 on Customer Sentiment, for Tenure groups.
-
-*No estimate mapped.*
-
-### E38 — In T1, T1_AI versus C1 on Customer Sentiment, for Skill quintiles.
-
-*No estimate mapped.*
-
-### E39 — In T1, T1_AI versus C1 on Agent Sentiment, for Full sample.
+### est_log_rr_full — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolution rate
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E39_1 | main | Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated | TWFE OLS with preferred controls |  | 0.896 |  |  |  |  | 21218 | 0.0198*** | 0.0198 | difference_in_differences | score | 0.00315 |  |  | *** |  | agent location | p. 56 ✓ “Post AI X Ever Treated \| 0.177*** \| 0.0198***” | p. 27 ✓ “Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.” |
+| est_log_rr_full_1 | main | Table 3, col (7) Log(Res. Rate), row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  |  |  |  |  |  | 11904 | 0.00973* | 0.00973 | difference_in_differences | log_points | 0.00529 |  |  | * |  | agent location level | p. 56 ✓ “Post AI X Ever Treated 0.177*** 0.0198*** (0.0133) (0.00315” |  |
 
-*Why E39_1 is the main estimate:* Primary difference-in-differences result for Agent Sentiment
+*Why est_log_rr_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E40 — In T1, T1_AI versus C1 on Agent Sentiment, for Full sample, at Months -10 to 5.
-
-*No estimate mapped.*
-
-### E41 — In T1, T1_AI versus C1 on Chat Escalation, for Full sample, at Months -10 to 5.
+### est_log_nps_full — In Customer support chat, AI model deployed versus No AI access (Control) on Log Net promoter score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E41_1 | main | text | Event study coefficients average |  | 0.06 |  |  |  |  |  | -25% | -0.25 | percent_change | percent |  |  |  |  |  |  | p. 28 ✓ “Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.” |  |
+| est_log_nps_full_1 | main | Table 3, col (8) Log(NPS), row Post AI X Ever Treated | TWFE with agent and chat year and month fixed effects, and controls for agent location and tenure |  |  |  |  |  |  | 12188 | -0.000406 | -0.000406 | difference_in_differences | log_points | 0.00915 |  |  |  |  | agent location level | p. 55 ✓ “Post AI X Ever Treated -0.000406 (0.00915)” |  |
 
-*Why E41_1 is the main estimate:* Text highlights this subgroup finding
+*Why est_log_nps_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E42 — In T1, T1_AI versus C1 on Chat Escalation, for Skill quintiles.
-
-*No estimate mapped.*
-
-### E43 — In T1, T1_AI versus C1 on Chat Escalation, for Tenure groups.
-
-*No estimate mapped.*
-
-### E44 — In T1, T1_AI versus C1 on Worker Attrition, for Tenure groups.
+### est_cust_sent_full — In Customer support chat, AI model deployed versus No AI access (Control) on Mean customer sentiment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E44_1 | main | text | TWFE OLS |  | 0.25 |  |  |  |  |  | -10 percentage points | -0.1 | difference_in_differences | percentage points |  |  |  |  |  |  | p. 28 ✓ “The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.” |  |
+| est_cust_sent_full_1 | main | Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated | TWFE estimating the impact of AI model deployment |  | 0.141 |  |  |  |  | 21218 | 0.177*** | 0.177 | difference_in_differences | outcome_units | 0.0133 |  |  | *** |  | agent location level | p. 56 ✓ “Post AI X Ever Treated 0.177*** (0.0133)” | p. 25 ✓ “This effect is economically large: according to Column 1 of Table 4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.” |
 
-*Why E44_1 is the main estimate:* Text highlights this subgroup finding
+*Why est_cust_sent_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E45 — In T1, T1_AI versus C1 on Worker Attrition, for Skill quintiles.
-
-*No estimate mapped.*
-
-### E46 — In T1, T1_AI versus C2 on AI Adherence, for Full sample.
+### est_agent_sent_full — In Customer support chat, AI model deployed versus No AI access (Control) on Mean agent sentiment
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E46_1 | main | text | Descriptive mean |  |  |  |  | 0.38 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✓ “The average adherence rate is 38%, with an interquartile range of 23% to 50%: agents frequently ignore recommendations.” |  |
+| est_agent_sent_full_1 | main | Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated | TWFE estimating the impact of AI model deployment |  | 0.896 |  |  |  |  | 21218 | 0.0198*** | 0.0198 | difference_in_differences | outcome_units | 0.00315 |  |  | *** |  | agent location level | p. 56 ✓ “Post AI X Ever Treated 0.177*** 0.0198*** (0.0133) (0” | p. 25 ✓ “Column 2 of Table 4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.” |
 
-*Why E46_1 is the main estimate:* Text states this explicitly
+*Why est_agent_sent_full_1 is the main estimate:* Only one specification is reported for this outcome in the main table.
 
-### E47 — In T1, T1_AI versus C2 on AI Adherence, for Initial Adherence terciles, at Months 0 to 5.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E47_1 | main | text | Descriptive mean over time |  |  |  |  | 0.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 21 ✓ “The most initially compliant agents continue to comply at the same rates (just above 50%).” |  |
-
-*Why E47_1 is the main estimate:* Text states this explicitly
-
-### E48 — In T1, T1_AI versus C2 on AI Adherence, for Tenure terciles, at Months 0 to 5.
+### est_log_rph_skill_q1 — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for Lowest skill quintile
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E48_1 | main | text | Descriptive mean |  |  |  |  | 0.3 |  |  |  |  |  |  |  |  |  |  |  |  | p. 21 ✓ “More senior workers are initially less likely to follow AI recommendations: 30% for those with more than a year of tenure compared to 37% for those with less than three months of tenure.” |  |
+| est_log_rph_skill_q1_1 | main | text | difference-in-differences for Lowest skill quintile |  |  |  |  |  |  |  |  | 0.29 | difference_in_differences | log_points |  |  |  |  |  |  | p. 17 ✓ “In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.” |  |
 
-*Why E48_1 is the main estimate:* Text states this explicitly
+*Why est_log_rph_skill_q1_1 is the main estimate:* Number is only provided in text.
 
-### E49 — In T1, T1_AI versus C2 on AI Adherence, for Skill terciles, at Months 0 to 5.
-
-*No estimate mapped.*
-
-### E50 — In T1, T1_AI versus C1 on Within-Person Textual Similarity, for Full sample, at Weeks -10 to 10.
+### est_log_rph_skill_q5 — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for Highest skill quintile
 
 *No estimate mapped.*
 
-### E51 — In T1, T1_AI versus C1 on Within-Person Textual Similarity, for Low and High Skill.
-
-*No estimate mapped.*
-
-### E52 — In T1, T1_AI versus C1 on Across-Person Textual Similarity, for Full sample.
+### est_log_rph_tenure_0 — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for 0 Mos. tenure
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E52_1 | main | text | Descriptive means comparison |  | 0.55 |  |  | 0.61 |  |  |  |  |  |  |  |  |  |  |  |  | p. 25 ✓ “The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.” |  |
+| est_log_rph_tenure_0_1 | main | text | difference-in-differences for 0 Mos. tenure |  |  |  |  |  |  |  |  | 0.38 | difference_in_differences | log_points |  |  |  |  |  |  | p. 18 ✓ “Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).” |  |
 
-*Why E52_1 is the main estimate:* Text states this explicitly
+*Why est_log_rph_tenure_0_1 is the main estimate:* Number is only provided in text.
+
+### est_log_rph_tenure_12plus — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for >12 Mos. tenure
+
+*No estimate mapped.*
+
+### est_log_rph_adh_q1 — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, for Lowest initial adherence quintile
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_log_rph_adh_q1_1 | main | text | difference-in-differences for agents in the lowest initial adherence quintile |  |  |  |  |  |  |  |  | 10 | percent_change | percent |  |  |  |  |  |  | p. 21 ✓ “We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity, but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.” |  |
+
+*Why est_log_rph_adh_q1_1 is the main estimate:* Number is only provided in text.
+
+### est_log_rph_m0 — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, at Month 0
+
+*No estimate mapped.*
+
+### est_log_rph_m1 — In Customer support chat, AI model deployed versus No AI access (Control) on Log Resolutions per hour, at Month 1
+
+*No estimate mapped.*
+
+### est_adh_low_m0 — In Customer support chat, AI model deployed versus No AI access (Control) on AI Percent Adherence, for Low initial adherence (bottom tercile), at Month 0
+
+*No estimate mapped.*
+
+### est_adh_low_m5 — In Customer support chat, AI model deployed versus No AI access (Control) on AI Percent Adherence, for Low initial adherence (bottom tercile), at Month 5
+
+*No estimate mapped.*
+
+### est_dur_outage_w0 — In Customer support chat, AI system outage versus No AI access (Control) on Call duration, at Week 0
+
+*No estimate mapped.*
+
+### est_dur_outage_w15 — In Customer support chat, AI system outage versus No AI access (Control) on Call duration, at Week 15
+
+*No estimate mapped.*
+
+### est_dur_outage_adh_high_w15 — In Customer support chat, AI system outage versus No AI access (Control) on Call duration, for High initial adherence (top tercile), at Week 15
+
+*No estimate mapped.*
+
+### est_text_sim_w5 — In Customer support chat, AI model deployed versus No AI access (Control) on Within-person textual similarity, at Week 5
+
+*No estimate mapped.*
+
+### est_text_diff_q1 — In Customer support chat, AI model deployed versus No AI access (Control) on Textual Difference Pre vs Post AI, for Lowest skill quintile
+
+*No estimate mapped.*
+
+### est_text_sim_hl_full — In Customer support chat, AI model deployed versus No AI access (Control) on Across-person text similarity (High vs Low Skill), for High skill vs Low skill
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_text_sim_hl_full_1 | main | text | difference in means post-treatment |  | 0.55 |  |  | 0.61 |  |  |  |  |  |  |  |  |  |  |  |  | p. 25 ✓ “Turning to the red diamonds, we see that, post-AI adoption, high- and low-skilled workers begin to use language that is more similar. The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small” |  |
+
+*Why est_text_sim_hl_full_1 is the main estimate:* Number is only provided in text.
+
+### est_manager_m5 — In Customer support chat, AI model deployed versus No AI access (Control) on Share of chats requesting manager assistance, at Month 5
+
+*No estimate mapped.*
+
+### est_attrition_tenure_0 — In Customer support chat, AI model deployed versus No AI access (Control) on Attrition Likelihood, for 0 Mos. tenure
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_attrition_tenure_0_1 | main | text | comparing attrition rates among treated agents to those of untreated agents with the same tenure |  | 25 |  |  |  |  |  |  | 10 | difference_in_differences | percentage points |  |  |  |  |  |  | p. 28 ✓ “The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.” |  |
+
+*Why est_attrition_tenure_0_1 is the main estimate:* Number is only provided in text.
 
 ### Estimands without a number
 
-- E2: The referenced figure plots data without printing explicit numerical values.
-- E5: The referenced figure plots data without printing explicit numerical values.
-- E8: The referenced figure plots data without printing explicit numerical values.
-- E9: The referenced figure plots data without printing explicit numerical values.
-- E10: The referenced figure plots data without printing explicit numerical values.
-- E11: The referenced figure plots data without printing explicit numerical values.
-- E12: The referenced figure plots data without printing explicit numerical values.
-- E14: The referenced figure plots data without printing explicit numerical values.
-- E15: The referenced figure plots data without printing explicit numerical values.
-- E16: The referenced figure plots data without printing explicit numerical values.
-- E18: The referenced figure plots data without printing explicit numerical values.
-- E19: The referenced figure plots data without printing explicit numerical values.
-- E20: The referenced figure plots data without printing explicit numerical values.
-- E21: The referenced figure plots data without printing explicit numerical values.
-- E22: The referenced figure plots data without printing explicit numerical values.
-- E24: The referenced figure plots data without printing explicit numerical values.
-- E25: The referenced figure plots data without printing explicit numerical values.
-- E26: The referenced figure plots data without printing explicit numerical values.
-- E27: The referenced figure plots data without printing explicit numerical values.
-- E28: The referenced figure plots data without printing explicit numerical values.
-- E30: The referenced figure plots data without printing explicit numerical values.
-- E31: The referenced figure plots data without printing explicit numerical values.
-- E32: The referenced figure plots data without printing explicit numerical values.
-- E33: The referenced figure plots data without printing explicit numerical values.
-- E34: The referenced figure plots data without printing explicit numerical values.
-- E36: The referenced figure plots data without printing explicit numerical values.
-- E37: The referenced figure plots data without printing explicit numerical values.
-- E38: The referenced figure plots data without printing explicit numerical values.
-- E40: The referenced figure plots data without printing explicit numerical values.
-- E42: The referenced figure plots data without printing explicit numerical values.
-- E43: The referenced figure plots data without printing explicit numerical values.
-- E45: The referenced figure plots data without printing explicit numerical values.
-- E49: The referenced figure plots data without printing explicit numerical values.
-- E50: The referenced figure plots data without printing explicit numerical values.
-- E51: The referenced figure plots data without printing explicit numerical values.
+- est_log_rph_skill_q5: The text states that AI assistance does not lead to any productivity increase for the most skilled workers, but it does not print a specific point estimate or number for this subgroup.
+- est_log_rph_tenure_12plus: The text states that we see no effect for agents with more than a year of tenure, but it does not print a number.
+- est_log_rph_m0: Figure 3 plots the event study without providing numeric labels, and the text describes an immediate increase without stating the exact value at Month 0.
+- est_log_rph_m1: Figure 3 plots the event study without numeric labels for specific months.
+- est_adh_low_m0: The text describes adherence rates generally ('less than 20%') but prints no precise estimate for Month 0 for this subgroup.
+- est_adh_low_m5: The text describes the adherence for month five as 'just over half' but does not print a precise number.
+- est_dur_outage_w0: Figure 11 plots the event study without printing numbers. The text only provides wide ranges ('15% to 25% declines').
+- est_dur_outage_w15: Figure 11 displays the plotted path but prints no numerical value for Week 15.
+- est_dur_outage_adh_high_w15: Figure 12 displays the event study for adherence subgroups without numbers.
+- est_text_sim_w5: Figure 13 displays the values graphically without a table or numerical label for Week 5.
+- est_text_diff_q1: Figure 13 Panel B uses a bar chart without printed numbers.
+- est_manager_m5: Figure 16 is an event study plot and the text only gives a general 'almost 25% decline' relative to baseline, without the specific point estimate for Month 5.
 
 ## d. Study, task and arm variables
 
@@ -846,32 +537,34 @@ Numbers found on the page: 2/2.
 |---|---|
 | scale | "micro" (p. 3 ✓) |
 | research_design | "natural_experiment" (p. 4 ✓) |
-| identification_strategy | "difference_in_differences" (p. 15 ✓) |
-| experimental_design | "within_person" (p. 13 ✓) |
+| identification_strategy | "difference_in_differences" (p. 13 ✓) |
+| experimental_design | "within_person" (p. 14 ✓) |
 | unit_of_analysis | "individual" (p. 14 ✓) |
-| data_source | ["private_admin_data"] (p. 37 ✓) |
-| period_start_year | 2020 (p. 57 ✓) |
-| period_start_month | 8 |
-| period_end_year | 2021 (p. 4 ✓) |
-| period_end_month | 5 |
-| sample_size | 5179 (p. 13 ✓) |
+| data_source | ["private_admin_data"] (p. 51 ✓) |
+| period_start_year | null |
+| period_start_month | null |
+| period_end_year | null |
+| period_end_month | null |
+| sample_size | 5179 (p. 11 ✓) |
 | preregistered | "not_stated" |
-| incentivized | "yes" (p. 12 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "yes" (p. 10 ✓) |
 | focus_topic | "productivity" (p. 3 ✓) |
 | focus_topic_secondary | ["inequality"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The staggered deployment of the tool creates a quasi-experimental setting. The firm ran a pilot earlier, but the main estimates rest on the rollout using a difference-in-differences approach." |
+| focus_dimension | ["supply"] (p. 5 ✓) |
+| study_notes | "A staggered rollout is treated as a natural experiment given it is an external event (deployment by the firm) from the researchers' perspective." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Customer Support Chat" |
-| task_label | "customer_interaction" (p. 11 ✓) |
-| soc_major_group | "43" (p. 13 ✓) |
-| task_structure | "open_ended" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 11 ✓) |
+| task_name | "Customer support chat" |
+| task_label | "customer_interaction" (p. 9 ✓) |
+| soc_major_group | "43" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 10 ✓) |
+| task_embodiment | "remote" (p. 9 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -879,40 +572,20 @@ Numbers found on the page: 2/2.
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "No AI (Never Treated and Pre-Treatment)" |
+| arm_label | "No AI access (Control)" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
+| control_type | "no_ai_prior" (p. 11 ✓) |
+| sample_population | "Customer service agents before receiving the AI tool or who never receive it" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["Philippines", "United States"] (p. 11 ✓) |
-| n_arm | 3523 (p. 53 ✓) |
-| arm_description | "Agents handle customer chats without access to the AI tool (combines never-treated agents and the pre-rollout periods of eventually treated agents)." (p. 13 ✓) |
+| countries | ["Philippines", "United States"] (p. 9 ✓) |
+| n_arm | 5179 (p. 11 ✓) |
+| arm_description | "Standard customer support work without generative AI recommendations." (p. 11 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 13 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "No comparison (Descriptive)" |
-| is_baseline | true |
-| control_type | "none" (p. 20 ✓) |
-| sample_population | "Treated agents" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
-| sample_expertise | "expert" (p. 4 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["Philippines", "United States"] (p. 11 ✓) |
-| n_arm | 1636 (p. 53 ✓) |
-| arm_description | "Used as a baseline for purely descriptive outcomes within the treatment arm, such as adherence over time." (p. 20 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 18 ✗) |
+| ai_role | "none" (p. 11 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -921,151 +594,171 @@ Numbers found on the page: 2/2.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI Assistant" |
+| arm_label | "AI model deployed" |
 | is_baseline | false |
-| control_type | null (p. 13 ✓) |
-| sample_population | "post-AI observations (“treated, post”)." (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
+| control_type | null (p. 2 ✓) |
+| sample_population | "Customer service agents who receive access to the AI tool" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
-| countries | ["Philippines", "United States"] (p. 11 ✓) |
-| n_arm | 1636 (p. 53 ✓) |
-| arm_description | "Agents are given access to an AI assistant that monitors chats and provides real-time text suggestions and links to technical documentation." (p. 13 ✓) |
+| countries | ["Philippines", "United States"] (p. 9 ✓) |
+| n_arm | 1636 (p. 11 ✓) |
+| arm_description | "Access to generative AI recommendations for customer responses and technical links." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI" (p. 4 ✓) |
-| ai_role | "other" [proposed: real-time text suggestions] (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_role | "human_review" (p. 11 ✓) |
+| ai_use_required | "optional" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
 | ai_measure | "adoption" (p. 4 ✓) |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "AI system outage" |
+| is_baseline | false |
+| control_type | null (p. 20 ✓) |
+| sample_population | "Agents experiencing a software outage after deployment" (p. 20 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["Philippines", "United States"] (p. 9 ✓) |
+| n_arm | null (p. 20 ✓) |
+| arm_description | "Periods during which the AI system fails to provide recommendations to agents who otherwise have access." (p. 20 ✓) |
+| arm_notes | "Used to test learning effects." |
+| ai_model | null |
+| ai_role | "none" (p. 20 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 52 result row(s) (17 reference-arm rows, 30 marked main). Quotes found: 137/138.
+1 task(s), 3 arm(s), 43 result row(s) (17 reference-arm rows, 33 marked main). Quotes found: 119/119.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Resolutions Per Hour | Full sample |  | reference |  |  | 1.7 |  |  |  |  | Table 1, col Never Treated, row Resolutions Per Hour |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | supporting |  |  | 2.5 |  |  |  |  | Table 1, col Never Treated, row Resolutions Per Hour |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | supporting |  |  |  |  | 0.468*** | 0.0542 | *** | Table 2, col (1) Res./Hr, row Post AI X Ever Treated |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | supporting |  |  |  |  | 0.371*** | 0.052 | *** | Table 2, col (2) Res./Hr, row Post AI X Ever Treated |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | main | ✓ |  |  |  | 0.301*** | 0.0498 | *** | Table 2, col (3) Res./Hr, row Post AI X Ever Treated |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | supporting |  |  |  |  | 0.221*** | 0.0211 | *** | Table 2, col (4) Log(Res./Hr), row Post AI X Ever Treated |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | supporting |  |  |  |  | 0.180*** | 0.0188 | *** | Table 2, col (5) Log(Res./Hr), row Post AI X Ever Treated |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | supporting |  |  |  |  | 0.138*** | 0.0199 | *** | Table 2, col (6) Log(Res./Hr), row Post AI X Ever Treated |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | robustness |  |  |  |  | 0.137 | 0.014 |  | Table A.1, col Point Estimate, row TWFE-OLS |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | robustness |  |  |  |  | 0.257 | 0.028 |  | Table A.1, col Point Estimate, row Borusyak-Jaravel-Spiess |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | robustness |  |  |  |  | 0.239 | 0.025 |  | Table A.1, col Point Estimate, row Callaway-Sant’Anna |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | robustness |  |  |  |  | 0.116 | 0.021 |  | Table A.1, col Point Estimate, row DeChaisemartin-D’Haultfoeuille |
-| T1 | T1 | C | Resolutions Per Hour | Full sample |  | robustness |  |  |  |  | 0.237 | 0.037 |  | Table A.1, col Point Estimate, row Sun-Abraham |
-| T1 | C |  | Average Handle Time | Full sample |  | reference |  |  | 43 |  |  |  |  | Table 1, col Never Treated, row Average Handle Time (Min) |
-| T1 | T1 | C | Average Handle Time | Full sample |  | supporting |  |  | 35 |  |  |  |  | Table 1, col Never Treated, row Average Handle Time (Min) |
-| T1 | T1 | C | Average Handle Time | Full sample |  | main | ✓ |  |  |  | -3.750*** | 0.476 | *** | Table 3, col (1) AHT, row Post AI X Ever Treated |
-| T1 | T1 | C | Average Handle Time | Full sample |  | supporting |  |  |  |  | -0.0851*** | 0.011 | *** | Table 3, col (5) Log(AHT), row Post AI X Ever Treated |
-| T1 | C |  | Chats Per Hour | Full sample |  | reference | ✓ |  | 2.557 |  |  |  |  | Table 3, col (2) Calls/Hr, row Post AI X Ever Treated |
-| T1 | T1 | C | Chats Per Hour | Full sample |  | main | ✓ |  |  |  | 0.366*** | 0.0363 | *** | Table 3, col (2) Calls/Hr, row Post AI X Ever Treated |
-| T1 | T1 | C | Chats Per Hour | Full sample |  | supporting |  |  |  |  | 0.149*** | 0.0142 | *** | Table 3, col (6) Log(Calls/Hr), row Post AI X Ever Treated |
-| T1 | C |  | Resolution Rate | Full sample |  | reference |  |  | 0.78 |  |  |  |  | Table 1, col Never Treated, row Resolution Rate |
-| T1 | T1 | C | Resolution Rate | Full sample |  | supporting |  |  | 0.84 |  |  |  |  | Table 1, col Never Treated, row Resolution Rate |
-| T1 | T1 | C | Resolution Rate | Full sample |  | main | ✓ |  |  |  | 0.0128* | 0.00717 | * | Table 3, col (3) Res. Rate, row Post AI X Ever Treated |
-| T1 | T1 | C | Resolution Rate | Full sample |  | supporting |  |  |  |  | 0.00973* | 0.00529 | * | Table 3, col (7) Log(Res. Rate), row Post AI X Ever Treated |
-| T1 | C |  | Customer Satisfaction (NPS) | Full sample |  | reference |  |  | 78 |  |  |  |  | Table 1, col Never Treated, row Customer Satisfaction (NPS) |
-| T1 | T1 | C | Customer Satisfaction (NPS) | Full sample |  | supporting |  |  | 80 |  |  |  |  | Table 1, col Never Treated, row Customer Satisfaction (NPS) |
-| T1 | T1 | C | Customer Satisfaction (NPS) | Full sample |  | main | ✓ |  |  |  | -0.128 | 0.66 |  | Table 3, col (4) NPS, row Post AI X Ever Treated |
-| T1 | T1 | C | Customer Satisfaction (NPS) | Full sample |  | supporting |  |  |  |  | -0.000406 | 0.00915 |  | Table 3, col (8) Log(NPS), row Post AI X Ever Treated |
-| T1 | C |  | Customer Sentiment | Full sample |  | reference | ✓ |  | 0.141 |  |  |  |  | Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated |
-| T1 | T1 | C | Customer Sentiment | Full sample |  | main | ✓ |  |  |  | 0.177*** | 0.0133 | *** | Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated |
-| T1 | C |  | Agent Sentiment | Full sample |  | reference | ✓ |  | 0.896 |  |  |  |  | Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated |
-| T1 | T1 | C | Agent Sentiment | Full sample |  | main | ✓ |  |  |  | 0.0198*** | 0.00315 | *** | Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated |
-| T1 | C |  | Resolutions Per Hour | Skill quintiles |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Resolutions Per Hour | Skill quintiles |  | main | ✓ |  |  |  | .29 |  |  | text |
-| T1 | C |  | Resolutions Per Hour | Tenure groups |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Resolutions Per Hour | Tenure groups |  | main | ✓ |  |  |  | .38 |  |  | text |
-| T1 | C |  | Resolutions Per Hour | Initial Adherence quintiles |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Resolutions Per Hour | Initial Adherence quintiles |  | main | ✓ |  |  |  | 10% |  |  | text |
-| T1 | C |  | Average Handle Time | Non-outage periods | Weeks -20 to 20 | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Average Handle Time | Non-outage periods | Weeks -20 to 20 | main | ✓ |  |  |  | -10% to -15% |  |  | text |
-| T1 | C |  | Chat Escalation | Full sample | Months -10 to 5 | reference | ✓ |  | 0.06 |  |  |  |  | text |
-| T1 | T1 | C | Chat Escalation | Full sample | Months -10 to 5 | main | ✓ |  |  |  | -25% |  |  | text |
-| T1 | C |  | Worker Attrition | Tenure groups |  | reference | ✓ |  | 0.25 |  |  |  |  | text |
-| T1 | T1 | C | Worker Attrition | Tenure groups |  | main | ✓ |  |  |  | -10 percentage points |  |  | text |
-| T1 | C2 |  | AI Adherence | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | AI Adherence | Full sample |  | main | ✓ |  | 0.38 |  |  |  |  | text |
-| T1 | C2 |  | AI Adherence | Initial Adherence terciles | Months 0 to 5 | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | AI Adherence | Initial Adherence terciles | Months 0 to 5 | main | ✓ |  | 0.5 |  |  |  |  | text |
-| T1 | C2 |  | AI Adherence | Tenure terciles | Months 0 to 5 | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | AI Adherence | Tenure terciles | Months 0 to 5 | main | ✓ |  | 0.3 |  |  |  |  | text |
-| T1 | C |  | Across-Person Textual Similarity | Full sample |  | reference | ✓ |  | 0.55 |  |  |  |  | text |
-| T1 | T1 | C | Across-Person Textual Similarity | Full sample |  | main | ✓ |  | 0.61 |  |  |  |  | text |
+| T1 | C |  | Resolutions per hour (RPH) | full sample |  | reference |  |  | 2.121 |  |  |  |  | Table 2, col (1) Res./Hr, row Post AI X Ever Treated |
+| T1 | T1 | C | Resolutions per hour (RPH) | full sample |  | supporting |  |  |  |  | 0.468*** | 0.0542 | *** | Table 2, col (1) Res./Hr, row Post AI X Ever Treated |
+| T1 | T1 | C | Resolutions per hour (RPH) | full sample |  | supporting |  |  |  |  | 0.371*** | 0.052 | *** | Table 2, col (2) Res./Hr, row Post AI X Ever Treated |
+| T1 | T1 | C | Resolutions per hour (RPH) | full sample |  | main | ✓ |  |  |  | 0.301*** | 0.0498 | *** | Table 2, col (3) Res./Hr, row Post AI X Ever Treated |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | supporting |  |  |  |  | 0.221*** | 0.0211 | *** | Table 2, col (4) Log(Res./Hr), row Post AI X Ever Treated |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | supporting |  |  |  |  | 0.180*** | 0.0188 | *** | Table 2, col (5) Log(Res./Hr), row Post AI X Ever Treated |
+| T1 | C |  | Log Resolutions per hour | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (6) Log(Res./Hr), row Post AI X Ever Treated |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | main | ✓ |  |  |  | 0.138*** | 0.0199 | *** | Table 2, col (6) Log(Res./Hr), row Post AI X Ever Treated |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | robustness |  |  |  |  | 0.137 | 0.014 |  | Table A.1, col Point Estimate, row TWFE-OLS |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | robustness |  |  |  |  | 0.257 | 0.028 |  | Table A.1, col Point Estimate, row Borusyak-Jaravel-Spiess |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | robustness |  |  |  |  | 0.239 | 0.025 |  | Table A.1, col Point Estimate, row Callaway-Sant’Anna |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | robustness |  |  |  |  | 0.116 | 0.021 |  | Table A.1, col Point Estimate, row DeChaisemartin-D’Haultfoeuille |
+| T1 | T1 | C | Log Resolutions per hour | full sample |  | robustness |  |  |  |  | 0.237 | 0.037 |  | Table A.1, col Point Estimate, row Sun-Abraham |
+| T1 | C |  | Average handle time (AHT) | full sample |  | reference | ✓ |  | 40.65 |  |  |  |  | Table 3, col (1) AHT, row Post AI X Ever Treated |
+| T1 | T1 | C | Average handle time (AHT) | full sample |  | main | ✓ |  |  |  | -3.750*** | 0.476 | *** | Table 3, col (1) AHT, row Post AI X Ever Treated |
+| T1 | C |  | Chats per hour (CPH) | full sample |  | reference | ✓ |  | 2.557 |  |  |  |  | Table 3, col (2) Calls/Hr, row Post AI X Ever Treated |
+| T1 | T1 | C | Chats per hour (CPH) | full sample |  | main | ✓ |  |  |  | 0.366*** | 0.0363 | *** | Table 3, col (2) Calls/Hr, row Post AI X Ever Treated |
+| T1 | C |  | Resolution rate | full sample |  | reference | ✓ |  | 0.821 |  |  |  |  | Table 3, col (3) Res. Rate, row Post AI X Ever Treated |
+| T1 | T1 | C | Resolution rate | full sample |  | main | ✓ |  |  |  | 0.0128* | 0.00717 | * | Table 3, col (3) Res. Rate, row Post AI X Ever Treated |
+| T1 | C |  | Net promoter score (NPS) | full sample |  | reference | ✓ |  | 79.58 |  |  |  |  | Table 3, col (4) NPS, row Post AI X Ever Treated |
+| T1 | T1 | C | Net promoter score (NPS) | full sample |  | main | ✓ |  |  |  | -0.128 | 0.66 |  | Table 3, col (4) NPS, row Post AI X Ever Treated |
+| T1 | C |  | Log Average handle time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (5) Log(AHT), row Post AI X Ever Treated |
+| T1 | T1 | C | Log Average handle time | full sample |  | main | ✓ |  |  |  | -0.0851*** | 0.011 | *** | Table 3, col (5) Log(AHT), row Post AI X Ever Treated |
+| T1 | C |  | Log Chats per hour | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (6) Log(Calls/Hr), row Post AI X Ever Treated |
+| T1 | T1 | C | Log Chats per hour | full sample |  | main | ✓ |  |  |  | 0.149*** | 0.0142 | *** | Table 3, col (6) Log(Calls/Hr), row Post AI X Ever Treated |
+| T1 | C |  | Log Resolution rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (7) Log(Res. Rate), row Post AI X Ever Treated |
+| T1 | T1 | C | Log Resolution rate | full sample |  | main | ✓ |  |  |  | 0.00973* | 0.00529 | * | Table 3, col (7) Log(Res. Rate), row Post AI X Ever Treated |
+| T1 | C |  | Log Net promoter score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (8) Log(NPS), row Post AI X Ever Treated |
+| T1 | T1 | C | Log Net promoter score | full sample |  | main | ✓ |  |  |  | -0.000406 | 0.00915 |  | Table 3, col (8) Log(NPS), row Post AI X Ever Treated |
+| T1 | C |  | Mean customer sentiment | full sample |  | reference | ✓ |  | 0.141 |  |  |  |  | Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated |
+| T1 | T1 | C | Mean customer sentiment | full sample |  | main | ✓ |  |  |  | 0.177*** | 0.0133 | *** | Table 4, col (1) Mean(Customer Sentiment), row Post AI X Ever Treated |
+| T1 | C |  | Mean agent sentiment | full sample |  | reference | ✓ |  | 0.896 |  |  |  |  | Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated |
+| T1 | T1 | C | Mean agent sentiment | full sample |  | main | ✓ |  |  |  | 0.0198*** | 0.00315 | *** | Table 4, col (2) Mean(Agent Sentiment), row Post AI X Ever Treated |
+| T1 | C |  | Log Resolutions per hour | Lowest skill quintile |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Log Resolutions per hour | Lowest skill quintile |  | main | ✓ |  |  |  |  |  |  | text |
+| T1 | C |  | Log Resolutions per hour | 0 Mos. tenure |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Log Resolutions per hour | 0 Mos. tenure |  | main | ✓ |  |  |  |  |  |  | text |
+| T1 | C |  | Log Resolutions per hour | Lowest initial adherence quintile |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Log Resolutions per hour | Lowest initial adherence quintile |  | main | ✓ |  |  |  |  |  |  | text |
+| T1 | C |  | Across-person text similarity (High vs Low Skill) | High skill vs Low skill |  | reference | ✓ |  | 0.55 |  |  |  |  | text |
+| T1 | T1 | C | Across-person text similarity (High vs Low Skill) | High skill vs Low skill |  | main | ✓ |  | 0.61 |  |  |  |  | text |
+| T1 | C |  | Attrition Likelihood | 0 Mos. tenure |  | reference | ✓ |  | 25 |  |  |  |  | text |
+| T1 | T1 | C | Attrition Likelihood | 0 Mos. tenure |  | main | ✓ |  |  |  |  |  |  | text |
 
-### Checks: 9 failing, 60 warnings
+### Checks: 19 failing, 56 warnings
 
-- **fail** `tasks[0].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 18): "Used as a baseline for purely descriptive outcomes within the treatment arm, such as adherence over time."
-- **fail** `tasks[0].results[4].effect:se` number_not_in_quote: se = 0.0498 does not appear in its quote
-- **fail** `tasks[0].results[15].effect:se` number_not_in_quote: se = 0.476 does not appear in its quote
-- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 2.557 does not appear in its quote
-- **fail** `tasks[0].results[18].effect:se` number_not_in_quote: se = 0.0363 does not appear in its quote
-- **fail** `tasks[0].results[22].effect:se` number_not_in_quote: se = 0.00717 does not appear in its quote
-- **fail** `tasks[0].results[26].effect:se` number_not_in_quote: se = 0.66 does not appear in its quote
-- **fail** `tasks[0].results[28].stats:mean` number_not_in_quote: mean = 0.141 does not appear in its quote
-- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 0.896 does not appear in its quote
-- **warn** `tasks[0].results[2].effect:n_obs` n_not_in_quote: n_obs = 13225 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.0542 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 12328 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.052 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` n_not_in_quote: n_obs = 12328 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 12776 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.0211 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 11904 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.0188 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 11904 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.0199 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` n_not_in_quote: n_obs = 21885 is not in the quote (counts are often stated elsewhere)
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 2.121 does not appear in its quote
+- **fail** `tasks[0].results[3].effect:effect_value` number_not_in_quote: effect_value = 0.301 does not appear in its quote
+- **fail** `tasks[0].results[3].effect:se` number_not_in_quote: se = 0.0498 does not appear in its quote
+- **fail** `tasks[0].results[4].effect:effect_value` number_not_in_quote: effect_value = 0.221 does not appear in its quote
+- **fail** `tasks[0].results[4].effect:se` number_not_in_quote: se = 0.0211 does not appear in its quote
+- **fail** `tasks[0].results[5].effect:effect_value` number_not_in_quote: effect_value = 0.18 does not appear in its quote
+- **fail** `tasks[0].results[7].effect:effect_value` number_not_in_quote: effect_value = 0.138 does not appear in its quote
+- **fail** `tasks[0].results[7].effect:se` number_not_in_quote: se = 0.0199 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 40.65 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 2.557 does not appear in its quote
+- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 0.821 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:mean` number_not_in_quote: mean = 79.58 does not appear in its quote
+- **fail** `tasks[0].results[20].effect:effect_value` number_not_in_quote: effect_value = -0.128 does not appear in its quote
+- **fail** `tasks[0].results[20].effect:se` number_not_in_quote: se = 0.66 does not appear in its quote
+- **fail** `tasks[0].results[22].effect:effect_value` number_not_in_quote: effect_value = -0.0851 does not appear in its quote
+- **fail** `tasks[0].results[24].effect:effect_value` number_not_in_quote: effect_value = 0.149 does not appear in its quote
+- **fail** `tasks[0].results[26].effect:effect_value` number_not_in_quote: effect_value = 0.00973 does not appear in its quote
+- **fail** `tasks[0].results[29].stats:mean` number_not_in_quote: mean = 0.141 does not appear in its quote
+- **fail** `tasks[0].results[31].stats:mean` number_not_in_quote: mean = 0.896 does not appear in its quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 13225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.0542 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 12328 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.052 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` n_not_in_quote: n_obs = 12328 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[4].effect:n_obs` n_not_in_quote: n_obs = 12776 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 11904 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.0188 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` n_not_in_quote: n_obs = 11904 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 21885 is on the cited page but not in the quote
 - **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 21885 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.011 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` n_not_in_quote: n_obs = 21885 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 21885 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.0142 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` n_not_in_quote: n_obs = 12328 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 11904 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.00529 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` n_not_in_quote: n_obs = 12578 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 12188 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.00915 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` n_not_in_quote: n_obs = 21218 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.0133 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` n_not_in_quote: n_obs = 21218 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.00315 is on the cited page but not in the quote
-- **warn** `estimates[E1_2]` number_not_in_source_row: mean_ref = 2.121 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E1_4]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E1_7]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E7_2]` number_not_in_source_row: mean_ref = 40.65 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E17_1]` number_not_in_source_row: mean_ref = 2.557 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E23_2]` number_not_in_source_row: mean_ref = 0.821 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E29_2]` number_not_in_source_row: mean_ref = 79.58 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E35_1]` number_not_in_source_row: mean_ref = 0.141 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `estimates[E39_1]` number_not_in_source_row: mean_ref = 0.896 is not in the cited row “Post AI X Ever Treated” nor its SE row
-- **warn** `exhibits[Table 1].panels[0].rows[0]` exhibit_row_unreferenced: row “Chats” of Table 1 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[0].rows[1]` exhibit_row_unreferenced: row “Agents” of Table 1 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[0].rows[3]` exhibit_row_unreferenced: row “Share US Agents” of Table 1 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[0].rows[4]` exhibit_row_unreferenced: row “Distinct Locations” of Table 1 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[0].rows[5]` exhibit_row_unreferenced: row “Average Chats per Month” of Table 1 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[0].rows[7]` exhibit_row_unreferenced: row “St. Average Handle Time (Min)” of Table 1 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “All” of Table 1 is never cited although the panel is in use
-- **warn** `exhibits[Table 1].panels[0].header[3]` exhibit_column_unreferenced: column “Treated, Pre” of Table 1 is never cited although the panel is in use
-- **warn** `exhibits[Table 1].panels[0].header[4]` exhibit_column_unreferenced: column “Treated, Post” of Table 1 is never cited although the panel is in use
+- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.0363 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 12328 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.00717 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:n_obs` n_not_in_quote: n_obs = 12578 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 21885 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.011 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 21885 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.0142 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 11904 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.00529 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 12188 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 21218 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 21218 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.00315 is on the cited page but not in the quote
+- **warn** `estimates[est_rph_full_1]` number_not_in_source_row: mean_ref = 2.121 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_rph_full_2]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_rph_full_3]` number_not_in_source_row: mean_ref = 2.174 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_aht_full_1]` number_not_in_source_row: mean_ref = 40.65 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_cph_full_1]` number_not_in_source_row: mean_ref = 2.557 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_rr_full_1]` number_not_in_source_row: mean_ref = 0.821 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_nps_full_1]` number_not_in_source_row: mean_ref = 79.58 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_cust_sent_full_1]` number_not_in_source_row: mean_ref = 0.141 is not in the cited row “Post AI X Ever Treated” nor its SE row
+- **warn** `estimates[est_agent_sent_full_1]` number_not_in_source_row: mean_ref = 0.896 is not in the cited row “Post AI X Ever Treated” nor its SE row
 - **warn** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “Ever Treated” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table A.1].panels[0].header[3]` exhibit_column_unreferenced: column “Lower Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
 - **warn** `exhibits[Table A.1].panels[0].header[4]` exhibit_column_unreferenced: column “Upper Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on o_call_duration
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_log_rph
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_log_nps
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_rr
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_text_sim
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_text_sim_hl
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_aht
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_log_rr
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_attrition
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_cust_sent
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_nps
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_cph
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_text_diff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_log_aht
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_rph
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_manager
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_agent_sent
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_adherence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on o_log_cph

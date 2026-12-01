@@ -1,52 +1,52 @@
 {
  "record_id": "e256115cf988",
  "title": "Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms",
- "at": "2026-11-01 20:19",
+ "at": "2026-11-30 23:51",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 57498,
-  "output_tokens": 2895,
-  "thinking_tokens": 10211
+  "input_tokens": 58110,
+  "output_tokens": 2525,
+  "thinking_tokens": 9850
  },
- "cost": 0.272268,
+ "cost": 0.26472,
  "tasks": [
   {
    "quote": "We collected data from 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
    "page": 8,
    "task_id": "T1",
-   "name": "Providing online consultations (main sample)",
-   "description": "Providing online consultations by physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
-   "sample": "3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+   "name": "Medical consultations on OHP",
+   "description": "Regular medical consultation services on the OHP by physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
+   "sample": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
    "check": "page"
   },
   {
    "quote": "Specifically, we collected data from 4,810 physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties (gynecological diseases, anemia, and tuberculosis)",
    "page": 11,
    "task_id": "T2",
-   "name": "Providing online consultations (expanded sample)",
-   "description": "Providing online consultations by physicians across a broader range of specialties, including high-risk and low-risk diseases.",
-   "sample": "4,810 physicians across three high-risk specialties and three low-risk specialties",
+   "name": "Medical consultations on OHP (expanded sample)",
+   "description": "Regular medical consultation services on the OHP by physicians specializing in an expanded set of diseases (high-risk and low-risk).",
+   "sample": "physicians across three high-risk specialties and three low-risk specialties",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
+   "quote": "2,926 physicians in the control group (without AI assistants)",
    "page": 8,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Control group (No AI assistant)",
+   "label": "Control group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Providing online consultations without an AI assistant.",
-   "sample": "Physicians in the main sample without AI assistants.",
+   "treatment": "without AI assistants",
+   "sample": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
    "n": 2926,
-   "n_quote": "while 2,926 physicians were not.",
+   "n_quote": "2,926 physicians in the control group (without AI assistants)",
    "n_page": 8,
-   "check": "page",
-   "n_check": "page"
+   "check": "elsewhere",
+   "n_check": "elsewhere"
   },
   {
    "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature",
@@ -55,29 +55,29 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Treatment group (AI assistant)",
+   "label": "Treatment group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Providing online consultations with a physician-specific AI assistant.",
-   "sample": "Physicians in the main sample with AI assistants.",
+   "treatment": "AI assistants trained on each physician’s historical data",
+   "sample": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
    "n": 742,
-   "n_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature",
+   "n_quote": "742 physicians in the treatment group (with AI assistants).",
    "n_page": 8,
    "check": "page",
-   "n_check": "page"
+   "n_check": "elsewhere"
   },
   {
-   "quote": "In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants, providing a suitable setting for a DID design.",
+   "quote": "In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants",
    "page": 11,
-   "arm_id": "T2",
+   "arm_id": "C2",
    "task_ids": [
     "T2"
    ],
-   "label": "Control group (Expanded sample)",
+   "label": "Control group (expanded sample)",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Providing online consultations without an AI assistant in the expanded sample.",
-   "sample": "Physicians in the expanded sample without AI assistants.",
+   "treatment": "without AI assistants",
+   "sample": "physicians across three high-risk specialties and three low-risk specialties",
    "n": 3034,
    "n_quote": null,
    "n_page": null,
@@ -86,49 +86,107 @@
   {
    "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
    "page": 11,
-   "arm_id": "T3",
+   "arm_id": "T2",
    "task_ids": [
     "T2"
    ],
-   "label": "Treatment group (Expanded sample)",
+   "label": "Treatment group (expanded sample)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Providing online consultations with a physician-specific AI assistant in the expanded sample.",
-   "sample": "Physicians in the expanded sample with AI assistants.",
+   "treatment": "received the AI assistant feature",
+   "sample": "physicians across three high-risk specialties and three low-risk specialties",
    "n": 1776,
-   "n_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+   "n_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
    "n_page": 11,
    "check": "page",
    "n_check": "page"
+  },
+  {
+   "quote": "AI assistants after June 2025 as the new control group (1,524 physicians",
+   "page": 13,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LA-PSM Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "physicians who had AI assistants after June 2025 as the new control group",
+   "sample": "physicians who had AI assistants after June 2025",
+   "n": 1524,
+   "n_quote": "AI assistants after June 2025 as the new control group (1,524 physicians",
+   "n_page": 13,
+   "model_quote": "We used physicians who had AI assistants after June 2025 as the new control group (1,524 physicians)",
+   "check": "snapped",
+   "model_n_quote": "We used physicians who had AI assistants after June 2025 as the new control group (1,524 physicians)",
+   "n_check": "snapped"
+  },
+  {
+   "quote": "we randomly assigned half of the control physicians to a fake treatment group",
+   "page": 12,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Fake treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "assigned to a fake treatment group",
+   "sample": "half of the control physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "randomly assigned half of the control physicians to a fake treatment group and re-estimated the DID model",
+   "page": 12,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Fake control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "not assigned to fake treatment",
+   "sample": "the other half of the control physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   }
  ],
  "outcomes": [
   {
-   "quote": "The dependent variable ConVol_i,t represents the monthly consultation volume of a physician (Ren et al., 2024).",
+   "quote": "The dependent variable ConVol i,t represents the monthly consultation volume of a physician",
    "page": 8,
-   "outcome_id": "O1",
-   "measure": "Monthly consultation volume",
-   "unit": "Log-transformed count",
+   "outcome_id": "O_ConVol",
+   "measure": "monthly consultation volume",
+   "unit": "log",
    "direction": "up",
-   "how_measured": "The number of online consultation orders the physician received per month, log-transformed.",
+   "how_measured": "the number of online consultation orders the physician received per month",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Fourth, we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.",
+   "quote": "we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.",
    "page": 13,
-   "outcome_id": "O2",
-   "measure": "Monthly review volume",
-   "unit": "Log-transformed count",
+   "outcome_id": "O_RevVol",
+   "measure": "monthly review volume",
+   "unit": "log",
    "direction": "up",
-   "how_measured": "The monthly review volume of physicians, log-transformed.",
+   "how_measured": "the monthly review volume of physicians",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   }
  ],
@@ -140,16 +198,16 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "O_ConVol",
    "subgroup": "full sample",
-   "horizon": "post-treatment",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 2",
-    "Figure 4"
+    "Table 4"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for full sample, at post-treatment.",
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume.",
    "check": "page"
   },
   {
@@ -159,402 +217,436 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "matched sample",
-   "horizon": "post-treatment",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Matched samples",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2",
-    "Figure 4"
+    "Table 2"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for matched sample, at post-treatment.",
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for Matched samples.",
    "check": "page"
   },
   {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
+   "quote": "The results in Table 3 consistently indicate that introducing AI assistants has a robust positive effect on consultation volume.",
+   "page": 12,
    "estimand_id": "E3",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "O1",
-   "subgroup": "full expanded sample",
-   "horizon": "post-treatment",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ConVol",
+   "subgroup": "full sample",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure A1"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for full expanded sample, at post-treatment.",
+   "statement": "In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume.",
    "check": "page"
   },
   {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "quote": "Table 3. Regression results of expanded sample ... Matched samples Model 2",
    "page": 11,
    "estimand_id": "E4",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "O1",
-   "subgroup": "matched expanded sample",
-   "horizon": "post-treatment",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Matched samples",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure A1"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for matched expanded sample, at post-treatment.",
-   "check": "page"
+   "statement": "In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Matched samples.",
+   "check": "fragments"
   },
   {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
+   "quote": "Table 3. Regression results of expanded sample Variables Full samples Matched",
+   "page": 12,
    "estimand_id": "E5",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "O1",
-   "subgroup": "high-risk full sample",
-   "horizon": "post-treatment",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ConVol",
+   "subgroup": "High-risk full samples",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure A2"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk full sample, at post-treatment.",
-   "check": "page"
+   "statement": "In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for High-risk full samples.",
+   "model_quote": "Table 3. Regression results of expanded sample ... High-risk full samples Model 3",
+   "check": "snapped"
   },
   {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "quote": "Table 3. Regression results of expanded sample ... High-risk matched samples Model 4",
    "page": 11,
    "estimand_id": "E6",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "O1",
-   "subgroup": "high-risk matched sample",
-   "horizon": "post-treatment",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ConVol",
+   "subgroup": "High-risk matched samples",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure A2"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk matched sample, at post-treatment.",
-   "check": "page"
+   "statement": "In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for High-risk matched samples.",
+   "check": "fragments"
   },
   {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
+   "quote": "Table 3. Regression results of expanded sample Variables Full samples Matched",
+   "page": 12,
    "estimand_id": "E7",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "O1",
-   "subgroup": "low-risk full sample",
-   "horizon": "post-treatment",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Low-risk full samples",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure A2"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk full sample, at post-treatment.",
-   "check": "page"
+   "statement": "In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Low-risk full samples.",
+   "model_quote": "Table 3. Regression results of expanded sample ... Low-risk full samples Model 5",
+   "check": "snapped"
   },
   {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "quote": "Table 3. Regression results of expanded sample ... Low-risk matched samples Model 6",
    "page": 11,
    "estimand_id": "E8",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "O1",
-   "subgroup": "low-risk matched sample",
-   "horizon": "post-treatment",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Low-risk matched samples",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure A2"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk matched sample, at post-treatment.",
-   "check": "page"
+   "statement": "In Task 2, Treatment group (expanded sample) versus Control group (expanded sample) on monthly consultation volume, for Low-risk matched samples.",
+   "check": "fragments"
   },
   {
-   "quote": "First, to address potential self-selection arising from both the platform’s assignment criteria and physicians’ consent, we conducted a look-ahead PSM (LA-PSM) analysis.",
-   "page": 12,
+   "quote": "matched them to the original treatment group using PSM to re-estimate the treatment effect.",
+   "page": 13,
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "look-ahead PSM matched sample",
-   "horizon": "post-treatment",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_ConVol",
+   "subgroup": "LA-PSM matched sample",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for look-ahead PSM matched sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "Second, to verify that the results are not driven by a specific matching strategy, we re-estimated the model using one-to-one nearest neighbor PSM matching.",
-   "page": 13,
-   "estimand_id": "E10",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "one-to-one matched sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for one-to-one matched sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "Third, we used the coarsened exact matching (CEM) method to match physician samples and re-estimated the treatment effect.",
-   "page": 13,
-   "estimand_id": "E11",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "CEM matched sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for CEM matched sample, at post-treatment.",
+   "statement": "In Task 1, Treatment group versus LA-PSM Control group on monthly consultation volume, for LA-PSM matched sample.",
    "check": "page"
   },
   {
    "quote": "Fourth, we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.",
    "page": 13,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RevVol",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly review volume.",
+   "check": "page"
+  },
+  {
+   "quote": "we re-estimated the model using one-to-one nearest neighbor PSM matching.",
+   "page": 13,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ConVol",
+   "subgroup": "One-to-one matched sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for One-to-one matched sample.",
+   "check": "page"
+  },
+  {
+   "quote": "we used the coarsened exact matching (CEM) method to match physician samples and re-estimated the treatment effect.",
+   "page": 13,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "post-treatment",
+   "outcome_id": "O_ConVol",
+   "subgroup": "CEM matched sample",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly review volume, for full sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "We added hospital and time interactive fixed effects (Hospital-Time FE) to the model to absorb changes at the hospital level.",
-   "page": 13,
-   "estimand_id": "E13",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample (Hospital-Time FE)",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for full sample (Hospital-Time FE), at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "Finally, given that consultation volume is a count variable, we re-estimated the treatment effect using a negative binomial model.",
-   "page": 13,
-   "estimand_id": "E14",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample (Negative binomial)",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for full sample (Negative binomial), at post-treatment.",
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for CEM matched sample.",
    "check": "page"
   },
   {
    "quote": "Model 1 in Table 5 examines the moderating effect of physician reputation.",
    "page": 13,
-   "estimand_id": "E15",
+   "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "reputation interaction",
-   "horizon": "post-treatment",
+   "outcome_id": "O_ConVol",
+   "subgroup": "higher reputation vs lower reputation",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for reputation interaction, at post-treatment.",
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for higher reputation vs lower reputation.",
    "check": "page"
   },
   {
    "quote": "Model 2 in Table 5 adds the moderating effect of physician knowledge breadth.",
    "page": 13,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ConVol",
+   "subgroup": "broader knowledge breadth vs narrower knowledge breadth",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for broader knowledge breadth vs narrower knowledge breadth.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6. Regression results of heterogeneity analysis ... Gender 5 1 model 1",
+   "page": 16,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Male",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for Male.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians",
+   "page": 13,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "knowledge breadth interaction",
-   "horizon": "post-treatment",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for knowledge breadth interaction, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians",
-   "page": 13,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "male physicians",
-   "horizon": "post-treatment",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Female",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for male physicians, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians",
-   "page": 13,
-   "estimand_id": "E18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "female physicians",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 6"
-   ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for female physicians, at post-treatment.",
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for Female.",
    "check": "page"
   },
   {
    "quote": "the interaction term between the introduction of AI assistants and gender is statistically insignificant",
    "page": 13,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Male vs Female",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for Male vs Female.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6. Regression results of heterogeneity analysis Variables Gender 5 1",
+   "page": 16,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ConVol",
+   "subgroup": "First-tier city",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for First-tier city.",
+   "model_quote": "Table 6. Regression results of heterogeneity analysis ... City 5 1 Model 4",
+   "check": "snapped"
+  },
+  {
+   "quote": "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities",
+   "page": 13,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "gender interaction",
-   "horizon": "post-treatment",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O_ConVol",
+   "subgroup": "Non-first-tier city",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for gender interaction, at post-treatment.",
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for Non-first-tier city.",
    "check": "page"
   },
   {
-   "quote": "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities",
+   "quote": "The statistically significant interaction term ... confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
    "page": 13,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "first-tier city physicians",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "outcome_id": "O_ConVol",
+   "subgroup": "First-tier city vs Non-first-tier city",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for first-tier city physicians, at post-treatment.",
-   "check": "page"
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, for First-tier city vs Non-first-tier city.",
+   "check": "fragments"
   },
   {
-   "quote": "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities",
-   "page": 13,
+   "quote": "Table A7. Regression results of placebo treatment tests Variables “Fake” treatment group September",
+   "page": 24,
    "estimand_id": "E21",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "non-first-tier city physicians",
-   "horizon": "post-treatment",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_ConVol",
+   "subgroup": "full sample",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": "placebo_test",
    "exhibits": [
-    "Table 6"
+    "Table A7"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for non-first-tier city physicians, at post-treatment.",
-   "check": "page"
+   "statement": "In Task 1, Fake treatment group versus Fake control group on monthly consultation volume.",
+   "model_quote": "Table A7. Regression results of placebo treatment tests ... “Fake” treatment group Model 1",
+   "check": "snapped",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "The statistically significant interaction term (β 5 � 0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities",
-   "page": 13,
+   "quote": "Table A7. Regression results of placebo treatment tests Variables “Fake” treatment",
+   "page": 24,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "city interaction",
-   "horizon": "post-treatment",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O_ConVol",
+   "subgroup": "full sample",
+   "horizon": "September",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table A7"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for city interaction, at post-treatment.",
-   "model_quote": "The statistically significant interaction term (β = -0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, at September.",
+   "model_quote": "Table A7. Regression results of placebo treatment tests ... September Model 2",
    "check": "snapped"
+  },
+  {
+   "quote": "Table A7. Regression results of placebo treatment tests ... October Model 3",
+   "page": 24,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ConVol",
+   "subgroup": "full sample",
+   "horizon": "October",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, at October.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table A7. Regression results of placebo treatment tests ... November Model 4",
+   "page": 24,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ConVol",
+   "subgroup": "full sample",
+   "horizon": "November",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In Task 1, Treatment group versus Control group on monthly consultation volume, at November.",
+   "check": "table_cells"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_E1_T2_M1",
+   "estimate_id": "est_E1_1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "It is the primary specification assessing the baseline effect of AI assistants on consultation volume in the full sample, as highlighted in the text.",
+   "why_role": "The first column of the main-text table and quoted in the text as the primary result.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
-    "column": "Model 1",
+    "column": "Full samples Model 1",
     "row": "Treat 3 Post",
     "page": 11
    },
-   "specification": "Full samples, baseline DID with Physician FE and Time FE",
+   "specification": "Difference-in-differences on the full sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -570,29 +662,148 @@
    "p_value": null,
    "p_reported": "**",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.036** | 0.138**",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.036**",
+   "se_cell_as_printed": "(0.018)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "Full samples",
+   "placement_page": 11,
+   "quote": "0.036**",
    "page": 11,
    "text_quote": "Specifically, physicians with AI assistants experience a 3.6% increase in consultation volume compared to those without one after the feature was introduced.",
    "text_page": 10,
-   "check": "page",
-   "text_check": "page"
+   "check": "table_cells",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E2_T2_M2",
-   "estimand_id": "E2",
+   "estimate_id": "est_E1_2",
+   "estimand_id": "E1",
    "role": "robustness",
-   "why_role": "It is a robustness check using a matched sample (PSM-DID) to confirm the baseline result.",
+   "why_role": "Alternative specification adding hospital-time fixed effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "ConVol a Hospital-time FE Model 5",
+    "row": "Treat 3 Post",
+    "page": 14
+   },
+   "specification": "Difference-in-differences with hospital-time FE",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 36157,
+   "effect_reported": "0.035*",
+   "effect_value": 0.035,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.02,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.035*",
+   "se_cell_as_printed": "(0.020)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "Hospital-time FE",
+   "placement_page": 14,
+   "quote": "0.035*",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E1_3",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Alternative estimator (negative binomial regression).",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "ConVol Negative binomial regression Model 6",
+    "row": "Treat 3 Post",
+    "page": 14
+   },
+   "specification": "Negative binomial regression",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 40348,
+   "effect_reported": "0.026*",
+   "effect_value": 0.026,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.016,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.026*",
+   "se_cell_as_printed": "(0.016)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "Negative binomial regression",
+   "placement_page": 14,
+   "quote": "0.026*",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Check with matched samples.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
-    "column": "Model 2",
+    "column": "Matched samples Model 2",
     "row": "Treat 3 Post",
     "page": 11
    },
-   "specification": "Matched samples (PSM-DID) with Physician FE and Time FE",
+   "specification": "Difference-in-differences on PSM matched sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -608,28 +819,44 @@
    "p_value": null,
    "p_reported": "**",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.036** | 0.138**",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.138**",
+   "se_cell_as_printed": "(0.056)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "Matched samples",
+   "placement_page": 11,
+   "quote": "0.138**",
    "page": 11,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E3_T3_M1",
+   "estimate_id": "est_E3_1",
    "estimand_id": "E3",
-   "role": "robustness",
-   "why_role": "Estimated using a full expanded sample across a broader range of specialties to ensure generalizability.",
+   "role": "main",
+   "why_role": "First column of the expanded sample table.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 1",
+    "column": "Full samples Model 1",
     "row": "Treat 3 Post",
     "page": 12
    },
-   "specification": "Full expanded sample with Physician FE and Time FE",
+   "specification": "Difference-in-differences on expanded sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 1.073,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -645,28 +872,43 @@
    "p_value": null,
    "p_reported": "***",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.054***",
+   "se_cell_as_printed": "(0.013)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table A3, row ConVol a, column Mean",
+   "mean_ref_quote": "1.073",
+   "mean_ref_page": 20,
+   "placement_quote": "Full samples",
+   "placement_page": 12,
+   "quote": "0.054***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E4_T3_M2",
+   "estimate_id": "est_E4_1",
    "estimand_id": "E4",
-   "role": "robustness",
-   "why_role": "Estimated using a matched expanded sample for robustness on the broader specialty base.",
+   "role": "main",
+   "why_role": "PSM robustness check for the expanded sample.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 2",
+    "column": "Matched samples Model 2",
     "row": "Treat 3 Post",
     "page": 12
    },
-   "specification": "Matched expanded sample with Physician FE and Time FE",
+   "specification": "Difference-in-differences on matched expanded sample",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 1.073,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -682,28 +924,44 @@
    "p_value": null,
    "p_reported": "**",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.071**",
+   "se_cell_as_printed": "(0.035)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table A3, row ConVol a, column Mean",
+   "mean_ref_quote": "1.073",
+   "mean_ref_page": 20,
+   "placement_quote": "Matched samples",
+   "placement_page": 12,
+   "quote": "0.071**",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E5_T3_M3",
+   "estimate_id": "est_E5_1",
    "estimand_id": "E5",
-   "role": "robustness",
-   "why_role": "Subsample analysis on high-risk full samples for generalizability testing.",
+   "role": "main",
+   "why_role": "Primary estimate for the high-risk subgroup.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 3",
+    "column": "High-risk full samples Model 3",
     "row": "Treat 3 Post",
     "page": 12
    },
-   "specification": "High-risk full sample with Physician FE and Time FE",
+   "specification": "Difference-in-differences on high-risk full samples",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 1.073,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -719,28 +977,43 @@
    "p_value": null,
    "p_reported": "**",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.046**",
+   "se_cell_as_printed": "(0.019)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table A3, row ConVol a, column Mean",
+   "mean_ref_quote": "1.073",
+   "mean_ref_page": 20,
+   "placement_quote": "High-risk full samples",
+   "placement_page": 12,
+   "quote": "0.046**",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E6_T3_M4",
+   "estimate_id": "est_E6_1",
    "estimand_id": "E6",
-   "role": "robustness",
-   "why_role": "Subsample analysis on high-risk matched samples for robust generalizability testing.",
+   "role": "main",
+   "why_role": "Matched robustness check for high-risk subgroup.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 4",
+    "column": "High-risk matched samples Model 4",
     "row": "Treat 3 Post",
     "page": 12
    },
-   "specification": "High-risk matched sample with Physician FE and Time FE",
+   "specification": "Difference-in-differences on high-risk matched samples",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 1.073,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -756,28 +1029,44 @@
    "p_value": null,
    "p_reported": "*",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.100*",
+   "se_cell_as_printed": "(0.051)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table A3, row ConVol a, column Mean",
+   "mean_ref_quote": "1.073",
+   "mean_ref_page": 20,
+   "placement_quote": "High-risk matched samples",
+   "placement_page": 12,
+   "quote": "0.100*",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E7_T3_M5",
+   "estimate_id": "est_E7_1",
    "estimand_id": "E7",
-   "role": "robustness",
-   "why_role": "Subsample analysis on low-risk full samples for generalizability testing.",
+   "role": "main",
+   "why_role": "Primary estimate for the low-risk subgroup.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 5",
+    "column": "Low-risk full samples Model 5",
     "row": "Treat 3 Post",
     "page": 12
    },
-   "specification": "Low-risk full sample with Physician FE and Time FE",
+   "specification": "Difference-in-differences on low-risk full samples",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 1.073,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -793,28 +1082,43 @@
    "p_value": null,
    "p_reported": "***",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.061***",
+   "se_cell_as_printed": "(0.017)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table A3, row ConVol a, column Mean",
+   "mean_ref_quote": "1.073",
+   "mean_ref_page": 20,
+   "placement_quote": "Low-risk full samples",
+   "placement_page": 12,
+   "quote": "0.061***",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E8_T3_M6",
+   "estimate_id": "est_E8_1",
    "estimand_id": "E8",
-   "role": "robustness",
-   "why_role": "Subsample analysis on low-risk matched samples for robust generalizability testing.",
+   "role": "main",
+   "why_role": "Matched robustness check for low-risk subgroup.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 6",
+    "column": "Low-risk matched samples Model 6",
     "row": "Treat 3 Post",
     "page": 12
    },
-   "specification": "Low-risk matched sample with Physician FE and Time FE",
+   "specification": "Difference-in-differences on low-risk matched samples",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 1.073,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -830,28 +1134,44 @@
    "p_value": null,
    "p_reported": "*",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.083*",
+   "se_cell_as_printed": "(0.044)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table A3, row ConVol a, column Mean",
+   "mean_ref_quote": "1.073",
+   "mean_ref_page": 20,
+   "placement_quote": "Low-risk matched samples",
+   "placement_page": 12,
+   "quote": "0.083*",
    "page": 12,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E9_T4_M1",
+   "estimate_id": "est_E9_1",
    "estimand_id": "E9",
-   "role": "robustness",
-   "why_role": "Robustness check using look-ahead PSM matching.",
+   "role": "main",
+   "why_role": "Look-ahead PSM check with future treated users as control.",
    "source": {
     "exhibit": "Table 4",
     "panel": null,
-    "column": "Model 1",
+    "column": "ConVol a LA-PSM Model 1",
     "row": "Treat 3 Post",
     "page": 14
    },
-   "specification": "LA-PSM matched sample with Physician FE and Time FE",
+   "specification": "Look-ahead PSM matching strategy",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -867,26 +1187,42 @@
    "p_value": null,
    "p_reported": "**",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.098**",
+   "se_cell_as_printed": "(0.044)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "LA-PSM",
+   "placement_page": 14,
+   "quote": "0.098**",
    "page": 14,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "empty",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E10_T4_M2",
+   "estimate_id": "est_E10_1",
    "estimand_id": "E10",
-   "role": "robustness",
-   "why_role": "Robustness check using one-to-one matched nearest neighbor sample.",
+   "role": "main",
+   "why_role": "Alternative dependent variable check.",
    "source": {
     "exhibit": "Table 4",
     "panel": null,
-    "column": "Model 2",
+    "column": "RevVol a Alternative dependent variable Model 2",
     "row": "Treat 3 Post",
     "page": 14
    },
-   "specification": "One-to-one matched sample with Physician FE and Time FE",
+   "specification": "Difference-in-differences on alternative dependent variable",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -904,28 +1240,43 @@
    "p_value": null,
    "p_reported": "*",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.121*",
+   "se_cell_as_printed": "(0.062)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Alternative dependent variable",
+   "placement_page": 14,
+   "quote": "0.121*",
    "page": 14,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E11_T4_M3",
+   "estimate_id": "est_E11_1",
    "estimand_id": "E11",
-   "role": "robustness",
-   "why_role": "Robustness check using coarsened exact matching (CEM).",
+   "role": "main",
+   "why_role": "Alternative matching strategy check.",
    "source": {
     "exhibit": "Table 4",
     "panel": null,
-    "column": "Model 3",
+    "column": "ConVol a One-to-one matching Model 3",
     "row": "Treat 3 Post",
     "page": 14
    },
-   "specification": "CEM matched sample with Physician FE and Time FE",
+   "specification": "One-to-one matching",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -941,28 +1292,44 @@
    "p_value": null,
    "p_reported": "*",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.054*",
+   "se_cell_as_printed": "(0.029)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "One-to-one matching",
+   "placement_page": 14,
+   "quote": "0.054*",
    "page": 14,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E12_T4_M4",
+   "estimate_id": "est_E12_1",
    "estimand_id": "E12",
    "role": "main",
-   "why_role": "Primary specification testing the impact on the alternative performance metric (Monthly review volume).",
+   "why_role": "Alternative matching strategy check.",
    "source": {
     "exhibit": "Table 4",
     "panel": null,
-    "column": "Model 4",
+    "column": "ConVol a CEM Model 4",
     "row": "Treat 3 Post",
     "page": 14
    },
-   "specification": "Alternative dependent variable (RevVol) with full sample, Physician FE and Time FE",
+   "specification": "Coarsened Exact Matching (CEM)",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -978,92 +1345,34 @@
    "p_value": null,
    "p_reported": "***",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.183***",
+   "se_cell_as_printed": "(0.015)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "CEM",
+   "placement_page": 14,
+   "quote": "0.183***",
    "page": 14,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "empty",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E13_T4_M5",
+   "estimate_id": "est_E13_1",
    "estimand_id": "E13",
-   "role": "robustness",
-   "why_role": "Robustness check utilizing more granular Hospital-Time interactive fixed effects.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "Model 5",
-    "row": "Treat 3 Post",
-    "page": 14
-   },
-   "specification": "Full sample with Hospital-Time FE",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 36157,
-   "effect_reported": "0.035*",
-   "effect_value": 0.035,
-   "effect_type": "difference_in_differences",
-   "effect_units": "log points",
-   "se": 0.02,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "*",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E14_T4_M6",
-   "estimand_id": "E14",
-   "role": "robustness",
-   "why_role": "Robustness check substituting the linear log model with a negative binomial regression for count data.",
-   "source": {
-    "exhibit": "Table 4",
-    "panel": null,
-    "column": "Model 6",
-    "row": "Treat 3 Post",
-    "page": 14
-   },
-   "specification": "Full sample using Negative binomial regression",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 40348,
-   "effect_reported": "0.026*",
-   "effect_value": 0.026,
-   "effect_type": "difference_in_differences",
-   "effect_units": "log points",
-   "se": 0.016,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "*",
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
-   "page": 14,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E15_T5_M1",
-   "estimand_id": "E15",
    "role": "main",
-   "why_role": "Primary test examining the moderating role of reputation (Hypothesis 2).",
+   "why_role": "The primary interaction estimate testing H2.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1071,9 +1380,9 @@
     "row": "Treat 3 Post 3 Reputation",
     "page": 15
    },
-   "specification": "Reputation interaction model with full sample",
+   "specification": "Difference-in-differences with reputation moderation",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1089,19 +1398,32 @@
    "p_value": null,
    "p_reported": "*",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post 3 Reputation | 0.072* |",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.072*",
+   "se_cell_as_printed": "(0.039)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.072*",
    "page": 15,
-   "text_quote": "The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation.",
-   "text_page": 13,
-   "check": "page",
-   "text_check": "page"
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E16_T5_M2",
-   "estimand_id": "E16",
+   "estimate_id": "est_E14_1",
+   "estimand_id": "E14",
    "role": "main",
-   "why_role": "Primary test examining the moderating role of knowledge breadth (Hypothesis 3).",
+   "why_role": "The primary interaction estimate testing H3.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -1109,9 +1431,9 @@
     "row": "Treat 3 Post 3 KnowBreadth",
     "page": 15
    },
-   "specification": "Knowledge breadth interaction model with full sample",
+   "specification": "Difference-in-differences with knowledge breadth moderation",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1127,29 +1449,42 @@
    "p_value": null,
    "p_reported": "**",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post 3 KnowBreadth | | 0.053**",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.053**",
+   "se_cell_as_printed": "(0.026)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.053**",
    "page": 15,
-   "text_quote": "The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases.",
-   "text_page": 13,
-   "check": "page",
-   "text_check": "page"
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E17_T6_M1",
-   "estimand_id": "E17",
+   "estimate_id": "est_E15_1",
+   "estimand_id": "E15",
    "role": "main",
-   "why_role": "Primary heterogeneity analysis testing the impact of AI on the male physician subsample.",
+   "why_role": "Subsample effect for Male.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
-    "column": "Model 1",
+    "column": "Gender 5 1 model 1",
     "row": "Treat 3 Post",
     "page": 16
    },
-   "specification": "Subsample of male physicians (Gender = 1)",
+   "specification": "Subsample difference-in-differences on Male physicians",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1165,28 +1500,43 @@
    "p_value": null,
    "p_reported": "*",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076**",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.036*",
+   "se_cell_as_printed": "(0.020)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "Gender 5 1",
+   "placement_page": 16,
+   "quote": "0.036*",
    "page": 16,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E18_T6_M2",
-   "estimand_id": "E18",
+   "estimate_id": "est_E16_1",
+   "estimand_id": "E16",
    "role": "main",
-   "why_role": "Primary heterogeneity analysis testing the impact of AI on the female physician subsample.",
+   "why_role": "Subsample effect for Female.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
-    "column": "Model 2",
+    "column": "Gender 5 0 Model 2",
     "row": "Treat 3 Post",
     "page": 16
    },
-   "specification": "Subsample of female physicians (Gender = 0)",
+   "specification": "Subsample difference-in-differences on Female physicians",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1202,18 +1552,85 @@
    "p_value": null,
    "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076**",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.033",
+   "se_cell_as_printed": "(0.038)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "Gender 5 0",
+   "placement_page": 16,
+   "quote": "0.033",
    "page": 16,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E19_T6_M3",
-   "estimand_id": "E19",
+   "estimate_id": "est_E16_2",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "Effect for Female estimated from the main effect term in the interaction model.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Model 3",
+    "row": "Treat 3 Post",
+    "page": 16
+   },
+   "specification": "Main effect term in Gender interaction model",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 40348,
+   "effect_reported": "0.031",
+   "effect_value": 0.031,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.039,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.031",
+   "se_cell_as_printed": "(0.039)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "Gender 5 0 from interaction",
+   "placement_page": 15,
+   "quote": "0.031",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "table_cells",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E17_1",
+   "estimand_id": "E17",
    "role": "main",
-   "why_role": "Primary heterogeneity analysis estimating the interaction between the treatment effect and physician gender.",
+   "why_role": "The primary interaction estimate testing for gender differences.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1221,9 +1638,9 @@
     "row": "Treat 3 Post 3 Gender",
     "page": 16
    },
-   "specification": "Gender interaction with full sample",
+   "specification": "Difference-in-differences with gender moderation",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1239,28 +1656,42 @@
    "p_value": null,
    "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post 3 Gender | 0.005 | | | | |",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.005",
+   "se_cell_as_printed": "(0.044)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.005",
    "page": 16,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E20_T6_M4",
-   "estimand_id": "E20",
+   "estimate_id": "est_E18_1",
+   "estimand_id": "E18",
    "role": "main",
-   "why_role": "Primary heterogeneity analysis testing the impact of AI on the first-tier city physician subsample.",
+   "why_role": "Subsample effect for first-tier city.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
-    "column": "Model 4",
+    "column": "City 5 1 Model 4",
     "row": "Treat 3 Post",
     "page": 16
    },
-   "specification": "Subsample of first-tier city physicians (City = 1)",
+   "specification": "Subsample difference-in-differences on First-tier city",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1276,28 +1707,43 @@
    "p_value": null,
    "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076**",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.006",
+   "se_cell_as_printed": "(0.021)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "City 5 1",
+   "placement_page": 16,
+   "quote": "0.006",
    "page": 16,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "placement_check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E21_T6_M5",
-   "estimand_id": "E21",
+   "estimate_id": "est_E19_1",
+   "estimand_id": "E19",
    "role": "main",
-   "why_role": "Primary heterogeneity analysis testing the impact of AI on the non-first-tier city physician subsample.",
+   "why_role": "Subsample effect for non-first-tier city.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
-    "column": "Model 5",
+    "column": "City 5 0 Model 5",
     "row": "Treat 3 Post",
     "page": 16
    },
-   "specification": "Subsample of non-first-tier city physicians (City = 0)",
+   "specification": "Subsample difference-in-differences on Non-first-tier city",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1313,19 +1759,85 @@
    "p_value": null,
    "p_reported": "**",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076**",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.073**",
+   "se_cell_as_printed": "(0.033)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "City 5 0",
+   "placement_page": 16,
+   "quote": "0.073**",
    "page": 16,
-   "text_quote": "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities.",
-   "text_page": 13,
-   "check": "page",
-   "text_check": "page"
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_E22_T6_M6",
-   "estimand_id": "E22",
+   "estimate_id": "est_E19_2",
+   "estimand_id": "E19",
+   "role": "supporting",
+   "why_role": "Effect for non-first-tier city estimated from the main effect term in the interaction model.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Model 6",
+    "row": "Treat 3 Post",
+    "page": 16
+   },
+   "specification": "Main effect term in City interaction model",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 40348,
+   "effect_reported": "0.076**",
+   "effect_value": 0.076,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.033,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.076**",
+   "se_cell_as_printed": "(0.033)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "City 5 0 from interaction",
+   "placement_page": 6,
+   "quote": "0.076**",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "table_cells",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E20_1",
+   "estimand_id": "E20",
    "role": "main",
-   "why_role": "Primary heterogeneity analysis estimating the interaction between the treatment effect and city tier.",
+   "why_role": "The primary interaction estimate testing for geographical differences.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -1333,9 +1845,9 @@
     "row": "Treat 3 Post 3 City",
     "page": 16
    },
-   "specification": "City tier interaction with full sample",
+   "specification": "Difference-in-differences with city moderation",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.864,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1351,12 +1863,238 @@
    "p_value": null,
    "p_reported": "*",
    "statistic": null,
-   "cluster_level": null,
-   "quote": "Treat 3 Post 3 City | | | | 0.076* | |",
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.076*",
+   "se_cell_as_printed": "(0.039)",
+   "sign_as_printed": null,
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.076*",
    "page": 16,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E21_1",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Placebo test using a fake treatment group.",
+   "source": {
+    "exhibit": "Table A7",
+    "panel": null,
+    "column": "“Fake” treatment group Model 1",
+    "row": "Treat 3 Post",
+    "page": 24
+   },
+   "specification": "Placebo test with fake treatment group assignment",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 10648,
+   "effect_reported": "0.047",
+   "effect_value": 0.047,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.058,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.047",
+   "se_cell_as_printed": "(0.058)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "“Fake” treatment group",
+   "placement_page": 24,
+   "quote": "0.047",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E22_1",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Placebo test using a fake treatment period.",
+   "source": {
+    "exhibit": "Table A7",
+    "panel": null,
+    "column": "September Model 2",
+    "row": "Treat 3 Post",
+    "page": 24
+   },
+   "specification": "Placebo test with fake treatment period in September",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 7775,
+   "effect_reported": "0.068",
+   "effect_value": 0.068,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.089,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.068",
+   "se_cell_as_printed": "(0.089)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "September",
+   "placement_page": 24,
+   "quote": "0.068",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E23_1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Placebo test using a fake treatment period.",
+   "source": {
+    "exhibit": "Table A7",
+    "panel": null,
+    "column": "October Model 3",
+    "row": "Treat 3 Post",
+    "page": 24
+   },
+   "specification": "Placebo test with fake treatment period in October",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 7775,
+   "effect_reported": "0.062",
+   "effect_value": 0.062,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.081,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.062",
+   "se_cell_as_printed": "(0.081)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "October",
+   "placement_page": 24,
+   "quote": "0.062",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "empty",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E24_1",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Placebo test using a fake treatment period.",
+   "source": {
+    "exhibit": "Table A7",
+    "panel": null,
+    "column": "November Model 4",
+    "row": "Treat 3 Post",
+    "page": 24
+   },
+   "specification": "Placebo test with fake treatment period in November",
+   "n_ref": null,
+   "mean_ref": 3.864,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 7775,
+   "effect_reported": "0.008",
+   "effect_value": 0.008,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.079,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "robust",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.008",
+   "se_cell_as_printed": "(0.079)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row ConVol a, column Mean",
+   "mean_ref_quote": "3.864",
+   "mean_ref_page": 9,
+   "placement_quote": "November",
+   "placement_page": 24,
+   "quote": "0.008",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "placement_check": "page",
+   "mean_ref_check": "table_cells",
+   "role_model": "robustness"
   }
  ],
  "units": [
@@ -1368,11 +2106,19 @@
     [
      "T1",
      "C"
+    ],
+    [
+     "T1",
+     "C3"
+    ],
+    [
+     "T3",
+     "C4"
     ]
    ],
    "outcomes": [
-    "O1",
-    "O2"
+    "O_ConVol",
+    "O_RevVol"
    ],
    "estimands": [
     "E1",
@@ -1390,30 +2136,38 @@
     "E19",
     "E20",
     "E21",
-    "E22"
+    "E22",
+    "E23",
+    "E24"
    ],
    "estimates": [
-    "est_E1_T2_M1",
-    "est_E2_T2_M2",
-    "est_E9_T4_M1",
-    "est_E10_T4_M2",
-    "est_E11_T4_M3",
-    "est_E12_T4_M4",
-    "est_E13_T4_M5",
-    "est_E14_T4_M6",
-    "est_E15_T5_M1",
-    "est_E16_T5_M2",
-    "est_E17_T6_M1",
-    "est_E18_T6_M2",
-    "est_E19_T6_M3",
-    "est_E20_T6_M4",
-    "est_E21_T6_M5",
-    "est_E22_T6_M6"
+    "est_E1_1",
+    "est_E1_2",
+    "est_E1_3",
+    "est_E2_1",
+    "est_E9_1",
+    "est_E10_1",
+    "est_E11_1",
+    "est_E12_1",
+    "est_E13_1",
+    "est_E14_1",
+    "est_E15_1",
+    "est_E16_1",
+    "est_E16_2",
+    "est_E17_1",
+    "est_E18_1",
+    "est_E19_1",
+    "est_E19_2",
+    "est_E20_1",
+    "est_E21_1",
+    "est_E22_1",
+    "est_E23_1",
+    "est_E24_1"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "The dependent variable Con Vol i;t represents the monthly consultation volume of a physician (Ren et al., 2024).",
+    "level_quote": "We collected data from 3,668 physicians specializing in cardiology , cerebrovascular diseases, and malignant tumors.",
     "level_page": 8,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -1421,17 +2175,19 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
      "interaction"
     ],
-    "cluster_levels": [],
+    "cluster_levels": [
+     "robust"
+    ],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Control group (No AI assistant)",
+      "label": "Control group",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -1443,17 +2199,56 @@
       "n_arm": 2926
      },
      {
+      "arm_id": "C3",
+      "label": "LA-PSM Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "physicians who had AI assistants after June 2025",
+      "n_arm": 1524
+     },
+     {
+      "arm_id": "C4",
+      "label": "Fake control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "half of the control physicians",
+      "n_arm": null
+     },
+     {
       "arm_id": "T1",
-      "label": "Treatment group (AI assistant)",
+      "label": "Treatment group",
       "is_reference": false,
-      "ai_model": "AI assistants, advanced conversational agents built on large language models (LLMs)",
-      "ai_role": "other",
+      "ai_model": "LLM-based architecture",
+      "ai_role": "ai_acts_human_oversees",
       "is_agentic": true,
-      "ai_measure": "experimental_access",
+      "ai_measure": "adoption",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
       "sample_population": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
       "n_arm": 742
+     },
+     {
+      "arm_id": "T3",
+      "label": "Fake treatment group",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "half of the control physicians",
+      "n_arm": null
      }
     ]
    }
@@ -1464,12 +2259,12 @@
    "category": "productivity_time",
    "arm_pairs": [
     [
-     "T3",
-     "T2"
+     "T2",
+     "C2"
     ]
    ],
    "outcomes": [
-    "O1"
+    "O_ConVol"
    ],
    "estimands": [
     "E3",
@@ -1480,12 +2275,12 @@
     "E8"
    ],
    "estimates": [
-    "est_E3_T3_M1",
-    "est_E4_T3_M2",
-    "est_E5_T3_M3",
-    "est_E6_T3_M4",
-    "est_E7_T3_M5",
-    "est_E8_T3_M6"
+    "est_E3_1",
+    "est_E4_1",
+    "est_E5_1",
+    "est_E6_1",
+    "est_E7_1",
+    "est_E8_1"
    ],
    "attributes": {
     "level": "individual",
@@ -1498,16 +2293,18 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai"
     ],
-    "cluster_levels": [],
+    "cluster_levels": [
+     "robust"
+    ],
     "arms": [
      {
-      "arm_id": "T2",
-      "label": "Control group (Expanded sample)",
+      "arm_id": "C2",
+      "label": "Control group (expanded sample)",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -1515,20 +2312,20 @@
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "physicians across three high-risk specialties... and three low-risk specialties",
+      "sample_population": "physicians across three high-risk specialties and three low-risk specialties",
       "n_arm": 3034
      },
      {
-      "arm_id": "T3",
-      "label": "Treatment group (Expanded sample)",
+      "arm_id": "T2",
+      "label": "Treatment group (expanded sample)",
       "is_reference": false,
-      "ai_model": "AI assistants",
-      "ai_role": "other",
+      "ai_model": "LLM-based architecture",
+      "ai_role": "ai_acts_human_oversees",
       "is_agentic": true,
-      "ai_measure": "experimental_access",
+      "ai_measure": "adoption",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "physicians across three high-risk specialties... and three low-risk specialties",
+      "sample_population": "physicians across three high-risk specialties and three low-risk specialties",
       "n_arm": 1776
      }
     ]
@@ -1538,25 +2335,13 @@
  "task_evidence": {
   "T1": [
    {
-    "chunk": "P2",
-    "page": 1,
-    "text": "AI systems are increasingly deployed to support medical professionals in diagnosing diseases, enabling early detection, and optimizing treatment protocols (Jin et al., 2025; Singh et al., 2023). The global AI healthcare market is projected to reach US$868 billion by 2030 (PwC, 2025). Following this trend, several online healthcare platforms (OHPs) have introduced AI assistants, advanced conversational agents built on large language models (LLMs). Unlike general AI applied uniformly across physicians, these AI assistants are highly physician-specific. Each assistant is trained exclusively on an individual physician’s medical data. Embedded within physicians’ This study was partially funded by the National Natural Science Foundation of China (72125001, 72431004, 72293584, 72071054, 72121001) and the Heilongjiang Provincial Postdoctoral Science Foundation (LBH-Z23190).",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "resources_context"
-    ],
-    "words": 116
-   },
-   {
     "chunk": "P4",
     "page": 2,
     "text": "online profiles, AI assistants can generate responses based on the physicians’ own knowledge, ensuring response reliability and consistency (TNGlobal, 2025). This individual-based training paradigm enables AI assistants to serve as a physician’s dedicated agent, assisting with patient inquiries and facilitating the widespread application of AI across healthcare platforms. Despite the growing application, the impact of AI assistants remains unclear. Functionally, AI assistants serve two primary purposes. First, they synthesize physician information, including credentials, expertise, and availability, reducing information asymmetry and facilitating patient decision-making. Second, they provide medical advice based on physicians’ similar historical cases, partially transforming medical consultations from opaque credence goods into more assessable experiences.",
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 106
    },
@@ -1572,24 +2357,13 @@
     "words": 99
    },
    {
-    "chunk": "P6",
-    "page": 2,
-    "text": "Addressing this question can inform AI feature design, facilitate physician-AI collaboration, and contribute to the sustainable development of online healthcare ecosystems. While prior research has advanced the understanding of AI in healthcare (Goh et al., 2025; Hou et al., 2024), two critical gaps remain. First, existing studies predominantly examine the impact of AI in offline or supervised clinical experiments (Korom et al., 2025), providing limited evidence from online healthcare environments. AI assistants on online platforms are embedded within individual physicians’ profiles and engage patients independently. This contextual transition redefines AI deployment in healthcare and alters consultation workflows (Fechner et al., 2025), necessitating rigorous examination of AI impacts in online contexts.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "interdependence"
-    ],
-    "words": 110
-   },
-   {
     "chunk": "P8",
     "page": 2,
     "text": "Their introduction may generate both promotion and substitution effects on physician performance (Krakowski et al., 2023). On one hand, AI assistants can enhance physician performance by increasing the accessibility of physicians’ knowledge resources (promotion effect). As knowledge constitutes the core resource underlying physician performance (Ferlie et al., 2012), AI assistants externalize physicians’ knowledge, reducing information asymmetry and facilitating informed consultation decisions (Li et al., 2019b). On the other hand, AI assistants may undermine physician performance by serving as substitutes for direct consultations (substitution effect) (Krakowski et al., 2023). AI assistants can retrieve and present relevant information drawn from physicians’ experiences, potentially addressing patients’ inquiries without direct physician involvement (Brynjolfsson et al., 2025).",
     "found": true,
     "informs": [
      "what_was_done",
-     "interdependence"
+     "goal_path_specification"
     ],
     "words": 112
    },
@@ -1611,8 +2385,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
-     "interdependence"
+     "knowledge_education",
+     "goal_path_specification"
     ],
     "words": 101
    },
@@ -1656,6 +2430,7 @@
     "found": true,
     "informs": [
      "what_was_done",
+     "knowledge_education",
      "goal_path_specification",
      "resources_context"
     ],
@@ -1685,25 +2460,13 @@
   ],
   "T2": [
    {
-    "chunk": "P2",
-    "page": 1,
-    "text": "AI systems are increasingly deployed to support medical professionals in diagnosing diseases, enabling early detection, and optimizing treatment protocols (Jin et al., 2025; Singh et al., 2023). The global AI healthcare market is projected to reach US$868 billion by 2030 (PwC, 2025). Following this trend, several online healthcare platforms (OHPs) have introduced AI assistants, advanced conversational agents built on large language models (LLMs). Unlike general AI applied uniformly across physicians, these AI assistants are highly physician-specific. Each assistant is trained exclusively on an individual physician’s medical data. Embedded within physicians’ This study was partially funded by the National Natural Science Foundation of China (72125001, 72431004, 72293584, 72071054, 72121001) and the Heilongjiang Provincial Postdoctoral Science Foundation (LBH-Z23190).",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "resources_context"
-    ],
-    "words": 116
-   },
-   {
     "chunk": "P4",
     "page": 2,
     "text": "online profiles, AI assistants can generate responses based on the physicians’ own knowledge, ensuring response reliability and consistency (TNGlobal, 2025). This individual-based training paradigm enables AI assistants to serve as a physician’s dedicated agent, assisting with patient inquiries and facilitating the widespread application of AI across healthcare platforms. Despite the growing application, the impact of AI assistants remains unclear. Functionally, AI assistants serve two primary purposes. First, they synthesize physician information, including credentials, expertise, and availability, reducing information asymmetry and facilitating patient decision-making. Second, they provide medical advice based on physicians’ similar historical cases, partially transforming medical consultations from opaque credence goods into more assessable experiences.",
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 106
    },
@@ -1719,24 +2482,13 @@
     "words": 99
    },
    {
-    "chunk": "P6",
-    "page": 2,
-    "text": "Addressing this question can inform AI feature design, facilitate physician-AI collaboration, and contribute to the sustainable development of online healthcare ecosystems. While prior research has advanced the understanding of AI in healthcare (Goh et al., 2025; Hou et al., 2024), two critical gaps remain. First, existing studies predominantly examine the impact of AI in offline or supervised clinical experiments (Korom et al., 2025), providing limited evidence from online healthcare environments. AI assistants on online platforms are embedded within individual physicians’ profiles and engage patients independently. This contextual transition redefines AI deployment in healthcare and alters consultation workflows (Fechner et al., 2025), necessitating rigorous examination of AI impacts in online contexts.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "interdependence"
-    ],
-    "words": 110
-   },
-   {
     "chunk": "P8",
     "page": 2,
     "text": "Their introduction may generate both promotion and substitution effects on physician performance (Krakowski et al., 2023). On one hand, AI assistants can enhance physician performance by increasing the accessibility of physicians’ knowledge resources (promotion effect). As knowledge constitutes the core resource underlying physician performance (Ferlie et al., 2012), AI assistants externalize physicians’ knowledge, reducing information asymmetry and facilitating informed consultation decisions (Li et al., 2019b). On the other hand, AI assistants may undermine physician performance by serving as substitutes for direct consultations (substitution effect) (Krakowski et al., 2023). AI assistants can retrieve and present relevant information drawn from physicians’ experiences, potentially addressing patients’ inquiries without direct physician involvement (Brynjolfsson et al., 2025).",
     "found": true,
     "informs": [
      "what_was_done",
-     "interdependence"
+     "goal_path_specification"
     ],
     "words": 112
    },
@@ -1758,8 +2510,8 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
-     "interdependence"
+     "knowledge_education",
+     "goal_path_specification"
     ],
     "words": 101
    },
@@ -1803,21 +2555,11 @@
     "found": true,
     "informs": [
      "what_was_done",
+     "knowledge_education",
      "goal_path_specification",
      "resources_context"
     ],
     "words": 98
-   },
-   {
-    "chunk": "P37",
-    "page": 8,
-    "text": "feature [1]. We collected data from 3,668 physicians specializing in cardiology , cerebrovascular diseases, and malignant tumors. These disease categories collectively represent widely consulted and clinically significant specialties in China, with cardiovascular and cerebrovascular patients numbering 330 million, and more than 4.5 million new cancer cases recorded annually in recent years (Han et al., 2024). The scale of these patient populations ensures that our sample captures a representative segment of online healthcare demand. To assess the generalizability of our findings, we further collected data from physicians specializing in a broader range of disease types, which we report in Section 5.2.2.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "knowledge_education"
-    ],
-    "words": 100
    },
    {
     "chunk": "P38",
@@ -1853,7 +2595,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Correlation matrix"
+    "may_hold": "correlation matrix"
    },
    {
     "id": "X2",
@@ -1862,7 +2604,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Covariate imbalances after matching"
+    "may_hold": "covariate imbalances after matching"
    },
    {
     "id": "X3",
@@ -1871,7 +2613,7 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "Covariate balance after PSM and parallel trends test"
+    "may_hold": "PSM covariate differences and parallel trends test for expanded sample"
    },
    {
     "id": "X4",
@@ -1880,7 +2622,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Placebo tests"
+    "may_hold": "placebo tests"
    },
    {
     "id": "X5",
@@ -1889,7 +2631,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Results for alternative explanation regarding reputation"
+    "may_hold": "consultation volume growth by reputation"
    },
    {
     "id": "X6",
@@ -1898,7 +2640,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Correlation matrix"
+    "may_hold": "correlation matrix"
    },
    {
     "id": "X7",
@@ -1908,7 +2650,7 @@
      "U1",
      "U2"
     ],
-    "may_hold": "Summary statistics for treatment and control groups, and descriptive statistics of the expanded sample"
+    "may_hold": "summary statistics and descriptive statistics of the expanded sample"
    },
    {
     "id": "X8",
@@ -1917,7 +2659,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Placebo tests and alternative explanation results"
+    "may_hold": "placebo treatment tests and alternative explanation for service capacity"
    }
   ]
  },
@@ -2058,17 +2800,17 @@
    "intro_has_number": false,
    "note": "The exact percentage (3.6%) is not restated in the provided introduction sentences.",
    "estimate_ids": [
-    "est_E1_T2_M1"
+    "est_E1_1"
    ],
    "coverage": "exact",
-   "why": "3.6% matches the 0.036 log points estimate for the full sample in est_E1_T2_M1",
+   "why": "0.036 in est_E1_1",
    "number_checks": [
     {
      "number": "3.6%",
      "value": 3.6,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E1_T2_M1",
+     "in": "est_E1_1",
      "field": "text_quote"
     }
    ],
@@ -2094,11 +2836,11 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E15_T5_M1",
-    "est_E16_T5_M2"
+    "est_E13_1",
+    "est_E14_1"
    ],
-   "coverage": "partial",
-   "why": "the record reports positive interaction estimates for reputation and knowledge breadth, which contradicts the claim's statement that they negatively moderate the effect",
+   "coverage": "consistent",
+   "why": null,
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -2122,12 +2864,12 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E17_T6_M1",
-    "est_E18_T6_M2",
-    "est_E19_T6_M3",
-    "est_E20_T6_M4",
-    "est_E21_T6_M5",
-    "est_E22_T6_M6"
+    "est_E15_1",
+    "est_E16_1",
+    "est_E17_1",
+    "est_E18_1",
+    "est_E19_1",
+    "est_E20_1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2170,9 +2912,9 @@
  ],
  "atomic_claims": [
   {
-   "id": "A8_1",
+   "id": "C1",
    "sentence_id": "A8",
-   "statement": "monthly consultation volume on the online consultations task: higher with the introduction of AI assistants, by 3.6%",
+   "statement": "The introduction of AI assistants improves physician performance, resulting in a higher consultation volume on the medical consultations task.",
    "unit_id": "U1",
    "number": "3.6%",
    "direction": "better",
@@ -2181,7 +2923,8 @@
     "I48"
    ],
    "conclusion_ids": [
-    "D2"
+    "D2",
+    "D8"
    ],
    "source": "abstract",
    "intro": [
@@ -2196,24 +2939,31 @@
      "id": "D2",
      "page": 13,
      "text": "First, the introduction of AI assistants in OHPs significantly enhances physician consultation volume."
+    },
+    {
+     "id": "D8",
+     "page": 15,
+     "text": "Accordingly, these findings suggest that AI assistants primarily function as complements to physician expertise, driving greater consultation volume."
     }
    ],
    "numbers_in_restatements": []
   },
   {
-   "id": "A9_1",
+   "id": "C2",
    "sentence_id": "A9",
-   "statement": "monthly consultation volume on the online consultations task: the positive effect of AI assistants is weaker for high-reputation physicians",
+   "statement": "The positive effect of AI assistants on consultation volume is weaker for high-reputation physicians and those with broader knowledge.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "high-reputation physicians",
+   "subgroup_or_horizon": "high-reputation physicians and those with broader knowledge",
    "intro_ids": [
     "I49"
    ],
    "conclusion_ids": [
     "D9",
-    "D10"
+    "D10",
+    "D12",
+    "D28"
    ],
    "source": "abstract",
    "intro": [
@@ -2233,55 +2983,28 @@
      "id": "D10",
      "page": 15,
      "text": "Regarding physician reputation, physicians with higher reputation derive smaller consultation gains from introducing AI assistants, consistent with prior evidence on heterogeneous returns to IT adoption (Li et al., 2019a)."
-    }
-   ],
-   "numbers_in_restatements": []
-  },
-  {
-   "id": "A9_2",
-   "sentence_id": "A9",
-   "statement": "monthly consultation volume on the online consultations task: the positive effect of AI assistants is weaker for physicians with broader knowledge",
-   "unit_id": "U1",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": "physicians with broader knowledge",
-   "intro_ids": [
-    "I49"
-   ],
-   "conclusion_ids": [
-    "D9",
-    "D12"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I49",
-     "page": 3,
-     "text": "Notably, both physician reputation and knowledge breadth negatively moderate this effect."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D9",
-     "page": 15,
-     "text": "Second, this study reveals that both physician reputation and knowledge breadth negatively moderate the effect of AI assistants."
     },
     {
      "id": "D12",
      "page": 15,
      "text": "Regarding physician knowledge breadth, physicians with broader knowledge breadth benefit less from introducing AI assistants."
+    },
+    {
+     "id": "D28",
+     "page": 16,
+     "text": "By examining the moderating effects of physician reputation and knowledge breadth, we find that AI assistants tend to generate greater consultation benefits for low-reputation physicians, while the effect is attenuated for those with broader knowledge breadth."
     }
    ],
    "numbers_in_restatements": []
   },
   {
-   "id": "A10_1",
+   "id": "C3",
    "sentence_id": "A10",
-   "statement": "monthly consultation volume on the online consultations task: the positive effect of AI assistants is invariant to physician gender",
+   "statement": "The positive effect of AI assistants on consultation volume is invariant across physician gender.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "across physician gender",
+   "subgroup_or_horizon": "physician gender",
    "intro_ids": [
     "I50"
    ],
@@ -2320,9 +3043,9 @@
    ]
   },
   {
-   "id": "A10_2",
+   "id": "C4",
    "sentence_id": "A10",
-   "statement": "monthly consultation volume on the online consultations task: the positive effect of AI assistants is more pronounced among physicians in non-first-tier cities",
+   "statement": "The positive effect of AI assistants on consultation volume is more pronounced among physicians located in non-first-tier cities.",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
@@ -2730,14 +3453,14 @@
  ],
  "numeric_claims": [
   {
-   "claim_id": "A8_1",
+   "claim_id": "C1",
    "number": "3.6%",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "monthly consultation volume on the online consultations task: higher with the introduction of AI assistants, by 3.6%"
+   "statement": "The introduction of AI assistants improves physician performance, resulting in a higher consultation volume on the medical consultations task."
   },
   {
-   "claim_id": "A10_1/D15",
+   "claim_id": "C3/D15",
    "number": "5",
    "unit_id": "U1",
    "from": "D15",
@@ -2746,44 +3469,46 @@
  ],
  "chains": [
   {
-   "claim_id": "A8_1",
+   "claim_id": "C1",
    "number": "3.6%",
    "estimate_ids": [
-    "est_E1_T2_M1"
+    "est_E1_1"
    ],
    "printed_in": null,
-   "formula": "effect_value * 100",
+   "formula": "effect * 100",
    "inputs": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_E1_T2_M1",
+     "name": "effect",
+     "estimate_id": "est_E1_1",
      "field": "effect_value"
     }
    ],
-   "why": "The 3.6% increase is derived by multiplying the estimated log points effect of 0.036 by 100.",
+   "why": "The claim converts the estimated effect in log points to a percentage.",
    "unit_id": "U1",
    "claimed_value": 3.6,
    "verified": true,
    "computed": 3.5999999999999996,
    "cells": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_E1_T2_M1",
+     "name": "effect",
+     "estimate_id": "est_E1_1",
      "field": "effect_value",
      "value": 0.036,
-     "source": "Table 2, col Model 1, row Treat 3 Post",
+     "source": "Table 2, col Full samples Model 1, row Treat 3 Post",
      "page": 11
     }
    ]
   },
   {
-   "claim_id": "A10_1/D15",
+   "claim_id": "C3/D15",
    "number": "5",
-   "estimate_ids": [],
+   "estimate_ids": [
+    "est_E17_1"
+   ],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 5 refers to a table number rather than a quantitative estimate.",
+   "why": "The number 5 refers to a table number and is not derived from any printed estimate.",
    "unit_id": "U1",
    "claimed_value": 5.0,
    "verified": null,
@@ -2795,20 +3520,19 @@
   {
    "unit": "U1",
    "claims": [
-    "A8_1",
-    "A9_1",
-    "A9_2",
-    "A10_1",
-    "A10_2"
+    "C1",
+    "C2",
+    "C3",
+    "C4"
    ],
    "numeric_claims": [
-    "A8_1"
+    "C1"
    ],
    "branch": "several claims, one numeric → prefer it → derived",
    "main": [
-    "est_E1_T2_M1"
+    "est_E1_1"
    ],
-   "chain": "A8_1",
+   "chain": "C1",
    "note": ""
   },
   {
@@ -2816,7 +3540,14 @@
    "claims": [],
    "numeric_claims": [],
    "branch": "no claim in the abstract or the discussion → results lead",
-   "main": [],
+   "main": [
+    "est_E3_1",
+    "est_E4_1",
+    "est_E5_1",
+    "est_E6_1",
+    "est_E7_1",
+    "est_E8_1"
+   ],
    "chain": null,
    "note": "no headline claim anywhere; the specification the results section leads with"
   }

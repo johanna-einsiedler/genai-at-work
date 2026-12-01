@@ -88,6 +88,14 @@ change whatever the paper's own effect size; a count model's coefficient and an 
 down the log rung, a logit's or probit's gets no percent from the coefficient; a rating, a time of day and a score are no
 ratio scale, a share in percentage points is.
 
+Added on 1 Dec 2026, with the records extracted under the current prompt: a coefficient or a difference whose scale pass 3
+coded as `percent` (in percent of the reference level; 208 estimates of 9 papers) is read as a percent change and never
+divided by a mean; the code is read from `labeling/split/<rid>/estimates.json` beside the printed test, because the
+release row carries the scale only as its units and "percent" there is also an outcome that is itself a percentage. A
+reference mean that is the outcome before the treatment is the denominator of a coefficient, and the other arm's level
+only in a before-and-after comparison. `scripts/dashboard/descriptions.py` writes `descriptions.json` (the tooltips' task
+and outcome descriptions, from pass 2); `build.py` runs it.
+
 A study's peer-review status is a study field of `studies.json` (`fields.peer_reviewed`, written by
 `scripts/dashboard/peer_reviewed.py` from the pool record's venues and document types; `build.py` runs it after the
 sidecar): it feeds the comparison "peer reviewed vs not peer reviewed" and the sample chart of that name.

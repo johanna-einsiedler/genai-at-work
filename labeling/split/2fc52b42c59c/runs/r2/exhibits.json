@@ -1,0 +1,1791 @@
+{
+ "tables": [
+  {
+   "id": "Table I",
+   "page": 7,
+   "caption": "TABLE I: Developer-level difference-in-differences (Eq. 1).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Outcome",
+      "AI Adopted",
+      "Post Mandate"
+     ],
+     "rows": [
+      [
+       "log(Monthly PRs)",
+       "+0.354 ∗∗∗",
+       "+0.093∗"
+      ],
+      [
+       "log(1+Avg PR Size)",
+       "+0.317 ∗∗∗",
+       "+0.286∗∗∗"
+      ],
+      [
+       "log(1+Avg Review Time)",
+       "+0.111 ∗",
+       "−0.029"
+      ],
+      [
+       "log(1+Avg Review Comments)",
+       "+0.037 +",
+       "+0.340∗∗∗"
+      ],
+      [
+       "Merge Rate",
+       "+0.006",
+       "−0.013 ∗"
+      ],
+      [
+       "Revert Rate",
+       "−0.004 +",
+       "+0.003"
+      ]
+     ],
+     "markdown": "| Outcome | AI Adopted | Post Mandate |\n|---|---|---|\n| log(Monthly PRs) | +0.354 ∗∗∗ | +0.093∗ |\n| log(1+Avg PR Size) | +0.317 ∗∗∗ | +0.286∗∗∗ |\n| log(1+Avg Review Time) | +0.111 ∗ | −0.029 |\n| log(1+Avg Review Comments) | +0.037 + | +0.340∗∗∗ |\n| Merge Rate | +0.006 | −0.013 ∗ |\n| Revert Rate | −0.004 + | +0.003 |"
+    }
+   ],
+   "notes": "Developer fixed effects; standard errors clustered by developer. Log-point coefficients; approximate percentages viaexp( ˆβ)− 1. +p<0.10, ∗p<0.05, ∗∗p<0.01, ∗∗∗p<0.001.",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table II",
+   "page": 7,
+   "caption": "TABLE II: Decomposing the within-developer throughput gain (Eq. 3).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Term",
+      "Coefficient",
+      "Contribution (log pts)"
+     ],
+     "rows": [
+      [
+       "Adoption jump (β 1)",
+       "+0.143 ∗∗∗",
+       "+0.14"
+      ],
+      [
+       "Accumulated use (β)",
+       "+0.041 ∗∗∗",
+       "+0.45"
+      ],
+      [
+       "Residual mandate (θ)",
+       "−0.05",
+       "−0.05"
+      ],
+      [
+       "Total (within-developer change)",
+       "",
+       "+0.54"
+      ]
+     ],
+     "markdown": "| Term | Coefficient | Contribution (log pts) |\n|---|---|---|\n| Adoption jump (β 1) | +0.143 ∗∗∗ | +0.14 |\n| Accumulated use (β) | +0.041 ∗∗∗ | +0.45 |\n| Residual mandate (θ) | −0.05 | −0.05 |\n| Total (within-developer change) |  | +0.54 |"
+    }
+   ],
+   "notes": "Coefficients onlog(Monthly PRs)with developer fixed effects, standard errors clustered by developer. The contribution column gives each term’s value at the April 2026 usage level; the total is the implied within-developer change.",
+   "cells_checked": 8,
+   "cells_found": 8,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table III",
+   "page": 8,
+   "caption": "TABLE III: Heterogeneity in the AI adoption effect.",
+   "panels": [
+    {
+     "panel": "Seniority tier",
+     "header": [
+      "Group",
+      "n",
+      "AI Adopted",
+      "approx. %"
+     ],
+     "rows": [
+      [
+       "IC",
+       "163",
+       "+0.235 ∗∗∗",
+       "+27%"
+      ],
+      [
+       "Senior",
+       "110",
+       "+0.352 ∗∗∗",
+       "+42%"
+      ],
+      [
+       "Staff",
+       "55",
+       "+0.330 ∗∗∗",
+       "+39%"
+      ],
+      [
+       "Principal",
+       "16",
+       "+0.323 +",
+       "+38%"
+      ],
+      [
+       "Management",
+       "42",
+       "+0.619 ∗∗∗",
+       "+86%"
+      ]
+     ],
+     "markdown": "**Seniority tier**\n| Group | n | AI Adopted | approx. % |\n|---|---|---|---|\n| IC | 163 | +0.235 ∗∗∗ | +27% |\n| Senior | 110 | +0.352 ∗∗∗ | +42% |\n| Staff | 55 | +0.330 ∗∗∗ | +39% |\n| Principal | 16 | +0.323 + | +38% |\n| Management | 42 | +0.619 ∗∗∗ | +86% |"
+    },
+    {
+     "panel": "Repository cohort",
+     "header": [
+      "Group",
+      "n",
+      "AI Adopted",
+      "approx. %"
+     ],
+     "rows": [
+      [
+       "Pre-2022 (legacy)",
+       "2,763",
+       "+0.117",
+       "+12%"
+      ],
+      [
+       "2022+ (newer)",
+       "8,121",
+       "+0.364 ∗∗∗",
+       "+44%"
+      ]
+     ],
+     "markdown": "**Repository cohort**\n| Group | n | AI Adopted | approx. % |\n|---|---|---|---|\n| Pre-2022 (legacy) | 2,763 | +0.117 | +12% |\n| 2022+ (newer) | 8,121 | +0.364 ∗∗∗ | +44% |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 23,
+   "cells_found": 23,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table IV",
+   "page": 9,
+   "caption": "TABLE IV: Per-PR effects of thecreated-by-ailabel (Eq. 4).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Outcome",
+      "Pooled",
+      "Post-mandate"
+     ],
+     "rows": [
+      [
+       "Quality (linear probability)",
+       "",
+       ""
+      ],
+      [
+       "P(merged)",
+       "+0.006",
+       "+0.011 +"
+      ],
+      [
+       "P(is a revert)",
+       "−0.059 ∗∗∗",
+       "−0.067∗∗∗"
+      ],
+      [
+       "Review process",
+       "",
+       ""
+      ],
+      [
+       "log(1+Comments)",
+       "+0.073 ∗∗∗",
+       "+0.083∗∗∗"
+      ],
+      [
+       "log(1+Review Lead)",
+       "+0.140 ∗∗∗",
+       "+0.181∗∗∗"
+      ],
+      [
+       "log(1+Total Cycle)",
+       "+0.154 ∗∗∗",
+       "+0.202∗∗∗"
+      ],
+      [
+       "Review Rounds (Poisson)",
+       "−0.014",
+       "−0.007"
+      ],
+      [
+       "Human Review Coverage (LPM)",
+       "−0.016",
+       "−0.002"
+      ]
+     ],
+     "markdown": "| Outcome | Pooled | Post-mandate |\n|---|---|---|\n| Quality (linear probability) |  |  |\n| P(merged) | +0.006 | +0.011 + |\n| P(is a revert) | −0.059 ∗∗∗ | −0.067∗∗∗ |\n| Review process |  |  |\n| log(1+Comments) | +0.073 ∗∗∗ | +0.083∗∗∗ |\n| log(1+Review Lead) | +0.140 ∗∗∗ | +0.181∗∗∗ |\n| log(1+Total Cycle) | +0.154 ∗∗∗ | +0.202∗∗∗ |\n| Review Rounds (Poisson) | −0.014 | −0.007 |\n| Human Review Coverage (LPM) | −0.016 | −0.002 |"
+    }
+   ],
+   "notes": "Author and month fixed effects, controlling for log size and files; author-clustered SEs. Quality and coverage rows are linear probabilities, review rounds Poisson, and review-time rows log-point coefficients (exp( ˆβ)−1for percentages). Significance levels as in Table I.",
+   "cells_checked": 17,
+   "cells_found": 17,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table V",
+   "page": 14,
+   "caption": "TABLE V: Summary of our datasets (Jan 2024–Apr 2026).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Quantity",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Developers (panel)",
+       "802"
+      ],
+      [
+       "estimation sample (≥3 active months)",
+       "564"
+      ],
+      [
+       "AI-tool adopters / never-adopters",
+       "451 / 113"
+      ],
+      [
+       "Pull requests (non-bot)",
+       "196,212"
+      ],
+      [
+       "AI-authored (created-by-ai)",
+       "30.2%"
+      ],
+      [
+       "Repositories (active)",
+       "364"
+      ]
+     ],
+     "markdown": "| Quantity | Value |\n|---|---|\n| Developers (panel) | 802 |\n| estimation sample (≥3 active months) | 564 |\n| AI-tool adopters / never-adopters | 451 / 113 |\n| Pull requests (non-bot) | 196,212 |\n| AI-authored (created-by-ai) | 30.2% |\n| Repositories (active) | 364 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 7,
+   "cells_found": 7,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table VI",
+   "page": 15,
+   "caption": "TABLE VI: Per-PR effect of AI authorship by cycle-time phase (Eq. 4);",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Phase",
+      "Pooled",
+      "Post-mandate"
+     ],
+     "rows": [
+      [
+       "log(1+Coding Lead)",
+       "−0.042 ∗∗",
+       "−0.028∗"
+      ],
+      [
+       "log(1+Pickup)",
+       "+0.112 ∗∗∗",
+       "+0.139∗∗∗"
+      ],
+      [
+       "log(1+Review Lead)",
+       "+0.140 ∗∗∗",
+       "+0.181∗∗∗"
+      ],
+      [
+       "log(1+Total Cycle)",
+       "+0.154 ∗∗∗",
+       "+0.202∗∗∗"
+      ]
+     ],
+     "markdown": "| Phase | Pooled | Post-mandate |\n|---|---|---|\n| log(1+Coding Lead) | −0.042 ∗∗ | −0.028∗ |\n| log(1+Pickup) | +0.112 ∗∗∗ | +0.139∗∗∗ |\n| log(1+Review Lead) | +0.140 ∗∗∗ | +0.181∗∗∗ |\n| log(1+Total Cycle) | +0.154 ∗∗∗ | +0.202∗∗∗ |"
+    }
+   ],
+   "notes": "log-point coefficients, author and month fixed effects, size controls, author-clustered SEs. Significance as in Table I.",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table VII",
+   "page": 17,
+   "caption": "TABLE VII: Throughput robustness: AI-adoption coefficient onlog(Monthly PRs)across estimators.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "TWFE",
+      "+Mo. FE",
+      "Drop never",
+      "C&S",
+      "Borusyak"
+     ],
+     "rows": [
+      [
+       "log(PRs)",
+       "+0.354 ∗∗∗",
+       "+0.201∗∗∗",
+       "+0.369∗∗∗",
+       "+0.162",
+       "+0.132 +"
+      ]
+     ],
+     "markdown": "|  | TWFE | +Mo. FE | Drop never | C&S | Borusyak |\n|---|---|---|---|---|---|\n| log(PRs) | +0.354 ∗∗∗ | +0.201∗∗∗ | +0.369∗∗∗ | +0.162 | +0.132 + |"
+    }
+   ],
+   "notes": "TWFE is the baseline two-way fixed-effects model of Eq. 1; +Month FE replaces its Post t term with calendar-month fixed effects (which ab- sorb Post t); Drop never drops never-adopters; C&S is the Callaway–Sant’Anna average effect on adopters with not-yet- adopted controls; Borusyak is the imputation estimator with developer and month fixed effects. Significance as in Table I.",
+   "cells_checked": 5,
+   "cells_found": 5,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table VIII",
+   "page": 17,
+   "caption": "TABLE VIII: Pull-request splitting: within-developer effects of AI adoption on monthly volume and PR shape.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Outcome",
+      "Base",
+      "Apr 26",
+      "Adopt.",
+      "+Mo. FE",
+      "Apr 26 use"
+     ],
+     "rows": [
+      [
+       "Monthly volume per developer",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "PRs",
+       "21.2",
+       "43.4",
+       "+0.31 ∗∗∗",
+       "+0.14∗∗∗",
+       "+0.57"
+      ],
+      [
+       "Lines changed",
+       "5,246",
+       "12,505",
+       "+0.36 ∗∗∗",
+       "+0.06",
+       "+0.81"
+      ],
+      [
+       "Files changed",
+       "120",
+       "244",
+       "+0.29 ∗∗∗",
+       "+0.10",
+       "+0.58"
+      ],
+      [
+       "Commits",
+       "79",
+       "150",
+       "+0.32 ∗∗∗",
+       "+0.13",
+       "+0.41"
+      ],
+      [
+       "Shape of a developer’s PRs",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "log(1+lines/PR)",
+       "4.78",
+       "5.28",
+       "+0.28 ∗∗∗",
+       "+0.11+",
+       "+0.67"
+      ],
+      [
+       "log(1+files/PR)",
+       "1.69",
+       "1.75",
+       "+0.04",
+       "−0.00",
+       "+0.10"
+      ],
+      [
+       "log(1+commits/PR)",
+       "1.40",
+       "1.40",
+       "+0.00",
+       "+0.01",
+       "−0.02"
+      ],
+      [
+       "Share≤10lines",
+       "0.31",
+       "0.22",
+       "−0.03 ∗∗∗",
+       "−0.01",
+       "−0.11"
+      ],
+      [
+       "Share≥500lines",
+       "0.10",
+       "0.14",
+       "+0.01",
+       "−0.00",
+       "+0.05"
+      ]
+     ],
+     "markdown": "| Outcome | Base | Apr 26 | Adopt. | +Mo. FE | Apr 26 use |\n|---|---|---|---|---|---|\n| Monthly volume per developer |  |  |  |  |  |\n| PRs | 21.2 | 43.4 | +0.31 ∗∗∗ | +0.14∗∗∗ | +0.57 |\n| Lines changed | 5,246 | 12,505 | +0.36 ∗∗∗ | +0.06 | +0.81 |\n| Files changed | 120 | 244 | +0.29 ∗∗∗ | +0.10 | +0.58 |\n| Commits | 79 | 150 | +0.32 ∗∗∗ | +0.13 | +0.41 |\n| Shape of a developer’s PRs |  |  |  |  |  |\n| log(1+lines/PR) | 4.78 | 5.28 | +0.28 ∗∗∗ | +0.11+ | +0.67 |\n| log(1+files/PR) | 1.69 | 1.75 | +0.04 | −0.00 | +0.10 |\n| log(1+commits/PR) | 1.40 | 1.40 | +0.00 | +0.01 | −0.02 |\n| Share≤10lines | 0.31 | 0.22 | −0.03 ∗∗∗ | −0.01 | −0.11 |\n| Share≥500lines | 0.10 | 0.14 | +0.01 | −0.00 | +0.05 |"
+    }
+   ],
+   "notes": "Volume rows are Poisson (log points); shape rows are OLS on the developer-month average. Base and April 2026 columns are means over the estimation sample. Significance as in Table I.",
+   "cells_checked": 50,
+   "cells_found": 50,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table IX",
+   "page": 17,
+   "caption": "TABLE IX: Pull requests by type: within-developer Poisson effects of AI adoption on the monthly count of each type.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Type",
+      "Base",
+      "Adopt.",
+      "+Mo. FE",
+      "Apr 26 use"
+     ],
+     "rows": [
+      [
+       "All PRs",
+       "21.2",
+       "+0.31 ∗∗∗",
+       "+0.14∗∗∗",
+       "+0.58(1.8×)"
+      ],
+      [
+       "Feature",
+       "5.8",
+       "+0.36 ∗∗∗",
+       "+0.17∗∗",
+       "+0.76(2.1×)"
+      ],
+      [
+       "Bug fix",
+       "2.9",
+       "+0.48 ∗∗∗",
+       "+0.22∗∗",
+       "+0.96(2.6×)"
+      ],
+      [
+       "Maintenance",
+       "3.5",
+       "+0.31 ∗∗∗",
+       "+0.14∗",
+       "+0.62(1.9×)"
+      ],
+      [
+       "Revert",
+       "0.7",
+       "+0.23 ∗∗",
+       "+0.06",
+       "+0.36(1.4×)"
+      ],
+      [
+       "Other",
+       "8.3",
+       "+0.19 ∗∗∗",
+       "+0.10∗",
+       "+0.21(1.2×)"
+      ]
+     ],
+     "markdown": "| Type | Base | Adopt. | +Mo. FE | Apr 26 use |\n|---|---|---|---|---|\n| All PRs | 21.2 | +0.31 ∗∗∗ | +0.14∗∗∗ | +0.58(1.8×) |\n| Feature | 5.8 | +0.36 ∗∗∗ | +0.17∗∗ | +0.76(2.1×) |\n| Bug fix | 2.9 | +0.48 ∗∗∗ | +0.22∗∗ | +0.96(2.6×) |\n| Maintenance | 3.5 | +0.31 ∗∗∗ | +0.14∗ | +0.62(1.9×) |\n| Revert | 0.7 | +0.23 ∗∗ | +0.06 | +0.36(1.4×) |\n| Other | 8.3 | +0.19 ∗∗∗ | +0.10∗ | +0.21(1.2×) |"
+    }
+   ],
+   "notes": "Base is the pre-mandate mean count per developer-month, and significance levels are as in Table I.",
+   "cells_checked": 24,
+   "cells_found": 24,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table X",
+   "page": 18,
+   "caption": "TABLE X: Working time: within-developer effects of AI adoption on activity-timestamp measures.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Outcome",
+      "Base",
+      "Apr 26",
+      "Adopt.",
+      "+Mo. FE",
+      "Apr 26 use"
+     ],
+     "rows": [
+      [
+       "Active days / month",
+       "14.1",
+       "15.2",
+       "+0.10 ∗∗∗",
+       "+0.08∗∗∗",
+       "+0.13"
+      ],
+      [
+       "Weekend days / month",
+       "0.29",
+       "0.59",
+       "+0.47 ∗∗∗",
+       "+0.27∗∗",
+       "+0.64"
+      ],
+      [
+       "Off-hours share",
+       "0.07",
+       "0.11",
+       "+0.02 ∗∗∗",
+       "+0.02∗∗∗",
+       "+0.03"
+      ],
+      [
+       "Daily span, hours",
+       "4.7",
+       "5.6",
+       "+0.63 ∗∗∗",
+       "+0.34∗∗∗",
+       "+1.10"
+      ],
+      [
+       "PRs / month",
+       "21.2",
+       "43.4",
+       "+0.31 ∗∗∗",
+       "+0.14∗∗∗",
+       "+0.57"
+      ],
+      [
+       "PRs / active day (offset)",
+       "1.4",
+       "2.5",
+       "+0.23 ∗∗∗",
+       "+0.08∗",
+       "+0.46"
+      ]
+     ],
+     "markdown": "| Outcome | Base | Apr 26 | Adopt. | +Mo. FE | Apr 26 use |\n|---|---|---|---|---|---|\n| Active days / month | 14.1 | 15.2 | +0.10 ∗∗∗ | +0.08∗∗∗ | +0.13 |\n| Weekend days / month | 0.29 | 0.59 | +0.47 ∗∗∗ | +0.27∗∗ | +0.64 |\n| Off-hours share | 0.07 | 0.11 | +0.02 ∗∗∗ | +0.02∗∗∗ | +0.03 |\n| Daily span, hours | 4.7 | 5.6 | +0.63 ∗∗∗ | +0.34∗∗∗ | +1.10 |\n| PRs / month | 21.2 | 43.4 | +0.31 ∗∗∗ | +0.14∗∗∗ | +0.57 |\n| PRs / active day (offset) | 1.4 | 2.5 | +0.23 ∗∗∗ | +0.08∗ | +0.46 |"
+    }
+   ],
+   "notes": "Count rows are Poisson (log points); share and span rows are OLS. Base and April 2026 columns are means over the estimation sample. Significance levels as in Table I.",
+   "cells_checked": 30,
+   "cells_found": 30,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table XI",
+   "page": 19,
+   "caption": "TABLE XI: Model-release steps (each step is incremental on the previous) versus a developer’s accumulated use.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Term",
+      "Releases",
+      "+ Month-of-year FE"
+     ],
+     "rows": [
+      [
+       "Sonnet 4.5 (γ S)",
+       "−0.123 ∗∗",
+       "−0.031"
+      ],
+      [
+       "Opus 4.5, incr. (γ O)",
+       "−0.208 ∗∗∗",
+       "−0.116∗"
+      ],
+      [
+       "4.6 generation, incr. (γ 46)",
+       "+0.613 ∗∗∗",
+       "+0.421∗∗∗"
+      ],
+      [
+       "Accumulated use (β)",
+       "+0.039 ∗∗∗",
+       "+0.041∗∗∗"
+      ],
+      [
+       "Post mandate (θ)",
+       "+0.051",
+       "—"
+      ],
+      [
+       "Placebo (Aug 2025)",
+       "−0.236 ∗∗∗",
+       "—"
+      ]
+     ],
+     "markdown": "| Term | Releases | + Month-of-year FE |\n|---|---|---|\n| Sonnet 4.5 (γ S) | −0.123 ∗∗ | −0.031 |\n| Opus 4.5, incr. (γ O) | −0.208 ∗∗∗ | −0.116∗ |\n| 4.6 generation, incr. (γ 46) | +0.613 ∗∗∗ | +0.421∗∗∗ |\n| Accumulated use (β) | +0.039 ∗∗∗ | +0.041∗∗∗ |\n| Post mandate (θ) | +0.051 | — |\n| Placebo (Aug 2025) | −0.236 ∗∗∗ | — |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 3,
+   "caption": "Fig. 1: Monthly AI tool users.Inset: Claude Code token spend.",
+   "numbers": [
+    {
+     "label": "y-axis tool users",
+     "value": "0"
+    },
+    {
+     "label": "y-axis tool users",
+     "value": "200"
+    },
+    {
+     "label": "y-axis tool users",
+     "value": "400"
+    },
+    {
+     "label": "y-axis tool users",
+     "value": "600"
+    },
+    {
+     "label": "y-axis token spend",
+     "value": "$0"
+    },
+    {
+     "label": "y-axis token spend",
+     "value": "$200K"
+    },
+    {
+     "label": "y-axis token spend",
+     "value": "$400K"
+    }
+   ],
+   "note": "Monthly AI tool users and Claude token spend over time.",
+   "numbers_checked": 7,
+   "numbers_found": 7
+  },
+  {
+   "id": "Figure 2",
+   "page": 4,
+   "caption": "Fig. 2: The share of AI-authored PRs climbs from near zero to∼90%, with the steepest rise after the Opus 4.5 release.",
+   "numbers": [
+    {
+     "label": "y-axis share",
+     "value": "0%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "30%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "60%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "90%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "120%"
+    },
+    {
+     "label": "annotation peak",
+     "value": "91%"
+    }
+   ],
+   "note": "Share of AI-authored PRs over time.",
+   "numbers_checked": 6,
+   "numbers_found": 6
+  },
+  {
+   "id": "Figure 3",
+   "page": 5,
+   "caption": "Fig. 3: The logic of our design, on simulated data for six developers in four adoption cohorts (colors); open circles mark each developer’s first AI use.",
+   "numbers": [
+    {
+     "label": "y-axis PRs/month",
+     "value": "10"
+    },
+    {
+     "label": "y-axis PRs/month",
+     "value": "15"
+    },
+    {
+     "label": "y-axis PRs/month",
+     "value": "20"
+    },
+    {
+     "label": "y-axis PRs/month",
+     "value": "25"
+    },
+    {
+     "label": "y-axis PRs/month",
+     "value": "30"
+    },
+    {
+     "label": "y-axis PRs/month",
+     "value": "35"
+    },
+    {
+     "label": "x-axis months relative",
+     "value": "-10"
+    },
+    {
+     "label": "x-axis months relative",
+     "value": "-5"
+    },
+    {
+     "label": "x-axis months relative",
+     "value": "0"
+    },
+    {
+     "label": "x-axis months relative",
+     "value": "5"
+    },
+    {
+     "label": "x-axis months relative",
+     "value": "10"
+    },
+    {
+     "label": "y-axis mean PRs/month",
+     "value": "0"
+    },
+    {
+     "label": "y-axis mean PRs/month",
+     "value": "3"
+    },
+    {
+     "label": "y-axis mean PRs/month",
+     "value": "6"
+    },
+    {
+     "label": "y-axis mean PRs/month",
+     "value": "9"
+    }
+   ],
+   "note": "Logic of study design showing simulated data on staggered adoption.",
+   "numbers_checked": 15,
+   "numbers_found": 15
+  },
+  {
+   "id": "Figure 4",
+   "page": 6,
+   "caption": "Fig. 4: Per-developer throughput (navy, left) grows≈2×over the pre-mandate baseline (Jan–Apr 2025), while the company-wide PR volume (gray area, right) grows3.1×.",
+   "numbers": [
+    {
+     "label": "left y-axis per-dev PRs",
+     "value": "0"
+    },
+    {
+     "label": "left y-axis per-dev PRs",
+     "value": "10"
+    },
+    {
+     "label": "left y-axis per-dev PRs",
+     "value": "20"
+    },
+    {
+     "label": "left y-axis per-dev PRs",
+     "value": "30"
+    },
+    {
+     "label": "left y-axis per-dev PRs",
+     "value": "40"
+    },
+    {
+     "label": "left y-axis per-dev PRs",
+     "value": "50"
+    },
+    {
+     "label": "right y-axis total PRs",
+     "value": "0"
+    },
+    {
+     "label": "right y-axis total PRs",
+     "value": "5K"
+    },
+    {
+     "label": "right y-axis total PRs",
+     "value": "10K"
+    },
+    {
+     "label": "right y-axis total PRs",
+     "value": "15K"
+    },
+    {
+     "label": "right y-axis total PRs",
+     "value": "20K"
+    },
+    {
+     "label": "annotation multiple",
+     "value": "2.1×"
+    },
+    {
+     "label": "annotation multiple",
+     "value": "3.1×"
+    }
+   ],
+   "note": "Per-developer PR throughput and total PR volume.",
+   "numbers_checked": 13,
+   "numbers_found": 13
+  },
+  {
+   "id": "Figure 5",
+   "page": 8,
+   "caption": "Fig. 5: PR throughput rises more for developers who use AI more heavily (a descriptive dose–response; Section IV-A).",
+   "numbers": [
+    {
+     "label": "y-axis effect log(PRs)",
+     "value": "-2"
+    },
+    {
+     "label": "y-axis effect log(PRs)",
+     "value": "-1"
+    },
+    {
+     "label": "y-axis effect log(PRs)",
+     "value": "0"
+    },
+    {
+     "label": "y-axis effect log(PRs)",
+     "value": "1"
+    },
+    {
+     "label": "y-axis effect log(PRs)",
+     "value": "2"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-6"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-4"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-2"
+    },
+    {
+     "label": "x-axis months",
+     "value": "0"
+    },
+    {
+     "label": "x-axis months",
+     "value": "2"
+    },
+    {
+     "label": "x-axis months",
+     "value": "4"
+    },
+    {
+     "label": "x-axis months",
+     "value": "6"
+    }
+   ],
+   "note": "Effect on log(PRs) relative to first AI tool use.",
+   "numbers_checked": 12,
+   "numbers_found": 12
+  },
+  {
+   "id": "Figure 6",
+   "page": 8,
+   "caption": "Fig. 6: The share of PRs receivinganyhuman review (black) falls to 68%, andautomatedreview—AI review bots (purple)—exceeds it shortly after the mandate, reaching 84%.",
+   "numbers": [
+    {
+     "label": "y-axis share",
+     "value": "0%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "25%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "50%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "75%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "100%"
+    },
+    {
+     "label": "annotation fall",
+     "value": "68%"
+    },
+    {
+     "label": "annotation rise",
+     "value": "85%"
+    }
+   ],
+   "note": "Share of PRs receiving human vs automated review over time.",
+   "numbers_checked": 7,
+   "numbers_found": 7
+  },
+  {
+   "id": "Figure 7",
+   "page": 8,
+   "caption": "Fig. 7: Review activity rises after adoption, faster in light-touch (approve-only) than substantive review.Inset:a within-developer event study...",
+   "numbers": [
+    {
+     "label": "y-axis reviews",
+     "value": "0"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "4"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "8"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "12"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "16"
+    },
+    {
+     "label": "inset y-axis",
+     "value": "0.0"
+    },
+    {
+     "label": "inset y-axis",
+     "value": "0.5"
+    },
+    {
+     "label": "inset y-axis",
+     "value": "1.0"
+    },
+    {
+     "label": "inset x-axis",
+     "value": "-6"
+    },
+    {
+     "label": "inset x-axis",
+     "value": "0"
+    },
+    {
+     "label": "inset x-axis",
+     "value": "6"
+    }
+   ],
+   "note": "Median reviews per reviewer per month, and within-developer event study.",
+   "numbers_checked": 11,
+   "numbers_found": 11
+  },
+  {
+   "id": "Figure 8",
+   "page": 9,
+   "caption": "Fig. 8: Merge and revert rates stayed stable as review was automated.",
+   "numbers": [
+    {
+     "label": "y-axis merge rate",
+     "value": "0%"
+    },
+    {
+     "label": "y-axis merge rate",
+     "value": "25%"
+    },
+    {
+     "label": "y-axis merge rate",
+     "value": "50%"
+    },
+    {
+     "label": "y-axis merge rate",
+     "value": "75%"
+    },
+    {
+     "label": "y-axis merge rate",
+     "value": "100%"
+    },
+    {
+     "label": "y-axis revert rate",
+     "value": "0%"
+    },
+    {
+     "label": "y-axis revert rate",
+     "value": "1%"
+    },
+    {
+     "label": "y-axis revert rate",
+     "value": "2%"
+    },
+    {
+     "label": "y-axis revert rate",
+     "value": "3%"
+    },
+    {
+     "label": "y-axis revert rate",
+     "value": "4%"
+    },
+    {
+     "label": "y-axis revert rate",
+     "value": "5%"
+    }
+   ],
+   "note": "Merge and revert rates over time.",
+   "numbers_checked": 11,
+   "numbers_found": 11
+  },
+  {
+   "id": "Figure 9",
+   "page": 14,
+   "caption": "Fig. 9: Mean reviews per reviewer, decomposed into commented reviews and silent approvals.",
+   "numbers": [
+    {
+     "label": "y-axis reviews",
+     "value": "5"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "10"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "15"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "20"
+    },
+    {
+     "label": "y-axis reviews",
+     "value": "25"
+    }
+   ],
+   "note": "Mean reviews per reviewer decomposed into commented and silent approvals.",
+   "numbers_checked": 5,
+   "numbers_found": 5
+  },
+  {
+   "id": "Figure 10",
+   "page": 14,
+   "caption": "Fig. 10: The human-review share decomposed intosubstantive (navy) andsilentapproval-only (muted violet) reviews...",
+   "numbers": [
+    {
+     "label": "y-axis share",
+     "value": "0%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "25%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "50%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "75%"
+    },
+    {
+     "label": "y-axis share",
+     "value": "100%"
+    },
+    {
+     "label": "annotation level",
+     "value": "21%"
+    },
+    {
+     "label": "annotation level",
+     "value": "47%"
+    }
+   ],
+   "note": "Human review share split into substantive and silent approval-only reviews.",
+   "numbers_checked": 7,
+   "numbers_found": 7
+  },
+  {
+   "id": "Figure 11",
+   "page": 15,
+   "caption": "Fig. 11: The per-PR effect of AI authorship across the cycle-time phases...",
+   "numbers": [
+    {
+     "label": "bar annotation",
+     "value": "-2% (n.s.)"
+    },
+    {
+     "label": "bar annotation",
+     "value": "+8%"
+    },
+    {
+     "label": "bar annotation",
+     "value": "+9%"
+    },
+    {
+     "label": "bar annotation",
+     "value": "+23%"
+    },
+    {
+     "label": "bar annotation",
+     "value": "+22%"
+    },
+    {
+     "label": "x-axis premium",
+     "value": "0"
+    },
+    {
+     "label": "x-axis premium",
+     "value": "10"
+    },
+    {
+     "label": "x-axis premium",
+     "value": "20"
+    }
+   ],
+   "note": "Per-PR effect of AI authorship across cycle-time phases.",
+   "numbers_checked": 8,
+   "numbers_found": 8
+  },
+  {
+   "id": "Figure 12",
+   "page": 15,
+   "caption": "Fig. 12: The same bottleneck over time: 90th-percentile end-to-end cycle time (teal, left) and human-review coverage (navy, right), both among merged PRs.",
+   "numbers": [
+    {
+     "label": "left y-axis cycle time",
+     "value": "0"
+    },
+    {
+     "label": "left y-axis cycle time",
+     "value": "20"
+    },
+    {
+     "label": "left y-axis cycle time",
+     "value": "40"
+    },
+    {
+     "label": "left y-axis cycle time",
+     "value": "60"
+    },
+    {
+     "label": "left y-axis cycle time",
+     "value": "80"
+    },
+    {
+     "label": "right y-axis coverage",
+     "value": "70%"
+    },
+    {
+     "label": "right y-axis coverage",
+     "value": "80%"
+    },
+    {
+     "label": "right y-axis coverage",
+     "value": "90%"
+    },
+    {
+     "label": "right y-axis coverage",
+     "value": "100%"
+    },
+    {
+     "label": "annotation level",
+     "value": "66h"
+    },
+    {
+     "label": "annotation level",
+     "value": "76%"
+    }
+   ],
+   "note": "90th-percentile cycle time and human-review coverage over time.",
+   "numbers_checked": 11,
+   "numbers_found": 11
+  },
+  {
+   "id": "Figure 13",
+   "page": 16,
+   "caption": "Fig. 13: Per-capita Claude Code token spend among active PR authors, in dollars per developer-month.",
+   "numbers": [
+    {
+     "label": "y-axis spend",
+     "value": "$0"
+    },
+    {
+     "label": "y-axis spend",
+     "value": "$250"
+    },
+    {
+     "label": "y-axis spend",
+     "value": "$500"
+    },
+    {
+     "label": "y-axis spend",
+     "value": "$750"
+    },
+    {
+     "label": "annotation multiple",
+     "value": "20×"
+    }
+   ],
+   "note": "Claude Code token spend over time.",
+   "numbers_checked": 5,
+   "numbers_found": 5
+  },
+  {
+   "id": "Figure 14",
+   "page": 16,
+   "caption": "Fig. 14: Pooled AI-adoption event study on monthly PRs (log scale)...",
+   "numbers": [
+    {
+     "label": "y-axis effect",
+     "value": "-0.2"
+    },
+    {
+     "label": "y-axis effect",
+     "value": "0.0"
+    },
+    {
+     "label": "y-axis effect",
+     "value": "0.2"
+    },
+    {
+     "label": "y-axis effect",
+     "value": "0.4"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-6"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-4"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-2"
+    },
+    {
+     "label": "x-axis months",
+     "value": "0"
+    },
+    {
+     "label": "x-axis months",
+     "value": "2"
+    },
+    {
+     "label": "x-axis months",
+     "value": "4"
+    },
+    {
+     "label": "x-axis months",
+     "value": "6"
+    }
+   ],
+   "note": "Pooled AI-adoption event study on monthly PRs.",
+   "numbers_checked": 11,
+   "numbers_found": 11
+  },
+  {
+   "id": "Figure 15",
+   "page": 19,
+   "caption": "Fig. 15: Accumulated use, not the model frontier.",
+   "numbers": [
+    {
+     "label": "y-axis effect",
+     "value": "-0.5"
+    },
+    {
+     "label": "y-axis effect",
+     "value": "0.0"
+    },
+    {
+     "label": "y-axis effect",
+     "value": "0.5"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-6"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-4"
+    },
+    {
+     "label": "x-axis months",
+     "value": "-2"
+    },
+    {
+     "label": "x-axis months",
+     "value": "0"
+    },
+    {
+     "label": "x-axis months",
+     "value": "2"
+    },
+    {
+     "label": "x-axis months",
+     "value": "4"
+    },
+    {
+     "label": "x-axis months",
+     "value": "6"
+    },
+    {
+     "label": "x-axis months",
+     "value": "8"
+    },
+    {
+     "label": "y-axis log PRs",
+     "value": "0.0"
+    },
+    {
+     "label": "y-axis log PRs",
+     "value": "0.2"
+    },
+    {
+     "label": "y-axis log PRs",
+     "value": "0.4"
+    },
+    {
+     "label": "y-axis log PRs",
+     "value": "0.6"
+    },
+    {
+     "label": "y-axis log PRs",
+     "value": "0.8"
+    }
+   ],
+   "note": "Capability event studies and decomposition by adoption cohort.",
+   "numbers_checked": 16,
+   "numbers_found": 16
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 1,
+   "quote": "Enterprises are adopting AI coding tools across entire engineering organizations: in 2026, over 70% of developers reported using AI daily [1], and Google’s 2025 DORA report put adoption at 90% [2].",
+   "about": "AI adoption rates among developers",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "tasks [5–7]; the largest field study of experienced Hao He is now at Microsoft; work done while at Carnegie Mellon. open-source developers found a 19%slowdown[8]; a publicsector study did not find a significant change [9]; and the within-engineer study closest to ours found roughly 40% more pull requests (PRs) in developers’ heaviest-usage weeks [10",
+   "about": "speedups and slowdowns from AI coding tools",
+   "model_quote": "Controlled experiments report speedups of 21–56% on isolated tasks [5–7]; the largest field study of experienced open-source developers found a 19%slowdown[8]; a public-sector study did not find a significant change [9]; and the within-engineer study closest to ours found roughly 40% more pull requests (PRs) in developers’ heaviest-usage weeks [10].",
+   "check": "snapped"
+  },
+  {
+   "page": 1,
+   "quote": "In June 2025, its CTO publicly announced a “2×mandate” to double engineering productivity through AI adoption within twelve months, naming merged PRs per engineer per month as the progress metric.",
+   "about": "goal and timeline of the productivity mandate",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "The company granted us research access to its internal AI-tool usage telemetry and PR history, from which we build a panel of 802 developers and 196,212 PRs from January 2024 to April 2026.",
+   "about": "sample size and timeframe of the study",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Per-capita PR throughput approached2×only in April 2026, ten months after the announcement, and the change tied to the mandate date itself is small.",
+   "about": "PR throughput increase and timing",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "PR throughput rises by about 12% when a developer starts using AI and then keeps increasing with accumulated use, reaching1.5×at observed usage under strict calendar-month controls and2×only after roughly nine months’ usage.",
+   "about": "PR throughput increase upon AI adoption and over time",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "The added PRs are larger and contain proportionally more features and bug fixes, and at most a fifth of the gain comes from developers working more days.",
+   "about": "proportion of PR gain attributed to working more days",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Each reviewer handled about twice as many PRs, automated review exceeded human review in coverage soon after the mandate, and the human review that remained was increasingly approval without comment.",
+   "about": "increase in PRs handled per reviewer",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Heilman et al. [10] relate weekly AI usage to output within each of 16,223 Microsoft engineers, finding roughly 40% more PRs in an engineer’s heaviest-usage weeks.",
+   "about": "Microsoft study finding on PR increase in heavy-usage weeks",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "First, we follow the same developers for 28 months, from before most of them used AI, through a company-wide mandate, to the point where AI tools author most of their code, whereas prior field studies observe a fixed model over a shorter window.",
+   "about": "duration of developer tracking in the study",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Between 2024 and 2026, it grew from about 500 to over 1,000 repositories and from about 4 to 6.5 million lines of code (RQ2 compares repositories created before and after 2022).",
+   "about": "growth of repositories and lines of code",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Bots (AI reviewers and deploy, coverage, and policy bots) account for about38%of review rows, so we take the first review to be the first non-author humanreview or PR-thread comment.",
+   "about": "proportion of review rows accounted for by bots",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The final developer-month panel (i.e., one row per developer per month) includes 802 developers from January 2024 to April 2026.",
+   "about": "size of the final developer-month panel",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The PR-level dataset contains 196,212 non-bot PRs across 364 active repositories over the same window (Suppl. A).",
+   "about": "size of the PR-level dataset",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Our estimation sample keeps the564developers with at least three active months (451 adopters and113never-adopters), because developers seen for only one or two months contribute no within-developer variation.",
+   "about": "composition of the estimation sample",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "For example, if every developer responded to the mandate by splitting work into more PRs, raising PR counts by 10% in one month, the estimate for a developer who adopted in that month includes only the increase beyond that 10%.",
+   "about": "hypothetical effect of PR splitting",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The outcome is logged, so coefficients are inlog points: a coefficientbmultiplies the outcome bye b (e.g.,+0.54corresponds to1.72×).",
+   "about": "interpretation of log point coefficients",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Per-capita throughput nearly doubled: mean PRs per active developer rose from 21.2 in the pre-mandate baseline (January–April 2025) to 44.3 in April 2026, a2.09×increase (Figure 4).",
+   "about": "increase in mean PRs per active developer",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The increase does not come from a change in who contributes code, since the 246 developers active throughout the study period increased their mean throughput by2.3×.",
+   "about": "throughput increase for consistently active developers",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Per-capita Claude Code token spend among PR authors rose about20×, from $42 to $856 per developer-month, between July 2025, when its telemetry starts, and April 2026 (Suppl. Figure 13).",
+   "about": "increase in Claude Code token spend",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Over the same months, PRs per developer rose about1.7×, so tool spend per PR rose more than tenfold, which is a lower bound on the cost of the added throughput because it omits Cursor spend (not dollar-denominated) as well as engineering and review time.",
+   "about": "increase in PRs per developer and tool spend per PR",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "At April 2026 usage, the adoption jump and the gain from accumulated use together predict+0.54log points (1.72×) under the baseline model.",
+   "about": "predicted gain from adoption and accumulated use at April 2026",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Under the preferred model with calendar-month fixed effects, which capture all organization-wide changes in each month, they predict+0.38 (1.46×; adoption jump+0.11, accumulated-use slope+0.025, eachp <0.05).",
+   "about": "predicted gain under the preferred model with calendar-month fixed effects",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Traced month by month in the event study, the adoption effect rises from1.51×at three months to1.55×at six and1.99×at nine (Suppl. Figure 14).",
+   "about": "growth of the adoption effect over time",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "The single pooled adoption estimate (Table I,+0.354, about +42%) is smaller than the decomposition’s+0.54and the nine-month effect, because it averages over short and long periods after adoption and so summarizes the growing gain as one step.",
+   "about": "pooled adoption estimate magnitude",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Median PR size nearly doubled from the baseline to April 2026 (35 to 61 lines), and the share of PRs with 10 lines or fewer decreased by nine percentage points.",
+   "about": "changes in PR size distribution",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Classifying PRs by title, commit prefix, and branch name, we find that feature PRs per developer grow2.1×and bug-fix PRs2.6×at April 2026 usage, compared with1.8×for all PRs, while maintenance PRs (dependency updates, tests, documentation, and cleanup) grow at the overall rate.",
+   "about": "growth rates of different types of PRs",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Developers gain about one active day per month (14.1 to 15.2), and off-hours activity rises from 7% to 11%.",
+   "about": "increases in working days and off-hours activity",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Within each engineering tier (Table III), adoption raises throughput for individual contributors (+0.24,+27%), senior engineers (+0.35,+42%), and staff engineers (+0.33,+39%), each p <0.001.",
+   "about": "throughput increases by engineering tier",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The principal estimate is similar (+0.32) but imprecise, with only 16 developers (p <0.10).",
+   "about": "throughput increase for principal engineers",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Management is the exception, with the largest jump (+0.62,≈+ 86%), consistent with the interpretation that AI is letting managers who had shipped little code contribute more.",
+   "about": "throughput increase for management",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "On a developer- ×-cohort-×-month panel (Table III, lower block), adoption raises throughput by+0.36(+44%) in repositories created since 2022 but only+0.12(+12%,p >0.10) in older ones, and the difference is itself significant (+0.25,p <0.01).",
+   "about": "throughput increases by repository age",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "As AI-authored PRs grew to∼90%of the total (Figure 2), PR volume grew3.1× over the early-2025 baseline (Figure 4), while the pool of developers acting as reviewers grew only1.5×, so the load per reviewer roughly doubled (2.0×).",
+   "about": "increase in reviewer pool and load per reviewer",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The share of PRs receiving at least one human review fell from 89% to 68%, while the share receiving an automated AI review increased from∼19%to∼84%, exceeding human review shortly after the mandate.",
+   "about": "changes in human and automated review coverage",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The substantive share fell from∼39%to∼21%of PRs while silent approvals stayed at∼50%(Figure 10, Suppl. C-B).",
+   "about": "changes in substantive reviews and silent approvals",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Likewise, the median reviewer’s commented reviews stayed flat (∼3per month) while their silent approvals roughly doubled (Figure 7), so most of the added load went to approvals without comment.",
+   "about": "reviewer review counts by type",
+   "check": "table_cells"
+  },
+  {
+   "page": 9,
+   "quote": "At the PR level, controlling for author, month, and change size (Table IV), AI-authored PRs merge at the same rate as other PRs, even though they arelarger(about 56% more lines changed post-mandate,+0.45log points; median 66 versus 41 lines).",
+   "about": "size difference of AI-authored PRs",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Revert PRs per developer do increase, but more slowly than all PRs (1.4×versus1.8×at April 2026 usage; Suppl. E-B).",
+   "about": "increase in revert PRs vs all PRs",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Within 7 or 14 days after an AI-authored PR merges, its author is also no more likely to open a bug fix PR in the same repository than to open a new-feature PR there (differences of 0.3 and 0.6 percentage points, p= 0.78and0.63; Suppl. E).",
+   "about": "likelihood of opening a bug fix PR after an AI-authored PR merges",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Second, post-mandate, AI-authored PRs take about20%longer from first human review to merge and22%longer in total cycle time.",
+   "about": "increase in review and total cycle time for AI-authored PRs",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "We estimate a within-developer gain of roughly1.5×at observed usage under strict calendar-month controls and2× by nine months on tool.",
+   "about": "estimated within-developer gain from AI tool usage",
+   "check": "other_page"
+  },
+  {
+   "page": 9,
+   "quote": "In our study, throughput barely changed at the mandate date itself (+0.09log points, Table I), the jump at each developer’s own adoption was about 12%, and a doubling arrived only after about nine months on tool (Section IV-A).",
+   "about": "throughput changes at mandate date and after adoption",
+   "check": "table_cells"
+  },
+  {
+   "page": 10,
+   "quote": "AI-authored PRs also spent about 20% longer in human review, and the merged-PR metric did not show any of this.",
+   "about": "extra time AI-authored PRs spent in human review",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "A short window captures only the adoption jump, about 12% in our data, whereas the near-doubling appears only after months of accumulated use (Section IV-A).",
+   "about": "adoption jump versus accumulated use gain",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "The 90th-percentile end-to-end cycle time increases through 2025 as volume exceeds review capacity, peaking near 66hours, and then recedes through early 2026.",
+   "about": "peak 90th-percentile end-to-end cycle time",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "When we split PRs by review depth, the 90th-percentile cycle time of PRs that received asubstantivehuman review increases to its own peak near114hours and remains around 73hours in 2026, above its∼63-hour pre-ramp level.",
+   "about": "90th-percentile cycle time for PRs with substantive human review",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "substantive-review coverage among merged PRs drops from a pre-mandate peak of∼48%to∼21%, and the fast bypassed lanes pull the aggregate down even as the queue stays slow.",
+   "about": "drop in substantive-review coverage among merged PRs",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Spend per developer-month rises roughly20×between July 2025 and April 2026, from $42 to $856, and steepens through the model-release window rather than at any single release date.",
+   "about": "increase in spend per developer-month",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Of the 113 developers our telemetry treats as never-adopters, 36 (about a third) authored at least onecreated-by-aiPR.",
+   "about": "never-adopters who authored an AI PR",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "In addition, 87 of the 451 telemetry adopters had an AI-authored PR before their first telemetry month.",
+   "about": "adopters who had an AI PR before first telemetry month",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "This reclassifies 36 developers from controls to adopters (487 adopters and 77 never-adopters, compared with 451 and 113 under telemetry alone) and moves 87 adoption dates earlier.",
+   "about": "reclassification of developers and adoption dates",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "The adoption coefficient rises from+0.354to+0.410(p <0.001), confirming that the telemetry-only definition is conservative: the developers it misses are genuine adopters whose gains were previously counted in the control baseline.",
+   "about": "change in adoption coefficient with inclusive AI label definition",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Assigning adoption dates from the raw tool-use telemetry, ignoring this censoring, changes the coefficient by less than0.01, because the recovered months do not have a PR outcome and drop out of the log-count regression anyway.",
+   "about": "effect of assigning adoption dates from raw telemetry",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Recomputing perengineer, i.e., counting the zero-output months within each engineer’s tenure so that inactive months are part of the denominator, yields a2.42× increase for authored and2.31×for merged PRs, at least as large as the per-active ratio, because the pre-mandate baseline contains proportionally more low-output months than the post-ramp endpoint.",
+   "about": "increase in authored and merged PRs per engineer",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "On the tenure-spanning panel (11.8% zero-output months), a Poisson model with calendar-month fixed effects gives an adoption coefficient of+0.24(p <0.001).",
+   "about": "adoption coefficient on tenure-spanning panel",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "In total, 33% of PRs do not match any of the patterns and are labeledother.",
+   "about": "proportion of PRs that do not match patterns",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Within author and month, AI-labeled PRs are 10 percentage points more likely to have a classifiable title (78% versus 63%), so part of the measured shift could come from more parseable titles.",
+   "about": "difference in likelihood of having a classifiable title",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Among classifiable titles, however, AI-labeled PRs remain 8 percentage points more likely to be fixes post-mandate, so the fix share does not reduce to parseability.",
+   "about": "likelihood of classifiable titles being fixes",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "The type mix of PRswithoutthe AI label is stable across the window (a fix share of 15% in both the first half of 2024 and the first half of 2026, and a feature share of 25% to 27%), so the company’s own conventions did not drift.",
+   "about": "stability of PR type mix without the AI label",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Weekend activity increases slightly in absolute terms (0.3 to 0.6 active weekend days per month), and the daily span from first to last event lengthens by about 40 minutes.",
+   "about": "increases in weekend activity and daily span",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Of the+0.31log-point jump in PRs, active days contribute+0.10and PRs per active day+0.23 (with calendar-month fixed effects the jump is+0.14and splits about evenly).",
+   "about": "contribution of active days to PR jump",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "at April 2026 usage, active days are up 13% while PRs per active day are up 59%, so extra days account for about a fifth of the+0.57total.",
+   "about": "proportion of PR total accounted for by extra days at April 2026 usage",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "AI-labeled PRs are followed by a fix 5.3 percentage points more often within 7 days (base rate 45.5%) but also by a feature PR 4.8 points more often (base 58.0%).",
+   "about": "rates of fix and feature PRs following AI-labeled PRs",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "The three incremental release coefficients flip sign (Sonnet 4.5 −0.123, Opus 4.5−0.208, and Opus 4.6+0.613, an implausible 85% jump), and this sign instability persists once month- of-year fixed effects are added.",
+   "about": "incremental release coefficients and their signs",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "The August 2025 placebo, a month with no release, shows as large an effect as the genuine events (γ P =−0.236,p <0.001), so the design is capturing calendar drift rather than capability.",
+   "about": "effect size of the August 2025 placebo release",
+   "check": "page"
+  }
+ ]
+}

@@ -1,13 +1,13 @@
 {
  "record_id": "af044e33a478",
- "status": "ok",
+ "status": "check",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "2a89be03a7",
- "written_at": "2026-11-23T04:27:02",
- "summary": "A randomized online experiment asked 487 management consultants to complete coding, statistical, and prediction tasks, comparing a treatment group given access to GPT-4 against a control group restricted to standard web searches. The AI group had significantly higher completion rates, increasing by 0.069 ∗ percentage points on the coding task and 0.062 ∗ percentage points on the statistics task, while the increase of 0.018 percentage points on the prediction task was not statistically significant. Consultants using AI produced significantly higher quality output than the control group, scoring higher by 0.490 ∗∗∗ score on the coding task, 0.201∗∗∗ score on the statistical task, and 0.172∗∗∗ score on the prediction task. Despite these improvements, AI-equipped consultants still significantly underperformed a benchmark group of 44 data scientists working without AI, with differences of -0.140* score on the coding task and -0.123*** score on the statistical task. Among participants who had never coded, the treatment group gained significantly more quality against the control group, improving by 0.547 ∗∗∗ score on the coding task and 0.311∗∗∗ score on the statistical task.",
+ "written_at": "2026-12-01T00:21:12",
+ "summary": "In a randomized experiment, 487 management consultants completed coding, statistics, and prediction tasks, comparing an AI group provided with GPT-4 against a reference group using standard web searches and an expert benchmark of data scientists. The AI group saved time on the coding and prediction tasks with statistically significant differences of -8.884 minutes and -14.450 minutes, but a difference of 2.312 minutes on the statistics task was not significant. AI access significantly improved performance compared to the reference group, increasing outcomes by 0.490 score on coding, 0.201 score on statistics, and 0.182 score on prediction. Without AI, the consultants performed significantly worse than the data scientists with differences of -0.629 score on coding and -0.323 score on statistics, but AI significantly narrowed these gaps to -0.140 score and -0.123 score. There was no significant difference between the AI and reference groups in the likelihood of submitting an answer across tasks, showing a change of 0.026 probability. Among parts of the sample, competent coders using AI gained more on the prediction task, scoring 27 percentage points better than their reference group counterparts.",
  "sentences": [
   {
-   "text": "A randomized online experiment asked 487 management consultants to complete coding, statistical, and prediction tasks, comparing a treatment group given access to GPT-4 against a control group restricted to standard web searches.",
+   "text": "In a randomized experiment, 487 management consultants completed coding, statistics, and prediction tasks, comparing an AI group provided with GPT-4 against a reference group using standard web searches and an expert benchmark of data scientists.",
    "estimate_ids": [],
    "numbers": [
     {
@@ -19,27 +19,27 @@
    ]
   },
   {
-   "text": "The AI group had significantly higher completion rates, increasing by 0.069 ∗ percentage points on the coding task and 0.062 ∗ percentage points on the statistics task, while the increase of 0.018 percentage points on the prediction task was not statistically significant.",
+   "text": "The AI group saved time on the coding and prediction tasks with statistically significant differences of -8.884 minutes and -14.450 minutes, but a difference of 2.312 minutes on the statistics task was not significant.",
    "estimate_ids": [
-    "est_1_1",
-    "est_29_1",
-    "est_57_1"
+    "coding_mins_t1_c1_tabB6",
+    "pred_mins_t1_c1_tabB6",
+    "stats_mins_t1_c1_tabB6"
    ],
    "numbers": [
     {
-     "number": "0.069",
+     "number": "-8.884",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "0.062",
+     "number": "-14.450",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "0.018",
+     "number": "2.312",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -47,11 +47,11 @@
    ]
   },
   {
-   "text": "Consultants using AI produced significantly higher quality output than the control group, scoring higher by 0.490 ∗∗∗ score on the coding task, 0.201∗∗∗ score on the statistical task, and 0.172∗∗∗ score on the prediction task.",
+   "text": "AI access significantly improved performance compared to the reference group, increasing outcomes by 0.490 score on coding, 0.201 score on statistics, and 0.182 score on prediction.",
    "estimate_ids": [
-    "est_3_1",
-    "est_31_1",
-    "est_59_1"
+    "coding_score_t1_c1_main",
+    "stats_score_t1_c1_main",
+    "pred_score_t1_c1_main"
    ],
    "numbers": [
     {
@@ -67,22 +67,30 @@
      "ok": true
     },
     {
-     "number": "0.172",
+     "number": "0.182",
      "in_record": true,
-     "in_cited": true,
-     "ok": true
+     "in_cited": false,
+     "ok": false
     }
    ]
   },
   {
-   "text": "Despite these improvements, AI-equipped consultants still significantly underperformed a benchmark group of 44 data scientists working without AI, with differences of -0.140* score on the coding task and -0.123*** score on the statistical task.",
+   "text": "Without AI, the consultants performed significantly worse than the data scientists with differences of -0.629 score on coding and -0.323 score on statistics, but AI significantly narrowed these gaps to -0.140 score and -0.123 score.",
    "estimate_ids": [
-    "est_4_1",
-    "est_32_1"
+    "coding_score_c1_c2_main",
+    "stats_score_c1_c2_main",
+    "coding_score_t1_c2_main",
+    "stats_score_t1_c2_main"
    ],
    "numbers": [
     {
-     "number": "44",
+     "number": "-0.629",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "-0.323",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -102,20 +110,27 @@
    ]
   },
   {
-   "text": "Among participants who had never coded, the treatment group gained significantly more quality against the control group, improving by 0.547 ∗∗∗ score on the coding task and 0.311∗∗∗ score on the statistical task.",
+   "text": "There was no significant difference between the AI and reference groups in the likelihood of submitting an answer across tasks, showing a change of 0.026 probability.",
    "estimate_ids": [
-    "est_6_1",
-    "est_34_1"
+    "task_submitted_t1_c1_tabB5_c1"
    ],
    "numbers": [
     {
-     "number": "0.547",
+     "number": "0.026",
      "in_record": true,
      "in_cited": true,
      "ok": true
-    },
+    }
+   ]
+  },
+  {
+   "text": "Among parts of the sample, competent coders using AI gained more on the prediction task, scoring 27 percentage points better than their reference group counterparts.",
+   "estimate_ids": [
+    "pred_score_competent_t1_c1_text"
+   ],
+   "numbers": [
     {
-     "number": "0.311",
+     "number": "27",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -123,13 +138,22 @@
    ]
   }
  ],
- "unknown_ids": [],
- "number_fails": [],
+ "unknown_ids": [
+  "pred_score_t1_c1_main"
+ ],
+ "number_fails": [
+  {
+   "sentence": 3,
+   "number": "0.182",
+   "in_record": true,
+   "in_cited": false
+  }
+ ],
  "usage": {
-  "input_tokens": 7582,
-  "output_tokens": 490,
-  "thinking_tokens": 5357,
+  "input_tokens": 8013,
+  "output_tokens": 605,
+  "thinking_tokens": 4381,
   "model_version": "gemini-3.1-pro-preview"
  },
- "cost": 0.085328
+ "cost": 0.075858
 }

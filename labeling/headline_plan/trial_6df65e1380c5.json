@@ -1,56 +1,66 @@
 {
  "record_id": "6df65e1380c5",
  "title": "How and for whom using generative AI affects creativity: A field experiment.",
- "at": "2026-11-17 15:53",
+ "at": "2026-11-30 23:56",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 111685,
-  "output_tokens": 4361,
-  "thinking_tokens": 12950
+  "input_tokens": 45487,
+  "output_tokens": 2263,
+  "thinking_tokens": 10190
  },
- "cost": 0.431102,
+ "cost": 0.24041,
  "tasks": [
   {
-   "quote": "All nonmanagerial employees, except those experimenting with ChatGPT API service, were invited to participate, yielding a pool of 286 eligible employees across three departments",
+   "quote": "Creativity is highly valued in consulting wherein employees need to generate original ideas and develop customized solutions for diverse clients",
    "page": 4,
    "task_id": "T1",
-   "name": "General work and creative problem solving task",
-   "description": "Employees continued their regular work over a one-week period while their general creativity was rated by supervisors, and at the end of the week they completed a survey question proposing solutions for employee privacy protection, which was evaluated by external raters.",
-   "sample": "Nonmanagerial employees at a technology consulting firm in China",
+   "name": "Regular consulting work",
+   "description": "Employees performed their regular consulting tasks over a week. Outcomes include supervisor ratings of creativity, self-reported cognitive job resources, and ChatGPT usage.",
+   "sample": "Nonmanagerial employees at a technology consulting firm in China.",
+   "check": "page"
+  },
+  {
+   "quote": "employees were asked to respond to the following: \"In today’s era of widespread digitalization, companies use numerous digital devices.",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Privacy protection suggestions",
+   "description": "Employees provided detailed written responses of at least 70 Chinese characters with suggestions on how to protect employee privacy in the digital workplace, which were externally rated for novelty and usefulness.",
+   "sample": "Nonmanagerial employees at a technology consulting firm in China.",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "participants were randomly assigned to either the treatment or control group using a random number This document",
-   "page": 4,
+   "quote": "while none in the control group reported any usage",
+   "page": 5,
    "arm_id": "C",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2"
    ],
    "label": "Control condition",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No LLM assistance",
-   "sample": "Employees assigned to the control group",
+   "treatment": "No LLM assistance.",
+   "sample": "Nonmanagerial employees at a technology consulting firm.",
    "n": null,
    "n_quote": null,
    "n_page": null,
-   "model_quote": "participants were randomly assigned to either the treatment or control group using a random number generator.",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Employees in the treatment group received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only",
+   "quote": "Employees in the treatment group received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only and not to be shared or discussed with others.",
    "page": 5,
    "arm_id": "T1",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2"
    ],
    "label": "LLM assistance condition",
    "is_reference": false,
    "control_type": null,
-   "treatment": "ChatGPT accounts with usage examples",
-   "sample": "Employees assigned to the experimental group",
+   "treatment": "Received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only.",
+   "sample": "Nonmanagerial employees at a technology consulting firm.",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -61,11 +71,11 @@
   {
    "quote": "We measured cognitive job resources using the scale from de Jonge et al. (2012).",
    "page": 5,
-   "outcome_id": "O1",
+   "outcome_id": "O_CJR",
    "measure": "Cognitive job resources",
-   "unit": "1-5 scale",
+   "unit": "5-point scale",
    "direction": "up",
-   "how_measured": "Self-report survey scale",
+   "how_measured": "Self-reported using a multi-item scale.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -77,11 +87,11 @@
   {
    "quote": "employees’ direct supervisors rated their general creative performance over the week using Zhou and George’s (2001) creativity scale.",
    "page": 5,
-   "outcome_id": "O2",
-   "measure": "Creativity (supervisor rating)",
-   "unit": "1-5 scale",
+   "outcome_id": "O_CREAT",
+   "measure": "Creativity",
+   "unit": "5-point scale",
    "direction": "up",
-   "how_measured": "Supervisor ratings using a survey scale",
+   "how_measured": "Rated by employees' direct supervisors using a creativity scale.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -91,13 +101,13 @@
    "check": "page"
   },
   {
-   "quote": "the raters independently evaluated the novelty and usefulness of each response",
+   "quote": "two external raters independently evaluated employees’ responses to a question on privacy protection in the digital workplace.",
    "page": 5,
-   "outcome_id": "O3",
-   "measure": "Novelty (external raters' rating)",
-   "unit": "1-5 scale",
+   "outcome_id": "O_NOV",
+   "measure": "Novelty",
+   "unit": "5-point scale",
    "direction": "up",
-   "how_measured": "Evaluation by independent external raters",
+   "how_measured": "Independently evaluated by two external raters.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -107,13 +117,13 @@
    "check": "page"
   },
   {
-   "quote": "the raters independently evaluated the novelty and usefulness of each response",
+   "quote": "Following the consensual assessment technique (Amabile, 1982), the raters independently evaluated the novelty and usefulness of each response (1 = least, 5 = most; Lu et al., 2017).",
    "page": 5,
-   "outcome_id": "O4",
-   "measure": "Usefulness (external raters' rating)",
-   "unit": "1-5 scale",
+   "outcome_id": "O_USE",
+   "measure": "Usefulness",
+   "unit": "5-point scale",
    "direction": "up",
-   "how_measured": "Evaluation by independent external raters",
+   "how_measured": "Independently evaluated by two external raters.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -123,13 +133,29 @@
    "check": "page"
   },
   {
-   "quote": "we collected self-reported data on ChatGPT usage (0 = no, 1 = yes) and usage frequency (1 = never, 5 = very often).",
+   "quote": "we collected self-reported data on ChatGPT usage (0 = no, 1 = yes) and usage frequency",
    "page": 5,
-   "outcome_id": "O5",
-   "measure": "ChatGPT usage frequency",
-   "unit": "1-5 scale",
+   "outcome_id": "O_USE_BIN",
+   "measure": "ChatGPT usage",
+   "unit": "indicator",
    "direction": "neutral",
-   "how_measured": "Self-report survey scale",
+   "how_measured": "Self-reported binary indicator.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "usage frequency (1 = never, 5 = very often).",
+   "page": 5,
+   "outcome_id": "O_USE_FREQ",
+   "measure": "ChatGPT usage frequency",
+   "unit": "5-point scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported frequency score.",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -141,14 +167,14 @@
  ],
  "estimands": [
   {
-   "quote": "In support of H1, LLM assistance increased cognitive job resources (Table 3 Model 1: γ = 0.66, SE = 0.10, p < .001).",
+   "quote": "In support of H1, LLM assistance increased cognitive job resources",
    "page": 5,
-   "estimand_id": "E1",
+   "estimand_id": "E_CJR_FULL",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "outcome_id": "O_CJR",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -158,202 +184,318 @@
     "Table 3",
     "Figure 2"
    ],
-   "statement": "In T1, T1 versus C on Cognitive job resources, for the full sample.",
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources.",
    "check": "page"
   },
   {
-   "quote": "Supporting this, we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources (Table 3 Model 8: γ = 0.62, SE = 0.16, p < .001).",
-   "page": 6,
-   "estimand_id": "E2",
+   "quote": "In support of H2, LLM assistance increased creativity",
+   "page": 5,
+   "estimand_id": "E_CREAT_FULL",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Interaction: High vs Low metacognitive strategies",
+   "outcome_id": "O_CREAT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2",
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Creativity.",
+   "check": "page"
+  },
+  {
+   "quote": "and novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).",
+   "page": 5,
+   "estimand_id": "E_NOV_FULL",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_NOV",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2",
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty.",
+   "check": "page"
+  },
+  {
+   "quote": "Although the effect on usefulness was not significant with controls",
+   "page": 5,
+   "estimand_id": "E_USE_FULL",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_USE",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2",
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness.",
+   "check": "page"
+  },
+  {
+   "quote": "when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources",
+   "page": 6,
+   "estimand_id": "E_CJR_LOW",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CJR",
+   "subgroup": "low metacognitive strategies",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for low metacognitive strategies.",
+   "check": "page"
+  },
+  {
+   "quote": "however, when metacognitive strategies were high, this relationship became significant",
+   "page": 6,
+   "estimand_id": "E_CJR_HIGH",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CJR",
+   "subgroup": "high metacognitive strategies",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for high metacognitive strategies.",
+   "check": "page"
+  },
+  {
+   "quote": "we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources",
+   "page": 6,
+   "estimand_id": "E_CJR_INT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CJR",
+   "subgroup": "high vs low metacognitive strategies",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on Cognitive job resources, for the interaction between high and low metacognitive strategies.",
-   "check": "page"
-  },
-  {
-   "quote": "however, when metacognitive strategies were high, this relationship became significant (γ = 1.01, SE = 0.14, p < .001).",
-   "page": 6,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "High metacognitive strategies",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
+    "Table 3",
     "Figure 4"
    ],
-   "statement": "In T1, T1 versus C on Cognitive job resources, for employees with high metacognitive strategies.",
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for high vs low metacognitive strategies.",
    "check": "page"
   },
   {
-   "quote": "As shown in Figure 3, when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources ( γ = 0.26, SE = 0.14, p = .067)",
+   "quote": "When metacognitive strategies were low, the effects were nonsignificant: creativity (0.06, 95% CI [−0.005, 0.142]), novelty (0.04, 95% CI [−0.006, 0.118]), and usefulness (0.06, 95% CI [−0.005, 0.142]).",
    "page": 6,
-   "estimand_id": "E4",
+   "estimand_id": "E_CREAT_LOW",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Low metacognitive strategies",
+   "outcome_id": "O_CREAT",
+   "subgroup": "low metacognitive strategies",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Figure 4"
-   ],
-   "statement": "In T1, T1 versus C on Cognitive job resources, for employees with low metacognitive strategies.",
+   "exhibits": [],
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for low metacognitive strategies.",
    "check": "page"
   },
   {
-   "quote": "In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001)",
-   "page": 5,
-   "estimand_id": "E5",
+   "quote": "When metacognitive strategies were high, the indirect effects were significant for creativity (0.23, 95% CI [0.099, 0.375]), novelty (0.16, 95% CI [0.008, 0.328]), and usefulness (0.22, 95% CI [0.083, 0.376]).",
+   "page": 6,
+   "estimand_id": "E_CREAT_HIGH",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Full sample",
+   "outcome_id": "O_CREAT",
+   "subgroup": "high metacognitive strategies",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table 2",
-    "Table 3",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Creativity (supervisor rating), for the full sample.",
+   "exhibits": [],
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for high metacognitive strategies.",
    "check": "page"
   },
   {
-   "quote": "In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001) and novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).",
-   "page": 5,
-   "estimand_id": "E6",
+   "quote": "In all cases, the difference between the conditional indirect effects at high versus low levels of metacognitive strategies was statistically significant: creativity (Δ = 0.17, 95% CI [0.057, 0.315]), novelty (Δ = 0.12, 95% CI [0.005, 0.267]), and usefulness (Δ = 0.16, 95% CI [0.050, 0.314]).",
+   "page": 6,
+   "estimand_id": "E_CREAT_INT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Full sample",
+   "outcome_id": "O_CREAT",
+   "subgroup": "high vs low metacognitive strategies",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table 2",
-    "Table 3",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Novelty (external raters' rating), for the full sample.",
+   "exhibits": [],
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for high vs low metacognitive strategies.",
    "check": "page"
   },
   {
-   "quote": "Although the effect on usefulness was not significant with controls ( Table 3 Model 4: γ = 0.17, SE = 0.11, p = .136), it was significant without controls",
-   "page": 5,
-   "estimand_id": "E7",
-   "task_id": "T1",
+   "quote": "When metacognitive strategies were low, the effects were nonsignificant: creativity (0.06, 95% CI [−0.005, 0.142]), novelty (0.04, 95% CI [−0.006, 0.118]), and usefulness (0.06, 95% CI [−0.005, 0.142]).",
+   "page": 6,
+   "estimand_id": "E_NOV_LOW",
+   "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Full sample",
+   "outcome_id": "O_NOV",
+   "subgroup": "low metacognitive strategies",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1",
-    "Table 2",
-    "Table 3",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Usefulness (external raters' rating), for the full sample.",
+   "exhibits": [],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for low metacognitive strategies.",
+   "check": "page"
+  },
+  {
+   "quote": "When metacognitive strategies were high, the indirect effects were significant for creativity (0.23, 95% CI [0.099, 0.375]), novelty (0.16, 95% CI [0.008, 0.328]), and usefulness (0.22, 95% CI [0.083, 0.376]).",
+   "page": 6,
+   "estimand_id": "E_NOV_HIGH",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_NOV",
+   "subgroup": "high metacognitive strategies",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for high metacognitive strategies.",
+   "check": "page"
+  },
+  {
+   "quote": "In all cases, the difference between the conditional indirect effects at high versus low levels of metacognitive strategies was statistically significant: creativity (Δ = 0.17, 95% CI [0.057, 0.315]), novelty (Δ = 0.12, 95% CI [0.005, 0.267]), and usefulness (Δ = 0.16, 95% CI [0.050, 0.314]).",
+   "page": 6,
+   "estimand_id": "E_NOV_INT",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_NOV",
+   "subgroup": "high vs low metacognitive strategies",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for high vs low metacognitive strategies.",
+   "check": "page"
+  },
+  {
+   "quote": "When metacognitive strategies were low, the effects were nonsignificant: creativity (0.06, 95% CI [−0.005, 0.142]), novelty (0.04, 95% CI [−0.006, 0.118]), and usefulness (0.06, 95% CI [−0.005, 0.142]).",
+   "page": 6,
+   "estimand_id": "E_USE_LOW",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_USE",
+   "subgroup": "low metacognitive strategies",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for low metacognitive strategies.",
+   "check": "page"
+  },
+  {
+   "quote": "When metacognitive strategies were high, the indirect effects were significant for creativity (0.23, 95% CI [0.099, 0.375]), novelty (0.16, 95% CI [0.008, 0.328]), and usefulness (0.22, 95% CI [0.083, 0.376]).",
+   "page": 6,
+   "estimand_id": "E_USE_HIGH",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_USE",
+   "subgroup": "high metacognitive strategies",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for high metacognitive strategies.",
+   "check": "page"
+  },
+  {
+   "quote": "In all cases, the difference between the conditional indirect effects at high versus low levels of metacognitive strategies was statistically significant: creativity (Δ = 0.17, 95% CI [0.057, 0.315]), novelty (Δ = 0.12, 95% CI [0.005, 0.267]), and usefulness (Δ = 0.16, 95% CI [0.050, 0.314]).",
+   "page": 6,
+   "estimand_id": "E_USE_INT",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_USE",
+   "subgroup": "high vs low metacognitive strategies",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for high vs low metacognitive strategies.",
    "check": "page"
   },
   {
    "quote": "All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).",
    "page": 5,
-   "estimand_id": "E8",
+   "estimand_id": "E_USE_BIN",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Full sample",
+   "outcome_id": "O_USE_BIN",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C on ChatGPT usage frequency, for the full sample.",
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on ChatGPT usage.",
+   "check": "page"
+  },
+  {
+   "quote": "All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).",
+   "page": 5,
+   "estimand_id": "E_USE_FREQ",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_USE_FREQ",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Regular consulting work, LLM assistance condition versus Control condition on ChatGPT usage frequency.",
    "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_1",
-   "estimand_id": "E1",
-   "role": "main",
-   "why_role": "Referred to in text as the main test of Hypothesis 1.",
-   "source": {
-    "exhibit": "Table 3",
-    "panel": null,
-    "column": "Model 1: Cognitive job resources",
-    "row": "LLM assistance condition",
-    "page": 9
-   },
-   "specification": "Multilevel regression for main effects",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 250,
-   "effect_reported": "0.66***",
-   "effect_value": 0.66,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.1,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "<.001",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.66***",
-   "se_cell_as_printed": "(0.10)",
-   "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10)",
-   "page": 9,
-   "text_quote": "In support of H1, LLM assistance increased cognitive job resources (Table 3 Model 1: γ = 0.66, SE = 0.10, p < .001).",
-   "text_page": 5,
-   "check": "page",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_2",
-   "estimand_id": "E1",
+   "estimate_id": "E_CJR_FULL_1",
+   "estimand_id": "E_CJR_FULL",
    "role": "supporting",
-   "why_role": "Descriptive statistics and t-test reported alongside main regressions.",
+   "why_role": "Descriptive standardized effect size presented alongside the main regression.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
-    "column": "Cognitive job resources",
+    "column": "Cognitive job resources: Control condition",
     "row": "Cohen’s d",
     "page": 7
    },
-   "specification": "Independent-samples t-test",
+   "specification": "Independent-samples t-test standardized mean difference.",
    "n_ref": null,
    "mean_ref": 3.38,
    "sd_ref": 1.03,
@@ -364,7 +506,7 @@
    "effect_reported": "0.92",
    "effect_value": 0.92,
    "effect_type": "standardized_difference",
-   "effect_units": null,
+   "effect_units": "sd_units",
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -377,36 +519,44 @@
    "cell_as_printed": "0.92",
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "Cohen’s d | 0.92",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.92",
    "page": 7,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "table_cells"
   },
   {
-   "estimate_id": "est_3",
-   "estimand_id": "E1",
-   "role": "robustness",
-   "why_role": "Model with additional variables (interaction term) included.",
+   "estimate_id": "E_CJR_FULL_2",
+   "estimand_id": "E_CJR_FULL",
+   "role": "main",
+   "why_role": "Main regression model with controls testing the primary hypothesis for this outcome.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 8: Cognitive job resources",
+    "column": "Model 1: Cognitive job resources",
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression with interaction term",
+   "specification": "Multilevel regression with controls.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.38,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": 250,
-   "effect_reported": "0.63 ***",
-   "effect_value": 0.63,
+   "effect_reported": "0.66***",
+   "effect_value": 0.66,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.1,
    "ci_low": null,
    "ci_high": null,
@@ -416,202 +566,89 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.63 ***",
+   "cell_as_printed": "0.66*** (0.10)",
    "se_cell_as_printed": "(0.10)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Cognitive job resources: Control condition",
+   "mean_ref_quote": "3.38",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.66*** (0.10)",
    "page": 9,
-   "text_quote": null,
-   "text_page": null,
-   "model_quote": "LLM assistance condition 0.63 *** (0.10)",
-   "check": "snapped"
+   "text_quote": "In support of H1, LLM assistance increased cognitive job resources (Table 3 Model 1: γ = 0.66, SE = 0.10, p < .001).",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_4",
-   "estimand_id": "E2",
-   "role": "main",
-   "why_role": "Main test for the interaction hypothesis.",
+   "estimate_id": "E_CJR_FULL_3",
+   "estimand_id": "E_CJR_FULL",
+   "role": "supporting",
+   "why_role": "Average marginal effect reported alongside the interaction term.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
     "column": "Model 8: Cognitive job resources",
-    "row": "LLM Assistance Condition × Metacognitive Strategies",
-    "page": 9
-   },
-   "specification": "Multilevel regression interaction term",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 250,
-   "effect_reported": "0.62***",
-   "effect_value": 0.62,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": 0.16,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< .001",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.62***",
-   "se_cell_as_printed": "(0.16)",
-   "sign_as_printed": "effect_of_ai",
-   "quote": "LLM Assistance Condition × Metacognitive Strategies 0.62*** (0.16)",
-   "page": 9,
-   "text_quote": "Supporting this, we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources (Table 3 Model 8: γ= 0.62, SE = 0.16, p < .001).",
-   "text_page": 6,
-   "check": "page",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_5",
-   "estimand_id": "E3",
-   "role": "main",
-   "why_role": "Simple slope analysis for the interaction.",
-   "source": {
-    "exhibit": "Figure 3",
-    "panel": null,
-    "column": null,
-    "row": "High Metacognitive Strategies",
-    "page": 10
-   },
-   "specification": "Simple slope at 1 SD above the mean of metacognitive strategies",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "1.01",
-   "effect_value": 1.01,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.14,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "< .001",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_ai",
-   "quote": "High Metacognitive Strategies r: 1.01 p: < .001",
-   "page": 10,
-   "text_quote": "however, when metacognitive strategies were high, this relationship became significant (γ = 1.01, SE = 0.14, p < .001).",
-   "text_page": 6,
-   "check": "page",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_6",
-   "estimand_id": "E4",
-   "role": "main",
-   "why_role": "Simple slope analysis for the interaction.",
-   "source": {
-    "exhibit": "Figure 3",
-    "panel": null,
-    "column": null,
-    "row": "Low Metacognitive Strategies",
-    "page": 10
-   },
-   "specification": "Simple slope at 1 SD below the mean of metacognitive strategies",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "0.26",
-   "effect_value": 0.26,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.14,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.067,
-   "p_reported": ".067",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_ai",
-   "quote": "Low Metacognitive Strategies r: 0.26 p: .067",
-   "page": 10,
-   "text_quote": "As shown in Figure 3, when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources (γ = 0.26, SE = 0.14, p = .067)",
-   "text_page": 6,
-   "check": "page",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_7",
-   "estimand_id": "E5",
-   "role": "main",
-   "why_role": "Referred to in text as the main test of Hypothesis 2.",
-   "source": {
-    "exhibit": "Table 3",
-    "panel": null,
-    "column": "Model 2: Creativity (supervisor rating)",
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression for main effects",
+   "specification": "Multilevel regression with interaction, moderator mean-centered.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.38,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": 250,
-   "effect_reported": "0.84 ***",
-   "effect_value": 0.84,
+   "effect_reported": "0.63 ***",
+   "effect_value": 0.63,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.1,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "< .001",
+   "p_reported": "***",
    "statistic": null,
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.84 ***",
+   "cell_as_printed": "0.63 *** (0.10)",
    "se_cell_as_printed": "(0.10)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Cognitive job resources: Control condition",
+   "mean_ref_quote": "3.38",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.63 *** (0.10)",
    "page": 9,
-   "text_quote": "In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001)",
-   "text_page": 5,
-   "model_quote": "LLM assistance condition 0.84 *** (0.10)",
-   "check": "snapped",
-   "text_check": "page"
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_8",
-   "estimand_id": "E5",
+   "estimate_id": "E_CREAT_FULL_1",
+   "estimand_id": "E_CREAT_FULL",
    "role": "supporting",
-   "why_role": "Descriptive statistics and t-test reported alongside main regressions.",
+   "why_role": "Descriptive standardized effect size.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
-    "column": "Creativity (supervisor rating)",
+    "column": "Creativity (supervisor rating): Control condition",
     "row": "Cohen’s d",
     "page": 7
    },
-   "specification": "Independent-samples t-test",
+   "specification": "Independent-samples t-test standardized mean difference.",
    "n_ref": null,
    "mean_ref": 3.05,
    "sd_ref": 1.09,
@@ -622,7 +659,7 @@
    "effect_reported": "1.25",
    "effect_value": 1.25,
    "effect_type": "standardized_difference",
-   "effect_units": null,
+   "effect_units": "sd_units",
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -635,37 +672,45 @@
    "cell_as_printed": "1.25",
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "Cohen’s d | ... | 1.25",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "1.25",
    "page": 7,
    "text_quote": null,
    "text_page": null,
    "check": "table_cells"
   },
   {
-   "estimate_id": "est_9",
-   "estimand_id": "E5",
-   "role": "robustness",
-   "why_role": "Model with mediator variable included.",
+   "estimate_id": "E_CREAT_FULL_2",
+   "estimand_id": "E_CREAT_FULL",
+   "role": "main",
+   "why_role": "Main regression model with controls testing the primary hypothesis for this outcome.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 5: Creativity (supervisor rating)",
+    "column": "Model 2: Creativity (supervisor rating)",
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression with mediator",
+   "specification": "Multilevel regression with controls.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.05,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": 250,
-   "effect_reported": "0.71***",
-   "effect_value": 0.71,
+   "effect_reported": "0.84 ***",
+   "effect_value": 0.84,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.11,
+   "effect_units": "outcome_units",
+   "se": 0.1,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
@@ -674,21 +719,30 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.71***",
-   "se_cell_as_printed": "(0.11)",
+   "cell_as_printed": "0.84 *** (0.10)",
+   "se_cell_as_printed": "(0.10)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Creativity (supervisor rating): Control condition",
+   "mean_ref_quote": "3.05",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.84 *** (0.10)",
    "page": 9,
-   "text_quote": null,
-   "text_page": null,
-   "model_quote": "LLM assistance condition 0.71*** (0.11)",
-   "check": "snapped"
+   "text_quote": "In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001)",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_10",
-   "estimand_id": "E5",
-   "role": "robustness",
-   "why_role": "Model with interaction variables included.",
+   "estimate_id": "E_CREAT_FULL_3",
+   "estimand_id": "E_CREAT_FULL",
+   "role": "supporting",
+   "why_role": "Average marginal effect reported alongside the interaction term.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
@@ -696,9 +750,9 @@
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression with mediator and interaction term",
+   "specification": "Multilevel regression with interaction, moderator mean-centered.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.05,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -707,7 +761,7 @@
    "effect_reported": "0.70 ***",
    "effect_value": 0.7,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.11,
    "ci_low": null,
    "ci_high": null,
@@ -717,73 +771,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.70 ***",
+   "cell_as_printed": "0.70 *** (0.11)",
    "se_cell_as_printed": "(0.11)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Creativity (supervisor rating): Control condition",
+   "mean_ref_quote": "3.05",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.70 *** (0.11)",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "model_quote": "LLM assistance condition 0.70 *** (0.11)",
-   "check": "snapped"
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_11",
-   "estimand_id": "E6",
-   "role": "main",
-   "why_role": "Referred to in text as testing H2 for novelty.",
-   "source": {
-    "exhibit": "Table 3",
-    "panel": null,
-    "column": "Model 3: Novelty (external raters’ rating)",
-    "row": "LLM assistance condition",
-    "page": 9
-   },
-   "specification": "Multilevel regression for main effects",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 250,
-   "effect_reported": "0.25 *",
-   "effect_value": 0.25,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.13,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.049,
-   "p_reported": ".049",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.25 *",
-   "se_cell_as_printed": "(0.13)",
-   "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10",
-   "page": 9,
-   "text_quote": "and novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).",
-   "text_page": 5,
-   "model_quote": "LLM assistance condition 0.25 * (0.13)",
-   "check": "snapped",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_12",
-   "estimand_id": "E6",
+   "estimate_id": "E_NOV_FULL_1",
+   "estimand_id": "E_NOV_FULL",
    "role": "supporting",
-   "why_role": "Descriptive statistics and t-test reported alongside main regressions.",
+   "why_role": "Descriptive standardized effect size.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
-    "column": "Novelty (external raters’ rating)",
+    "column": "Novelty (external raters’ rating): Control condition",
     "row": "Cohen’s d",
     "page": 7
    },
-   "specification": "Independent-samples t-test",
+   "specification": "Independent-samples t-test standardized mean difference.",
    "n_ref": null,
    "mean_ref": 2.78,
    "sd_ref": 0.96,
@@ -794,7 +812,7 @@
    "effect_reported": "0.35",
    "effect_value": 0.35,
    "effect_type": "standardized_difference",
-   "effect_units": null,
+   "effect_units": "sd_units",
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -807,60 +825,77 @@
    "cell_as_printed": "0.35",
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "Cohen’s d | ... | 0.35",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.35",
    "page": 7,
    "text_quote": null,
    "text_page": null,
    "check": "table_cells"
   },
   {
-   "estimate_id": "est_13",
-   "estimand_id": "E6",
-   "role": "robustness",
-   "why_role": "Model with mediator variable included.",
+   "estimate_id": "E_NOV_FULL_2",
+   "estimand_id": "E_NOV_FULL",
+   "role": "main",
+   "why_role": "Main regression model with controls testing the primary hypothesis for this outcome.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 6: Novelty (external raters’ rating)",
+    "column": "Model 3: Novelty (external raters’ rating)",
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression with mediator",
+   "specification": "Multilevel regression with controls.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 2.78,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": 250,
-   "effect_reported": "0.13",
-   "effect_value": 0.13,
+   "effect_reported": "0.25 *",
+   "effect_value": 0.25,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.13,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": null,
+   "p_reported": "*",
    "statistic": null,
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.13",
+   "cell_as_printed": "0.25 * (0.13)",
    "se_cell_as_printed": "(0.13)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Novelty (external raters’ rating): Control condition",
+   "mean_ref_quote": "2.78",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.25 * (0.13)",
    "page": 9,
-   "text_quote": null,
-   "text_page": null,
-   "model_quote": "LLM assistance condition 0.13 (0.13)",
-   "check": "snapped"
+   "text_quote": "novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_14",
-   "estimand_id": "E6",
-   "role": "robustness",
-   "why_role": "Model with interaction variables included.",
+   "estimate_id": "E_NOV_FULL_3",
+   "estimand_id": "E_NOV_FULL",
+   "role": "supporting",
+   "why_role": "Average marginal effect reported alongside the interaction term.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
@@ -868,9 +903,9 @@
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression with mediator and interaction term",
+   "specification": "Multilevel regression with interaction, moderator mean-centered.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 2.78,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -879,7 +914,7 @@
    "effect_reported": "0.13",
    "effect_value": 0.13,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.13,
    "ci_low": null,
    "ci_high": null,
@@ -889,73 +924,37 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.13",
+   "cell_as_printed": "0.13 (0.13)",
    "se_cell_as_printed": "(0.13)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Novelty (external raters’ rating): Control condition",
+   "mean_ref_quote": "2.78",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.13 (0.13)",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "model_quote": "LLM assistance condition 0.13 (0.13)",
-   "check": "snapped"
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_15",
-   "estimand_id": "E7",
-   "role": "main",
-   "why_role": "Referred to in text as main model testing H2 for usefulness.",
-   "source": {
-    "exhibit": "Table 3",
-    "panel": null,
-    "column": "Model 4: Usefulness (external raters’ rating)",
-    "row": "LLM assistance condition",
-    "page": 9
-   },
-   "specification": "Multilevel regression for main effects",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 250,
-   "effect_reported": "0.17",
-   "effect_value": 0.17,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.11,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.136,
-   "p_reported": ".136",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.17",
-   "se_cell_as_printed": "(0.11)",
-   "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10",
-   "page": 9,
-   "text_quote": "Although the effect on usefulness was not significant with controls (Table 3 Model 4: γ = 0.17, SE = 0.11, p = .136)",
-   "text_page": 5,
-   "model_quote": "LLM assistance condition 0.17 (0.11)",
-   "check": "snapped",
-   "text_check": "page"
-  },
-  {
-   "estimate_id": "est_16",
-   "estimand_id": "E7",
+   "estimate_id": "E_USE_FULL_1",
+   "estimand_id": "E_USE_FULL",
    "role": "supporting",
-   "why_role": "Descriptive statistics and t-test reported alongside main regressions.",
+   "why_role": "Descriptive standardized effect size.",
    "source": {
     "exhibit": "Table 2",
     "panel": null,
-    "column": "Usefulness (external raters’ rating)",
+    "column": "Usefulness (external raters’ rating): Control condition",
     "row": "Cohen’s d",
     "page": 7
    },
-   "specification": "Independent-samples t-test",
+   "specification": "Independent-samples t-test standardized mean difference.",
    "n_ref": null,
    "mean_ref": 2.87,
    "sd_ref": 0.82,
@@ -966,7 +965,7 @@
    "effect_reported": "0.33",
    "effect_value": 0.33,
    "effect_type": "standardized_difference",
-   "effect_units": null,
+   "effect_units": "sd_units",
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -979,37 +978,45 @@
    "cell_as_printed": "0.33",
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "Cohen’s d | ... | 0.33",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.33",
    "page": 7,
    "text_quote": null,
    "text_page": null,
    "check": "table_cells"
   },
   {
-   "estimate_id": "est_17",
-   "estimand_id": "E7",
-   "role": "robustness",
-   "why_role": "Model with mediator variable included.",
+   "estimate_id": "E_USE_FULL_2",
+   "estimand_id": "E_USE_FULL",
+   "role": "main",
+   "why_role": "Main regression model with controls testing the primary hypothesis for this outcome.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
-    "column": "Model 7: Usefulness (external raters’ rating)",
+    "column": "Model 4: Usefulness (external raters’ rating)",
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression with mediator",
+   "specification": "Multilevel regression with controls.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 2.87,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": 250,
-   "effect_reported": "0.02",
-   "effect_value": 0.02,
+   "effect_reported": "0.17",
+   "effect_value": 0.17,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.12,
+   "effect_units": "outcome_units",
+   "se": 0.11,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
@@ -1018,21 +1025,30 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.02",
-   "se_cell_as_printed": "(0.12)",
+   "cell_as_printed": "0.17 (0.11)",
+   "se_cell_as_printed": "(0.11)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Usefulness (external raters’ rating): Control condition",
+   "mean_ref_quote": "2.87",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.17 (0.11)",
    "page": 9,
-   "text_quote": null,
-   "text_page": null,
-   "model_quote": "LLM assistance condition 0.02 (0.12)",
-   "check": "snapped"
+   "text_quote": "Although the effect on usefulness was not significant with controls (Table 3 Model 4: γ = 0.17, SE = 0.11, p = .136)",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_18",
-   "estimand_id": "E7",
-   "role": "robustness",
-   "why_role": "Model with interaction variables included.",
+   "estimate_id": "E_USE_FULL_3",
+   "estimand_id": "E_USE_FULL",
+   "role": "supporting",
+   "why_role": "Average marginal effect reported alongside the interaction term.",
    "source": {
     "exhibit": "Table 3",
     "panel": null,
@@ -1040,9 +1056,9 @@
     "row": "LLM assistance condition",
     "page": 9
    },
-   "specification": "Multilevel regression with mediator and interaction term",
+   "specification": "Multilevel regression with interaction, moderator mean-centered.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 2.87,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
@@ -1051,7 +1067,7 @@
    "effect_reported": "0.02",
    "effect_value": 0.02,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "outcome_units",
    "se": 0.12,
    "ci_low": null,
    "ci_high": null,
@@ -1061,21 +1077,29 @@
    "cluster_level": null,
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.02",
+   "cell_as_printed": "0.02 (0.12)",
    "se_cell_as_printed": "(0.12)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "LLM assistance condition 0.66*** (0.10",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Usefulness (external raters’ rating): Control condition",
+   "mean_ref_quote": "2.87",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.02 (0.12)",
    "page": 9,
    "text_quote": null,
    "text_page": null,
-   "model_quote": "LLM assistance condition 0.02 (0.12)",
-   "check": "snapped"
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
   },
   {
-   "estimate_id": "est_19",
-   "estimand_id": "E8",
-   "role": "main",
-   "why_role": "Only estimate of ChatGPT usage frequency.",
+   "estimate_id": "E_USE_FULL_4",
+   "estimand_id": "E_USE_FULL",
+   "role": "robustness",
+   "why_role": "Regression without controls presented as a robustness check.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1083,18 +1107,372 @@
     "row": null,
     "page": 5
    },
-   "specification": "Means and SDs for ChatGPT usage frequency by condition",
+   "specification": "Multilevel analyses without control variables.",
+   "n_ref": null,
+   "mean_ref": 2.87,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": "0.28",
+   "effect_value": 0.28,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.11,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.009,
+   "p_reported": ".009",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row M, column Usefulness (external raters’ rating): Control condition",
+   "mean_ref_quote": "2.87",
+   "mean_ref_page": 7,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "it was significant without controls (Supplemental Table S5 Model 4: γ = 0.28, SE = 0.11, p = .009).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E_CJR_LOW_1",
+   "estimand_id": "E_CJR_LOW",
+   "role": "main",
+   "why_role": "Simple slope for the low metacognitive strategies subgroup probing the interaction.",
+   "source": {
+    "exhibit": "Figure 3",
+    "panel": null,
+    "column": null,
+    "row": "Low Metacognitive Strategies r: 0.26",
+    "page": 10
+   },
+   "specification": "Simple slope.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": "0.26",
+   "effect_value": 0.26,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.14,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.067,
+   "p_reported": ".067",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.26",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Low Metacognitive Strategies r: 0.26",
+   "page": 10,
+   "text_quote": "when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources (γ = 0.26, SE = 0.14, p = .067)",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E_CJR_HIGH_1",
+   "estimand_id": "E_CJR_HIGH",
+   "role": "main",
+   "why_role": "Simple slope for the high metacognitive strategies subgroup probing the interaction.",
+   "source": {
+    "exhibit": "Figure 3",
+    "panel": null,
+    "column": null,
+    "row": "High Metacognitive Strategies r: 1.01",
+    "page": 10
+   },
+   "specification": "Simple slope.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": "1.01",
+   "effect_value": 1.01,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.14,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.01",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "High Metacognitive Strategies r: 1.01",
+   "page": 10,
+   "text_quote": "when metacognitive strategies were high, this relationship became significant (γ = 1.01, SE = 0.14, p < .001).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E_CJR_INT_1",
+   "estimand_id": "E_CJR_INT",
+   "role": "main",
+   "why_role": "Main interaction effect reported in Table 3 testing moderation.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 8: Cognitive job resources",
+    "row": "LLM Assistance Condition × Metacognitive Strategies",
+    "page": 9
+   },
+   "specification": "Multilevel regression with interaction.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": "0.62***",
+   "effect_value": 0.62,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.16,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.62*** (0.16)",
+   "se_cell_as_printed": "(0.16)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.62*** (0.16)",
+   "page": 9,
+   "text_quote": "we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources (Table 3 Model 8: γ= 0.62, SE = 0.16, p < .001).",
+   "text_page": 6,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E_CREAT_INT_1",
+   "estimand_id": "E_CREAT_INT",
+   "role": "main",
+   "why_role": "Main interaction effect reported in Table 3.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 9: Creativity (supervisor rating)",
+    "row": "LLM Assistance Condition × Metacognitive Strategies",
+    "page": 9
+   },
+   "specification": "Multilevel regression with interaction.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": "−0.17",
+   "effect_value": -0.17,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.17,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.17 (0.17)",
+   "se_cell_as_printed": "(0.17)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "−0.17 (0.17)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E_NOV_INT_1",
+   "estimand_id": "E_NOV_INT",
+   "role": "main",
+   "why_role": "Main interaction effect reported in Table 3.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 10: Novelty (external raters’ rating)",
+    "row": "LLM Assistance Condition × Metacognitive Strategies",
+    "page": 9
+   },
+   "specification": "Multilevel regression with interaction.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": "0.45 *",
+   "effect_value": 0.45,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.21,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.45 * (0.21)",
+   "se_cell_as_printed": "(0.21)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.45 * (0.21)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E_USE_INT_1",
+   "estimand_id": "E_USE_INT",
+   "role": "main",
+   "why_role": "Main interaction effect reported in Table 3.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Model 11: Usefulness (external raters’ rating)",
+    "row": "LLM Assistance Condition × Metacognitive Strategies",
+    "page": 9
+   },
+   "specification": "Multilevel regression with interaction.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": "0.32",
+   "effect_value": 0.32,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.18,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.32 (0.18)",
+   "se_cell_as_printed": "(0.18)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "0.32 (0.18)",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E_USE_FREQ_1",
+   "estimand_id": "E_USE_FREQ",
+   "role": "main",
+   "why_role": "Descriptive statistics presented in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Descriptive means per arm.",
    "n_ref": null,
    "mean_ref": 1.0,
    "sd_ref": 0.0,
    "n_treat": null,
    "mean_treat": 4.14,
    "sd_treat": 0.81,
-   "n_obs": null,
+   "n_obs": 250,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
-   "effect_units": "score",
+   "effect_type": null,
+   "effect_units": null,
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -1106,12 +1484,72 @@
    "effect_type_proposed": null,
    "cell_as_printed": null,
    "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_ai",
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": "Mfrequency = 1",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).",
    "page": 5,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E_USE_BIN_1",
+   "estimand_id": "E_USE_BIN",
+   "role": "main",
+   "why_role": "Descriptive statistics presented in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Descriptive means per arm.",
+   "n_ref": null,
+   "mean_ref": 0.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.0,
+   "sd_treat": null,
+   "n_obs": 250,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": "none",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "empty"
   }
  ],
  "units": [
@@ -1126,21 +1564,21 @@
     ]
    ],
    "outcomes": [
-    "O1"
+    "O_CJR"
    ],
    "estimands": [
-    "E1",
-    "E2",
-    "E3",
-    "E4"
+    "E_CJR_FULL",
+    "E_CJR_LOW",
+    "E_CJR_HIGH",
+    "E_CJR_INT"
    ],
    "estimates": [
-    "est_1",
-    "est_2",
-    "est_3",
-    "est_4",
-    "est_5",
-    "est_6"
+    "E_CJR_FULL_1",
+    "E_CJR_FULL_2",
+    "E_CJR_FULL_3",
+    "E_CJR_LOW_1",
+    "E_CJR_HIGH_1",
+    "E_CJR_INT_1"
    ],
    "attributes": {
     "level": "individual",
@@ -1171,7 +1609,7 @@
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "control group",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
       "n_arm": null
      },
      {
@@ -1184,7 +1622,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "treatment group",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
       "n_arm": null
      }
     ]
@@ -1201,28 +1639,19 @@
     ]
    ],
    "outcomes": [
-    "O2",
-    "O3",
-    "O4"
+    "O_CREAT"
    ],
    "estimands": [
-    "E5",
-    "E6",
-    "E7"
+    "E_CREAT_FULL",
+    "E_CREAT_LOW",
+    "E_CREAT_HIGH",
+    "E_CREAT_INT"
    ],
    "estimates": [
-    "est_7",
-    "est_8",
-    "est_9",
-    "est_10",
-    "est_11",
-    "est_12",
-    "est_13",
-    "est_14",
-    "est_15",
-    "est_16",
-    "est_17",
-    "est_18"
+    "E_CREAT_FULL_1",
+    "E_CREAT_FULL_2",
+    "E_CREAT_FULL_3",
+    "E_CREAT_INT_1"
    ],
    "attributes": {
     "level": "individual",
@@ -1232,14 +1661,14 @@
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
-     "output",
      "worker"
     ],
     "estimand_types": [
      "None"
     ],
     "contrast_types": [
-     "ai_vs_no_ai"
+     "ai_vs_no_ai",
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
@@ -1253,7 +1682,7 @@
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "control group",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
       "n_arm": null
      },
      {
@@ -1266,7 +1695,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "treatment group",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
       "n_arm": null
      }
     ]
@@ -1274,6 +1703,89 @@
   },
   {
    "id": "U3",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O_NOV",
+    "O_USE"
+   ],
+   "estimands": [
+    "E_NOV_FULL",
+    "E_USE_FULL",
+    "E_NOV_LOW",
+    "E_NOV_HIGH",
+    "E_NOV_INT",
+    "E_USE_LOW",
+    "E_USE_HIGH",
+    "E_USE_INT"
+   ],
+   "estimates": [
+    "E_NOV_FULL_1",
+    "E_NOV_FULL_2",
+    "E_NOV_FULL_3",
+    "E_USE_FULL_1",
+    "E_USE_FULL_2",
+    "E_USE_FULL_3",
+    "E_USE_FULL_4",
+    "E_NOV_INT_1",
+    "E_USE_INT_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Due to business travel and illnesses, 36 employees did not participate, resulting in a ﬁnal sample of 250 employees.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control condition",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "LLM assistance condition",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
    "task": "T1",
    "category": "adoption_usage",
    "arm_pairs": [
@@ -1283,13 +1795,16 @@
     ]
    ],
    "outcomes": [
-    "O5"
+    "O_USE_BIN",
+    "O_USE_FREQ"
    ],
    "estimands": [
-    "E8"
+    "E_USE_BIN",
+    "E_USE_FREQ"
    ],
    "estimates": [
-    "est_19"
+    "E_USE_BIN_1",
+    "E_USE_FREQ_1"
    ],
    "attributes": {
     "level": "individual",
@@ -1319,7 +1834,7 @@
       "ai_measure": null,
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "control group",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
       "n_arm": null
      },
      {
@@ -1332,7 +1847,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "professionals_in_domain",
       "sample_expertise": "expert",
-      "sample_population": "treatment group",
+      "sample_population": "All nonmanagerial employees, except those experimenting with ChatGPT API service",
       "n_arm": null
      }
     ]
@@ -1347,8 +1862,8 @@
     "text": "This study is not preregistered. Data were analyzed using Stata 16. While we are unable to publicly share the data because of a conﬁdentiality agreement with the ﬁrm, the data and materials are available upon request. Empirical Setting We conducted our ﬁeld experiment in a technology consulting ﬁrm in China. The company is attuned to technological innovations and, at the time of this research (August 2023), had already established a research unit experimenting with OpenAI ’s application programming interface (API). It is worth noting that since its initial release, ChatGPT has not been directly available for use in China.",
     "found": true,
     "informs": [
-     "resources_context",
-     "what_was_done"
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 99
    },
@@ -1373,7 +1888,6 @@
     "found": true,
     "informs": [
      "knowledge_education",
-     "resources_context",
      "what_was_done"
     ],
     "words": 105
@@ -1384,8 +1898,7 @@
     "text": "Among them, 64.8% were male, with an average age of 29.59 years ( SD = 4.37); 66.4% held a bachelor’s degree, 32.4% a master ’s degree, and 1.2% a doctoral degree. Next, on August 7, 2023, participants were randomly assigned to either the treatment or control group using a random number",
     "found": true,
     "informs": [
-     "knowledge_education",
-     "what_was_done"
+     "knowledge_education"
     ],
     "words": 51
    },
@@ -1395,9 +1908,20 @@
     "text": "Employees in the treatment group received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only and not to be shared or discussed with others. To alleviate potential job security concerns, the company informed employees in the treatment group that ChatGPT was intended to assist—not replace—their roles (Yam, Tang, et al., 2023 ). Finally, on August 15, 2023, all participants were invited to answer a second survey that measured the mediating and moderating variables, as well as several attitudinal and motivational control measures. Additionally, we invited the employees ’ direct supervisors and two external raters to evaluate each employee’s creativity.",
     "found": true,
     "informs": [
+     "resources_context",
      "what_was_done"
     ],
     "words": 106
+   },
+   {
+    "chunk": "P38",
+    "page": 5,
+    "text": "Both the supervisors and external raters were blind to our research hypotheses and experimental design. Because our surveys used well-established measures originally in English, three bilingual researchers performed translation and back-translation procedures, cross-checking for accuracy ( Brislin, 1970 ). Measures Experimental Conditions and Manipulation Checks To verify that employees in the experimental group used ChatGPT and employees in the control group did not, we collected self-reported data on ChatGPT usage (0 = no,1 = yes) and usage frequency (1 = never,5 = very often ). All participants in the experimental group reported usage ( Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage ( Mfrequency = 1, SD = 0).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 116
    },
    {
     "chunk": "P39",
@@ -1407,10 +1931,53 @@
     "informs": [
      "goal_path_specification",
      "interdependence",
-     "resources_context",
      "what_was_done"
     ],
     "words": 100
+   },
+   {
+    "chunk": "P42",
+    "page": 5,
+    "text": "Starting with the item stem “Over the last week, ” a sample item is: “I had access to useful information to help solve complex tasks” (1 = strongly disagree, 5 = strongly agree ; α = .91). Metacognitive strategies. We measured metacognitive strategies using the scale from P. Chen et al. (2020). A sample item is: “While working towards my goal, I kept track of how effective my approach was” (1 = never,5 = most of the time ; α = .85). Controls Although control variables are not required to test the treatment effects in a randomized experiment, we explored several motivational and attitudinal variables as potential alternative mediators (Liu et al., 2016; Yam, Tang, et al., 2023 ): creative self-ef ﬁcacy ( Tierney & Farmer, 2011; α = .86), intrinsic motivation (Grant, 2008; α = .82), and job insecurity (Feather & Rauter, 2004; α = .90).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 147
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P35",
+    "page": 4,
+    "text": "Participants and Procedure All nonmanagerial employees, except those experimenting with ChatGPT API service, were invited to participate, yielding a pool of 286 eligible employees across three departments: technology, sales/consulting, and administration. The study proceeded in three phases. First, eligible employees were invited to attend information sessions. Participants were informed that the study concerned work and work-related behaviors and that they would receive ¥100 as a token of appreciation for completing two surveys. After completing consent procedures, we distributed the initial survey covering demographics and job-related variables. Due to business travel and illnesses, 36 employees did not participate, resulting in a ﬁnal sample of 250 employees.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P36",
+    "page": 4,
+    "text": "Among them, 64.8% were male, with an average age of 29.59 years ( SD = 4.37); 66.4% held a bachelor’s degree, 32.4% a master ’s degree, and 1.2% a doctoral degree. Next, on August 7, 2023, participants were randomly assigned to either the treatment or control group using a random number",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 51
+   },
+   {
+    "chunk": "P37",
+    "page": 5,
+    "text": "Employees in the treatment group received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only and not to be shared or discussed with others. To alleviate potential job security concerns, the company informed employees in the treatment group that ChatGPT was intended to assist—not replace—their roles (Yam, Tang, et al., 2023 ). Finally, on August 15, 2023, all participants were invited to answer a second survey that measured the mediating and moderating variables, as well as several attitudinal and motivational control measures. Additionally, we invited the employees ’ direct supervisors and two external raters to evaluate each employee’s creativity.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 106
    },
    {
     "chunk": "P40",
@@ -1420,6 +1987,8 @@
     "informs": [
      "knowledge_education",
      "goal_path_specification",
+     "interdependence",
+     "resources_context",
      "what_was_done"
     ],
     "words": 99
@@ -1431,6 +2000,7 @@
     "found": true,
     "informs": [
      "goal_path_specification",
+     "interdependence",
      "what_was_done"
     ],
     "words": 102
@@ -1446,7 +2016,7 @@
     "page": 5,
     "text": "Second, to supplement supervisor ratings, two external raters independently evaluated employees’ responses to a question on privacy protection in the digital workplace.",
     "unit_ids": [],
-    "may_hold": "Not pointing to an appendix"
+    "may_hold": "Does not point to an appendix"
    },
    {
     "id": "X2",
@@ -1464,18 +2034,19 @@
     "page": 5,
     "text": "Although the effect on usefulness was not signiﬁcant with controls ( Table 3 Model 4: γ = 0.17, SE = 0.11, p = .136), it was signiﬁcant without controls (Supplemental Table S5 Model 4: γ = 0.28, SE = 0.11, p = .009).2 1 Cicchetti (1994 , p. 286) and Hallgren (2012 , p. 32) provided the commonly cited ICC cutoffs, with agreement rated poor ( <.40), fair (.40–.59), good (.60 –.74), and excellent (0.75 –1.0).",
     "unit_ids": [
-     "U2"
+     "U3"
     ],
-    "may_hold": "Results without controls for usefulness"
+    "may_hold": "Results for usefulness without controls"
    },
    {
     "id": "X4",
     "page": 5,
     "text": "2 Both the independent-samples t tests ( Table 2 ; p values ranging from .010 to <.001) and the multilevel analyses without control variables (Supplemental Materials S4 ; p values ranging from .006 to <.001) ﬁnd a consistent treatment effect across all three creativity measures (i.e., supervisor-rated creativity, external-rater-rated novelty, and external-raterrated usefulness).",
     "unit_ids": [
-     "U2"
+     "U2",
+     "U3"
     ],
-    "may_hold": "Multilevel analyses without control variables for creativity measures"
+    "may_hold": "Analyses of creativity measures without controls"
    },
    {
     "id": "X5",
@@ -1484,7 +2055,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "Exploratory analyses at the item level for cognitive job resources"
+    "may_hold": "Item-level analyses of cognitive job resources"
    },
    {
     "id": "X6",
@@ -1492,9 +2063,10 @@
     "text": "We also ran a set of robustness tests on the moderating role of metacognitive strategies and assessed the practical signi ﬁcance of the moderated mediation effects, which were reported in Supplemental Sections S6 –S8.",
     "unit_ids": [
      "U1",
-     "U2"
+     "U2",
+     "U3"
     ],
-    "may_hold": "Robustness tests and practical significance of moderated mediation effects"
+    "may_hold": "Robustness tests on moderation and moderated mediation"
    }
   ]
  },
@@ -1580,9 +2152,10 @@
    "intro_has_number": false,
    "note": "The introduction mentions the two types of ratings in a method context (I40) but does not restate this robustness result.",
    "estimate_ids": [
-    "est_7",
-    "est_11",
-    "est_15"
+    "E_CREAT_FULL_2",
+    "E_NOV_FULL_2",
+    "E_USE_FULL_2",
+    "E_USE_FULL_4"
    ],
    "coverage": "consistent",
    "why": null,
@@ -1609,17 +2182,14 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_1",
-    "est_4",
-    "est_5",
-    "est_6",
-    "est_7",
-    "est_9",
-    "est_11",
-    "est_15"
+    "E_CREAT_FULL_2",
+    "E_CJR_FULL_2",
+    "E_CJR_INT_1",
+    "E_CJR_HIGH_1",
+    "E_CJR_LOW_1"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The record includes the main effects of LLM assistance on creativity and on cognitive job resources, as well as the interaction with metacognitive strategies on cognitive job resources, but it lacks an estimate for the mediation effect itself.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1644,9 +2214,9 @@
  ],
  "atomic_claims": [
   {
-   "id": "c1",
+   "id": "A5_U2",
    "sentence_id": "A5",
-   "statement": "The positive effect of LLM assistance on output quality (creativity) is consistent across both supervisor and external evaluator ratings.",
+   "statement": "The findings indicating that LLM assistance improves creativity are robust when evaluating output quality on regular tasks via supervisor ratings.",
    "unit_id": "U2",
    "number": null,
    "direction": "better",
@@ -1655,8 +2225,7 @@
     "I40"
    ],
    "conclusion_ids": [
-    "D41",
-    "D65"
+    "D56"
    ],
    "source": "abstract",
    "intro": [
@@ -1668,62 +2237,73 @@
    ],
    "conclusion": [
     {
-     "id": "D41",
-     "page": 7,
-     "text": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-    },
-    {
-     "id": "D65",
+     "id": "D56",
      "page": 8,
-     "text": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
+     "text": "One mitigating factor is that the independent variable was experimentally manipulated, while the dependent variables were assessed by supervisors and external raters, reducing the risk of common method variance ( Podsakoff et al., 2003 )."
     }
    ],
    "numbers_in_restatements": [
-    "0.33",
-    "0.35",
-    "0.56",
-    "0.58",
-    "0.82",
-    "0.89",
-    "0.92",
-    "0.95",
-    "0.96",
-    "1",
-    "1.03",
-    "1.09",
-    "1.25",
-    "2",
-    "2.78",
-    "2.87",
-    "3",
-    "3.05",
-    "3.11",
-    "3.15",
-    "3.38",
-    "4",
-    "4.14",
-    "4.15",
-    "5"
+    "one"
    ]
   },
   {
-   "id": "c2",
-   "sentence_id": "A6",
-   "statement": "LLM assistance improves output quality, specifically employee creativity, particularly for those with high levels of metacognitive strategies.",
-   "unit_id": "U2",
+   "id": "A5_U3",
+   "sentence_id": "A5",
+   "statement": "The findings indicating that LLM assistance improves creativity are robust when evaluating output quality on privacy protection tasks via external evaluator ratings.",
+   "unit_id": "U3",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "employees with high (vs. low) levels of metacognitive strategies",
+   "subgroup_or_horizon": null,
    "intro_ids": [
-    "I43"
+    "I40"
    ],
    "conclusion_ids": [
-    "D3",
-    "D6",
-    "D23"
+    "D56"
    ],
    "source": "abstract",
    "intro": [
+    {
+     "id": "I40",
+     "page": 2,
+     "text": "To test our hypotheses, we conducted a ﬁeld experiment to compare employees’ creativity—assessed with both supervisor and external evaluator ratings—across conditions with and without LLM assistance."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D56",
+     "page": 8,
+     "text": "One mitigating factor is that the independent variable was experimentally manipulated, while the dependent variables were assessed by supervisors and external raters, reducing the risk of common method variance ( Podsakoff et al., 2003 )."
+    }
+   ],
+   "numbers_in_restatements": [
+    "one"
+   ]
+  },
+  {
+   "id": "A6_U1",
+   "sentence_id": "A6",
+   "statement": "LLM assistance increases employees' cognitive job resources, particularly for those with high metacognitive strategies.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "employees with high levels of metacognitive strategies",
+   "intro_ids": [
+    "I38",
+    "I43"
+   ],
+   "conclusion_ids": [
+    "D4",
+    "D6",
+    "D35",
+    "D46"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I38",
+     "page": 2,
+     "text": "Consequently, employees with higher (vs. lower) levels of metacognitive strategies are more likely to leverage LLMs effectively to acquire cognitive job resources, thereby increasing creativity."
+    },
     {
      "id": "I43",
      "page": 2,
@@ -1732,9 +2312,9 @@
    ],
    "conclusion": [
     {
-     "id": "D3",
+     "id": "D4",
      "page": 6,
-     "text": "Importantly, we advance a theory that explains how and for whom LLM use enhances creativity in the workplace."
+     "text": "Regarding the how question, our study highlights that LLM use enhances employee creativity by providing cognitive job resources."
     },
     {
      "id": "D6",
@@ -1742,28 +2322,33 @@
      "text": "Regarding the for whom question, we identify the moderating role of metacognitive strategies, which enable employees to leverage LLMs to acquire cognitive job resources that boost creativity."
     },
     {
-     "id": "D23",
+     "id": "D35",
      "page": 7,
-     "text": "Second, an instructiveﬁnding of our study is the signiﬁcant moderating role of metacognitive strategies, indicating that LLM use does not automatically enhance creativity; rather, it depends on how employees engage with LLMs."
+     "text": "We further contribute by demonstrating that metacognitive strategies interact with LLM use to shape the acquisition of cognitive job resources, providing a more nuanced understanding of how cognitive job resources emerge through human –AI collaboration."
+    },
+    {
+     "id": "D46",
+     "page": 8,
+     "text": "highlight the enabling role of employees ’ metacognitive strategies in leveraging LLMs to acquire these resources."
     }
    ],
    "numbers_in_restatements": []
   },
   {
-   "id": "c3",
+   "id": "A6_U2",
    "sentence_id": "A6",
-   "statement": "LLM assistance increases secondary outcomes, specifically cognitive job resources, particularly for employees with high levels of metacognitive strategies.",
-   "unit_id": "U1",
+   "statement": "LLM assistance enhances employee creativity on regular tasks by providing cognitive job resources, especially for employees with high metacognitive strategies.",
+   "unit_id": "U2",
    "number": null,
    "direction": "better",
-   "subgroup_or_horizon": "employees with high (vs. low) levels of metacognitive strategies",
+   "subgroup_or_horizon": "employees with high levels of metacognitive strategies",
    "intro_ids": [
     "I43"
    ],
    "conclusion_ids": [
     "D4",
     "D6",
-    "D35",
+    "D24",
     "D37"
    ],
    "source": "abstract",
@@ -1786,9 +2371,58 @@
      "text": "Regarding the for whom question, we identify the moderating role of metacognitive strategies, which enable employees to leverage LLMs to acquire cognitive job resources that boost creativity."
     },
     {
-     "id": "D35",
+     "id": "D24",
      "page": 7,
-     "text": "We further contribute by demonstrating that metacognitive strategies interact with LLM use to shape the acquisition of cognitive job resources, providing a more nuanced understanding of how cognitive job resources emerge through human –AI collaboration."
+     "text": "Speci ﬁcally, employees with high levels of metacognitive strategies—those who actively analyze tasks, monitor their thought processes, and adjust their approaches ( P. Chen et al., 2020; Flavell, 1979)—are better positioned to harness LLMs in ways that foster creativity."
+    },
+    {
+     "id": "D37",
+     "page": 7,
+     "text": "We show that LLMs enhance employee creativity by pr oviding cognitive job resources, suggesting that organizations should leverage LLMs to boost these cognitive job resources and encourage employees to actively use LLMs to acquire these resources for creativity."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A6_U3",
+   "sentence_id": "A6",
+   "statement": "LLM assistance enhances employee creativity on privacy protection tasks by providing cognitive job resources, especially for employees with high metacognitive strategies.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "employees with high levels of metacognitive strategies",
+   "intro_ids": [
+    "I43"
+   ],
+   "conclusion_ids": [
+    "D4",
+    "D6",
+    "D24",
+    "D37"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I43",
+     "page": 2,
+     "text": "Our ﬁndings show that LLMs enhance employees’ creativity by providing cognitive job resources, especially for employees who possess high levels of metacognitive strategies."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 6,
+     "text": "Regarding the how question, our study highlights that LLM use enhances employee creativity by providing cognitive job resources."
+    },
+    {
+     "id": "D6",
+     "page": 6,
+     "text": "Regarding the for whom question, we identify the moderating role of metacognitive strategies, which enable employees to leverage LLMs to acquire cognitive job resources that boost creativity."
+    },
+    {
+     "id": "D24",
+     "page": 7,
+     "text": "Speci ﬁcally, employees with high levels of metacognitive strategies—those who actively analyze tasks, monitor their thought processes, and adjust their approaches ( P. Chen et al., 2020; Flavell, 1979)—are better positioned to harness LLMs in ways that foster creativity."
     },
     {
      "id": "D37",
@@ -2332,786 +2966,33 @@
   }
  ],
  "uncovered_units": [
-  "U3"
+  "U4"
  ],
  "numeric_claims": [
   {
-   "claim_id": "c1/D41",
-   "number": "2",
+   "claim_id": "A5_U2/D56",
+   "number": "one",
    "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
+   "from": "D56",
+   "statement": "One mitigating factor is that the independent variable was experimentally manipulated, while the dependent variables were assessed by supervisors and external raters, reducing the risk of common method variance ( Podsakoff et al., 2003 )."
   },
   {
-   "claim_id": "c1/D41",
-   "number": "3.38",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "4.15",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "3.05",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "4.14",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "2.78",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "3.11",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "2.87",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "3.15",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "1.03",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.56",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "1.09",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.58",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.96",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.95",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.82",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.89",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.92",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "1.25",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.35",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.33",
-   "unit_id": "U2",
-   "from": "D41",
-   "statement": "Table 2 Summary Statistics by Conditions Statistic Cognitive job resources Creativity (supervisor rating) Novelty (external raters ’ rating) Usefulness (external raters ’ rating) Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition Control condition LLM assistance condition M 3.38 4.15 3.05 4.14 2.78 3.11 2.87 3.15 SD 1.03 0.56 1.09 0.58 0.96 0.95 0.82 0.89 p value of t-test .000 .000 .006 .010 Cohen’s d 0.92 1.25 0.35 0.33 Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "2",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "2",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "3",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "5",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "2",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "3",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "5",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "2",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "3",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "5",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "1",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "2",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "3",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "4",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "5",
-   "unit_id": "U2",
-   "from": "D65",
-   "statement": "Figure 2 Mean Levels of Cognitive Job Resources and Creativity (Rated by Supervisor and External Raters) Across Experimental Conditions 1 2 3 4 5 With LLM Without LLM Cognitive Job Resources 1 2 3 4 5 With LLM Without LLM Creativity (Supervisor Rating) 1 2 3 4 5 With LLM Without LLM Novelty (External Evaluator Rating) 1 2 3 4 5 With LLM Without LLM Usefulness (External Evaluator Rating) Note."
+   "claim_id": "A5_U3/D56",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "D56",
+   "statement": "One mitigating factor is that the independent variable was experimentally manipulated, while the dependent variables were assessed by supervisors and external raters, reducing the risk of common method variance ( Podsakoff et al., 2003 )."
   }
  ],
  "chains": [
   {
-   "claim_id": "c1/D41",
-   "number": "2",
+   "claim_id": "A5_U2/D56",
+   "number": "one",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "It is the number of the table.",
-   "unit_id": "U2",
-   "claimed_value": 2.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "3.38",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a statistic about cognitive job resources, which is not among the provided estimates.",
-   "unit_id": "U2",
-   "claimed_value": 3.38,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "4.15",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a statistic about cognitive job resources, which is not among the provided estimates.",
-   "unit_id": "U2",
-   "claimed_value": 4.15,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "3.05",
-   "estimate_ids": [
-    "est_8"
-   ],
-   "printed_in": "est_8.mean_ref",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the mean creativity score rated by the supervisor in the control condition.",
-   "unit_id": "U2",
-   "claimed_value": 3.05,
-   "verified": true,
-   "computed": 3.05,
-   "cells": [
-    {
-     "name": "mean_ref",
-     "estimate_id": "est_8",
-     "field": "mean_ref",
-     "value": 3.05,
-     "source": "Table 2, col Creativity (supervisor rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "4.14",
-   "estimate_ids": [
-    "est_8"
-   ],
-   "printed_in": "est_8.mean_treat",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the mean creativity score rated by the supervisor in the LLM assistance condition.",
-   "unit_id": "U2",
-   "claimed_value": 4.14,
-   "verified": true,
-   "computed": 4.14,
-   "cells": [
-    {
-     "name": "mean_treat",
-     "estimate_id": "est_8",
-     "field": "mean_treat",
-     "value": 4.14,
-     "source": "Table 2, col Creativity (supervisor rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "2.78",
-   "estimate_ids": [
-    "est_12"
-   ],
-   "printed_in": "est_12.mean_ref",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the mean novelty score rated by external raters in the control condition.",
-   "unit_id": "U2",
-   "claimed_value": 2.78,
-   "verified": true,
-   "computed": 2.78,
-   "cells": [
-    {
-     "name": "mean_ref",
-     "estimate_id": "est_12",
-     "field": "mean_ref",
-     "value": 2.78,
-     "source": "Table 2, col Novelty (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "3.11",
-   "estimate_ids": [
-    "est_12"
-   ],
-   "printed_in": "est_12.mean_treat",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the mean novelty score rated by external raters in the LLM assistance condition.",
-   "unit_id": "U2",
-   "claimed_value": 3.11,
-   "verified": true,
-   "computed": 3.11,
-   "cells": [
-    {
-     "name": "mean_treat",
-     "estimate_id": "est_12",
-     "field": "mean_treat",
-     "value": 3.11,
-     "source": "Table 2, col Novelty (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "2.87",
-   "estimate_ids": [
-    "est_16"
-   ],
-   "printed_in": "est_16.mean_ref",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the mean usefulness score rated by external raters in the control condition.",
-   "unit_id": "U2",
-   "claimed_value": 2.87,
-   "verified": true,
-   "computed": 2.87,
-   "cells": [
-    {
-     "name": "mean_ref",
-     "estimate_id": "est_16",
-     "field": "mean_ref",
-     "value": 2.87,
-     "source": "Table 2, col Usefulness (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "3.15",
-   "estimate_ids": [
-    "est_16"
-   ],
-   "printed_in": "est_16.mean_treat",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the mean usefulness score rated by external raters in the LLM assistance condition.",
-   "unit_id": "U2",
-   "claimed_value": 3.15,
-   "verified": true,
-   "computed": 3.15,
-   "cells": [
-    {
-     "name": "mean_treat",
-     "estimate_id": "est_16",
-     "field": "mean_treat",
-     "value": 3.15,
-     "source": "Table 2, col Usefulness (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "1.03",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a statistic about cognitive job resources, which is not among the provided estimates.",
-   "unit_id": "U2",
-   "claimed_value": 1.03,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.56",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a statistic about cognitive job resources, which is not among the provided estimates.",
-   "unit_id": "U2",
-   "claimed_value": 0.56,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "1.09",
-   "estimate_ids": [
-    "est_8"
-   ],
-   "printed_in": "est_8.sd_ref",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the standard deviation of the creativity score in the control condition.",
-   "unit_id": "U2",
-   "claimed_value": 1.09,
-   "verified": true,
-   "computed": 1.09,
-   "cells": [
-    {
-     "name": "sd_ref",
-     "estimate_id": "est_8",
-     "field": "sd_ref",
-     "value": 1.09,
-     "source": "Table 2, col Creativity (supervisor rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.58",
-   "estimate_ids": [
-    "est_8"
-   ],
-   "printed_in": "est_8.sd_treat",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the standard deviation of the creativity score in the LLM assistance condition.",
-   "unit_id": "U2",
-   "claimed_value": 0.58,
-   "verified": true,
-   "computed": 0.58,
-   "cells": [
-    {
-     "name": "sd_treat",
-     "estimate_id": "est_8",
-     "field": "sd_treat",
-     "value": 0.58,
-     "source": "Table 2, col Creativity (supervisor rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.96",
-   "estimate_ids": [
-    "est_12"
-   ],
-   "printed_in": "est_12.sd_ref",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the standard deviation of the novelty score in the control condition.",
-   "unit_id": "U2",
-   "claimed_value": 0.96,
-   "verified": true,
-   "computed": 0.96,
-   "cells": [
-    {
-     "name": "sd_ref",
-     "estimate_id": "est_12",
-     "field": "sd_ref",
-     "value": 0.96,
-     "source": "Table 2, col Novelty (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.95",
-   "estimate_ids": [
-    "est_12"
-   ],
-   "printed_in": "est_12.sd_treat",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the standard deviation of the novelty score in the LLM assistance condition.",
-   "unit_id": "U2",
-   "claimed_value": 0.95,
-   "verified": true,
-   "computed": 0.95,
-   "cells": [
-    {
-     "name": "sd_treat",
-     "estimate_id": "est_12",
-     "field": "sd_treat",
-     "value": 0.95,
-     "source": "Table 2, col Novelty (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.82",
-   "estimate_ids": [
-    "est_16"
-   ],
-   "printed_in": "est_16.sd_ref",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the standard deviation of the usefulness score in the control condition.",
-   "unit_id": "U2",
-   "claimed_value": 0.82,
-   "verified": true,
-   "computed": 0.82,
-   "cells": [
-    {
-     "name": "sd_ref",
-     "estimate_id": "est_16",
-     "field": "sd_ref",
-     "value": 0.82,
-     "source": "Table 2, col Usefulness (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.89",
-   "estimate_ids": [
-    "est_16"
-   ],
-   "printed_in": "est_16.sd_treat",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the standard deviation of the usefulness score in the LLM assistance condition.",
-   "unit_id": "U2",
-   "claimed_value": 0.89,
-   "verified": true,
-   "computed": 0.89,
-   "cells": [
-    {
-     "name": "sd_treat",
-     "estimate_id": "est_16",
-     "field": "sd_treat",
-     "value": 0.89,
-     "source": "Table 2, col Usefulness (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.92",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a statistic about cognitive job resources, which is not among the provided estimates.",
-   "unit_id": "U2",
-   "claimed_value": 0.92,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "1.25",
-   "estimate_ids": [
-    "est_8"
-   ],
-   "printed_in": "est_8.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the Cohen's d effect size for creativity (supervisor rating).",
-   "unit_id": "U2",
-   "claimed_value": 1.25,
-   "verified": true,
-   "computed": 1.25,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_8",
-     "field": "effect_value",
-     "value": 1.25,
-     "source": "Table 2, col Creativity (supervisor rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.35",
-   "estimate_ids": [
-    "est_12"
-   ],
-   "printed_in": "est_12.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the Cohen's d effect size for novelty (external raters' rating).",
-   "unit_id": "U2",
-   "claimed_value": 0.35,
-   "verified": true,
-   "computed": 0.35,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_12",
-     "field": "effect_value",
-     "value": 0.35,
-     "source": "Table 2, col Novelty (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D41",
-   "number": "0.33",
-   "estimate_ids": [
-    "est_16"
-   ],
-   "printed_in": "est_16.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "It is the Cohen's d effect size for usefulness (external raters' rating).",
-   "unit_id": "U2",
-   "claimed_value": 0.33,
-   "verified": true,
-   "computed": 0.33,
-   "cells": [
-    {
-     "name": "effect_value",
-     "estimate_id": "est_16",
-     "field": "effect_value",
-     "value": 0.33,
-     "source": "Table 2, col Usefulness (external raters’ rating), row Cohen’s d",
-     "page": 7
-    }
-   ]
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "2",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is the number of the figure.",
-   "unit_id": "U2",
-   "claimed_value": 2.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
+   "why": "The number refers to a count of mitigating factors, not a quantitative value derived from the printed estimates.",
    "unit_id": "U2",
    "claimed_value": 1.0,
    "verified": null,
@@ -3119,127 +3000,15 @@
    "cells": []
   },
   {
-   "claim_id": "c1/D65",
-   "number": "2",
+   "claim_id": "A5_U3/D56",
+   "number": "one",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 2.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "3",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "5",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 5.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "1",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
+   "why": "The number refers to a count of mitigating factors, not a quantitative value derived from the printed estimates.",
+   "unit_id": "U3",
    "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "2",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 2.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "3",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "4",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 4.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "c1/D65",
-   "number": "5",
-   "estimate_ids": [],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "It is a scale label for a chart's axis.",
-   "unit_id": "U2",
-   "claimed_value": 5.0,
    "verified": null,
    "computed": null,
    "cells": []
@@ -3249,15 +3018,15 @@
   {
    "unit": "U1",
    "claims": [
-    "c3"
+    "A6_U1"
    ],
    "numeric_claims": [],
    "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "est_1",
-    "est_4",
-    "est_5",
-    "est_6"
+    "E_CJR_FULL_2",
+    "E_CJR_LOW_1",
+    "E_CJR_HIGH_1",
+    "E_CJR_INT_1"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -3265,30 +3034,46 @@
   {
    "unit": "U2",
    "claims": [
-    "c1",
-    "c2"
+    "A5_U2",
+    "A6_U2"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → several numbers → results lead",
+   "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_7",
-    "est_11",
-    "est_15"
+    "E_CREAT_FULL_2",
+    "E_CREAT_INT_1"
    ],
    "chain": null,
-   "note": "numbers: 0.33, 0.35, 0.58, 0.82, 0.89, 0.95, 0.96, 1.09, 1.25, 2.78, 2.87, 3.05, 3.11, 3.15, 4.14"
+   "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U3",
+   "claims": [
+    "A5_U3",
+    "A6_U3"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E_NOV_FULL_2",
+    "E_USE_FULL_2",
+    "E_NOV_INT_1",
+    "E_USE_INT_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
    "claims": [],
    "numeric_claims": [],
    "branch": "no claim in the abstract or the discussion → results lead",
    "main": [
-    "est_19"
+    "E_USE_BIN_1",
+    "E_USE_FREQ_1"
    ],
    "chain": null,
    "note": "no headline claim anywhere; the specification the results section leads with"
   }
- ],
- "decided_under": "headlines.decide, 30 Nov 2026"
+ ]
 }

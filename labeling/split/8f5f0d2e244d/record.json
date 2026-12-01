@@ -4,19 +4,19 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "810861b1ac",
+ "prompt_hash": "db533ee319",
  "run": null,
- "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-18 00:44",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-11-30 20:07",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 3,
  "n_results": 32,
- "quotes_total": 96,
+ "quotes_total": 100,
  "quotes_failed": 0,
- "issues_fail": 11,
- "issues_warn": 37,
+ "issues_fail": 34,
+ "issues_warn": 72,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 26,
   "referenced": 9,
@@ -24,9 +24,9 @@
  },
  "unmatched_reasons": {},
  "usage": {
-  "input_tokens": 95009,
-  "output_tokens": 22843,
-  "thinking_tokens": 43910
+  "input_tokens": 82761,
+  "output_tokens": 18537,
+  "thinking_tokens": 40264
  },
  "record": {
   "study": {
@@ -58,42 +58,54 @@
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+    "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
     "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "data_source": {
     "value": [
-     "experimental_data"
+     "experimental_data",
+     "private_admin_data"
     ],
-    "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
-    "page": 5,
+    "quote": "four criteria from internal KPI evaluation practices ... as well as individual work performance testing.",
+    "page": 4,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "period_start_year": {
     "value": null,
     "quote": "",
-    "page": 0
+    "page": 1
    },
    "period_start_month": null,
    "period_end_year": {
     "value": null,
     "quote": "",
-    "page": 0
+    "page": 1
    },
    "period_end_month": null,
    "sample_size": {
     "value": 247,
-    "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+    "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
     "page": 5,
     "_check": "page"
    },
    "preregistered": {
     "value": "not_stated",
+    "quote": "The research was approved by the local ethics committee of HR Mark",
+    "page": 18,
+    "_check": "page"
+   },
+   "preregistration_id": {
+    "value": null,
     "quote": "",
-    "page": 0
+    "page": 1
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 1
    },
    "incentivized": {
     "value": "no",
@@ -111,7 +123,7 @@
    "focus_topic_secondary": {
     "value": [],
     "quote": "",
-    "page": 0,
+    "page": 1,
     "proposed": null
    },
    "focus_dimension": {
@@ -122,11 +134,11 @@
     "page": 4,
     "_check": "page"
    },
-   "study_notes": "The study conducts both a between-subjects comparison (experimental vs. control group) and a within-subjects comparison (experimental group before vs. after intervention).",
+   "study_notes": "Field RCT evaluating the impact of an AI chatbot on insurance sales managers' performance using internal KPIs and survey data. Features both within-person and across-person comparisons.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear description of randomized field experiment and sample sizes."
+     "notes": "Study design and research methods are explicitly stated."
     }
    },
    "_runs": {
@@ -135,7 +147,7 @@
     "alt": {
      "data_source": [
       [
-       "('private_admin_data', 'worker_household_survey')",
+       "('experimental_data',)",
        1
       ]
      ]
@@ -145,13 +157,14 @@
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Insurance service management",
+    "task_name": "insurance sales manager tasks",
     "task_label": {
      "value": "customer_interaction",
-     "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services",
+     "quote": "A total number of processed requests within a given time unit... A total number of successfully concluded insurance contracts",
      "page": 7,
      "proposed": null,
-     "_check": "page",
+     "_check": "fragments",
+     "settled_by": "r2",
      "source": "task card"
     },
     "soc_major_group": {
@@ -162,57 +175,56 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "A total number of successfully concluded insurance contracts within a given time unit (k2)",
+     "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services",
      "page": 7,
      "_check": "page"
     },
     "task_embodiment": {
-     "value": "remote",
+     "value": "co_present",
      "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base",
      "page": 7,
-     "_check": "page",
-     "settled_by": "r2"
+     "_check": "page"
     },
     "knowledge_education": {
-     "value": "Domain knowledge of insurance policies and customer service skills.",
-     "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+     "value": "Participants are employed insurance service managers. They need professional knowledge of insurance products, sales techniques, and customer service practices.",
+     "quote": "insurance service managers from three multinational networked insurance companies",
      "page": 5,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Goal is to process applications and conclude contracts via calls and meetings with clients, with multiple valid ways to communicate and negotiate.",
+     "value": "The objective is to process client requests, conclude insurance contracts, and acquire clients. The path requires interacting with clients, querying the database or chatbot for suitable policies, and handling objections.",
      "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services",
      "page": 7,
      "_check": "page"
     },
     "interdependence": {
-     "value": "A stream of independent repeated units (client interactions).",
-     "quote": "The average duration of processing one insurance request within a given time unit (k4) – the time, in seconds, that an average manager takes to process a single request",
-     "page": 8,
-     "_check": "page"
-    },
-    "resources_context": {
-     "value": "Access to client bases and insurance products information.",
-     "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base",
+     "value": "The work involves multiple independent client interactions (calls, meetings, processing requests). Feedback from the chatbot is immediate, allowing for quick corrections during interactions.",
+     "quote": "The manager enters a query into the chatbot in real-time, using key details from the conversation",
      "page": 7,
      "_check": "page"
     },
-    "task_notes": "The task encompasses the full day-to-day role of insurance sales managers over a 3-month period.",
+    "resources_context": {
+     "value": "Managers require access to the company's internal database, client histories, and insurance policy documents, as well as Microsoft Teams for communication.",
+     "quote": "database containing information about the operations of the surveyed enterprises.",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_notes": "The task represents the managers' general day-to-day work activities over a three-month period.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "KPIs and task components are clearly outlined."
+      "notes": "Task components correctly interpreted from the methodology."
      },
      "complexity": {
-      "level": "high",
-      "notes": "Tasks map clearly to standard occupational duties for insurance sales."
+      "level": "medium",
+      "notes": "The exact scope is described as general work over 3 months, reflecting various subtasks."
      }
     },
     "outcomes": [
      {
-      "outcome_id": "O_k1",
+      "outcome_id": "O1",
       "outcome_name": "Total number of processed requests",
-      "how_measured": "Extracted from internal KPI evaluation practices over a 3-month period.",
+      "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
       "outcome_unit": "requests",
       "outcome_direction": "up",
       "outcome_type": "performance",
@@ -221,9 +233,9 @@
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O_k2",
+      "outcome_id": "O2",
       "outcome_name": "Total number of successfully concluded insurance contracts",
-      "how_measured": "Extracted from internal KPI evaluation practices over a 3-month period.",
+      "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
       "outcome_unit": "contracts",
       "outcome_direction": "up",
       "outcome_type": "performance",
@@ -232,9 +244,9 @@
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O_k3",
+      "outcome_id": "O3",
       "outcome_name": "Total number of successfully attracted clients",
-      "how_measured": "Extracted from internal KPI evaluation practices over a 3-month period.",
+      "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
       "outcome_unit": "clients",
       "outcome_direction": "up",
       "outcome_type": "performance",
@@ -243,9 +255,9 @@
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O_k4",
+      "outcome_id": "O4",
       "outcome_name": "Average duration of processing one insurance request",
-      "how_measured": "Calculated as total communication duration divided by total processed requests.",
+      "how_measured": "Recording of key quantitative indicators from the company's internal KPI evaluation practices.",
       "outcome_unit": "seconds",
       "outcome_direction": "down",
       "outcome_type": "performance",
@@ -254,35 +266,35 @@
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O_tp",
-      "outcome_name": "Task Performance (IWPQ)",
-      "how_measured": "Self-assessment on a 0-4 Likert scale.",
-      "outcome_unit": "score",
+      "outcome_id": "O5",
+      "outcome_name": "Task Performance",
+      "how_measured": "Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format.",
+      "outcome_unit": "0-4 scale",
       "outcome_direction": "up",
       "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
+      "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O_cp",
-      "outcome_name": "Contextual Performance (IWPQ)",
-      "how_measured": "Self-assessment on a 0-4 Likert scale.",
-      "outcome_unit": "score",
+      "outcome_id": "O6",
+      "outcome_name": "Contextual Performance",
+      "how_measured": "Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format.",
+      "outcome_unit": "0-4 scale",
       "outcome_direction": "up",
       "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
+      "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O_cwb",
-      "outcome_name": "Counterproductive Work Behavior (IWPQ)",
-      "how_measured": "Self-assessment on a 0-4 Likert scale.",
-      "outcome_unit": "score",
+      "outcome_id": "O7",
+      "outcome_name": "Counterproductive Work Behavior",
+      "how_measured": "Individual Work Performance Questionnaire (IWPQ) 18-item self-assessment format.",
+      "outcome_unit": "0-4 scale",
       "outcome_direction": "down",
       "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
+      "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      }
@@ -290,37 +302,37 @@
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Control group",
+      "arm_label": "Control Group",
       "is_baseline": true,
       "control_type": {
        "value": "no_ai_concurrent",
-       "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+       "quote": "The control group continued to work as usual.",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "insurance service managers",
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+       "value": "insurance service managers from three multinational networked insurance companies",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "_check": "page"
       },
@@ -328,7 +340,7 @@
        "value": [
         "Europe"
        ],
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+       "quote": "three multinational networked insurance companies operating in Europe.",
        "page": 5,
        "_check": "page"
       },
@@ -339,8 +351,8 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Continued to work as usual without the chatbot.",
-       "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+       "value": "The control group continued to work as usual.",
+       "quote": "The control group continued to work as usual.",
        "page": 5,
        "_check": "page"
       },
@@ -348,28 +360,34 @@
       "ai_model": {
        "value": null,
        "quote": "",
-       "page": 0
+       "page": 1
       },
       "ai_role": {
        "value": "none",
+       "quote": "The control group continued to work as usual.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
        "quote": "",
-       "page": 0,
-       "proposed": null
+       "page": 1
       },
       "is_agentic": {
        "value": null,
        "quote": "",
-       "page": 0
+       "page": 1
       },
       "ai_measure": {
        "value": null,
        "quote": "",
-       "page": 0
+       "page": 1
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Sample sizes and conditions are clearly stated."
+        "notes": "Arm properties clearly stated."
        }
       },
       "_runs": {
@@ -379,38 +397,38 @@
       }
      },
      {
-      "arm_id": "T1",
-      "arm_label": "Experimental group",
-      "is_baseline": false,
+      "arm_id": "C2",
+      "arm_label": "Experimental Group (Pre-program)",
+      "is_baseline": true,
       "control_type": {
-       "value": null,
-       "quote": "At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
-       "page": 5,
+       "value": "no_ai_prior",
+       "quote": "The data from the past three working months were taken into account.",
+       "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "insurance service managers",
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+       "value": "insurance service managers from three multinational networked insurance companies",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
+       "quote": "insurance service managers from three multinational networked insurance companies",
        "page": 5,
        "_check": "page"
       },
@@ -418,7 +436,7 @@
        "value": [
         "Europe"
        ],
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+       "quote": "three multinational networked insurance companies operating in Europe.",
        "page": 5,
        "_check": "page"
       },
@@ -429,7 +447,103 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "Used the AI-based chatbot program \"Insured Bot\" to assist in their work for three months.",
+       "value": "The data from the past three working months were taken into account.",
+       "quote": "The data from the past three working months were taken into account.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "The data from the past three working months were taken into account.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm properties clearly stated."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Experimental Group (Post-program)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "insurance service managers from three multinational networked insurance companies",
+       "quote": "insurance service managers from three multinational networked insurance companies",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "insurance service managers from three multinational networked insurance companies",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "insurance service managers from three multinational networked insurance companies",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "insurance service managers from three multinational networked insurance companies",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Europe"
+       ],
+       "quote": "three multinational networked insurance companies operating in Europe.",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 124,
+       "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
        "quote": "At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
        "page": 5,
        "_check": "page"
@@ -443,118 +557,33 @@
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "managers had free access to the chatbot and could use it as needed.",
-       "page": 6,
+       "quote": "The manager enters a query into the chatbot in real-time, using key details from the conversation",
+       "page": 7,
        "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "The last two months were conducted autonomously—using the chatbot was optional.",
+       "page": 5,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "The manager enters a query into the chatbot in real-time, using key details from the conversation",
+       "quote": "The manager enters a query into the chatbot in real-time... The system searches for the required offer",
        "page": 7,
-       "_check": "page"
+       "_check": "fragments"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
+       "quote": "intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear descriptions of the AI intervention and its usage."
-       }
-      },
-      "_runs": {
-       "found": 3,
-       "of": 3,
-       "alt": {}
-      },
-      "ai_use_required": "not_stated"
-     },
-     {
-      "arm_id": "C2",
-      "arm_label": "Experimental group (pre-program)",
-      "is_baseline": true,
-      "control_type": {
-       "value": "no_ai_prior",
-       "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-       "page": 5,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_population": {
-       "value": "insurance service managers",
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
-       "page": 5,
-       "_check": "page"
-      },
-      "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
-       "page": 5,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_expertise": {
-       "value": "expert",
-       "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
-       "page": 5,
-       "_check": "page"
-      },
-      "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
-       "page": 5,
-       "_check": "page"
-      },
-      "countries": {
-       "value": [
-        "Europe"
-       ],
-       "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
-       "page": 5,
-       "_check": "page"
-      },
-      "n_arm": {
-       "value": 124,
-       "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
-       "page": 5,
-       "_check": "page"
-      },
-      "arm_description": {
-       "value": "Work prior to the implementation of the chatbot program (past three working months).",
-       "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-       "page": 5,
-       "_check": "page"
-      },
-      "arm_notes": null,
-      "ai_model": {
-       "value": null,
-       "quote": "",
-       "page": 0
-      },
-      "ai_role": {
-       "value": "none",
-       "quote": "",
-       "page": 0,
-       "proposed": null
-      },
-      "is_agentic": {
-       "value": null,
-       "quote": "",
-       "page": 0
-      },
-      "ai_measure": {
-       "value": null,
-       "quote": "",
-       "page": 0
-      },
-      "confidence": {
-       "arm": {
-        "level": "high",
-        "notes": "Pre-program metrics for the experimental group are well described."
+        "notes": "Treatment arm properties are explicitly detailed."
        }
       },
       "_runs": {
@@ -585,9 +614,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k1 Between groups",
-      "outcome": "O_k1",
-      "estimate": "Est_k1_between_main",
-      "estimand_id": "E_k1_between",
+      "outcome": "O1",
+      "estimate": "est_E1",
+      "estimand_id": "E1",
       "confidence": {
        "results": {
         "level": "medium",
@@ -619,15 +648,15 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
-      "stats_page": 15,
+      "stats_quote": "0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k1_between_main",
+      "estimate_id": "est_E1",
       "role": "reference",
       "_quote_parts": [
        [
-        "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818",
+        "0.818",
         12
        ],
        [
@@ -656,9 +685,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k1 Between groups",
-      "outcome": "O_k1",
-      "estimate": "Est_k1_between_main",
-      "estimand_id": "E_k1_between",
+      "outcome": "O1",
+      "estimate": "est_E1",
+      "estimand_id": "E1",
       "confidence": {
        "results": {
         "level": "medium",
@@ -682,25 +711,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.001,
-      "p_reported": "0.001",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.818",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (between groups) — Main table comparing experimental and control groups post-program",
-      "stats_quote": "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
-      "stats_page": 15,
-      "effect_quote": "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means (Cohen's d) — Main table of results without controls.",
+      "stats_quote": "0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
+      "stats_page": 12,
+      "effect_quote": "0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
       "effect_page": 12,
-      "estimate_id": "Est_k1_between_main",
+      "estimate_id": "est_E1",
       "role": "main",
       "_quote_parts": [
        [
-        "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818",
+        "0.818",
         12
        ],
        [
@@ -734,9 +765,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k1",
-      "estimate": "Est_k1_within_main",
-      "estimand_id": "E_k1_within",
+      "outcome": "O1",
+      "estimate": "est_E2",
+      "estimand_id": "E2",
       "confidence": {
        "results": {
         "level": "medium",
@@ -752,7 +783,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 234.77,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -767,14 +798,23 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-      "stats_page": 5,
+      "result_notes": "reference arm; mean from Table 4, row k1 Between groups, column Mean (EG); the mean is the outcome measured before the treatment",
+      "stats_quote": "0.829 | an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k1_within_main",
+      "estimate_id": "est_E2",
       "role": "reference",
-      "_quote_parts": []
+      "_quote_parts": [
+       [
+        "0.829",
+        12
+       ],
+       [
+        "an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+        12
+       ]
+      ]
      },
      {
       "measure": "Total number of processed requests",
@@ -796,9 +836,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k1",
-      "estimate": "Est_k1_within_main",
-      "estimand_id": "E_k1_within",
+      "outcome": "O1",
+      "estimate": "est_E2",
+      "estimand_id": "E2",
       "confidence": {
        "results": {
         "level": "medium",
@@ -814,7 +854,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 481.03,
       "sd": null,
       "effect_reported": "0.829",
       "effect_value": 0.829,
@@ -822,29 +862,31 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.001,
-      "p_reported": "0.001",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.829",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (within group pre/post) — Main table for within-group comparisons",
-      "stats_quote": "Within the group |  |  | 9.638 | 54 | 0.001 | 0.829 | As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+      "_placement_quote": "k1",
+      "_placement_page": 12,
+      "result_notes": "main: Difference in means (Cohen's d), within-group — Main table of results for within-group comparison.",
+      "stats_quote": "0.829 | an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
       "stats_page": 12,
-      "effect_quote": "Within the group |  |  | 9.638 | 54 | 0.001 | 0.829 | As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+      "effect_quote": "0.829 | an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
       "effect_page": 12,
-      "estimate_id": "Est_k1_within_main",
+      "estimate_id": "est_E2",
       "role": "main",
       "_quote_parts": [
        [
-        "Within the group |  |  | 9.638 | 54 | 0.001 | 0.829",
+        "0.829",
         12
        ],
        [
-        "As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+        "an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
         12
        ]
       ],
@@ -874,9 +916,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k2 Between groups",
-      "outcome": "O_k2",
-      "estimate": "Est_k2_between_main",
-      "estimand_id": "E_k2_between",
+      "outcome": "O2",
+      "estimate": "est_E3",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -908,15 +950,15 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+      "stats_quote": "0.892",
       "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k2_between_main",
+      "estimate_id": "est_E3",
       "role": "reference",
       "_quote_parts": [
        [
-        "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+        "0.892",
         12
        ]
       ]
@@ -941,9 +983,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k2 Between groups",
-      "outcome": "O_k2",
-      "estimate": "Est_k2_between_main",
-      "estimand_id": "E_k2_between",
+      "outcome": "O2",
+      "estimate": "est_E3",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -967,25 +1009,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.001,
-      "p_reported": "0.001",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.892",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (between groups) — Main table comparing experimental and control groups post-program",
-      "stats_quote": "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means (Cohen's d) — Main table of results without controls.",
+      "stats_quote": "0.892",
       "stats_page": 12,
-      "effect_quote": "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+      "effect_quote": "0.892",
       "effect_page": 12,
-      "estimate_id": "Est_k2_between_main",
+      "estimate_id": "est_E3",
       "role": "main",
       "_quote_parts": [
        [
-        "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+        "0.892",
         12
        ]
       ],
@@ -1015,9 +1059,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k2",
-      "estimate": "Est_k2_within_main",
-      "estimand_id": "E_k2_within",
+      "outcome": "O2",
+      "estimate": "est_E4",
+      "estimand_id": "E4",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1033,7 +1077,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 81.3,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -1048,14 +1092,19 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-      "stats_page": 5,
+      "result_notes": "reference arm; mean from Table 4, row k2 Between groups, column Mean (EG); the mean is the outcome measured before the treatment",
+      "stats_quote": "0.879",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k2_within_main",
+      "estimate_id": "est_E4",
       "role": "reference",
-      "_quote_parts": []
+      "_quote_parts": [
+       [
+        "0.879",
+        12
+       ]
+      ]
      },
      {
       "measure": "Total number of successfully concluded insurance contracts",
@@ -1077,9 +1126,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k2",
-      "estimate": "Est_k2_within_main",
-      "estimand_id": "E_k2_within",
+      "outcome": "O2",
+      "estimate": "est_E4",
+      "estimand_id": "E4",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1095,7 +1144,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 197.93,
       "sd": null,
       "effect_reported": "0.879",
       "effect_value": 0.879,
@@ -1103,25 +1152,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.879",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (within group pre/post) — Main table for within-group comparisons",
-      "stats_quote": "Within the group |  |  | 10.527 | 54 | 0.000 | 0.879",
+      "_placement_quote": "k2",
+      "_placement_page": 12,
+      "result_notes": "main: Difference in means (Cohen's d), within-group — Main table of results for within-group comparison.",
+      "stats_quote": "0.879",
       "stats_page": 12,
-      "effect_quote": "Within the group |  |  | 10.527 | 54 | 0.000 | 0.879",
+      "effect_quote": "0.879",
       "effect_page": 12,
-      "estimate_id": "Est_k2_within_main",
+      "estimate_id": "est_E4",
       "role": "main",
       "_quote_parts": [
        [
-        "Within the group |  |  | 10.527 | 54 | 0.000 | 0.879",
+        "0.879",
         12
        ]
       ],
@@ -1151,9 +1202,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k3 Between groups",
-      "outcome": "O_k3",
-      "estimate": "Est_k3_between_main",
-      "estimand_id": "E_k3_between",
+      "outcome": "O3",
+      "estimate": "est_E5",
+      "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1185,15 +1236,15 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+      "stats_quote": "0.933",
       "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k3_between_main",
+      "estimate_id": "est_E5",
       "role": "reference",
       "_quote_parts": [
        [
-        "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+        "0.933",
         12
        ]
       ]
@@ -1218,9 +1269,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k3 Between groups",
-      "outcome": "O_k3",
-      "estimate": "Est_k3_between_main",
-      "estimand_id": "E_k3_between",
+      "outcome": "O3",
+      "estimate": "est_E5",
+      "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1244,25 +1295,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.933",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (between groups) — Main table comparing experimental and control groups post-program",
-      "stats_quote": "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means (Cohen's d) — Main table of results without controls.",
+      "stats_quote": "0.933",
       "stats_page": 12,
-      "effect_quote": "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+      "effect_quote": "0.933",
       "effect_page": 12,
-      "estimate_id": "Est_k3_between_main",
+      "estimate_id": "est_E5",
       "role": "main",
       "_quote_parts": [
        [
-        "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+        "0.933",
         12
        ]
       ],
@@ -1292,9 +1345,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k3",
-      "estimate": "Est_k3_within_main",
-      "estimand_id": "E_k3_within",
+      "outcome": "O3",
+      "estimate": "est_E6",
+      "estimand_id": "E6",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1310,7 +1363,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 12.37,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -1325,14 +1378,19 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-      "stats_page": 5,
+      "result_notes": "reference arm; mean from Table 4, row k3 Between groups, column Mean (EG); the mean is the outcome measured before the treatment",
+      "stats_quote": "0.958",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k3_within_main",
+      "estimate_id": "est_E6",
       "role": "reference",
-      "_quote_parts": []
+      "_quote_parts": [
+       [
+        "0.958",
+        12
+       ]
+      ]
      },
      {
       "measure": "Total number of successfully attracted clients",
@@ -1354,9 +1412,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k3",
-      "estimate": "Est_k3_within_main",
-      "estimand_id": "E_k3_within",
+      "outcome": "O3",
+      "estimate": "est_E6",
+      "estimand_id": "E6",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1372,7 +1430,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 71.05,
       "sd": null,
       "effect_reported": "0.958",
       "effect_value": 0.958,
@@ -1380,25 +1438,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.958",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (within group pre/post) — Main table for within-group comparisons",
-      "stats_quote": "Within the group |  |  | 11.772 | 54 | 0.000 | 0.958",
+      "_placement_quote": "k3",
+      "_placement_page": 12,
+      "result_notes": "main: Difference in means (Cohen's d), within-group — Main table of results for within-group comparison.",
+      "stats_quote": "0.958",
       "stats_page": 12,
-      "effect_quote": "Within the group |  |  | 11.772 | 54 | 0.000 | 0.958",
+      "effect_quote": "0.958",
       "effect_page": 12,
-      "estimate_id": "Est_k3_within_main",
+      "estimate_id": "est_E6",
       "role": "main",
       "_quote_parts": [
        [
-        "Within the group |  |  | 11.772 | 54 | 0.000 | 0.958",
+        "0.958",
         12
        ]
       ],
@@ -1428,9 +1488,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k4 Between groups",
-      "outcome": "O_k4",
-      "estimate": "Est_k4_between_main",
-      "estimand_id": "E_k4_between",
+      "outcome": "O4",
+      "estimate": "est_E7",
+      "estimand_id": "E7",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1462,15 +1522,15 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+      "stats_quote": "0.899",
       "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k4_between_main",
+      "estimate_id": "est_E7",
       "role": "reference",
       "_quote_parts": [
        [
-        "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+        "0.899",
         12
        ]
       ]
@@ -1495,9 +1555,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row k4 Between groups",
-      "outcome": "O_k4",
-      "estimate": "Est_k4_between_main",
-      "estimand_id": "E_k4_between",
+      "outcome": "O4",
+      "estimate": "est_E7",
+      "estimand_id": "E7",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1521,25 +1581,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.899",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (between groups) — Main table comparing experimental and control groups post-program",
-      "stats_quote": "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means (Cohen's d) — Main table of results without controls.",
+      "stats_quote": "0.899",
       "stats_page": 12,
-      "effect_quote": "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+      "effect_quote": "0.899",
       "effect_page": 12,
-      "estimate_id": "Est_k4_between_main",
+      "estimate_id": "est_E7",
       "role": "main",
       "_quote_parts": [
        [
-        "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+        "0.899",
         12
        ]
       ],
@@ -1569,9 +1631,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k4",
-      "estimate": "Est_k4_within_main",
-      "estimand_id": "E_k4_within",
+      "outcome": "O4",
+      "estimate": "est_E8_T5",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1587,7 +1649,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 489.01,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -1602,14 +1664,19 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-      "stats_page": 5,
+      "result_notes": "reference arm; mean from Table 4, row k4 Between groups, column Mean (EG); the mean is the outcome measured before the treatment",
+      "stats_quote": "0.964",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_k4_within_main",
+      "estimate_id": "est_E8_T5",
       "role": "reference",
-      "_quote_parts": []
+      "_quote_parts": [
+       [
+        "0.964",
+        12
+       ]
+      ]
      },
      {
       "measure": "Average duration of processing one insurance request",
@@ -1631,9 +1698,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_k4",
-      "estimate": "Est_k4_within_main",
-      "estimand_id": "E_k4_within",
+      "outcome": "O4",
+      "estimate": "est_E8_T5",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1649,7 +1716,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 234.12,
       "sd": null,
       "effect_reported": "0.964",
       "effect_value": 0.964,
@@ -1657,25 +1724,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.964",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (within group pre/post) — Main table for within-group comparisons",
-      "stats_quote": "Within the group |  |  | −7.119 | 54 | 0.000 | 0.964",
+      "_placement_quote": "k4",
+      "_placement_page": 12,
+      "result_notes": "main: Difference in means (Cohen's d), within-group — Main table of results for within-group comparison.",
+      "stats_quote": "0.964",
       "stats_page": 12,
-      "effect_quote": "Within the group |  |  | −7.119 | 54 | 0.000 | 0.964",
+      "effect_quote": "0.964",
       "effect_page": 12,
-      "estimate_id": "Est_k4_within_main",
+      "estimate_id": "est_E8_T5",
       "role": "main",
       "_quote_parts": [
        [
-        "Within the group |  |  | −7.119 | 54 | 0.000 | 0.964",
+        "0.964",
         12
        ]
       ],
@@ -1705,9 +1774,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O_k4",
-      "estimate": "Est_k4_within_text",
-      "estimand_id": "E_k4_within",
+      "outcome": "O4",
+      "estimate": "est_E8_text",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1736,16 +1805,18 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.003,
-      "p_reported": "0.003",
+      "p_reported": null,
       "is_main": false,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "supporting: Difference in means (raw text)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Difference in means, reported in minutes while means are in seconds.",
       "stats_quote": "The most significant impact should be noted in terms of reducing the processing time of applications, with an average reduction of 4.25 min (EG: before (489.01); after (234.12) p =0.003).",
       "stats_page": 15,
       "effect_quote": "The most significant impact should be noted in terms of reducing the processing time of applications, with an average reduction of 4.25 min (EG: before (489.01); after (234.12) p =0.003).",
       "effect_page": 15,
-      "estimate_id": "Est_k4_within_text",
+      "estimate_id": "est_E8_text",
       "role": "supporting",
       "_quote_parts": [
        [
@@ -1754,18 +1825,18 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
        "alt": {}
       }
      },
      {
-      "measure": "Task Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Task Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -1779,9 +1850,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Task Performance (IWPQ) Between groups",
-      "outcome": "O_tp",
-      "estimate": "Est_tp_between_main",
-      "estimand_id": "E_tp_between",
+      "outcome": "O5",
+      "estimate": "est_E9_T5",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1813,26 +1884,26 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+      "stats_quote": "0.777",
       "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_tp_between_main",
+      "estimate_id": "est_E9_T5",
       "role": "reference",
       "_quote_parts": [
        [
-        "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+        "0.777",
         12
        ]
       ]
      },
      {
-      "measure": "Task Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Task Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -1846,9 +1917,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Task Performance (IWPQ) Between groups",
-      "outcome": "O_tp",
-      "estimate": "Est_tp_between_main",
-      "estimand_id": "E_tp_between",
+      "outcome": "O5",
+      "estimate": "est_E9_T5",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1872,25 +1943,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.004,
-      "p_reported": "0.004",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.777",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (between groups) — Main table comparing experimental and control groups post-program",
-      "stats_quote": "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means (Cohen's d) — Main table of results without controls.",
+      "stats_quote": "0.777",
       "stats_page": 12,
-      "effect_quote": "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+      "effect_quote": "0.777",
       "effect_page": 12,
-      "estimate_id": "Est_tp_between_main",
+      "estimate_id": "est_E9_T5",
       "role": "main",
       "_quote_parts": [
        [
-        "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+        "0.777",
         12
        ]
       ],
@@ -1901,12 +1974,12 @@
       }
      },
      {
-      "measure": "Task Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Task Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -1919,10 +1992,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, col B, row Program",
-      "outcome": "O_tp",
-      "estimate": "Est_tp_between_rob",
-      "estimand_id": "E_tp_between",
+      "source": "Table 6, panel CONSTANT (Task Performance (IWPQ)), col B, row Program",
+      "outcome": "O5",
+      "estimate": "est_E9_T6",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1946,25 +2019,27 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "points",
       "se": 0.122,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": false,
       "_cell_as_printed": "0.409",
       "_se_cell_as_printed": "0.122",
-      "result_notes": "robustness: Multiple regression with external factor controls",
-      "stats_quote": "Program | 0.409 | 0.122 | 0.458 | 4.638 | 0.000",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Multiple regression controlling for Job Environment Dissatisfaction, Chronic Stress, and Labor Demotivation.",
+      "stats_quote": "0.409",
       "stats_page": 13,
-      "effect_quote": "Program | 0.409 | 0.122 | 0.458 | 4.638 | 0.000",
+      "effect_quote": "0.409",
       "effect_page": 13,
-      "estimate_id": "Est_tp_between_rob",
+      "estimate_id": "est_E9_T6",
       "role": "robustness",
       "_quote_parts": [
        [
-        "Program | 0.409 | 0.122 | 0.458 | 4.638 | 0.000",
+        "0.409",
         13
        ]
       ],
@@ -1975,12 +2050,12 @@
       }
      },
      {
-      "measure": "Task Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Task Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -1994,9 +2069,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_tp",
-      "estimate": "Est_tp_within_main",
-      "estimand_id": "E_tp_within",
+      "outcome": "O5",
+      "estimate": "est_E10",
+      "estimand_id": "E10",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2012,7 +2087,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 2.508,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -2027,22 +2102,31 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-      "stats_page": 5,
+      "result_notes": "reference arm; mean from Table 4, row Task Performance (IWPQ) Between groups, column Mean (EG); the mean is the outcome measured before the treatment",
+      "stats_quote": "0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_tp_within_main",
+      "estimate_id": "est_E10",
       "role": "reference",
-      "_quote_parts": []
+      "_quote_parts": [
+       [
+        "0.741",
+        12
+       ],
+       [
+        "The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
+        12
+       ]
+      ]
      },
      {
-      "measure": "Task Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Task Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2056,9 +2140,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_tp",
-      "estimate": "Est_tp_within_main",
-      "estimand_id": "E_tp_within",
+      "outcome": "O5",
+      "estimate": "est_E10",
+      "estimand_id": "E10",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2074,7 +2158,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 3.6008,
       "sd": null,
       "effect_reported": "0.741",
       "effect_value": 0.741,
@@ -2082,29 +2166,31 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.002,
-      "p_reported": "0.002",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.741",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (within group pre/post) — Main table for within-group comparisons",
-      "stats_quote": "Within the group |  |  | 5.234 | 54 | 0.002 | 0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group), which indicates significant progress in areas such as task prioritization, efficiency, and communication with clients.",
+      "_placement_quote": "Task Performance (IWPQ)",
+      "_placement_page": 12,
+      "result_notes": "main: Difference in means (Cohen's d), within-group — Main table of results for within-group comparison.",
+      "stats_quote": "0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
       "stats_page": 12,
-      "effect_quote": "Within the group |  |  | 5.234 | 54 | 0.002 | 0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group), which indicates significant progress in areas such as task prioritization, efficiency, and communication with clients.",
+      "effect_quote": "0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
       "effect_page": 12,
-      "estimate_id": "Est_tp_within_main",
+      "estimate_id": "est_E10",
       "role": "main",
       "_quote_parts": [
        [
-        "Within the group |  |  | 5.234 | 54 | 0.002 | 0.741",
+        "0.741",
         12
        ],
        [
-        "The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group), which indicates significant progress in areas such as task prioritization, efficiency, and communication with clients.",
+        "The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
         12
        ]
       ],
@@ -2115,12 +2201,12 @@
       }
      },
      {
-      "measure": "Contextual Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Contextual Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2134,9 +2220,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups",
-      "outcome": "O_cp",
-      "estimate": "Est_cp_between_main",
-      "estimand_id": "E_cp_between",
+      "outcome": "O6",
+      "estimate": "est_E11_T5",
+      "estimand_id": "E11",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2168,26 +2254,26 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+      "stats_quote": "0.689",
       "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_cp_between_main",
+      "estimate_id": "est_E11_T5",
       "role": "reference",
       "_quote_parts": [
        [
-        "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+        "0.689",
         12
        ]
       ]
      },
      {
-      "measure": "Contextual Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Contextual Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2201,9 +2287,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Contextual Performance (IWPQ) Between groups",
-      "outcome": "O_cp",
-      "estimate": "Est_cp_between_main",
-      "estimand_id": "E_cp_between",
+      "outcome": "O6",
+      "estimate": "est_E11_T5",
+      "estimand_id": "E11",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2227,25 +2313,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.003,
-      "p_reported": "0.003",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.689",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (between groups) — Main table comparing experimental and control groups post-program",
-      "stats_quote": "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means (Cohen's d) — Main table of results without controls.",
+      "stats_quote": "0.689",
       "stats_page": 12,
-      "effect_quote": "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+      "effect_quote": "0.689",
       "effect_page": 12,
-      "estimate_id": "Est_cp_between_main",
+      "estimate_id": "est_E11_T5",
       "role": "main",
       "_quote_parts": [
        [
-        "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+        "0.689",
         12
        ]
       ],
@@ -2256,12 +2344,12 @@
       }
      },
      {
-      "measure": "Contextual Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Contextual Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2274,10 +2362,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, col B, row Program",
-      "outcome": "O_cp",
-      "estimate": "Est_cp_between_rob",
-      "estimand_id": "E_cp_between",
+      "source": "Table 6, panel CONSTANT (Contextual Performance (IWPQ)), col B, row Program",
+      "outcome": "O6",
+      "estimate": "est_E11_T6",
+      "estimand_id": "E11",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2301,25 +2389,27 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "points",
       "se": 0.167,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": false,
       "_cell_as_printed": "0.551",
       "_se_cell_as_printed": "0.167",
-      "result_notes": "robustness: Multiple regression with external factor controls",
-      "stats_quote": "Program | 0.551 | 0.167 | 0.58 | 4.926 | 0.000",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Multiple regression controlling for Job Environment Dissatisfaction, Chronic Stress, and Labor Demotivation.",
+      "stats_quote": "0.551",
       "stats_page": 13,
-      "effect_quote": "Program | 0.551 | 0.167 | 0.58 | 4.926 | 0.000",
+      "effect_quote": "0.551",
       "effect_page": 13,
-      "estimate_id": "Est_cp_between_rob",
+      "estimate_id": "est_E11_T6",
       "role": "robustness",
       "_quote_parts": [
        [
-        "Program | 0.551 | 0.167 | 0.58 | 4.926 | 0.000",
+        "0.551",
         13
        ]
       ],
@@ -2330,12 +2420,12 @@
       }
      },
      {
-      "measure": "Contextual Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Contextual Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2349,9 +2439,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_cp",
-      "estimate": "Est_cp_within_main",
-      "estimand_id": "E_cp_within",
+      "outcome": "O6",
+      "estimate": "est_E12",
+      "estimand_id": "E12",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2367,7 +2457,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 1.8825,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -2382,22 +2472,31 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-      "stats_page": 5,
+      "result_notes": "reference arm; mean from Table 4, row Contextual Performance (IWPQ) Between groups, column Mean (EG); the mean is the outcome measured before the treatment",
+      "stats_quote": "0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_cp_within_main",
+      "estimate_id": "est_E12",
       "role": "reference",
-      "_quote_parts": []
+      "_quote_parts": [
+       [
+        "0.718",
+        12
+       ],
+       [
+        "The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
+        12
+       ]
+      ]
      },
      {
-      "measure": "Contextual Performance (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Contextual Performance",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2411,9 +2510,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_cp",
-      "estimate": "Est_cp_within_main",
-      "estimand_id": "E_cp_within",
+      "outcome": "O6",
+      "estimate": "est_E12",
+      "estimand_id": "E12",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2429,7 +2528,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 3.44175,
       "sd": null,
       "effect_reported": "0.718",
       "effect_value": 0.718,
@@ -2437,29 +2536,31 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.003,
-      "p_reported": "0.003",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.718",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (within group pre/post) — Main table for within-group comparisons",
-      "stats_quote": "Within the group |  |  | 5.619 | 54 | 0.003 | 0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group), demonstrating a high degree of initiative, creativity, activity, and engagement in work with clients and documents, even considering the auxiliary tool of the chatbot.",
+      "_placement_quote": "Contextual Performance (IWPQ)",
+      "_placement_page": 12,
+      "result_notes": "main: Difference in means (Cohen's d), within-group — Main table of results for within-group comparison.",
+      "stats_quote": "0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
       "stats_page": 12,
-      "effect_quote": "Within the group |  |  | 5.619 | 54 | 0.003 | 0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group), demonstrating a high degree of initiative, creativity, activity, and engagement in work with clients and documents, even considering the auxiliary tool of the chatbot.",
+      "effect_quote": "0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
       "effect_page": 12,
-      "estimate_id": "Est_cp_within_main",
+      "estimate_id": "est_E12",
       "role": "main",
       "_quote_parts": [
        [
-        "Within the group |  |  | 5.619 | 54 | 0.003 | 0.718",
+        "0.718",
         12
        ],
        [
-        "The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group), demonstrating a high degree of initiative, creativity, activity, and engagement in work with clients and documents, even considering the auxiliary tool of the chatbot.",
+        "The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
         12
        ]
       ],
@@ -2470,12 +2571,12 @@
       }
      },
      {
-      "measure": "Counterproductive Work Behavior (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Counterproductive Work Behavior",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2489,9 +2590,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups",
-      "outcome": "O_cwb",
-      "estimate": "Est_cwb_between_main",
-      "estimand_id": "E_cwb_between",
+      "outcome": "O7",
+      "estimate": "est_E13_T5",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2523,26 +2624,26 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+      "stats_quote": "0.808",
       "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_cwb_between_main",
+      "estimate_id": "est_E13_T5",
       "role": "reference",
       "_quote_parts": [
        [
-        "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+        "0.808",
         12
        ]
       ]
      },
      {
-      "measure": "Counterproductive Work Behavior (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Counterproductive Work Behavior",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2556,9 +2657,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Counterproductive Work Behavior (IWPQ) Between groups",
-      "outcome": "O_cwb",
-      "estimate": "Est_cwb_between_main",
-      "estimand_id": "E_cwb_between",
+      "outcome": "O7",
+      "estimate": "est_E13_T5",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2582,25 +2683,27 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.003,
-      "p_reported": "0.003",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.808",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (between groups) — Main table comparing experimental and control groups post-program",
-      "stats_quote": "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means (Cohen's d) — Main table of results without controls.",
+      "stats_quote": "0.808",
       "stats_page": 12,
-      "effect_quote": "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+      "effect_quote": "0.808",
       "effect_page": 12,
-      "estimate_id": "Est_cwb_between_main",
+      "estimate_id": "est_E13_T5",
       "role": "main",
       "_quote_parts": [
        [
-        "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+        "0.808",
         12
        ]
       ],
@@ -2611,12 +2714,12 @@
       }
      },
      {
-      "measure": "Counterproductive Work Behavior (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Counterproductive Work Behavior",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2629,10 +2732,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, col B, row Program",
-      "outcome": "O_cwb",
-      "estimate": "Est_cwb_between_rob",
-      "estimand_id": "E_cwb_between",
+      "source": "Table 6, panel CONSTANT (Counterproductive Work Behavior (IWPQ)), col B, row Program",
+      "outcome": "O7",
+      "estimate": "est_E13_T6",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2656,25 +2759,27 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "points",
       "se": 0.092,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": false,
-      "_cell_as_printed": "−0.597",
+      "_cell_as_printed": "-0.597",
       "_se_cell_as_printed": "0.092",
-      "result_notes": "robustness: Multiple regression with external factor controls",
-      "stats_quote": "Program | −0.597 | 0.092 | −0.586 | −5.522 | 0.000",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Multiple regression controlling for Job Environment Dissatisfaction, Chronic Stress, and Labor Demotivation.",
+      "stats_quote": "-0.597",
       "stats_page": 13,
-      "effect_quote": "Program | −0.597 | 0.092 | −0.586 | −5.522 | 0.000",
+      "effect_quote": "-0.597",
       "effect_page": 13,
-      "estimate_id": "Est_cwb_between_rob",
+      "estimate_id": "est_E13_T6",
       "role": "robustness",
       "_quote_parts": [
        [
-        "Program | −0.597 | 0.092 | −0.586 | −5.522 | 0.000",
+        "-0.597",
         13
        ]
       ],
@@ -2685,12 +2790,12 @@
       }
      },
      {
-      "measure": "Counterproductive Work Behavior (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Counterproductive Work Behavior",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2704,9 +2809,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_cwb",
-      "estimate": "Est_cwb_within_main",
-      "estimand_id": "E_cwb_within",
+      "outcome": "O7",
+      "estimate": "est_E14",
+      "estimand_id": "E14",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2722,7 +2827,7 @@
       "estimand_type": null,
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 2.908,
       "sd": null,
       "effect_reported": null,
       "effect_value": null,
@@ -2737,22 +2842,31 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-      "stats_page": 5,
+      "result_notes": "reference arm; mean from Table 4, row Counterproductive Work Behavior (IWPQ) Between groups, column Mean (EG); the mean is the outcome measured before the treatment",
+      "stats_quote": "0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
+      "stats_page": 12,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "Est_cwb_within_main",
+      "estimate_id": "est_E14",
       "role": "reference",
-      "_quote_parts": []
+      "_quote_parts": [
+       [
+        "0.796",
+        12
+       ],
+       [
+        "A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
+        12
+       ]
+      ]
      },
      {
-      "measure": "Counterproductive Work Behavior (IWPQ)",
-      "measure_unit": "score",
+      "measure": "Counterproductive Work Behavior",
+      "measure_unit": "0-4 scale",
       "outcome_class": "subjective",
       "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
+       "value": "other",
+       "proposed": "self-assessed performance"
       },
       "measure_kind": {
        "value": null,
@@ -2766,9 +2880,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "Table 5, col d Cohen, row Within the group",
-      "outcome": "O_cwb",
-      "estimate": "Est_cwb_within_main",
-      "estimand_id": "E_cwb_within",
+      "outcome": "O7",
+      "estimate": "est_E14",
+      "estimand_id": "E14",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2784,7 +2898,7 @@
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
+      "mean": 0.75,
       "sd": null,
       "effect_reported": "0.796",
       "effect_value": 0.796,
@@ -2792,29 +2906,31 @@
        "value": "standardized_difference",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "SDs",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.002,
-      "p_reported": "0.002",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.796",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Difference in means (within group pre/post) — Main table for within-group comparisons",
-      "stats_quote": "Within the group |  |  | −6.117 | 54 | 0.002 | 0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group) suggests the effective implementation of the chatbot in addressing complaints, dissatisfaction, and other negative effects in managers' work.",
+      "_placement_quote": "Counterproductive Work Behavior (IWPQ)",
+      "_placement_page": 12,
+      "result_notes": "main: Difference in means (Cohen's d), within-group — Main table of results for within-group comparison.",
+      "stats_quote": "0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
       "stats_page": 12,
-      "effect_quote": "Within the group |  |  | −6.117 | 54 | 0.002 | 0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group) suggests the effective implementation of the chatbot in addressing complaints, dissatisfaction, and other negative effects in managers' work.",
+      "effect_quote": "0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
       "effect_page": 12,
-      "estimate_id": "Est_cwb_within_main",
+      "estimate_id": "est_E14",
       "role": "main",
       "_quote_parts": [
        [
-        "Within the group |  |  | −6.117 | 54 | 0.002 | 0.796",
+        "0.796",
         12
        ],
        [
-        "A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group) suggests the effective implementation of the chatbot in addressing complaints, dissatisfaction, and other negative effects in managers' work.",
+        "A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
         12
        ]
       ],
@@ -2829,9 +2945,9 @@
      "found": 2,
      "of": 3,
      "alt": {
-      "task_embodiment": [
+      "task_label": [
        [
-        "co_present",
+        "None",
         1
        ]
       ]
@@ -2851,24 +2967,14 @@
       "task_label": []
      },
      "settled_by": "two runs",
-     "confidence": 0.82
+     "confidence": 0.78
     }
    }
   ],
   "_runs": {
    "found": 2,
    "of": 2,
-   "alt": {
-    "data_source": [
-     [
-      [
-       "private_admin_data",
-       "worker_household_survey"
-      ],
-      1
-     ]
-    ]
-   }
+   "alt": {}
   }
  },
  "quotes": [
@@ -2898,20 +3004,26 @@
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+   "quote": "four criteria from internal KPI evaluation practices ... as well as individual work performance testing.",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
-   "path": "study.sample_size",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
-   "page": 5,
+   "path": "study.preregistered",
+   "quote": "The research was approved by the local ethics committee of HR Mark",
+   "page": 18,
    "check": "page"
   },
   {
@@ -2934,9 +3046,9 @@
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services",
+   "quote": "A total number of processed requests within a given time unit... A total number of successfully concluded insurance contracts",
    "page": 7,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].soc_major_group",
@@ -2946,7 +3058,7 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "A total number of successfully concluded insurance contracts within a given time unit (k2)",
+   "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base, conducting consultations on available insurance services",
    "page": 7,
    "check": "page"
   },
@@ -2958,7 +3070,7 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
@@ -2970,49 +3082,49 @@
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "The average duration of processing one insurance request within a given time unit (k4) – the time, in seconds, that an average manager takes to process a single request",
-   "page": 8,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].resources_context",
-   "quote": "received calls/online or offline meetings with clients from the cold and/or hot client base",
+   "quote": "The manager enters a query into the chatbot in real-time, using key details from the conversation",
    "page": 7,
    "check": "page"
   },
   {
+   "path": "tasks[0].resources_context",
+   "quote": "database containing information about the operations of the surveyed enterprises.",
+   "page": 6,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[0].control_type",
-   "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+   "quote": "The control group continued to work as usual.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+   "quote": "three multinational networked insurance companies operating in Europe.",
    "page": 5,
    "check": "page"
   },
@@ -3024,43 +3136,49 @@
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "The respondents were randomly divided into an experimental group (124 individuals) and a control group (123 individuals).",
+   "quote": "The control group continued to work as usual.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "The control group continued to work as usual.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
-   "page": 5,
+   "quote": "The data from the past three working months were taken into account.",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+   "quote": "three multinational networked insurance companies operating in Europe.",
    "page": 5,
    "check": "page"
   },
@@ -3072,67 +3190,49 @@
   },
   {
    "path": "tasks[0].arms[1].arm_description",
+   "quote": "The data from the past three working months were taken into account.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "The data from the past three working months were taken into account.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
    "quote": "At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
    "page": 5,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[1].ai_model",
-   "quote": "The chatbot was named \"Insured Bot.\"",
-   "page": 6,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_role",
-   "quote": "managers had free access to the chatbot and could use it as needed.",
-   "page": 6,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].is_agentic",
-   "quote": "The manager enters a query into the chatbot in real-time, using key details from the conversation",
-   "page": 7,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_measure",
-   "quote": "the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].control_type",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "The basis for interaction with the sample was derived from the general population within the 'Insurance Sales Manager' role at three limited liability companies.",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies",
+   "quote": "insurance service managers from three multinational networked insurance companies",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "The study included a sample of 247 insurance service managers from three multinational networked insurance companies operating in Europe.",
+   "quote": "three multinational networked insurance companies operating in Europe.",
    "page": 5,
    "check": "page"
   },
@@ -3144,153 +3244,183 @@
   },
   {
    "path": "tasks[0].arms[2].arm_description",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
+   "quote": "At the third stage, the intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "The chatbot was named \"Insured Bot.\"",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "The manager enters a query into the chatbot in real-time, using key details from the conversation",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_use_required",
+   "quote": "The last two months were conducted autonomously—using the chatbot was optional.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "The manager enters a query into the chatbot in real-time... The system searches for the required offer",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "intervention of the AI-based chatbot was implemented in the work of the experimental group of managers.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",
-   "quote": "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
-   "page": 15,
+   "quote": "0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
+   "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[1].stats",
-   "quote": "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
-   "page": 15,
+   "quote": "0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
+   "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "k1 Between groups | 481.03 | 292.28 | 6.622 | 110 | 0.001 | 0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
+   "quote": "0.818 | This allowed for an increase in the total number of applications processed per employee to an average of 481.03 over three measured months, while the CG dynamics showed only a slight organic increase (292.28) ( p =0.001).",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
+   "quote": "0.829 | an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+   "page": 12,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[3].stats",
-   "quote": "Within the group |  |  | 9.638 | 54 | 0.001 | 0.829 | As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+   "quote": "0.829 | an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[3].effect",
-   "quote": "Within the group |  |  | 9.638 | 54 | 0.001 | 0.829 | As a result of the reduction in the average application processing time (to 234.12 s), an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
+   "quote": "0.829 | an optimization of the processing quantity was achieved, with an increase to 481.03 ( p =0.001, within-group).",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+   "quote": "0.892",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[5].stats",
-   "quote": "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+   "quote": "0.892",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[5].effect",
-   "quote": "k2 Between groups | 197.93 | 69.381 | 6.156 | 110 | 0.001 | 0.892",
+   "quote": "0.892",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
+   "quote": "0.879",
+   "page": 12,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[7].stats",
-   "quote": "Within the group |  |  | 10.527 | 54 | 0.000 | 0.879",
+   "quote": "0.879",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[7].effect",
-   "quote": "Within the group |  |  | 10.527 | 54 | 0.000 | 0.879",
+   "quote": "0.879",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+   "quote": "0.933",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[9].stats",
-   "quote": "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+   "quote": "0.933",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[9].effect",
-   "quote": "k3 Between groups | 71.05 | 29.83 | 7.18 | 110 | 0.000 | 0.933",
+   "quote": "0.933",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
+   "quote": "0.958",
+   "page": 12,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[11].stats",
-   "quote": "Within the group |  |  | 11.772 | 54 | 0.000 | 0.958",
+   "quote": "0.958",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[11].effect",
-   "quote": "Within the group |  |  | 11.772 | 54 | 0.000 | 0.958",
+   "quote": "0.958",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+   "quote": "0.899",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[13].stats",
-   "quote": "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+   "quote": "0.899",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[13].effect",
-   "quote": "k4 Between groups | 234.12 | 500.45 | −5.517 | 110 | 0.000 | 0.899",
+   "quote": "0.899",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[14].stats",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
+   "quote": "0.964",
+   "page": 12,
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[15].stats",
-   "quote": "Within the group |  |  | −7.119 | 54 | 0.000 | 0.964",
+   "quote": "0.964",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[15].effect",
-   "quote": "Within the group |  |  | −7.119 | 54 | 0.000 | 0.964",
+   "quote": "0.964",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[16].stats",
@@ -3306,150 +3436,372 @@
   },
   {
    "path": "tasks[0].results[17].stats",
-   "quote": "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+   "quote": "0.777",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[18].stats",
-   "quote": "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+   "quote": "0.777",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[18].effect",
-   "quote": "Task Performance (IWPQ) Between groups | 3.6008 | 2.482 | 4.989 | 110 | 0.004 | 0.777",
+   "quote": "0.777",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[19].stats",
-   "quote": "Program | 0.409 | 0.122 | 0.458 | 4.638 | 0.000",
+   "quote": "0.409",
    "page": 13,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[19].effect",
-   "quote": "Program | 0.409 | 0.122 | 0.458 | 4.638 | 0.000",
+   "quote": "0.409",
    "page": 13,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[20].stats",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
+   "quote": "0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
+   "page": 12,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[21].stats",
-   "quote": "Within the group |  |  | 5.234 | 54 | 0.002 | 0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group), which indicates significant progress in areas such as task prioritization, efficiency, and communication with clients.",
+   "quote": "0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[21].effect",
-   "quote": "Within the group |  |  | 5.234 | 54 | 0.002 | 0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group), which indicates significant progress in areas such as task prioritization, efficiency, and communication with clients.",
+   "quote": "0.741 | The subscale \"Task Performance\" showed an improvement, reaching 3.6008 (out of 4 possible) ( p = 0.002, within-group)",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[22].stats",
-   "quote": "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+   "quote": "0.689",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[23].stats",
-   "quote": "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+   "quote": "0.689",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[23].effect",
-   "quote": "Contextual Performance (IWPQ) Between groups | 3.44175 | 2.500875 | 6.468 | 110 | 0.003 | 0.689",
+   "quote": "0.689",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[24].stats",
-   "quote": "Program | 0.551 | 0.167 | 0.58 | 4.926 | 0.000",
+   "quote": "0.551",
    "page": 13,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[24].effect",
-   "quote": "Program | 0.551 | 0.167 | 0.58 | 4.926 | 0.000",
+   "quote": "0.551",
    "page": 13,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[25].stats",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
+   "quote": "0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
+   "page": 12,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[26].stats",
-   "quote": "Within the group |  |  | 5.619 | 54 | 0.003 | 0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group), demonstrating a high degree of initiative, creativity, activity, and engagement in work with clients and documents, even considering the auxiliary tool of the chatbot.",
+   "quote": "0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[26].effect",
-   "quote": "Within the group |  |  | 5.619 | 54 | 0.003 | 0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group), demonstrating a high degree of initiative, creativity, activity, and engagement in work with clients and documents, even considering the auxiliary tool of the chatbot.",
+   "quote": "0.718 | The subscale \"Contextual Performance\" also reached high values (3.44175, p = 0.003, within-group)",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[27].stats",
-   "quote": "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+   "quote": "0.808",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[28].stats",
-   "quote": "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+   "quote": "0.808",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[28].effect",
-   "quote": "Counterproductive Work Behavior (IWPQ) Between groups | 0.75 | 3.478 | −7.255 | 110 | 0.003 | 0.808",
+   "quote": "0.808",
    "page": 12,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[29].stats",
-   "quote": "Program | −0.597 | 0.092 | −0.586 | −5.522 | 0.000",
+   "quote": "-0.597",
    "page": 13,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[29].effect",
-   "quote": "Program | −0.597 | 0.092 | −0.586 | −5.522 | 0.000",
+   "quote": "-0.597",
    "page": 13,
-   "check": "page"
+   "check": "table_cells"
   },
   {
    "path": "tasks[0].results[30].stats",
-   "quote": "The analysis involved computing means through a t-test before and after the intervention (for both groups and internally within the experimental group)",
-   "page": 5,
-   "check": "page"
+   "quote": "0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
+   "page": 12,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[31].stats",
-   "quote": "Within the group |  |  | −6.117 | 54 | 0.002 | 0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group) suggests the effective implementation of the chatbot in addressing complaints, dissatisfaction, and other negative effects in managers' work.",
+   "quote": "0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
    "page": 12,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[31].effect",
-   "quote": "Within the group |  |  | −6.117 | 54 | 0.002 | 0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group) suggests the effective implementation of the chatbot in addressing complaints, dissatisfaction, and other negative effects in managers' work.",
+   "quote": "0.796 | A key indicator of reduced counterproductive behavior in the experimental group (0.75, p =0.002, within-group)",
    "page": 12,
    "check": "fragments"
   }
  ],
  "issues": [
+  {
+   "path": "tasks[0].results[2].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 234.77 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[4].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 69.381 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[5].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 197.93 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.001 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 81.3 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[7].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 197.93 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 29.83 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[9].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 71.05 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 12.37 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[11].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 71.05 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[12].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 500.45 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[13].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 234.12 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 489.01 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[15].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 234.12 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[15].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2.482 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[18].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 3.6008 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[18].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.004 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.122 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[20].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2.508 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[22].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2.500875 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[23].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 3.44175 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.003 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[24].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.167 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[24].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1.8825 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[27].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 3.478 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[28].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.75 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[28].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.003 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.092 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].effect:p_value",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "p_value = 0.0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[30].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2.908 does not appear in its quote"
+  },
   {
    "path": "tasks[0].arms",
    "code": "n_arm_exceeds_sample",
@@ -3457,82 +3809,214 @@
    "message": "sum of n_arm 371 exceeds sample_size 247"
   },
   {
+   "path": "tasks[0].results[16]",
+   "code": "sign_disagrees",
    "severity": "fail",
-   "path": "estimates[Est_k2_within_main]",
+   "message": "effect_value 4.25 has the opposite sign of mean difference -254.89"
+  },
+  {
+   "path": "tasks[0].results[16].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 4.25 but the means 234.12 vs 489.01 differ by -254.89"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 234.77 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 481.03 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_E4]",
    "code": "source_cell_mismatch",
    "message": "effect 0.879 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)"
   },
   {
+   "severity": "warn",
+   "path": "estimates[est_E4]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.0 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E4]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 81.3 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E4]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 197.93 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
    "severity": "fail",
-   "path": "estimates[Est_k3_within_main]",
+   "path": "estimates[est_E6]",
    "code": "source_cell_mismatch",
    "message": "effect 0.958 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)"
   },
   {
+   "severity": "warn",
+   "path": "estimates[est_E6]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.0 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E6]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 12.37 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E6]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 71.05 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
    "severity": "fail",
-   "path": "estimates[Est_k4_within_main]",
+   "path": "estimates[est_E8_T5]",
    "code": "source_cell_mismatch",
    "message": "effect 0.964 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)"
   },
   {
+   "severity": "warn",
+   "path": "estimates[est_E8_T5]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.0 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E8_T5]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 489.01 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E8_T5]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 234.12 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E9_T6]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.482 is not in the cited row “Program” nor its SE row"
+  },
+  {
    "severity": "fail",
-   "path": "estimates[Est_tp_within_main]",
+   "path": "estimates[est_E10]",
    "code": "source_cell_mismatch",
    "message": "effect 0.741 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_tp_within_main]",
+   "path": "estimates[est_E10]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.002 is not in the cited row “Within the group” nor its SE row"
   },
   {
+   "severity": "warn",
+   "path": "estimates[est_E10]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.508 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E10]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 3.6008 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
    "severity": "fail",
-   "path": "estimates[Est_cp_between_rob]",
+   "path": "estimates[est_E11_T6]",
    "code": "source_cell_mismatch",
    "message": "effect 0.551 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_cp_between_rob]",
+   "path": "estimates[est_E11_T6]",
    "code": "number_not_in_source_row",
    "message": "se = 0.167 is not in the cited row “Program” nor its SE row"
   },
   {
+   "severity": "warn",
+   "path": "estimates[est_E11_T6]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.500875 is not in the cited row “Program” nor its SE row"
+  },
+  {
    "severity": "fail",
-   "path": "estimates[Est_cp_within_main]",
+   "path": "estimates[est_E12]",
    "code": "source_cell_mismatch",
    "message": "effect 0.718 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_cp_within_main]",
+   "path": "estimates[est_E12]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.003 is not in the cited row “Within the group” nor its SE row"
   },
   {
+   "severity": "warn",
+   "path": "estimates[est_E12]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1.8825 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E12]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 3.44175 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
    "severity": "fail",
-   "path": "estimates[Est_cwb_between_rob]",
+   "path": "estimates[est_E13_T6]",
    "code": "source_cell_mismatch",
    "message": "effect -0.597 is not printed in the cited cell “0.409” (Table 6, row “Program”, column “B”)"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_cwb_between_rob]",
+   "path": "estimates[est_E13_T6]",
    "code": "number_not_in_source_row",
    "message": "se = 0.092 is not in the cited row “Program” nor its SE row"
   },
   {
+   "severity": "warn",
+   "path": "estimates[est_E13_T6]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 3.478 is not in the cited row “Program” nor its SE row"
+  },
+  {
    "severity": "fail",
-   "path": "estimates[Est_cwb_within_main]",
+   "path": "estimates[est_E14]",
    "code": "source_cell_mismatch",
    "message": "effect 0.796 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_cwb_within_main]",
+   "path": "estimates[est_E14]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.002 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E14]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 2.908 is not in the cited row “Within the group” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E14]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 0.75 is not in the cited row “Within the group” nor its SE row"
   },
   {
    "severity": "warn",
@@ -3656,33 +4140,147 @@
   },
   {
    "severity": "fail",
-   "path": "estimates[Est_k1_within_main]",
+   "path": "estimates[est_E2]",
    "code": "duplicate_source_cell",
-   "message": "7 estimates cite the same cell (Table 5, row 1, column 6): Est_k1_within_main, Est_k2_within_main, Est_k3_within_main, Est_k4_within_main, Est_tp_within_main, Est_cp_within_main, Est_cwb_within_main"
+   "message": "7 estimates cite the same cell (Table 5, row 1, column 6): est_E2, est_E4, est_E6, est_E8_T5, est_E10, est_E12, est_E14"
   },
   {
    "severity": "fail",
-   "path": "estimates[Est_tp_between_rob]",
+   "path": "estimates[est_E9_T6]",
    "code": "duplicate_source_cell",
-   "message": "3 estimates cite the same cell (Table 6, row 1, column 1): Est_tp_between_rob, Est_cp_between_rob, Est_cwb_between_rob"
+   "message": "3 estimates cite the same cell (Table 6, row 1, column 1): est_E9_T6, est_E11_T6, est_E13_T6"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_tp_between_rob]",
+   "path": "estimates[est_E9_T6]",
    "code": "t_se_inconsistent",
    "message": "statistic '4.638' but effect/se = 3.35"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_cp_between_rob]",
+   "path": "estimates[est_E11_T6]",
    "code": "t_se_inconsistent",
    "message": "statistic '4.926' but effect/se = 3.30"
   },
   {
    "severity": "warn",
-   "path": "estimates[Est_cwb_between_rob]",
+   "path": "estimates[est_E13_T6]",
    "code": "t_se_inconsistent",
    "message": "statistic '-5.522' but effect/se = 6.49"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E1]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E2]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E3]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E4]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E5]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E6]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E7]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E8_T5]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E8_text]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E8_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E9_T5]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E9_T6]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E10]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E11_T5]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E11_T6]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E12]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E13_T5]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E13_T6]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_E14]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a baseline mean"
   },
   {
    "path": "estimates[3]",
@@ -3724,7 +4322,7 @@
    "path": "estimates[16]",
    "code": "cell_text_mismatch",
    "severity": "warn",
-   "message": "cell_as_printed '−0.597' differs from the transcribed cell '0.409'"
+   "message": "cell_as_printed '-0.597' differs from the transcribed cell '0.409'"
   },
   {
    "path": "estimates[17]",
@@ -3733,22 +4331,10 @@
    "message": "cell_as_printed '0.796' differs from the transcribed cell '0.829'"
   },
   {
-   "severity": "warn",
-   "path": "tasks[0].results[16]",
-   "code": "not_in_all_runs",
-   "message": "estimate Est_k4_within_text has no counterpart in run r2"
-  },
-  {
    "severity": "info",
    "path": "study.data_source",
    "code": "runs_settled",
-   "message": "('experimental_data',) by 2 of 3 readings; also ('private_admin_data', 'worker_household_survey') (1)"
-  },
-  {
-   "severity": "info",
-   "path": "tasks[0].task_embodiment",
-   "code": "runs_settled",
-   "message": "'remote' by 2 of 3 readings; also co_present (1)"
+   "message": "('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('experimental_data',) (1)"
   }
  ],
  "stability": {
@@ -3764,17 +4350,17 @@
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
   "estimates_primary": 18,
-  "estimates_stable": 17,
+  "estimates_stable": 18,
   "estimates_differ": 0,
-  "estimates_missing": 1,
+  "estimates_missing": 0,
   "estimates_extra_in_run": 0,
   "estimates_other_estimand": 0,
-  "share_unstable_estimates": 0.05555555555555555,
+  "share_unstable_estimates": 0.0,
   "estimands_model_paired": 0,
   "estimands_run_only_missed": 0,
   "design_agreement": {
    "study": [
-    13,
+    14,
     14
    ],
    "tasks": [

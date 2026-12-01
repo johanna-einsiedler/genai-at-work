@@ -1,6 +1,6 @@
 # Split extraction, a trial — Beyond Code: The Multidimensional Impacts of Large Language Models in Software Development (51a593bef68f)
 
-Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 185,096 input and 135,788 output tokens, about $2.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 271,632 input and 161,021 output tokens, about $2.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,149 +8,149 @@ Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Collaborative open-source software development on GitHub | Software developers engaged in collaborative tasks on GitHub, contributing code, reviewing pull requests, discussing issues, and using programming languages. Their activities were observed across a 16-week period before, during, and after a localized ban on ChatGPT. | 88,022 active open-source software developers located in Italy, France, and Portugal | p. 18 ✓ “We collected activity data from GitHub users who listed their locations as Italy, France, or Portugal on their profiles covering a 16-week period from February 4, 2023, to May 26, 2023.” |
+| T1 | OSS development on GitHub | Software developers' activity on GitHub, including code development, collaborative knowledge sharing, and skill acquisition over a 16-week period surrounding the temporary ban of ChatGPT in Italy. | GitHub users who listed their locations as Italy, France, or Portugal | p. 3 ✓ “we analyze the activity of software developers on the world’s largest OSS community, GitHub.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_after | Italy (Treatment Group) | Access to ChatGPT, interrupted by a 4-week complete ban | Software developers located in Italy | 21151 | p. 56 ✓ “Count Italy 21151” | p. 23 ✓ “We compare the weekly activity outcomes of users in Italy, identified based on their self-reported location on GitHub, with those in the control group (France and Portugal)” |
-| T1 | T1 |  |  | France and Portugal (Control Group) | Continuous, uninterrupted access to ChatGPT throughout the 16-week observation period | Software developers located in France and Portugal |  |  | p. 23 ✓ “We compare the weekly activity outcomes of users in Italy... with those in the control group (France and Portugal)” |
+| C | T1 | yes | other | France and Portugal | continuous access to ChatGPT without any ban | developers in two similar countries, France and Portugal | 66871 | p. 56 ✗ “Count France \| Count Portugal” | p. 3 ✓ “developers in two similar countries, France and Portugal (the control groups), encompassing a total of 88,022 GitHub users.” |
+| T1 | T1 |  |  | Italy | abrupt, four-week ban on ChatGPT | all OSS developers in Italy | 21151 | p. 56 ✗ “Count Italy” | p. 3 ✓ “we compare the activity of all OSS developers in Italy (the treatment group) to that of developers in two similar countries” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Productivity (Repository creations, code commits, and pull requests) | count per week | up | performance | output_count | productivity_time | worker | extracted from GitHub activity records | p. 12 ✓ “We aggregate these three activities into a composite variable, Productivity, as together, these activities are foundational to project advancement and closely associated with developer productivity.” |
-| O2 | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | count per week | up | behaviour |  | other | worker | extracted from GitHub activity records | p. 12 ✓ “We aggregate these three activities into a composite variable, Knowledge Sharing, as these activities are central to enabling effective knowledge sharing among all participants” |
-| O3 | Skill Acquisition (Number of new programming languages used) | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 13 ✓ “we construct the Skill Acquisition variable by tracking developers' use of new programming languages in their projects, which reflects their ongoing efforts to expand into new technical domains.” |
-| O4 | Project Initiation | count per week | up | performance | output_count | productivity_time | worker | extracted from GitHub activity records (creating a repository) | p. 55 ✓ “The dependent variable is Project Initiation. On GitHub, this activity is recorded as Creating a Repository.” |
-| O5 | New Programming Language Acquisition: General Purpose | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 41 ✓ “we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.” |
-| O6 | New Programming Language Acquisition: Web Development | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 41 ✓ “we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.” |
-| O7 | New Programming Language Acquisition: System Programming | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 41 ✓ “we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.” |
-| O8 | New Programming Language Acquisition: Scientific Computing | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 41 ✓ “we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.” |
-| O9 | New Programming Language Acquisition: DevOps and Configuration | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 41 ✓ “we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.” |
-| O10 | New Programming Language Acquisition: Templating and Markup | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 41 ✓ “we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.” |
-| O11 | New Programming Language Acquisition: Domain-Specific | count of new programming languages | up | behaviour |  | other | worker | tracked based on the emergence of new languages in a user's repositories | p. 41 ✓ “we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.” |
+| o_prod | Productivity | count per week | up | performance | output_count | productivity_time | worker | aggregate of repository creations, code commits, and pull requests | p. 20 ✓ “The sum of repositories created, commits made, and pull requests submitted by the developer.” |
+| o_know | Knowledge Sharing | count per week | up | behaviour |  | other | worker | aggregate of pull request reviews, issues reports, and discussions | p. 20 ✓ “The sum of pull requests reviewed, issues opened, and discussions participated in by the developer.” |
+| o_skill | Skill Acquisition | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | tracking developers' use of new programming languages in their projects | p. 20 ✓ “The number of new programming languages used by the developer during the study period.” |
+| o_init | Project Initiation | count per week | up | performance | output_count | productivity_time | worker | number of new codebases initialized or established | p. 55 ✓ “The dependent variable is Project Initiation. On GitHub, this activity is recorded as Creating a Repository.” |
+| o_lang_gen | New Programming Language Acquisition - General Purpose | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | number of new programming languages a user employed in their projects within the general-purpose category | p. 66 ✓ “In column (1), the dependent variable represents the total number of new programming languages learned within the General-Purpose category.” |
+| o_lang_web | New Programming Language Acquisition - Web Development | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | number of new programming languages a user employed in their projects within the web development category | p. 66 ✓ “Columns (2) through (7) represent the same for Web Development, System Programming, Scientific Computing, DevOps and Configuration, Templating and Markup, and Domain-Specific categories, respectively.” |
+| o_lang_sys | New Programming Language Acquisition - System Programming | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | number of new programming languages a user employed in their projects within the system programming category | p. 66 ✓ “Columns (2) through (7) represent the same for Web Development, System Programming, Scientific Computing, DevOps and Configuration, Templating and Markup, and Domain-Specific categories, respectively.” |
+| o_lang_sci | New Programming Language Acquisition - Scientific Computing | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | number of new programming languages a user employed in their projects within the scientific computing category | p. 66 ✓ “Columns (2) through (7) represent the same for Web Development, System Programming, Scientific Computing, DevOps and Configuration, Templating and Markup, and Domain-Specific categories, respectively.” |
+| o_lang_dev | New Programming Language Acquisition - DevOps and Configuration | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | number of new programming languages a user employed in their projects within the devops and configuration category | p. 66 ✓ “Columns (2) through (7) represent the same for Web Development, System Programming, Scientific Computing, DevOps and Configuration, Templating and Markup, and Domain-Specific categories, respectively.” |
+| o_lang_tem | New Programming Language Acquisition - Templating and Markup | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | number of new programming languages a user employed in their projects within the templating and markup category | p. 66 ✓ “Columns (2) through (7) represent the same for Web Development, System Programming, Scientific Computing, DevOps and Configuration, Templating and Markup, and Domain-Specific categories, respectively.” |
+| o_lang_dom | New Programming Language Acquisition - Domain-Specific | count | up | performance | output_count | productivity_time (from the kind; the model said other) | worker | number of new programming languages a user employed in their projects within the domain-specific category | p. 66 ✓ “Columns (2) through (7) represent the same for Web Development, System Programming, Scientific Computing, DevOps and Configuration, Templating and Markup, and Domain-Specific categories, respectively.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table 4, Table 6, Table A4 | In T1, T1 versus C on Productivity, for full sample, at AfterBan (during the ban) | p. 23 ✓ “To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model” |
-| E2 | T1 | T1 vs C | O1 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 4, Table 6, Table A4 | In T1, T1 versus C on Productivity, for full sample, at AfterLift (after the ban was lifted) | p. 23 ✓ “To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model” |
-| E3 | T1 | T1 vs C | O2 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table 4, Table 6, Table A4 | In T1, T1 versus C on Knowledge Sharing, for full sample, at AfterBan (during the ban) | p. 23 ✓ “To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model” |
-| E4 | T1 | T1 vs C | O2 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 4, Table 6, Table A4 | In T1, T1 versus C on Knowledge Sharing, for full sample, at AfterLift (after the ban was lifted) | p. 23 ✓ “To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model” |
-| E5 | T1 | T1 vs C | O3 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table 4, Table 6, Table A4 | In T1, T1 versus C on Skill Acquisition, for full sample, at AfterBan (during the ban) | p. 23 ✓ “To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model” |
-| E6 | T1 | T1 vs C | O3 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 4, Table 6, Table A4 | In T1, T1 versus C on Skill Acquisition, for full sample, at AfterLift (after the ban was lifted) | p. 23 ✓ “To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model” |
-| E7 | T1 | T1 vs C | O1 | GHC-covered repositories | AfterBan (during the ban) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Productivity, for GHC-covered repositories, at AfterBan (during the ban) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E8 | T1 | T1 vs C | O1 | GHC-covered repositories | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Productivity, for GHC-covered repositories, at AfterLift (after the ban was lifted) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E9 | T1 | T1 vs C | O2 | GHC-covered repositories | AfterBan (during the ban) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Knowledge Sharing, for GHC-covered repositories, at AfterBan (during the ban) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E10 | T1 | T1 vs C | O2 | GHC-covered repositories | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Knowledge Sharing, for GHC-covered repositories, at AfterLift (after the ban was lifted) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E11 | T1 | T1 vs C | O3 | GHC-covered repositories | AfterBan (during the ban) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Skill Acquisition, for GHC-covered repositories, at AfterBan (during the ban) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E12 | T1 | T1 vs C | O3 | GHC-covered repositories | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Skill Acquisition, for GHC-covered repositories, at AfterLift (after the ban was lifted) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E13 | T1 | T1 vs C | O1 | Non-GHC-covered repositories | AfterBan (during the ban) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Productivity, for Non-GHC-covered repositories, at AfterBan (during the ban) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E14 | T1 | T1 vs C | O1 | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Productivity, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E15 | T1 | T1 vs C | O2 | Non-GHC-covered repositories | AfterBan (during the ban) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Knowledge Sharing, for Non-GHC-covered repositories, at AfterBan (during the ban) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E16 | T1 | T1 vs C | O2 | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Knowledge Sharing, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E17 | T1 | T1 vs C | O3 | Non-GHC-covered repositories | AfterBan (during the ban) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Skill Acquisition, for Non-GHC-covered repositories, at AfterBan (during the ban) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E18 | T1 | T1 vs C | O3 | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on Skill Acquisition, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted) | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
-| E19 | T1 | T1 vs C | O1 | Novice users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Productivity, for Novice users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E20 | T1 | T1 vs C | O1 | Novice users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Productivity, for Novice users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E21 | T1 | T1 vs C | O2 | Novice users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Knowledge Sharing, for Novice users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E22 | T1 | T1 vs C | O2 | Novice users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Knowledge Sharing, for Novice users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E23 | T1 | T1 vs C | O3 | Novice users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Skill Acquisition, for Novice users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E24 | T1 | T1 vs C | O3 | Novice users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Skill Acquisition, for Novice users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E25 | T1 | T1 vs C | O1 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Productivity, for Intermediate users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E26 | T1 | T1 vs C | O1 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Productivity, for Intermediate users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E27 | T1 | T1 vs C | O2 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Knowledge Sharing, for Intermediate users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E28 | T1 | T1 vs C | O2 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Knowledge Sharing, for Intermediate users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E29 | T1 | T1 vs C | O3 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Skill Acquisition, for Intermediate users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E30 | T1 | T1 vs C | O3 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Skill Acquisition, for Intermediate users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E31 | T1 | T1 vs C | O1 | Advanced users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Productivity, for Advanced users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E32 | T1 | T1 vs C | O1 | Advanced users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Productivity, for Advanced users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E33 | T1 | T1 vs C | O2 | Advanced users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Knowledge Sharing, for Advanced users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E34 | T1 | T1 vs C | O2 | Advanced users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Knowledge Sharing, for Advanced users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E35 | T1 | T1 vs C | O3 | Advanced users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Skill Acquisition, for Advanced users, at AfterBan (during the ban) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E36 | T1 | T1 vs C | O3 | Advanced users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on Skill Acquisition, for Advanced users, at AfterLift (after the ban was lifted) | p. 34 ✓ “We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group” |
-| E37 | T1 | T1 vs C | O4 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A1 | In T1, T1 versus C on Project Initiation, for full sample, at AfterBan (during the ban) | p. 14 ✓ “we examined the initiation activities of software developers. As shown in Table A1” |
-| E38 | T1 | T1 vs C | O4 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A1 | In T1, T1 versus C on Project Initiation, for full sample, at AfterLift (after the ban was lifted) | p. 14 ✓ “we examined the initiation activities of software developers. As shown in Table A1” |
-| E39 | T1 | T1 vs C | O1 | full sample | Immediate Effect (first week of ban) | ai_vs_no_ai |  | Table A4 | In T1, T1 versus C on Productivity, for full sample, at Immediate Effect (first week of ban) | p. 33 ✓ “we conduct a supplementary analysis by restricting our observation window to the first week of the ban” |
-| E40 | T1 | T1 vs C | O2 | full sample | Immediate Effect (first week of ban) | ai_vs_no_ai |  | Table A4 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Immediate Effect (first week of ban) | p. 33 ✓ “we conduct a supplementary analysis by restricting our observation window to the first week of the ban” |
-| E41 | T1 | T1 vs C | O3 | full sample | Immediate Effect (first week of ban) | ai_vs_no_ai |  | Table A4 | In T1, T1 versus C on Skill Acquisition, for full sample, at Immediate Effect (first week of ban) | p. 33 ✓ “we conduct a supplementary analysis by restricting our observation window to the first week of the ban” |
-| E42 | T1 | T1 vs C | O5 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for Intermediate users, at AfterBan (during the ban) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E43 | T1 | T1 vs C | O5 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for Intermediate users, at AfterLift (after the ban was lifted) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E44 | T1 | T1 vs C | O6 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Web Development, for Intermediate users, at AfterBan (during the ban) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E45 | T1 | T1 vs C | O6 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Web Development, for Intermediate users, at AfterLift (after the ban was lifted) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E46 | T1 | T1 vs C | O7 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: System Programming, for Intermediate users, at AfterBan (during the ban) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E47 | T1 | T1 vs C | O7 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: System Programming, for Intermediate users, at AfterLift (after the ban was lifted) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E48 | T1 | T1 vs C | O8 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for Intermediate users, at AfterBan (during the ban) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E49 | T1 | T1 vs C | O8 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for Intermediate users, at AfterLift (after the ban was lifted) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E50 | T1 | T1 vs C | O9 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for Intermediate users, at AfterBan (during the ban) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E51 | T1 | T1 vs C | O9 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for Intermediate users, at AfterLift (after the ban was lifted) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E52 | T1 | T1 vs C | O10 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for Intermediate users, at AfterBan (during the ban) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E53 | T1 | T1 vs C | O10 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for Intermediate users, at AfterLift (after the ban was lifted) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E54 | T1 | T1 vs C | O11 | Intermediate users | AfterBan (during the ban) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for Intermediate users, at AfterBan (during the ban) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E55 | T1 | T1 vs C | O11 | Intermediate users | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for Intermediate users, at AfterLift (after the ban was lifted) | p. 41 ✓ “we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9” |
-| E56 | T1 | T1 vs C | O5 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for full sample, at AfterBan (during the ban) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E57 | T1 | T1 vs C | O5 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for full sample, at AfterLift (after the ban was lifted) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E58 | T1 | T1 vs C | O6 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Web Development, for full sample, at AfterBan (during the ban) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E59 | T1 | T1 vs C | O6 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Web Development, for full sample, at AfterLift (after the ban was lifted) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E60 | T1 | T1 vs C | O7 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: System Programming, for full sample, at AfterBan (during the ban) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E61 | T1 | T1 vs C | O7 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: System Programming, for full sample, at AfterLift (after the ban was lifted) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E62 | T1 | T1 vs C | O8 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for full sample, at AfterBan (during the ban) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E63 | T1 | T1 vs C | O8 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for full sample, at AfterLift (after the ban was lifted) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E64 | T1 | T1 vs C | O9 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for full sample, at AfterBan (during the ban) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E65 | T1 | T1 vs C | O9 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for full sample, at AfterLift (after the ban was lifted) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E66 | T1 | T1 vs C | O10 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for full sample, at AfterBan (during the ban) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E67 | T1 | T1 vs C | O10 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for full sample, at AfterLift (after the ban was lifted) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E68 | T1 | T1 vs C | O11 | full sample | AfterBan (during the ban) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for full sample, at AfterBan (during the ban) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E69 | T1 | T1 vs C | O11 | full sample | AfterLift (after the ban was lifted) | ai_vs_no_ai |  | Table A5 | In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for full sample, at AfterLift (after the ban was lifted) | p. 66 ✓ “we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5” |
-| E70 | T1 | T1 vs C | O1 | full sample | Relative Week (-8) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (-8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E71 | T1 | T1 vs C | O1 | full sample | Relative Week (-7) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (-7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E72 | T1 | T1 vs C | O1 | full sample | Relative Week (-6) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (-6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E73 | T1 | T1 vs C | O1 | full sample | Relative Week (-5) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (-5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E74 | T1 | T1 vs C | O1 | full sample | Relative Week (-4) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (-4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E75 | T1 | T1 vs C | O1 | full sample | Relative Week (-3) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (-3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E76 | T1 | T1 vs C | O1 | full sample | Relative Week (-2) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (-2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E77 | T1 | T1 vs C | O1 | full sample | Relative Week (+1) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+1) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E78 | T1 | T1 vs C | O1 | full sample | Relative Week (+2) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E79 | T1 | T1 vs C | O1 | full sample | Relative Week (+3) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E80 | T1 | T1 vs C | O1 | full sample | Relative Week (+4) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E81 | T1 | T1 vs C | O1 | full sample | Relative Week (+5) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E82 | T1 | T1 vs C | O1 | full sample | Relative Week (+6) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E83 | T1 | T1 vs C | O1 | full sample | Relative Week (+7) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E84 | T1 | T1 vs C | O1 | full sample | Relative Week (+8) | ai_vs_no_ai |  | Table 5, Figure A4 | In T1, T1 versus C on Productivity, for full sample, at Relative Week (+8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E85 | T1 | T1 vs C | O2 | full sample | Relative Week (-8) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E86 | T1 | T1 vs C | O2 | full sample | Relative Week (-7) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E87 | T1 | T1 vs C | O2 | full sample | Relative Week (-6) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E88 | T1 | T1 vs C | O2 | full sample | Relative Week (-5) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E89 | T1 | T1 vs C | O2 | full sample | Relative Week (-4) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E90 | T1 | T1 vs C | O2 | full sample | Relative Week (-3) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E91 | T1 | T1 vs C | O2 | full sample | Relative Week (-2) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E92 | T1 | T1 vs C | O2 | full sample | Relative Week (+1) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+1) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E93 | T1 | T1 vs C | O2 | full sample | Relative Week (+2) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E94 | T1 | T1 vs C | O2 | full sample | Relative Week (+3) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E95 | T1 | T1 vs C | O2 | full sample | Relative Week (+4) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E96 | T1 | T1 vs C | O2 | full sample | Relative Week (+5) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E97 | T1 | T1 vs C | O2 | full sample | Relative Week (+6) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E98 | T1 | T1 vs C | O2 | full sample | Relative Week (+7) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E99 | T1 | T1 vs C | O2 | full sample | Relative Week (+8) | ai_vs_no_ai |  | Table 5, Figure A5 | In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E100 | T1 | T1 vs C | O3 | full sample | Relative Week (-8) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E101 | T1 | T1 vs C | O3 | full sample | Relative Week (-7) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E102 | T1 | T1 vs C | O3 | full sample | Relative Week (-6) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E103 | T1 | T1 vs C | O3 | full sample | Relative Week (-5) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E104 | T1 | T1 vs C | O3 | full sample | Relative Week (-4) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E105 | T1 | T1 vs C | O3 | full sample | Relative Week (-3) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E106 | T1 | T1 vs C | O3 | full sample | Relative Week (-2) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E107 | T1 | T1 vs C | O3 | full sample | Relative Week (+1) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+1) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E108 | T1 | T1 vs C | O3 | full sample | Relative Week (+2) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E109 | T1 | T1 vs C | O3 | full sample | Relative Week (+3) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E110 | T1 | T1 vs C | O3 | full sample | Relative Week (+4) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E111 | T1 | T1 vs C | O3 | full sample | Relative Week (+5) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E112 | T1 | T1 vs C | O3 | full sample | Relative Week (+6) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E113 | T1 | T1 vs C | O3 | full sample | Relative Week (+7) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
-| E114 | T1 | T1 vs C | O3 | full sample | Relative Week (+8) | ai_vs_no_ai |  | Table 5, Figure A6 | In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_ban | T1 | T1 vs C | o_prod | full sample | AfterBan | other |  | Table 4, Table 6, Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at AfterBan | p. 26 ✓ “the DiD coefficient for the ban period–Treatment × AfterBan–is less than one and statistically significant” |
+| est_prod_lift | T1 | T1 vs C | o_prod | full sample | AfterLift | other |  | Table 4, Table 6, Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at AfterLift | p. 26 ✓ “The Treatment × AfterLift coefficient captures the changes in productivity after the ban was lifted, relative to the pre-ban period in Italy.” |
+| est_know_ban | T1 | T1 vs C | o_know | full sample | AfterBan | other |  | Table 4, Table 6, Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at AfterBan | p. 27 ✓ “the DiD coefficient for the ban period–Treatment × AfterBan–is not statistically significant at conventional significance levels.” |
+| est_know_lift | T1 | T1 vs C | o_know | full sample | AfterLift | other |  | Table 4, Table 6, Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at AfterLift | p. 27 ✓ “the DiD coefficient for the after lift period–Treatment × AfterLift–is greater than one and statistically significant” |
+| est_skill_ban | T1 | T1 vs C | o_skill | full sample | AfterBan | other |  | Table 4, Table 6, Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at AfterBan | p. 27 ✓ “the DiD coefficient for the ban period–Treatment × AfterBan–is less than one and significant” |
+| est_skill_lift | T1 | T1 vs C | o_skill | full sample | AfterLift | other |  | Table 4, Table 6, Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at AfterLift | p. 28 ✓ “The DiD coefficient for the after-lift period–Treatment × AfterLift–is not statistically significant at conventional significance levels” |
+| est_prod_im | T1 | T1 vs C | o_prod | full sample | Immediate Effect | other |  | Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Immediate Effect | p. 33 ✓ “we conduct a supplementary analysis by restricting our observation window to the first week of the ban” |
+| est_know_im | T1 | T1 vs C | o_know | full sample | Immediate Effect | other |  | Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Immediate Effect | p. 63 ✓ “similar to the complete-dataset findings, the DiD coefficient for the knowledge sharing variable remains non-significant at the 5% level” |
+| est_skill_im | T1 | T1 vs C | o_skill | full sample | Immediate Effect | other |  | Table A4 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Immediate Effect | p. 63 ✓ “the DiD coefficient for skill acquisition is quantitatively similar to the coefficient from the full observation window, albeit insignificant” |
+| est_prod_ghc_ban | T1 | T1 vs C | o_prod | GHC Repos | AfterBan | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for GHC Repos, at AfterBan | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_prod_ghc_lift | T1 | T1 vs C | o_prod | GHC Repos | AfterLift | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for GHC Repos, at AfterLift | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_prod_nghc_ban | T1 | T1 vs C | o_prod | Non-GHC Repos | AfterBan | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Non-GHC Repos, at AfterBan | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_prod_nghc_lift | T1 | T1 vs C | o_prod | Non-GHC Repos | AfterLift | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Non-GHC Repos, at AfterLift | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_know_ghc_ban | T1 | T1 vs C | o_know | GHC Repos | AfterBan | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for GHC Repos, at AfterBan | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_know_ghc_lift | T1 | T1 vs C | o_know | GHC Repos | AfterLift | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for GHC Repos, at AfterLift | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_know_nghc_ban | T1 | T1 vs C | o_know | Non-GHC Repos | AfterBan | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Non-GHC Repos, at AfterBan | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_know_nghc_lift | T1 | T1 vs C | o_know | Non-GHC Repos | AfterLift | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Non-GHC Repos, at AfterLift | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_skill_ghc_ban | T1 | T1 vs C | o_skill | GHC Repos | AfterBan | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for GHC Repos, at AfterBan | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_skill_ghc_lift | T1 | T1 vs C | o_skill | GHC Repos | AfterLift | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for GHC Repos, at AfterLift | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_skill_nghc_ban | T1 | T1 vs C | o_skill | Non-GHC Repos | AfterBan | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Non-GHC Repos, at AfterBan | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_skill_nghc_lift | T1 | T1 vs C | o_skill | Non-GHC Repos | AfterLift | other |  | Table 6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Non-GHC Repos, at AfterLift | p. 31 ✓ “we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.” |
+| est_prod_nov_ban | T1 | T1 vs C | o_prod | Novice | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Novice, at AfterBan | p. 34 ✓ “the ban on ChatGPT led to a 15.2% decrease (calculated as 0.848 – 1) in productivity for novice users in the treated country” |
+| est_prod_nov_lift | T1 | T1 vs C | o_prod | Novice | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Novice, at AfterLift | p. 34 ✓ “Reinstating access to ChatGPT after lifting the ban did not significantly affect productivity for any subgroup relative to the pre-ban period.” |
+| est_prod_int_ban | T1 | T1 vs C | o_prod | Intermediate | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Intermediate, at AfterBan | p. 34 ✓ “intermediate and advanced users did not experience significant changes in productivity due to the ban.” |
+| est_prod_int_lift | T1 | T1 vs C | o_prod | Intermediate | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Intermediate, at AfterLift | p. 34 ✓ “Reinstating access to ChatGPT after lifting the ban did not significantly affect productivity for any subgroup relative to the pre-ban period.” |
+| est_prod_adv_ban | T1 | T1 vs C | o_prod | Advanced | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Advanced, at AfterBan | p. 34 ✓ “intermediate and advanced users did not experience significant changes in productivity due to the ban.” |
+| est_prod_adv_lift | T1 | T1 vs C | o_prod | Advanced | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Advanced, at AfterLift | p. 34 ✓ “Reinstating access to ChatGPT after lifting the ban did not significantly affect productivity for any subgroup relative to the pre-ban period.” |
+| est_know_nov_ban | T1 | T1 vs C | o_know | Novice | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Novice, at AfterBan | p. 35 ✓ “The ban on ChatGPT did not significantly impact knowledge sharing across any experience group.” |
+| est_know_nov_lift | T1 | T1 vs C | o_know | Novice | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Novice, at AfterLift | p. 35 ✓ “the resumption of access led to a 22.3% increase (calculated as 1.223 – 1) in knowledge-sharing activity among intermediate users, with no significant changes observed for novice or advanced users.” |
+| est_know_int_ban | T1 | T1 vs C | o_know | Intermediate | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Intermediate, at AfterBan | p. 35 ✓ “The ban on ChatGPT did not significantly impact knowledge sharing across any experience group.” |
+| est_know_int_lift | T1 | T1 vs C | o_know | Intermediate | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Intermediate, at AfterLift | p. 35 ✓ “the resumption of access led to a 22.3% increase (calculated as 1.223 – 1) in knowledge-sharing activity among intermediate users” |
+| est_know_adv_ban | T1 | T1 vs C | o_know | Advanced | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Advanced, at AfterBan | p. 35 ✓ “The ban on ChatGPT did not significantly impact knowledge sharing across any experience group.” |
+| est_know_adv_lift | T1 | T1 vs C | o_know | Advanced | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Advanced, at AfterLift | p. 35 ✓ “the resumption of access led to a 22.3% increase (calculated as 1.223 – 1) in knowledge-sharing activity among intermediate users, with no significant changes observed for novice or advanced users.” |
+| est_skill_nov_ban | T1 | T1 vs C | o_skill | Novice | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Novice, at AfterBan | p. 36 ✓ “novice and advanced users did not experience significant changes in skill acquisition due to either the ban or the lift, relative to the pre-ban period.” |
+| est_skill_nov_lift | T1 | T1 vs C | o_skill | Novice | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Novice, at AfterLift | p. 36 ✓ “novice and advanced users did not experience significant changes in skill acquisition due to either the ban or the lift, relative to the pre-ban period.” |
+| est_skill_int_ban | T1 | T1 vs C | o_skill | Intermediate | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Intermediate, at AfterBan | p. 36 ✓ “The ban on ChatGPT led to a 15.2% decrease (calculated as 0.848 – 1) in skill acquisition among intermediate users in the treated country.” |
+| est_skill_int_lift | T1 | T1 vs C | o_skill | Intermediate | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Intermediate, at AfterLift | p. 34 ✓ “we apply the empirical framework outlined in Section 4.2 to each corresponding sub-sample.” |
+| est_skill_adv_ban | T1 | T1 vs C | o_skill | Advanced | AfterBan | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Advanced, at AfterBan | p. 36 ✓ “novice and advanced users did not experience significant changes in skill acquisition due to either the ban or the lift, relative to the pre-ban period.” |
+| est_skill_adv_lift | T1 | T1 vs C | o_skill | Advanced | AfterLift | other |  | Table 7 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Advanced, at AfterLift | p. 36 ✓ “novice and advanced users did not experience significant changes in skill acquisition due to either the ban or the lift, relative to the pre-ban period.” |
+| est_init_lift | T1 | T1 vs C | o_init | full sample | AfterLift | other |  | Table A1 | In OSS development on GitHub, Italy versus France and Portugal on Project Initiation, at AfterLift | p. 14 ✓ “our analysis indicates that following the lifting of the ban, project initiation by software developers increased by 9.9%.” |
+| est_init_ban | T1 | T1 vs C | o_init | full sample | AfterBan | other |  | Table A1 | In OSS development on GitHub, Italy versus France and Portugal on Project Initiation, at AfterBan | p. 14 ✓ “Using the methodology outlined in Sections 4 and 5, we examined the initiation activities of software developers.” |
+| est_lang_gen_int_ban | T1 | T1 vs C | o_lang_gen | Intermediate | AfterBan | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, for Intermediate, at AfterBan | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_gen_int_lift | T1 | T1 vs C | o_lang_gen | Intermediate | AfterLift | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, for Intermediate, at AfterLift | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_web_int_ban | T1 | T1 vs C | o_lang_web | Intermediate | AfterBan | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, for Intermediate, at AfterBan | p. 42 ✓ “the loss of access to ChatGPT led to a 30.8% decrease (calculated as 0.692 – 1) in learning web development languages” |
+| est_lang_web_int_lift | T1 | T1 vs C | o_lang_web | Intermediate | AfterLift | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, for Intermediate, at AfterLift | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_sys_int_ban | T1 | T1 vs C | o_lang_sys | Intermediate | AfterBan | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, for Intermediate, at AfterBan | p. 42 ✓ “the loss of access to ChatGPT led to a 30.8% decrease (calculated as 0.692 – 1) in learning web development languages, a 50.1% decrease (calculated as 0.499 – 1) in learning system programming languages” |
+| est_lang_sys_int_lift | T1 | T1 vs C | o_lang_sys | Intermediate | AfterLift | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, for Intermediate, at AfterLift | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_sci_int_ban | T1 | T1 vs C | o_lang_sci | Intermediate | AfterBan | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, for Intermediate, at AfterBan | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_sci_int_lift | T1 | T1 vs C | o_lang_sci | Intermediate | AfterLift | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, for Intermediate, at AfterLift | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_dev_int_ban | T1 | T1 vs C | o_lang_dev | Intermediate | AfterBan | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, for Intermediate, at AfterBan | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_dev_int_lift | T1 | T1 vs C | o_lang_dev | Intermediate | AfterLift | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, for Intermediate, at AfterLift | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_tem_int_ban | T1 | T1 vs C | o_lang_tem | Intermediate | AfterBan | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, for Intermediate, at AfterBan | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_tem_int_lift | T1 | T1 vs C | o_lang_tem | Intermediate | AfterLift | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, for Intermediate, at AfterLift | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_dom_int_ban | T1 | T1 vs C | o_lang_dom | Intermediate | AfterBan | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, for Intermediate, at AfterBan | p. 42 ✓ “and a 64.5% decrease (calculated as 0.355 – 1) in learning domain-specific languages.” |
+| est_lang_dom_int_lift | T1 | T1 vs C | o_lang_dom | Intermediate | AfterLift | other |  | Table 9 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, for Intermediate, at AfterLift | p. 41 ✓ “For estimation, we use the same empirical framework outlined in Section 4.2.” |
+| est_lang_gen_full_ban | T1 | T1 vs C | o_lang_gen | full sample | AfterBan | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, at AfterBan | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_gen_full_lift | T1 | T1 vs C | o_lang_gen | full sample | AfterLift | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, at AfterLift | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_web_full_ban | T1 | T1 vs C | o_lang_web | full sample | AfterBan | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, at AfterBan | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_web_full_lift | T1 | T1 vs C | o_lang_web | full sample | AfterLift | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, at AfterLift | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_sys_full_ban | T1 | T1 vs C | o_lang_sys | full sample | AfterBan | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, at AfterBan | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_sys_full_lift | T1 | T1 vs C | o_lang_sys | full sample | AfterLift | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, at AfterLift | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_sci_full_ban | T1 | T1 vs C | o_lang_sci | full sample | AfterBan | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, at AfterBan | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_sci_full_lift | T1 | T1 vs C | o_lang_sci | full sample | AfterLift | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, at AfterLift | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_dev_full_ban | T1 | T1 vs C | o_lang_dev | full sample | AfterBan | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, at AfterBan | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_dev_full_lift | T1 | T1 vs C | o_lang_dev | full sample | AfterLift | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, at AfterLift | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_tem_full_ban | T1 | T1 vs C | o_lang_tem | full sample | AfterBan | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, at AfterBan | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_tem_full_lift | T1 | T1 vs C | o_lang_tem | full sample | AfterLift | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, at AfterLift | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_dom_full_ban | T1 | T1 vs C | o_lang_dom | full sample | AfterBan | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, at AfterBan | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_lang_dom_full_lift | T1 | T1 vs C | o_lang_dom | full sample | AfterLift | other |  | Table A5 | In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, at AfterLift | p. 66 ✓ “neither the ban nor its lift had a significant effect on learning any language cluster, except for the domain-specific cluster.” |
+| est_prod_rm8 | T1 | T1 vs C | o_prod | full sample | Relative Week (-8) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_rm7 | T1 | T1 vs C | o_prod | full sample | Relative Week (-7) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_rm6 | T1 | T1 vs C | o_prod | full sample | Relative Week (-6) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_rm5 | T1 | T1 vs C | o_prod | full sample | Relative Week (-5) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_rm4 | T1 | T1 vs C | o_prod | full sample | Relative Week (-4) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_rm3 | T1 | T1 vs C | o_prod | full sample | Relative Week (-3) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_rm2 | T1 | T1 vs C | o_prod | full sample | Relative Week (-2) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p1 | T1 | T1 vs C | o_prod | full sample | Relative Week (+1) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+1) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p2 | T1 | T1 vs C | o_prod | full sample | Relative Week (+2) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p3 | T1 | T1 vs C | o_prod | full sample | Relative Week (+3) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p4 | T1 | T1 vs C | o_prod | full sample | Relative Week (+4) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p5 | T1 | T1 vs C | o_prod | full sample | Relative Week (+5) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p6 | T1 | T1 vs C | o_prod | full sample | Relative Week (+6) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p7 | T1 | T1 vs C | o_prod | full sample | Relative Week (+7) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_prod_p8 | T1 | T1 vs C | o_prod | full sample | Relative Week (+8) | other |  | Table 5, Figure A4 | In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_rm8 | T1 | T1 vs C | o_know | full sample | Relative Week (-8) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_rm7 | T1 | T1 vs C | o_know | full sample | Relative Week (-7) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_rm6 | T1 | T1 vs C | o_know | full sample | Relative Week (-6) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_rm5 | T1 | T1 vs C | o_know | full sample | Relative Week (-5) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_rm4 | T1 | T1 vs C | o_know | full sample | Relative Week (-4) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_rm3 | T1 | T1 vs C | o_know | full sample | Relative Week (-3) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_rm2 | T1 | T1 vs C | o_know | full sample | Relative Week (-2) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p1 | T1 | T1 vs C | o_know | full sample | Relative Week (+1) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+1) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p2 | T1 | T1 vs C | o_know | full sample | Relative Week (+2) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p3 | T1 | T1 vs C | o_know | full sample | Relative Week (+3) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p4 | T1 | T1 vs C | o_know | full sample | Relative Week (+4) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p5 | T1 | T1 vs C | o_know | full sample | Relative Week (+5) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p6 | T1 | T1 vs C | o_know | full sample | Relative Week (+6) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p7 | T1 | T1 vs C | o_know | full sample | Relative Week (+7) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_know_p8 | T1 | T1 vs C | o_know | full sample | Relative Week (+8) | other |  | Table 5, Figure A5 | In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_rm8 | T1 | T1 vs C | o_skill | full sample | Relative Week (-8) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_rm7 | T1 | T1 vs C | o_skill | full sample | Relative Week (-7) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_rm6 | T1 | T1 vs C | o_skill | full sample | Relative Week (-6) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_rm5 | T1 | T1 vs C | o_skill | full sample | Relative Week (-5) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_rm4 | T1 | T1 vs C | o_skill | full sample | Relative Week (-4) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_rm3 | T1 | T1 vs C | o_skill | full sample | Relative Week (-3) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_rm2 | T1 | T1 vs C | o_skill | full sample | Relative Week (-2) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p1 | T1 | T1 vs C | o_skill | full sample | Relative Week (+1) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+1) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p2 | T1 | T1 vs C | o_skill | full sample | Relative Week (+2) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+2) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p3 | T1 | T1 vs C | o_skill | full sample | Relative Week (+3) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+3) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p4 | T1 | T1 vs C | o_skill | full sample | Relative Week (+4) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+4) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p5 | T1 | T1 vs C | o_skill | full sample | Relative Week (+5) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+5) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p6 | T1 | T1 vs C | o_skill | full sample | Relative Week (+6) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+6) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p7 | T1 | T1 vs C | o_skill | full sample | Relative Week (+7) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+7) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
+| est_skill_p8 | T1 | T1 vs C | o_skill | full sample | Relative Week (+8) | other |  | Table 5, Figure A6 | In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+8) | p. 25 ✓ “To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification” |
 
 ## b. The exhibits as printed
 
@@ -508,1370 +508,1403 @@ Graph of Google search trends.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C on Productivity, for full sample, at AfterBan (during the ban)
+### est_prod_ban — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | Table 4, col (1) Productivity, row Treatment × AfterBan | Main DiD model, full sample, Poisson regression with two-way fixed effects |  |  |  |  |  |  | 298632 | 0.936*** | 0.936 | other | incidence rate ratio | 0.021 |  |  | *** |  | User ID | p. 28 ✓ “Treatment × AfterBan \| 0.936***” | p. 26 ✓ “As shown in Column (1) of Table 4, the DiD coefficient for the ban period... is less than one and statistically significant” |
+| est_prod_ban_main | main | Table 4, col (1) Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 5.38 |  |  |  |  | 298632 | 0.936*** | 0.936 | difference_in_differences | ratio | 0.021 |  |  | <0.01 |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0” | p. 26 ✓ “As shown in Column (1) of Table 4, the DiD coefficient for the ban period–Treatment× AfterBan–is less than one and statistically significant (𝛽𝐷𝑖𝐷(𝐵𝑎𝑛) = 0.936, p < 0.01), indicating a 6.4% decrease in productivity (calculated as 0.936 – 1) during the ban period for developers in the treated country, Italy.” |
+| est_prod_ban_rob1 | robustness | Table 6, col (3) Main Results Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 5.38 |  |  |  |  | 298632 | 0.936*** | 0.936 | difference_in_differences | ratio | 0.021 |  |  | <0.01 |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
+| est_prod_ban_rob2 | robustness | Table A4, col (2) Overall Effect Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 5.38 |  |  |  |  | 298632 | 0.936*** | 0.936 | difference_in_differences | ratio | 0.021 |  |  | <0.01 |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0.035) 0.916” |  |
 
-*Why est_1 is the main estimate:* This is the main specification from Table 4 for the full sample productivity effect during the ban.
+*Why est_prod_ban_main is the main estimate:* Main table in the text
 
-### E2 — In T1, T1 versus C on Productivity, for full sample, at AfterLift (after the ban was lifted)
+### est_prod_lift — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2 | main | Table 4, col (1) Productivity, row Treatment × AfterLift | Main DiD model, full sample, Poisson regression with two-way fixed effects |  |  |  |  |  |  | 298632 | 0.993 | 0.993 | other | incidence rate ratio | 0.026 |  |  |  |  | User ID | p. 28 ✓ “Treatment × AfterLift \| 0.993” |  |
+| est_prod_lift_main | main | Table 4, col (1) Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 5.38 |  |  |  |  | 298632 | 0.993 | 0.993 | difference_in_differences | ratio | 0.026 |  |  |  |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.993 (0.026) 1.096** (0.050) 1” |  |
+| est_prod_lift_rob1 | robustness | Table 6, col (3) Main Results Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 5.38 |  |  |  |  | 298632 | 0.993 | 0.993 | difference_in_differences | ratio | 0.026 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
+| est_prod_lift_rob2 | robustness | Table A4, col (2) Overall Effect Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 5.38 |  |  |  |  | 298632 | 0.993 | 0.993 | difference_in_differences | ratio | 0.026 |  |  |  |  | User ID | p. 63 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 – 0.993 (0.026) – 1.096** (0.050) – 1” |  |
 
-*Why est_2 is the main estimate:* This is the main specification from Table 4 for the full sample productivity effect after the lift.
+*Why est_prod_lift_main is the main estimate:* Main table in the text
 
-### E3 — In T1, T1 versus C on Knowledge Sharing, for full sample, at AfterBan (during the ban)
+### est_know_ban — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3 | main | Table 4, col (2) Knowledge Sharing, row Treatment × AfterBan | Main DiD model, full sample, Poisson regression with two-way fixed effects |  |  |  |  |  |  | 132598 | 0.972 | 0.972 | other | incidence rate ratio | 0.035 |  |  |  |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021” |  |
+| est_know_ban_main | main | Table 4, col (2) Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 0.52 |  |  |  |  | 132598 | 0.972 | 0.972 | difference_in_differences | ratio | 0.035 |  |  |  |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0” |  |
+| est_know_ban_rob1 | robustness | Table 6, col (6) Main Results Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 0.52 |  |  |  |  | 132598 | 0.972 | 0.972 | difference_in_differences | ratio | 0.035 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
+| est_know_ban_rob2 | robustness | Table A4, col (4) Overall Effect Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 0.52 |  |  |  |  | 132598 | 0.972 | 0.972 | difference_in_differences | ratio | 0.035 |  |  |  |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0.035) 0.916” |  |
 
-*Why est_3 is the main estimate:* This is the main specification from Table 4 for the full sample knowledge sharing effect during the ban.
+*Why est_know_ban_main is the main estimate:* Main table in the text
 
-### E4 — In T1, T1 versus C on Knowledge Sharing, for full sample, at AfterLift (after the ban was lifted)
+### est_know_lift — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4 | main | Table 4, col (2) Knowledge Sharing, row Treatment × AfterLift | Main DiD model, full sample, Poisson regression with two-way fixed effects |  |  |  |  |  |  | 132598 | 1.096** | 1.096 | other | incidence rate ratio | 0.05 |  |  | ** |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡× 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡” | p. 27 ✓ “As shown in Table 4, the DiD coefficient for the after lift period... is greater than one and statistically significant” |
+| est_know_lift_main | main | Table 4, col (2) Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 0.52 |  |  |  |  | 132598 | 1.096** | 1.096 | difference_in_differences | ratio | 0.05 |  |  | <0.05 |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.993 (0.026) 1.096** (0.050) 1” | p. 27 ✓ “As shown in Table 4, the DiD coefficient for the after lift period–Treatment× AfterLift–is greater than one and statistically significant ( 𝛽𝐷𝑖𝐷(𝐿𝑖𝑓𝑡) = 1.096, p < 0.05).” |
+| est_know_lift_rob1 | robustness | Table 6, col (6) Main Results Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 0.52 |  |  |  |  | 132598 | 1.096** | 1.096 | difference_in_differences | ratio | 0.05 |  |  | <0.05 |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
+| est_know_lift_rob2 | robustness | Table A4, col (4) Overall Effect Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 0.52 |  |  |  |  | 132598 | 1.096** | 1.096 | difference_in_differences | ratio | 0.05 |  |  | <0.05 |  | User ID | p. 63 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 – 0.993 (0.026) – 1.096** (0.050) – 1” |  |
 
-*Why est_4 is the main estimate:* This is the main specification from Table 4 for the full sample knowledge sharing effect after the lift.
+*Why est_know_lift_main is the main estimate:* Main table in the text
 
-### E5 — In T1, T1 versus C on Skill Acquisition, for full sample, at AfterBan (during the ban)
+### est_skill_ban — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5 | main | Table 4, col (3) Skill Acquisition, row Treatment × AfterBan | Main DiD model, full sample, Poisson regression with two-way fixed effects |  |  |  |  |  |  | 70766 | 0.916* | 0.916 | other | incidence rate ratio | 0.047 |  |  | * |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021” | p. 27 ✓ “As shown in Column (3) of Table 4, the DiD coefficient for the ban period... is less than one and significant” |
+| est_skill_ban_main | main | Table 4, col (3) Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 0.64 |  |  |  |  | 70766 | 0.916* | 0.916 | difference_in_differences | ratio | 0.047 |  |  | <0.1 |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0” | p. 4 ✓ “We further identify an 8.4% decline in developers' skill acquisition, measured through their use of new programming languages, which is an aspect impacting productivity, often overlooked yet critical for sustained innovation and adaptability.” |
+| est_skill_ban_rob1 | robustness | Table 6, col (9) Main Results Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 0.64 |  |  |  |  | 70766 | 0.916* | 0.916 | difference_in_differences | ratio | 0.047 |  |  | <0.1 |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
+| est_skill_ban_rob2 | robustness | Table A4, col (6) Overall Effect Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  | 0.64 |  |  |  |  | 70766 | 0.916* | 0.916 | difference_in_differences | ratio | 0.047 |  |  | <0.1 |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0.035) 0.916” |  |
 
-*Why est_5 is the main estimate:* This is the main specification from Table 4 for the full sample skill acquisition effect during the ban.
+*Why est_skill_ban_main is the main estimate:* Main table in the text
 
-### E6 — In T1, T1 versus C on Skill Acquisition, for full sample, at AfterLift (after the ban was lifted)
+### est_skill_lift — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6 | main | Table 4, col (3) Skill Acquisition, row Treatment × AfterLift | Main DiD model, full sample, Poisson regression with two-way fixed effects |  |  |  |  |  |  | 70766 | 1.013 | 1.013 | other | incidence rate ratio | 0.054 |  |  |  |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡× 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡” |  |
+| est_skill_lift_main | main | Table 4, col (3) Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 0.64 |  |  |  |  | 70766 | 1.013 | 1.013 | difference_in_differences | ratio | 0.054 |  |  |  |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.993 (0.026) 1.096** (0.050) 1” |  |
+| est_skill_lift_rob1 | robustness | Table 6, col (9) Main Results Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 0.64 |  |  |  |  | 70766 | 1.013 | 1.013 | difference_in_differences | ratio | 0.054 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
+| est_skill_lift_rob2 | robustness | Table A4, col (6) Overall Effect Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 0.64 |  |  |  |  | 70766 | 1.013 | 1.013 | difference_in_differences | ratio | 0.054 |  |  |  |  | User ID | p. 63 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 – 0.993 (0.026) – 1.096** (0.050) – 1” |  |
 
-*Why est_6 is the main estimate:* This is the main specification from Table 4 for the full sample skill acquisition effect after the lift.
+*Why est_skill_lift_main is the main estimate:* Main table in the text
 
-### E7 — In T1, T1 versus C on Productivity, for GHC-covered repositories, at AfterBan (during the ban)
+### est_prod_im — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Immediate Effect
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7 | main | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterBan | DiD model for GHC-covered repositories subsample |  |  |  |  |  |  | 149410 | 0.948** | 0.948 | other | incidence rate ratio | 0.024 |  |  | ** |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948**” |  |
+| est_prod_im_main | main | Table A4, col (1) Immediate Effect Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 171628 | 0.913*** | 0.913 | difference_in_differences | ratio | 0.027 |  |  | <0.01 |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0.035) 0.916” | p. 62 ✓ “Specifically, as shown in column (1) of Table A4, the regression using the limited-window sample indicates that the ban on ChatGPT resulted in an 8.7% decrease in productivity (calculated as 0.913 − 1) for users in Italy immediately following 35 Specifically” |
 
-*Why est_7 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_im_main is the main estimate:* Main table for immediate effect specification
 
-### E8 — In T1, T1 versus C on Productivity, for GHC-covered repositories, at AfterLift (after the ban was lifted)
+### est_know_im — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Immediate Effect
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8 | main | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterLift | DiD model for GHC-covered repositories subsample |  |  |  |  |  |  | 149410 | 0.999 | 0.999 | other | incidence rate ratio | 0.031 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999” |  |
+| est_know_im_main | main | Table A4, col (3) Immediate Effect Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 66066 | 0.880* | 0.88 | difference_in_differences | ratio | 0.059 |  |  | <0.1 |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0.035) 0.916” |  |
 
-*Why est_8 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_im_main is the main estimate:* Main table for immediate effect specification
 
-### E9 — In T1, T1 versus C on Knowledge Sharing, for GHC-covered repositories, at AfterBan (during the ban)
+### est_skill_im — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Immediate Effect
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9 | main | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterBan | DiD model for GHC-covered repositories subsample |  |  |  |  |  |  | 79373 | 0.972 | 0.972 | other | incidence rate ratio | 0.035 |  |  |  |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.948** (0.024” |  |
+| est_skill_im_main | main | Table A4, col (5) Immediate Effect Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 39991 | 0.937 | 0.937 | difference_in_differences | ratio | 0.088 |  |  |  |  | User ID | p. 28 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.936*** (0.021) 0.972 (0.035) 0.916” |  |
 
-*Why est_9 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_im_main is the main estimate:* Main table for immediate effect specification
 
-### E10 — In T1, T1 versus C on Knowledge Sharing, for GHC-covered repositories, at AfterLift (after the ban was lifted)
+### est_prod_ghc_ban — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for GHC Repos, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10 | main | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterLift | DiD model for GHC-covered repositories subsample |  |  |  |  |  |  | 79373 | 1.058 | 1.058 | other | incidence rate ratio | 0.046 |  |  |  |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.999 (0.031) 0” |  |
+| est_prod_ghc_ban_main | main | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 149410 | 0.948** | 0.948 | difference_in_differences | ratio | 0.024 |  |  | <0.05 |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
 
-*Why est_10 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_ghc_ban_main is the main estimate:* Main table for subgroup specification
 
-### E11 — In T1, T1 versus C on Skill Acquisition, for GHC-covered repositories, at AfterBan (during the ban)
+### est_prod_ghc_lift — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for GHC Repos, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11 | main | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterBan | DiD model for GHC-covered repositories subsample |  |  |  |  |  |  | 29428 | 0.838** | 0.838 | other | incidence rate ratio | 0.062 |  |  | ** |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.948” |  |
+| est_prod_ghc_lift_main | main | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 149410 | 0.999 | 0.999 | difference_in_differences | ratio | 0.031 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
 
-*Why est_11 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_ghc_lift_main is the main estimate:* Main table for subgroup specification
 
-### E12 — In T1, T1 versus C on Skill Acquisition, for GHC-covered repositories, at AfterLift (after the ban was lifted)
+### est_prod_nghc_ban — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Non-GHC Repos, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_12 | main | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterLift | DiD model for GHC-covered repositories subsample |  |  |  |  |  |  | 29428 | 0.942 | 0.942 | other | incidence rate ratio | 0.079 |  |  |  |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.999” |  |
+| est_prod_nghc_ban_main | main | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 108043 | 0.915** | 0.915 | difference_in_differences | ratio | 0.041 |  |  | <0.05 |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
 
-*Why est_12 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_nghc_ban_main is the main estimate:* Main table for subgroup specification
 
-### E13 — In T1, T1 versus C on Productivity, for Non-GHC-covered repositories, at AfterBan (during the ban)
+### est_prod_nghc_lift — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Non-GHC Repos, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_13 | main | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterBan | DiD model for Non-GHC-covered repositories subsample |  |  |  |  |  |  | 108043 | 0.915** | 0.915 | other | incidence rate ratio | 0.041 |  |  | ** |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.948” |  |
+| est_prod_nghc_lift_main | main | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 108043 | 0.988 | 0.988 | difference_in_differences | ratio | 0.05 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
 
-*Why est_13 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_nghc_lift_main is the main estimate:* Main table for subgroup specification
 
-### E14 — In T1, T1 versus C on Productivity, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted)
+### est_know_ghc_ban — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for GHC Repos, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_14 | main | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterLift | DiD model for Non-GHC-covered repositories subsample |  |  |  |  |  |  | 108043 | 0.988 | 0.988 | other | incidence rate ratio | 0.05 |  |  |  |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.999” |  |
+| est_know_ghc_ban_main | main | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 79373 | 0.972 | 0.972 | difference_in_differences | ratio | 0.035 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
 
-*Why est_14 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_ghc_ban_main is the main estimate:* Main table for subgroup specification
 
-### E15 — In T1, T1 versus C on Knowledge Sharing, for Non-GHC-covered repositories, at AfterBan (during the ban)
+### est_know_ghc_lift — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for GHC Repos, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15 | main | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterBan | DiD model for Non-GHC-covered repositories subsample |  |  |  |  |  |  | 18690 | 0.982 | 0.982 | other | incidence rate ratio | 0.153 |  |  |  |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.948** (0.024” |  |
+| est_know_ghc_lift_main | main | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 79373 | 1.058 | 1.058 | difference_in_differences | ratio | 0.046 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
 
-*Why est_15 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_ghc_lift_main is the main estimate:* Main table for subgroup specification
 
-### E16 — In T1, T1 versus C on Knowledge Sharing, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted)
+### est_know_nghc_ban — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Non-GHC Repos, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_16 | main | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterLift | DiD model for Non-GHC-covered repositories subsample |  |  |  |  |  |  | 18690 | 1.235 | 1.235 | other | incidence rate ratio | 0.251 |  |  |  |  | User ID | p. 26 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡× 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡” |  |
+| est_know_nghc_ban_main | main | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 18690 | 0.982 | 0.982 | difference_in_differences | ratio | 0.153 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
 
-*Why est_16 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_nghc_ban_main is the main estimate:* Main table for subgroup specification
 
-### E17 — In T1, T1 versus C on Skill Acquisition, for Non-GHC-covered repositories, at AfterBan (during the ban)
+### est_know_nghc_lift — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Non-GHC Repos, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_17 | main | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterBan | DiD model for Non-GHC-covered repositories subsample |  |  |  |  |  |  | 26833 | 0.913 | 0.913 | other | incidence rate ratio | 0.091 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.913” |  |
+| est_know_nghc_lift_main | main | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 18690 | 1.235 | 1.235 | difference_in_differences | ratio | 0.251 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
 
-*Why est_17 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_nghc_lift_main is the main estimate:* Main table for subgroup specification
 
-### E18 — In T1, T1 versus C on Skill Acquisition, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted)
+### est_skill_ghc_ban — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for GHC Repos, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_18 | main | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterLift | DiD model for Non-GHC-covered repositories subsample |  |  |  |  |  |  | 26833 | 1.069 | 1.069 | other | incidence rate ratio | 0.109 |  |  |  |  | User ID | p. 32 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.999 (0.031) 0” |  |
+| est_skill_ghc_ban_main | main | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 29428 | 0.838** | 0.838 | difference_in_differences | ratio | 0.062 |  |  | <0.05 |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
 
-*Why est_18 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_ghc_ban_main is the main estimate:* Main table for subgroup specification
 
-### E19 — In T1, T1 versus C on Productivity, for Novice users, at AfterBan (during the ban)
+### est_skill_ghc_lift — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for GHC Repos, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_19 | main | Table 7, col (1) Novice Productivity, row Treatment × AfterBan | DiD model for novice users subsample |  |  |  |  |  |  | 64612 | 0.848*** | 0.848 | other | incidence rate ratio | 0.036 |  |  | *** |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848***” | p. 34 ✓ “As shown in columns (1) to (3), the ban on ChatGPT led to a 15.2% decrease (calculated as 0.848 – 1) in productivity” |
+| est_skill_ghc_lift_main | main | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 29428 | 0.942 | 0.942 | difference_in_differences | ratio | 0.079 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
 
-*Why est_19 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_ghc_lift_main is the main estimate:* Main table for subgroup specification
 
-### E20 — In T1, T1 versus C on Productivity, for Novice users, at AfterLift (after the ban was lifted)
+### est_skill_nghc_ban — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Non-GHC Repos, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_20 | main | Table 7, col (1) Novice Productivity, row Treatment × AfterLift | DiD model for novice users subsample |  |  |  |  |  |  | 64612 | 0.915* | 0.915 | other | incidence rate ratio | 0.045 |  |  | * |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915*” |  |
+| est_skill_nghc_ban_main | main | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 26833 | 0.913 | 0.913 | difference_in_differences | ratio | 0.091 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterBan \| 0.948** \| 0.915** \| 0.936*** \| 0.972 \| 0.982 \| 0.972 \| 0.838** \| 0.913 \| 0.916* \|” |  |
 
-*Why est_20 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_nghc_ban_main is the main estimate:* Main table for subgroup specification
 
-### E21 — In T1, T1 versus C on Knowledge Sharing, for Novice users, at AfterBan (during the ban)
+### est_skill_nghc_lift — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Non-GHC Repos, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_21 | main | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterBan | DiD model for novice users subsample |  |  |  |  |  |  | 14396 | 0.852 | 0.852 | other | incidence rate ratio | 0.12 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.848” |  |
+| est_skill_nghc_lift_main | main | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 26833 | 1.069 | 1.069 | difference_in_differences | ratio | 0.109 |  |  |  |  | User ID | p. 32 ✓ “Treatment × AfterLift \| 0.999 \| 0.988 \| 0.993 \| 1.058 \| 1.235 \| 1.096** \| 0.942 \| 1.069 \| 1.013 \|” |  |
 
-*Why est_21 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_nghc_lift_main is the main estimate:* Main table for subgroup specification
 
-### E22 — In T1, T1 versus C on Knowledge Sharing, for Novice users, at AfterLift (after the ban was lifted)
+### est_prod_nov_ban — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Novice, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_22 | main | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterLift | DiD model for novice users subsample |  |  |  |  |  |  | 14396 | 0.950 | 0.95 | other | incidence rate ratio | 0.145 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915* (0” |  |
+| est_prod_nov_ban_main | main | Table 7, col (1) Novice Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 64612 | 0.848*** | 0.848 | difference_in_differences | ratio | 0.036 |  |  | <0.01 |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” | p. 34 ✓ “As shown in columns (1) to (3), the ban on ChatGPT led to a 15.2% decrease (calculated as 0.848 – 1) in productivity for novice users in the treated country, which they did not fully recover from in the four weeks following the lift.” |
 
-*Why est_22 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_nov_ban_main is the main estimate:* Main table for subgroup specification
 
-### E23 — In T1, T1 versus C on Skill Acquisition, for Novice users, at AfterBan (during the ban)
+### est_prod_nov_lift — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Novice, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_23 | main | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterBan | DiD model for novice users subsample |  |  |  |  |  |  | 28123 | 1.048 | 1.048 | other | incidence rate ratio | 0.082 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.848” |  |
+| est_prod_nov_lift_main | main | Table 7, col (1) Novice Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 64612 | 0.915* | 0.915 | difference_in_differences | ratio | 0.045 |  |  | <0.1 |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_23 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_nov_lift_main is the main estimate:* Main table for subgroup specification
 
-### E24 — In T1, T1 versus C on Skill Acquisition, for Novice users, at AfterLift (after the ban was lifted)
+### est_prod_int_ban — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_24 | main | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterLift | DiD model for novice users subsample |  |  |  |  |  |  | 28123 | 1.138 | 1.138 | other | incidence rate ratio | 0.1 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915” |  |
+| est_prod_int_ban_main | main | Table 7, col (2) Intermediate Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 148961 | 0.950 | 0.95 | difference_in_differences | ratio | 0.03 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” |  |
 
-*Why est_24 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_int_ban_main is the main estimate:* Main table for subgroup specification
 
-### E25 — In T1, T1 versus C on Productivity, for Intermediate users, at AfterBan (during the ban)
+### est_prod_int_lift — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_25 | main | Table 7, col (2) Intermediate Productivity, row Treatment × AfterBan | DiD model for intermediate users subsample |  |  |  |  |  |  | 148961 | 0.950 | 0.95 | other | incidence rate ratio | 0.03 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.848*** (0” |  |
+| est_prod_int_lift_main | main | Table 7, col (2) Intermediate Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 148961 | 0.991 | 0.991 | difference_in_differences | ratio | 0.038 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_25 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_int_lift_main is the main estimate:* Main table for subgroup specification
 
-### E26 — In T1, T1 versus C on Productivity, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_prod_adv_ban — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Advanced, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_26 | main | Table 7, col (2) Intermediate Productivity, row Treatment × AfterLift | DiD model for intermediate users subsample |  |  |  |  |  |  | 148961 | 0.991 | 0.991 | other | incidence rate ratio | 0.038 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915” |  |
+| est_prod_adv_ban_main | main | Table 7, col (3) Advanced Productivity, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 85059 | 1.004 | 1.004 | difference_in_differences | ratio | 0.043 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” |  |
 
-*Why est_26 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_adv_ban_main is the main estimate:* Main table for subgroup specification
 
-### E27 — In T1, T1 versus C on Knowledge Sharing, for Intermediate users, at AfterBan (during the ban)
+### est_prod_adv_lift — In OSS development on GitHub, Italy versus France and Portugal on Productivity, for Advanced, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_27 | main | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterBan | DiD model for intermediate users subsample |  |  |  |  |  |  | 62674 | 1.033 | 1.033 | other | incidence rate ratio | 0.064 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.848*** (0.036” |  |
+| est_prod_adv_lift_main | main | Table 7, col (3) Advanced Productivity, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 85059 | 1.071 | 1.071 | difference_in_differences | ratio | 0.057 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_27 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_prod_adv_lift_main is the main estimate:* Main table for subgroup specification
 
-### E28 — In T1, T1 versus C on Knowledge Sharing, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_know_nov_ban — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Novice, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_28 | main | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterLift | DiD model for intermediate users subsample |  |  |  |  |  |  | 62674 | 1.223** | 1.223 | other | incidence rate ratio | 0.099 |  |  | ** |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915” | p. 35 ✓ “However, the resumption of access led to a 22.3% increase (calculated as 1.223 – 1) in knowledge-sharing activity among intermediate users” |
+| est_know_nov_ban_main | main | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 14396 | 0.852 | 0.852 | difference_in_differences | ratio | 0.12 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” |  |
 
-*Why est_28 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_nov_ban_main is the main estimate:* Main table for subgroup specification
 
-### E29 — In T1, T1 versus C on Skill Acquisition, for Intermediate users, at AfterBan (during the ban)
+### est_know_nov_lift — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Novice, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_29 | main | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterBan | DiD model for intermediate users subsample |  |  |  |  |  |  | 30268 | 0.848** | 0.848 | other | incidence rate ratio | 0.063 |  |  | ** |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848**” |  |
+| est_know_nov_lift_main | main | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 14396 | 0.950 | 0.95 | difference_in_differences | ratio | 0.145 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_29 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_nov_lift_main is the main estimate:* Main table for subgroup specification
 
-### E30 — In T1, T1 versus C on Skill Acquisition, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_know_int_ban — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_30 | main | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterLift | DiD model for intermediate users subsample |  |  |  |  |  |  | 30268 | 0.945 | 0.945 | other | incidence rate ratio | 0.075 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915* (0.045” |  |
+| est_know_int_ban_main | main | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 62674 | 1.033 | 1.033 | difference_in_differences | ratio | 0.064 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” |  |
 
-*Why est_30 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_int_ban_main is the main estimate:* Main table for subgroup specification
 
-### E31 — In T1, T1 versus C on Productivity, for Advanced users, at AfterBan (during the ban)
+### est_know_int_lift — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_31 | main | Table 7, col (3) Advanced Productivity, row Treatment × AfterBan | DiD model for advanced users subsample |  |  |  |  |  |  | 85059 | 1.004 | 1.004 | other | incidence rate ratio | 0.043 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.848*** (0.036” |  |
+| est_know_int_lift_main | main | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 62674 | 1.223** | 1.223 | difference_in_differences | ratio | 0.099 |  |  | <0.05 |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” | p. 35 ✓ “However, the resumption of access led to a 22.3% increase (calculated as 1.223 – 1) in knowledge-sharing activity among intermediate users, with no significant changes observed for novice or advanced users.” |
 
-*Why est_31 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_int_lift_main is the main estimate:* Main table for subgroup specification
 
-### E32 — In T1, T1 versus C on Productivity, for Advanced users, at AfterLift (after the ban was lifted)
+### est_know_adv_ban — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Advanced, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_32 | main | Table 7, col (3) Advanced Productivity, row Treatment × AfterLift | DiD model for advanced users subsample |  |  |  |  |  |  | 85059 | 1.071 | 1.071 | other | incidence rate ratio | 0.057 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915* (0” |  |
+| est_know_adv_ban_main | main | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 55528 | 0.954 | 0.954 | difference_in_differences | ratio | 0.043 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” |  |
 
-*Why est_32 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_adv_ban_main is the main estimate:* Main table for subgroup specification
 
-### E33 — In T1, T1 versus C on Knowledge Sharing, for Advanced users, at AfterBan (during the ban)
+### est_know_adv_lift — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, for Advanced, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_33 | main | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterBan | DiD model for advanced users subsample |  |  |  |  |  |  | 55528 | 0.954 | 0.954 | other | incidence rate ratio | 0.043 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.848” |  |
+| est_know_adv_lift_main | main | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 55528 | 1.030 | 1.03 | difference_in_differences | ratio | 0.058 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_33 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_know_adv_lift_main is the main estimate:* Main table for subgroup specification
 
-### E34 — In T1, T1 versus C on Knowledge Sharing, for Advanced users, at AfterLift (after the ban was lifted)
+### est_skill_nov_ban — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Novice, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_34 | main | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterLift | DiD model for advanced users subsample |  |  |  |  |  |  | 55528 | 1.030 | 1.03 | other | incidence rate ratio | 0.058 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915* (0.045” |  |
+| est_skill_nov_ban_main | main | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 28123 | 1.048 | 1.048 | difference_in_differences | ratio | 0.082 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” |  |
 
-*Why est_34 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_nov_ban_main is the main estimate:* Main table for subgroup specification
 
-### E35 — In T1, T1 versus C on Skill Acquisition, for Advanced users, at AfterBan (during the ban)
+### est_skill_nov_lift — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Novice, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_35 | main | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterBan | DiD model for advanced users subsample |  |  |  |  |  |  | 12375 | 0.891 | 0.891 | other | incidence rate ratio | 0.115 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.848” |  |
+| est_skill_nov_lift_main | main | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 28123 | 1.138 | 1.138 | difference_in_differences | ratio | 0.1 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_35 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_nov_lift_main is the main estimate:* Main table for subgroup specification
 
-### E36 — In T1, T1 versus C on Skill Acquisition, for Advanced users, at AfterLift (after the ban was lifted)
+### est_skill_int_ban — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_36 | main | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterLift | DiD model for advanced users subsample |  |  |  |  |  |  | 12375 | 0.816 | 0.816 | other | incidence rate ratio | 0.117 |  |  |  |  | User ID | p. 38 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.915” |  |
+| est_skill_int_ban_main | main | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 30268 | 0.848** | 0.848 | difference_in_differences | ratio | 0.063 |  |  | <0.05 |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” | p. 36 ✓ “The ban on ChatGPT led to a 15.2% decrease (calculated as 0.848 – 1) in skill acquisition among intermediate users in the treated country.” |
 
-*Why est_36 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_skill_int_ban_main is the main estimate:* Main table for subgroup specification
 
-### E37 — In T1, T1 versus C on Project Initiation, for full sample, at AfterBan (during the ban)
+### est_skill_int_lift — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_37 | main | Table A1, col Project Initiation, row Treatment × AfterBan | DiD model, full sample, project initiation outcome |  |  |  |  |  |  | 260399 | 1.021 | 1.021 | other | incidence rate ratio | 0.029 |  |  |  |  | User ID | p. 55 ✓ “Treatment × AfterBan \| 1.021” |  |
+| est_skill_int_lift_main | main | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 30268 | 0.945 | 0.945 | difference_in_differences | ratio | 0.075 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_37 is the main estimate:* Main estimate for this estimand.
+*Why est_skill_int_lift_main is the main estimate:* Main table for subgroup specification
 
-### E38 — In T1, T1 versus C on Project Initiation, for full sample, at AfterLift (after the ban was lifted)
+### est_skill_adv_ban — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Advanced, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_38 | main | Table A1, col Project Initiation, row Treatment × AfterLift | DiD model, full sample, project initiation outcome |  |  |  |  |  |  | 260399 | 1.099*** | 1.099 | other | incidence rate ratio | 0.032 |  |  | *** |  | User ID | p. 55 ✓ “Treatment × AfterLift \| 1.099***” | p. 14 ✓ “As shown in Table A1 in the Appendix, our analysis indicates that following the lifting of the ban, project initiation... increased by 9.9%.” |
+| est_skill_adv_ban_main | main | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterBan | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 12375 | 0.891 | 0.891 | difference_in_differences | ratio | 0.115 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterBan \| 0.848*** \| 0.950 \| 1.004 \| 0.852 \| 1.033 \| 0.954 \| 1.048 \| 0.848** \| 0.891 \|” |  |
 
-*Why est_38 is the main estimate:* Main estimate for this estimand.
+*Why est_skill_adv_ban_main is the main estimate:* Main table for subgroup specification
 
-### E39 — In T1, T1 versus C on Productivity, for full sample, at Immediate Effect (first week of ban)
+### est_skill_adv_lift — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, for Advanced, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_39 | main | Table A4, col (1) Immediate Effect Productivity, row Treatment × AfterBan | DiD model restricted to first week of the ban |  |  |  |  |  |  | 171628 | 0.913*** | 0.913 | other | incidence rate ratio | 0.027 |  |  | *** |  | User ID | p. 63 ✓ “Treatment × AfterBan \| 0.913***” | p. 62 ✓ “Specifically, as shown in column (1) of Table A4, the regression using the limited-window sample indicates that the ban on ChatGPT resulted in an 8.7% decrease” |
+| est_skill_adv_lift_main | main | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  |  |  |  |  |  | 12375 | 0.816 | 0.816 | difference_in_differences | ratio | 0.117 |  |  |  |  | User ID | p. 38 ✓ “Treatment × AfterLift \| 0.915* \| 0.991 \| 1.071 \| 0.950 \| 1.223** \| 1.030 \| 1.138 \| 0.945 \| 0.816 \|” |  |
 
-*Why est_39 is the main estimate:* Main estimate for this restricted timeframe estimand.
+*Why est_skill_adv_lift_main is the main estimate:* Main table for subgroup specification
 
-### E40 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Immediate Effect (first week of ban)
+### est_init_lift — In OSS development on GitHub, Italy versus France and Portugal on Project Initiation, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_40 | main | Table A4, col (3) Immediate Effect Knowledge Sharing, row Treatment × AfterBan | DiD model restricted to first week of the ban |  |  |  |  |  |  | 66066 | 0.880* | 0.88 | other | incidence rate ratio | 0.059 |  |  | * |  | User ID | p. 63 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.913*** (0” |  |
+| est_init_lift_main | main | Table A1, col Project Initiation, row Treatment × AfterLift | Poisson regression with two-way fixed effects and controls |  | 0.22 |  |  |  |  | 260399 | 1.099*** | 1.099 | difference_in_differences | ratio | 0.032 |  |  | <0.01 |  | User ID | p. 55 ✓ “Treatment × AfterLift \| 1.099*** \|” | p. 14 ✓ “As shown in Table A1 in the Appendix, our analysis indicates that following the lifting of the ban, project initiation by software developers increased by 9.9%.” |
 
-*Why est_40 is the main estimate:* Main estimate for this restricted timeframe estimand.
+*Why est_init_lift_main is the main estimate:* Main table for this outcome
 
-### E41 — In T1, T1 versus C on Skill Acquisition, for full sample, at Immediate Effect (first week of ban)
+### est_init_ban — In OSS development on GitHub, Italy versus France and Portugal on Project Initiation, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_41 | main | Table A4, col (5) Immediate Effect Skill Acquisition, row Treatment × AfterBan | DiD model restricted to first week of the ban |  |  |  |  |  |  | 39991 | 0.937 | 0.937 | other | incidence rate ratio | 0.088 |  |  |  |  | User ID | p. 63 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 0.913*** (0.027” |  |
+| est_init_ban_1 | main | Table A1, col Project Initiation, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.22 |  |  |  |  | 260399 | 1.021 | 1.021 | ratio | incidence rate ratio | 0.029 |  |  |  |  | User ID | p. 55 ✓ “Treatment × AfterBan \| 1.021 \| (0.029)” |  |
 
-*Why est_41 is the main estimate:* Main estimate for this restricted timeframe estimand.
+*Why est_init_ban_1 is the main estimate:* Appendix table
 
-### E42 — In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for Intermediate users, at AfterBan (during the ban)
+### est_lang_gen_int_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_42 | main | Table 9, col (1) General Purpose, row Treatment × AfterBan | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 10132 | 1.202 | 1.202 | other | incidence rate ratio | 0.219 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202” |  |
+| est_lang_gen_int_ban_1 | main | Table 9, col (1) General Purpose, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.262 |  |  |  |  | 10132 | 1.202 | 1.202 | ratio | incidence rate ratio | 0.219 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202 \| 0.692* \| 0.499** \| 2.215 \| 0.867 \| 1.664 \| 0.355**” |  |
 
-*Why est_42 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_gen_int_ban_1 is the main estimate:* Main text table
 
-### E43 — In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_lang_gen_int_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_43 | main | Table 9, col (1) General Purpose, row Treatment × AfterLift | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 10132 | 1.193 | 1.193 | other | incidence rate ratio | 0.232 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193” |  |
+| est_lang_gen_int_lift_1 | main | Table 9, col (1) General Purpose, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  | 0.262 |  |  |  |  | 10132 | 1.193 | 1.193 | ratio | incidence rate ratio | 0.232 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193 \| 0.743 \| 0.593 \| 1.229 \| 0.949 \| 1.763 \| 0.794” |  |
 
-*Why est_43 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_gen_int_lift_1 is the main estimate:* Main text table
 
-### E44 — In T1, T1 versus C on New Programming Language Acquisition: Web Development, for Intermediate users, at AfterBan (during the ban)
+### est_lang_web_int_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_44 | main | Table 9, col (2) Web Development, row Treatment × AfterBan | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 15450 | 0.692* | 0.692 | other | incidence rate ratio | 0.103 |  |  | * |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.202 (0.219” | p. 42 ✓ “As shown in columns (2) , (3), and (7) of Table 9, the loss of access to ChatGPT led to a 30.8% decrease” |
+| est_lang_web_int_ban_1 | main | Table 9, col (2) Web Development, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.419 |  |  |  |  | 15450 | 0.692* | 0.692 | ratio | incidence rate ratio | 0.103 |  |  | * |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202 \| 0.692* \| 0.499** \| 2.215 \| 0.867 \| 1.664 \| 0.355**” | p. 42 ✓ “As shown in columns (2) , (3), and (7) of Table 9, the loss of access to ChatGPT led to a 30.8% decrease (calculated as 0. 692 – 1) in learning web development languages , a 50.1% decrease (calculated as 0. 499 – 1) in learning system programming languages, and a 64.5% decrease (calculated as 0.355 – 1) in learning domain-specific languages.” |
 
-*Why est_44 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_web_int_ban_1 is the main estimate:* Main text table
 
-### E45 — In T1, T1 versus C on New Programming Language Acquisition: Web Development, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_lang_web_int_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_45 | main | Table 9, col (2) Web Development, row Treatment × AfterLift | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 15450 | 0.743 | 0.743 | other | incidence rate ratio | 0.131 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 1.193 (0.232” |  |
+| est_lang_web_int_lift_1 | main | Table 9, col (2) Web Development, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  | 0.419 |  |  |  |  | 15450 | 0.743 | 0.743 | ratio | incidence rate ratio | 0.131 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193 \| 0.743 \| 0.593 \| 1.229 \| 0.949 \| 1.763 \| 0.794” |  |
 
-*Why est_45 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_web_int_lift_1 is the main estimate:* Main text table
 
-### E46 — In T1, T1 versus C on New Programming Language Acquisition: System Programming, for Intermediate users, at AfterBan (during the ban)
+### est_lang_sys_int_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_46 | main | Table 9, col (3) System Programming, row Treatment × AfterBan | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 6027 | 0.499** | 0.499 | other | incidence rate ratio | 0.121 |  |  | ** |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.202 (0.219” |  |
+| est_lang_sys_int_ban_1 | main | Table 9, col (3) System Programming, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.285 |  |  |  |  | 6027 | 0.499** | 0.499 | ratio | incidence rate ratio | 0.121 |  |  | ** |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202 \| 0.692* \| 0.499** \| 2.215 \| 0.867 \| 1.664 \| 0.355**” | p. 42 ✓ “As shown in columns (2) , (3), and (7) of Table 9, the loss of access to ChatGPT led to a 30.8% decrease (calculated as 0. 692 – 1) in learning web development languages , a 50.1% decrease (calculated as 0. 499 – 1) in learning system programming languages, and a 64.5% decrease (calculated as 0.355 – 1) in learning domain-specific languages.” |
 
-*Why est_46 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_sys_int_ban_1 is the main estimate:* Main text table
 
-### E47 — In T1, T1 versus C on New Programming Language Acquisition: System Programming, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_lang_sys_int_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_47 | main | Table 9, col (3) System Programming, row Treatment × AfterLift | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 6027 | 0.593 | 0.593 | other | incidence rate ratio | 0.172 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 1.193” |  |
+| est_lang_sys_int_lift_1 | main | Table 9, col (3) System Programming, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  | 0.285 |  |  |  |  | 6027 | 0.593 | 0.593 | ratio | incidence rate ratio | 0.172 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193 \| 0.743 \| 0.593 \| 1.229 \| 0.949 \| 1.763 \| 0.794” |  |
 
-*Why est_47 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_sys_int_lift_1 is the main estimate:* Main text table
 
-### E48 — In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for Intermediate users, at AfterBan (during the ban)
+### est_lang_sci_int_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_48 | main | Table 9, col (4) Scientific Computing, row Treatment × AfterBan | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 1401 | 2.215 | 2.215 | other | incidence rate ratio | 1.545 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.202 (0.219” |  |
+| est_lang_sci_int_ban_1 | main | Table 9, col (4) Scientific Computing, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.133 |  |  |  |  | 1401 | 2.215 | 2.215 | ratio | incidence rate ratio | 1.545 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202 \| 0.692* \| 0.499** \| 2.215 \| 0.867 \| 1.664 \| 0.355**” |  |
 
-*Why est_48 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_sci_int_ban_1 is the main estimate:* Main text table
 
-### E49 — In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_lang_sci_int_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_49 | main | Table 9, col (4) Scientific Computing, row Treatment × AfterLift | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 1401 | 1.229 | 1.229 | other | incidence rate ratio | 0.936 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 1.193 (0.232” |  |
+| est_lang_sci_int_lift_1 | main | Table 9, col (4) Scientific Computing, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  | 0.133 |  |  |  |  | 1401 | 1.229 | 1.229 | ratio | incidence rate ratio | 0.936 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193 \| 0.743 \| 0.593 \| 1.229 \| 0.949 \| 1.763 \| 0.794” |  |
 
-*Why est_49 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_sci_int_lift_1 is the main estimate:* Main text table
 
-### E50 — In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for Intermediate users, at AfterBan (during the ban)
+### est_lang_dev_int_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_50 | main | Table 9, col (5) DevOps and Configuration, row Treatment × AfterBan | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 11100 | 0.867 | 0.867 | other | incidence rate ratio | 0.141 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.202” |  |
+| est_lang_dev_int_ban_1 | main | Table 9, col (5) DevOps and Configuration, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.291 |  |  |  |  | 11100 | 0.867 | 0.867 | ratio | incidence rate ratio | 0.141 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202 \| 0.692* \| 0.499** \| 2.215 \| 0.867 \| 1.664 \| 0.355**” |  |
 
-*Why est_50 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_dev_int_ban_1 is the main estimate:* Main text table
 
-### E51 — In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_lang_dev_int_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_51 | main | Table 9, col (5) DevOps and Configuration, row Treatment × AfterLift | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 11100 | 0.949 | 0.949 | other | incidence rate ratio | 0.185 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 1.193 (0” |  |
+| est_lang_dev_int_lift_1 | main | Table 9, col (5) DevOps and Configuration, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  | 0.291 |  |  |  |  | 11100 | 0.949 | 0.949 | ratio | incidence rate ratio | 0.185 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193 \| 0.743 \| 0.593 \| 1.229 \| 0.949 \| 1.763 \| 0.794” |  |
 
-*Why est_51 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_dev_int_lift_1 is the main estimate:* Main text table
 
-### E52 — In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for Intermediate users, at AfterBan (during the ban)
+### est_lang_tem_int_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_52 | main | Table 9, col (6) Templating and Markup, row Treatment × AfterBan | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 3773 | 1.664 | 1.664 | other | incidence rate ratio | 0.65 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1” |  |
+| est_lang_tem_int_ban_1 | main | Table 9, col (6) Templating and Markup, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.183 |  |  |  |  | 3773 | 1.664 | 1.664 | ratio | incidence rate ratio | 0.65 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202 \| 0.692* \| 0.499** \| 2.215 \| 0.867 \| 1.664 \| 0.355**” |  |
 
-*Why est_52 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_tem_int_ban_1 is the main estimate:* Main text table
 
-### E53 — In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_lang_tem_int_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_53 | main | Table 9, col (6) Templating and Markup, row Treatment × AfterLift | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 3773 | 1.763 | 1.763 | other | incidence rate ratio | 0.723 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 1.193” |  |
+| est_lang_tem_int_lift_1 | main | Table 9, col (6) Templating and Markup, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  | 0.183 |  |  |  |  | 3773 | 1.763 | 1.763 | ratio | incidence rate ratio | 0.723 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193 \| 0.743 \| 0.593 \| 1.229 \| 0.949 \| 1.763 \| 0.794” |  |
 
-*Why est_53 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_tem_int_lift_1 is the main estimate:* Main text table
 
-### E54 — In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for Intermediate users, at AfterBan (during the ban)
+### est_lang_dom_int_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, for Intermediate, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_54 | main | Table 9, col (7) Domain-Specific, row Treatment × AfterBan | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 6322 | 0.355** | 0.355 | other | incidence rate ratio | 0.113 |  |  | ** |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.202” |  |
+| est_lang_dom_int_ban_1 | main | Table 9, col (7) Domain-Specific, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  | 0.224 |  |  |  |  | 6322 | 0.355** | 0.355 | ratio | incidence rate ratio | 0.113 |  |  | ** |  | User ID | p. 41 ✓ “Treatment × AfterBan \| 1.202 \| 0.692* \| 0.499** \| 2.215 \| 0.867 \| 1.664 \| 0.355**” | p. 42 ✓ “As shown in columns (2) , (3), and (7) of Table 9, the loss of access to ChatGPT led to a 30.8% decrease (calculated as 0. 692 – 1) in learning web development languages , a 50.1% decrease (calculated as 0. 499 – 1) in learning system programming languages, and a 64.5% decrease (calculated as 0.355 – 1) in learning domain-specific languages.” |
 
-*Why est_54 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_dom_int_ban_1 is the main estimate:* Main text table
 
-### E55 — In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for Intermediate users, at AfterLift (after the ban was lifted)
+### est_lang_dom_int_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, for Intermediate, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_55 | main | Table 9, col (7) Domain-Specific, row Treatment × AfterLift | DiD model, intermediate users, language cluster |  |  |  |  |  |  | 6322 | 0.794 | 0.794 | other | incidence rate ratio | 0.226 |  |  |  |  | User ID | p. 41 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 1.193 (0” |  |
+| est_lang_dom_int_lift_1 | main | Table 9, col (7) Domain-Specific, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  | 0.224 |  |  |  |  | 6322 | 0.794 | 0.794 | ratio | incidence rate ratio | 0.226 |  |  |  |  | User ID | p. 41 ✓ “Treatment × AfterLift \| 1.193 \| 0.743 \| 0.593 \| 1.229 \| 0.949 \| 1.763 \| 0.794” |  |
 
-*Why est_55 is the main estimate:* Main estimate for this specific subgroup.
+*Why est_lang_dom_int_lift_1 is the main estimate:* Main text table
 
-### E56 — In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for full sample, at AfterBan (during the ban)
+### est_lang_gen_full_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_56 | main | Table A5, col (1) General Purpose, row Treatment × AfterBan | DiD model, full sample, language cluster |  |  |  |  |  |  | 23092 | 1.187 | 1.187 | other | incidence rate ratio | 0.144 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187” |  |
+| est_lang_gen_full_ban_1 | main | Table A5, col (1) General Purpose, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 23092 | 1.187 | 1.187 | ratio | incidence rate ratio | 0.144 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187 \| 0.879 \| 0.882 \| 1.234 \| 0.908 \| 1.026 \| 0.702*” |  |
 
-*Why est_56 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_gen_full_ban_1 is the main estimate:* Appendix table
 
-### E57 — In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for full sample, at AfterLift (after the ban was lifted)
+### est_lang_gen_full_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - General Purpose, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_57 | main | Table A5, col (1) General Purpose, row Treatment × AfterLift | DiD model, full sample, language cluster |  |  |  |  |  |  | 23092 | 0.906 | 0.906 | other | incidence rate ratio | 0.121 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906” |  |
+| est_lang_gen_full_lift_1 | main | Table A5, col (1) General Purpose, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 23092 | 0.906 | 0.906 | ratio | incidence rate ratio | 0.121 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906 \| 1.041 \| 0.794 \| 0.709 \| 0.889 \| 1.013 \| 1.044” |  |
 
-*Why est_57 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_gen_full_lift_1 is the main estimate:* Appendix table
 
-### E58 — In T1, T1 versus C on New Programming Language Acquisition: Web Development, for full sample, at AfterBan (during the ban)
+### est_lang_web_full_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_58 | main | Table A5, col (2) Web Development, row Treatment × AfterBan | DiD model, full sample, language cluster |  |  |  |  |  |  | 41213 | 0.879 | 0.879 | other | incidence rate ratio | 0.081 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.187” |  |
+| est_lang_web_full_ban_1 | main | Table A5, col (2) Web Development, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 41213 | 0.879 | 0.879 | ratio | incidence rate ratio | 0.081 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187 \| 0.879 \| 0.882 \| 1.234 \| 0.908 \| 1.026 \| 0.702*” |  |
 
-*Why est_58 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_web_full_ban_1 is the main estimate:* Appendix table
 
-### E59 — In T1, T1 versus C on New Programming Language Acquisition: Web Development, for full sample, at AfterLift (after the ban was lifted)
+### est_lang_web_full_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Web Development, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_59 | main | Table A5, col (2) Web Development, row Treatment × AfterLift | DiD model, full sample, language cluster |  |  |  |  |  |  | 41213 | 1.041 | 1.041 | other | incidence rate ratio | 0.107 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.906 (0.121” |  |
+| est_lang_web_full_lift_1 | main | Table A5, col (2) Web Development, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 41213 | 1.041 | 1.041 | ratio | incidence rate ratio | 0.107 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906 \| 1.041 \| 0.794 \| 0.709 \| 0.889 \| 1.013 \| 1.044” |  |
 
-*Why est_59 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_web_full_lift_1 is the main estimate:* Appendix table
 
-### E60 — In T1, T1 versus C on New Programming Language Acquisition: System Programming, for full sample, at AfterBan (during the ban)
+### est_lang_sys_full_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_60 | main | Table A5, col (3) System Programming, row Treatment × AfterBan | DiD model, full sample, language cluster |  |  |  |  |  |  | 13235 | 0.882 | 0.882 | other | incidence rate ratio | 0.154 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.187 (0” |  |
+| est_lang_sys_full_ban_1 | main | Table A5, col (3) System Programming, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 13235 | 0.882 | 0.882 | ratio | incidence rate ratio | 0.154 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187 \| 0.879 \| 0.882 \| 1.234 \| 0.908 \| 1.026 \| 0.702*” |  |
 
-*Why est_60 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_sys_full_ban_1 is the main estimate:* Appendix table
 
-### E61 — In T1, T1 versus C on New Programming Language Acquisition: System Programming, for full sample, at AfterLift (after the ban was lifted)
+### est_lang_sys_full_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - System Programming, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_61 | main | Table A5, col (3) System Programming, row Treatment × AfterLift | DiD model, full sample, language cluster |  |  |  |  |  |  | 13235 | 0.794 | 0.794 | other | incidence rate ratio | 0.149 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.906” |  |
+| est_lang_sys_full_lift_1 | main | Table A5, col (3) System Programming, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 13235 | 0.794 | 0.794 | ratio | incidence rate ratio | 0.149 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906 \| 1.041 \| 0.794 \| 0.709 \| 0.889 \| 1.013 \| 1.044” |  |
 
-*Why est_61 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_sys_full_lift_1 is the main estimate:* Appendix table
 
-### E62 — In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for full sample, at AfterBan (during the ban)
+### est_lang_sci_full_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_62 | main | Table A5, col (4) Scientific Computing, row Treatment × AfterBan | DiD model, full sample, language cluster |  |  |  |  |  |  | 2815 | 1.234 | 1.234 | other | incidence rate ratio | 0.573 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.187 (0.144” |  |
+| est_lang_sci_full_ban_1 | main | Table A5, col (4) Scientific Computing, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 2815 | 1.234 | 1.234 | ratio | incidence rate ratio | 0.573 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187 \| 0.879 \| 0.882 \| 1.234 \| 0.908 \| 1.026 \| 0.702*” |  |
 
-*Why est_62 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_sci_full_ban_1 is the main estimate:* Appendix table
 
-### E63 — In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for full sample, at AfterLift (after the ban was lifted)
+### est_lang_sci_full_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Scientific Computing, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_63 | main | Table A5, col (4) Scientific Computing, row Treatment × AfterLift | DiD model, full sample, language cluster |  |  |  |  |  |  | 2815 | 0.709 | 0.709 | other | incidence rate ratio | 0.316 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.906” |  |
+| est_lang_sci_full_lift_1 | main | Table A5, col (4) Scientific Computing, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 2815 | 0.709 | 0.709 | ratio | incidence rate ratio | 0.316 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906 \| 1.041 \| 0.794 \| 0.709 \| 0.889 \| 1.013 \| 1.044” |  |
 
-*Why est_63 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_sci_full_lift_1 is the main estimate:* Appendix table
 
-### E64 — In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for full sample, at AfterBan (during the ban)
+### est_lang_dev_full_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_64 | main | Table A5, col (5) DevOps and Configuration, row Treatment × AfterBan | DiD model, full sample, language cluster |  |  |  |  |  |  | 22933 | 0.908 | 0.908 | other | incidence rate ratio | 0.116 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.187 (0.144) 0” |  |
+| est_lang_dev_full_ban_1 | main | Table A5, col (5) DevOps and Configuration, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 22933 | 0.908 | 0.908 | ratio | incidence rate ratio | 0.116 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187 \| 0.879 \| 0.882 \| 1.234 \| 0.908 \| 1.026 \| 0.702*” |  |
 
-*Why est_64 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_dev_full_ban_1 is the main estimate:* Appendix table
 
-### E65 — In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for full sample, at AfterLift (after the ban was lifted)
+### est_lang_dev_full_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - DevOps and Configuration, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_65 | main | Table A5, col (5) DevOps and Configuration, row Treatment × AfterLift | DiD model, full sample, language cluster |  |  |  |  |  |  | 22933 | 0.889 | 0.889 | other | incidence rate ratio | 0.121 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.906” |  |
+| est_lang_dev_full_lift_1 | main | Table A5, col (5) DevOps and Configuration, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 22933 | 0.889 | 0.889 | ratio | incidence rate ratio | 0.121 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906 \| 1.041 \| 0.794 \| 0.709 \| 0.889 \| 1.013 \| 1.044” |  |
 
-*Why est_65 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_dev_full_lift_1 is the main estimate:* Appendix table
 
-### E66 — In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for full sample, at AfterBan (during the ban)
+### est_lang_tem_full_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_66 | main | Table A5, col (6) Templating and Markup, row Treatment × AfterBan | DiD model, full sample, language cluster |  |  |  |  |  |  | 7298 | 1.026 | 1.026 | other | incidence rate ratio | 0.281 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.187 (0” |  |
+| est_lang_tem_full_ban_1 | main | Table A5, col (6) Templating and Markup, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 7298 | 1.026 | 1.026 | ratio | incidence rate ratio | 0.281 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187 \| 0.879 \| 0.882 \| 1.234 \| 0.908 \| 1.026 \| 0.702*” |  |
 
-*Why est_66 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_tem_full_ban_1 is the main estimate:* Appendix table
 
-### E67 — In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for full sample, at AfterLift (after the ban was lifted)
+### est_lang_tem_full_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Templating and Markup, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_67 | main | Table A5, col (6) Templating and Markup, row Treatment × AfterLift | DiD model, full sample, language cluster |  |  |  |  |  |  | 7298 | 1.013 | 1.013 | other | incidence rate ratio | 0.298 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.906 (0.121” |  |
+| est_lang_tem_full_lift_1 | main | Table A5, col (6) Templating and Markup, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 7298 | 1.013 | 1.013 | ratio | incidence rate ratio | 0.298 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906 \| 1.041 \| 0.794 \| 0.709 \| 0.889 \| 1.013 \| 1.044” |  |
 
-*Why est_67 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_tem_full_lift_1 is the main estimate:* Appendix table
 
-### E68 — In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for full sample, at AfterBan (during the ban)
+### est_lang_dom_full_ban — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, at AfterBan
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_68 | main | Table A5, col (7) Domain-Specific, row Treatment × AfterBan | DiD model, full sample, language cluster |  |  |  |  |  |  | 15014 | 0.702* | 0.702 | other | incidence rate ratio | 0.15 |  |  | * |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐵𝑎𝑛 1.187 (0” |  |
+| est_lang_dom_full_ban_1 | main | Table A5, col (7) Domain-Specific, row Treatment × AfterBan | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 15014 | 0.702* | 0.702 | ratio | incidence rate ratio | 0.15 |  |  | * |  | User ID | p. 66 ✓ “Treatment × AfterBan \| 1.187 \| 0.879 \| 0.882 \| 1.234 \| 0.908 \| 1.026 \| 0.702*” | p. 41 ✓ “We find no significant effect of the ban or its lift on learning any language cluster, except for a 29.8% decrease in domain-specific language learning.” |
 
-*Why est_68 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_dom_full_ban_1 is the main estimate:* Appendix table
 
-### E69 — In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for full sample, at AfterLift (after the ban was lifted)
+### est_lang_dom_full_lift — In OSS development on GitHub, Italy versus France and Portugal on New Programming Language Acquisition - Domain-Specific, at AfterLift
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_69 | main | Table A5, col (7) Domain-Specific, row Treatment × AfterLift | DiD model, full sample, language cluster |  |  |  |  |  |  | 15014 | 1.044 | 1.044 | other | incidence rate ratio | 0.203 |  |  |  |  | User ID | p. 66 ✓ “𝑇𝑟𝑒𝑎𝑡𝑚𝑒𝑛𝑡 × 𝐴𝑓𝑡𝑒𝑟𝐿𝑖𝑓𝑡 0.906 (0.121” |  |
+| est_lang_dom_full_lift_1 | main | Table A5, col (7) Domain-Specific, row Treatment × AfterLift | Poisson DiD regression with two-way fixed effects |  |  |  |  |  |  | 15014 | 1.044 | 1.044 | ratio | incidence rate ratio | 0.203 |  |  |  |  | User ID | p. 66 ✓ “Treatment × AfterLift \| 0.906 \| 1.041 \| 0.794 \| 0.709 \| 0.889 \| 1.013 \| 1.044” |  |
 
-*Why est_69 is the main estimate:* Main estimate for this estimand.
+*Why est_lang_dom_full_lift_1 is the main estimate:* Appendix table
 
-### E70 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (-8)
+### est_prod_rm8 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-8)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_70 | main | Table 5, col (1) Productivity, row Relative Week (-8) | Event study model, full sample |  |  |  |  |  |  | 298632 | 1.060 | 1.06 | other | incidence rate ratio | 0.047 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-8) \| 1.060” |  |
+| est_prod_rm8_1 | main | Table 5, col (1) Productivity, row Relative Week (-8) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 1.060 | 1.06 | ratio | incidence rate ratio | 0.047 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-8) 1.060 (0.047) 1.100 (0” |  |
 
-*Why est_70 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_rm8_1 is the main estimate:* Main text table
 
-### E71 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (-7)
+### est_prod_rm7 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-7)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_71 | main | Table 5, col (1) Productivity, row Relative Week (-7) | Event study model, full sample |  |  |  |  |  |  | 298632 | 1.066 | 1.066 | other | incidence rate ratio | 0.046 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-7) \| 1.066” |  |
+| est_prod_rm7_1 | main | Table 5, col (1) Productivity, row Relative Week (-7) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 1.066 | 1.066 | ratio | incidence rate ratio | 0.046 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-7) 1.066 (0.046) 0.998 (0.070” |  |
 
-*Why est_71 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_rm7_1 is the main estimate:* Main text table
 
-### E72 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (-6)
+### est_prod_rm6 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-6)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_72 | main | Table 5, col (1) Productivity, row Relative Week (-6) | Event study model, full sample |  |  |  |  |  |  | 298632 | 1.013 | 1.013 | other | incidence rate ratio | 0.043 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-6) \| 1.013” |  |
+| est_prod_rm6_1 | main | Table 5, col (1) Productivity, row Relative Week (-6) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 1.013 | 1.013 | ratio | incidence rate ratio | 0.043 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-6) 1.013 (0.043) 1.025 (0.068) 1” |  |
 
-*Why est_72 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_rm6_1 is the main estimate:* Main text table
 
-### E73 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (-5)
+### est_prod_rm5 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-5)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_73 | main | Table 5, col (1) Productivity, row Relative Week (-5) | Event study model, full sample |  |  |  |  |  |  | 298632 | 1.030 | 1.03 | other | incidence rate ratio | 0.041 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-5) \| 1.030” |  |
+| est_prod_rm5_1 | main | Table 5, col (1) Productivity, row Relative Week (-5) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 1.030 | 1.03 | ratio | incidence rate ratio | 0.041 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-5) 1.030 (0.041) 0.916 (0.065” |  |
 
-*Why est_73 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_rm5_1 is the main estimate:* Main text table
 
-### E74 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (-4)
+### est_prod_rm4 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_74 | main | Table 5, col (1) Productivity, row Relative Week (-4) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.994 | 0.994 | other | incidence rate ratio | 0.038 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-4) \| 0.994” |  |
+| est_prod_rm4_1 | main | Table 5, col (1) Productivity, row Relative Week (-4) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 0.994 | 0.994 | ratio | incidence rate ratio | 0.038 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-4) 0.994 (0.038) 0.991 (0.067) 1” |  |
 
-*Why est_74 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_rm4_1 is the main estimate:* Main text table
 
-### E75 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (-3)
+### est_prod_rm3 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_75 | main | Table 5, col (1) Productivity, row Relative Week (-3) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.986 | 0.986 | other | incidence rate ratio | 0.037 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-3) \| 0.986” |  |
+| est_prod_rm3_1 | main | Table 5, col (1) Productivity, row Relative Week (-3) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 0.986 | 0.986 | ratio | incidence rate ratio | 0.037 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-3) 0.986 (0.037) 1.046 (0.065” |  |
 
-*Why est_75 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_rm3_1 is the main estimate:* Main text table
 
-### E76 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (-2)
+### est_prod_rm2 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (-2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_76 | main | Table 5, col (1) Productivity, row Relative Week (-2) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.992 | 0.992 | other | incidence rate ratio | 0.036 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-2) \| 0.992” |  |
+| est_prod_rm2_1 | main | Table 5, col (1) Productivity, row Relative Week (-2) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 0.992 | 0.992 | ratio | incidence rate ratio | 0.036 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-2) 0.992 (0.036) 0.946 (0.053) 1” |  |
 
-*Why est_76 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_rm2_1 is the main estimate:* Main text table
 
-### E77 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+1)
+### est_prod_p1 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+1)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_77 | main | Table 5, col (1) Productivity, row Relative Week (+1) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.921** | 0.921 | other | incidence rate ratio | 0.032 |  |  | ** |  | User ID | p. 29 ✓ “Relative Week (+1) \| 0.921**” |  |
+| est_prod_p1_1 | main | Table 5, col (1) Productivity, row Relative Week (+1) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 0.921** | 0.921 | ratio | incidence rate ratio | 0.032 |  |  | ** |  | User ID | p. 29 ✓ “Relative Week (+1) 0.921** (0.032) 0.898 (0” |  |
 
-*Why est_77 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p1_1 is the main estimate:* Main text table
 
-### E78 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+2)
+### est_prod_p2 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_78 | main | Table 5, col (1) Productivity, row Relative Week (+2) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.971 | 0.971 | other | incidence rate ratio | 0.038 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+2) \| 0.971” |  |
+| est_prod_p2_1 | main | Table 5, col (1) Productivity, row Relative Week (+2) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 0.971 | 0.971 | ratio | incidence rate ratio | 0.038 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+2) 0.971 (0.038) 1.036 (0.065” |  |
 
-*Why est_78 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p2_1 is the main estimate:* Main text table
 
-### E79 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+3)
+### est_prod_p3 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_79 | main | Table 5, col (1) Productivity, row Relative Week (+3) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.993 | 0.993 | other | incidence rate ratio | 0.039 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+3) \| 0.993” |  |
+| est_prod_p3_1 | main | Table 5, col (1) Productivity, row Relative Week (+3) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 0.993 | 0.993 | ratio | incidence rate ratio | 0.039 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+3) 0.993 (0.039) 0.982 (0.057” |  |
 
-*Why est_79 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p3_1 is the main estimate:* Main text table
 
-### E80 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+4)
+### est_prod_p4 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_80 | main | Table 5, col (1) Productivity, row Relative Week (+4) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.926* | 0.926 | other | incidence rate ratio | 0.041 |  |  | * |  | User ID | p. 29 ✓ “Relative Week (+4) \| 0.926*” |  |
+| est_prod_p4_1 | main | Table 5, col (1) Productivity, row Relative Week (+4) | Poisson lead-lag event study regression with two-way fixed effects |  | 5.38 |  |  |  |  | 298632 | 0.926* | 0.926 | ratio | incidence rate ratio | 0.041 |  |  | * |  | User ID | p. 29 ✓ “Relative Week (+4) 0.926* (0.041) 0.990 (0.071” |  |
 
-*Why est_80 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p4_1 is the main estimate:* Main text table
 
-### E81 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+5)
+### est_prod_p5 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+5)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_81 | main | Table 5, col (1) Productivity, row Relative Week (+5) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.987 | 0.987 | other | incidence rate ratio | 0.039 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+5) \| 0.987” |  |
+| est_prod_p5_tbl5 | main | Table 5, col (1) Productivity, row Relative Week (+5) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 298632 | 0.987 | 0.987 | ratio | ratio | 0.039 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+5)” |  |
 
-*Why est_81 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p5_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E82 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+6)
+### est_prod_p6 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+6)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_82 | main | Table 5, col (1) Productivity, row Relative Week (+6) | Event study model, full sample |  |  |  |  |  |  | 298632 | 0.980 | 0.98 | other | incidence rate ratio | 0.041 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+6) \| 0.980” |  |
+| est_prod_p6_tbl5 | main | Table 5, col (1) Productivity, row Relative Week (+6) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 298632 | 0.980 | 0.98 | ratio | ratio | 0.041 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+6)” |  |
 
-*Why est_82 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p6_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E83 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+7)
+### est_prod_p7 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+7)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_83 | main | Table 5, col (1) Productivity, row Relative Week (+7) | Event study model, full sample |  |  |  |  |  |  | 298632 | 1.006 | 1.006 | other | incidence rate ratio | 0.045 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+7) \| 1.006” |  |
+| est_prod_p7_tbl5 | main | Table 5, col (1) Productivity, row Relative Week (+7) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 298632 | 1.006 | 1.006 | ratio | ratio | 0.045 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+7)” |  |
 
-*Why est_83 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p7_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E84 — In T1, T1 versus C on Productivity, for full sample, at Relative Week (+8)
+### est_prod_p8 — In OSS development on GitHub, Italy versus France and Portugal on Productivity, at Relative Week (+8)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_84 | main | Table 5, col (1) Productivity, row Relative Week (+8) | Event study model, full sample |  |  |  |  |  |  | 298632 | 1.058 | 1.058 | other | incidence rate ratio | 0.049 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+8) \| 1.058” |  |
+| est_prod_p8_tbl5 | main | Table 5, col (1) Productivity, row Relative Week (+8) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 298632 | 1.058 | 1.058 | ratio | ratio | 0.049 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+8)” |  |
 
-*Why est_84 is the main estimate:* Main estimate for this horizon.
+*Why est_prod_p8_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E85 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-8)
+### est_know_rm8 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-8)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_85 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-8) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.100 | 1.1 | other | incidence rate ratio | 0.077 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-8) \| 1.100” |  |
+| est_know_rm8_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-8) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.100 | 1.1 | ratio | ratio | 0.077 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-8)” |  |
 
-*Why est_85 is the main estimate:* Main estimate for this horizon.
+*Why est_know_rm8_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E86 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-7)
+### est_know_rm7 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-7)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_86 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-7) | Event study model, full sample |  |  |  |  |  |  | 132598 | 0.998 | 0.998 | other | incidence rate ratio | 0.07 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-7) \| 0.998” |  |
+| est_know_rm7_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-7) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 0.998 | 0.998 | ratio | ratio | 0.07 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-7)” |  |
 
-*Why est_86 is the main estimate:* Main estimate for this horizon.
+*Why est_know_rm7_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E87 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-6)
+### est_know_rm6 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-6)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_87 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-6) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.025 | 1.025 | other | incidence rate ratio | 0.068 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-6) \| 1.025” |  |
+| est_know_rm6_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-6) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.025 | 1.025 | ratio | ratio | 0.068 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-6)” |  |
 
-*Why est_87 is the main estimate:* Main estimate for this horizon.
+*Why est_know_rm6_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E88 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-5)
+### est_know_rm5 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-5)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_88 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-5) | Event study model, full sample |  |  |  |  |  |  | 132598 | 0.916 | 0.916 | other | incidence rate ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-5) \| 0.916” |  |
+| est_know_rm5_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-5) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 0.916 | 0.916 | ratio | ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-5)” |  |
 
-*Why est_88 is the main estimate:* Main estimate for this horizon.
+*Why est_know_rm5_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E89 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-4)
+### est_know_rm4 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_89 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-4) | Event study model, full sample |  |  |  |  |  |  | 132598 | 0.991 | 0.991 | other | incidence rate ratio | 0.067 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-4) \| 0.991” |  |
+| est_know_rm4_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-4) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 0.991 | 0.991 | ratio | ratio | 0.067 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-4)” |  |
 
-*Why est_89 is the main estimate:* Main estimate for this horizon.
+*Why est_know_rm4_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E90 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-3)
+### est_know_rm3 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_90 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-3) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.046 | 1.046 | other | incidence rate ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-3) \| 1.046” |  |
+| est_know_rm3_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-3) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.046 | 1.046 | ratio | ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-3)” |  |
 
-*Why est_90 is the main estimate:* Main estimate for this horizon.
+*Why est_know_rm3_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E91 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-2)
+### est_know_rm2 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (-2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_91 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-2) | Event study model, full sample |  |  |  |  |  |  | 132598 | 0.946 | 0.946 | other | incidence rate ratio | 0.053 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-2) \| 0.946” |  |
+| est_know_rm2_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (-2) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 0.946 | 0.946 | ratio | ratio | 0.053 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-2)” |  |
 
-*Why est_91 is the main estimate:* Main estimate for this horizon.
+*Why est_know_rm2_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E92 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+1)
+### est_know_p1 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+1)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_92 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+1) | Event study model, full sample |  |  |  |  |  |  | 132598 | 0.898 | 0.898 | other | incidence rate ratio | 0.062 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+1) \| 0.898” |  |
+| est_know_p1_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+1) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 0.898 | 0.898 | ratio | ratio | 0.062 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+1)” |  |
 
-*Why est_92 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p1_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E93 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+2)
+### est_know_p2 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_93 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+2) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.036 | 1.036 | other | incidence rate ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+2) \| 1.036” |  |
+| est_know_p2_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+2) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.036 | 1.036 | ratio | ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+2)” |  |
 
-*Why est_93 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p2_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E94 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+3)
+### est_know_p3 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_94 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+3) | Event study model, full sample |  |  |  |  |  |  | 132598 | 0.982 | 0.982 | other | incidence rate ratio | 0.057 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+3) \| 0.982” |  |
+| est_know_p3_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+3) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 0.982 | 0.982 | ratio | ratio | 0.057 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+3)” |  |
 
-*Why est_94 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p3_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E95 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+4)
+### est_know_p4 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_95 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+4) | Event study model, full sample |  |  |  |  |  |  | 132598 | 0.990 | 0.99 | other | incidence rate ratio | 0.071 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+4) \| 0.990” |  |
+| est_know_p4_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+4) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 0.990 | 0.99 | ratio | ratio | 0.071 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+4)” |  |
 
-*Why est_95 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p4_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E96 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+5)
+### est_know_p5 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+5)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_96 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+5) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.033 | 1.033 | other | incidence rate ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+5) \| 1.033” |  |
+| est_know_p5_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+5) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.033 | 1.033 | ratio | ratio | 0.065 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+5)” |  |
 
-*Why est_96 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p5_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E97 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+6)
+### est_know_p6 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+6)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_97 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+6) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.058 | 1.058 | other | incidence rate ratio | 0.067 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+6) \| 1.058” |  |
+| est_know_p6_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+6) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.058 | 1.058 | ratio | ratio | 0.067 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+6)” |  |
 
-*Why est_97 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p6_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E98 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+7)
+### est_know_p7 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+7)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_98 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+7) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.209*** | 1.209 | other | incidence rate ratio | 0.081 |  |  | *** |  | User ID | p. 29 ✓ “Relative Week (+7) \| 1.209***” |  |
+| est_know_p7_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+7) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.209*** | 1.209 | ratio | ratio | 0.081 |  |  | *** |  | User ID | p. 29 ✓ “Relative Week (+7)” |  |
 
-*Why est_98 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p7_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E99 — In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+8)
+### est_know_p8 — In OSS development on GitHub, Italy versus France and Portugal on Knowledge Sharing, at Relative Week (+8)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_99 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+8) | Event study model, full sample |  |  |  |  |  |  | 132598 | 1.106 | 1.106 | other | incidence rate ratio | 0.07 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+8) \| 1.106” |  |
+| est_know_p8_tbl5 | main | Table 5, col (2) Knowledge Sharing, row Relative Week (+8) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 132598 | 1.106 | 1.106 | ratio | ratio | 0.07 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+8)” |  |
 
-*Why est_99 is the main estimate:* Main estimate for this horizon.
+*Why est_know_p8_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E100 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-8)
+### est_skill_rm8 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-8)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_100 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-8) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.961 | 0.961 | other | incidence rate ratio | 0.096 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-8) \| 0.961” |  |
+| est_skill_rm8_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-8) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.961 | 0.961 | ratio | ratio | 0.096 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-8)” |  |
 
-*Why est_100 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_rm8_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E101 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-7)
+### est_skill_rm7 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-7)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_101 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-7) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.877 | 0.877 | other | incidence rate ratio | 0.088 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-7) \| 0.877” |  |
+| est_skill_rm7_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-7) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.877 | 0.877 | ratio | ratio | 0.088 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-7)” |  |
 
-*Why est_101 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_rm7_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E102 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-6)
+### est_skill_rm6 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-6)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_102 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-6) | Event study model, full sample |  |  |  |  |  |  | 70766 | 1.115 | 1.115 | other | incidence rate ratio | 0.107 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-6) \| 1.115” |  |
+| est_skill_rm6_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-6) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 1.115 | 1.115 | ratio | ratio | 0.107 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-6)” |  |
 
-*Why est_102 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_rm6_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E103 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-5)
+### est_skill_rm5 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-5)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_103 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-5) | Event study model, full sample |  |  |  |  |  |  | 70766 | 1.000 | 1.0 | other | incidence rate ratio | 0.106 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-5) \| 1.000” |  |
+| est_skill_rm5_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-5) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 1.000 | 1 | ratio | ratio | 0.106 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-5)” |  |
 
-*Why est_103 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_rm5_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E104 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-4)
+### est_skill_rm4 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_104 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-4) | Event study model, full sample |  |  |  |  |  |  | 70766 | 1.051 | 1.051 | other | incidence rate ratio | 0.099 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-4) \| 1.051” |  |
+| est_skill_rm4_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-4) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 1.051 | 1.051 | ratio | ratio | 0.099 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-4)” |  |
 
-*Why est_104 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_rm4_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E105 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-3)
+### est_skill_rm3 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_105 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-3) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.908 | 0.908 | other | incidence rate ratio | 0.085 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-3) \| 0.908” |  |
+| est_skill_rm3_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-3) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.908 | 0.908 | ratio | ratio | 0.085 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-3)” |  |
 
-*Why est_105 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_rm3_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E106 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-2)
+### est_skill_rm2 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (-2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_106 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-2) | Event study model, full sample |  |  |  |  |  |  | 70766 | 1.164 | 1.164 | other | incidence rate ratio | 0.116 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-2) \| 1.164” |  |
+| est_skill_rm2_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (-2) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 1.164 | 1.164 | ratio | ratio | 0.116 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (-2)” |  |
 
-*Why est_106 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_rm2_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E107 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+1)
+### est_skill_p1 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+1)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_107 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+1) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.938 | 0.938 | other | incidence rate ratio | 0.093 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+1) \| 0.938” |  |
+| est_skill_p1_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+1) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.938 | 0.938 | ratio | ratio | 0.093 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+1)” |  |
 
-*Why est_107 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p1_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E108 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+2)
+### est_skill_p2 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_108 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+2) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.901 | 0.901 | other | incidence rate ratio | 0.096 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+2) \| 0.901” |  |
+| est_skill_p2_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+2) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.901 | 0.901 | ratio | ratio | 0.096 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+2)” |  |
 
-*Why est_108 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p2_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E109 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+3)
+### est_skill_p3 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_109 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+3) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.965 | 0.965 | other | incidence rate ratio | 0.109 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+3) \| 0.965” |  |
+| est_skill_p3_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+3) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.965 | 0.965 | ratio | ratio | 0.109 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+3)” |  |
 
-*Why est_109 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p3_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E110 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+4)
+### est_skill_p4 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_110 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+4) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.876 | 0.876 | other | incidence rate ratio | 0.103 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+4) \| 0.876” |  |
+| est_skill_p4_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+4) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.876 | 0.876 | ratio | ratio | 0.103 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+4)” |  |
 
-*Why est_110 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p4_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E111 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+5)
+### est_skill_p5 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+5)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_111 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+5) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.998 | 0.998 | other | incidence rate ratio | 0.104 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+5) \| 0.998” |  |
+| est_skill_p5_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+5) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.998 | 0.998 | ratio | ratio | 0.104 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+5)” |  |
 
-*Why est_111 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p5_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E112 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+6)
+### est_skill_p6 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+6)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_112 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+6) | Event study model, full sample |  |  |  |  |  |  | 70766 | 0.946 | 0.946 | other | incidence rate ratio | 0.109 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+6) \| 0.946” |  |
+| est_skill_p6_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+6) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 0.946 | 0.946 | ratio | ratio | 0.109 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+6)” |  |
 
-*Why est_112 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p6_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E113 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+7)
+### est_skill_p7 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+7)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_113 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+7) | Event study model, full sample |  |  |  |  |  |  | 70766 | 1.098 | 1.098 | other | incidence rate ratio | 0.13 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+7) \| 1.098” |  |
+| est_skill_p7_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+7) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 1.098 | 1.098 | ratio | ratio | 0.13 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+7)” |  |
 
-*Why est_113 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p7_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### E114 — In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+8)
+### est_skill_p8 — In OSS development on GitHub, Italy versus France and Portugal on Skill Acquisition, at Relative Week (+8)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_114 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+8) | Event study model, full sample |  |  |  |  |  |  | 70766 | 1.077 | 1.077 | other | incidence rate ratio | 0.111 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+8) \| 1.077” |  |
+| est_skill_p8_tbl5 | main | Table 5, col (3) Skill Acquisition, row Relative Week (+8) | Poisson DiD with User and Week FE |  |  |  |  |  |  | 70766 | 1.077 | 1.077 | ratio | ratio | 0.111 |  |  |  |  | User ID | p. 29 ✓ “Relative Week (+8)” |  |
 
-*Why est_114 is the main estimate:* Main estimate for this horizon.
+*Why est_skill_p8_tbl5 is the main estimate:* Main event study presented in the text to verify dynamic effects.
 
-### Effect estimates in the exhibits that belong to no estimand
-
-- Table 4, Row 'Working Days', columns (1), (2), (3): Control variable coefficient for Working Days
-- Table 6, Row 'Working Days', all columns: Control variable coefficient for Working Days
-- Table 7, Row 'Working Days', all columns: Control variable coefficient for Working Days
-- Table A1, Row 'Working Days': Control variable coefficient for Working Days
-- Table A4, Columns (2), (4), (6): Redundant main results identical to Table 4, shown for comparison
-- Table A4, Row 'Working Days', all columns: Control variable coefficient for Working Days
+*Pass c was asked in 3 request(s) of 40, 40, 34 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 23 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "natural_experiment" (p. 3 ✓) |
 | identification_strategy | "difference_in_differences" (p. 3 ✓) |
 | experimental_design | "across_person" (p. 3 ✓) |
-| unit_of_analysis | "individual" (p. 19 ✓) |
-| data_source | ["online_platform_data"] (p. 3 ✓) |
+| unit_of_analysis | "individual" (p. 23 ✓) |
+| data_source | ["online_platform_data"] (p. 18 ✓) |
 | period_start_year | 2023 (p. 18 ✓) |
 | period_start_month | 2 |
 | period_end_year | 2023 (p. 18 ✓) |
 | period_end_month | 5 |
-| sample_size | 88022 (p. 19 ✓) |
-| preregistered | null |
-| incentivized | "no" (p. 16 ✓) |
-| focus_topic | "productivity" (p. 2 ✓) |
-| focus_topic_secondary | ["other"] [proposed: skill acquisition and knowledge sharing] (p. 2 ✓) |
+| sample_size | 88022 (p. 3 ✓) |
+| preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "not_stated" |
+| focus_topic | "productivity" (p. 13 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study analyzes a natural experiment created by a localized, four-week ban on ChatGPT in Italy. Developers in Italy are compared with developers in France and Portugal acting as the control group." |
+| study_notes | "The study exploits the temporary ban of ChatGPT in Italy as a natural experiment to study its effects on developer productivity, knowledge sharing, and skill acquisition on GitHub." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Collaborative open-source software development on GitHub" |
+| task_name | "OSS development on GitHub" |
 | task_label | "programming" (p. 11 ✓) |
-| soc_major_group | "15" (p. 3 ✓) |
-| task_structure | "open_ended" (p. 3 ✓) |
+| soc_major_group | "15" (p. 18 ✓) |
+| task_structure | "open_ended" (p. 8 ✓) |
 | task_embodiment | "remote" (p. 2 ✓) |
-| task_notes | "Observational data analyzing various tasks developers perform on GitHub, categorized into productivity, knowledge sharing, and skill acquisition." |
+| task_notes | "Participants engaged in natural open-source software development activities on GitHub over a 16-week period." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Italy (Treatment Group)" |
+| arm_label | "France and Portugal" |
 | is_baseline | true |
-| control_type | "no_ai_after" (p. 23 ✓) |
-| sample_population | "software developers located in Italy" (p. 18 ✓) |
+| control_type | "other" (p. 3 ✓) |
+| sample_population | "developers in two similar countries, France and Portugal" (p. 3 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 3 ✓) |
+| sample_expertise | "mixed" (p. 34 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["Italy"] (p. 18 ✓) |
-| n_arm | 21151 (p. 56 ✓) |
-| arm_description | "Access to ChatGPT, interrupted by a 4-week complete ban" (p. 23 ✓) |
-| arm_notes | "Because this arm represents the state without AI access (during the ban period), AI variables are coded as none/null per codebook instructions for a no-AI reference arm." |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
+| countries | ["France", "Portugal"] (p. 18 ✓) |
+| n_arm | 66871 (p. 56 ✗) |
+| arm_description | "continuous access to ChatGPT without any ban" (p. 3 ✓) |
+| arm_notes | "Developers in France and Portugal who had uninterrupted access to ChatGPT." |
+| ai_model | "ChatGPT" (p. 2 ✓) |
+| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 30 ✓) |
+| is_agentic | false (p. 7 ✓) |
+| ai_measure | "adoption" (p. 3 ✓) |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "France and Portugal (Control Group)" |
+| arm_label | "Italy" |
 | is_baseline | false |
-| control_type | null (p. 23 ✓) |
-| sample_population | "developers in two similar countries, France and Portugal" (p. 3 ✓) |
+| control_type | null (p. 3 ✓) |
+| sample_population | "all OSS developers in Italy" (p. 3 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 3 ✓) |
+| sample_expertise | "mixed" (p. 34 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["France", "Portugal"] (p. 18 ✓) |
-| n_arm | null (p. 23 ✓) |
-| arm_description | "Continuous, uninterrupted access to ChatGPT throughout the 16-week observation period" (p. 23 ✓) |
-| arm_notes | "Sum of counts for France (53,918) and Portugal (12,953)." |
-| ai_model | "ChatGPT" (p. 2 ✓) |
+| countries | ["Italy"] (p. 23 ✓) |
+| n_arm | 21151 (p. 56 ✗) |
+| arm_description | "abrupt, four-week ban on ChatGPT" (p. 3 ✓) |
+| arm_notes | "Developers in Italy who lost access to ChatGPT during the four-week ban." |
+| ai_model | "ChatGPT" (p. 3 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 30 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "adoption" (p. 3 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 228 result row(s) (114 reference-arm rows, 228 marked main). Quotes found: 383/383.
+1 task(s), 2 arm(s), 240 result row(s) (114 reference-arm rows, 228 marked main). Quotes found: 409/411.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) Productivity, row Treatment × AfterBan |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 0.936*** | 0.021 | *** | Table 4, col (1) Productivity, row Treatment × AfterBan |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) Productivity, row Treatment × AfterLift |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.993 | 0.026 |  | Table 4, col (1) Productivity, row Treatment × AfterLift |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 4, col (2) Knowledge Sharing, row Treatment × AfterBan |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 0.972 | 0.035 |  | Table 4, col (2) Knowledge Sharing, row Treatment × AfterBan |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 4, col (2) Knowledge Sharing, row Treatment × AfterLift |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.096** | 0.05 | ** | Table 4, col (2) Knowledge Sharing, row Treatment × AfterLift |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 4, col (3) Skill Acquisition, row Treatment × AfterBan |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 0.916* | 0.047 | * | Table 4, col (3) Skill Acquisition, row Treatment × AfterBan |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 4, col (3) Skill Acquisition, row Treatment × AfterLift |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.013 | 0.054 |  | Table 4, col (3) Skill Acquisition, row Treatment × AfterLift |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | GHC-covered repositories | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterBan |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | GHC-covered repositories | AfterBan (during the ban) | main | ✓ |  |  |  | 0.948** | 0.024 | ** | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterBan |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | GHC-covered repositories | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterLift |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | GHC-covered repositories | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.999 | 0.031 |  | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterLift |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | GHC-covered repositories | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterBan |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | GHC-covered repositories | AfterBan (during the ban) | main | ✓ |  |  |  | 0.972 | 0.035 |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterBan |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | GHC-covered repositories | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterLift |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | GHC-covered repositories | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.058 | 0.046 |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterLift |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | GHC-covered repositories | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterBan |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | GHC-covered repositories | AfterBan (during the ban) | main | ✓ |  |  |  | 0.838** | 0.062 | ** | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterBan |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | GHC-covered repositories | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterLift |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | GHC-covered repositories | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.942 | 0.079 |  | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterLift |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Non-GHC-covered repositories | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterBan |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Non-GHC-covered repositories | AfterBan (during the ban) | main | ✓ |  |  |  | 0.915** | 0.041 | ** | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterBan |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterLift |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.988 | 0.05 |  | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterLift |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Non-GHC-covered repositories | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterBan |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Non-GHC-covered repositories | AfterBan (during the ban) | main | ✓ |  |  |  | 0.982 | 0.153 |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterBan |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterLift |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.235 | 0.251 |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterLift |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Non-GHC-covered repositories | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterBan |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Non-GHC-covered repositories | AfterBan (during the ban) | main | ✓ |  |  |  | 0.913 | 0.091 |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterBan |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterLift |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Non-GHC-covered repositories | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.069 | 0.109 |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterLift |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Novice users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Novice Productivity, row Treatment × AfterBan |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Novice users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.848*** | 0.036 | *** | Table 7, col (1) Novice Productivity, row Treatment × AfterBan |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Novice users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Novice Productivity, row Treatment × AfterLift |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Novice users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.915* | 0.045 | * | Table 7, col (1) Novice Productivity, row Treatment × AfterLift |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Novice users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterBan |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Novice users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.852 | 0.12 |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterBan |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Novice users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterLift |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Novice users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.950 | 0.145 |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterLift |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Novice users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterBan |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Novice users | AfterBan (during the ban) | main | ✓ |  |  |  | 1.048 | 0.082 |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterBan |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Novice users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterLift |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Novice users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.138 | 0.1 |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterLift |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterBan |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.950 | 0.03 |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterBan |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterLift |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.991 | 0.038 |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterLift |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterBan |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 1.033 | 0.064 |  | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterBan |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterLift |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.223** | 0.099 | ** | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterLift |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterBan |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.848** | 0.063 | ** | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterBan |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterLift |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.945 | 0.075 |  | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterLift |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Advanced users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterBan |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Advanced users | AfterBan (during the ban) | main | ✓ |  |  |  | 1.004 | 0.043 |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterBan |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | Advanced users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterLift |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | Advanced users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.071 | 0.057 |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterLift |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Advanced users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterBan |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Advanced users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.954 | 0.043 |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterBan |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Advanced users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterLift |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | Advanced users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.030 | 0.058 |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterLift |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Advanced users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterBan |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Advanced users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.891 | 0.115 |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterBan |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | Advanced users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterLift |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | Advanced users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.816 | 0.117 |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterLift |
-| T1 | C |  | Project Initiation | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A1, col Project Initiation, row Treatment × AfterBan |
-| T1 | T1 | C | Project Initiation | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 1.021 | 0.029 |  | Table A1, col Project Initiation, row Treatment × AfterBan |
-| T1 | C |  | Project Initiation | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A1, col Project Initiation, row Treatment × AfterLift |
-| T1 | T1 | C | Project Initiation | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.099*** | 0.032 | *** | Table A1, col Project Initiation, row Treatment × AfterLift |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Immediate Effect (first week of ban) | reference | ✓ |  |  |  |  |  |  | Table A4, col (1) Immediate Effect Productivity, row Treatment × AfterBan |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Immediate Effect (first week of ban) | main | ✓ |  |  |  | 0.913*** | 0.027 | *** | Table A4, col (1) Immediate Effect Productivity, row Treatment × AfterBan |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Immediate Effect (first week of ban) | reference | ✓ |  |  |  |  |  |  | Table A4, col (3) Immediate Effect Knowledge Sharing, row Treatment × AfterBan |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Immediate Effect (first week of ban) | main | ✓ |  |  |  | 0.880* | 0.059 | * | Table A4, col (3) Immediate Effect Knowledge Sharing, row Treatment × AfterBan |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Immediate Effect (first week of ban) | reference | ✓ |  |  |  |  |  |  | Table A4, col (5) Immediate Effect Skill Acquisition, row Treatment × AfterBan |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Immediate Effect (first week of ban) | main | ✓ |  |  |  | 0.937 | 0.088 |  | Table A4, col (5) Immediate Effect Skill Acquisition, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: General Purpose | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) General Purpose, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: General Purpose | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 1.202 | 0.219 |  | Table 9, col (1) General Purpose, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: General Purpose | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) General Purpose, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: General Purpose | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.193 | 0.232 |  | Table 9, col (1) General Purpose, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Web Development | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 9, col (2) Web Development, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Web Development | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.692* | 0.103 | * | Table 9, col (2) Web Development, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Web Development | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 9, col (2) Web Development, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Web Development | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.743 | 0.131 |  | Table 9, col (2) Web Development, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: System Programming | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 9, col (3) System Programming, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: System Programming | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.499** | 0.121 | ** | Table 9, col (3) System Programming, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: System Programming | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 9, col (3) System Programming, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: System Programming | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.593 | 0.172 |  | Table 9, col (3) System Programming, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Scientific Computing | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Scientific Computing, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Scientific Computing | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 2.215 | 1.545 |  | Table 9, col (4) Scientific Computing, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Scientific Computing | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Scientific Computing, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Scientific Computing | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.229 | 0.936 |  | Table 9, col (4) Scientific Computing, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: DevOps and Configuration | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: DevOps and Configuration | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.867 | 0.141 |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: DevOps and Configuration | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: DevOps and Configuration | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.949 | 0.185 |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Templating and Markup | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 9, col (6) Templating and Markup, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Templating and Markup | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 1.664 | 0.65 |  | Table 9, col (6) Templating and Markup, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Templating and Markup | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 9, col (6) Templating and Markup, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Templating and Markup | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.763 | 0.723 |  | Table 9, col (6) Templating and Markup, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Domain-Specific | Intermediate users | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table 9, col (7) Domain-Specific, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Domain-Specific | Intermediate users | AfterBan (during the ban) | main | ✓ |  |  |  | 0.355** | 0.113 | ** | Table 9, col (7) Domain-Specific, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Domain-Specific | Intermediate users | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table 9, col (7) Domain-Specific, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Domain-Specific | Intermediate users | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.794 | 0.226 |  | Table 9, col (7) Domain-Specific, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: General Purpose | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A5, col (1) General Purpose, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: General Purpose | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 1.187 | 0.144 |  | Table A5, col (1) General Purpose, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: General Purpose | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A5, col (1) General Purpose, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: General Purpose | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.906 | 0.121 |  | Table A5, col (1) General Purpose, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Web Development | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A5, col (2) Web Development, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Web Development | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 0.879 | 0.081 |  | Table A5, col (2) Web Development, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Web Development | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A5, col (2) Web Development, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Web Development | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.041 | 0.107 |  | Table A5, col (2) Web Development, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: System Programming | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A5, col (3) System Programming, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: System Programming | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 0.882 | 0.154 |  | Table A5, col (3) System Programming, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: System Programming | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A5, col (3) System Programming, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: System Programming | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.794 | 0.149 |  | Table A5, col (3) System Programming, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Scientific Computing | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A5, col (4) Scientific Computing, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Scientific Computing | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 1.234 | 0.573 |  | Table A5, col (4) Scientific Computing, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Scientific Computing | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A5, col (4) Scientific Computing, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Scientific Computing | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.709 | 0.316 |  | Table A5, col (4) Scientific Computing, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: DevOps and Configuration | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: DevOps and Configuration | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 0.908 | 0.116 |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: DevOps and Configuration | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: DevOps and Configuration | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 0.889 | 0.121 |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Templating and Markup | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A5, col (6) Templating and Markup, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Templating and Markup | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 1.026 | 0.281 |  | Table A5, col (6) Templating and Markup, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Templating and Markup | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A5, col (6) Templating and Markup, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Templating and Markup | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.013 | 0.298 |  | Table A5, col (6) Templating and Markup, row Treatment × AfterLift |
-| T1 | C |  | New Programming Language Acquisition: Domain-Specific | full sample | AfterBan (during the ban) | reference | ✓ |  |  |  |  |  |  | Table A5, col (7) Domain-Specific, row Treatment × AfterBan |
-| T1 | T1 | C | New Programming Language Acquisition: Domain-Specific | full sample | AfterBan (during the ban) | main | ✓ |  |  |  | 0.702* | 0.15 | * | Table A5, col (7) Domain-Specific, row Treatment × AfterBan |
-| T1 | C |  | New Programming Language Acquisition: Domain-Specific | full sample | AfterLift (after the ban was lifted) | reference | ✓ |  |  |  |  |  |  | Table A5, col (7) Domain-Specific, row Treatment × AfterLift |
-| T1 | T1 | C | New Programming Language Acquisition: Domain-Specific | full sample | AfterLift (after the ban was lifted) | main | ✓ |  |  |  | 1.044 | 0.203 |  | Table A5, col (7) Domain-Specific, row Treatment × AfterLift |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-8) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-8) | main | ✓ |  |  |  | 1.060 | 0.047 |  | Table 5, col (1) Productivity, row Relative Week (-8) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-7) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-7) | main | ✓ |  |  |  | 1.066 | 0.046 |  | Table 5, col (1) Productivity, row Relative Week (-7) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-6) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-6) | main | ✓ |  |  |  | 1.013 | 0.043 |  | Table 5, col (1) Productivity, row Relative Week (-6) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-5) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-5) | main | ✓ |  |  |  | 1.030 | 0.041 |  | Table 5, col (1) Productivity, row Relative Week (-5) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-4) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-4) | main | ✓ |  |  |  | 0.994 | 0.038 |  | Table 5, col (1) Productivity, row Relative Week (-4) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-3) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-3) | main | ✓ |  |  |  | 0.986 | 0.037 |  | Table 5, col (1) Productivity, row Relative Week (-3) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-2) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (-2) | main | ✓ |  |  |  | 0.992 | 0.036 |  | Table 5, col (1) Productivity, row Relative Week (-2) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+1) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+1) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+1) | main | ✓ |  |  |  | 0.921** | 0.032 | ** | Table 5, col (1) Productivity, row Relative Week (+1) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+2) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+2) | main | ✓ |  |  |  | 0.971 | 0.038 |  | Table 5, col (1) Productivity, row Relative Week (+2) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+3) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+3) | main | ✓ |  |  |  | 0.993 | 0.039 |  | Table 5, col (1) Productivity, row Relative Week (+3) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+4) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+4) | main | ✓ |  |  |  | 0.926* | 0.041 | * | Table 5, col (1) Productivity, row Relative Week (+4) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+5) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+5) | main | ✓ |  |  |  | 0.987 | 0.039 |  | Table 5, col (1) Productivity, row Relative Week (+5) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+6) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+6) | main | ✓ |  |  |  | 0.980 | 0.041 |  | Table 5, col (1) Productivity, row Relative Week (+6) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+7) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+7) | main | ✓ |  |  |  | 1.006 | 0.045 |  | Table 5, col (1) Productivity, row Relative Week (+7) |
-| T1 | C |  | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+8) |
-| T1 | T1 | C | Productivity (Repository creations, code commits, and pull requests) | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.058 | 0.049 |  | Table 5, col (1) Productivity, row Relative Week (+8) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-8) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-8) | main | ✓ |  |  |  | 1.100 | 0.077 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-8) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-7) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-7) | main | ✓ |  |  |  | 0.998 | 0.07 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-7) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-6) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-6) | main | ✓ |  |  |  | 1.025 | 0.068 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-6) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-5) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-5) | main | ✓ |  |  |  | 0.916 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-5) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-4) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-4) | main | ✓ |  |  |  | 0.991 | 0.067 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-4) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-3) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-3) | main | ✓ |  |  |  | 1.046 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-3) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-2) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (-2) | main | ✓ |  |  |  | 0.946 | 0.053 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-2) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+1) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+1) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+1) | main | ✓ |  |  |  | 0.898 | 0.062 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+1) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+2) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+2) | main | ✓ |  |  |  | 1.036 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+2) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+3) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+3) | main | ✓ |  |  |  | 0.982 | 0.057 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+3) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+4) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+4) | main | ✓ |  |  |  | 0.990 | 0.071 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+4) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+5) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+5) | main | ✓ |  |  |  | 1.033 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+5) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+6) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+6) | main | ✓ |  |  |  | 1.058 | 0.067 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+6) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+7) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+7) | main | ✓ |  |  |  | 1.209*** | 0.081 | *** | Table 5, col (2) Knowledge Sharing, row Relative Week (+7) |
-| T1 | C |  | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+8) |
-| T1 | T1 | C | Knowledge Sharing (Pull request reviews, issue reports, and discussion participations) | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.106 | 0.07 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+8) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-8) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-8) | main | ✓ |  |  |  | 0.961 | 0.096 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-8) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-7) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-7) | main | ✓ |  |  |  | 0.877 | 0.088 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-7) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-6) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-6) | main | ✓ |  |  |  | 1.115 | 0.107 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-6) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-5) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-5) | main | ✓ |  |  |  | 1.000 | 0.106 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-5) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-4) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-4) | main | ✓ |  |  |  | 1.051 | 0.099 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-4) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-3) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-3) | main | ✓ |  |  |  | 0.908 | 0.085 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-3) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-2) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (-2) | main | ✓ |  |  |  | 1.164 | 0.116 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-2) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+1) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+1) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+1) | main | ✓ |  |  |  | 0.938 | 0.093 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+1) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+2) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+2) | main | ✓ |  |  |  | 0.901 | 0.096 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+2) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+3) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+3) | main | ✓ |  |  |  | 0.965 | 0.109 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+3) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+4) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+4) | main | ✓ |  |  |  | 0.876 | 0.103 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+4) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+5) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+5) | main | ✓ |  |  |  | 0.998 | 0.104 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+5) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+6) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+6) | main | ✓ |  |  |  | 0.946 | 0.109 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+6) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+7) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+7) | main | ✓ |  |  |  | 1.098 | 0.13 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+7) |
-| T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
-| T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.077 | 0.111 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
+| T1 | C |  | Productivity | full sample | AfterBan | reference | ✓ |  | 5.38 |  |  |  |  | Table 4, col (1) Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | full sample | AfterBan | main | ✓ |  |  |  | 0.936*** | 0.021 | <0.01 | Table 4, col (1) Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | full sample | AfterBan | robustness |  |  |  |  | 0.936*** | 0.021 | <0.01 | Table 6, col (3) Main Results Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | full sample | AfterBan | robustness |  |  |  |  | 0.936*** | 0.021 | <0.01 | Table A4, col (2) Overall Effect Productivity, row Treatment × AfterBan |
+| T1 | C |  | Productivity | full sample | AfterLift | reference | ✓ |  | 5.38 |  |  |  |  | Table 4, col (1) Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | full sample | AfterLift | main | ✓ |  |  |  | 0.993 | 0.026 |  | Table 4, col (1) Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | full sample | AfterLift | robustness |  |  |  |  | 0.993 | 0.026 |  | Table 6, col (3) Main Results Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | full sample | AfterLift | robustness |  |  |  |  | 0.993 | 0.026 |  | Table A4, col (2) Overall Effect Productivity, row Treatment × AfterLift |
+| T1 | C |  | Knowledge Sharing | full sample | AfterBan | reference | ✓ |  | 0.52 |  |  |  |  | Table 4, col (2) Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | full sample | AfterBan | main | ✓ |  |  |  | 0.972 | 0.035 |  | Table 4, col (2) Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | full sample | AfterBan | robustness |  |  |  |  | 0.972 | 0.035 |  | Table 6, col (6) Main Results Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | full sample | AfterBan | robustness |  |  |  |  | 0.972 | 0.035 |  | Table A4, col (4) Overall Effect Knowledge Sharing, row Treatment × AfterBan |
+| T1 | C |  | Knowledge Sharing | full sample | AfterLift | reference | ✓ |  | 0.52 |  |  |  |  | Table 4, col (2) Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | full sample | AfterLift | main | ✓ |  |  |  | 1.096** | 0.05 | <0.05 | Table 4, col (2) Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | full sample | AfterLift | robustness |  |  |  |  | 1.096** | 0.05 | <0.05 | Table 6, col (6) Main Results Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | full sample | AfterLift | robustness |  |  |  |  | 1.096** | 0.05 | <0.05 | Table A4, col (4) Overall Effect Knowledge Sharing, row Treatment × AfterLift |
+| T1 | C |  | Skill Acquisition | full sample | AfterBan | reference | ✓ |  | 0.64 |  |  |  |  | Table 4, col (3) Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | full sample | AfterBan | main | ✓ |  |  |  | 0.916* | 0.047 | <0.1 | Table 4, col (3) Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | full sample | AfterBan | robustness |  |  |  |  | 0.916* | 0.047 | <0.1 | Table 6, col (9) Main Results Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | full sample | AfterBan | robustness |  |  |  |  | 0.916* | 0.047 | <0.1 | Table A4, col (6) Overall Effect Skill Acquisition, row Treatment × AfterBan |
+| T1 | C |  | Skill Acquisition | full sample | AfterLift | reference | ✓ |  | 0.64 |  |  |  |  | Table 4, col (3) Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | full sample | AfterLift | main | ✓ |  |  |  | 1.013 | 0.054 |  | Table 4, col (3) Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | full sample | AfterLift | robustness |  |  |  |  | 1.013 | 0.054 |  | Table 6, col (9) Main Results Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | full sample | AfterLift | robustness |  |  |  |  | 1.013 | 0.054 |  | Table A4, col (6) Overall Effect Skill Acquisition, row Treatment × AfterLift |
+| T1 | C |  | Productivity | full sample | Immediate Effect | reference | ✓ |  |  |  |  |  |  | Table A4, col (1) Immediate Effect Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | full sample | Immediate Effect | main | ✓ |  |  |  | 0.913*** | 0.027 | <0.01 | Table A4, col (1) Immediate Effect Productivity, row Treatment × AfterBan |
+| T1 | C |  | Knowledge Sharing | full sample | Immediate Effect | reference | ✓ |  |  |  |  |  |  | Table A4, col (3) Immediate Effect Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | full sample | Immediate Effect | main | ✓ |  |  |  | 0.880* | 0.059 | <0.1 | Table A4, col (3) Immediate Effect Knowledge Sharing, row Treatment × AfterBan |
+| T1 | C |  | Skill Acquisition | full sample | Immediate Effect | reference | ✓ |  |  |  |  |  |  | Table A4, col (5) Immediate Effect Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | full sample | Immediate Effect | main | ✓ |  |  |  | 0.937 | 0.088 |  | Table A4, col (5) Immediate Effect Skill Acquisition, row Treatment × AfterBan |
+| T1 | C |  | Productivity | GHC Repos | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | GHC Repos | AfterBan | main | ✓ |  |  |  | 0.948** | 0.024 | <0.05 | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterBan |
+| T1 | C |  | Productivity | GHC Repos | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | GHC Repos | AfterLift | main | ✓ |  |  |  | 0.999 | 0.031 |  | Table 6, col (1) GHC Repos Productivity, row Treatment × AfterLift |
+| T1 | C |  | Productivity | Non-GHC Repos | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | Non-GHC Repos | AfterBan | main | ✓ |  |  |  | 0.915** | 0.041 | <0.05 | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterBan |
+| T1 | C |  | Productivity | Non-GHC Repos | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | Non-GHC Repos | AfterLift | main | ✓ |  |  |  | 0.988 | 0.05 |  | Table 6, col (2) Non-GHC Repos Productivity, row Treatment × AfterLift |
+| T1 | C |  | Knowledge Sharing | GHC Repos | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | GHC Repos | AfterBan | main | ✓ |  |  |  | 0.972 | 0.035 |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterBan |
+| T1 | C |  | Knowledge Sharing | GHC Repos | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | GHC Repos | AfterLift | main | ✓ |  |  |  | 1.058 | 0.046 |  | Table 6, col (4) GHC Repos Knowledge Sharing, row Treatment × AfterLift |
+| T1 | C |  | Knowledge Sharing | Non-GHC Repos | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | Non-GHC Repos | AfterBan | main | ✓ |  |  |  | 0.982 | 0.153 |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterBan |
+| T1 | C |  | Knowledge Sharing | Non-GHC Repos | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | Non-GHC Repos | AfterLift | main | ✓ |  |  |  | 1.235 | 0.251 |  | Table 6, col (5) Non-GHC Repos Knowledge Sharing, row Treatment × AfterLift |
+| T1 | C |  | Skill Acquisition | GHC Repos | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | GHC Repos | AfterBan | main | ✓ |  |  |  | 0.838** | 0.062 | <0.05 | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterBan |
+| T1 | C |  | Skill Acquisition | GHC Repos | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | GHC Repos | AfterLift | main | ✓ |  |  |  | 0.942 | 0.079 |  | Table 6, col (7) GHC Repos Skill Acquisition, row Treatment × AfterLift |
+| T1 | C |  | Skill Acquisition | Non-GHC Repos | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | Non-GHC Repos | AfterBan | main | ✓ |  |  |  | 0.913 | 0.091 |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterBan |
+| T1 | C |  | Skill Acquisition | Non-GHC Repos | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | Non-GHC Repos | AfterLift | main | ✓ |  |  |  | 1.069 | 0.109 |  | Table 6, col (8) Non-GHC Repos Skill Acquisition, row Treatment × AfterLift |
+| T1 | C |  | Productivity | Novice | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Novice Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | Novice | AfterBan | main | ✓ |  |  |  | 0.848*** | 0.036 | <0.01 | Table 7, col (1) Novice Productivity, row Treatment × AfterBan |
+| T1 | C |  | Productivity | Novice | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Novice Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | Novice | AfterLift | main | ✓ |  |  |  | 0.915* | 0.045 | <0.1 | Table 7, col (1) Novice Productivity, row Treatment × AfterLift |
+| T1 | C |  | Productivity | Intermediate | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | Intermediate | AfterBan | main | ✓ |  |  |  | 0.950 | 0.03 |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterBan |
+| T1 | C |  | Productivity | Intermediate | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | Intermediate | AfterLift | main | ✓ |  |  |  | 0.991 | 0.038 |  | Table 7, col (2) Intermediate Productivity, row Treatment × AfterLift |
+| T1 | C |  | Productivity | Advanced | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterBan |
+| T1 | T1 | C | Productivity | Advanced | AfterBan | main | ✓ |  |  |  | 1.004 | 0.043 |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterBan |
+| T1 | C |  | Productivity | Advanced | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterLift |
+| T1 | T1 | C | Productivity | Advanced | AfterLift | main | ✓ |  |  |  | 1.071 | 0.057 |  | Table 7, col (3) Advanced Productivity, row Treatment × AfterLift |
+| T1 | C |  | Knowledge Sharing | Novice | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | Novice | AfterBan | main | ✓ |  |  |  | 0.852 | 0.12 |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterBan |
+| T1 | C |  | Knowledge Sharing | Novice | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | Novice | AfterLift | main | ✓ |  |  |  | 0.950 | 0.145 |  | Table 7, col (4) Novice Knowledge Sharing, row Treatment × AfterLift |
+| T1 | C |  | Knowledge Sharing | Intermediate | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | Intermediate | AfterBan | main | ✓ |  |  |  | 1.033 | 0.064 |  | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterBan |
+| T1 | C |  | Knowledge Sharing | Intermediate | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | Intermediate | AfterLift | main | ✓ |  |  |  | 1.223** | 0.099 | <0.05 | Table 7, col (5) Intermediate Knowledge Sharing, row Treatment × AfterLift |
+| T1 | C |  | Knowledge Sharing | Advanced | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterBan |
+| T1 | T1 | C | Knowledge Sharing | Advanced | AfterBan | main | ✓ |  |  |  | 0.954 | 0.043 |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterBan |
+| T1 | C |  | Knowledge Sharing | Advanced | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterLift |
+| T1 | T1 | C | Knowledge Sharing | Advanced | AfterLift | main | ✓ |  |  |  | 1.030 | 0.058 |  | Table 7, col (6) Advanced Knowledge Sharing, row Treatment × AfterLift |
+| T1 | C |  | Skill Acquisition | Novice | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | Novice | AfterBan | main | ✓ |  |  |  | 1.048 | 0.082 |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterBan |
+| T1 | C |  | Skill Acquisition | Novice | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | Novice | AfterLift | main | ✓ |  |  |  | 1.138 | 0.1 |  | Table 7, col (7) Novice Skill Acquisition, row Treatment × AfterLift |
+| T1 | C |  | Skill Acquisition | Intermediate | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | Intermediate | AfterBan | main | ✓ |  |  |  | 0.848** | 0.063 | <0.05 | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterBan |
+| T1 | C |  | Skill Acquisition | Intermediate | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | Intermediate | AfterLift | main | ✓ |  |  |  | 0.945 | 0.075 |  | Table 7, col (8) Intermediate Skill Acquisition, row Treatment × AfterLift |
+| T1 | C |  | Skill Acquisition | Advanced | AfterBan | reference | ✓ |  |  |  |  |  |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterBan |
+| T1 | T1 | C | Skill Acquisition | Advanced | AfterBan | main | ✓ |  |  |  | 0.891 | 0.115 |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterBan |
+| T1 | C |  | Skill Acquisition | Advanced | AfterLift | reference | ✓ |  |  |  |  |  |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterLift |
+| T1 | T1 | C | Skill Acquisition | Advanced | AfterLift | main | ✓ |  |  |  | 0.816 | 0.117 |  | Table 7, col (9) Advanced Skill Acquisition, row Treatment × AfterLift |
+| T1 | C |  | Project Initiation | full sample | AfterLift | reference | ✓ |  | 0.22 |  |  |  |  | Table A1, col Project Initiation, row Treatment × AfterLift |
+| T1 | T1 | C | Project Initiation | full sample | AfterLift | main | ✓ |  |  |  | 1.099*** | 0.032 | <0.01 | Table A1, col Project Initiation, row Treatment × AfterLift |
+| T1 | C |  | Project Initiation | full sample | AfterBan | reference | ✓ |  | 0.22 |  |  |  |  | Table A1, col Project Initiation, row Treatment × AfterBan |
+| T1 | T1 | C | Project Initiation | full sample | AfterBan | main | ✓ |  |  |  | 1.021 | 0.029 |  | Table A1, col Project Initiation, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - General Purpose | Intermediate | AfterBan | reference | ✓ |  | 0.262 |  |  |  |  | Table 9, col (1) General Purpose, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - General Purpose | Intermediate | AfterBan | main | ✓ |  |  |  | 1.202 | 0.219 |  | Table 9, col (1) General Purpose, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - General Purpose | Intermediate | AfterLift | reference | ✓ |  | 0.262 |  |  |  |  | Table 9, col (1) General Purpose, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - General Purpose | Intermediate | AfterLift | main | ✓ |  |  |  | 1.193 | 0.232 |  | Table 9, col (1) General Purpose, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Web Development | Intermediate | AfterBan | reference | ✓ |  | 0.419 |  |  |  |  | Table 9, col (2) Web Development, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Web Development | Intermediate | AfterBan | main | ✓ |  |  |  | 0.692* | 0.103 | * | Table 9, col (2) Web Development, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Web Development | Intermediate | AfterLift | reference | ✓ |  | 0.419 |  |  |  |  | Table 9, col (2) Web Development, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Web Development | Intermediate | AfterLift | main | ✓ |  |  |  | 0.743 | 0.131 |  | Table 9, col (2) Web Development, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - System Programming | Intermediate | AfterBan | reference | ✓ |  | 0.285 |  |  |  |  | Table 9, col (3) System Programming, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - System Programming | Intermediate | AfterBan | main | ✓ |  |  |  | 0.499** | 0.121 | ** | Table 9, col (3) System Programming, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - System Programming | Intermediate | AfterLift | reference | ✓ |  | 0.285 |  |  |  |  | Table 9, col (3) System Programming, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - System Programming | Intermediate | AfterLift | main | ✓ |  |  |  | 0.593 | 0.172 |  | Table 9, col (3) System Programming, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Scientific Computing | Intermediate | AfterBan | reference | ✓ |  | 0.133 |  |  |  |  | Table 9, col (4) Scientific Computing, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Scientific Computing | Intermediate | AfterBan | main | ✓ |  |  |  | 2.215 | 1.545 |  | Table 9, col (4) Scientific Computing, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Scientific Computing | Intermediate | AfterLift | reference | ✓ |  | 0.133 |  |  |  |  | Table 9, col (4) Scientific Computing, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Scientific Computing | Intermediate | AfterLift | main | ✓ |  |  |  | 1.229 | 0.936 |  | Table 9, col (4) Scientific Computing, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - DevOps and Configuration | Intermediate | AfterBan | reference | ✓ |  | 0.291 |  |  |  |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - DevOps and Configuration | Intermediate | AfterBan | main | ✓ |  |  |  | 0.867 | 0.141 |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - DevOps and Configuration | Intermediate | AfterLift | reference | ✓ |  | 0.291 |  |  |  |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - DevOps and Configuration | Intermediate | AfterLift | main | ✓ |  |  |  | 0.949 | 0.185 |  | Table 9, col (5) DevOps and Configuration, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Templating and Markup | Intermediate | AfterBan | reference | ✓ |  | 0.183 |  |  |  |  | Table 9, col (6) Templating and Markup, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Templating and Markup | Intermediate | AfterBan | main | ✓ |  |  |  | 1.664 | 0.65 |  | Table 9, col (6) Templating and Markup, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Templating and Markup | Intermediate | AfterLift | reference | ✓ |  | 0.183 |  |  |  |  | Table 9, col (6) Templating and Markup, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Templating and Markup | Intermediate | AfterLift | main | ✓ |  |  |  | 1.763 | 0.723 |  | Table 9, col (6) Templating and Markup, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Domain-Specific | Intermediate | AfterBan | reference | ✓ |  | 0.224 |  |  |  |  | Table 9, col (7) Domain-Specific, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Domain-Specific | Intermediate | AfterBan | main | ✓ |  |  |  | 0.355** | 0.113 | ** | Table 9, col (7) Domain-Specific, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Domain-Specific | Intermediate | AfterLift | reference | ✓ |  | 0.224 |  |  |  |  | Table 9, col (7) Domain-Specific, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Domain-Specific | Intermediate | AfterLift | main | ✓ |  |  |  | 0.794 | 0.226 |  | Table 9, col (7) Domain-Specific, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - General Purpose | full sample | AfterBan | reference | ✓ |  |  |  |  |  |  | Table A5, col (1) General Purpose, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - General Purpose | full sample | AfterBan | main | ✓ |  |  |  | 1.187 | 0.144 |  | Table A5, col (1) General Purpose, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - General Purpose | full sample | AfterLift | reference | ✓ |  |  |  |  |  |  | Table A5, col (1) General Purpose, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - General Purpose | full sample | AfterLift | main | ✓ |  |  |  | 0.906 | 0.121 |  | Table A5, col (1) General Purpose, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Web Development | full sample | AfterBan | reference | ✓ |  |  |  |  |  |  | Table A5, col (2) Web Development, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Web Development | full sample | AfterBan | main | ✓ |  |  |  | 0.879 | 0.081 |  | Table A5, col (2) Web Development, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Web Development | full sample | AfterLift | reference | ✓ |  |  |  |  |  |  | Table A5, col (2) Web Development, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Web Development | full sample | AfterLift | main | ✓ |  |  |  | 1.041 | 0.107 |  | Table A5, col (2) Web Development, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - System Programming | full sample | AfterBan | reference | ✓ |  |  |  |  |  |  | Table A5, col (3) System Programming, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - System Programming | full sample | AfterBan | main | ✓ |  |  |  | 0.882 | 0.154 |  | Table A5, col (3) System Programming, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - System Programming | full sample | AfterLift | reference | ✓ |  |  |  |  |  |  | Table A5, col (3) System Programming, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - System Programming | full sample | AfterLift | main | ✓ |  |  |  | 0.794 | 0.149 |  | Table A5, col (3) System Programming, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Scientific Computing | full sample | AfterBan | reference | ✓ |  |  |  |  |  |  | Table A5, col (4) Scientific Computing, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Scientific Computing | full sample | AfterBan | main | ✓ |  |  |  | 1.234 | 0.573 |  | Table A5, col (4) Scientific Computing, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Scientific Computing | full sample | AfterLift | reference | ✓ |  |  |  |  |  |  | Table A5, col (4) Scientific Computing, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Scientific Computing | full sample | AfterLift | main | ✓ |  |  |  | 0.709 | 0.316 |  | Table A5, col (4) Scientific Computing, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - DevOps and Configuration | full sample | AfterBan | reference | ✓ |  |  |  |  |  |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - DevOps and Configuration | full sample | AfterBan | main | ✓ |  |  |  | 0.908 | 0.116 |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - DevOps and Configuration | full sample | AfterLift | reference | ✓ |  |  |  |  |  |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - DevOps and Configuration | full sample | AfterLift | main | ✓ |  |  |  | 0.889 | 0.121 |  | Table A5, col (5) DevOps and Configuration, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Templating and Markup | full sample | AfterBan | reference | ✓ |  |  |  |  |  |  | Table A5, col (6) Templating and Markup, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Templating and Markup | full sample | AfterBan | main | ✓ |  |  |  | 1.026 | 0.281 |  | Table A5, col (6) Templating and Markup, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Templating and Markup | full sample | AfterLift | reference | ✓ |  |  |  |  |  |  | Table A5, col (6) Templating and Markup, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Templating and Markup | full sample | AfterLift | main | ✓ |  |  |  | 1.013 | 0.298 |  | Table A5, col (6) Templating and Markup, row Treatment × AfterLift |
+| T1 | C |  | New Programming Language Acquisition - Domain-Specific | full sample | AfterBan | reference | ✓ |  |  |  |  |  |  | Table A5, col (7) Domain-Specific, row Treatment × AfterBan |
+| T1 | T1 | C | New Programming Language Acquisition - Domain-Specific | full sample | AfterBan | main | ✓ |  |  |  | 0.702* | 0.15 | * | Table A5, col (7) Domain-Specific, row Treatment × AfterBan |
+| T1 | C |  | New Programming Language Acquisition - Domain-Specific | full sample | AfterLift | reference | ✓ |  |  |  |  |  |  | Table A5, col (7) Domain-Specific, row Treatment × AfterLift |
+| T1 | T1 | C | New Programming Language Acquisition - Domain-Specific | full sample | AfterLift | main | ✓ |  |  |  | 1.044 | 0.203 |  | Table A5, col (7) Domain-Specific, row Treatment × AfterLift |
+| T1 | C |  | Productivity | full sample | Relative Week (-8) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-8) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (-8) | main | ✓ |  |  |  | 1.060 | 0.047 |  | Table 5, col (1) Productivity, row Relative Week (-8) |
+| T1 | C |  | Productivity | full sample | Relative Week (-7) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-7) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (-7) | main | ✓ |  |  |  | 1.066 | 0.046 |  | Table 5, col (1) Productivity, row Relative Week (-7) |
+| T1 | C |  | Productivity | full sample | Relative Week (-6) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-6) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (-6) | main | ✓ |  |  |  | 1.013 | 0.043 |  | Table 5, col (1) Productivity, row Relative Week (-6) |
+| T1 | C |  | Productivity | full sample | Relative Week (-5) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-5) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (-5) | main | ✓ |  |  |  | 1.030 | 0.041 |  | Table 5, col (1) Productivity, row Relative Week (-5) |
+| T1 | C |  | Productivity | full sample | Relative Week (-4) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-4) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (-4) | main | ✓ |  |  |  | 0.994 | 0.038 |  | Table 5, col (1) Productivity, row Relative Week (-4) |
+| T1 | C |  | Productivity | full sample | Relative Week (-3) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-3) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (-3) | main | ✓ |  |  |  | 0.986 | 0.037 |  | Table 5, col (1) Productivity, row Relative Week (-3) |
+| T1 | C |  | Productivity | full sample | Relative Week (-2) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (-2) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (-2) | main | ✓ |  |  |  | 0.992 | 0.036 |  | Table 5, col (1) Productivity, row Relative Week (-2) |
+| T1 | C |  | Productivity | full sample | Relative Week (+1) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+1) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+1) | main | ✓ |  |  |  | 0.921** | 0.032 | ** | Table 5, col (1) Productivity, row Relative Week (+1) |
+| T1 | C |  | Productivity | full sample | Relative Week (+2) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+2) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+2) | main | ✓ |  |  |  | 0.971 | 0.038 |  | Table 5, col (1) Productivity, row Relative Week (+2) |
+| T1 | C |  | Productivity | full sample | Relative Week (+3) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+3) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+3) | main | ✓ |  |  |  | 0.993 | 0.039 |  | Table 5, col (1) Productivity, row Relative Week (+3) |
+| T1 | C |  | Productivity | full sample | Relative Week (+4) | reference | ✓ |  | 5.38 |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+4) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+4) | main | ✓ |  |  |  | 0.926* | 0.041 | * | Table 5, col (1) Productivity, row Relative Week (+4) |
+| T1 | C |  | Productivity | full sample | Relative Week (+5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+5) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+5) | main | ✓ |  |  |  | 0.987 | 0.039 |  | Table 5, col (1) Productivity, row Relative Week (+5) |
+| T1 | C |  | Productivity | full sample | Relative Week (+6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+6) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+6) | main | ✓ |  |  |  | 0.980 | 0.041 |  | Table 5, col (1) Productivity, row Relative Week (+6) |
+| T1 | C |  | Productivity | full sample | Relative Week (+7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+7) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+7) | main | ✓ |  |  |  | 1.006 | 0.045 |  | Table 5, col (1) Productivity, row Relative Week (+7) |
+| T1 | C |  | Productivity | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Productivity, row Relative Week (+8) |
+| T1 | T1 | C | Productivity | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.058 | 0.049 |  | Table 5, col (1) Productivity, row Relative Week (+8) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (-8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-8) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (-8) | main | ✓ |  |  |  | 1.100 | 0.077 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-8) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (-7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-7) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (-7) | main | ✓ |  |  |  | 0.998 | 0.07 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-7) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (-6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-6) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (-6) | main | ✓ |  |  |  | 1.025 | 0.068 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-6) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (-5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-5) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (-5) | main | ✓ |  |  |  | 0.916 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-5) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (-4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-4) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (-4) | main | ✓ |  |  |  | 0.991 | 0.067 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-4) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (-3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-3) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (-3) | main | ✓ |  |  |  | 1.046 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-3) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (-2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-2) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (-2) | main | ✓ |  |  |  | 0.946 | 0.053 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (-2) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+1) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+1) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+1) | main | ✓ |  |  |  | 0.898 | 0.062 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+1) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+2) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+2) | main | ✓ |  |  |  | 1.036 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+2) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+3) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+3) | main | ✓ |  |  |  | 0.982 | 0.057 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+3) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+4) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+4) | main | ✓ |  |  |  | 0.990 | 0.071 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+4) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+5) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+5) | main | ✓ |  |  |  | 1.033 | 0.065 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+5) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+6) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+6) | main | ✓ |  |  |  | 1.058 | 0.067 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+6) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+7) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+7) | main | ✓ |  |  |  | 1.209*** | 0.081 | *** | Table 5, col (2) Knowledge Sharing, row Relative Week (+7) |
+| T1 | C |  | Knowledge Sharing | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+8) |
+| T1 | T1 | C | Knowledge Sharing | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.106 | 0.07 |  | Table 5, col (2) Knowledge Sharing, row Relative Week (+8) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (-8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-8) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (-8) | main | ✓ |  |  |  | 0.961 | 0.096 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-8) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (-7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-7) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (-7) | main | ✓ |  |  |  | 0.877 | 0.088 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-7) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (-6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-6) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (-6) | main | ✓ |  |  |  | 1.115 | 0.107 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-6) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (-5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-5) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (-5) | main | ✓ |  |  |  | 1.000 | 0.106 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-5) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (-4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-4) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (-4) | main | ✓ |  |  |  | 1.051 | 0.099 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-4) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (-3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-3) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (-3) | main | ✓ |  |  |  | 0.908 | 0.085 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-3) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (-2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (-2) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (-2) | main | ✓ |  |  |  | 1.164 | 0.116 |  | Table 5, col (3) Skill Acquisition, row Relative Week (-2) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+1) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+1) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+1) | main | ✓ |  |  |  | 0.938 | 0.093 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+1) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+2) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+2) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+2) | main | ✓ |  |  |  | 0.901 | 0.096 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+2) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+3) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+3) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+3) | main | ✓ |  |  |  | 0.965 | 0.109 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+3) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+4) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+4) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+4) | main | ✓ |  |  |  | 0.876 | 0.103 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+4) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+5) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+5) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+5) | main | ✓ |  |  |  | 0.998 | 0.104 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+5) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+6) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+6) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+6) | main | ✓ |  |  |  | 0.946 | 0.109 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+6) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+7) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+7) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+7) | main | ✓ |  |  |  | 1.098 | 0.13 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+7) |
+| T1 | C |  | Skill Acquisition | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
+| T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.077 | 0.111 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
 
-### Checks: 55 failing, 259 warnings
+### Checks: 60 failing, 386 warnings
 
-- **fail** `tasks[0].results[5].effect:effect_value` number_not_in_quote: effect_value = -0.972 does not appear in its quote
-- **fail** `tasks[0].results[7].effect:effect_value` number_not_in_quote: effect_value = -1.096 does not appear in its quote
-- **fail** `tasks[0].results[9].effect:effect_value` number_not_in_quote: effect_value = -0.916 does not appear in its quote
-- **fail** `tasks[0].results[11].effect:effect_value` number_not_in_quote: effect_value = -1.013 does not appear in its quote
-- **fail** `tasks[0].results[17].effect:effect_value` number_not_in_quote: effect_value = -0.972 does not appear in its quote
-- **fail** `tasks[0].results[19].effect:effect_value` number_not_in_quote: effect_value = -1.058 does not appear in its quote
-- **fail** `tasks[0].results[21].effect:effect_value` number_not_in_quote: effect_value = -0.838 does not appear in its quote
-- **fail** `tasks[0].results[23].effect:effect_value` number_not_in_quote: effect_value = -0.942 does not appear in its quote
-- **fail** `tasks[0].results[25].effect:effect_value` number_not_in_quote: effect_value = -0.915 does not appear in its quote
-- **fail** `tasks[0].results[27].effect:effect_value` number_not_in_quote: effect_value = -0.988 does not appear in its quote
-- **fail** `tasks[0].results[29].effect:effect_value` number_not_in_quote: effect_value = -0.982 does not appear in its quote
-- **fail** `tasks[0].results[31].effect:effect_value` number_not_in_quote: effect_value = -1.235 does not appear in its quote
-- **fail** `tasks[0].results[35].effect:effect_value` number_not_in_quote: effect_value = -1.069 does not appear in its quote
-- **fail** `tasks[0].results[37].effect:se` number_not_in_quote: se = 0.036 does not appear in its quote
-- **fail** `tasks[0].results[41].effect:effect_value` number_not_in_quote: effect_value = -0.852 does not appear in its quote
-- **fail** `tasks[0].results[43].effect:effect_value` number_not_in_quote: effect_value = -0.95 does not appear in its quote
-- **fail** `tasks[0].results[45].effect:effect_value` number_not_in_quote: effect_value = -1.048 does not appear in its quote
-- **fail** `tasks[0].results[47].effect:effect_value` number_not_in_quote: effect_value = -1.138 does not appear in its quote
-- **fail** `tasks[0].results[49].effect:effect_value` number_not_in_quote: effect_value = -0.95 does not appear in its quote
-- **fail** `tasks[0].results[51].effect:effect_value` number_not_in_quote: effect_value = -0.991 does not appear in its quote
-- **fail** `tasks[0].results[53].effect:effect_value` number_not_in_quote: effect_value = -1.033 does not appear in its quote
-- **fail** `tasks[0].results[55].effect:se` number_not_in_quote: se = 0.099 does not appear in its quote
-- **fail** `tasks[0].results[59].effect:effect_value` number_not_in_quote: effect_value = -0.945 does not appear in its quote
-- **fail** `tasks[0].results[61].effect:effect_value` number_not_in_quote: effect_value = -1.004 does not appear in its quote
-- **fail** `tasks[0].results[63].effect:effect_value` number_not_in_quote: effect_value = -1.071 does not appear in its quote
-- **fail** `tasks[0].results[65].effect:effect_value` number_not_in_quote: effect_value = -0.954 does not appear in its quote
-- **fail** `tasks[0].results[67].effect:effect_value` number_not_in_quote: effect_value = -1.03 does not appear in its quote
-- **fail** `tasks[0].results[69].effect:effect_value` number_not_in_quote: effect_value = -0.891 does not appear in its quote
-- **fail** `tasks[0].results[71].effect:effect_value` number_not_in_quote: effect_value = -0.816 does not appear in its quote
-- **fail** `tasks[0].results[79].effect:effect_value` number_not_in_quote: effect_value = -0.88 does not appear in its quote
-- **fail** `tasks[0].results[81].effect:effect_value` number_not_in_quote: effect_value = -0.937 does not appear in its quote
-- **fail** `tasks[0].results[87].effect:effect_value` number_not_in_quote: effect_value = -0.692 does not appear in its quote
-- **fail** `tasks[0].results[89].effect:effect_value` number_not_in_quote: effect_value = -0.743 does not appear in its quote
-- **fail** `tasks[0].results[91].effect:effect_value` number_not_in_quote: effect_value = -0.499 does not appear in its quote
-- **fail** `tasks[0].results[93].effect:effect_value` number_not_in_quote: effect_value = -0.593 does not appear in its quote
-- **fail** `tasks[0].results[95].effect:effect_value` number_not_in_quote: effect_value = -2.215 does not appear in its quote
-- **fail** `tasks[0].results[97].effect:effect_value` number_not_in_quote: effect_value = -1.229 does not appear in its quote
-- **fail** `tasks[0].results[99].effect:effect_value` number_not_in_quote: effect_value = -0.867 does not appear in its quote
-- **fail** `tasks[0].results[101].effect:effect_value` number_not_in_quote: effect_value = -0.949 does not appear in its quote
-- **fail** `tasks[0].results[103].effect:effect_value` number_not_in_quote: effect_value = -1.664 does not appear in its quote
-- **fail** `tasks[0].results[105].effect:effect_value` number_not_in_quote: effect_value = -1.763 does not appear in its quote
-- **fail** `tasks[0].results[107].effect:effect_value` number_not_in_quote: effect_value = -0.355 does not appear in its quote
-- **fail** `tasks[0].results[109].effect:effect_value` number_not_in_quote: effect_value = -0.794 does not appear in its quote
-- **fail** `tasks[0].results[115].effect:effect_value` number_not_in_quote: effect_value = -0.879 does not appear in its quote
-- **fail** `tasks[0].results[117].effect:effect_value` number_not_in_quote: effect_value = -1.041 does not appear in its quote
-- **fail** `tasks[0].results[119].effect:effect_value` number_not_in_quote: effect_value = -0.882 does not appear in its quote
-- **fail** `tasks[0].results[121].effect:effect_value` number_not_in_quote: effect_value = -0.794 does not appear in its quote
-- **fail** `tasks[0].results[123].effect:effect_value` number_not_in_quote: effect_value = -1.234 does not appear in its quote
-- **fail** `tasks[0].results[125].effect:effect_value` number_not_in_quote: effect_value = -0.709 does not appear in its quote
-- **fail** `tasks[0].results[127].effect:effect_value` number_not_in_quote: effect_value = -0.908 does not appear in its quote
-- **fail** `tasks[0].results[129].effect:effect_value` number_not_in_quote: effect_value = -0.889 does not appear in its quote
-- **fail** `tasks[0].results[131].effect:effect_value` number_not_in_quote: effect_value = -1.026 does not appear in its quote
-- **fail** `tasks[0].results[133].effect:effect_value` number_not_in_quote: effect_value = -1.013 does not appear in its quote
-- **fail** `tasks[0].results[135].effect:effect_value` number_not_in_quote: effect_value = -0.702 does not appear in its quote
-- **fail** `tasks[0].results[137].effect:effect_value` number_not_in_quote: effect_value = -1.044 does not appear in its quote
+- **fail** `tasks[0].arms[0].n_arm` quote_not_found: quote not found in the PDF text (p. 56): "Count France | Count Portugal"
+- **fail** `tasks[0].arms[1].n_arm` quote_not_found: quote not found in the PDF text (p. 56): "Count Italy"
+- **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 66871 does not appear in its quote
+- **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 21151 does not appear in its quote
+- **fail** `tasks[0].results[17].effect:effect_value` number_not_in_quote: effect_value = 0.916 does not appear in its quote
+- **fail** `tasks[0].results[17].effect:se` number_not_in_quote: se = 0.047 does not appear in its quote
+- **fail** `tasks[0].results[21].effect:effect_value` number_not_in_quote: effect_value = 1.013 does not appear in its quote
+- **fail** `tasks[0].results[23].effect:effect_value` number_not_in_quote: effect_value = 1.013 does not appear in its quote
+- **fail** `tasks[0].results[27].effect:effect_value` number_not_in_quote: effect_value = 0.88 does not appear in its quote
+- **fail** `tasks[0].results[27].effect:se` number_not_in_quote: se = 0.059 does not appear in its quote
+- **fail** `tasks[0].results[29].effect:effect_value` number_not_in_quote: effect_value = 0.937 does not appear in its quote
+- **fail** `tasks[0].results[55].effect:se` number_not_in_quote: se = 0.036 does not appear in its quote
+- **fail** `tasks[0].results[94].stats:mean` number_not_in_quote: mean = 0.262 does not appear in its quote
+- **fail** `tasks[0].results[96].stats:mean` number_not_in_quote: mean = 0.262 does not appear in its quote
+- **fail** `tasks[0].results[98].stats:mean` number_not_in_quote: mean = 0.419 does not appear in its quote
+- **fail** `tasks[0].results[100].stats:mean` number_not_in_quote: mean = 0.419 does not appear in its quote
+- **fail** `tasks[0].results[102].stats:mean` number_not_in_quote: mean = 0.285 does not appear in its quote
+- **fail** `tasks[0].results[104].stats:mean` number_not_in_quote: mean = 0.285 does not appear in its quote
+- **fail** `tasks[0].results[106].stats:mean` number_not_in_quote: mean = 0.133 does not appear in its quote
+- **fail** `tasks[0].results[108].stats:mean` number_not_in_quote: mean = 0.133 does not appear in its quote
+- **fail** `tasks[0].results[110].stats:mean` number_not_in_quote: mean = 0.291 does not appear in its quote
+- **fail** `tasks[0].results[112].stats:mean` number_not_in_quote: mean = 0.291 does not appear in its quote
+- **fail** `tasks[0].results[114].stats:mean` number_not_in_quote: mean = 0.183 does not appear in its quote
+- **fail** `tasks[0].results[116].stats:mean` number_not_in_quote: mean = 0.183 does not appear in its quote
+- **fail** `tasks[0].results[118].stats:mean` number_not_in_quote: mean = 0.224 does not appear in its quote
+- **fail** `tasks[0].results[120].stats:mean` number_not_in_quote: mean = 0.224 does not appear in its quote
+- **fail** `tasks[0].results[173].effect:effect_value` number_not_in_quote: effect_value = 0.987 does not appear in its quote
+- **fail** `tasks[0].results[175].effect:effect_value` number_not_in_quote: effect_value = 0.98 does not appear in its quote
+- **fail** `tasks[0].results[177].effect:effect_value` number_not_in_quote: effect_value = 1.006 does not appear in its quote
+- **fail** `tasks[0].results[179].effect:effect_value` number_not_in_quote: effect_value = 1.058 does not appear in its quote
+- **fail** `tasks[0].results[181].effect:effect_value` number_not_in_quote: effect_value = 1.1 does not appear in its quote
+- **fail** `tasks[0].results[183].effect:effect_value` number_not_in_quote: effect_value = 0.998 does not appear in its quote
+- **fail** `tasks[0].results[185].effect:effect_value` number_not_in_quote: effect_value = 1.025 does not appear in its quote
+- **fail** `tasks[0].results[187].effect:effect_value` number_not_in_quote: effect_value = 0.916 does not appear in its quote
+- **fail** `tasks[0].results[189].effect:effect_value` number_not_in_quote: effect_value = 0.991 does not appear in its quote
+- **fail** `tasks[0].results[191].effect:effect_value` number_not_in_quote: effect_value = 1.046 does not appear in its quote
+- **fail** `tasks[0].results[193].effect:effect_value` number_not_in_quote: effect_value = 0.946 does not appear in its quote
+- **fail** `tasks[0].results[195].effect:effect_value` number_not_in_quote: effect_value = 0.898 does not appear in its quote
+- **fail** `tasks[0].results[197].effect:effect_value` number_not_in_quote: effect_value = 1.036 does not appear in its quote
+- **fail** `tasks[0].results[199].effect:effect_value` number_not_in_quote: effect_value = 0.982 does not appear in its quote
+- **fail** `tasks[0].results[201].effect:effect_value` number_not_in_quote: effect_value = 0.99 does not appear in its quote
+- **fail** `tasks[0].results[203].effect:effect_value` number_not_in_quote: effect_value = 1.033 does not appear in its quote
+- **fail** `tasks[0].results[205].effect:effect_value` number_not_in_quote: effect_value = 1.058 does not appear in its quote
+- **fail** `tasks[0].results[207].effect:effect_value` number_not_in_quote: effect_value = 1.209 does not appear in its quote
+- **fail** `tasks[0].results[209].effect:effect_value` number_not_in_quote: effect_value = 1.106 does not appear in its quote
+- **fail** `tasks[0].results[211].effect:effect_value` number_not_in_quote: effect_value = 0.961 does not appear in its quote
+- **fail** `tasks[0].results[213].effect:effect_value` number_not_in_quote: effect_value = 0.877 does not appear in its quote
+- **fail** `tasks[0].results[215].effect:effect_value` number_not_in_quote: effect_value = 1.115 does not appear in its quote
+- **fail** `tasks[0].results[217].effect:effect_value` number_not_in_quote: effect_value = 1 does not appear in its quote
+- **fail** `tasks[0].results[219].effect:effect_value` number_not_in_quote: effect_value = 1.051 does not appear in its quote
+- **fail** `tasks[0].results[221].effect:effect_value` number_not_in_quote: effect_value = 0.908 does not appear in its quote
+- **fail** `tasks[0].results[223].effect:effect_value` number_not_in_quote: effect_value = 1.164 does not appear in its quote
+- **fail** `tasks[0].results[225].effect:effect_value` number_not_in_quote: effect_value = 0.938 does not appear in its quote
+- **fail** `tasks[0].results[227].effect:effect_value` number_not_in_quote: effect_value = 0.901 does not appear in its quote
+- **fail** `tasks[0].results[229].effect:effect_value` number_not_in_quote: effect_value = 0.965 does not appear in its quote
+- **fail** `tasks[0].results[231].effect:effect_value` number_not_in_quote: effect_value = 0.876 does not appear in its quote
+- **fail** `tasks[0].results[233].effect:effect_value` number_not_in_quote: effect_value = 0.998 does not appear in its quote
+- **fail** `tasks[0].results[235].effect:effect_value` number_not_in_quote: effect_value = 0.946 does not appear in its quote
+- **fail** `tasks[0].results[237].effect:effect_value` number_not_in_quote: effect_value = 1.098 does not appear in its quote
+- **fail** `tasks[0].results[239].effect:effect_value` number_not_in_quote: effect_value = 1.077 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 298632 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 298632 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 298632 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.026 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.035 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 70766 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.047 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 70766 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.054 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 149410 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.024 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 149410 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.031 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 79373 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.035 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 79373 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.046 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 29428 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.062 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 29428 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.079 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 108043 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.041 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 108043 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 18690 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.153 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` n_not_in_quote: n_obs = 18690 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.251 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 26833 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 26833 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.109 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` n_not_in_quote: n_obs = 64612 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 64612 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.045 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 14396 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.12 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 14396 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.145 is on the cited page but not in the quote
-- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 28123 is on the cited page but not in the quote
-- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 28123 is on the cited page but not in the quote
-- **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 148961 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.03 is on the cited page but not in the quote
-- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 148961 is on the cited page but not in the quote
-- **warn** `tasks[0].results[51].effect:se` number_on_page_not_in_quote: se = 0.038 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 62674 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:se` number_on_page_not_in_quote: se = 0.064 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:n_obs` n_not_in_quote: n_obs = 62674 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[57].effect:n_obs` number_on_page_not_in_quote: n_obs = 30268 is on the cited page but not in the quote
-- **warn** `tasks[0].results[57].effect:se` number_on_page_not_in_quote: se = 0.063 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:n_obs` number_on_page_not_in_quote: n_obs = 30268 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:se` number_on_page_not_in_quote: se = 0.075 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:n_obs` number_on_page_not_in_quote: n_obs = 85059 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:se` number_on_page_not_in_quote: se = 0.043 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 298632 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 298632 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.026 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 298632 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.035 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.035 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 132598 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` n_not_in_quote: n_obs = 70766 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 70766 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.047 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 70766 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.047 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 70766 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.054 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 70766 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.054 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 70766 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.054 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 171628 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` n_not_in_quote: n_obs = 66066 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[29].effect:n_obs` n_not_in_quote: n_obs = 39991 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.088 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 149410 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.024 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 149410 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.031 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 108043 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.041 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 108043 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 79373 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.035 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 79373 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.046 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 18690 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.153 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 18690 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.251 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 29428 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.062 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 29428 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.079 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 26833 is on the cited page but not in the quote
+- **warn** `tasks[0].results[51].effect:se` number_on_page_not_in_quote: se = 0.091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 26833 is on the cited page but not in the quote
+- **warn** `tasks[0].results[53].effect:se` number_on_page_not_in_quote: se = 0.109 is on the cited page but not in the quote
+- **warn** `tasks[0].results[55].effect:n_obs` n_not_in_quote: n_obs = 64612 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[57].effect:n_obs` number_on_page_not_in_quote: n_obs = 64612 is on the cited page but not in the quote
+- **warn** `tasks[0].results[57].effect:se` number_on_page_not_in_quote: se = 0.045 is on the cited page but not in the quote
 - …
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 11 of 11
 - estimands: 114 in both runs, 0 only here, 0 only in r2
-- estimates: 114 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/14, tasks 4/4, arms 14/16
-- design cells over 0 runs and the primary: 30 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- estimates: 126 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/14, tasks 3/4, arms 12/16
+- design cells over 0 runs and the primary: 22 agree, 11 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
 - `study.experimental_design`: 'within_person' by 2 of 3 readings; also across_person (1)
-- `study.preregistered`: 'not_stated' by 2 of 3 readings; also None (1)
-- `tasks[0].arms[0].sample_expertise`: 'mixed' by 2 of 3 readings; also expert (1)
-- `tasks[0].arms[1].sample_expertise`: 'mixed' by 2 of 3 readings; also expert (1)
+- `study.incentivized`: 'not_stated' by 2 of 3 readings; also no (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('other',) (1)
+- `tasks[0].task_label`: None by 2 of 3 readings; also programming (1)
+- `tasks[0].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also mixed (1)
+- `tasks[0].arms[0].sample_representativeness`: 'population_wide' by 2 of 3 readings; also non_representative_sample (1)
+- `tasks[0].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also mixed (1)
+- `tasks[0].arms[1].sample_representativeness`: 'population_wide' by 2 of 3 readings; also non_representative_sample (1)
+- `tasks[0].arms[1].ai_role`: 'open_ended_assistance' by 2 of 3 readings; also none (1)
+- `tasks[0].arms[1].is_agentic`: False by 2 of 3 readings; also None (1)
+- `tasks[0].arms[1].ai_measure`: 'adoption' by 2 of 3 readings; also None (1)

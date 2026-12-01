@@ -11,7 +11,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "Participants performed a single core activity of judging and rating the veracity of news headlines without external resources, which fits evaluating_classifying."
+     "reason": "Participants perform a single task of judging the veracity of given news headlines and classifying them as true, false, or unsure with no external resources."
     },
     "r2": {
      "entry_type": "single_task",
@@ -20,7 +20,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "Participants performed a single core activity of judging and rating the veracity of given news headlines with an AI assistant, which falls under evaluating_classifying."
+     "reason": "Participants performed a single core activity of judging and classifying the veracity of given news headlines without external sources, which directly fits evaluating_classifying."
     }
    },
    "entry_type": "single_task",
@@ -30,9 +30,69 @@
    "proposed": "",
    "confidence": 1.0,
    "also": [],
-   "task_label_d": "classification_detection"
+   "task_label_d": "evaluating_classifying"
   },
   "T2": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
+     "task_label": "evaluating_classifying",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "Participants performed a single core activity of judging given news headlines and classifying each as True, False, or Unsure without external sources."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "evaluating_classifying",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "Participants performed a single activity of judging and classifying given news headlines as true, false, or unsure with the help of two AI assistants."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "evaluating_classifying",
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": "evaluating_classifying"
+  },
+  "T3": {
+   "runs": {
+    "r1": {
+     "entry_type": "pooled",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "This entry is a pooled analysis combining the single-AI (T1) and dual-AI (T2) fact-checking entries reported separately in the paper."
+    },
+    "r2": {
+     "entry_type": "pooled",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "This entry pools the analyses of two other entries in the paper (Fact-checking single AI and Fact-checking dual AI) rather than being a separate task."
+    }
+   },
+   "entry_type": "pooled",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": "evaluating_classifying"
+  },
+  "T4": {
    "runs": {
     "r1": {
      "entry_type": "single_task",
@@ -41,7 +101,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "Participants performed a single core task of deciding how to allocate investments across 25 assets given historical return, volatility, and constraints, which is analytical problem solving."
+     "reason": "Participants perform a single core task of deciding how much to invest across 25 assets to maximize risk-adjusted return, which is an investment allocation decision classified as analytical problem solving."
     },
     "r2": {
      "entry_type": "single_task",
@@ -50,7 +110,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "Participants perform a single investment-allocation task by constructing a portfolio from 25 assets given historical return and volatility under constraints, which is analytical problem solving."
+     "reason": "Participants perform a single task of deciding how much to invest across a fixed menu of 25 assets to maximize risk-adjusted return, which is an investment allocation decision classified as analytical problem solving."
     }
    },
    "entry_type": "single_task",
@@ -60,9 +120,133 @@
    "proposed": "",
    "confidence": 1.0,
    "also": [],
-   "task_label_d": "evaluation_selection"
+   "task_label_d": "analytical_problem_solving"
   },
-  "T3": {
+  "T5": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
+     "task_label": "analytical_problem_solving",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "Participants perform a single investment decision task of allocating $100,000 across 25 assets to maximize risk-adjusted return, which falls directly under analytical_problem_solving."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "analytical_problem_solving",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "evaluating_classifying"
+     ],
+     "confidence": 0.9,
+     "reason": "Participants performed one core activity—allocating a hypothetical $100,000 across 25 assets to maximize risk-adjusted return—which is an investment optimization decision categorized as analytical_problem_solving."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "analytical_problem_solving",
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 0.95,
+   "also": [
+    "evaluating_classifying"
+   ],
+   "task_label_d": "analytical_problem_solving"
+  },
+  "T6": {
+   "runs": {
+    "r1": {
+     "entry_type": "pooled",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "This entry is a pooled analysis combining two other entries in the paper (Investment single AI and Investment dual AI) rather than a distinct task of its own."
+    },
+    "r2": {
+     "entry_type": "pooled",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "This entry is a pooled analysis combining two other entries in the paper (Investment single AI and Investment dual AI)."
+    }
+   },
+   "entry_type": "pooled",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": "analytical_problem_solving"
+  },
+  "T7": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
+     "task_label": "analytical_problem_solving",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "Participants perform a single investment decision task—allocating $100,000 across 25 assets to maximize risk-adjusted return—which is an analytical problem-solving task."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "analytical_problem_solving",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "Participants perform a single investment decision task—allocating a hypothetical budget across 25 assets to maximize risk-adjusted return with AI assistance—which falls directly under analytical_problem_solving."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "analytical_problem_solving",
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": "analytical_problem_solving"
+  },
+  "T8": {
+   "runs": {
+    "r1": {
+     "entry_type": "pooled",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "This entry is a pooled analysis combining two other entries of the paper (T4 Investment single AI and T7 Investment AI priming) rather than a separate task."
+    },
+    "r2": {
+     "entry_type": "pooled",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "This entry is a pooled analysis combining two other entries in the paper (T4 Investment single AI and T7 Investment AI priming) rather than a separate task."
+    }
+   },
+   "entry_type": "pooled",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": "analytical_problem_solving"
+  },
+  "T9": {
    "runs": {
     "r1": {
      "entry_type": "bundle",
@@ -74,7 +258,7 @@
      ],
      "task_label_also": [],
      "confidence": 0.8,
-     "reason": "This entry groups a defined set of two distinct course assignment types—weekly coding assignments and research-memo assignments—into one classroom experiment, corresponding to programming and writing_editing in the paper's order."
+     "reason": "The field study entry combines two defined types of weekly course deliverables—Jupyter notebook coding assignments and research-memo writing assignments—tested together under one experimental intervention."
     },
     "r2": {
      "entry_type": "bundle",
@@ -86,7 +270,7 @@
      ],
      "task_label_also": [],
      "confidence": 0.8,
-     "reason": "This entry groups a defined set of two distinct course activities tested together in one experiment—weekly coding assignments (programming) and research-memo assignments (writing_editing)—making it a bundle."
+     "reason": "This entry combines two distinct defined weekly course assignments—coding in Jupyter notebooks and writing research memos—into one entry, making it a bundle of programming and writing_editing."
     }
    },
    "entry_type": "bundle",
@@ -98,6 +282,96 @@
    ],
    "proposed": "",
    "confidence": 0.8,
+   "also": [],
+   "task_label_d": null
+  },
+  "T10": {
+   "runs": {
+    "r1": {
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "No human participated in this entry; GPT-4o evaluated the veracity of the headlines on its own without a human in the loop."
+    },
+    "r2": {
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "GPT-4o evaluated the veracity of news headlines on its own with no human participant involved, making this an AI-only output."
+    }
+   },
+   "entry_type": "ai_only_output",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": "evaluating_classifying"
+  },
+  "T11": {
+   "runs": {
+    "r1": {
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "No human participants performed this work; the AI model generated and had its portfolio recommendations scored without human intervention."
+    },
+    "r2": {
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "No human participant did the work; the study generated and scored portfolio recommendations produced solely by an AI model."
+    }
+   },
+   "entry_type": "ai_only_output",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": "analytical_problem_solving"
+  },
+  "T12": {
+   "runs": {
+    "r1": {
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "The AI model completed the course coding assignments on its own with no human participant in the loop."
+    },
+    "r2": {
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "No human participant performed the work; the AI model completed the course coding assignments standalone without a student in the loop."
+    }
+   },
+   "entry_type": "ai_only_output",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
    "also": [],
    "task_label_d": "programming"
   }

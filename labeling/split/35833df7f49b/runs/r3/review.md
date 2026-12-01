@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Value of AI-Generated Metadata for UGC Platforms: Evidence from a Large-scale Field Experiment (35833df7f49b)
 
-Four passes run 2026-11-17 11:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 46,171 input and 7,984 output tokens, about $0.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:47 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 49,866 input and 9,881 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,142 +8,119 @@ Four passes run 2026-11-17 11:40 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Field experiment on AI-generated video titles | Content producers were randomly assigned to a treatment and control group. The treatment group had access to AI-generated titles on the video posting page while uploading their videos. The control group could only write titles themselves. Outcomes like video viewership, viewer engagement, and metadata characteristics were measured. | 2,048,033 content producers on Platform A | p. 12 ✓ “Producers involved in our experiment were randomly assigned to the control and treatment groups. Treatment group producers could access an AI-generated title in the title-setting box on the video posting page after they uploaded the video” |
+| T1 | Content production on Platform A | Content producers created and uploaded short videos on Platform A, with viewership and engagement tracked. | 2,048,033 producers on Platform A | p. 4 ✓ “In our experiment, users were randomly assigned to either the treatment or the control condition. Content producers in the treatment group received access to AI-generated titles on the video posting page” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control | Could only write video titles manually by themselves without AI assistance. | Control group producers | 1023093 | p. 13 ✓ “with 1,024,940 in the treatment group and 1,023,093 in the control group.” | p. 12 ✓ “whereas producers in the control group could only write titles by themselves.” |
-| T1 | T1 |  |  | Treatment | Received access to an AI-generated title in the title-setting box on the video posting page after uploading a video. | Treatment group producers | 1024940 | p. 13 ✓ “with 1,024,940 in the treatment group and 1,023,093 in the control group.” | p. 12 ✓ “Treatment group producers could access an AI-generated title in the title-setting box on the video posting page after they uploaded the video” |
+| C | T1 | yes | no_ai_concurrent | Control | Could only write titles by themselves without access to AI generation. | Control group producers | 1023093 | p. 13 ✓ “Our study included 2,048,033 producers who posted at least one video during our treatment period, with 1,024,940 in the treatment group and 1,023,093 in the control group.” | p. 12 ✓ “In contrast, control group producers could not access such a tool to generate titles via AI (see Figure 3(a)).” |
+| T1 | T1 |  |  | Treatment | Received access to AI-generated titles on the video posting page after uploading a video. | Treatment group producers | 1024940 | p. 13 ✓ “Our study included 2,048,033 producers who posted at least one video during our treatment period, with 1,024,940 in the treatment group and 1,023,093 in the control group.” | p. 12 ✓ “Treatment group producers could access an AI-generated title in the title-setting box on the video posting page after they uploaded the video” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Number of valid watches | Count | up | performance | other | other | output | Recorded from platform system logs | p. 13 ✓ “Dependent variables, which capture viewers’ video consumption, include viewership metrics such as the number of valid watches (ValidWatchij)” |
-| O2 | Total watch duration | Minutes | up | performance | duration | productivity_time (from the kind; the model said other) | output | Recorded from platform system logs | p. 13 ✓ “and viewers’ total watch duration in minutes (WatchDurationij).” |
-| O3 | Whether the video has a title | Binary indicator | up | behaviour |  | adoption_usage | worker | Extracted from video metadata | p. 17 ✓ “Specifically, we utilized two binary indicators: Is titleij, which indicates whether video j had a title (either GAI or human-generated)” |
-| O4 | Whether the video title included tags | Binary indicator | up | behaviour |  | adoption_usage | worker | Extracted from video metadata | p. 17 ✓ “and Is tagij, which denotes whether the video title included tags.” |
-| O5 | AUC to predict user sharing behavior | AUC | up | performance | other | other | output | Estimated from predicted probabilities in recommender system logs | p. 22 ✓ “The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group” |
-| O6 | AUC to predict user liking behavior | AUC | up | performance | other | other | output | Estimated from predicted probabilities in recommender system logs | p. 22 ✓ “For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029 (p-value<0.01)” |
-| O7 | AUC to predict user following behavior | AUC | up | performance | other | other | output | Estimated from predicted probabilities in recommender system logs | p. 22 ✓ “and for follows, it increased from 0.867 to 0.887, a rise of 0.019 ( p-value<0.01).” |
-| O8 | Lexical density of the video title | Ratio | up | performance | other | productivity_quality | output | Calculated from the words in the title text | p. 25 ✓ “we used lexical richness... including lexical density (LexicalDensityij)” |
-| O9 | Lexical variation of the video title | Ratio | up | performance | other | productivity_quality | output | Calculated from the words in the title text | p. 25 ✓ “we used lexical richness... lexical variation (LexicalVariationij)” |
-| O10 | Entropy of the video title | Entropy | up | performance | other | productivity_quality | output | Calculated from the words in the title text | p. 25 ✓ “we used lexical richness... and entropy (Entropyij).” |
-| O11 | Herfindahl-Hirschman Index for viewership concentration | Index | down | performance | dispersion | performance_dispersion | output | Calculated based on valid watches of videos | p. 27 ✓ “In our analysis, we used valid watches to calculate HHI.” |
-| O12 | Total number of videos produced by each producer | Count | neutral | performance | output_count | productivity_time | worker | Recorded from platform system logs | p. 27 ✓ “we conducted a producer-level t-test comparing both the total number of videos” |
-| O13 | Average time gaps between videos | Hours | neutral | performance | duration | productivity_time | worker | Recorded from platform system logs | p. 27 ✓ “we conducted a producer-level t-test comparing both the total number of videos and the average time gaps (in hours) between videos” |
-| O14 | Number of watches | Count | up | performance | other | other | output | Recorded from platform system logs | p. 28 ✓ “First, we used the number of watches (Watchij)” |
-| O15 | Number of complete watches | Count | up | performance | other | other | output | Recorded from platform system logs | p. 28 ✓ “complete watches (CompleteWatchij)” |
-| O16 | Number of likes | Count | up | performance | other | other | output | Recorded from platform system logs | p. 28 ✓ “and the number of likes (Likeij) for video j of producer i as alternative dependent variables for viewership outcomes.” |
-| O17 | Number of valid watches (Search-oriented recommendations) | Count | up | performance | other | other | output | Recorded from platform system logs for search-oriented recommendations | p. 38 ✓ “Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.” |
-| O18 | Total watch duration (Search-oriented recommendations) | Minutes | up | performance | duration | productivity_time (from the kind; the model said other) | output | Recorded from platform system logs for search-oriented recommendations | p. 38 ✓ “Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.” |
-| O19 | Number of valid watches (Organic recommendations) | Count | up | performance | other | other | output | Recorded from platform system logs for organic recommendations | p. 38 ✓ “Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.” |
-| O20 | Total watch duration (Organic recommendations) | Minutes | up | performance | duration | productivity_time (from the kind; the model said other) | output | Recorded from platform system logs for organic recommendations | p. 38 ✓ “Next, we aggregated the valid watch counts for each video by channel and replicated the analysis in Equation (1) for each channel.” |
+| O1 | Valid watches | Count | up | performance | other | productivity_quality | output | Count of valid watches recorded by the platform's system logs. | p. 14 ✓ “Number of valid watches for video j of producer i.” |
+| O2 | Watch duration | Minutes | up | performance | other | productivity_quality | output | Total watch duration by viewers for the video. | p. 14 ✓ “Viewers’ total watch duration (in minutes) for video j of producer i.” |
+| O3 | Presence of a title | Probability | up | behaviour |  | other | worker | Binary indicator for whether the video had a title. | p. 17 ✓ “Is titleij, which indicates whether video j had a title (either GAI or human-generated)” |
+| O4 | Presence of tags | Probability | up | behaviour |  | other | worker | Binary indicator for whether the title included tags. | p. 17 ✓ “Is tagij, which denotes whether the video title included tags.” |
+| O5 | Share prediction AUC | AUC | up | performance | other | other | output | Area Under the ROC Curve for predicting viewer sharing behaviors. | p. 22 ✓ “The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group” |
+| O6 | Like prediction AUC | AUC | up | performance | other | other | output | Area Under the ROC Curve for predicting viewer liking behaviors. | p. 22 ✓ “For likes, the AUC rose from 0.892 to 0.921” |
+| O7 | Follow prediction AUC | AUC | up | performance | other | other | output | Area Under the ROC Curve for predicting viewer following behaviors. | p. 22 ✓ “and for follows, it increased from 0.867 to 0.887” |
+| O8 | Lexical density | Proportion | up | performance | other | productivity_quality | output | Proportion of content words to the total number of words in a text. | p. 25 ✓ “Lexical density is the proportion of content words (such as nouns, verbs, and adjectives) to the total number of words in a text.” |
+| O9 | Lexical variation | Ratio | up | performance | other | productivity_quality | output | Ratio of unique words to the total number of words. | p. 25 ✓ “Lexical variation is the ratio of unique words to the total number of words.” |
+| O10 | Entropy | Score | up | performance | other | productivity_quality | output | Computed score quantifying text unpredictability. | p. 25 ✓ “Entropy quantifies text unpredictability, computed as:” |
+| O11 | Herfindahl-Hirschman Index | Index | down | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Index of viewership concentration calculated based on valid watches. | p. 27 ✓ “In our analysis, we used valid watches to calculate HHI.” |
+| O12 | Valid watches from search recommendations | Count | up | performance | other | productivity_quality | output | Count of valid watches aggregated for the search-oriented recommendation channel. | p. 38 ✓ “Table 20 Results for Search-Oriented Recommendations” |
+| O13 | Watch duration from search recommendations | Minutes | up | performance | other | productivity_quality | output | Total watch duration aggregated for the search-oriented recommendation channel. | p. 38 ✓ “we aggregated the valid watch counts for each video by channel and replicated the analysis” |
+| O14 | Valid watches from organic recommendations | Count | up | performance | other | productivity_quality | output | Count of valid watches aggregated for the organic recommendation channel. | p. 39 ✓ “Table 21 Results for Organic Recommendations” |
+| O15 | Watch duration from organic recommendations | Minutes | up | performance | other | productivity_quality | output | Total watch duration aggregated for the organic recommendation channel. | p. 11 ✓ “organic recommendations drove the vast majority of video discovery” |
+| O16 | Number of videos | Count | up | performance | output_count | productivity_time | worker | Total number of videos produced by each producer. | p. 27 ✓ “total number of videos and the average time gaps (in hours) between videos” |
+| O17 | Time gaps between videos | Hours | down | performance | duration | productivity_time | worker | Average time gaps between videos produced by each producer. | p. 39 ✓ “and average time gaps (in hours) between videos produced by each producer in the treatment and control groups” |
+| O18 | Watches | Count | up | performance | other | productivity_quality | output | Number of watches for the video. | p. 28 ✓ “we used the number of watches( W atchij), complete watches30 (CompleteW atchij), and the number of likes” |
+| O19 | Complete watches | Count | up | performance | other | productivity_quality | output | Count of complete watches where duration matches full video length. | p. 28 ✓ “A complete watch is coded as 1 when the watch duration exactly matches the full video duration.” |
+| O20 | Likes | Count | up | performance | other | productivity_quality | output | Number of likes for the video. | p. 28 ✓ “and the number of likes (Likeij) for video j of producer i as alternative dependent variables” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T1 versus C on O1, for Full sample. | p. 16 ✓ “The model estimation results in Table 4 show that AI-generated titles boosted content consumption.” |
-| E2 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T1 versus C on O2, for Full sample. | p. 16 ✓ “The model estimation results in Table 4 show that AI-generated titles boosted content consumption.” |
-| E3 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Table 5 | In T1, T1 versus C on O3, for Full sample. | p. 17 ✓ “After re-estimating the OLS Equation (1) with these variables, the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title” |
-| E4 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Table 5 | In T1, T1 versus C on O4, for Full sample. | p. 17 ✓ “After re-estimating the OLS Equation (1) with these variables, the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title by 41.4% and enhances the probability of having tags by 72.4%” |
-| E5 | T1 | T1 vs C | O1 | Hedonic videos |  | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on O1, for Hedonic videos. | p. 18 ✓ “Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%” |
-| E6 | T1 | T1 vs C | O2 | Hedonic videos |  | ai_vs_no_ai |  | Table 6 | In T1, T1 versus C on O2, for Hedonic videos. | p. 18 ✓ “Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%” |
-| E7 | T1 | T1 vs C | O1 | Interaction: Utilitarian vs Hedonic videos |  | interaction |  | Table 6 | In T1, T1 versus C on O1, for Interaction: Utilitarian vs Hedonic videos. | p. 18 ✓ “Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%” |
-| E8 | T1 | T1 vs C | O2 | Interaction: Utilitarian vs Hedonic videos |  | interaction |  | Table 6 | In T1, T1 versus C on O2, for Interaction: Utilitarian vs Hedonic videos. | p. 18 ✓ “Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%” |
-| E9 | T1 | T1 vs C | O1 | HighSkill producers |  | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on O1, for HighSkill producers. | p. 18 ✓ “In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches” |
-| E10 | T1 | T1 vs C | O2 | HighSkill producers |  | ai_vs_no_ai |  | Table 7 | In T1, T1 versus C on O2, for HighSkill producers. | p. 18 ✓ “In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches” |
-| E11 | T1 | T1 vs C | O1 | Interaction: LowSkill vs HighSkill producers |  | interaction |  | Table 7 | In T1, T1 versus C on O1, for Interaction: LowSkill vs HighSkill producers. | p. 18 ✓ “In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches” |
-| E12 | T1 | T1 vs C | O2 | Interaction: LowSkill vs HighSkill producers |  | interaction |  | Table 7 | In T1, T1 versus C on O2, for Interaction: LowSkill vs HighSkill producers. | p. 18 ✓ “In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches” |
-| E13 | T1 | T1 vs C | O1 | Compliers (LATE) |  | ai_vs_no_ai |  | Table 8 | In T1, T1 versus C on O1, for Compliers (LATE). | p. 19 ✓ “The main effect results are presented in Table 8. The positive coefficients of Adoptij indicate that adopting AI-generated titles increased valid watches” |
-| E14 | T1 | T1 vs C | O2 | Compliers (LATE) |  | ai_vs_no_ai |  | Table 8 | In T1, T1 versus C on O2, for Compliers (LATE). | p. 19 ✓ “The main effect results are presented in Table 8. The positive coefficients of Adoptij indicate that adopting AI-generated titles increased valid watches” |
-| E15 | T1 | T1 vs C | O1 | Hedonic videos, Compliers (LATE) |  | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on O1, for Hedonic videos, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E16 | T1 | T1 vs C | O2 | Hedonic videos, Compliers (LATE) |  | ai_vs_no_ai |  | Table 9 | In T1, T1 versus C on O2, for Hedonic videos, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E17 | T1 | T1 vs C | O1 | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | interaction |  | Table 9 | In T1, T1 versus C on O1, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E18 | T1 | T1 vs C | O2 | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | interaction |  | Table 9 | In T1, T1 versus C on O2, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E19 | T1 | T1 vs C | O1 | HighSkill producers, Compliers (LATE) |  | ai_vs_no_ai |  | Table 10 | In T1, T1 versus C on O1, for HighSkill producers, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E20 | T1 | T1 vs C | O2 | HighSkill producers, Compliers (LATE) |  | ai_vs_no_ai |  | Table 10 | In T1, T1 versus C on O2, for HighSkill producers, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E21 | T1 | T1 vs C | O1 | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | interaction |  | Table 10 | In T1, T1 versus C on O1, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E22 | T1 | T1 vs C | O2 | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | interaction |  | Table 10 | In T1, T1 versus C on O2, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE). | p. 20 ✓ “Similarly, the coefficients of the interaction term in Table 9 and Table 10 show this effect was more pronounced for hedonic-content videos and low-skilled producers” |
-| E23 | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Table 11 | In T1, T1 versus C on O5, for Full sample. | p. 22 ✓ “The results in Table 11 showed significant improvements. The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group” |
-| E24 | T1 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Table 11 | In T1, T1 versus C on O6, for Full sample. | p. 22 ✓ “The results in Table 11 showed significant improvements. The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group” |
-| E25 | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Table 11 | In T1, T1 versus C on O7, for Full sample. | p. 22 ✓ “The results in Table 11 showed significant improvements. The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group” |
-| E26 | T1 | T1 vs C | O1 | Titled videos (matched sample) |  | ai_vs_no_ai |  | Table 12 | In T1, T1 versus C on O1, for Titled videos (matched sample). | p. 23 ✓ “Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% 22 in valid watches” |
-| E27 | T1 | T1 vs C | O2 | Titled videos (matched sample) |  | ai_vs_no_ai |  | Table 12 | In T1, T1 versus C on O2, for Titled videos (matched sample). | p. 23 ✓ “Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% 22 in valid watches” |
-| E28 | T1 | T1 vs C | O1 | Similarity = 0 |  | ai_vs_no_ai |  | Table 13 | In T1, T1 versus C on O1, for Similarity = 0. | p. 24 ✓ “However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% 26 and 20.9% similarity (i.e., low overlap with AI-generated titles” |
-| E29 | T1 | T1 vs C | O2 | Similarity = 0 |  | ai_vs_no_ai |  | Table 13 | In T1, T1 versus C on O2, for Similarity = 0. | p. 24 ✓ “However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% 26 and 20.9% similarity (i.e., low overlap with AI-generated titles” |
-| E30 | T1 | T1 vs C | O1 | Interaction: by textual similarity |  | interaction |  | Table 13 | In T1, T1 versus C on O1, for Interaction: by textual similarity. | p. 24 ✓ “The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches” |
-| E31 | T1 | T1 vs C | O2 | Interaction: by textual similarity |  | interaction |  | Table 13 | In T1, T1 versus C on O2, for Interaction: by textual similarity. | p. 24 ✓ “The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches” |
-| E32 | T1 | T1 vs C | O1 | Titled videos with similarity < 20% (matched sample) |  | ai_vs_no_ai |  | Table 14 | In T1, T1 versus C on O1, for Titled videos with similarity < 20% (matched sample). | p. 25 ✓ “The results in Table 14 show that videos in the treatment group outperformed those in the control group in terms of valid watches and watch duration.” |
-| E33 | T1 | T1 vs C | O2 | Titled videos with similarity < 20% (matched sample) |  | ai_vs_no_ai |  | Table 14 | In T1, T1 versus C on O2, for Titled videos with similarity < 20% (matched sample). | p. 25 ✓ “The results in Table 14 show that videos in the treatment group outperformed those in the control group in terms of valid watches and watch duration.” |
-| E34 | T1 | T1 vs C | O8 | Similarity = 0 |  | ai_vs_no_ai |  | Table 15 | In T1, T1 versus C on O8, for Similarity = 0. | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
-| E35 | T1 | T1 vs C | O9 | Similarity = 0 |  | ai_vs_no_ai |  | Table 15 | In T1, T1 versus C on O9, for Similarity = 0. | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
-| E36 | T1 | T1 vs C | O10 | Similarity = 0 |  | ai_vs_no_ai |  | Table 15 | In T1, T1 versus C on O10, for Similarity = 0. | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
-| E37 | T1 | T1 vs C | O8 | Interaction: by textual similarity |  | interaction |  | Table 15 | In T1, T1 versus C on O8, for Interaction: by textual similarity. | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
-| E38 | T1 | T1 vs C | O9 | Interaction: by textual similarity |  | interaction |  | Table 15 | In T1, T1 versus C on O9, for Interaction: by textual similarity. | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
-| E39 | T1 | T1 vs C | O10 | Interaction: by textual similarity |  | interaction |  | Table 15 | In T1, T1 versus C on O10, for Interaction: by textual similarity. | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
-| E40 | T1 | T1 vs C | O11 | Full sample |  | ai_vs_no_ai |  | Table 19 | In T1, T1 versus C on O11, for Full sample. | p. 27 ✓ “As shown in Table 19, the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group” |
-| E41 | T1 | T1 vs C | O17 | Full sample |  | ai_vs_no_ai |  | Table 20 | In T1, T1 versus C on O17, for Full sample. | p. 27 ✓ “As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.” |
-| E42 | T1 | T1 vs C | O18 | Full sample |  | ai_vs_no_ai |  | Table 20 | In T1, T1 versus C on O18, for Full sample. | p. 27 ✓ “As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.” |
-| E43 | T1 | T1 vs C | O19 | Full sample |  | ai_vs_no_ai |  | Table 21 | In T1, T1 versus C on O19, for Full sample. | p. 27 ✓ “As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.” |
-| E44 | T1 | T1 vs C | O20 | Full sample |  | ai_vs_no_ai |  | Table 21 | In T1, T1 versus C on O20, for Full sample. | p. 27 ✓ “As shown in Table 20 and Table 21, the positive coefficients of Treat are qualitatively aligned with the results in Table 4.” |
-| E45 | T1 | T1 vs C | O12 | Full sample |  | ai_vs_no_ai |  | Table 22 | In T1, T1 versus C on O12, for Full sample. | p. 28 ✓ “The results, shown in Table 22, indicate no statistically significant difference in the number of videos produced and time gaps between videos between the two groups.” |
-| E46 | T1 | T1 vs C | O13 | Full sample |  | ai_vs_no_ai |  | Table 22 | In T1, T1 versus C on O13, for Full sample. | p. 28 ✓ “The results, shown in Table 22, indicate no statistically significant difference in the number of videos produced and time gaps between videos between the two groups.” |
-| E47 | T1 | T1 vs C | O14 | Full sample |  | ai_vs_no_ai |  | Table 23 | In T1, T1 versus C on O14, for Full sample. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E48 | T1 | T1 vs C | O15 | Full sample |  | ai_vs_no_ai |  | Table 23 | In T1, T1 versus C on O15, for Full sample. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E49 | T1 | T1 vs C | O16 | Full sample |  | ai_vs_no_ai |  | Table 23 | In T1, T1 versus C on O16, for Full sample. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E50 | T1 | T1 vs C | O14 | HighSkill producers |  | ai_vs_no_ai |  | Table 24 | In T1, T1 versus C on O14, for HighSkill producers. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E51 | T1 | T1 vs C | O15 | HighSkill producers |  | ai_vs_no_ai |  | Table 24 | In T1, T1 versus C on O15, for HighSkill producers. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E52 | T1 | T1 vs C | O16 | HighSkill producers |  | ai_vs_no_ai |  | Table 24 | In T1, T1 versus C on O16, for HighSkill producers. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E53 | T1 | T1 vs C | O14 | Interaction: LowSkill vs HighSkill producers |  | interaction |  | Table 24 | In T1, T1 versus C on O14, for Interaction: LowSkill vs HighSkill producers. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E54 | T1 | T1 vs C | O15 | Interaction: LowSkill vs HighSkill producers |  | interaction |  | Table 24 | In T1, T1 versus C on O15, for Interaction: LowSkill vs HighSkill producers. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E55 | T1 | T1 vs C | O16 | Interaction: LowSkill vs HighSkill producers |  | interaction |  | Table 24 | In T1, T1 versus C on O16, for Interaction: LowSkill vs HighSkill producers. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E56 | T1 | T1 vs C | O14 | Hedonic videos |  | ai_vs_no_ai |  | Table 24 | In T1, T1 versus C on O14, for Hedonic videos. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E57 | T1 | T1 vs C | O15 | Hedonic videos |  | ai_vs_no_ai |  | Table 24 | In T1, T1 versus C on O15, for Hedonic videos. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E58 | T1 | T1 vs C | O16 | Hedonic videos |  | ai_vs_no_ai |  | Table 24 | In T1, T1 versus C on O16, for Hedonic videos. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E59 | T1 | T1 vs C | O14 | Interaction: Utilitarian vs Hedonic videos |  | interaction |  | Table 24 | In T1, T1 versus C on O14, for Interaction: Utilitarian vs Hedonic videos. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E60 | T1 | T1 vs C | O15 | Interaction: Utilitarian vs Hedonic videos |  | interaction |  | Table 24 | In T1, T1 versus C on O15, for Interaction: Utilitarian vs Hedonic videos. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E61 | T1 | T1 vs C | O16 | Interaction: Utilitarian vs Hedonic videos |  | interaction |  | Table 24 | In T1, T1 versus C on O16, for Interaction: Utilitarian vs Hedonic videos. | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E62 | T1 | T1 vs C | O14 | Compliers (LATE) |  | ai_vs_no_ai |  | Table 25 | In T1, T1 versus C on O14, for Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E63 | T1 | T1 vs C | O15 | Compliers (LATE) |  | ai_vs_no_ai |  | Table 25 | In T1, T1 versus C on O15, for Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E64 | T1 | T1 vs C | O16 | Compliers (LATE) |  | ai_vs_no_ai |  | Table 25 | In T1, T1 versus C on O16, for Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E65 | T1 | T1 vs C | O14 | HighSkill producers, Compliers (LATE) |  | ai_vs_no_ai |  | Table 26 | In T1, T1 versus C on O14, for HighSkill producers, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E66 | T1 | T1 vs C | O15 | HighSkill producers, Compliers (LATE) |  | ai_vs_no_ai |  | Table 26 | In T1, T1 versus C on O15, for HighSkill producers, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E67 | T1 | T1 vs C | O16 | HighSkill producers, Compliers (LATE) |  | ai_vs_no_ai |  | Table 26 | In T1, T1 versus C on O16, for HighSkill producers, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E68 | T1 | T1 vs C | O14 | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | interaction |  | Table 26 | In T1, T1 versus C on O14, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E69 | T1 | T1 vs C | O15 | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | interaction |  | Table 26 | In T1, T1 versus C on O15, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E70 | T1 | T1 vs C | O16 | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | interaction |  | Table 26 | In T1, T1 versus C on O16, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E71 | T1 | T1 vs C | O14 | Hedonic videos, Compliers (LATE) |  | ai_vs_no_ai |  | Table 26 | In T1, T1 versus C on O14, for Hedonic videos, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E72 | T1 | T1 vs C | O15 | Hedonic videos, Compliers (LATE) |  | ai_vs_no_ai |  | Table 26 | In T1, T1 versus C on O15, for Hedonic videos, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E73 | T1 | T1 vs C | O16 | Hedonic videos, Compliers (LATE) |  | ai_vs_no_ai |  | Table 26 | In T1, T1 versus C on O16, for Hedonic videos, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E74 | T1 | T1 vs C | O14 | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | interaction |  | Table 26 | In T1, T1 versus C on O14, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E75 | T1 | T1 vs C | O15 | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | interaction |  | Table 26 | In T1, T1 versus C on O15, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E76 | T1 | T1 vs C | O16 | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | interaction |  | Table 26 | In T1, T1 versus C on O16, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE). | p. 28 ✓ “The ITT results presented in Table 23 and 24, and LATE results shown in Table 25 and 26 of Online Appendix D.4, are qualitatively consistent with our main findings.” |
-| E77 | T1 | T1 vs C | O1 | HighSkill (alternative measure) |  | ai_vs_no_ai |  | Table 27 | In T1, T1 versus C on O1, for HighSkill (alternative measure). | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E78 | T1 | T1 vs C | O2 | HighSkill (alternative measure) |  | ai_vs_no_ai |  | Table 27 | In T1, T1 versus C on O2, for HighSkill (alternative measure). | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E79 | T1 | T1 vs C | O1 | Interaction: LowSkill (alternative measure) vs HighSkill |  | interaction |  | Table 27 | In T1, T1 versus C on O1, for Interaction: LowSkill (alternative measure) vs HighSkill. | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E80 | T1 | T1 vs C | O2 | Interaction: LowSkill (alternative measure) vs HighSkill |  | interaction |  | Table 27 | In T1, T1 versus C on O2, for Interaction: LowSkill (alternative measure) vs HighSkill. | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E81 | T1 | T1 vs C | O1 | HighSkill (alternative measure), Compliers (LATE) |  | ai_vs_no_ai |  | Table 27 | In T1, T1 versus C on O1, for HighSkill (alternative measure), Compliers (LATE). | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E82 | T1 | T1 vs C | O2 | HighSkill (alternative measure), Compliers (LATE) |  | ai_vs_no_ai |  | Table 27 | In T1, T1 versus C on O2, for HighSkill (alternative measure), Compliers (LATE). | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E83 | T1 | T1 vs C | O1 | Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE) |  | interaction |  | Table 27 | In T1, T1 versus C on O1, for Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE). | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E84 | T1 | T1 vs C | O2 | Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE) |  | interaction |  | Table 27 | In T1, T1 versus C on O2, for Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE). | p. 28 ✓ “The ITT and LATE results, presented in Table 27, remain qualitatively consistent with our main findings.” |
-| E85 | T1 | T1 vs C | O1 | Compliers (LATE >95% similarity) |  | ai_vs_no_ai |  | Table 28 | In T1, T1 versus C on O1, for Compliers (LATE >95% similarity). | p. 28 ✓ “The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.” |
-| E86 | T1 | T1 vs C | O1 | Compliers (LATE >90% similarity) |  | ai_vs_no_ai |  | Table 28 | In T1, T1 versus C on O1, for Compliers (LATE >90% similarity). | p. 28 ✓ “The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.” |
-| E87 | T1 | T1 vs C | O1 | Compliers (LATE >85% similarity) |  | ai_vs_no_ai |  | Table 28 | In T1, T1 versus C on O1, for Compliers (LATE >85% similarity). | p. 28 ✓ “The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.” |
-| E88 | T1 | T1 vs C | O1 | Compliers (LATE >80% similarity) |  | ai_vs_no_ai |  | Table 28 | In T1, T1 versus C on O1, for Compliers (LATE >80% similarity). | p. 28 ✓ “The LATE results in Table 28, using ValidWatchij as the dependent variable, are qualitatively aligned with our findings.” |
-| E89 | T1 | T1 vs C | O1 | Similarity (Levenshtein) = 0 |  | ai_vs_no_ai |  | Table 29 | In T1, T1 versus C on O1, for Similarity (Levenshtein) = 0. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E90 | T1 | T1 vs C | O2 | Similarity (Levenshtein) = 0 |  | ai_vs_no_ai |  | Table 29 | In T1, T1 versus C on O2, for Similarity (Levenshtein) = 0. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E91 | T1 | T1 vs C | O1 | Interaction: by textual similarity (Levenshtein) |  | interaction |  | Table 29 | In T1, T1 versus C on O1, for Interaction: by textual similarity (Levenshtein). | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E92 | T1 | T1 vs C | O2 | Interaction: by textual similarity (Levenshtein) |  | interaction |  | Table 29 | In T1, T1 versus C on O2, for Interaction: by textual similarity (Levenshtein). | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E93 | T1 | T1 vs C | O8 | Similarity (Levenshtein) = 0 |  | ai_vs_no_ai |  | Table 30 | In T1, T1 versus C on O8, for Similarity (Levenshtein) = 0. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E94 | T1 | T1 vs C | O9 | Similarity (Levenshtein) = 0 |  | ai_vs_no_ai |  | Table 30 | In T1, T1 versus C on O9, for Similarity (Levenshtein) = 0. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E95 | T1 | T1 vs C | O10 | Similarity (Levenshtein) = 0 |  | ai_vs_no_ai |  | Table 30 | In T1, T1 versus C on O10, for Similarity (Levenshtein) = 0. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E96 | T1 | T1 vs C | O8 | Interaction: by textual similarity (Levenshtein) |  | interaction |  | Table 30 | In T1, T1 versus C on O8, for Interaction: by textual similarity (Levenshtein). | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E97 | T1 | T1 vs C | O9 | Interaction: by textual similarity (Levenshtein) |  | interaction |  | Table 30 | In T1, T1 versus C on O9, for Interaction: by textual similarity (Levenshtein). | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
-| E98 | T1 | T1 vs C | O10 | Interaction: by textual similarity (Levenshtein) |  | interaction |  | Table 30 | In T1, T1 versus C on O10, for Interaction: by textual similarity (Levenshtein). | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 4, Table 8, Table 28 | In Content production on Platform A, Treatment versus Control on Valid watches, for full sample. | p. 16 ✓ “The model estimation results in Table 4 show that AI-generated titles boosted content consumption.” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 4, Table 8 | In Content production on Platform A, Treatment versus Control on Watch duration, for full sample. | p. 16 ✓ “Results in column (2) indicate that treatment group videos enhanced watch duration by 0.9% from the control group” |
+| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 5 | In Content production on Platform A, Treatment versus Control on Presence of a title, for full sample. | p. 17 ✓ “the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title by 41.4%” |
+| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 5 | In Content production on Platform A, Treatment versus Control on Presence of tags, for full sample. | p. 17 ✓ “and enhances the probability of having tags by 72.4%” |
+| E5 | T1 | T1 vs C | O1 | utilitarian |  | ai_vs_no_ai |  | Table 6, Table 9 | In Content production on Platform A, Treatment versus Control on Valid watches, for utilitarian. | p. 18 ✓ “Overall, utilitarian-content videos in the treatment group showed a 1.4%18 decrease in valid watches” |
+| E6 | T1 | T1 vs C | O1 | hedonic |  | ai_vs_no_ai |  | Table 6, Table 9 | In Content production on Platform A, Treatment versus Control on Valid watches, for hedonic. | p. 18 ✓ “Table 6 Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Video Types” |
+| E7 | T1 | T1 vs C | O1 | utilitarian vs hedonic |  | interaction |  | Table 6, Table 9 | In Content production on Platform A, Treatment versus Control on Valid watches, for utilitarian vs hedonic. | p. 18 ✓ “utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1%” |
+| E8 | T1 | T1 vs C | O2 | utilitarian |  | ai_vs_no_ai |  | Table 6, Table 9 | In Content production on Platform A, Treatment versus Control on Watch duration, for utilitarian. | p. 18 ✓ “and a 1.9% decrease in watch duration” |
+| E9 | T1 | T1 vs C | O2 | hedonic |  | ai_vs_no_ai |  | Table 6, Table 9 | In Content production on Platform A, Treatment versus Control on Watch duration, for hedonic. | p. 20 ✓ “Table 9 Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Video Types” |
+| E10 | T1 | T1 vs C | O2 | utilitarian vs hedonic |  | interaction |  | Table 6, Table 9 | In Content production on Platform A, Treatment versus Control on Watch duration, for utilitarian vs hedonic. | p. 18 ✓ “and watch duration by 3.0% (p-value<0.01) than hedonic-content videos.” |
+| E11 | T1 | T1 vs C | O1 | low-skilled |  | ai_vs_no_ai |  | Table 7, Table 10 | In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled. | p. 19 ✓ “Table 7 Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Producer Types” |
+| E12 | T1 | T1 vs C | O1 | high-skilled |  | ai_vs_no_ai |  | Table 7, Table 10 | In Content production on Platform A, Treatment versus Control on Valid watches, for high-skilled. | p. 18 ✓ “In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones” |
+| E13 | T1 | T1 vs C | O1 | low-skilled vs high-skilled |  | interaction |  | Table 7, Table 10 | In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled vs high-skilled. | p. 18 ✓ “experienced an increase of 1.61% in valid watches ( p-value<0.01)” |
+| E14 | T1 | T1 vs C | O2 | low-skilled |  | ai_vs_no_ai |  | Table 7, Table 10 | In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled. | p. 21 ✓ “Table 10 Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Producer Types” |
+| E15 | T1 | T1 vs C | O2 | high-skilled |  | ai_vs_no_ai |  | Table 7, Table 10 | In Content production on Platform A, Treatment versus Control on Watch duration, for high-skilled. | p. 18 ✓ “compared to high-skilled ones, experienced an increase of” |
+| E16 | T1 | T1 vs C | O2 | low-skilled vs high-skilled |  | interaction |  | Table 7, Table 10 | In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled vs high-skilled. | p. 18 ✓ “and 1.31% in watch duration ( p-value<0.01) due to the access to AI-generated titles.” |
+| E17 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 11 | In Content production on Platform A, Treatment versus Control on Share prediction AUC, for full sample. | p. 22 ✓ “The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group” |
+| E18 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 11 | In Content production on Platform A, Treatment versus Control on Like prediction AUC, for full sample. | p. 22 ✓ “For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029” |
+| E19 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Table 11 | In Content production on Platform A, Treatment versus Control on Follow prediction AUC, for full sample. | p. 22 ✓ “and for follows, it increased from 0.867 to 0.887, a rise of 0.019” |
+| E20 | T1 | T1 vs C | O1 | titled videos |  | ai_vs_no_ai |  | Table 12 | In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos. | p. 23 ✓ “Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9%” |
+| E21 | T1 | T1 vs C | O2 | titled videos |  | ai_vs_no_ai |  | Table 12 | In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos. | p. 23 ✓ “in valid watches and 32.6% in watch duration compared to the control group.” |
+| E22 | T1 | T1 vs C | O1 | by textual similarity |  | interaction |  | Table 13 | In Content production on Platform A, Treatment versus Control on Valid watches, for by textual similarity. | p. 24 ✓ “indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches” |
+| E23 | T1 | T1 vs C | O2 | by textual similarity |  | interaction |  | Table 13 | In Content production on Platform A, Treatment versus Control on Watch duration, for by textual similarity. | p. 24 ✓ “and a 8.2% decrease in watch duration.” |
+| E24 | T1 | T1 vs C | O1 | titled videos with low similarity |  | ai_vs_no_ai |  | Table 14 | In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos with low similarity. | p. 25 ✓ “The results in Table 14 show that videos in the treatment group outperformed those in the control group in terms of valid watches” |
+| E25 | T1 | T1 vs C | O2 | titled videos with low similarity |  | ai_vs_no_ai |  | Table 14 | In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos with low similarity. | p. 25 ✓ “Table 14 Model Estimation Results for Titled Videos with Lower Textual Similarity (Matched Sample” |
+| E26 | T1 | T1 vs C | O8 | by textual similarity |  | interaction |  | Table 15 | In Content production on Platform A, Treatment versus Control on Lexical density, for by textual similarity. | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%” |
+| E27 | T1 | T1 vs C | O8 | titled videos |  | ai_vs_no_ai |  | Table 15 | In Content production on Platform A, Treatment versus Control on Lexical density, for titled videos. | p. 26 ✓ “Table 15 Results of Lexical Richness Analysis (Matched Sample” |
+| E28 | T1 | T1 vs C | O9 | by textual similarity |  | interaction |  | Table 15 | In Content production on Platform A, Treatment versus Control on Lexical variation, for by textual similarity. | p. 26 ✓ “3.7%, and 1.1% decrease in lexical density, lexical variation” |
+| E29 | T1 | T1 vs C | O9 | titled videos |  | ai_vs_no_ai |  | Table 15 | In Content production on Platform A, Treatment versus Control on Lexical variation, for titled videos. | p. 26 ✓ “Table 15 Results of Lexical Richness Analysis (Matched Sample” |
+| E30 | T1 | T1 vs C | O10 | by textual similarity |  | interaction |  | Table 15 | In Content production on Platform A, Treatment versus Control on Entropy, for by textual similarity. | p. 26 ✓ “and entropy, respectively.” |
+| E31 | T1 | T1 vs C | O10 | titled videos |  | ai_vs_no_ai |  | Table 15 | In Content production on Platform A, Treatment versus Control on Entropy, for titled videos. | p. 26 ✓ “Table 15 Results of Lexical Richness Analysis (Matched Sample” |
+| E32 | T1 | T1 vs C | O11 | full sample |  | ai_vs_no_ai |  | Table 19 | In Content production on Platform A, Treatment versus Control on Herfindahl-Hirschman Index, for full sample. | p. 27 ✓ “the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group” |
+| E33 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  | Table 20 | In Content production on Platform A, Treatment versus Control on Valid watches from search recommendations, for full sample. | p. 38 ✓ “The results, presented in Table 20 and 21, show a 0.3% increase in both valid watches” |
+| E34 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  | Table 20 | In Content production on Platform A, Treatment versus Control on Watch duration from search recommendations, for full sample. | p. 38 ✓ “and watch duration for treatment group videos in the search-oriented channel” |
+| E35 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Table 21 | In Content production on Platform A, Treatment versus Control on Valid watches from organic recommendations, for full sample. | p. 38 ✓ “and a stronger 1.5% increase in valid watches” |
+| E36 | T1 | T1 vs C | O15 | full sample |  | ai_vs_no_ai |  | Table 21 | In Content production on Platform A, Treatment versus Control on Watch duration from organic recommendations, for full sample. | p. 38 ✓ “with a 0.9% increase in watch duration in the organic channel.” |
+| E37 | T1 | T1 vs C | O16 | full sample |  | ai_vs_no_ai |  | Table 22 | In Content production on Platform A, Treatment versus Control on Number of videos, for full sample. | p. 39 ✓ “As shown in Table 22, there is no statistically significant difference in the number of videos produced” |
+| E38 | T1 | T1 vs C | O17 | full sample |  | ai_vs_no_ai |  | Table 22 | In Content production on Platform A, Treatment versus Control on Time gaps between videos, for full sample. | p. 39 ✓ “and the time gaps between videos (p-value > 0.1) across the two groups.” |
+| E39 | T1 | T1 vs C | O18 | full sample |  | ai_vs_no_ai |  | Table 23, Table 25 | In Content production on Platform A, Treatment versus Control on Watches, for full sample. | p. 41 ✓ “The ITT and LATE results in Table 27 are qualitatively consistent with our main findings” |
+| E40 | T1 | T1 vs C | O19 | full sample |  | ai_vs_no_ai |  | Table 23, Table 25 | In Content production on Platform A, Treatment versus Control on Complete watches, for full sample. | p. 40 ✓ “Table 23 ITT Results Using Alternative Dependent Variables” |
+| E41 | T1 | T1 vs C | O20 | full sample |  | ai_vs_no_ai |  | Table 23, Table 25 | In Content production on Platform A, Treatment versus Control on Likes, for full sample. | p. 40 ✓ “Table 25 LATE Results for Main Effects Using Alternative Dependent Variables” |
+| E42 | T1 | T1 vs C | O18 | utilitarian |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Watches, for utilitarian. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E43 | T1 | T1 vs C | O18 | hedonic |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Watches, for hedonic. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E44 | T1 | T1 vs C | O18 | utilitarian vs hedonic |  | interaction |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Watches, for utilitarian vs hedonic. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E45 | T1 | T1 vs C | O19 | utilitarian |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Complete watches, for utilitarian. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E46 | T1 | T1 vs C | O19 | hedonic |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Complete watches, for hedonic. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E47 | T1 | T1 vs C | O19 | utilitarian vs hedonic |  | interaction |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Complete watches, for utilitarian vs hedonic. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E48 | T1 | T1 vs C | O20 | utilitarian |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Likes, for utilitarian. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E49 | T1 | T1 vs C | O20 | hedonic |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Likes, for hedonic. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E50 | T1 | T1 vs C | O20 | utilitarian vs hedonic |  | interaction |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Likes, for utilitarian vs hedonic. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E51 | T1 | T1 vs C | O18 | low-skilled |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Watches, for low-skilled. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E52 | T1 | T1 vs C | O18 | high-skilled |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Watches, for high-skilled. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E53 | T1 | T1 vs C | O18 | low-skilled vs high-skilled |  | interaction |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Watches, for low-skilled vs high-skilled. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E54 | T1 | T1 vs C | O19 | low-skilled |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Complete watches, for low-skilled. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E55 | T1 | T1 vs C | O19 | high-skilled |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Complete watches, for high-skilled. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E56 | T1 | T1 vs C | O19 | low-skilled vs high-skilled |  | interaction |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Complete watches, for low-skilled vs high-skilled. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E57 | T1 | T1 vs C | O20 | low-skilled |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Likes, for low-skilled. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E58 | T1 | T1 vs C | O20 | high-skilled |  | ai_vs_no_ai |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Likes, for high-skilled. | p. 40 ✓ “Table 24 Heterogeneous ITT Results Using Alternative Dependent Variables” |
+| E59 | T1 | T1 vs C | O20 | low-skilled vs high-skilled |  | interaction |  | Table 24, Table 26 | In Content production on Platform A, Treatment versus Control on Likes, for low-skilled vs high-skilled. | p. 41 ✓ “Table 26 Heterogeneous LATE Results Using Alternative Dependent Variables” |
+| E60 | T1 | T1 vs C | O1 | low-skilled (by videos) |  | ai_vs_no_ai |  | Table 27 | In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled (by videos). | p. 41 ✓ “Table 27 Model Estimation Results Using Alternative Measures for Low-skilled Producers” |
+| E61 | T1 | T1 vs C | O1 | high-skilled (by videos) |  | ai_vs_no_ai |  | Table 27 | In Content production on Platform A, Treatment versus Control on Valid watches, for high-skilled (by videos). | p. 41 ✓ “The ITT and LATE results in Table 27 are qualitatively consistent with our main findings.” |
+| E62 | T1 | T1 vs C | O1 | low-skilled (by videos) vs high-skilled (by videos) |  | interaction |  | Table 27 | In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled (by videos) vs high-skilled (by videos). | p. 41 ✓ “Table 27 Model Estimation Results Using Alternative Measures for Low-skilled Producers” |
+| E63 | T1 | T1 vs C | O2 | low-skilled (by videos) |  | ai_vs_no_ai |  | Table 27 | In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled (by videos). | p. 41 ✓ “The ITT and LATE results in Table 27 are qualitatively consistent with our main findings.” |
+| E64 | T1 | T1 vs C | O2 | high-skilled (by videos) |  | ai_vs_no_ai |  | Table 27 | In Content production on Platform A, Treatment versus Control on Watch duration, for high-skilled (by videos). | p. 41 ✓ “Table 27 Model Estimation Results Using Alternative Measures for Low-skilled Producers” |
+| E65 | T1 | T1 vs C | O2 | low-skilled (by videos) vs high-skilled (by videos) |  | interaction |  | Table 27 | In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled (by videos) vs high-skilled (by videos). | p. 41 ✓ “The ITT and LATE results in Table 27 are qualitatively consistent with our main findings.” |
+| E66 | T1 | T1 vs C | O1 | by Levenshtein similarity |  | interaction |  | Table 29 | In Content production on Platform A, Treatment versus Control on Valid watches, for by Levenshtein similarity. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
+| E67 | T1 | T1 vs C | O1 | titled videos |  | ai_vs_no_ai |  | Table 29 | In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos. | p. 42 ✓ “Table 29 Model Estimation Results Using Levenshtein Algorithm (Matched Sample” |
+| E68 | T1 | T1 vs C | O2 | by Levenshtein similarity |  | interaction |  | Table 29 | In Content production on Platform A, Treatment versus Control on Watch duration, for by Levenshtein similarity. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
+| E69 | T1 | T1 vs C | O2 | titled videos |  | ai_vs_no_ai |  | Table 29 | In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos. | p. 42 ✓ “Table 29 Model Estimation Results Using Levenshtein Algorithm (Matched Sample” |
+| E70 | T1 | T1 vs C | O8 | by Levenshtein similarity |  | interaction |  | Table 30 | In Content production on Platform A, Treatment versus Control on Lexical density, for by Levenshtein similarity. | p. 42 ✓ “Table 30 Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample” |
+| E71 | T1 | T1 vs C | O8 | titled videos |  | ai_vs_no_ai |  | Table 30 | In Content production on Platform A, Treatment versus Control on Lexical density, for titled videos. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
+| E72 | T1 | T1 vs C | O9 | by Levenshtein similarity |  | interaction |  | Table 30 | In Content production on Platform A, Treatment versus Control on Lexical variation, for by Levenshtein similarity. | p. 42 ✓ “Table 30 Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample” |
+| E73 | T1 | T1 vs C | O9 | titled videos |  | ai_vs_no_ai |  | Table 30 | In Content production on Platform A, Treatment versus Control on Lexical variation, for titled videos. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
+| E74 | T1 | T1 vs C | O10 | by Levenshtein similarity |  | interaction |  | Table 30 | In Content production on Platform A, Treatment versus Control on Entropy, for by Levenshtein similarity. | p. 42 ✓ “Table 30 Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample” |
+| E75 | T1 | T1 vs C | O10 | titled videos |  | ai_vs_no_ai |  | Table 30 | In Content production on Platform A, Treatment versus Control on Entropy, for titled videos. | p. 28 ✓ “The regression results for viewership outcomes and title lexical richness, presented in Tables 29 and 30, are qualitatively consistent with our findings.” |
 
 ## b. The exhibits as printed
 
@@ -776,810 +753,636 @@ Cells found on the page: 21/21 (table_cells).
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C on O1, for Full sample.
+### E1 — In Content production on Platform A, Treatment versus Control on Valid watches, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | Table 4, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.016*** | 0.016 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 17 ✓ “Treat \| 0.016∗∗∗” | p. 4 ✓ “First, we find that access to AI-generated video titles significantly boosted video consumption, increasing valid watches9 by 1.6%, and watch duration by 0.9” |
+| E1_T4_C1 | main | Table 4, col (1), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.016∗∗∗ | 0.016 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 16 ✓ “Specifically, column (1) indicates an increase of 1.6% 16 in valid watches in the treatment group compared to the control group” | p. 16 ✓ “Specifically, column (1) indicates an increase of 1.6% 16 in valid watches in the treatment group compared to the control group ( β1 = 0.016, p-value < 0.01” |
+| E1_T8_C1 | supporting | Table 8, col (1), row Adopt | 2SLS IV estimation with controls |  |  |  |  |  |  | 10738984 | 0.069∗∗∗ | 0.069 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 19 ✓ “The positive coefficients ofAdoptij indicate that adopting AI-generated titles increased valid watches by 7.1%” | p. 19 ✓ “The positive coefficients ofAdoptij indicate that adopting AI-generated titles increased valid watches by 7.1% ( p-value<0.01), and watch duration by 4.1% (p-value<0.01).” |
+| E1_T28_C1 | robustness | Table 28, col (1), row Adopt | 2SLS IV estimation with alternative similarity threshold > 95% |  |  |  |  |  |  | 10738984 | 0.068∗∗∗ | 0.068 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 42 ✗ “0.068∗∗∗” |  |
+| E1_T28_C2 | robustness | Table 28, col (2), row Adopt | 2SLS IV estimation with alternative similarity threshold > 90% |  |  |  |  |  |  | 10738984 | 0.068∗∗∗ | 0.068 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 42 ✗ “0.068∗∗∗” |  |
+| E1_T28_C3 | robustness | Table 28, col (3), row Adopt | 2SLS IV estimation with alternative similarity threshold > 85% |  |  |  |  |  |  | 10738984 | 0.067∗∗∗ | 0.067 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 42 ✗ “0.067∗∗∗” |  |
+| E1_T28_C4 | robustness | Table 28, col (4), row Adopt | 2SLS IV estimation with alternative similarity threshold > 80% |  |  |  |  |  |  | 10738984 | 0.066∗∗∗ | 0.066 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 42 ✗ “0.066∗∗∗” |  |
 
-*Why est_1 is the main estimate:* Reported in the main text as the primary estimate of the ITT effect on valid watches.
+*Why E1_T4_C1 is the main estimate:* Main ITT estimation of the treatment on valid watches.
 
-### E2 — In T1, T1 versus C on O2, for Full sample.
+### E2 — In Content production on Platform A, Treatment versus Control on Watch duration, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2 | main | Table 4, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.009*** | 0.009 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 17 ✓ “Treat \| 0.009∗∗∗” | p. 16 ✓ “Results in column (2) indicate that treatment group videos enhanced watch duration by 0.9% from the control group (β1 = 0.009, p-value < 0.01).” |
+| E2_T4_C2 | main | Table 4, col (2), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.009∗∗∗ | 0.009 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 16 ✓ “Results in column (2) indicate that treatment group videos enhanced watch duration by 0.9% from the control group” | p. 16 ✓ “Results in column (2) indicate that treatment group videos enhanced watch duration by 0.9% from the control group (β1 = 0.009, p-value < 0.01).” |
+| E2_T8_C2 | supporting | Table 8, col (2), row Adopt | 2SLS IV estimation with controls |  |  |  |  |  |  | 10738984 | 0.040∗∗∗ | 0.04 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 19 ✓ “and watch duration by 4.1%” | p. 19 ✓ “The positive coefficients ofAdoptij indicate that adopting AI-generated titles increased valid watches by 7.1% ( p-value<0.01), and watch duration by 4.1% (p-value<0.01).” |
 
-*Why est_2 is the main estimate:* Reported in the main text as the primary estimate of the ITT effect on watch duration.
+*Why E2_T4_C2 is the main estimate:* Main ITT estimation of the treatment on watch duration.
 
-### E3 — In T1, T1 versus C on O3, for Full sample.
+### E3 — In Content production on Platform A, Treatment versus Control on Presence of a title, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3 | main | Table 5, col (1), row Treat | OLS regression with controls |  | 0.59 |  |  |  |  | 10738984 | 0.244*** | 0.244 | regression_coefficient |  | 0.0003 |  |  |  |  |  | p. 17 ✓ “Treat \| 0.244∗∗∗” | p. 5 ✓ “We find that access to AI-generated titles increased the likelihood of a video having a title by 41.4% and tags by 72.4%.” |
+| E3_T5_C1 | main | Table 5, col (1), row Treat | OLS with controls |  | 0.59 |  |  |  |  | 10738984 | 0.244∗∗∗ | 0.244 | regression_coefficient | Probability | 0.0003 |  |  |  |  | robust | p. 17 ✗ “0.244∗∗∗” | p. 17 ✓ “the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title by 41.4%” |
 
-*Why est_3 is the main estimate:* Reported in the main text as the primary estimate for metadata completeness on titles.
+*Why E3_T5_C1 is the main estimate:* Main ITT estimation of the treatment on title presence.
 
-### E4 — In T1, T1 versus C on O4, for Full sample.
+### E4 — In Content production on Platform A, Treatment versus Control on Presence of tags, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4 | main | Table 5, col (2), row Treat | OLS regression with controls |  | 0.341 |  |  |  |  | 10738984 | 0.247*** | 0.247 | regression_coefficient |  | 0.0003 |  |  |  |  |  | p. 17 ✓ “Treat \| 0.247∗∗∗” | p. 5 ✓ “We find that access to AI-generated titles increased the likelihood of a video having a title by 41.4% and tags by 72.4%.” |
+| E4_T5_C2 | main | Table 5, col (2), row Treat | OLS with controls |  | 0.341 |  |  |  |  | 10738984 | 0.247∗∗∗ | 0.247 | regression_coefficient | Probability | 0.0003 |  |  |  |  | robust | p. 17 ✗ “0.247∗∗∗” | p. 17 ✓ “and enhances the probability of having tags by 72.4%.” |
 
-*Why est_4 is the main estimate:* Reported in the main text as the primary estimate for metadata completeness on tags.
+*Why E4_T5_C2 is the main estimate:* Main ITT estimation of the treatment on tags presence.
 
-### E5 — In T1, T1 versus C on O1, for Hedonic videos.
+### E5 — In Content production on Platform A, Treatment versus Control on Valid watches, for utilitarian.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5 | main | Table 6, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.018*** | 0.018 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 18 ✓ “Treat \| 0.018∗∗∗” |  |
+| E5_Text_ITT | main | text | Net effect derived from OLS interaction model |  |  |  |  |  |  |  | -1.4 | -1.4 | mean_difference | percent |  |  |  |  |  |  | p. 18 ✓ “Overall, utilitarian-content videos in the treatment group showed a 1.4%18 decrease in valid watches” |  |
+| E5_Text_LATE | supporting | text | Net effect derived from IV interaction model |  |  |  |  |  |  |  | -1.2 | -1.2 | mean_difference | percent |  |  |  |  |  |  | p. 20 ✓ “However, the net effect was negative for utilitarian-content videos, with a decrease of 1.2% in valid watches” |  |
 
-*Why est_5 is the main estimate:* Primary estimate of heterogeneous effects for hedonic videos.
+*Why E5_Text_ITT is the main estimate:* Reported net subgroup effect in the text.
 
-### E6 — In T1, T1 versus C on O2, for Hedonic videos.
+### E6 — In Content production on Platform A, Treatment versus Control on Valid watches, for hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6 | main | Table 6, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.011*** | 0.011 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 18 ✓ “Treat \| 0.011∗∗∗” |  |
+| E6_T6_C1 | main | Table 6, col (1), row Treat | OLS interaction model |  |  |  |  |  |  | 10738984 | 0.018∗∗∗ | 0.018 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 18 ✗ “0.018∗∗∗” |  |
+| E6_T9_C1 | supporting | Table 9, col (1), row Adopt | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | 0.078∗∗∗ | 0.078 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 20 ✗ “0.078∗∗∗” |  |
 
-*Why est_6 is the main estimate:* Primary estimate of heterogeneous effects for hedonic videos on watch duration.
+*Why E6_T6_C1 is the main estimate:* Main ITT estimation of the treatment on hedonic videos (baseline group of the interaction).
 
-### E7 — In T1, T1 versus C on O1, for Interaction: Utilitarian vs Hedonic videos.
+### E7 — In Content production on Platform A, Treatment versus Control on Valid watches, for utilitarian vs hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7 | main | Table 6, col (1), row Treat * Utilitarian | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.032*** | -0.032 | interaction |  | 0.004 |  |  |  |  |  | p. 18 ✓ “Treat * Utilitarian \| -0.032∗∗∗” | p. 5 ✓ “Specifically, utilitarian-content videos (e.g., news and reviews) in the treatment group saw a relative decrease of 3.1% in valid watches and 3.0% in watch duration compared to hedonic-content videos.” |
+| E7_T6_C1 | main | Table 6, col (1), row Treat * Utilitarian | OLS interaction model |  |  |  |  |  |  | 10738984 | -0.032∗∗∗ | -0.032 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 18 ✗ “-0.032∗∗∗” | p. 18 ✓ “utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1% (p-value<0.01)” |
+| E7_T9_C1 | supporting | Table 9, col (1), row Adopt * Utilitarian | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | -0.151∗∗∗ | -0.151 | regression_coefficient | log points | 0.019 |  |  |  |  | robust | p. 20 ✗ “-0.151∗∗∗” | p. 20 ✓ “Specifically, utilitarian-content videos showed a relative decrease of 14.0% in valid watches (p-value<0.01), and 13.2% in watch duration (p-value<0.01) compared with hedonic-content videos.” |
 
-*Why est_7 is the main estimate:* Primary estimate of heterogeneous ITT effect interaction by video type.
+*Why E7_T6_C1 is the main estimate:* Main ITT estimation of the interaction between treatment and utilitarian videos.
 
-### E8 — In T1, T1 versus C on O2, for Interaction: Utilitarian vs Hedonic videos.
+### E8 — In Content production on Platform A, Treatment versus Control on Watch duration, for utilitarian.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8 | main | Table 6, col (2), row Treat * Utilitarian | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.030*** | -0.03 | interaction |  | 0.004 |  |  |  |  |  | p. 18 ✓ “Treat * Utilitarian -0.032∗∗∗ -0” | p. 5 ✓ “Specifically, utilitarian-content videos (e.g., news and reviews) in the treatment group saw a relative decrease of 3.1% in valid watches and 3.0% in watch duration compared to hedonic-content videos.” |
+| E8_Text_ITT | main | text | Net effect derived from OLS interaction model |  |  |  |  |  |  |  | -1.9 | -1.9 | mean_difference | percent |  |  |  |  |  |  | p. 18 ✓ “and a 1.9% decrease in watch duration” |  |
+| E8_Text_LATE | supporting | text | Net effect derived from IV interaction model |  |  |  |  |  |  |  | -8.8 | -8.8 | mean_difference | percent |  |  |  |  |  |  | p. 20 ✓ “and 8.8% in watch duration.” |  |
 
-*Why est_8 is the main estimate:* Primary estimate of heterogeneous ITT effect interaction by video type on watch duration.
+*Why E8_Text_ITT is the main estimate:* Reported net subgroup effect in the text.
 
-### E9 — In T1, T1 versus C on O1, for HighSkill producers.
+### E9 — In Content production on Platform A, Treatment versus Control on Watch duration, for hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9 | main | Table 7, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.004*** | 0.004 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 19 ✓ “Treat \| 0.004∗∗∗” |  |
+| E9_T6_C2 | main | Table 6, col (2), row Treat | OLS interaction model |  |  |  |  |  |  | 10738984 | 0.011∗∗∗ | 0.011 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 18 ✗ “0.011∗∗∗” |  |
+| E9_T9_C2 | supporting | Table 9, col (2), row Adopt | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | 0.049∗∗∗ | 0.049 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 20 ✗ “0.049∗∗∗” |  |
 
-*Why est_9 is the main estimate:* Primary estimate of heterogeneous effects for high-skilled producers.
+*Why E9_T6_C2 is the main estimate:* Main ITT estimation of the treatment on hedonic videos (baseline group of the interaction).
 
-### E10 — In T1, T1 versus C on O2, for HighSkill producers.
+### E10 — In Content production on Platform A, Treatment versus Control on Watch duration, for utilitarian vs hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10 | main | Table 7, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.001 | -0.001 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 19 ✓ “Treat \| -0.001” |  |
+| E10_T6_C2 | main | Table 6, col (2), row Treat * Utilitarian | OLS interaction model |  |  |  |  |  |  | 10738984 | -0.030∗∗∗ | -0.03 | regression_coefficient | log points | 0.004 |  |  |  |  | robust | p. 18 ✗ “-0.030∗∗∗” | p. 18 ✓ “and watch duration by 3.0% (p-value<0.01) than hedonic-content videos.” |
+| E10_T9_C2 | supporting | Table 9, col (2), row Adopt * Utilitarian | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | -0.141∗∗∗ | -0.141 | regression_coefficient | log points | 0.018 |  |  |  |  | robust | p. 20 ✗ “-0.141∗∗∗” | p. 20 ✓ “and 13.2% in watch duration (p-value<0.01) compared with hedonic-content videos.” |
 
-*Why est_10 is the main estimate:* Primary estimate of heterogeneous effects for high-skilled producers on watch duration.
+*Why E10_T6_C2 is the main estimate:* Main ITT estimation of the interaction between treatment and utilitarian videos.
 
-### E11 — In T1, T1 versus C on O1, for Interaction: LowSkill vs HighSkill producers.
+### E11 — In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11 | main | Table 7, col (1), row Treat * LowSkill | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.016*** | 0.016 | interaction |  | 0.002 |  |  |  |  |  | p. 19 ✓ “Treat * LowSkill \| 0.016∗∗∗” | p. 5 ✓ “In contrast, low-skilled producers experienced an additional increase of 1.6% in valid watches, and 1.3% in watch duration.” |
-
-*Why est_11 is the main estimate:* Primary estimate of heterogeneous ITT effect interaction by producer skill level.
-
-### E12 — In T1, T1 versus C on O2, for Interaction: LowSkill vs HighSkill producers.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_12 | main | Table 7, col (2), row Treat * LowSkill | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.013*** | 0.013 | interaction |  | 0.002 |  |  |  |  |  | p. 19 ✓ “Treat * LowSkill \| 0.013∗∗∗” | p. 5 ✓ “In contrast, low-skilled producers experienced an additional increase of 1.6% in valid watches, and 1.3% in watch duration.” |
-
-*Why est_12 is the main estimate:* Primary estimate of heterogeneous ITT effect interaction by producer skill level on watch duration.
-
-### E13 — In T1, T1 versus C on O1, for Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_13 | main | Table 8, col (1), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.069*** | 0.069 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 20 ✓ “Adopt \| 0.069∗∗∗” | p. 4 ✓ “When producers adopted these titles, the increase jumped to 7.1% and 4.1% respectively.” |
-
-*Why est_13 is the main estimate:* Primary LATE estimate for valid watches.
-
-### E14 — In T1, T1 versus C on O2, for Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_14 | main | Table 8, col (2), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.040*** | 0.04 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 20 ✓ “Adopt \| 0.040∗∗∗” | p. 4 ✓ “When producers adopted these titles, the increase jumped to 7.1% and 4.1% respectively.” |
-
-*Why est_14 is the main estimate:* Primary LATE estimate for watch duration.
-
-### E15 — In T1, T1 versus C on O1, for Hedonic videos, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15 | main | Table 9, col (1), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.078*** | 0.078 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 20 ✓ “Adopt \| 0.078∗∗∗” |  |
-
-*Why est_15 is the main estimate:* Primary LATE estimate for hedonic videos.
-
-### E16 — In T1, T1 versus C on O2, for Hedonic videos, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_16 | main | Table 9, col (2), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.049*** | 0.049 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 20 ✓ “Adopt \| 0.049∗∗∗” |  |
-
-*Why est_16 is the main estimate:* Primary LATE estimate for hedonic videos on watch duration.
-
-### E17 — In T1, T1 versus C on O1, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_17 | main | Table 9, col (1), row Adopt * Utilitarian | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.151*** | -0.151 | interaction |  | 0.019 |  |  |  |  |  | p. 20 ✓ “Adopt * Utilitarian \| -0.151∗∗∗” | p. 20 ✓ “Specifically, utilitarian-content videos showed a relative decrease of 14.0% in valid watches (p-value<0.01), and 13.2% in watch duration (p-value<0.01) compared with hedonic-content videos.” |
-
-*Why est_17 is the main estimate:* Primary LATE interaction effect for video type.
-
-### E18 — In T1, T1 versus C on O2, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_18 | main | Table 9, col (2), row Adopt * Utilitarian | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.141*** | -0.141 | interaction |  | 0.018 |  |  |  |  |  | p. 20 ✓ “Adopt * Utilitarian -0.151∗∗∗ -0.141” | p. 20 ✓ “Specifically, utilitarian-content videos showed a relative decrease of 14.0% in valid watches (p-value<0.01), and 13.2% in watch duration (p-value<0.01) compared with hedonic-content videos.” |
-
-*Why est_18 is the main estimate:* Primary LATE interaction effect for video type on watch duration.
-
-### E19 — In T1, T1 versus C on O1, for HighSkill producers, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_19 | main | Table 10, col (1), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.019*** | 0.019 | regression_coefficient |  | 0.007 |  |  |  |  |  | p. 21 ✓ “Adopt \| 0.019∗∗∗” |  |
-
-*Why est_19 is the main estimate:* Primary LATE estimate for high skill producers.
-
-### E20 — In T1, T1 versus C on O2, for HighSkill producers, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_20 | main | Table 10, col (2), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.004 | -0.004 | regression_coefficient |  | 0.006 |  |  |  |  |  | p. 21 ✓ “Adopt \| -0.004” |  |
-
-*Why est_20 is the main estimate:* Primary LATE estimate for high skill producers on watch duration.
-
-### E21 — In T1, T1 versus C on O1, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_21 | main | Table 10, col (1), row Adopt * LowSkill | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.065*** | 0.065 | interaction |  | 0.008 |  |  |  |  |  | p. 21 ✓ “Adopt * LowSkill \| 0.065∗∗∗” | p. 20 ✓ “In contrast, low-skilled producers, relative to high-skilled ones, received an incremental increase of 6.7% in valid watches ( p-value<0.01), and 5.5% in watch duration ( p-value<0.01) due to the adoption of AI-generated titles.” |
-
-*Why est_21 is the main estimate:* Primary LATE interaction effect for producer skill.
-
-### E22 — In T1, T1 versus C on O2, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_22 | main | Table 10, col (2), row Adopt * LowSkill | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.054*** | 0.054 | interaction |  | 0.007 |  |  |  |  |  | p. 21 ✓ “Adopt * LowSkill \| 0.054∗∗∗” | p. 20 ✓ “In contrast, low-skilled producers, relative to high-skilled ones, received an incremental increase of 6.7% in valid watches ( p-value<0.01), and 5.5% in watch duration ( p-value<0.01) due to the adoption of AI-generated titles.” |
-
-*Why est_22 is the main estimate:* Primary LATE interaction effect for producer skill on watch duration.
-
-### E23 — In T1, T1 versus C on O5, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_23 | main | Table 11, col Difference, row Share | Difference of means |  | 0.823 |  |  | 0.848 |  |  | 0.026 | 0.026 | mean_difference |  |  |  |  | <0.01 |  |  | p. 22 ✓ “Share \| 0.848 \| 0.823 \| 0.026” | p. 22 ✓ “The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group, an improvement of 0.026 ( p-value<0.01).” |
-
-*Why est_23 is the main estimate:* Primary estimate of the effect on AUC for predicting sharing behavior.
-
-### E24 — In T1, T1 versus C on O6, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_24 | main | Table 11, col Difference, row Like | Difference of means |  | 0.892 |  |  | 0.921 |  |  | 0.029 | 0.029 |  |  |  |  |  | <0.01 |  |  | p. 22 ✓ “Like \| 0.921 \| 0.892 \| 0.029” | p. 22 ✓ “For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029 (p-value<0.01), and for follows, it increased from 0.867 to 0.887, a rise of 0.019 ( p-value<0.01).” |
-
-*Why est_24 is the main estimate:* Primary estimate of the effect on AUC for predicting liking behavior.
-
-### E25 — In T1, T1 versus C on O7, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_25 | main | Table 11, col Difference, row Follow | Difference of means |  | 0.867 |  |  | 0.887 |  |  | 0.019 | 0.019 |  |  |  |  |  | <0.01 |  |  | p. 22 ✓ “Follow \| 0.887 \| 0.867 \| 0.019” | p. 22 ✓ “For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029 (p-value<0.01), and for follows, it increased from 0.867 to 0.887, a rise of 0.019 ( p-value<0.01).” |
-
-*Why est_25 is the main estimate:* Primary estimate of the effect on AUC for predicting following behavior.
-
-### E26 — In T1, T1 versus C on O1, for Titled videos (matched sample).
+*No estimate mapped.*
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_26 | main | Table 12, col (1), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.476*** | -0.476 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 23 ✓ “Treat \| -0.476∗∗∗” | p. 23 ✓ “Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% 22 in valid watches and 32.6% in watch duration compared to the control group” |
-
-*Why est_26 is the main estimate:* Primary estimate for the matched sample of titled videos.
-
-### E27 — In T1, T1 versus C on O2, for Titled videos (matched sample).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_27 | main | Table 12, col (2), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.394*** | -0.394 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 23 ✓ “Treat \| -0.394∗∗∗” | p. 23 ✓ “Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% 22 in valid watches and 32.6% in watch duration compared to the control group” |
-
-*Why est_27 is the main estimate:* Primary estimate for the matched sample of titled videos on watch duration.
-
-### E28 — In T1, T1 versus C on O1, for Similarity = 0.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_28 | main | Table 13, col (1), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | 0.213*** | 0.213 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 24 ✓ “Treat \| 0.213∗∗∗” | p. 24 ✓ “However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% 26 and 20.9% similarity (i.e., low overlap with AI-generated titles) outperformed the control group in both valid watches and watch duration” |
-
-*Why est_28 is the main estimate:* Primary estimate for the heterogeneous effect on titled videos based on similarity.
-
-### E29 — In T1, T1 versus C on O2, for Similarity = 0.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_29 | main | Table 13, col (2), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | 0.178*** | 0.178 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 24 ✓ “Treat \| 0.178∗∗∗” | p. 24 ✓ “However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% 26 and 20.9% similarity (i.e., low overlap with AI-generated titles) outperformed the control group in both valid watches and watch duration” |
-
-*Why est_29 is the main estimate:* Primary estimate for the heterogeneous effect on titled videos based on similarity for watch duration.
+### E12 — In Content production on Platform A, Treatment versus Control on Valid watches, for high-skilled.
 
-### E30 — In T1, T1 versus C on O1, for Interaction: by textual similarity.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_30 | main | Table 13, col (1), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -1.026*** | -1.026 | interaction |  | 0.003 |  |  |  |  |  | p. 24 ✓ “Treat * Similarity \| -1.026∗∗∗” | p. 24 ✓ “The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches 25, and a 8.2% decrease in watch duration” |
-
-*Why est_30 is the main estimate:* Primary estimate for the interaction of similarity and treatment.
-
-### E31 — In T1, T1 versus C on O2, for Interaction: by textual similarity.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_31 | main | Table 13, col (2), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.852*** | -0.852 | interaction |  | 0.002 |  |  |  |  |  | p. 24 ✓ “Treat * Similarity \| -0.852∗∗∗” | p. 24 ✓ “The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches 25, and a 8.2% decrease in watch duration” |
-
-*Why est_31 is the main estimate:* Primary estimate for the interaction of similarity and treatment on watch duration.
-
-### E32 — In T1, T1 versus C on O1, for Titled videos with similarity < 20% (matched sample).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_32 | main | Table 14, col (1), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3533720 | 0.153*** | 0.153 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 25 ✓ “Treat \| 0.153∗∗∗” |  |
-
-*Why est_32 is the main estimate:* Primary estimate using the sub-sample of videos with lower textual similarity.
-
-### E33 — In T1, T1 versus C on O2, for Titled videos with similarity < 20% (matched sample).
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_33 | main | Table 14, col (2), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3533720 | 0.121*** | 0.121 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 25 ✓ “Treat \| 0.121∗∗∗” |  |
+| E12_T7_C1 | main | Table 7, col (1), row Treat | OLS interaction model |  |  |  |  |  |  | 10738984 | 0.004∗∗∗ | 0.004 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 19 ✗ “0.004∗∗∗” |  |
+| E12_T10_C1 | supporting | Table 10, col (1), row Adopt | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | 0.019∗∗∗ | 0.019 | regression_coefficient | log points | 0.007 |  |  |  |  | robust | p. 21 ✗ “0.019∗∗∗” |  |
 
-*Why est_33 is the main estimate:* Primary estimate using the sub-sample of videos with lower textual similarity on watch duration.
+*Why E12_T7_C1 is the main estimate:* Main ITT estimation of the treatment on high-skilled producers (baseline group of the interaction).
 
-### E34 — In T1, T1 versus C on O8, for Similarity = 0.
+### E13 — In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled vs high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_34 | main | Table 15, col (1), row Treat | OLS regression with controls on matched sample |  | 0.509 |  |  |  |  | 3885089 | 0.016*** | 0.016 | regression_coefficient |  | 0.0002 |  |  |  |  |  | p. 26 ✓ “Treat \| 0.016∗∗∗” |  |
+| E13_T7_C1 | main | Table 7, col (1), row Treat * LowSkill | OLS interaction model |  |  |  |  |  |  | 10738984 | 0.016∗∗∗ | 0.016 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 19 ✗ “0.016∗∗∗” | p. 18 ✓ “In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches ( p-value<0.01)” |
+| E13_T10_C1 | supporting | Table 10, col (1), row Adopt * LowSkill | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | 0.065∗∗∗ | 0.065 | regression_coefficient | log points | 0.008 |  |  |  |  | robust | p. 21 ✗ “0.065∗∗∗” | p. 20 ✓ “In contrast, low-skilled producers, relative to high-skilled ones, received an incremental increase of 6.7% in valid watches ( p-value<0.01)” |
 
-*Why est_34 is the main estimate:* Primary estimate on lexical richness attributes.
+*Why E13_T7_C1 is the main estimate:* Main ITT estimation of the interaction between treatment and low-skilled producers.
 
-### E35 — In T1, T1 versus C on O9, for Similarity = 0.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_35 | main | Table 15, col (2), row Treat | OLS regression with controls on matched sample |  | 0.812 |  |  |  |  | 3885089 | 0.017*** | 0.017 | regression_coefficient |  | 0.0002 |  |  |  |  |  | p. 26 ✓ “Treat \| 0.017∗∗∗” |  |
+### E14 — In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled.
 
-*Why est_35 is the main estimate:* Primary estimate on lexical richness attributes.
+*No estimate mapped.*
 
-### E36 — In T1, T1 versus C on O10, for Similarity = 0.
+### E15 — In Content production on Platform A, Treatment versus Control on Watch duration, for high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_36 | main | Table 15, col (3), row Treat | OLS regression with controls on matched sample |  | 3.889 |  |  |  |  | 3885089 | 0.011*** | 0.011 | regression_coefficient |  | 0.0007 |  |  |  |  |  | p. 26 ✓ “Treat \| 0.011∗∗∗” |  |
+| E15_T7_C2 | main | Table 7, col (2), row Treat | OLS interaction model |  |  |  |  |  |  | 10738984 | -0.001 | -0.001 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 19 ✗ “-0.001” |  |
+| E15_T10_C2 | supporting | Table 10, col (2), row Adopt | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | -0.004 | -0.004 | regression_coefficient | log points | 0.006 |  |  |  |  | robust | p. 21 ✗ “-0.004” |  |
 
-*Why est_36 is the main estimate:* Primary estimate on lexical richness attributes.
+*Why E15_T7_C2 is the main estimate:* Main ITT estimation of the treatment on high-skilled producers (baseline group of the interaction).
 
-### E37 — In T1, T1 versus C on O8, for Interaction: by textual similarity.
+### E16 — In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled vs high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_37 | main | Table 15, col (1), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.245*** | -0.245 | interaction |  | 0.0002 |  |  |  |  |  | p. 26 ✓ “Treat * Similarity \| -0.245∗∗∗” | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
+| E16_T7_C2 | main | Table 7, col (2), row Treat * LowSkill | OLS interaction model |  |  |  |  |  |  | 10738984 | 0.013∗∗∗ | 0.013 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 19 ✗ “0.013∗∗∗” | p. 18 ✓ “and 1.31% in watch duration ( p-value<0.01) due to the access to AI-generated titles.” |
+| E16_T10_C2 | supporting | Table 10, col (2), row Adopt * LowSkill | 2SLS IV interaction model |  |  |  |  |  |  | 10738984 | 0.054∗∗∗ | 0.054 | regression_coefficient | log points | 0.007 |  |  |  |  | robust | p. 21 ✗ “0.054∗∗∗” | p. 20 ✓ “and 5.5% in watch duration ( p-value<0.01) due to the adoption of AI-generated titles.” |
 
-*Why est_37 is the main estimate:* Primary estimate of the interaction of textual similarity and treatment for lexical richness.
+*Why E16_T7_C2 is the main estimate:* Main ITT estimation of the interaction between treatment and low-skilled producers.
 
-### E38 — In T1, T1 versus C on O9, for Interaction: by textual similarity.
+### E17 — In Content production on Platform A, Treatment versus Control on Share prediction AUC, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_38 | main | Table 15, col (2), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.301*** | -0.301 | interaction |  | 0.0002 |  |  |  |  |  | p. 26 ✓ “Treat * Similarity \| -0.301∗∗∗” | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
+| E17_T11_R1 | main | Table 11, col Difference, row Share | Bootstrap estimation of AUC differences |  | 0.823 |  |  | 0.848 |  |  | 0.026 | 0.026 | mean_difference | AUC |  |  |  | <0.01 |  |  | p. 22 ✗ “0.026” | p. 22 ✓ “The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group, an improvement of 0.026 ( p-value<0.01).” |
 
-*Why est_38 is the main estimate:* Primary estimate of the interaction of textual similarity and treatment for lexical richness.
+*Why E17_T11_R1 is the main estimate:* Main ITT estimation of mechanism mapping treatment to AUC.
 
-### E39 — In T1, T1 versus C on O10, for Interaction: by textual similarity.
+### E18 — In Content production on Platform A, Treatment versus Control on Like prediction AUC, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_39 | main | Table 15, col (3), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.442*** | -0.442 | interaction |  | 0.0007 |  |  |  |  |  | p. 26 ✓ “Treat * Similarity \| -0.442∗∗∗” | p. 26 ✓ “The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively” |
+| E18_T11_R2 | main | Table 11, col Difference, row Like | Bootstrap estimation of AUC differences |  | 0.892 |  |  | 0.921 |  |  | 0.029 | 0.029 | mean_difference | AUC |  |  |  | <0.01 |  |  | p. 22 ✗ “0.029” | p. 22 ✓ “For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029 (p-value<0.01)” |
 
-*Why est_39 is the main estimate:* Primary estimate of the interaction of textual similarity and treatment for lexical richness.
+*Why E18_T11_R2 is the main estimate:* Main ITT estimation of mechanism mapping treatment to AUC.
 
-### E40 — In T1, T1 versus C on O11, for Full sample.
+### E19 — In Content production on Platform A, Treatment versus Control on Follow prediction AUC, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_40 | main | Table 19, col Difference | Difference of means (Bootstrap HHI) |  | 0.0003 |  |  | 0.0002 |  |  | -0.0001 | -0.0001 | mean_difference |  |  |  |  | < 0.05 |  |  | p. 38 ✓ “0.0003 \| 0.0002 \| -0.0001” | p. 27 ✓ “As shown in Table 19, the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group, representing a 50% reduction in platform-level HHI.” |
+| E19_T11_R3 | main | Table 11, col Difference, row Follow | Bootstrap estimation of AUC differences |  | 0.867 |  |  | 0.887 |  |  | 0.019 | 0.019 | mean_difference | AUC |  |  |  | <0.01 |  |  | p. 22 ✗ “0.019” | p. 22 ✓ “and for follows, it increased from 0.867 to 0.887, a rise of 0.019 ( p-value<0.01).” |
 
-*Why est_40 is the main estimate:* Discussed in the main text as a measure of diversity, but located in an appendix table.
+*Why E19_T11_R3 is the main estimate:* Main ITT estimation of mechanism mapping treatment to AUC.
 
-### E41 — In T1, T1 versus C on O17, for Full sample.
+### E20 — In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_41 | main | Table 20, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.003*** | 0.003 | regression_coefficient |  | 0.0003 |  |  |  |  |  | p. 38 ✓ “Treat \| 0.003∗∗∗” |  |
+| E20_T12_C1 | main | Table 12, col (1), row Treat | OLS with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.476∗∗∗ | -0.476 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 23 ✗ “-0.476∗∗∗” | p. 23 ✓ “videos in the treatment group experienced a decrease of 37.9% 22 in valid watches” |
 
-*Why est_41 is the main estimate:* Additional robustness check on recommendation channel.
+*Why E20_T12_C1 is the main estimate:* Main ITT estimation of the treatment on titled videos.
 
-### E42 — In T1, T1 versus C on O18, for Full sample.
+### E21 — In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_42 | main | Table 20, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.003*** | 0.003 | regression_coefficient |  | 0.0002 |  |  |  |  |  | p. 38 ✓ “Treat \| 0.003∗∗∗” |  |
+| E21_T12_C2 | main | Table 12, col (2), row Treat | OLS with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.394∗∗∗ | -0.394 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 23 ✗ “-0.394∗∗∗” | p. 23 ✓ “and 32.6% in watch duration compared to the control group” |
 
-*Why est_42 is the main estimate:* Additional robustness check on recommendation channel.
+*Why E21_T12_C2 is the main estimate:* Main ITT estimation of the treatment on titled videos.
 
-### E43 — In T1, T1 versus C on O19, for Full sample.
+### E22 — In Content production on Platform A, Treatment versus Control on Valid watches, for by textual similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_43 | main | Table 21, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.015*** | 0.015 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 39 ✓ “Treat \| 0.015∗∗∗” |  |
+| E22_T13_C1 | main | Table 13, col (1), row Treat * Similarity | OLS interaction model on matched sample |  |  |  |  |  |  | 3885089 | -1.026∗∗∗ | -1.026 | regression_coefficient | log points | 0.003 |  |  |  |  | robust | p. 24 ✗ “-1.026∗∗∗” | p. 24 ✓ “indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches 25” |
 
-*Why est_43 is the main estimate:* Additional robustness check on recommendation channel.
+*Why E22_T13_C1 is the main estimate:* Main ITT estimation of textual similarity moderating treatment.
 
-### E44 — In T1, T1 versus C on O20, for Full sample.
+### E23 — In Content production on Platform A, Treatment versus Control on Watch duration, for by textual similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_44 | main | Table 21, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.009*** | 0.009 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 39 ✓ “Treat \| 0.009∗∗∗” |  |
+| E23_T13_C2 | main | Table 13, col (2), row Treat * Similarity | OLS interaction model on matched sample |  |  |  |  |  |  | 3885089 | -0.852∗∗∗ | -0.852 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 24 ✗ “-0.852∗∗∗” | p. 24 ✓ “and a 8.2% decrease in watch duration” |
 
-*Why est_44 is the main estimate:* Additional robustness check on recommendation channel.
+*Why E23_T13_C2 is the main estimate:* Main ITT estimation of textual similarity moderating treatment.
 
-### E45 — In T1, T1 versus C on O12, for Full sample.
+### E24 — In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos with low similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_45 | main | Table 22, col Difference, row NumVideo | Difference of means |  | 5.24 |  |  | 5.246 |  |  | 0.006 | 0.006 | mean_difference |  |  |  | 0.66 |  |  |  | p. 39 ✓ “NumVideo \| 5.246 \| 5.240 \| 0.006” |  |
+| E24_T14_C1 | main | Table 14, col (1), row Treat | OLS with controls on low similarity matched sample |  |  |  |  |  |  | 3533720 | 0.153∗∗∗ | 0.153 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 25 ✗ “0.153∗∗∗” |  |
 
-*Why est_45 is the main estimate:* Check to show production behavior did not change.
+*Why E24_T14_C1 is the main estimate:* Main ITT estimation of the treatment on titled videos with low similarity.
 
-### E46 — In T1, T1 versus C on O13, for Full sample.
+### E25 — In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos with low similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_46 | main | Table 22, col Difference, row TimeGap | Difference of means |  | 51.249 |  |  | 51.241 |  |  | -0.008 | -0.008 | mean_difference |  |  |  | 0.928 |  |  |  | p. 39 ✓ “TimeGap \| 51.241 \| 51.249 \| -0.008” |  |
+| E25_T14_C2 | main | Table 14, col (2), row Treat | OLS with controls on low similarity matched sample |  |  |  |  |  |  | 3533720 | 0.121∗∗∗ | 0.121 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 25 ✗ “0.121∗∗∗” |  |
 
-*Why est_46 is the main estimate:* Check to show production behavior did not change.
+*Why E25_T14_C2 is the main estimate:* Main ITT estimation of the treatment on titled videos with low similarity.
 
-### E47 — In T1, T1 versus C on O14, for Full sample.
+### E26 — In Content production on Platform A, Treatment versus Control on Lexical density, for by textual similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_47 | main | Table 23, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.015*** | 0.015 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| 0.015∗∗∗” |  |
+| E26_T15_C1 | main | Table 15, col (1), row Treat * Similarity | OLS interaction model on matched sample |  | 0.509 |  |  |  |  | 3885089 | -0.245∗∗∗ | -0.245 | regression_coefficient | Proportion | 0.0002 |  |  |  |  | robust | p. 26 ✗ “-0.245∗∗∗” | p. 5 ✓ “a 10% decrease in similarity correlated with a 4.8% increase in lexical density” |
 
-*Why est_47 is the main estimate:* Additional dependent variables robustness check.
+*Why E26_T15_C1 is the main estimate:* Main ITT estimation of textual similarity moderating treatment.
 
-### E48 — In T1, T1 versus C on O15, for Full sample.
+### E27 — In Content production on Platform A, Treatment versus Control on Lexical density, for titled videos.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_48 | main | Table 23, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.007*** | 0.007 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| 0.007∗∗∗” |  |
+*No estimate mapped.*
 
-*Why est_48 is the main estimate:* Additional dependent variables robustness check.
+### E28 — In Content production on Platform A, Treatment versus Control on Lexical variation, for by textual similarity.
 
-### E49 — In T1, T1 versus C on O16, for Full sample.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_49 | main | Table 23, col (3), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.021*** | 0.021 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| 0.021∗∗∗” |  |
-
-*Why est_49 is the main estimate:* Additional dependent variables robustness check.
+| E28_T15_C2 | main | Table 15, col (2), row Treat * Similarity | OLS interaction model on matched sample |  | 0.812 |  |  |  |  | 3885089 | -0.301∗∗∗ | -0.301 | regression_coefficient | Ratio | 0.0002 |  |  |  |  | robust | p. 26 ✗ “-0.301∗∗∗” | p. 5 ✓ “3.7% in lexical variation” |
 
-### E50 — In T1, T1 versus C on O14, for HighSkill producers.
+*Why E28_T15_C2 is the main estimate:* Main ITT estimation of textual similarity moderating treatment.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_50 | main | Table 24, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.0003 | -0.0003 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 40 ✓ “Treat \| -0.0003” |  |
+### E29 — In Content production on Platform A, Treatment versus Control on Lexical variation, for titled videos.
 
-*Why est_50 is the main estimate:* Additional dependent variables robustness check.
+*No estimate mapped.*
 
-### E51 — In T1, T1 versus C on O15, for HighSkill producers.
+### E30 — In Content production on Platform A, Treatment versus Control on Entropy, for by textual similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_51 | main | Table 24, col (4), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.001 | -0.001 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| -0.001” |  |
+| E30_T15_C3 | main | Table 15, col (3), row Treat * Similarity | OLS interaction model on matched sample |  | 3.889 |  |  |  |  | 3885089 | -0.442∗∗∗ | -0.442 | regression_coefficient | Score | 0.0007 |  |  |  |  | robust | p. 26 ✗ “-0.442∗∗∗” | p. 5 ✓ “and 1.1% in entropy.” |
 
-*Why est_51 is the main estimate:* Additional dependent variables robustness check.
+*Why E30_T15_C3 is the main estimate:* Main ITT estimation of textual similarity moderating treatment.
 
-### E52 — In T1, T1 versus C on O16, for HighSkill producers.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_52 | main | Table 24, col (6), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.011*** | 0.011 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| 0.011∗∗∗” |  |
+### E31 — In Content production on Platform A, Treatment versus Control on Entropy, for titled videos.
 
-*Why est_52 is the main estimate:* Additional dependent variables robustness check.
+*No estimate mapped.*
 
-### E53 — In T1, T1 versus C on O14, for Interaction: LowSkill vs HighSkill producers.
+### E32 — In Content production on Platform A, Treatment versus Control on Herfindahl-Hirschman Index, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_53 | main | Table 24, col (2), row Treat * LowSkill | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.022*** | 0.022 | interaction |  | 0.002 |  |  |  |  |  | p. 40 ✓ “Treat * LowSkill \| 0.022∗∗∗” |  |
+| E32_T19 | main | Table 19, col (3), row 0.0003 | Bootstrap calculation of HHI difference |  | 0.0002 |  |  | 0.0003 |  |  | -0.0001 | -0.0001 | mean_difference | Index |  |  |  | < 0.05 |  |  | p. 38 ✗ “-0.0001” | p. 38 ✓ “the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group” |
 
-*Why est_53 is the main estimate:* Additional dependent variables robustness check.
+*Why E32_T19 is the main estimate:* Main ITT estimation of platform level outcome.
 
-### E54 — In T1, T1 versus C on O15, for Interaction: LowSkill vs HighSkill producers.
+### E33 — In Content production on Platform A, Treatment versus Control on Valid watches from search recommendations, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_54 | main | Table 24, col (4), row Treat * LowSkill | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.010*** | 0.01 | interaction |  | 0.002 |  |  |  |  |  | p. 40 ✓ “Treat * LowSkill \| 0.010∗∗∗” |  |
+| E33_T20_C1 | main | Table 20, col (1), row Treat | OLS with controls for search-oriented recommendations |  |  |  |  |  |  | 10738984 | 0.003∗∗∗ | 0.003 | regression_coefficient | log points | 0.0003 |  |  |  |  | robust | p. 38 ✗ “0.003∗∗∗” | p. 38 ✓ “show a 0.3% increase in both valid watches” |
 
-*Why est_54 is the main estimate:* Additional dependent variables robustness check.
+*Why E33_T20_C1 is the main estimate:* Main ITT estimation for search channel.
 
-### E55 — In T1, T1 versus C on O16, for Interaction: LowSkill vs HighSkill producers.
+### E34 — In Content production on Platform A, Treatment versus Control on Watch duration from search recommendations, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_55 | main | Table 24, col (6), row Treat * LowSkill | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.014*** | 0.014 | interaction |  | 0.002 |  |  |  |  |  | p. 40 ✓ “Treat * LowSkill \| 0.014∗∗∗” |  |
+| E34_T20_C2 | main | Table 20, col (2), row Treat | OLS with controls for search-oriented recommendations |  |  |  |  |  |  | 10738984 | 0.003∗∗∗ | 0.003 | regression_coefficient | log points | 0.0002 |  |  |  |  | robust | p. 38 ✗ “0.003∗∗∗” | p. 38 ✓ “and watch duration for treatment group videos in the search-oriented channel” |
 
-*Why est_55 is the main estimate:* Additional dependent variables robustness check.
+*Why E34_T20_C2 is the main estimate:* Main ITT estimation for search channel.
 
-### E56 — In T1, T1 versus C on O14, for Hedonic videos.
+### E35 — In Content production on Platform A, Treatment versus Control on Valid watches from organic recommendations, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_56 | main | Table 24, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.017*** | 0.017 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| 0.017∗∗∗” |  |
+| E35_T21_C1 | main | Table 21, col (1), row Treat | OLS with controls for organic recommendations |  |  |  |  |  |  | 10738984 | 0.015∗∗∗ | 0.015 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 39 ✗ “0.015∗∗∗” | p. 38 ✓ “and a stronger 1.5% increase in valid watches” |
 
-*Why est_56 is the main estimate:* Additional dependent variables robustness check.
+*Why E35_T21_C1 is the main estimate:* Main ITT estimation for organic channel.
 
-### E57 — In T1, T1 versus C on O15, for Hedonic videos.
+### E36 — In Content production on Platform A, Treatment versus Control on Watch duration from organic recommendations, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_57 | main | Table 24, col (3), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.008*** | 0.008 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| 0.008 ∗∗∗” |  |
+| E36_T21_C2 | main | Table 21, col (2), row Treat | OLS with controls for organic recommendations |  |  |  |  |  |  | 10738984 | 0.009∗∗∗ | 0.009 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 39 ✗ “0.009∗∗∗” | p. 38 ✓ “with a 0.9% increase in watch duration in the organic channel.” |
 
-*Why est_57 is the main estimate:* Additional dependent variables robustness check.
+*Why E36_T21_C2 is the main estimate:* Main ITT estimation for organic channel.
 
-### E58 — In T1, T1 versus C on O16, for Hedonic videos.
+### E37 — In Content production on Platform A, Treatment versus Control on Number of videos, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_58 | main | Table 24, col (5), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.025*** | 0.025 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 40 ✓ “Treat \| 0.025 ∗∗∗” |  |
+| E37_T22 | main | Table 22, col Difference, row NumVideo | Mean difference in production metrics |  | 5.24 |  |  | 5.246 |  |  | 0.006 | 0.006 | mean_difference | Count |  |  | 0.66 |  |  |  | p. 39 ✗ “0.006” |  |
 
-*Why est_58 is the main estimate:* Additional dependent variables robustness check.
+*Why E37_T22 is the main estimate:* Main estimation of the impact on content production.
 
-### E59 — In T1, T1 versus C on O14, for Interaction: Utilitarian vs Hedonic videos.
+### E38 — In Content production on Platform A, Treatment versus Control on Time gaps between videos, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_59 | main | Table 24, col (1), row Treat * Utilitarian | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.035*** | -0.035 | interaction |  | 0.004 |  |  |  |  |  | p. 40 ✓ “Treat * Utilitarian \| -0.035∗∗∗” |  |
+| est_E38 | main | Table 22, col Difference, row TimeGap | Difference in means |  | 51.249 |  |  | 51.241 |  |  | -0.008 | -0.008 | mean_difference | Hours |  |  | 0.928 | 0.928 |  |  | p. 39 ✓ “TimeGap \| 51.241 \| 51.249 \| -0.008 \| 0.928” |  |
 
-*Why est_59 is the main estimate:* Additional dependent variables robustness check.
+*Why est_E38 is the main estimate:* Only estimate reported
 
-### E60 — In T1, T1 versus C on O15, for Interaction: Utilitarian vs Hedonic videos.
+### E39 — In Content production on Platform A, Treatment versus Control on Watches, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_60 | main | Table 24, col (3), row Treat * Utilitarian | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.013*** | -0.013 | interaction |  | 0.004 |  |  |  |  |  | p. 40 ✓ “Treat * Utilitarian -0.035∗∗∗ -0.013” |  |
+| est_E39_1 | main | Table 23, col (1), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.015*** | 0.015 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat \| 0.015∗∗∗ \| 0.007∗∗∗ \| 0.021∗∗∗” |  |
+| est_E39_2 | supporting | Table 25, col (1), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.063*** | 0.063 | regression_coefficient | log points | 0.004 |  |  | <0.01 |  | robust | p. 40 ✓ “Adopt \| 0.063∗∗∗ \| 0.029∗∗∗ \| 0.091∗∗∗” |  |
 
-*Why est_60 is the main estimate:* Additional dependent variables robustness check.
+*Why est_E39_1 is the main estimate:* Primary ITT estimate
 
-### E61 — In T1, T1 versus C on O16, for Interaction: Utilitarian vs Hedonic videos.
+### E40 — In Content production on Platform A, Treatment versus Control on Complete watches, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_61 | main | Table 24, col (5), row Treat * Utilitarian | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.056*** | -0.056 | interaction |  | 0.003 |  |  |  |  |  | p. 40 ✓ “Treat * Utilitarian -0.035” |  |
+| est_E40_1 | main | Table 23, col (2), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.007*** | 0.007 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat \| 0.015∗∗∗ \| 0.007∗∗∗ \| 0.021∗∗∗” |  |
+| est_E40_2 | supporting | Table 25, col (2), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.029*** | 0.029 | regression_coefficient | log points | 0.004 |  |  | <0.01 |  | robust | p. 40 ✓ “Adopt \| 0.063∗∗∗ \| 0.029∗∗∗ \| 0.091∗∗∗” |  |
 
-*Why est_61 is the main estimate:* Additional dependent variables robustness check.
+*Why est_E40_1 is the main estimate:* Primary ITT estimate
 
-### E62 — In T1, T1 versus C on O14, for Compliers (LATE).
+### E41 — In Content production on Platform A, Treatment versus Control on Likes, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_62 | main | Table 25, col (1), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.063*** | 0.063 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 40 ✓ “Adopt \| 0.063∗∗∗” |  |
+| est_E41_1 | main | Table 23, col (3), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.021*** | 0.021 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat \| 0.015∗∗∗ \| 0.007∗∗∗ \| 0.021∗∗∗” |  |
+| est_E41_2 | supporting | Table 25, col (3), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.091*** | 0.091 | regression_coefficient | log points | 0.004 |  |  | <0.01 |  | robust | p. 40 ✓ “Adopt \| 0.063∗∗∗ \| 0.029∗∗∗ \| 0.091∗∗∗” |  |
 
-*Why est_62 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E41_1 is the main estimate:* Primary ITT estimate
 
-### E63 — In T1, T1 versus C on O15, for Compliers (LATE).
+### E42 — In Content production on Platform A, Treatment versus Control on Watches, for utilitarian.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_63 | main | Table 25, col (2), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.029*** | 0.029 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 40 ✓ “Adopt \| 0.029∗∗∗” |  |
+*No estimate mapped.*
 
-*Why est_63 is the main estimate:* Additional dependent variables robustness check for LATE.
+### E43 — In Content production on Platform A, Treatment versus Control on Watches, for hedonic.
 
-### E64 — In T1, T1 versus C on O16, for Compliers (LATE).
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_64 | main | Table 25, col (3), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.091*** | 0.091 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 40 ✓ “Adopt \| 0.091∗∗∗” |  |
+| est_E43_1 | main | Table 24, col (1), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.017*** | 0.017 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat \| 0.017∗∗∗ \| -0.0003 \| 0.008 ∗∗∗ \| -0.001 \| 0.025 ∗∗∗ \| 0.011∗∗∗” |  |
+| est_E43_2 | supporting | Table 26, col (1), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.073*** | 0.073 | regression_coefficient | log points | 0.005 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt \| 0.073∗∗∗ \| -0.0008 \| 0.033 ∗∗∗ \| -0.006 \| 0.107 ∗∗∗ \| 0.051∗∗∗” |  |
 
-*Why est_64 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E43_1 is the main estimate:* Primary ITT estimate
 
-### E65 — In T1, T1 versus C on O14, for HighSkill producers, Compliers (LATE).
+### E44 — In Content production on Platform A, Treatment versus Control on Watches, for utilitarian vs hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_65 | main | Table 26, col (2), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.0008 | -0.0008 | regression_coefficient |  | 0.007 |  |  |  |  |  | p. 41 ✓ “Adopt \| -0.0008” |  |
+| est_E44_1 | main | Table 24, col (1), row Treat * Utilitarian | OLS with controls |  |  |  |  |  |  | 10738984 | -0.035*** | -0.035 | regression_coefficient | log points | 0.004 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat * Utilitarian \| -0.035∗∗∗ \| \| -0.013∗∗∗ \| \| -0.056∗∗∗ \|” |  |
+| est_E44_2 | supporting | Table 26, col (1), row Adopt * Utilitarian | 2SLS with controls |  |  |  |  |  |  | 10738984 | -0.162*** | -0.162 | regression_coefficient | log points | 0.02 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt * Utilitarian \| -0.162∗∗∗ \| \| -0.250∗∗∗ \| \| -0.058∗∗∗ \|” |  |
 
-*Why est_65 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E44_1 is the main estimate:* Primary ITT estimate
 
-### E66 — In T1, T1 versus C on O15, for HighSkill producers, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_66 | main | Table 26, col (4), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.006 | -0.006 | regression_coefficient |  | 0.006 |  |  |  |  |  | p. 41 ✓ “Adopt \| -0.006” |  |
+### E45 — In Content production on Platform A, Treatment versus Control on Complete watches, for utilitarian.
 
-*Why est_66 is the main estimate:* Additional dependent variables robustness check for LATE.
+*No estimate mapped.*
 
-### E67 — In T1, T1 versus C on O16, for HighSkill producers, Compliers (LATE).
+### E46 — In Content production on Platform A, Treatment versus Control on Complete watches, for hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_67 | main | Table 26, col (6), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.051*** | 0.051 | regression_coefficient |  | 0.006 |  |  |  |  |  | p. 41 ✓ “Adopt \| 0.051∗∗∗” |  |
+| est_E46_1 | main | Table 24, col (3), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.008*** | 0.008 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat \| 0.017∗∗∗ \| -0.0003 \| 0.008 ∗∗∗ \| -0.001 \| 0.025 ∗∗∗ \| 0.011∗∗∗” |  |
+| est_E46_2 | supporting | Table 26, col (3), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.033*** | 0.033 | regression_coefficient | log points | 0.004 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt \| 0.073∗∗∗ \| -0.0008 \| 0.033 ∗∗∗ \| -0.006 \| 0.107 ∗∗∗ \| 0.051∗∗∗” |  |
 
-*Why est_67 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E46_1 is the main estimate:* Primary ITT estimate
 
-### E68 — In T1, T1 versus C on O14, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).
+### E47 — In Content production on Platform A, Treatment versus Control on Complete watches, for utilitarian vs hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_68 | main | Table 26, col (2), row Adopt * LowSkill | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.089*** | 0.089 | interaction |  | 0.008 |  |  |  |  |  | p. 41 ✓ “Adopt * LowSkill \| 0.089∗∗∗” |  |
-
-*Why est_68 is the main estimate:* Additional dependent variables robustness check for LATE.
+| est_E47_1 | main | Table 24, col (3), row Treat * Utilitarian | OLS with controls |  |  |  |  |  |  | 10738984 | -0.013*** | -0.013 | regression_coefficient | log points | 0.004 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat * Utilitarian \| -0.035∗∗∗ \| \| -0.013∗∗∗ \| \| -0.056∗∗∗ \|” |  |
+| est_E47_2 | supporting | Table 26, col (3), row Adopt * Utilitarian | 2SLS with controls |  |  |  |  |  |  | 10738984 | -0.250*** | -0.25 | regression_coefficient | log points | 0.016 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt * Utilitarian \| -0.162∗∗∗ \| \| -0.250∗∗∗ \| \| -0.058∗∗∗ \|” |  |
 
-### E69 — In T1, T1 versus C on O15, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).
+*Why est_E47_1 is the main estimate:* Primary ITT estimate
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_69 | main | Table 26, col (4), row Adopt * LowSkill | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.052*** | 0.052 | interaction |  | 0.007 |  |  |  |  |  | p. 41 ✓ “Adopt * LowSkill \| 0.052∗∗∗” |  |
+### E48 — In Content production on Platform A, Treatment versus Control on Likes, for utilitarian.
 
-*Why est_69 is the main estimate:* Additional dependent variables robustness check for LATE.
+*No estimate mapped.*
 
-### E70 — In T1, T1 versus C on O16, for Interaction: LowSkill vs HighSkill producers, Compliers (LATE).
+### E49 — In Content production on Platform A, Treatment versus Control on Likes, for hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_70 | main | Table 26, col (6), row Adopt * LowSkill | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.042*** | 0.042 | interaction |  | 0.008 |  |  |  |  |  | p. 41 ✓ “Adopt * LowSkill \| 0.042∗∗∗” |  |
+| est_E49_1 | main | Table 24, col (5), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.025*** | 0.025 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat \| 0.017∗∗∗ \| -0.0003 \| 0.008 ∗∗∗ \| -0.001 \| 0.025 ∗∗∗ \| 0.011∗∗∗” |  |
+| est_E49_2 | supporting | Table 26, col (5), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.107*** | 0.107 | regression_coefficient | log points | 0.004 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt \| 0.073∗∗∗ \| -0.0008 \| 0.033 ∗∗∗ \| -0.006 \| 0.107 ∗∗∗ \| 0.051∗∗∗” |  |
 
-*Why est_70 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E49_1 is the main estimate:* Primary ITT estimate
 
-### E71 — In T1, T1 versus C on O14, for Hedonic videos, Compliers (LATE).
+### E50 — In Content production on Platform A, Treatment versus Control on Likes, for utilitarian vs hedonic.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_71 | main | Table 26, col (1), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.073*** | 0.073 | regression_coefficient |  | 0.005 |  |  |  |  |  | p. 41 ✓ “Adopt \| 0.073∗∗∗” |  |
-
-*Why est_71 is the main estimate:* Additional dependent variables robustness check for LATE.
+| est_E50_1 | main | Table 24, col (5), row Treat * Utilitarian | OLS with controls |  |  |  |  |  |  | 10738984 | -0.056*** | -0.056 | regression_coefficient | log points | 0.003 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat * Utilitarian \| -0.035∗∗∗ \| \| -0.013∗∗∗ \| \| -0.056∗∗∗ \|” |  |
+| est_E50_2 | supporting | Table 26, col (5), row Adopt * Utilitarian | 2SLS with controls |  |  |  |  |  |  | 10738984 | -0.058*** | -0.058 | regression_coefficient | log points | 0.018 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt * Utilitarian \| -0.162∗∗∗ \| \| -0.250∗∗∗ \| \| -0.058∗∗∗ \|” |  |
 
-### E72 — In T1, T1 versus C on O15, for Hedonic videos, Compliers (LATE).
+*Why est_E50_1 is the main estimate:* Primary ITT estimate
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_72 | main | Table 26, col (3), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.033*** | 0.033 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 41 ✓ “Adopt \| 0.033 ∗∗∗” |  |
+### E51 — In Content production on Platform A, Treatment versus Control on Watches, for low-skilled.
 
-*Why est_72 is the main estimate:* Additional dependent variables robustness check for LATE.
+*No estimate mapped.*
 
-### E73 — In T1, T1 versus C on O16, for Hedonic videos, Compliers (LATE).
+### E52 — In Content production on Platform A, Treatment versus Control on Watches, for high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_73 | main | Table 26, col (5), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.107*** | 0.107 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 41 ✓ “Adopt \| 0.107 ∗∗∗” |  |
+| est_E52_1 | main | Table 24, col (2), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | -0.0003 | -0.0003 | regression_coefficient | log points | 0.002 |  |  |  |  | robust | p. 40 ✓ “Treat \| 0.017∗∗∗ \| -0.0003 \| 0.008 ∗∗∗ \| -0.001 \| 0.025 ∗∗∗ \| 0.011∗∗∗” |  |
+| est_E52_2 | supporting | Table 26, col (2), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | -0.0008 | -0.0008 | regression_coefficient | log points | 0.007 |  |  |  |  | robust | p. 41 ✓ “Adopt \| 0.073∗∗∗ \| -0.0008 \| 0.033 ∗∗∗ \| -0.006 \| 0.107 ∗∗∗ \| 0.051∗∗∗” |  |
 
-*Why est_73 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E52_1 is the main estimate:* Primary ITT estimate
 
-### E74 — In T1, T1 versus C on O14, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).
+### E53 — In Content production on Platform A, Treatment versus Control on Watches, for low-skilled vs high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_74 | main | Table 26, col (1), row Adopt * Utilitarian | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.162*** | -0.162 | interaction |  | 0.02 |  |  |  |  |  | p. 41 ✓ “Adopt * Utilitarian \| -0.162∗∗∗” |  |
+| est_E53_1 | main | Table 24, col (2), row Treat * LowSkill | OLS with controls |  |  |  |  |  |  | 10738984 | 0.022*** | 0.022 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat * LowSkill \| \| 0.022∗∗∗ \| \| 0.010∗∗∗ \| \| 0.014∗∗∗ \|” |  |
+| est_E53_2 | supporting | Table 26, col (2), row Adopt * LowSkill | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.089*** | 0.089 | regression_coefficient | log points | 0.008 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt * LowSkill \| \| 0.089∗∗∗ \| \| 0.052∗∗∗ \| \| 0.042∗∗∗ \|” |  |
 
-*Why est_74 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E53_1 is the main estimate:* Primary ITT estimate
 
-### E75 — In T1, T1 versus C on O15, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_75 | main | Table 26, col (3), row Adopt * Utilitarian | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.250*** | -0.25 | interaction |  | 0.016 |  |  |  |  |  | p. 41 ✓ “Adopt * Utilitarian -0.162∗∗∗ -0.250” |  |
+### E54 — In Content production on Platform A, Treatment versus Control on Complete watches, for low-skilled.
 
-*Why est_75 is the main estimate:* Additional dependent variables robustness check for LATE.
+*No estimate mapped.*
 
-### E76 — In T1, T1 versus C on O16, for Interaction: Utilitarian vs Hedonic videos, Compliers (LATE).
+### E55 — In Content production on Platform A, Treatment versus Control on Complete watches, for high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_76 | main | Table 26, col (5), row Adopt * Utilitarian | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.058*** | -0.058 | interaction |  | 0.018 |  |  |  |  |  | p. 41 ✓ “Adopt * Utilitarian -0.162∗∗∗ -0.250” |  |
+| est_E55_1 | main | Table 24, col (4), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | -0.001 | -0.001 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 40 ✓ “Treat \| 0.017∗∗∗ \| -0.0003 \| 0.008 ∗∗∗ \| -0.001 \| 0.025 ∗∗∗ \| 0.011∗∗∗” |  |
+| est_E55_2 | supporting | Table 26, col (4), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | -0.006 | -0.006 | regression_coefficient | log points | 0.006 |  |  |  |  | robust | p. 41 ✓ “Adopt \| 0.073∗∗∗ \| -0.0008 \| 0.033 ∗∗∗ \| -0.006 \| 0.107 ∗∗∗ \| 0.051∗∗∗” |  |
 
-*Why est_76 is the main estimate:* Additional dependent variables robustness check for LATE.
+*Why est_E55_1 is the main estimate:* Primary ITT estimate
 
-### E77 — In T1, T1 versus C on O1, for HighSkill (alternative measure).
+### E56 — In Content production on Platform A, Treatment versus Control on Complete watches, for low-skilled vs high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_77 | main | Table 27, col (1), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.006*** | 0.006 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 41 ✓ “Treat \| 0.006∗∗∗” |  |
-
-*Why est_77 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+| est_E56_1 | main | Table 24, col (4), row Treat * LowSkill | OLS with controls |  |  |  |  |  |  | 10738984 | 0.010*** | 0.01 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat * LowSkill \| \| 0.022∗∗∗ \| \| 0.010∗∗∗ \| \| 0.014∗∗∗ \|” |  |
+| est_E56_2 | supporting | Table 26, col (4), row Adopt * LowSkill | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.052*** | 0.052 | regression_coefficient | log points | 0.007 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt * LowSkill \| \| 0.089∗∗∗ \| \| 0.052∗∗∗ \| \| 0.042∗∗∗ \|” |  |
 
-### E78 — In T1, T1 versus C on O2, for HighSkill (alternative measure).
+*Why est_E56_1 is the main estimate:* Primary ITT estimate
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_78 | main | Table 27, col (2), row Treat | OLS regression with controls |  |  |  |  |  |  | 10738984 | -0.0002 | -0.0002 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 41 ✓ “Treat \| -0.0002” |  |
+### E57 — In Content production on Platform A, Treatment versus Control on Likes, for low-skilled.
 
-*Why est_78 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+*No estimate mapped.*
 
-### E79 — In T1, T1 versus C on O1, for Interaction: LowSkill (alternative measure) vs HighSkill.
+### E58 — In Content production on Platform A, Treatment versus Control on Likes, for high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_79 | main | Table 27, col (1), row Treat * LowSkill | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.009*** | 0.009 | interaction |  | 0.002 |  |  |  |  |  | p. 41 ✓ “Treat * LowSkill \| 0.009∗∗∗” |  |
+| est_E58_1 | main | Table 24, col (6), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.011*** | 0.011 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat \| 0.017∗∗∗ \| -0.0003 \| 0.008 ∗∗∗ \| -0.001 \| 0.025 ∗∗∗ \| 0.011∗∗∗” |  |
+| est_E58_2 | supporting | Table 26, col (6), row Adopt | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.051*** | 0.051 | regression_coefficient | log points | 0.006 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt \| 0.073∗∗∗ \| -0.0008 \| 0.033 ∗∗∗ \| -0.006 \| 0.107 ∗∗∗ \| 0.051∗∗∗” |  |
 
-*Why est_79 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+*Why est_E58_1 is the main estimate:* Primary ITT estimate
 
-### E80 — In T1, T1 versus C on O2, for Interaction: LowSkill (alternative measure) vs HighSkill.
+### E59 — In Content production on Platform A, Treatment versus Control on Likes, for low-skilled vs high-skilled.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_80 | main | Table 27, col (2), row Treat * LowSkill | OLS regression with controls |  |  |  |  |  |  | 10738984 | 0.009*** | 0.009 | interaction |  | 0.002 |  |  |  |  |  | p. 41 ✓ “Treat * LowSkill \| 0.009∗∗∗” |  |
-
-*Why est_80 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+| est_E59_1 | main | Table 24, col (6), row Treat * LowSkill | OLS with controls |  |  |  |  |  |  | 10738984 | 0.014*** | 0.014 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 40 ✓ “Treat * LowSkill \| \| 0.022∗∗∗ \| \| 0.010∗∗∗ \| \| 0.014∗∗∗ \|” |  |
+| est_E59_2 | supporting | Table 26, col (6), row Adopt * LowSkill | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.042*** | 0.042 | regression_coefficient | log points | 0.008 |  |  | <0.01 |  | robust | p. 41 ✓ “Adopt * LowSkill \| \| 0.089∗∗∗ \| \| 0.052∗∗∗ \| \| 0.042∗∗∗ \|” |  |
 
-### E81 — In T1, T1 versus C on O1, for HighSkill (alternative measure), Compliers (LATE).
+*Why est_E59_1 is the main estimate:* Primary ITT estimate
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_81 | main | Table 27, col (3), row Treat | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.025*** | 0.025 | regression_coefficient |  | 0.006 |  |  |  |  |  | p. 41 ✓ “Treat \| 0.025 ∗∗∗” |  |
+### E60 — In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled (by videos).
 
-*Why est_81 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+*No estimate mapped.*
 
-### E82 — In T1, T1 versus C on O2, for HighSkill (alternative measure), Compliers (LATE).
+### E61 — In Content production on Platform A, Treatment versus Control on Valid watches, for high-skilled (by videos).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_82 | main | Table 27, col (4), row Treat | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | -0.0005 | -0.0005 | regression_coefficient |  | 0.005 |  |  |  |  |  | p. 41 ✓ “Treat \| -0.0005” |  |
+| est_E61_1 | main | Table 27, col (1), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | 0.006*** | 0.006 | regression_coefficient | log points | 0.001 |  |  | <0.01 |  | robust | p. 41 ✓ “Treat \| 0.006∗∗∗ \| -0.0002 \| 0.025 ∗∗∗ \| -0.0005 \|” |  |
+| est_E61_2 | supporting | Table 27, col (3), row Treat | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.025*** | 0.025 | regression_coefficient | log points | 0.006 |  |  | <0.01 |  | robust | p. 41 ✓ “Treat \| 0.006∗∗∗ \| -0.0002 \| 0.025 ∗∗∗ \| -0.0005 \|” |  |
 
-*Why est_82 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+*Why est_E61_1 is the main estimate:* Primary ITT estimate
 
-### E83 — In T1, T1 versus C on O1, for Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE).
+### E62 — In Content production on Platform A, Treatment versus Control on Valid watches, for low-skilled (by videos) vs high-skilled (by videos).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_83 | main | Table 27, col (3), row Treat * LowSkill | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.050*** | 0.05 | interaction |  | 0.0 |  |  |  |  |  | p. 41 ✓ “Treat * LowSkill \| 0.050∗∗∗” |  |
+| est_E62_1 | main | Table 27, col (1), row Treat * LowSkill | OLS with controls |  |  |  |  |  |  | 10738984 | 0.009*** | 0.009 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 41 ✓ “Treat * LowSkill \| 0.009∗∗∗ \| 0.009∗∗∗ \| 0.050∗∗∗ \| 0.043∗∗∗” |  |
+| est_E62_2 | supporting | Table 27, col (3), row Treat * LowSkill | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.050*** | 0.05 | regression_coefficient | log points | 0.0 |  |  | <0.01 |  | robust | p. 41 ✓ “Treat * LowSkill \| 0.009∗∗∗ \| 0.009∗∗∗ \| 0.050∗∗∗ \| 0.043∗∗∗” |  |
 
-*Why est_83 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+*Why est_E62_1 is the main estimate:* Primary ITT estimate
 
-### E84 — In T1, T1 versus C on O2, for Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_84 | main | Table 27, col (4), row Treat * LowSkill | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.043*** | 0.043 | interaction |  | 0.008 |  |  |  |  |  | p. 41 ✓ “Treat * LowSkill \| 0.043∗∗∗” |  |
+### E63 — In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled (by videos).
 
-*Why est_84 is the main estimate:* Robustness check with an alternative measure for low-skilled producers.
+*No estimate mapped.*
 
-### E85 — In T1, T1 versus C on O1, for Compliers (LATE >95% similarity).
+### E64 — In Content production on Platform A, Treatment versus Control on Watch duration, for high-skilled (by videos).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_85 | main | Table 28, col (1), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.068*** | 0.068 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 42 ✓ “Adopt \| 0.068∗∗∗” |  |
+| est_E64_1 | main | Table 27, col (2), row Treat | OLS with controls |  |  |  |  |  |  | 10738984 | -0.0002 | -0.0002 | regression_coefficient | log points | 0.001 |  |  |  |  | robust | p. 41 ✓ “Treat \| 0.006∗∗∗ \| -0.0002 \| 0.025 ∗∗∗ \| -0.0005 \|” |  |
+| est_E64_2 | supporting | Table 27, col (4), row Treat | 2SLS with controls |  |  |  |  |  |  | 10738984 | -0.0005 | -0.0005 | regression_coefficient | log points | 0.005 |  |  |  |  | robust | p. 41 ✓ “Treat \| 0.006∗∗∗ \| -0.0002 \| 0.025 ∗∗∗ \| -0.0005 \|” |  |
 
-*Why est_85 is the main estimate:* Robustness check on alternative adoption thresholds.
+*Why est_E64_1 is the main estimate:* Primary ITT estimate
 
-### E86 — In T1, T1 versus C on O1, for Compliers (LATE >90% similarity).
+### E65 — In Content production on Platform A, Treatment versus Control on Watch duration, for low-skilled (by videos) vs high-skilled (by videos).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_86 | main | Table 28, col (2), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.068*** | 0.068 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 42 ✓ “Adopt \| 0.068∗∗∗” |  |
+| est_E65_1 | main | Table 27, col (2), row Treat * LowSkill | OLS with controls |  |  |  |  |  |  | 10738984 | 0.009*** | 0.009 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 41 ✓ “Treat * LowSkill \| 0.009∗∗∗ \| 0.009∗∗∗ \| 0.050∗∗∗ \| 0.043∗∗∗” |  |
+| est_E65_2 | supporting | Table 27, col (4), row Treat * LowSkill | 2SLS with controls |  |  |  |  |  |  | 10738984 | 0.043*** | 0.043 | regression_coefficient | log points | 0.008 |  |  | <0.01 |  | robust | p. 41 ✓ “Treat * LowSkill \| 0.009∗∗∗ \| 0.009∗∗∗ \| 0.050∗∗∗ \| 0.043∗∗∗” |  |
 
-*Why est_86 is the main estimate:* Robustness check on alternative adoption thresholds.
+*Why est_E65_1 is the main estimate:* Primary ITT estimate
 
-### E87 — In T1, T1 versus C on O1, for Compliers (LATE >85% similarity).
+### E66 — In Content production on Platform A, Treatment versus Control on Valid watches, for by Levenshtein similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_87 | main | Table 28, col (3), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.067*** | 0.067 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 42 ✓ “Adopt \| 0.067∗∗∗” |  |
+| est_E66 | main | Table 29, col (1), row Treat * Similarity | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | -1.062*** | -1.062 | regression_coefficient | log points | 0.003 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat * Similarity \| -1.062∗∗∗ \| -0.880∗∗∗ \|” |  |
 
-*Why est_87 is the main estimate:* Robustness check on alternative adoption thresholds.
+*Why est_E66 is the main estimate:* Only estimate reported
 
-### E88 — In T1, T1 versus C on O1, for Compliers (LATE >80% similarity).
+### E67 — In Content production on Platform A, Treatment versus Control on Valid watches, for titled videos.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_88 | main | Table 28, col (4), row Adopt | 2SLS regression with controls |  |  |  |  |  |  | 10738984 | 0.066*** | 0.066 | regression_coefficient |  | 0.004 |  |  |  |  |  | p. 42 ✓ “Adopt \| 0.066∗∗∗” |  |
+| est_E67 | main | Table 29, col (1), row Treat | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | 0.251*** | 0.251 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat \| 0.251∗∗∗ \| 0.208∗∗∗ \|” |  |
 
-*Why est_88 is the main estimate:* Robustness check on alternative adoption thresholds.
+*Why est_E67 is the main estimate:* Only estimate reported
 
-### E89 — In T1, T1 versus C on O1, for Similarity (Levenshtein) = 0.
+### E68 — In Content production on Platform A, Treatment versus Control on Watch duration, for by Levenshtein similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_89 | main | Table 29, col (1), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | 0.251*** | 0.251 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 42 ✓ “Treat \| 0.251∗∗∗” |  |
+| est_E68 | main | Table 29, col (2), row Treat * Similarity | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | -0.880*** | -0.88 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat * Similarity \| -1.062∗∗∗ \| -0.880∗∗∗ \|” |  |
 
-*Why est_89 is the main estimate:* Robustness check using the Levenshtein algorithm for textual similarity.
+*Why est_E68 is the main estimate:* Only estimate reported
 
-### E90 — In T1, T1 versus C on O2, for Similarity (Levenshtein) = 0.
+### E69 — In Content production on Platform A, Treatment versus Control on Watch duration, for titled videos.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_90 | main | Table 29, col (2), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | 0.208*** | 0.208 | regression_coefficient |  | 0.002 |  |  |  |  |  | p. 42 ✓ “Treat \| 0.208∗∗∗” |  |
+| est_E69 | main | Table 29, col (2), row Treat | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | 0.208*** | 0.208 | regression_coefficient | log points | 0.002 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat \| 0.251∗∗∗ \| 0.208∗∗∗ \|” |  |
 
-*Why est_90 is the main estimate:* Robustness check using the Levenshtein algorithm for textual similarity.
+*Why est_E69 is the main estimate:* Only estimate reported
 
-### E91 — In T1, T1 versus C on O1, for Interaction: by textual similarity (Levenshtein).
+### E70 — In Content production on Platform A, Treatment versus Control on Lexical density, for by Levenshtein similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_91 | main | Table 29, col (1), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -1.062*** | -1.062 | interaction |  | 0.003 |  |  |  |  |  | p. 42 ✓ “Treat * Similarity \| -1.062∗∗∗” |  |
+| est_E70 | main | Table 30, col (1), row Treat * Similarity | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | -0.263*** | -0.263 | regression_coefficient | outcome units | 0.0003 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat * Similarity \| -0.263∗∗∗ \| -0.322∗∗∗ \| -0.464∗∗∗ \|” |  |
 
-*Why est_91 is the main estimate:* Robustness check using the Levenshtein algorithm for textual similarity.
+*Why est_E70 is the main estimate:* Only estimate reported
 
-### E92 — In T1, T1 versus C on O2, for Interaction: by textual similarity (Levenshtein).
+### E71 — In Content production on Platform A, Treatment versus Control on Lexical density, for titled videos.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_92 | main | Table 29, col (2), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.880*** | -0.88 | interaction |  | 0.002 |  |  |  |  |  | p. 42 ✓ “Treat * Similarity \| -0.880∗∗∗” |  |
+| est_E71 | main | Table 30, col (1), row Treat | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | 0.031*** | 0.031 | regression_coefficient | outcome units | 0.0002 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat \| 0.031∗∗∗ \| 0.034∗∗∗ \| 0.030∗∗∗ \|” |  |
 
-*Why est_92 is the main estimate:* Robustness check using the Levenshtein algorithm for textual similarity.
+*Why est_E71 is the main estimate:* Only estimate reported
 
-### E93 — In T1, T1 versus C on O8, for Similarity (Levenshtein) = 0.
+### E72 — In Content production on Platform A, Treatment versus Control on Lexical variation, for by Levenshtein similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_93 | main | Table 30, col (1), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | 0.031*** | 0.031 | regression_coefficient |  | 0.0002 |  |  |  |  |  | p. 42 ✓ “Treat \| 0.031∗∗∗” |  |
+| est_E72 | main | Table 30, col (2), row Treat * Similarity | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | -0.322*** | -0.322 | regression_coefficient | outcome units | 0.0002 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat * Similarity \| -0.263∗∗∗ \| -0.322∗∗∗ \| -0.464∗∗∗ \|” |  |
 
-*Why est_93 is the main estimate:* Robustness check on lexical richness attributes.
+*Why est_E72 is the main estimate:* Only estimate reported
 
-### E94 — In T1, T1 versus C on O9, for Similarity (Levenshtein) = 0.
+### E73 — In Content production on Platform A, Treatment versus Control on Lexical variation, for titled videos.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_94 | main | Table 30, col (2), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | 0.034*** | 0.034 | regression_coefficient |  | 0.0002 |  |  |  |  |  | p. 42 ✓ “Treat \| 0.034∗∗∗” |  |
+| est_E73 | main | Table 30, col (2), row Treat | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | 0.034*** | 0.034 | regression_coefficient | outcome units | 0.0002 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat \| 0.031∗∗∗ \| 0.034∗∗∗ \| 0.030∗∗∗ \|” |  |
 
-*Why est_94 is the main estimate:* Robustness check on lexical richness attributes.
+*Why est_E73 is the main estimate:* Only estimate reported
 
-### E95 — In T1, T1 versus C on O10, for Similarity (Levenshtein) = 0.
+### E74 — In Content production on Platform A, Treatment versus Control on Entropy, for by Levenshtein similarity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_95 | main | Table 30, col (3), row Treat | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | 0.030*** | 0.03 | regression_coefficient |  | 0.001 |  |  |  |  |  | p. 42 ✓ “Treat \| 0.030∗∗∗” |  |
+| est_E74 | main | Table 30, col (3), row Treat * Similarity | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | -0.464*** | -0.464 | regression_coefficient | outcome units | 0.001 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat * Similarity \| -0.263∗∗∗ \| -0.322∗∗∗ \| -0.464∗∗∗ \|” |  |
 
-*Why est_95 is the main estimate:* Robustness check on lexical richness attributes.
+*Why est_E74 is the main estimate:* Only estimate reported
 
-### E96 — In T1, T1 versus C on O8, for Interaction: by textual similarity (Levenshtein).
+### E75 — In Content production on Platform A, Treatment versus Control on Entropy, for titled videos.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_96 | main | Table 30, col (1), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.263*** | -0.263 | interaction |  | 0.0003 |  |  |  |  |  | p. 42 ✓ “Treat * Similarity \| -0.263∗∗∗” |  |
+| est_E75 | main | Table 30, col (3), row Treat | OLS on matched sample with controls |  |  |  |  |  |  | 3885089 | 0.030*** | 0.03 | regression_coefficient | outcome units | 0.001 |  |  | <0.01 |  | robust | p. 42 ✓ “Treat \| 0.031∗∗∗ \| 0.034∗∗∗ \| 0.030∗∗∗ \|” |  |
 
-*Why est_96 is the main estimate:* Robustness check on lexical richness attributes interaction.
+*Why est_E75 is the main estimate:* Only estimate reported
 
-### E97 — In T1, T1 versus C on O9, for Interaction: by textual similarity (Levenshtein).
+### Estimands without a number
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_97 | main | Table 30, col (2), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.322*** | -0.322 | interaction |  | 0.0002 |  |  |  |  |  | p. 42 ✓ “Treat * Similarity \| -0.322∗∗∗” |  |
+- E11: The table prints the interaction coefficient and the main effect for high-skilled, but not the net effect for low-skilled.
+- E14: The table prints the interaction coefficient and the main effect for high-skilled, but not the net effect for low-skilled.
+- E27: The table prints the interaction with similarity and the effect at 0 similarity, but not the average effect for titled videos.
+- E29: The table prints the interaction with similarity and the effect at 0 similarity, but not the average effect for titled videos.
+- E31: The table prints the interaction with similarity and the effect at 0 similarity, but not the average effect for titled videos.
+- E42: The table reports the main effect for hedonic videos and the interaction term for utilitarian videos, but the net effect for utilitarian videos is not printed.
+- E45: The table reports the main effect for hedonic videos and the interaction term for utilitarian videos, but the net effect for utilitarian videos is not printed.
+- E48: The table reports the main effect for hedonic videos and the interaction term for utilitarian videos, but the net effect for utilitarian videos is not printed.
+- E51: The table reports the main effect for high-skilled producers and the interaction term for low-skilled producers, but the net effect for low-skilled producers is not printed.
+- E54: The table reports the main effect for high-skilled producers and the interaction term for low-skilled producers, but the net effect for low-skilled producers is not printed.
+- E57: The table reports the main effect for high-skilled producers and the interaction term for low-skilled producers, but the net effect for low-skilled producers is not printed.
+- E60: The table reports the main effect for high-skilled producers and the interaction term for low-skilled producers, but the net effect for low-skilled producers is not printed.
+- E63: The table reports the main effect for high-skilled producers and the interaction term for low-skilled producers, but the net effect for low-skilled producers is not printed.
 
-*Why est_97 is the main estimate:* Robustness check on lexical richness attributes interaction.
+### Effect estimates in the exhibits that belong to no estimand
 
-### E98 — In T1, T1 versus C on O10, for Interaction: by textual similarity (Levenshtein).
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_98 | main | Table 30, col (3), row Treat * Similarity | OLS regression with controls on matched sample |  |  |  |  |  |  | 3885089 | -0.464*** | -0.464 | interaction |  | 0.001 |  |  |  |  |  | p. 42 ✓ “Treat * Similarity \| -0.464∗∗∗” |  |
+- Table 13, row Treat, columns (1) and (2): Effect of treatment on titled videos when textual similarity is exactly zero.
+- Table 15, row Treat, columns (1), (2), and (3): Effect of treatment on lexical richness when textual similarity is exactly zero.
+- Table 29, row Treat, columns (1) and (2): Effect of treatment on titled videos when Levenshtein textual similarity is exactly zero.
+- Table 30, row Treat, columns (1), (2), and (3): Effect of treatment on lexical richness when Levenshtein textual similarity is exactly zero.
 
-*Why est_98 is the main estimate:* Robustness check on lexical richness attributes interaction.
+*Pass c was asked in 2 request(s) of 37, 38 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 15 ✓) |
-| research_design | "field_rct" (p. 12 ✓) |
-| identification_strategy | "random_assignment" (p. 12 ✓) |
+| research_design | "field_rct" (p. 3 ✓) |
+| identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 12 ✓) |
-| unit_of_analysis | "individual" (p. 15 ✓) |
-| data_source | ["experimental_data"] (p. 12 ✓) |
-| period_start_year | 2023 (p. 12 ✓) |
-| period_start_month | 7 |
-| period_end_year | 2023 (p. 12 ✓) |
+| unit_of_analysis | "other" [proposed: producer-video] (p. 15 ✓) |
+| data_source | ["experimental_data", "online_platform_data"] (p. 3 ✓) |
+| period_start_year | 2023 (p. 4 ✓) |
+| period_start_month | 8 |
+| period_end_year | 2023 (p. 4 ✓) |
 | period_end_month | 8 |
-| sample_size | 2048033 (p. 13 ✓) |
-| preregistered | "not_stated" |
-| incentivized | "not_stated" |
-| focus_topic | "other" [proposed: user engagement] (p. 15 ✓) |
-| focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 15 ✓) |
+| sample_size | 2048033 (p. 4 ✓) |
+| preregistered | "not_stated" (p. 3 ✓) |
+| preregistration_id | null (p. 3 ✓) |
+| also_reported_in | null (p. 3 ✓) |
+| incentivized | "not_stated" (p. 3 ✓) |
+| focus_topic | "other" [proposed: value of AI-generated metadata] (p. 2 ✓) |
+| focus_topic_secondary | [] (p. 2 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
 | study_notes | null |
 
 ### Task T1
@@ -1587,12 +1390,12 @@ Cells found on the page: 21/21 (table_cells).
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "writing video titles" |
-| task_label | "writing" (p. 4 ✓) |
-| soc_major_group | "27" (p. 9 ✓) |
+| task_name | "Content production on Platform A" |
+| task_label | "writing_editing" (p. 4 ✓) |
+| soc_major_group | "27" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 10 ✓) |
 | task_embodiment | "remote" (p. 12 ✓) |
-| task_notes | null |
+| task_notes | "Content producers generated titles for short videos on Platform A." |
 
 **Arm C**
 
@@ -1602,18 +1405,19 @@ Cells found on the page: 21/21 (table_cells).
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 12 ✓) |
-| sample_population | "control group producers" (p. 12 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "novice" (p. 9 ✓) |
+| sample_population | "producers in the control group" (p. 13 ✓) |
+| sample_population_type | "general_population" (p. 9 ✓) |
+| sample_expertise | "mixed" (p. 18 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 16 ✓) |
 | countries | ["online, unspecified"] (p. 9 ✓) |
 | n_arm | 1023093 (p. 13 ✓) |
-| arm_description | "Could only write video titles manually by themselves without AI assistance." (p. 12 ✓) |
+| arm_description | "Could only write titles by themselves without access to AI generation." (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 12 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| ai_model | null (p. 4 ✓) |
+| ai_role | "none" (p. 4 ✓) |
+| ai_use_required | null (p. 4 ✓) |
+| is_agentic | null (p. 4 ✓) |
+| ai_measure | null (p. 4 ✓) |
 
 **Arm T1**
 
@@ -1623,291 +1427,257 @@ Cells found on the page: 21/21 (table_cells).
 | arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 12 ✓) |
-| sample_population | "treatment group producers" (p. 12 ✓) |
-| sample_population_type | "general_population" (p. 3 ✓) |
-| sample_expertise | "novice" (p. 9 ✓) |
+| sample_population | "producers in the treatment group" (p. 13 ✓) |
+| sample_population_type | "general_population" (p. 9 ✓) |
+| sample_expertise | "mixed" (p. 18 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 16 ✓) |
 | countries | ["online, unspecified"] (p. 9 ✓) |
 | n_arm | 1024940 (p. 13 ✓) |
-| arm_description | "Received access to an AI-generated title in the title-setting box on the video posting page after uploading a video." (p. 12 ✓) |
+| arm_description | "Received access to AI-generated titles on the video posting page after uploading a video." (p. 12 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 11 ✓) |
 | ai_role | "human_review" (p. 12 ✓) |
+| ai_use_required | "optional" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 196 result row(s) (98 reference-arm rows, 196 marked main). Quotes found: 334/334.
+1 task(s), 2 arm(s), 157 result row(s) (60 reference-arm rows, 122 marked main). Quotes found: 304/304.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Number of valid watches | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | Full sample |  | main | ✓ |  |  |  | 0.016*** | 0.001 |  | Table 4, col (1), row Treat |
-| T1 | C |  | Total watch duration | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | Full sample |  | main | ✓ |  |  |  | 0.009*** | 0.001 |  | Table 4, col (2), row Treat |
-| T1 | C |  | Whether the video has a title | Full sample |  | reference | ✓ |  | 0.59 |  |  |  |  | Table 5, col (1), row Treat |
-| T1 | T1 | C | Whether the video has a title | Full sample |  | main | ✓ |  |  |  | 0.244*** | 0.0003 |  | Table 5, col (1), row Treat |
-| T1 | C |  | Whether the video title included tags | Full sample |  | reference | ✓ |  | 0.341 |  |  |  |  | Table 5, col (2), row Treat |
-| T1 | T1 | C | Whether the video title included tags | Full sample |  | main | ✓ |  |  |  | 0.247*** | 0.0003 |  | Table 5, col (2), row Treat |
-| T1 | C |  | Number of valid watches | Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | Hedonic videos |  | main | ✓ |  |  |  | 0.018*** | 0.001 |  | Table 6, col (1), row Treat |
-| T1 | C |  | Total watch duration | Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | Hedonic videos |  | main | ✓ |  |  |  | 0.011*** | 0.001 |  | Table 6, col (2), row Treat |
-| T1 | C |  | Number of valid watches | Interaction: Utilitarian vs Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1), row Treat * Utilitarian |
-| T1 | T1 | C | Number of valid watches | Interaction: Utilitarian vs Hedonic videos |  | main | ✓ |  |  |  | -0.032*** | 0.004 |  | Table 6, col (1), row Treat * Utilitarian |
-| T1 | C |  | Total watch duration | Interaction: Utilitarian vs Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (2), row Treat * Utilitarian |
-| T1 | T1 | C | Total watch duration | Interaction: Utilitarian vs Hedonic videos |  | main | ✓ |  |  |  | -0.030*** | 0.004 |  | Table 6, col (2), row Treat * Utilitarian |
-| T1 | C |  | Number of valid watches | HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | HighSkill producers |  | main | ✓ |  |  |  | 0.004*** | 0.002 |  | Table 7, col (1), row Treat |
-| T1 | C |  | Total watch duration | HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | HighSkill producers |  | main | ✓ |  |  |  | -0.001 | 0.001 |  | Table 7, col (2), row Treat |
-| T1 | C |  | Number of valid watches | Interaction: LowSkill vs HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1), row Treat * LowSkill |
-| T1 | T1 | C | Number of valid watches | Interaction: LowSkill vs HighSkill producers |  | main | ✓ |  |  |  | 0.016*** | 0.002 |  | Table 7, col (1), row Treat * LowSkill |
-| T1 | C |  | Total watch duration | Interaction: LowSkill vs HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2), row Treat * LowSkill |
-| T1 | T1 | C | Total watch duration | Interaction: LowSkill vs HighSkill producers |  | main | ✓ |  |  |  | 0.013*** | 0.002 |  | Table 7, col (2), row Treat * LowSkill |
-| T1 | C |  | Number of valid watches | Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1), row Adopt |
-| T1 | T1 | C | Number of valid watches | Compliers (LATE) |  | main | ✓ |  |  |  | 0.069*** | 0.004 |  | Table 8, col (1), row Adopt |
-| T1 | C |  | Total watch duration | Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (2), row Adopt |
-| T1 | T1 | C | Total watch duration | Compliers (LATE) |  | main | ✓ |  |  |  | 0.040*** | 0.004 |  | Table 8, col (2), row Adopt |
-| T1 | C |  | Number of valid watches | Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1), row Adopt |
-| T1 | T1 | C | Number of valid watches | Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | 0.078*** | 0.004 |  | Table 9, col (1), row Adopt |
-| T1 | C |  | Total watch duration | Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (2), row Adopt |
-| T1 | T1 | C | Total watch duration | Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | 0.049*** | 0.004 |  | Table 9, col (2), row Adopt |
-| T1 | C |  | Number of valid watches | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1), row Adopt * Utilitarian |
-| T1 | T1 | C | Number of valid watches | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | -0.151*** | 0.019 |  | Table 9, col (1), row Adopt * Utilitarian |
-| T1 | C |  | Total watch duration | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (2), row Adopt * Utilitarian |
-| T1 | T1 | C | Total watch duration | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | -0.141*** | 0.018 |  | Table 9, col (2), row Adopt * Utilitarian |
-| T1 | C |  | Number of valid watches | HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (1), row Adopt |
-| T1 | T1 | C | Number of valid watches | HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | 0.019*** | 0.007 |  | Table 10, col (1), row Adopt |
-| T1 | C |  | Total watch duration | HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (2), row Adopt |
-| T1 | T1 | C | Total watch duration | HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | -0.004 | 0.006 |  | Table 10, col (2), row Adopt |
-| T1 | C |  | Number of valid watches | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (1), row Adopt * LowSkill |
-| T1 | T1 | C | Number of valid watches | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | 0.065*** | 0.008 |  | Table 10, col (1), row Adopt * LowSkill |
-| T1 | C |  | Total watch duration | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (2), row Adopt * LowSkill |
-| T1 | T1 | C | Total watch duration | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | 0.054*** | 0.007 |  | Table 10, col (2), row Adopt * LowSkill |
-| T1 | C |  | AUC to predict user sharing behavior | Full sample |  | reference | ✓ |  | 0.823 |  |  |  |  | Table 11, col Difference, row Share |
-| T1 | T1 | C | AUC to predict user sharing behavior | Full sample |  | main | ✓ |  | 0.848 |  | 0.026 |  | <0.01 | Table 11, col Difference, row Share |
-| T1 | C |  | AUC to predict user liking behavior | Full sample |  | reference | ✓ |  | 0.892 |  |  |  |  | Table 11, col Difference, row Like |
-| T1 | T1 | C | AUC to predict user liking behavior | Full sample |  | main | ✓ |  | 0.921 |  | 0.029 |  | <0.01 | Table 11, col Difference, row Like |
-| T1 | C |  | AUC to predict user following behavior | Full sample |  | reference | ✓ |  | 0.867 |  |  |  |  | Table 11, col Difference, row Follow |
-| T1 | T1 | C | AUC to predict user following behavior | Full sample |  | main | ✓ |  | 0.887 |  | 0.019 |  | <0.01 | Table 11, col Difference, row Follow |
-| T1 | C |  | Number of valid watches | Titled videos (matched sample) |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | Titled videos (matched sample) |  | main | ✓ |  |  |  | -0.476*** | 0.002 |  | Table 12, col (1), row Treat |
-| T1 | C |  | Total watch duration | Titled videos (matched sample) |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | Titled videos (matched sample) |  | main | ✓ |  |  |  | -0.394*** | 0.001 |  | Table 12, col (2), row Treat |
-| T1 | C |  | Number of valid watches | Similarity = 0 |  | reference | ✓ |  |  |  |  |  |  | Table 13, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | Similarity = 0 |  | main | ✓ |  |  |  | 0.213*** | 0.002 |  | Table 13, col (1), row Treat |
-| T1 | C |  | Total watch duration | Similarity = 0 |  | reference | ✓ |  |  |  |  |  |  | Table 13, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | Similarity = 0 |  | main | ✓ |  |  |  | 0.178*** | 0.002 |  | Table 13, col (2), row Treat |
-| T1 | C |  | Number of valid watches | Interaction: by textual similarity |  | reference | ✓ |  |  |  |  |  |  | Table 13, col (1), row Treat * Similarity |
-| T1 | T1 | C | Number of valid watches | Interaction: by textual similarity |  | main | ✓ |  |  |  | -1.026*** | 0.003 |  | Table 13, col (1), row Treat * Similarity |
-| T1 | C |  | Total watch duration | Interaction: by textual similarity |  | reference | ✓ |  |  |  |  |  |  | Table 13, col (2), row Treat * Similarity |
-| T1 | T1 | C | Total watch duration | Interaction: by textual similarity |  | main | ✓ |  |  |  | -0.852*** | 0.002 |  | Table 13, col (2), row Treat * Similarity |
-| T1 | C |  | Number of valid watches | Titled videos with similarity < 20% (matched sample) |  | reference | ✓ |  |  |  |  |  |  | Table 14, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | Titled videos with similarity < 20% (matched sample) |  | main | ✓ |  |  |  | 0.153*** | 0.002 |  | Table 14, col (1), row Treat |
-| T1 | C |  | Total watch duration | Titled videos with similarity < 20% (matched sample) |  | reference | ✓ |  |  |  |  |  |  | Table 14, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | Titled videos with similarity < 20% (matched sample) |  | main | ✓ |  |  |  | 0.121*** | 0.002 |  | Table 14, col (2), row Treat |
-| T1 | C |  | Lexical density of the video title | Similarity = 0 |  | reference | ✓ |  | 0.509 |  |  |  |  | Table 15, col (1), row Treat |
-| T1 | T1 | C | Lexical density of the video title | Similarity = 0 |  | main | ✓ |  |  |  | 0.016*** | 0.0002 |  | Table 15, col (1), row Treat |
-| T1 | C |  | Lexical variation of the video title | Similarity = 0 |  | reference | ✓ |  | 0.812 |  |  |  |  | Table 15, col (2), row Treat |
-| T1 | T1 | C | Lexical variation of the video title | Similarity = 0 |  | main | ✓ |  |  |  | 0.017*** | 0.0002 |  | Table 15, col (2), row Treat |
-| T1 | C |  | Entropy of the video title | Similarity = 0 |  | reference | ✓ |  | 3.889 |  |  |  |  | Table 15, col (3), row Treat |
-| T1 | T1 | C | Entropy of the video title | Similarity = 0 |  | main | ✓ |  |  |  | 0.011*** | 0.0007 |  | Table 15, col (3), row Treat |
-| T1 | C |  | Lexical density of the video title | Interaction: by textual similarity |  | reference | ✓ |  |  |  |  |  |  | Table 15, col (1), row Treat * Similarity |
-| T1 | T1 | C | Lexical density of the video title | Interaction: by textual similarity |  | main | ✓ |  |  |  | -0.245*** | 0.0002 |  | Table 15, col (1), row Treat * Similarity |
-| T1 | C |  | Lexical variation of the video title | Interaction: by textual similarity |  | reference | ✓ |  |  |  |  |  |  | Table 15, col (2), row Treat * Similarity |
-| T1 | T1 | C | Lexical variation of the video title | Interaction: by textual similarity |  | main | ✓ |  |  |  | -0.301*** | 0.0002 |  | Table 15, col (2), row Treat * Similarity |
-| T1 | C |  | Entropy of the video title | Interaction: by textual similarity |  | reference | ✓ |  |  |  |  |  |  | Table 15, col (3), row Treat * Similarity |
-| T1 | T1 | C | Entropy of the video title | Interaction: by textual similarity |  | main | ✓ |  |  |  | -0.442*** | 0.0007 |  | Table 15, col (3), row Treat * Similarity |
-| T1 | C |  | Herfindahl-Hirschman Index for viewership concentration | Full sample |  | reference | ✓ |  | 0.0003 |  |  |  |  | Table 19, col Difference |
-| T1 | T1 | C | Herfindahl-Hirschman Index for viewership concentration | Full sample |  | main | ✓ |  | 0.0002 |  | -0.0001 |  | < 0.05 | Table 19, col Difference |
-| T1 | C |  | Number of valid watches (Search-oriented recommendations) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 20, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches (Search-oriented recommendations) | Full sample |  | main | ✓ |  |  |  | 0.003*** | 0.0003 |  | Table 20, col (1), row Treat |
-| T1 | C |  | Total watch duration (Search-oriented recommendations) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 20, col (2), row Treat |
-| T1 | T1 | C | Total watch duration (Search-oriented recommendations) | Full sample |  | main | ✓ |  |  |  | 0.003*** | 0.0002 |  | Table 20, col (2), row Treat |
-| T1 | C |  | Number of valid watches (Organic recommendations) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 21, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches (Organic recommendations) | Full sample |  | main | ✓ |  |  |  | 0.015*** | 0.001 |  | Table 21, col (1), row Treat |
-| T1 | C |  | Total watch duration (Organic recommendations) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 21, col (2), row Treat |
-| T1 | T1 | C | Total watch duration (Organic recommendations) | Full sample |  | main | ✓ |  |  |  | 0.009*** | 0.001 |  | Table 21, col (2), row Treat |
-| T1 | C |  | Total number of videos produced by each producer | Full sample |  | reference | ✓ |  | 5.24 |  |  |  |  | Table 22, col Difference, row NumVideo |
-| T1 | T1 | C | Total number of videos produced by each producer | Full sample |  | main | ✓ |  | 5.246 |  | 0.006 |  | 0.66 | Table 22, col Difference, row NumVideo |
-| T1 | C |  | Average time gaps between videos | Full sample |  | reference | ✓ |  | 51.249 |  |  |  |  | Table 22, col Difference, row TimeGap |
-| T1 | T1 | C | Average time gaps between videos | Full sample |  | main | ✓ |  | 51.241 |  | -0.008 |  | 0.928 | Table 22, col Difference, row TimeGap |
-| T1 | C |  | Number of watches | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 23, col (1), row Treat |
-| T1 | T1 | C | Number of watches | Full sample |  | main | ✓ |  |  |  | 0.015*** | 0.001 |  | Table 23, col (1), row Treat |
-| T1 | C |  | Number of complete watches | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 23, col (2), row Treat |
-| T1 | T1 | C | Number of complete watches | Full sample |  | main | ✓ |  |  |  | 0.007*** | 0.001 |  | Table 23, col (2), row Treat |
-| T1 | C |  | Number of likes | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 23, col (3), row Treat |
-| T1 | T1 | C | Number of likes | Full sample |  | main | ✓ |  |  |  | 0.021*** | 0.001 |  | Table 23, col (3), row Treat |
-| T1 | C |  | Number of watches | HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (2), row Treat |
-| T1 | T1 | C | Number of watches | HighSkill producers |  | main | ✓ |  |  |  | -0.0003 | 0.002 |  | Table 24, col (2), row Treat |
-| T1 | C |  | Number of complete watches | HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (4), row Treat |
-| T1 | T1 | C | Number of complete watches | HighSkill producers |  | main | ✓ |  |  |  | -0.001 | 0.001 |  | Table 24, col (4), row Treat |
-| T1 | C |  | Number of likes | HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (6), row Treat |
-| T1 | T1 | C | Number of likes | HighSkill producers |  | main | ✓ |  |  |  | 0.011*** | 0.001 |  | Table 24, col (6), row Treat |
-| T1 | C |  | Number of watches | Interaction: LowSkill vs HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (2), row Treat * LowSkill |
-| T1 | T1 | C | Number of watches | Interaction: LowSkill vs HighSkill producers |  | main | ✓ |  |  |  | 0.022*** | 0.002 |  | Table 24, col (2), row Treat * LowSkill |
-| T1 | C |  | Number of complete watches | Interaction: LowSkill vs HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (4), row Treat * LowSkill |
-| T1 | T1 | C | Number of complete watches | Interaction: LowSkill vs HighSkill producers |  | main | ✓ |  |  |  | 0.010*** | 0.002 |  | Table 24, col (4), row Treat * LowSkill |
-| T1 | C |  | Number of likes | Interaction: LowSkill vs HighSkill producers |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (6), row Treat * LowSkill |
-| T1 | T1 | C | Number of likes | Interaction: LowSkill vs HighSkill producers |  | main | ✓ |  |  |  | 0.014*** | 0.002 |  | Table 24, col (6), row Treat * LowSkill |
-| T1 | C |  | Number of watches | Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (1), row Treat |
-| T1 | T1 | C | Number of watches | Hedonic videos |  | main | ✓ |  |  |  | 0.017*** | 0.001 |  | Table 24, col (1), row Treat |
-| T1 | C |  | Number of complete watches | Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (3), row Treat |
-| T1 | T1 | C | Number of complete watches | Hedonic videos |  | main | ✓ |  |  |  | 0.008*** | 0.001 |  | Table 24, col (3), row Treat |
-| T1 | C |  | Number of likes | Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (5), row Treat |
-| T1 | T1 | C | Number of likes | Hedonic videos |  | main | ✓ |  |  |  | 0.025*** | 0.001 |  | Table 24, col (5), row Treat |
-| T1 | C |  | Number of watches | Interaction: Utilitarian vs Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (1), row Treat * Utilitarian |
-| T1 | T1 | C | Number of watches | Interaction: Utilitarian vs Hedonic videos |  | main | ✓ |  |  |  | -0.035*** | 0.004 |  | Table 24, col (1), row Treat * Utilitarian |
-| T1 | C |  | Number of complete watches | Interaction: Utilitarian vs Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (3), row Treat * Utilitarian |
-| T1 | T1 | C | Number of complete watches | Interaction: Utilitarian vs Hedonic videos |  | main | ✓ |  |  |  | -0.013*** | 0.004 |  | Table 24, col (3), row Treat * Utilitarian |
-| T1 | C |  | Number of likes | Interaction: Utilitarian vs Hedonic videos |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (5), row Treat * Utilitarian |
-| T1 | T1 | C | Number of likes | Interaction: Utilitarian vs Hedonic videos |  | main | ✓ |  |  |  | -0.056*** | 0.003 |  | Table 24, col (5), row Treat * Utilitarian |
-| T1 | C |  | Number of watches | Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 25, col (1), row Adopt |
-| T1 | T1 | C | Number of watches | Compliers (LATE) |  | main | ✓ |  |  |  | 0.063*** | 0.004 |  | Table 25, col (1), row Adopt |
-| T1 | C |  | Number of complete watches | Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 25, col (2), row Adopt |
-| T1 | T1 | C | Number of complete watches | Compliers (LATE) |  | main | ✓ |  |  |  | 0.029*** | 0.004 |  | Table 25, col (2), row Adopt |
-| T1 | C |  | Number of likes | Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 25, col (3), row Adopt |
-| T1 | T1 | C | Number of likes | Compliers (LATE) |  | main | ✓ |  |  |  | 0.091*** | 0.004 |  | Table 25, col (3), row Adopt |
-| T1 | C |  | Number of watches | HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (2), row Adopt |
-| T1 | T1 | C | Number of watches | HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | -0.0008 | 0.007 |  | Table 26, col (2), row Adopt |
-| T1 | C |  | Number of complete watches | HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (4), row Adopt |
-| T1 | T1 | C | Number of complete watches | HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | -0.006 | 0.006 |  | Table 26, col (4), row Adopt |
-| T1 | C |  | Number of likes | HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (6), row Adopt |
-| T1 | T1 | C | Number of likes | HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | 0.051*** | 0.006 |  | Table 26, col (6), row Adopt |
-| T1 | C |  | Number of watches | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (2), row Adopt * LowSkill |
-| T1 | T1 | C | Number of watches | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | 0.089*** | 0.008 |  | Table 26, col (2), row Adopt * LowSkill |
-| T1 | C |  | Number of complete watches | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (4), row Adopt * LowSkill |
-| T1 | T1 | C | Number of complete watches | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | 0.052*** | 0.007 |  | Table 26, col (4), row Adopt * LowSkill |
-| T1 | C |  | Number of likes | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (6), row Adopt * LowSkill |
-| T1 | T1 | C | Number of likes | Interaction: LowSkill vs HighSkill producers, Compliers (LATE) |  | main | ✓ |  |  |  | 0.042*** | 0.008 |  | Table 26, col (6), row Adopt * LowSkill |
-| T1 | C |  | Number of watches | Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (1), row Adopt |
-| T1 | T1 | C | Number of watches | Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | 0.073*** | 0.005 |  | Table 26, col (1), row Adopt |
-| T1 | C |  | Number of complete watches | Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (3), row Adopt |
-| T1 | T1 | C | Number of complete watches | Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | 0.033*** | 0.004 |  | Table 26, col (3), row Adopt |
-| T1 | C |  | Number of likes | Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (5), row Adopt |
-| T1 | T1 | C | Number of likes | Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | 0.107*** | 0.004 |  | Table 26, col (5), row Adopt |
-| T1 | C |  | Number of watches | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (1), row Adopt * Utilitarian |
-| T1 | T1 | C | Number of watches | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | -0.162*** | 0.02 |  | Table 26, col (1), row Adopt * Utilitarian |
-| T1 | C |  | Number of complete watches | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (3), row Adopt * Utilitarian |
-| T1 | T1 | C | Number of complete watches | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | -0.250*** | 0.016 |  | Table 26, col (3), row Adopt * Utilitarian |
-| T1 | C |  | Number of likes | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 26, col (5), row Adopt * Utilitarian |
-| T1 | T1 | C | Number of likes | Interaction: Utilitarian vs Hedonic videos, Compliers (LATE) |  | main | ✓ |  |  |  | -0.058*** | 0.018 |  | Table 26, col (5), row Adopt * Utilitarian |
-| T1 | C |  | Number of valid watches | HighSkill (alternative measure) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | HighSkill (alternative measure) |  | main | ✓ |  |  |  | 0.006*** | 0.001 |  | Table 27, col (1), row Treat |
-| T1 | C |  | Total watch duration | HighSkill (alternative measure) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | HighSkill (alternative measure) |  | main | ✓ |  |  |  | -0.0002 | 0.001 |  | Table 27, col (2), row Treat |
-| T1 | C |  | Number of valid watches | Interaction: LowSkill (alternative measure) vs HighSkill |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (1), row Treat * LowSkill |
-| T1 | T1 | C | Number of valid watches | Interaction: LowSkill (alternative measure) vs HighSkill |  | main | ✓ |  |  |  | 0.009*** | 0.002 |  | Table 27, col (1), row Treat * LowSkill |
-| T1 | C |  | Total watch duration | Interaction: LowSkill (alternative measure) vs HighSkill |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (2), row Treat * LowSkill |
-| T1 | T1 | C | Total watch duration | Interaction: LowSkill (alternative measure) vs HighSkill |  | main | ✓ |  |  |  | 0.009*** | 0.002 |  | Table 27, col (2), row Treat * LowSkill |
-| T1 | C |  | Number of valid watches | HighSkill (alternative measure), Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (3), row Treat |
-| T1 | T1 | C | Number of valid watches | HighSkill (alternative measure), Compliers (LATE) |  | main | ✓ |  |  |  | 0.025*** | 0.006 |  | Table 27, col (3), row Treat |
-| T1 | C |  | Total watch duration | HighSkill (alternative measure), Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (4), row Treat |
-| T1 | T1 | C | Total watch duration | HighSkill (alternative measure), Compliers (LATE) |  | main | ✓ |  |  |  | -0.0005 | 0.005 |  | Table 27, col (4), row Treat |
-| T1 | C |  | Number of valid watches | Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (3), row Treat * LowSkill |
-| T1 | T1 | C | Number of valid watches | Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE) |  | main | ✓ |  |  |  | 0.050*** | 0.0 |  | Table 27, col (3), row Treat * LowSkill |
-| T1 | C |  | Total watch duration | Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (4), row Treat * LowSkill |
-| T1 | T1 | C | Total watch duration | Interaction: LowSkill (alternative measure) vs HighSkill, Compliers (LATE) |  | main | ✓ |  |  |  | 0.043*** | 0.008 |  | Table 27, col (4), row Treat * LowSkill |
-| T1 | C |  | Number of valid watches | Compliers (LATE >95% similarity) |  | reference | ✓ |  |  |  |  |  |  | Table 28, col (1), row Adopt |
-| T1 | T1 | C | Number of valid watches | Compliers (LATE >95% similarity) |  | main | ✓ |  |  |  | 0.068*** | 0.004 |  | Table 28, col (1), row Adopt |
-| T1 | C |  | Number of valid watches | Compliers (LATE >90% similarity) |  | reference | ✓ |  |  |  |  |  |  | Table 28, col (2), row Adopt |
-| T1 | T1 | C | Number of valid watches | Compliers (LATE >90% similarity) |  | main | ✓ |  |  |  | 0.068*** | 0.004 |  | Table 28, col (2), row Adopt |
-| T1 | C |  | Number of valid watches | Compliers (LATE >85% similarity) |  | reference | ✓ |  |  |  |  |  |  | Table 28, col (3), row Adopt |
-| T1 | T1 | C | Number of valid watches | Compliers (LATE >85% similarity) |  | main | ✓ |  |  |  | 0.067*** | 0.004 |  | Table 28, col (3), row Adopt |
-| T1 | C |  | Number of valid watches | Compliers (LATE >80% similarity) |  | reference | ✓ |  |  |  |  |  |  | Table 28, col (4), row Adopt |
-| T1 | T1 | C | Number of valid watches | Compliers (LATE >80% similarity) |  | main | ✓ |  |  |  | 0.066*** | 0.004 |  | Table 28, col (4), row Adopt |
-| T1 | C |  | Number of valid watches | Similarity (Levenshtein) = 0 |  | reference | ✓ |  |  |  |  |  |  | Table 29, col (1), row Treat |
-| T1 | T1 | C | Number of valid watches | Similarity (Levenshtein) = 0 |  | main | ✓ |  |  |  | 0.251*** | 0.002 |  | Table 29, col (1), row Treat |
-| T1 | C |  | Total watch duration | Similarity (Levenshtein) = 0 |  | reference | ✓ |  |  |  |  |  |  | Table 29, col (2), row Treat |
-| T1 | T1 | C | Total watch duration | Similarity (Levenshtein) = 0 |  | main | ✓ |  |  |  | 0.208*** | 0.002 |  | Table 29, col (2), row Treat |
-| T1 | C |  | Number of valid watches | Interaction: by textual similarity (Levenshtein) |  | reference | ✓ |  |  |  |  |  |  | Table 29, col (1), row Treat * Similarity |
-| T1 | T1 | C | Number of valid watches | Interaction: by textual similarity (Levenshtein) |  | main | ✓ |  |  |  | -1.062*** | 0.003 |  | Table 29, col (1), row Treat * Similarity |
-| T1 | C |  | Total watch duration | Interaction: by textual similarity (Levenshtein) |  | reference | ✓ |  |  |  |  |  |  | Table 29, col (2), row Treat * Similarity |
-| T1 | T1 | C | Total watch duration | Interaction: by textual similarity (Levenshtein) |  | main | ✓ |  |  |  | -0.880*** | 0.002 |  | Table 29, col (2), row Treat * Similarity |
-| T1 | C |  | Lexical density of the video title | Similarity (Levenshtein) = 0 |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (1), row Treat |
-| T1 | T1 | C | Lexical density of the video title | Similarity (Levenshtein) = 0 |  | main | ✓ |  |  |  | 0.031*** | 0.0002 |  | Table 30, col (1), row Treat |
-| T1 | C |  | Lexical variation of the video title | Similarity (Levenshtein) = 0 |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (2), row Treat |
-| T1 | T1 | C | Lexical variation of the video title | Similarity (Levenshtein) = 0 |  | main | ✓ |  |  |  | 0.034*** | 0.0002 |  | Table 30, col (2), row Treat |
-| T1 | C |  | Entropy of the video title | Similarity (Levenshtein) = 0 |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (3), row Treat |
-| T1 | T1 | C | Entropy of the video title | Similarity (Levenshtein) = 0 |  | main | ✓ |  |  |  | 0.030*** | 0.001 |  | Table 30, col (3), row Treat |
-| T1 | C |  | Lexical density of the video title | Interaction: by textual similarity (Levenshtein) |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (1), row Treat * Similarity |
-| T1 | T1 | C | Lexical density of the video title | Interaction: by textual similarity (Levenshtein) |  | main | ✓ |  |  |  | -0.263*** | 0.0003 |  | Table 30, col (1), row Treat * Similarity |
-| T1 | C |  | Lexical variation of the video title | Interaction: by textual similarity (Levenshtein) |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (2), row Treat * Similarity |
-| T1 | T1 | C | Lexical variation of the video title | Interaction: by textual similarity (Levenshtein) |  | main | ✓ |  |  |  | -0.322*** | 0.0002 |  | Table 30, col (2), row Treat * Similarity |
-| T1 | C |  | Entropy of the video title | Interaction: by textual similarity (Levenshtein) |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (3), row Treat * Similarity |
-| T1 | T1 | C | Entropy of the video title | Interaction: by textual similarity (Levenshtein) |  | main | ✓ |  |  |  | -0.464*** | 0.001 |  | Table 30, col (3), row Treat * Similarity |
+| T1 | C |  | Valid watches | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1), row Treat |
+| T1 | T1 | C | Valid watches | full sample |  | main | ✓ |  |  |  | 0.016∗∗∗ | 0.001 |  | Table 4, col (1), row Treat |
+| T1 | T1 | C | Valid watches | full sample |  | supporting |  |  |  |  | 0.069∗∗∗ | 0.004 |  | Table 8, col (1), row Adopt |
+| T1 | T1 | C | Valid watches | full sample |  | robustness |  |  |  |  | 0.068∗∗∗ | 0.004 |  | Table 28, col (1), row Adopt |
+| T1 | T1 | C | Valid watches | full sample |  | robustness |  |  |  |  | 0.068∗∗∗ | 0.004 |  | Table 28, col (2), row Adopt |
+| T1 | T1 | C | Valid watches | full sample |  | robustness |  |  |  |  | 0.067∗∗∗ | 0.004 |  | Table 28, col (3), row Adopt |
+| T1 | T1 | C | Valid watches | full sample |  | robustness |  |  |  |  | 0.066∗∗∗ | 0.004 |  | Table 28, col (4), row Adopt |
+| T1 | C |  | Watch duration | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2), row Treat |
+| T1 | T1 | C | Watch duration | full sample |  | main | ✓ |  |  |  | 0.009∗∗∗ | 0.001 |  | Table 4, col (2), row Treat |
+| T1 | T1 | C | Watch duration | full sample |  | supporting |  |  |  |  | 0.040∗∗∗ | 0.004 |  | Table 8, col (2), row Adopt |
+| T1 | C |  | Presence of a title | full sample |  | reference | ✓ |  | 0.59 |  |  |  |  | Table 5, col (1), row Treat |
+| T1 | T1 | C | Presence of a title | full sample |  | main | ✓ |  |  |  | 0.244∗∗∗ | 0.0003 |  | Table 5, col (1), row Treat |
+| T1 | C |  | Presence of tags | full sample |  | reference | ✓ |  | 0.341 |  |  |  |  | Table 5, col (2), row Treat |
+| T1 | T1 | C | Presence of tags | full sample |  | main | ✓ |  |  |  | 0.247∗∗∗ | 0.0003 |  | Table 5, col (2), row Treat |
+| T1 | C |  | Valid watches | utilitarian |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Valid watches | utilitarian |  | main | ✓ |  |  |  | -1.4 |  |  | text |
+| T1 | T1 | C | Valid watches | utilitarian |  | supporting |  |  |  |  | -1.2 |  |  | text |
+| T1 | C |  | Valid watches | hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1), row Treat |
+| T1 | T1 | C | Valid watches | hedonic |  | main | ✓ |  |  |  | 0.018∗∗∗ | 0.001 |  | Table 6, col (1), row Treat |
+| T1 | T1 | C | Valid watches | hedonic |  | supporting |  |  |  |  | 0.078∗∗∗ | 0.004 |  | Table 9, col (1), row Adopt |
+| T1 | C |  | Valid watches | utilitarian vs hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1), row Treat * Utilitarian |
+| T1 | T1 | C | Valid watches | utilitarian vs hedonic |  | main | ✓ |  |  |  | -0.032∗∗∗ | 0.004 |  | Table 6, col (1), row Treat * Utilitarian |
+| T1 | T1 | C | Valid watches | utilitarian vs hedonic |  | supporting |  |  |  |  | -0.151∗∗∗ | 0.019 |  | Table 9, col (1), row Adopt * Utilitarian |
+| T1 | C |  | Watch duration | utilitarian |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Watch duration | utilitarian |  | main | ✓ |  |  |  | -1.9 |  |  | text |
+| T1 | T1 | C | Watch duration | utilitarian |  | supporting |  |  |  |  | -8.8 |  |  | text |
+| T1 | C |  | Watch duration | hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (2), row Treat |
+| T1 | T1 | C | Watch duration | hedonic |  | main | ✓ |  |  |  | 0.011∗∗∗ | 0.001 |  | Table 6, col (2), row Treat |
+| T1 | T1 | C | Watch duration | hedonic |  | supporting |  |  |  |  | 0.049∗∗∗ | 0.004 |  | Table 9, col (2), row Adopt |
+| T1 | C |  | Watch duration | utilitarian vs hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (2), row Treat * Utilitarian |
+| T1 | T1 | C | Watch duration | utilitarian vs hedonic |  | main | ✓ |  |  |  | -0.030∗∗∗ | 0.004 |  | Table 6, col (2), row Treat * Utilitarian |
+| T1 | T1 | C | Watch duration | utilitarian vs hedonic |  | supporting |  |  |  |  | -0.141∗∗∗ | 0.018 |  | Table 9, col (2), row Adopt * Utilitarian |
+| T1 | C |  | Valid watches | high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1), row Treat |
+| T1 | T1 | C | Valid watches | high-skilled |  | main | ✓ |  |  |  | 0.004∗∗∗ | 0.002 |  | Table 7, col (1), row Treat |
+| T1 | T1 | C | Valid watches | high-skilled |  | supporting |  |  |  |  | 0.019∗∗∗ | 0.007 |  | Table 10, col (1), row Adopt |
+| T1 | C |  | Valid watches | low-skilled vs high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1), row Treat * LowSkill |
+| T1 | T1 | C | Valid watches | low-skilled vs high-skilled |  | main | ✓ |  |  |  | 0.016∗∗∗ | 0.002 |  | Table 7, col (1), row Treat * LowSkill |
+| T1 | T1 | C | Valid watches | low-skilled vs high-skilled |  | supporting |  |  |  |  | 0.065∗∗∗ | 0.008 |  | Table 10, col (1), row Adopt * LowSkill |
+| T1 | C |  | Watch duration | high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2), row Treat |
+| T1 | T1 | C | Watch duration | high-skilled |  | main | ✓ |  |  |  | -0.001 | 0.001 |  | Table 7, col (2), row Treat |
+| T1 | T1 | C | Watch duration | high-skilled |  | supporting |  |  |  |  | -0.004 | 0.006 |  | Table 10, col (2), row Adopt |
+| T1 | C |  | Watch duration | low-skilled vs high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2), row Treat * LowSkill |
+| T1 | T1 | C | Watch duration | low-skilled vs high-skilled |  | main | ✓ |  |  |  | 0.013∗∗∗ | 0.002 |  | Table 7, col (2), row Treat * LowSkill |
+| T1 | T1 | C | Watch duration | low-skilled vs high-skilled |  | supporting |  |  |  |  | 0.054∗∗∗ | 0.007 |  | Table 10, col (2), row Adopt * LowSkill |
+| T1 | C |  | Share prediction AUC | full sample |  | reference | ✓ |  | 0.823 |  |  |  |  | Table 11, col Difference, row Share |
+| T1 | T1 | C | Share prediction AUC | full sample |  | main | ✓ |  | 0.848 |  | 0.026 |  | <0.01 | Table 11, col Difference, row Share |
+| T1 | C |  | Like prediction AUC | full sample |  | reference | ✓ |  | 0.892 |  |  |  |  | Table 11, col Difference, row Like |
+| T1 | T1 | C | Like prediction AUC | full sample |  | main | ✓ |  | 0.921 |  | 0.029 |  | <0.01 | Table 11, col Difference, row Like |
+| T1 | C |  | Follow prediction AUC | full sample |  | reference | ✓ |  | 0.867 |  |  |  |  | Table 11, col Difference, row Follow |
+| T1 | T1 | C | Follow prediction AUC | full sample |  | main | ✓ |  | 0.887 |  | 0.019 |  | <0.01 | Table 11, col Difference, row Follow |
+| T1 | C |  | Valid watches | titled videos |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (1), row Treat |
+| T1 | T1 | C | Valid watches | titled videos |  | main | ✓ |  |  |  | -0.476∗∗∗ | 0.002 |  | Table 12, col (1), row Treat |
+| T1 | C |  | Watch duration | titled videos |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (2), row Treat |
+| T1 | T1 | C | Watch duration | titled videos |  | main | ✓ |  |  |  | -0.394∗∗∗ | 0.001 |  | Table 12, col (2), row Treat |
+| T1 | C |  | Valid watches | by textual similarity |  | reference | ✓ |  |  |  |  |  |  | Table 13, col (1), row Treat * Similarity |
+| T1 | T1 | C | Valid watches | by textual similarity |  | main | ✓ |  |  |  | -1.026∗∗∗ | 0.003 |  | Table 13, col (1), row Treat * Similarity |
+| T1 | C |  | Watch duration | by textual similarity |  | reference | ✓ |  |  |  |  |  |  | Table 13, col (2), row Treat * Similarity |
+| T1 | T1 | C | Watch duration | by textual similarity |  | main | ✓ |  |  |  | -0.852∗∗∗ | 0.002 |  | Table 13, col (2), row Treat * Similarity |
+| T1 | C |  | Valid watches | titled videos with low similarity |  | reference | ✓ |  |  |  |  |  |  | Table 14, col (1), row Treat |
+| T1 | T1 | C | Valid watches | titled videos with low similarity |  | main | ✓ |  |  |  | 0.153∗∗∗ | 0.002 |  | Table 14, col (1), row Treat |
+| T1 | C |  | Watch duration | titled videos with low similarity |  | reference | ✓ |  |  |  |  |  |  | Table 14, col (2), row Treat |
+| T1 | T1 | C | Watch duration | titled videos with low similarity |  | main | ✓ |  |  |  | 0.121∗∗∗ | 0.002 |  | Table 14, col (2), row Treat |
+| T1 | C |  | Lexical density | by textual similarity |  | reference | ✓ |  | 0.509 |  |  |  |  | Table 15, col (1), row Treat * Similarity |
+| T1 | T1 | C | Lexical density | by textual similarity |  | main | ✓ |  |  |  | -0.245∗∗∗ | 0.0002 |  | Table 15, col (1), row Treat * Similarity |
+| T1 | C |  | Lexical variation | by textual similarity |  | reference | ✓ |  | 0.812 |  |  |  |  | Table 15, col (2), row Treat * Similarity |
+| T1 | T1 | C | Lexical variation | by textual similarity |  | main | ✓ |  |  |  | -0.301∗∗∗ | 0.0002 |  | Table 15, col (2), row Treat * Similarity |
+| T1 | C |  | Entropy | by textual similarity |  | reference | ✓ |  | 3.889 |  |  |  |  | Table 15, col (3), row Treat * Similarity |
+| T1 | T1 | C | Entropy | by textual similarity |  | main | ✓ |  |  |  | -0.442∗∗∗ | 0.0007 |  | Table 15, col (3), row Treat * Similarity |
+| T1 | C |  | Herfindahl-Hirschman Index | full sample |  | reference | ✓ |  | 0.0002 |  |  |  |  | Table 19, col (3), row 0.0003 |
+| T1 | T1 | C | Herfindahl-Hirschman Index | full sample |  | main | ✓ |  | 0.0003 |  | -0.0001 |  | < 0.05 | Table 19, col (3), row 0.0003 |
+| T1 | C |  | Valid watches from search recommendations | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 20, col (1), row Treat |
+| T1 | T1 | C | Valid watches from search recommendations | full sample |  | main | ✓ |  |  |  | 0.003∗∗∗ | 0.0003 |  | Table 20, col (1), row Treat |
+| T1 | C |  | Watch duration from search recommendations | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 20, col (2), row Treat |
+| T1 | T1 | C | Watch duration from search recommendations | full sample |  | main | ✓ |  |  |  | 0.003∗∗∗ | 0.0002 |  | Table 20, col (2), row Treat |
+| T1 | C |  | Valid watches from organic recommendations | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 21, col (1), row Treat |
+| T1 | T1 | C | Valid watches from organic recommendations | full sample |  | main | ✓ |  |  |  | 0.015∗∗∗ | 0.001 |  | Table 21, col (1), row Treat |
+| T1 | C |  | Watch duration from organic recommendations | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 21, col (2), row Treat |
+| T1 | T1 | C | Watch duration from organic recommendations | full sample |  | main | ✓ |  |  |  | 0.009∗∗∗ | 0.001 |  | Table 21, col (2), row Treat |
+| T1 | C |  | Number of videos | full sample |  | reference | ✓ |  | 5.24 |  |  |  |  | Table 22, col Difference, row NumVideo |
+| T1 | T1 | C | Number of videos | full sample |  | main | ✓ |  | 5.246 |  | 0.006 |  | 0.66 | Table 22, col Difference, row NumVideo |
+| T1 | C |  | Time gaps between videos | full sample |  | reference | ✓ |  | 51.249 |  |  |  |  | Table 22, col Difference, row TimeGap |
+| T1 | T1 | C | Time gaps between videos | full sample |  | main | ✓ |  | 51.241 |  | -0.008 |  | 0.928 | Table 22, col Difference, row TimeGap |
+| T1 | C |  | Watches | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 23, col (1), row Treat |
+| T1 | T1 | C | Watches | full sample |  | main | ✓ |  |  |  | 0.015*** | 0.001 | <0.01 | Table 23, col (1), row Treat |
+| T1 | T1 | C | Watches | full sample |  | supporting |  |  |  |  | 0.063*** | 0.004 | <0.01 | Table 25, col (1), row Adopt |
+| T1 | C |  | Complete watches | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 23, col (2), row Treat |
+| T1 | T1 | C | Complete watches | full sample |  | main | ✓ |  |  |  | 0.007*** | 0.001 | <0.01 | Table 23, col (2), row Treat |
+| T1 | T1 | C | Complete watches | full sample |  | supporting |  |  |  |  | 0.029*** | 0.004 | <0.01 | Table 25, col (2), row Adopt |
+| T1 | C |  | Likes | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 23, col (3), row Treat |
+| T1 | T1 | C | Likes | full sample |  | main | ✓ |  |  |  | 0.021*** | 0.001 | <0.01 | Table 23, col (3), row Treat |
+| T1 | T1 | C | Likes | full sample |  | supporting |  |  |  |  | 0.091*** | 0.004 | <0.01 | Table 25, col (3), row Adopt |
+| T1 | C |  | Watches | hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (1), row Treat |
+| T1 | T1 | C | Watches | hedonic |  | main | ✓ |  |  |  | 0.017*** | 0.001 | <0.01 | Table 24, col (1), row Treat |
+| T1 | T1 | C | Watches | hedonic |  | supporting |  |  |  |  | 0.073*** | 0.005 | <0.01 | Table 26, col (1), row Adopt |
+| T1 | C |  | Watches | utilitarian vs hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (1), row Treat * Utilitarian |
+| T1 | T1 | C | Watches | utilitarian vs hedonic |  | main | ✓ |  |  |  | -0.035*** | 0.004 | <0.01 | Table 24, col (1), row Treat * Utilitarian |
+| T1 | T1 | C | Watches | utilitarian vs hedonic |  | supporting |  |  |  |  | -0.162*** | 0.02 | <0.01 | Table 26, col (1), row Adopt * Utilitarian |
+| T1 | C |  | Complete watches | hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (3), row Treat |
+| T1 | T1 | C | Complete watches | hedonic |  | main | ✓ |  |  |  | 0.008*** | 0.001 | <0.01 | Table 24, col (3), row Treat |
+| T1 | T1 | C | Complete watches | hedonic |  | supporting |  |  |  |  | 0.033*** | 0.004 | <0.01 | Table 26, col (3), row Adopt |
+| T1 | C |  | Complete watches | utilitarian vs hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (3), row Treat * Utilitarian |
+| T1 | T1 | C | Complete watches | utilitarian vs hedonic |  | main | ✓ |  |  |  | -0.013*** | 0.004 | <0.01 | Table 24, col (3), row Treat * Utilitarian |
+| T1 | T1 | C | Complete watches | utilitarian vs hedonic |  | supporting |  |  |  |  | -0.250*** | 0.016 | <0.01 | Table 26, col (3), row Adopt * Utilitarian |
+| T1 | C |  | Likes | hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (5), row Treat |
+| T1 | T1 | C | Likes | hedonic |  | main | ✓ |  |  |  | 0.025*** | 0.001 | <0.01 | Table 24, col (5), row Treat |
+| T1 | T1 | C | Likes | hedonic |  | supporting |  |  |  |  | 0.107*** | 0.004 | <0.01 | Table 26, col (5), row Adopt |
+| T1 | C |  | Likes | utilitarian vs hedonic |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (5), row Treat * Utilitarian |
+| T1 | T1 | C | Likes | utilitarian vs hedonic |  | main | ✓ |  |  |  | -0.056*** | 0.003 | <0.01 | Table 24, col (5), row Treat * Utilitarian |
+| T1 | T1 | C | Likes | utilitarian vs hedonic |  | supporting |  |  |  |  | -0.058*** | 0.018 | <0.01 | Table 26, col (5), row Adopt * Utilitarian |
+| T1 | C |  | Watches | high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (2), row Treat |
+| T1 | T1 | C | Watches | high-skilled |  | main | ✓ |  |  |  | -0.0003 | 0.002 |  | Table 24, col (2), row Treat |
+| T1 | T1 | C | Watches | high-skilled |  | supporting |  |  |  |  | -0.0008 | 0.007 |  | Table 26, col (2), row Adopt |
+| T1 | C |  | Watches | low-skilled vs high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (2), row Treat * LowSkill |
+| T1 | T1 | C | Watches | low-skilled vs high-skilled |  | main | ✓ |  |  |  | 0.022*** | 0.002 | <0.01 | Table 24, col (2), row Treat * LowSkill |
+| T1 | T1 | C | Watches | low-skilled vs high-skilled |  | supporting |  |  |  |  | 0.089*** | 0.008 | <0.01 | Table 26, col (2), row Adopt * LowSkill |
+| T1 | C |  | Complete watches | high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (4), row Treat |
+| T1 | T1 | C | Complete watches | high-skilled |  | main | ✓ |  |  |  | -0.001 | 0.001 |  | Table 24, col (4), row Treat |
+| T1 | T1 | C | Complete watches | high-skilled |  | supporting |  |  |  |  | -0.006 | 0.006 |  | Table 26, col (4), row Adopt |
+| T1 | C |  | Complete watches | low-skilled vs high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (4), row Treat * LowSkill |
+| T1 | T1 | C | Complete watches | low-skilled vs high-skilled |  | main | ✓ |  |  |  | 0.010*** | 0.002 | <0.01 | Table 24, col (4), row Treat * LowSkill |
+| T1 | T1 | C | Complete watches | low-skilled vs high-skilled |  | supporting |  |  |  |  | 0.052*** | 0.007 | <0.01 | Table 26, col (4), row Adopt * LowSkill |
+| T1 | C |  | Likes | high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (6), row Treat |
+| T1 | T1 | C | Likes | high-skilled |  | main | ✓ |  |  |  | 0.011*** | 0.001 | <0.01 | Table 24, col (6), row Treat |
+| T1 | T1 | C | Likes | high-skilled |  | supporting |  |  |  |  | 0.051*** | 0.006 | <0.01 | Table 26, col (6), row Adopt |
+| T1 | C |  | Likes | low-skilled vs high-skilled |  | reference | ✓ |  |  |  |  |  |  | Table 24, col (6), row Treat * LowSkill |
+| T1 | T1 | C | Likes | low-skilled vs high-skilled |  | main | ✓ |  |  |  | 0.014*** | 0.002 | <0.01 | Table 24, col (6), row Treat * LowSkill |
+| T1 | T1 | C | Likes | low-skilled vs high-skilled |  | supporting |  |  |  |  | 0.042*** | 0.008 | <0.01 | Table 26, col (6), row Adopt * LowSkill |
+| T1 | C |  | Valid watches | high-skilled (by videos) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (1), row Treat |
+| T1 | T1 | C | Valid watches | high-skilled (by videos) |  | main | ✓ |  |  |  | 0.006*** | 0.001 | <0.01 | Table 27, col (1), row Treat |
+| T1 | T1 | C | Valid watches | high-skilled (by videos) |  | supporting |  |  |  |  | 0.025*** | 0.006 | <0.01 | Table 27, col (3), row Treat |
+| T1 | C |  | Valid watches | low-skilled (by videos) vs high-skilled (by videos) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (1), row Treat * LowSkill |
+| T1 | T1 | C | Valid watches | low-skilled (by videos) vs high-skilled (by videos) |  | main | ✓ |  |  |  | 0.009*** | 0.002 | <0.01 | Table 27, col (1), row Treat * LowSkill |
+| T1 | T1 | C | Valid watches | low-skilled (by videos) vs high-skilled (by videos) |  | supporting |  |  |  |  | 0.050*** | 0.0 | <0.01 | Table 27, col (3), row Treat * LowSkill |
+| T1 | C |  | Watch duration | high-skilled (by videos) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (2), row Treat |
+| T1 | T1 | C | Watch duration | high-skilled (by videos) |  | main | ✓ |  |  |  | -0.0002 | 0.001 |  | Table 27, col (2), row Treat |
+| T1 | T1 | C | Watch duration | high-skilled (by videos) |  | supporting |  |  |  |  | -0.0005 | 0.005 |  | Table 27, col (4), row Treat |
+| T1 | C |  | Watch duration | low-skilled (by videos) vs high-skilled (by videos) |  | reference | ✓ |  |  |  |  |  |  | Table 27, col (2), row Treat * LowSkill |
+| T1 | T1 | C | Watch duration | low-skilled (by videos) vs high-skilled (by videos) |  | main | ✓ |  |  |  | 0.009*** | 0.002 | <0.01 | Table 27, col (2), row Treat * LowSkill |
+| T1 | T1 | C | Watch duration | low-skilled (by videos) vs high-skilled (by videos) |  | supporting |  |  |  |  | 0.043*** | 0.008 | <0.01 | Table 27, col (4), row Treat * LowSkill |
+| T1 | C |  | Valid watches | by Levenshtein similarity |  | reference | ✓ |  |  |  |  |  |  | Table 29, col (1), row Treat * Similarity |
+| T1 | T1 | C | Valid watches | by Levenshtein similarity |  | main | ✓ |  |  |  | -1.062*** | 0.003 | <0.01 | Table 29, col (1), row Treat * Similarity |
+| T1 | T1 | C | Valid watches | titled videos |  | main | ✓ |  |  |  | 0.251*** | 0.002 | <0.01 | Table 29, col (1), row Treat |
+| T1 | C |  | Watch duration | by Levenshtein similarity |  | reference | ✓ |  |  |  |  |  |  | Table 29, col (2), row Treat * Similarity |
+| T1 | T1 | C | Watch duration | by Levenshtein similarity |  | main | ✓ |  |  |  | -0.880*** | 0.002 | <0.01 | Table 29, col (2), row Treat * Similarity |
+| T1 | T1 | C | Watch duration | titled videos |  | main | ✓ |  |  |  | 0.208*** | 0.002 | <0.01 | Table 29, col (2), row Treat |
+| T1 | C |  | Lexical density | by Levenshtein similarity |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (1), row Treat * Similarity |
+| T1 | T1 | C | Lexical density | by Levenshtein similarity |  | main | ✓ |  |  |  | -0.263*** | 0.0003 | <0.01 | Table 30, col (1), row Treat * Similarity |
+| T1 | C |  | Lexical density | titled videos |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (1), row Treat |
+| T1 | T1 | C | Lexical density | titled videos |  | main | ✓ |  |  |  | 0.031*** | 0.0002 | <0.01 | Table 30, col (1), row Treat |
+| T1 | C |  | Lexical variation | by Levenshtein similarity |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (2), row Treat * Similarity |
+| T1 | T1 | C | Lexical variation | by Levenshtein similarity |  | main | ✓ |  |  |  | -0.322*** | 0.0002 | <0.01 | Table 30, col (2), row Treat * Similarity |
+| T1 | C |  | Lexical variation | titled videos |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (2), row Treat |
+| T1 | T1 | C | Lexical variation | titled videos |  | main | ✓ |  |  |  | 0.034*** | 0.0002 | <0.01 | Table 30, col (2), row Treat |
+| T1 | C |  | Entropy | by Levenshtein similarity |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (3), row Treat * Similarity |
+| T1 | T1 | C | Entropy | by Levenshtein similarity |  | main | ✓ |  |  |  | -0.464*** | 0.001 | <0.01 | Table 30, col (3), row Treat * Similarity |
+| T1 | C |  | Entropy | titled videos |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (3), row Treat |
+| T1 | T1 | C | Entropy | titled videos |  | main | ✓ |  |  |  | 0.030*** | 0.001 | <0.01 | Table 30, col (3), row Treat |
 
-### Checks: 7 failing, 312 warnings
+### Checks: 11 failing, 337 warnings
 
-- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 0.59 does not appear in its quote
-- **fail** `tasks[0].results[6].stats:mean` number_not_in_quote: mean = 0.341 does not appear in its quote
-- **fail** `tasks[0].results[66].stats:mean` number_not_in_quote: mean = 0.509 does not appear in its quote
-- **fail** `tasks[0].results[68].stats:mean` number_not_in_quote: mean = 0.812 does not appear in its quote
-- **fail** `tasks[0].results[70].stats:mean` number_not_in_quote: mean = 3.889 does not appear in its quote
-- **fail** `tasks[0].results[121].effect:effect_value` number_not_in_quote: effect_value = -0.056 does not appear in its quote
-- **fail** `tasks[0].results[151].effect:effect_value` number_not_in_quote: effect_value = -0.058 does not appear in its quote
-- **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 10738984 is not in the quote (counts are often stated elsewhere)
+- **fail** `tasks[0].results[2].effect:effect_value` number_not_in_quote: effect_value = 0.069 does not appear in its quote
+- **fail** `tasks[0].results[9].effect:effect_value` number_not_in_quote: effect_value = 0.04 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 0.59 does not appear in its quote
+- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 0.341 does not appear in its quote
+- **fail** `tasks[0].results[62].stats:mean` number_not_in_quote: mean = 0.509 does not appear in its quote
+- **fail** `tasks[0].results[64].stats:mean` number_not_in_quote: mean = 0.812 does not appear in its quote
+- **fail** `tasks[0].results[66].stats:mean` number_not_in_quote: mean = 3.889 does not appear in its quote
+- **fail** `tasks[0].results[79].stats:mean` number_not_in_quote: mean = 5.246 does not appear in its quote
+- **fail** `tasks[0].results[141]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[144]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[69]` sign_disagrees: effect_value -0.0001 has the opposite sign of mean difference 0.0001
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.0003 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.0003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
 - **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.0003 is on the cited page but not in the quote
 - **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` n_not_in_quote: n_obs = 10738984 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.0003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
 - **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` n_not_in_quote: n_obs = 10738984 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` n_not_in_quote: n_obs = 10738984 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` n_not_in_quote: n_obs = 10738984 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.019 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
 - **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.019 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
 - **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.008 is on the cited page but not in the quote
 - **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.006 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 0.006 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
 - **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 10738984 is on the cited page but not in the quote
+- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
 - **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
 - **warn** `tasks[0].results[51].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
 - **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
 - **warn** `tasks[0].results[53].effect:se` number_on_page_not_in_quote: se = 0.001 is on the cited page but not in the quote
 - **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
+- **warn** `tasks[0].results[55].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
 - **warn** `tasks[0].results[57].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
 - **warn** `tasks[0].results[57].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[63].effect:n_obs` number_on_page_not_in_quote: n_obs = 3533720 is on the cited page but not in the quote
-- **warn** `tasks[0].results[63].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[65].effect:n_obs` number_on_page_not_in_quote: n_obs = 3533720 is on the cited page but not in the quote
-- **warn** `tasks[0].results[65].effect:se` number_on_page_not_in_quote: se = 0.002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[67].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
-- **warn** `tasks[0].results[67].effect:se` number_on_page_not_in_quote: se = 0.0002 is on the cited page but not in the quote
-- **warn** `tasks[0].results[69].effect:n_obs` number_on_page_not_in_quote: n_obs = 3885089 is on the cited page but not in the quote
+- **warn** `tasks[0].results[59].effect:n_obs` number_on_page_not_in_quote: n_obs = 3533720 is on the cited page but not in the quote
 - …

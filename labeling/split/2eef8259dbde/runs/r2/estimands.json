@@ -1,18 +1,18 @@
 {
  "tasks": [
   {
-   "quote": "In this paper, we present field evidence on the adoption of generative AI tools and their effects on the way knowledge workers do their jobs.",
-   "page": 1,
+   "quote": "We use telemetry data collected by Microsoft products to track workers’ behavior during the experiment",
+   "page": 2,
    "task_id": "T1",
-   "name": "Knowledge Work with Microsoft 365",
-   "description": "Knowledge workers performing their regular daily tasks, with behavior measured via Microsoft 365 telemetry across Outlook, Teams, and Word.",
-   "sample": "Knowledge workers at 66 large participating firms",
+   "name": "Knowledge Work in MS Office",
+   "description": "Regular daily work activities using the Microsoft Office suite (Outlook, Teams, Word) over a 6-month experiment.",
+   "sample": "7,137 knowledge workers across 66 large firms",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "quote": "controls continued working with their current technologies.",
    "page": 1,
    "arm_id": "C",
    "task_ids": [
@@ -21,144 +21,129 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Continued working with current technologies",
+   "treatment": "continued working with their current technologies",
    "sample": "Control group workers",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
+   "n": 3453,
+   "n_quote": "Number of workers 3453",
+   "n_page": 24,
+   "check": "page",
+   "n_check": "page"
   },
   {
-   "quote": "Treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "quote": "Treated workers received access to this new generative AI tool",
    "page": 1,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Treatment",
+   "label": "Copilot Access",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to Microsoft 365 Copilot",
-   "sample": "Treatment group workers",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
+   "treatment": "access to this new generative AI tool, Microsoft 365 Copilot",
+   "sample": "Treated workers",
+   "n": 3684,
+   "n_quote": "Number of workers ... 3684",
+   "n_page": 24,
+   "check": "page",
+   "n_check": "table_cells"
   },
   {
-   "quote": "The first column of Table 3 shows the main treatment effect estimates when we control for potential spillovers to the control group",
-   "page": 14,
-   "arm_id": "T2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Teammate Treated",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Having a close coworker who received Copilot",
-   "sample": "Workers with a treated close coworker",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "The first column of Table 3 shows the main treatment effect estimates when we control for potential spillovers to the control group",
-   "page": 14,
+   "quote": "proportion of weeks in post-period months 4-6 that each worker used",
+   "page": 5,
    "arm_id": "C2",
    "task_ids": [
     "T1"
    ],
-   "label": "Teammate Control",
+   "label": "None",
    "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "No close coworker received Copilot",
-   "sample": "Workers without a treated close coworker",
+   "control_type": "none",
+   "treatment": "None (descriptive)",
+   "sample": "Treated workers",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "reduced form regressions of outcomes on application-specific Copilot use (see Appendix Table D.3) do not find much correlation",
+   "quote": "having a close coworker who received Copilot through the experiment",
+   "page": 12,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treated Teammate",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "having a close coworker who received Copilot through the experiment",
+   "sample": "Workers with a treated close coworker",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
    "page": 10,
    "arm_id": "T3",
    "task_ids": [
     "T1"
    ],
-   "label": "Outlook Copilot User",
+   "label": "Outlook Copilot Use",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Use of Outlook Copilot",
-   "sample": "Workers who used Outlook Copilot",
+   "treatment": "use of Copilot... Outlook Copilot",
+   "sample": "Treated workers using Outlook Copilot",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "reduced form regressions of outcomes on application-specific Copilot use (see Appendix Table D.3) do not find much correlation",
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
    "page": 10,
    "arm_id": "T4",
    "task_ids": [
     "T1"
    ],
-   "label": "Teams Copilot User",
+   "label": "Teams Copilot Use",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Use of Teams Copilot",
-   "sample": "Workers who used Teams Copilot",
+   "treatment": "use of Copilot... Teams Copilot",
+   "sample": "Treated workers using Teams Copilot",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "reduced form regressions of outcomes on application-specific Copilot use (see Appendix Table D.3) do not find much correlation",
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
    "page": 10,
    "arm_id": "T5",
    "task_ids": [
     "T1"
    ],
-   "label": "Word Copilot User",
+   "label": "Word Copilot Use",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Use of Word Copilot",
-   "sample": "Workers who used Word Copilot",
+   "treatment": "use of Copilot... Word Copilot",
+   "sample": "Treated workers using Word Copilot",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "reduced form regressions of outcomes on application-specific Copilot use (see Appendix Table D.3) do not find much correlation",
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
    "page": 10,
    "arm_id": "T6",
    "task_ids": [
     "T1"
    ],
-   "label": "Other Copilot User",
+   "label": "Other Copilot Use",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Use of Other Copilot",
-   "sample": "Workers who used Other Copilot",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "reduced form regressions of outcomes on application-specific Copilot use (see Appendix Table D.3) do not find much correlation",
-   "page": 10,
-   "arm_id": "C3",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Non-user",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "Did not use Copilot",
-   "sample": "Workers who did not use Copilot",
+   "treatment": "use of Copilot... Other Copilot",
+   "sample": "Treated workers using Other Copilot",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -167,319 +152,301 @@
  ],
  "outcomes": [
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o1",
+   "quote": "The time spent aggregated across all Outlook sessions in a week",
+   "page": 20,
+   "outcome_id": "O1",
    "measure": "Outlook total session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The time spent aggregated across all Outlook sessions in a week, measured in hours.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o2",
+   "quote": "The number of Outlook sessions in a week.",
+   "page": 20,
+   "outcome_id": "O2",
    "measure": "Outlook sessions",
    "unit": "count",
-   "direction": "neutral",
-   "how_measured": "telemetry",
+   "direction": "down",
+   "how_measured": "The number of Outlook sessions in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o3",
+   "quote": "total time spent during an individual’s working day in non-Outlook blocks",
+   "page": 20,
+   "outcome_id": "O3",
    "measure": "Email-free work time",
    "unit": "hours",
    "direction": "up",
-   "how_measured": "telemetry",
+   "how_measured": "The total time spent during an individual’s working day in non-Outlook blocks at least 30 minutes long",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o4",
+   "quote": "subset of Outlook session time that occurred outside the individual’s working day",
+   "page": 20,
+   "outcome_id": "O4",
    "measure": "Outlook out-of-hours session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The subset of Outlook session time that occurred outside the individual’s working day",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o5",
+   "quote": "The number of distinct emails read within a week.",
+   "page": 21,
+   "outcome_id": "O5",
    "measure": "Emails read",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "The number of distinct emails read within a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o6",
+   "quote": "number of unique email threads/conversations among emails that are received",
+   "page": 20,
+   "outcome_id": "O6",
    "measure": "Unique email threads replied to",
    "unit": "count",
-   "direction": "neutral",
-   "how_measured": "telemetry",
+   "direction": "up",
+   "how_measured": "The number of unique email threads/conversations among emails that are received that week and replied to within 7 days.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o7",
+   "quote": "average length of time it takes to reply to an email",
+   "page": 21,
+   "outcome_id": "O7",
    "measure": "Time to reply from email delivery",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The average length of time it takes to reply to an email among emails received that week and replied to within 7 days",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o8",
+   "quote": "time spent in scheduled Teams meetings (excluding spontaneous calls) in",
+   "page": 21,
+   "outcome_id": "O8",
    "measure": "Teams meeting time",
    "unit": "hours",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "The time spent in scheduled Teams meetings (excluding spontaneous calls) in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o9",
+   "quote": "The number of Teams meetings attended in a week.",
+   "page": 21,
+   "outcome_id": "O9",
    "measure": "Total Teams meetings attended",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "The number of Teams meetings attended in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o10",
+   "quote": "share of scheduled Teams meetings joined either >= 5 minutes after",
+   "page": 21,
+   "outcome_id": "O10",
    "measure": "Share of mtgs. attended early/late (%)",
    "unit": "%",
-   "direction": "down",
-   "how_measured": "telemetry",
+   "direction": "neutral",
+   "how_measured": "The share of scheduled Teams meetings joined either >= 5 minutes after the Teams meeting was started or left >= 5 minutes before the meeting was ended.",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "meeting participation",
+   "finding_type_proposed": "meeting_punctuality",
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o11",
+   "quote": "The time spent in recurring meetings.",
+   "page": 21,
+   "outcome_id": "O11",
    "measure": "Recurring Teams meeting time",
    "unit": "hours",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "The time spent in recurring meetings.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o12",
+   "quote": "time spent in Word sessions, identified as blocks of actions",
+   "page": 22,
+   "outcome_id": "O12",
    "measure": "Word total session time",
    "unit": "hours",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "The time spent in Word sessions, identified as blocks of actions with <15 minute gaps.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o13",
+   "quote": "average time between the creation (first edit) and completion of",
+   "page": 22,
+   "outcome_id": "O13",
    "measure": "Avg. document time to complete",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The average time between the creation (first edit) and completion of a document",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o14",
+   "quote": "The same as “avg. document time to complete” but only for",
+   "page": 22,
+   "outcome_id": "O14",
    "measure": "Avg. collaborative document TTC",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The same as “avg. document time to complete” but only for documents with multiple collaborators.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o15",
+   "quote": "The same as the “avg. document time to complete” but only",
+   "page": 22,
+   "outcome_id": "O15",
    "measure": "Avg. non-collaborative document TTC",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The same as the “avg. document time to complete” but only for documents with no collaborators (one editor).",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o16",
+   "quote": "number of documents completed in a week where the target",
+   "page": 22,
+   "outcome_id": "O16",
    "measure": "Completed documents",
    "unit": "count",
    "direction": "up",
-   "how_measured": "telemetry",
+   "how_measured": "The number of documents completed in a week where the target worker is the primary editor.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o17",
+   "quote": "The same as “completed documents” but only for documents with",
+   "page": 22,
+   "outcome_id": "O17",
    "measure": "Completed collaborative documents",
    "unit": "count",
    "direction": "up",
-   "how_measured": "telemetry",
+   "how_measured": "The same as “completed documents” but only for documents with multiple collaborators.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "Table D.2. 2.2 Results We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "page": 8,
-   "outcome_id": "o18",
+   "quote": "sum of Outlook, Teams, and Word out-of-hours session time",
+   "page": 22,
+   "outcome_id": "O18",
    "measure": "Total out-of-hours session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The sum of Outlook, Teams, and Word out-of-hours session time",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "Table 2 contains the main results. We focus on two broad sets of outcomes: 1) time use in digital applications, and 2) quantity-related metrics",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o19",
+   "quote": "total number of emails in the threads/conversations among emails that",
+   "page": 21,
+   "outcome_id": "O19",
    "measure": "Total emails in email threads replied to",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "The total number of emails in the threads/conversations among emails that are received that week and replied to within 7 days.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -489,13 +456,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o20",
+   "quote": "average time spent interacting with (reading) an email, measured in",
+   "page": 21,
+   "outcome_id": "O20",
    "measure": "Average email read duration (s)",
    "unit": "seconds",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The average time spent interacting with (reading) an email, measured in seconds.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -505,13 +472,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o21",
+   "quote": "number of Teams meetings that were marked recurring attended in",
+   "page": 21,
+   "outcome_id": "O21",
    "measure": "Total recurring meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "The number of Teams meetings that were marked recurring attended in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -521,13 +488,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o22",
+   "quote": "Teams meetings of length less than 1 hour with over",
+   "page": 21,
+   "outcome_id": "O22",
    "measure": "Big, short meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "Teams meetings of length less than 1 hour with over 8 people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -537,13 +504,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o23",
+   "quote": "Teams meetings of length 1 hour or more with over",
+   "page": 21,
+   "outcome_id": "O23",
    "measure": "Big, long meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "Teams meetings of length 1 hour or more with over 8 people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -553,13 +520,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o24",
+   "quote": "Teams meetings of length less than 1 hour with 8",
+   "page": 21,
+   "outcome_id": "O24",
    "measure": "Small, short meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "Teams meetings of length less than 1 hour with 8 or fewer people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -569,13 +536,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o25",
+   "quote": "Teams meetings of length 1 hour or more with 8",
+   "page": 21,
+   "outcome_id": "O25",
    "measure": "Small, long meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry",
+   "how_measured": "Teams meetings of length 1 hour or more with 8 or fewer people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -585,13 +552,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o26",
+   "quote": "subset of Teams meeting time that occurred outside the individual’s",
+   "page": 21,
+   "outcome_id": "O26",
    "measure": "Teams out-of-hours meeting time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The subset of Teams meeting time that occurred outside the individual’s working day",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -601,13 +568,13 @@
    "check": "page"
   },
   {
-   "quote": "along with the additional outcomes considered in Appendix Table D.2.",
-   "page": 8,
-   "outcome_id": "o27",
+   "quote": "subset of Word session time that occurred outside the individual’s",
+   "page": 22,
+   "outcome_id": "O27",
    "measure": "Word out-of-hours session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry",
+   "how_measured": "The subset of Word session time that occurred outside the individual’s working day",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -617,44 +584,1336 @@
    "check": "page"
   },
   {
-   "quote": "To better understand the importance of the firm in driving adoption, we test how well we can predict 4We suspect that our sample excludes",
-   "page": 4,
-   "outcome_id": "o28",
+   "quote": "the share of weeks in post-period months 4-6 that an",
+   "page": 6,
+   "outcome_id": "O28",
    "measure": "Individual average Copilot use",
-   "unit": "share",
+   "unit": "share of weeks",
    "direction": "up",
-   "how_measured": "telemetry",
+   "how_measured": "the share of weeks in post-period months 4-6 that an individual treated worker used Copilot.",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "To better understand the importance of the firm in driving adoption, we test how well we can predict workers’ use of Copilot by using proxies",
-   "check": "snapped"
+   "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "To better understand the importance of the firm in driving adoption, we test how well we can predict 4We suspect that our sample excludes",
-   "page": 4,
-   "estimand_id": "e_ad_1",
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E1_T2_O1_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o28",
+   "outcome_id": "O1",
    "subgroup": "full sample",
-   "horizon": "months 4-6",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E2_T2_O1_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E3_T2_O2_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O2, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E4_T2_O2_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O2, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E5_T2_O3_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O3, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E6_T2_O3_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O3, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E7_T2_O4_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O4, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E8_T2_O4_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O4, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E9_T2_O5_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O5, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E10_T2_O5_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O5, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E11_T2_O6_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O6, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E12_T2_O6_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O6, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E13_T2_O7_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O7, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E14_T2_O7_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O7, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E15_T2_O8_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O8, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E16_T2_O8_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O8, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E17_T2_O9_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O9, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E18_T2_O9_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O9, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E19_T2_O10_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O10, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E20_T2_O10_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O10, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E21_T2_O11_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O11, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E22_T2_O11_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O11, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E23_T2_O12_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O12, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E24_T2_O12_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O12, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E25_T2_O13_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O13, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E26_T2_O13_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O13, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E27_T2_O14_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O14, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E28_T2_O14_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O14, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E29_T2_O15_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O15, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E30_T2_O15_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O15, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E31_T2_O16_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O16, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E32_T2_O16_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O16, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E33_T2_O17_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O17, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E34_T2_O17_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O17, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E35_T2_O18_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O18, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E36_T2_O18_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O18, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O1_Direct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Close coworker not treated",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Close coworker not treated, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O1_Teammate",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T_teammate vs C1 on O1, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O1_Interaction",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Close coworker treated vs not treated",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Close coworker treated vs not treated, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O2_Direct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Close coworker not treated",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 vs C1 on O2, for Close coworker not treated, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O2_Teammate",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T_teammate vs C1 on O2, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O2_Interaction",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Close coworker treated vs not treated",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 vs C1 on O2, for Close coworker treated vs not treated, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
+   "page": 29,
+   "estimand_id": "E_D2_O19_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In T1, T1 vs C1 on O19, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
+   "page": 29,
+   "estimand_id": "E_D2_O19_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In T1, T1 vs C1 on O19, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
+   "page": 29,
+   "estimand_id": "E_D2_O20_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In T1, T1 vs C1 on O20, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
+   "page": 29,
+   "estimand_id": "E_D2_O20_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.2"
+   ],
+   "statement": "In T1, T1 vs C1 on O20, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "data from every post-period week instead of only months 4-6",
+   "page": 28,
+   "estimand_id": "E_D1_O1_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "All post-period weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, at All post-period weeks",
+   "check": "page"
+  },
+  {
+   "quote": "data from every post-period week instead of only months 4-6",
+   "page": 28,
+   "estimand_id": "E_D1_O1_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "All post-period weeks",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Adopters (LATE), at All post-period weeks",
+   "check": "page"
+  },
+  {
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Outlook",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.3"
+   ],
+   "statement": "In T1, T_outlook vs C1 on O1, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Teams",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.3"
+   ],
+   "statement": "In T1, T_teams vs C1 on O1, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Word",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.3"
+   ],
+   "statement": "In T1, T_word vs C1 on O1, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Other",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.3"
+   ],
+   "statement": "In T1, T_other vs C1 on O1, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "estimand_id": "E_D4_O1_EN_Most",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Most",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.4"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Elastic Net 20% Most, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "estimand_id": "E_D4_O1_EN_Least",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Least",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.4"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Elastic Net 20% Least, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "estimand_id": "E_D4_O1_EN_Diff",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Most vs Least",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.4"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Elastic Net 20% Most vs Least, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "comparing estimated effects for a baseline group of workers who",
+   "page": 32,
+   "estimand_id": "E_D5_O1_Below_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below median coworkers with Copilot",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.5"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Below median coworkers with Copilot, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "comparing estimated effects for a baseline group of workers who",
+   "page": 32,
+   "estimand_id": "E_D5_O1_Delta_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Below vs Above median coworkers with Copilot",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.5"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Below vs Above median coworkers with Copilot, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "comparing estimated effects for a baseline group of workers who",
+   "page": 32,
+   "estimand_id": "E_D5_O1_Below_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Adopters - Below median coworkers",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.5"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Adopters - Below median coworkers, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "event-study versions of the regressions defined in Equations (1) and",
+   "page": 11,
+   "estimand_id": "E_Fig2_O1_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Event months 0-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, at Event months 0-6",
+   "check": "page"
+  },
+  {
+   "quote": "event-study versions of the regressions defined in Equations (1) and",
+   "page": 11,
+   "estimand_id": "E_Fig2_O1_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Event months 0-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Adopters (LATE), at Event months 0-6",
+   "check": "page"
+  },
+  {
+   "quote": "dependent variable is the share of weeks in post-period months",
+   "page": 6,
+   "estimand_id": "E_Tab1_O28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O28",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "other",
+   "contrast_type_proposed": "prediction",
    "exhibits": [
     "Table 1",
     "Table C.2"
    ],
-   "statement": "T vs null on o28",
-   "model_quote": "To better understand the importance of the firm in driving adoption, we test how well we can predict workers’ use of Copilot by using proxies",
-   "check": "snapped",
-   "contrast_type_model": "none"
+   "statement": "In T1, T1 vs C_none on O28, at Months 4-6",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "individuals that used Copilot in months 4 through 6",
+   "page": 8,
+   "label": "Adopters (LATE)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "individuals that used Copilot in months 4 through 6",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the median worker had no experimental coworkers with Copilot.",
+   "page": 25,
+   "label": "Close coworker not treated",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "workers without a close coworker who received Copilot",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "having a close coworker who received Copilot through the experiment",
+   "page": 12,
+   "label": "Close coworker treated",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "having a close coworker who received Copilot through the experiment",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "being in the treatment group while also having a treated coworker",
+   "page": 13,
+   "label": "Close coworker treated vs not treated",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "having a close coworker who received Copilot through the experiment",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Elastic Net 20% Most",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top quintile of workers by CATE via Elastic Net",
+   "ordered_by": "CATE (Elastic Net)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Elastic Net 20% Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "bottom quintile of workers by CATE via Elastic Net",
+   "ordered_by": "CATE (Elastic Net)",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Elastic Net 20% Most vs Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top vs bottom quintile of workers by CATE via Elastic Net",
+   "ordered_by": "CATE (Elastic Net)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Nnet 20% Most",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top quintile of workers by CATE via Neural Network",
+   "ordered_by": "CATE (Neural Network)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Nnet 20% Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "bottom quintile of workers by CATE via Neural Network",
+   "ordered_by": "CATE (Neural Network)",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Nnet 20% Most vs Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top vs bottom quintile of workers by CATE via Neural Network",
+   "ordered_by": "CATE (Neural Network)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Below median coworkers with Copilot",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "below-median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Above median coworkers with Copilot",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "above-median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Below vs Above median coworkers with Copilot",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "interaction of below vs above median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Adopters - Below median coworkers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "LATE for below-median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Adopters - Below vs Above median",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "LATE interaction for below vs above median number of close coworkers",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "proportion of weeks in post-period months 4-6 that each worker",
+   "page": 5,
+   "label": "Months 4-6",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "post-period months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "data from every post-period week instead of only months 4-6",
+   "page": 28,
+   "label": "All post-period weeks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "all post-period weeks",
+   "check": "page"
+  },
+  {
+   "quote": "event month-specific treatment effects,β τ using Yit =α i +δ mt +γ f,τf t + P k̸=−1 βτ Zi",
+   "page": 11,
+   "label": "Event months 0-6",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "event month-specific treatment effects at a monthly frequency",
+   "model_quote": "event month-specific treatment effects, beta_tau using Yit = alpha_i +",
+   "check": "snapped"
   }
  ]
 }

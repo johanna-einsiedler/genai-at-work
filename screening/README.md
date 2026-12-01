@@ -28,7 +28,7 @@ text fall on the same side of 200 in 96% of 400 records.
 The citation search (update 1, 24 Nov 2026) is in these counts since 30 Nov 2026: of its 32 records that match the search
 terms, 27 were new to the pool; 20 were excluded at the abstract and 7 kept; 2 of the 7 had an open PDF, and both pass
 the sample-size gate (564 developers; 673 apprentices) and the judge (0.998 on every criterion), so they are included
-reports that still await extraction (`2fc52b42c59c`, `d1205a48b31d`); the other 5 are on `pdf_missing.csv`.
+reports, extracted on 30 Nov 2026 under the current prompt (`2fc52b42c59c`, `d1205a48b31d`); the other 5 are on `pdf_missing.csv`.
 
 These counts come from the files below. `python3 -m scripts.search.paper_tables --tex overleaf/02_methodology.tex`
 rebuilds Figure 1 and the screening tables from them.

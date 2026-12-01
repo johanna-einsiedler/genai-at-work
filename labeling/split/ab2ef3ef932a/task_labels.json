@@ -10,8 +10,8 @@
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [],
-     "confidence": 0.85,
-     "reason": "This entry is an observational questionnaire in which accountants answered weekly survey questions about their GenAI usage, expectations, and self-reported time and client metrics rather than performing an observed work task with a work product."
+     "confidence": 0.8,
+     "reason": "Participants completed initial and weekly questionnaires self-reporting their AI exposure, clients, hours, and time allocation rather than performing an observed or experimental work task with a work product."
     },
     "r2": {
      "entry_type": "survey_or_test",
@@ -19,8 +19,8 @@
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [],
-     "confidence": 0.9,
-     "reason": "Participants only completed repeated observational questionnaires self-reporting their GenAI usage, perceptions, time allocation, and client volume rather than performing a task with an observed work product."
+     "confidence": 0.85,
+     "reason": "Participants only completed an initial questionnaire and three weekly surveys self-reporting their AI exposure, client counts, hours, and time allocation, with no observed work product in this entry."
     }
    },
    "entry_type": "survey_or_test",
@@ -28,9 +28,9 @@
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.88,
+   "confidence": 0.82,
    "also": [],
-   "task_label_d": "other"
+   "task_label_d": null
   },
   "T2": {
    "runs": {
@@ -44,7 +44,7 @@
      ],
      "task_label_also": [],
      "confidence": 0.85,
-     "reason": "This entry tracks internal accountants' overall weekly client capacity and time allocation across their ongoing end-to-end client accounting workflow—combining transaction categorization, reconciliation, and financial reporting—making it general work rather than a single isolated task."
+     "reason": "Internal accountants performed their regular end-to-end accounting workflows over 15 months without separable task outcomes, spanning transaction categorization and closing-book financial analysis."
     },
     "r2": {
      "entry_type": "general_work",
@@ -55,8 +55,8 @@
       "data_analysis"
      ],
      "task_label_also": [],
-     "confidence": 0.8,
-     "reason": "This entry tracks internal accountants' overall client capacity and time allocation across their ongoing end-to-end client accounting workflow, spanning transaction categorization, reconciliation, and financial reporting."
+     "confidence": 0.85,
+     "reason": "This entry tracks accountants performing their regular end-to-end accounting job over 15 months across several inseparable workflows, specifically highlighting transaction categorization (evaluating_classifying) and closing-book and financial analysis (data_analysis)."
     }
    },
    "entry_type": "general_work",
@@ -67,39 +67,48 @@
     "data_analysis"
    ],
    "proposed": "",
-   "confidence": 0.82,
+   "confidence": 0.85,
    "also": [],
-   "task_label_d": "classification_detection"
+   "task_label_d": null
   },
   "T3": {
    "runs": {
     "r1": {
-     "entry_type": "single_task",
-     "task_label": "evaluating_classifying",
+     "entry_type": "general_work",
+     "task_label": "",
      "task_label_proposed": "",
-     "task_label_components": [],
+     "task_label_components": [
+      "evaluating_classifying",
+      "data_analysis"
+     ],
      "task_label_also": [],
-     "confidence": 0.7,
-     "reason": "The firm-month analysis directly measures the quality and timeliness of accountants' core bookkeeping work of categorizing and recording transactions into general ledger accounts to close the monthly books with the AI platform."
+     "confidence": 0.75,
+     "reason": "This entry observes SME clients' ongoing accounting and financial reporting work before and after AI adoption through firm-level general ledger quality and timeliness metrics, spanning inseparable activities such as categorizing transactions into accounts and compiling financial records."
     },
     "r2": {
-     "entry_type": "single_task",
-     "task_label": "evaluating_classifying",
+     "entry_type": "general_work",
+     "task_label": "",
      "task_label_proposed": "",
-     "task_label_components": [],
+     "task_label_components": [
+      "evaluating_classifying",
+      "data_analysis"
+     ],
      "task_label_also": [],
-     "confidence": 0.7,
-     "reason": "Although observed at the client firm-month level over two years, the measured outcomes—chart-of-accounts granularity and lag to record transactions—directly capture one core AI-assisted accounting activity: classifying and posting transactions to general ledger accounts."
+     "confidence": 0.75,
+     "reason": "The entry evaluates ongoing, multi-activity accounting and financial reporting work for SME clients before and after AI adoption through general ledger outcomes, primarily involving categorizing transactions into charts of accounts and compiling financial reports."
     }
    },
-   "entry_type": "single_task",
-   "adopted": "evaluating_classifying",
+   "entry_type": "general_work",
+   "adopted": null,
    "settled_by": "two runs",
-   "components": [],
+   "components": [
+    "evaluating_classifying",
+    "data_analysis"
+   ],
    "proposed": "",
-   "confidence": 0.7,
+   "confidence": 0.75,
    "also": [],
-   "task_label_d": "other"
+   "task_label_d": null
   },
   "T4": {
    "runs": {
@@ -110,7 +119,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 0.9,
-     "reason": "Accountants perform one recurring work activity—categorizing financial transactions by reviewing and revising AI-suggested categories—which is a classification task."
+     "reason": "Accountants perform a single recurring work activity—categorizing financial transactions by reviewing and accepting or revising AI-suggested categories—which is a classification task."
     },
     "r2": {
      "entry_type": "single_task",
@@ -118,8 +127,8 @@
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [],
-     "confidence": 0.85,
-     "reason": "Accountants perform a single recurring work activity of reviewing and assigning accounting categories to individual transactions, which is evaluating_classifying."
+     "confidence": 0.9,
+     "reason": "Accountants perform one core activity in their regular work—assigning financial transactions to accounting categories by reviewing and finalizing AI-suggested classifications—which fits evaluating_classifying."
     }
    },
    "entry_type": "single_task",
@@ -127,9 +136,9 @@
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.88,
+   "confidence": 0.9,
    "also": [],
-   "task_label_d": "classification_detection"
+   "task_label_d": "evaluating_classifying"
   },
   "T5": {
    "runs": {
@@ -139,8 +148,8 @@
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [],
-     "confidence": 0.95,
-     "reason": "This entry tracks how much accountants utilized and accepted GenAI across different accounting modules by experience and over time, measuring AI adoption and use rather than task performance or work output."
+     "confidence": 1,
+     "reason": "The entry measures how much SME client accountants utilized the platform's AI modules over time rather than evaluating work performed on a task."
     },
     "r2": {
      "entry_type": "ai_use_or_adoption",
@@ -148,8 +157,8 @@
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [],
-     "confidence": 0.9,
-     "reason": "This entry measures how extensively accountants use and accept the AI across different accounting modules and how utilization varies with experience and over time, rather than evaluating work produced with the tool."
+     "confidence": 1,
+     "reason": "The entry measures how accountants' utilization of two AI accounting modules evolved over time rather than evaluating work done with the tool."
     }
    },
    "entry_type": "ai_use_or_adoption",
@@ -157,9 +166,9 @@
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.93,
+   "confidence": 1.0,
    "also": [],
-   "task_label_d": "classification_detection"
+   "task_label_d": null
   },
   "T6": {
    "runs": {
@@ -170,7 +179,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "Professional accountants performed a single core activity of assigning 43 financial transactions to categories in a standard chart of accounts."
+     "reason": "Professional accountants performed a single core activity of classifying 43 financial transactions into predefined chart-of-accounts categories, which directly matches evaluating_classifying."
     },
     "r2": {
      "entry_type": "single_task",
@@ -179,7 +188,7 @@
      "task_label_components": [],
      "task_label_also": [],
      "confidence": 1,
-     "reason": "Participants performed a single core activity of assigning accounting transactions to predefined categories in a standard chart of accounts, which directly matches evaluating_classifying."
+     "reason": "Participants performed a single core task of assigning each given financial transaction to a category from a standardized chart of accounts."
     }
    },
    "entry_type": "single_task",
@@ -189,7 +198,7 @@
    "proposed": "",
    "confidence": 1.0,
    "also": [],
-   "task_label_d": "classification_detection"
+   "task_label_d": "evaluating_classifying"
   }
  }
 }

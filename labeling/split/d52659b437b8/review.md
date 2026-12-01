@@ -1,6 +1,6 @@
 # Split extraction, a trial — Scaling Laws for Economic Productivity: Experimental Evidence in LLM-Assisted Translation (d52659b437b8)
 
-Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 71,829 input and 72,221 output tokens, about $1.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 66,061 input and 57,342 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,39 +8,37 @@ Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Five translation tasks | Five short translation tasks covering a range of materials including business, academic, and literary texts. Participants also completed a baseline task without AI to assess baseline skill. | 300 professional translators | p. 5 ✓ “The participants then completed five more tasks during the experiment. The tasks were all short, taking almost exactly ten minutes to complete each on average.” |
+| T1 | Translation of five short texts | Professional translators translated five short texts (business, academic, literary) from English to a target language (Spanish, Hindi, or Arabic), either with or without AI assistance. | 300 professional translators | p. 5 ✓ “The participants then completed five more tasks during the experiment. The tasks were all short, taking almost exactly ten minutes to complete each on average.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control (No AI) | Completed tasks without any AI assistance. | Professional translators |  |  | p. 2 ✓ “or to a control group where they completed tasks without any AI assistance.” |
-| T1 | T1 |  |  | Treatment (Any AI) | Access to one of thirteen LLMs of differing model training compute. | Professional translators |  |  | p. 2 ✓ “assigned to either treatment groups where they could utilize one of thirteen LLMs of differing model training compute to help them complete their task” |
-| C2 | T1 | yes | other_ai | Lower Compute AI | An LLM with a given baseline amount of model training compute. | Professional translators |  |  | p. 2 ✓ “how translator’s time taken, quality of tasks completed, and earnings per minute (inclusive of bonuses) varied by model training compute.” |
-| T2 | T1 |  |  | Higher Compute AI | An LLM with an order of magnitude (10x) greater model training compute. | Professional translators |  |  | p. 7 ✓ “When participants were given access to a model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time” |
+| C | T1 | yes | no_ai_concurrent | Control | completed tasks without any AI assistance | professional translators |  |  | p. 2 ✓ “control group where they completed tasks without any AI assistance” |
+| T1 | T1 |  |  | Any AI | utilize one of thirteen LLMs of differing model training compute to help them complete their task | professional translators |  |  | p. 2 ✓ “treatment groups where they could utilize one of thirteen LLMs of differing model training compute to help them complete their task” |
+| C2 | T1 | yes | other_ai | AI Reference (Base Compute) | assigned either one of thirteen AI models to aid them | professional translators |  |  | p. 6 ✓ “assigned either one of thirteen AI models to aid them” |
+| T2 | T1 |  |  | AI (10x Compute) | access to a model with an increase in the amount of training compute of 10x | professional translators |  |  | p. 7 ✓ “access to a model with an increase in the amount of training compute of 10x” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_time | Time taken | seconds | down | performance | duration | productivity_time | worker | Timed completion of the translation task. | p. 6 ✓ “the average time taken by participants to conduct a task without access to any AI model was almost exactly ten minutes (600.7 seconds).” |
-| O_time_log | Time taken (log) | log seconds | down | performance | duration | productivity_time | worker | Natural logarithm of time taken to complete the task. | p. 20 ✓ “The second set of regression results illustrate the impact of model training compute on the time taken by participants to complete tasks.” |
-| O_quality | Quality grade | points (1-7 scale) | up | performance | rating | productivity_quality | output | Evaluated by three experienced professionals in the field. | p. 6 ✓ “These grades consisted of the average of three professional translators who went through more stringent vetting” |
-| O_epm | Earnings per minute | $/minute | up | performance | throughput | productivity_time | worker | Calculated based on flat rate and quality bonus over time taken. | p. 9 ✓ “The average participant earned $1.18 per minute of completing tasks.” |
+| O1_TIME | Time taken | seconds | down | performance | duration | productivity_time | worker | average time taken by participants to conduct a task | p. 6 ✓ “average time taken by participants to conduct a task without access to any AI model” |
+| O2_QUALITY | Quality | points | up | performance | rating | productivity_quality | output | evaluated by three experienced professionals in the field | p. 2 ✓ “high-quality tasks as evaluated by three experienced professionals in the field” |
+| O3_EARNINGS | Earnings per minute | $ | up | labour_market |  | wages_earnings | worker | total earnings per minute (inclusive of bonus payments for high-quality task completion) | p. 22 ✓ “total earnings per minute (inclusive of bonus payments for high-quality task completion)” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O_time | full sample |  | ai_vs_no_ai |  | Figure 1, Table 2 | In Five translation tasks, Treatment (Any AI) versus Control (No AI) on Time taken, for full sample | p. 6 ✓ “With access to any AI model this was reduced to 413.8 seconds (p=0.000), a statistically significant reduction in time of 31.1%.” |
-| E2 | T1 | T1 vs C | O_quality | full sample |  | ai_vs_no_ai |  | Figure 1, Table 2 | In Five translation tasks, Treatment (Any AI) versus Control (No AI) on Quality grade, for full sample | p. 7 ✓ “When participants were able to use an AI model this increased to 4.71, an increase of 0.2 points on a seven-point scale.” |
-| E3 | T1 | T2 vs C2 | O_time | full sample |  | ai_vs_ai |  | Figure 2, Table 3 | In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for full sample | p. 7 ✓ “When participants were given access to a model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time” |
-| E4 | T1 | T2 vs C2 | O_time_log | full sample |  | ai_vs_ai |  | Table 3 | In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken (log), for full sample | p. 20 ✓ “The second set of regression results illustrate the impact of model training compute on the time taken by participants to complete tasks.” |
-| E5 | T1 | T2 vs C2 | O_quality | full sample |  | ai_vs_ai |  | Figure 3, Table 4 | In Five translation tasks, Higher Compute AI versus Lower Compute AI on Quality grade, for full sample | p. 8 ✓ “participants scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an order of magnitude greater” |
-| E6 | T1 | T2 vs C2 | O_epm | full sample |  | ai_vs_ai |  | Figure 4, Table 5 | In Five translation tasks, Higher Compute AI versus Lower Compute AI on Earnings per minute, for full sample | p. 9 ✓ “This increased by $0.19 a minute for every 10x increase in compute the model they received was given in training (p= 0.001).” |
-| E7 | T1 | T2 vs C2 | O_time | high-skill |  | ai_vs_ai |  | Table 1 | In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for high-skill | p. 11 ✓ “high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute” |
-| E8 | T1 | T2 vs C2 | O_time | low-skill |  | ai_vs_ai |  | Table 1 | In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for low-skill | p. 11 ✓ “whilst high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute those with low-skill have a 21.1% reduction (p=0.017).” |
-| E9 | T1 | T2 vs C2 | O_time | high-skill vs low-skill |  | interaction |  | Table 1 | In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for high-skill vs low-skill | p. 11 ✓ “there is a significant difference in the gains of using AI models with greater training compute by skill level.” |
+| E1 | T1 | T1 vs C | O1_TIME | full sample |  | ai_vs_no_ai |  | Figure 1, Table 2 | In T1, Any AI versus Control on Time taken. | p. 6 ✓ “With access to any AI model this was reduced to 413.8 seconds (p=0.000), a statistically significant reduction in time of 31.1%.” |
+| E2 | T1 | T1 vs C | O2_QUALITY | full sample |  | ai_vs_no_ai |  | Figure 1, Table 2 | In T1, Any AI versus Control on Quality. | p. 7 ✓ “average grade without access to an AI model was 4.51. When participants were able to use an AI model this increased to 4.71” |
+| E3 | T1 | T2 vs C2 | O1_TIME | full sample |  | dose |  | Figure 2, Table 3 | In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken. | p. 7 ✓ “model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time in completing tasks” |
+| E4 | T1 | T2 vs C2 | O2_QUALITY | full sample |  | dose |  | Figure 3, Table 4 | In T1, AI (10x Compute) versus AI Reference (Base Compute) on Quality. | p. 8 ✓ “scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an order of magnitude greater” |
+| E5 | T1 | T2 vs C2 | O3_EARNINGS | full sample |  | dose |  | Figure 4, Table 5 | In T1, AI (10x Compute) versus AI Reference (Base Compute) on Earnings per minute. | p. 9 ✓ “increased by $0.19 a minute for every 10x increase in compute the model they received was given in training” |
+| E6 | T1 | T2 vs C2 | O1_TIME | high-skill |  | dose |  |  | In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for high-skill. | p. 11 ✓ “high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute” |
+| E7 | T1 | T2 vs C2 | O1_TIME | low-skill |  | dose |  |  | In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for low-skill. | p. 11 ✓ “those with low-skill have a 21.1% reduction (p=0.017). These translate into 9% and 39.0% reductions in time taken” |
+| E8 | T1 | T2 vs C2 | O1_TIME | low-skill vs high-skill |  | interaction |  | Table 1 | In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for low-skill vs high-skill. | p. 11 ✓ “significant difference in the gains of using AI models with greater training compute by skill level.” |
 
 ## b. The exhibits as printed
 
@@ -317,91 +315,93 @@ Numbers found on the page: 12/12.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Five translation tasks, Treatment (Any AI) versus Control (No AI) on Time taken, for full sample
+### E1 — In T1, Any AI versus Control on Time taken.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1_1 | main | Table 2, col (1) Time, row AI | No controls |  | 600.7017 |  |  |  |  | 1500 | -186.8728 | -186.8728 | mean_difference | seconds | 50.9583 |  | 0.0 |  |  |  | p. 20 ✓ “AI \| -186.8728 \| 0.2038 \| -188.6417 \| 0.2438” | p. 6 ✓ “With access to any AI model this was reduced to 413.8 seconds (p=0.000), a statistically signiﬁcant reduction in time of 31.1%.” |
-| est_1_2 | supporting | Table 2, col (2) Time, row AI | With task and language controls |  |  |  |  |  |  | 1500 | -188.6417 | -188.6417 | mean_difference | seconds | 50.581 |  |  |  |  |  | p. 20 ✓ “AI \| -186.8728 \| 0.2038 \| -188.6417 \| 0.2438” |  |
-| est_1_3 | supporting | text | Percentage change |  |  |  |  |  |  |  | 31.1% | -31.1 | percent_change | percent |  |  |  |  |  |  | p. 6 ✓ “a statistically signiﬁcant reduction in time of 31.1%.” |  |
+| est_E1_1 | main | Table 2, col (1) Time, row AI | Bivariate regression without controls |  | 600.7017 |  |  |  |  | 1500 | -186.8728 | -186.8728 | regression_coefficient | seconds | 50.9583 |  | 0.0 | 0.000 |  |  | p. 20 ✓ “AI \| -186.8728” | p. 6 ✓ “With access to any AI model this was reduced to 413.8 se conds (p=0.000), a statistically signiﬁcant reduction in time of 31.1%.” |
+| est_E1_2 | supporting | Table 2, col (2) Time, row AI | Regression with controls for language and task |  | 600.7017 |  |  |  |  | 1500 | -188.6417 | -188.6417 | regression_coefficient | seconds | 50.581 |  |  |  |  |  | p. 20 ✓ “AI \| -188.6417” |  |
+| est_E1_3 | supporting | text | Percentage change reported in text |  | 600.7 |  |  |  |  |  | 31.1 | 31.1 | percent_change | percent |  |  |  |  |  |  | p. 6 ✓ “a statistically signiﬁcant reduction in time of 31.1%.” |  |
+| est_E1_4 | supporting | Figure 1, panel (a) Time Taken | Raw means |  | 600.7 |  |  | 413.83 |  |  |  |  | mean_difference | seconds |  |  |  |  |  |  | p. 7 ✓ “Without AI Time Taken: 600.7 With AI Time Taken: 413.83” |  |
 
-*Why est_1_1 is the main estimate:* Main estimate of time reduction without controls, quoted in text.
+*Why est_E1_1 is the main estimate:* Main table without controls, quoted in text
 
-### E2 — In Five translation tasks, Treatment (Any AI) versus Control (No AI) on Quality grade, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2_1 | main | Table 2, col (1) Grade, row AI | No controls |  | 4.5094 |  |  |  |  | 1499 | 0.2038 | 0.2038 | mean_difference | points | 0.1408 |  | 0.148 |  |  |  | p. 20 ✓ “AI \| -186.8728 \| 0.2038 \| -188.6417 \| 0.2438” | p. 7 ✓ “When participants were able to use an AI model this increased to 4.71, an increase of 0.2 points on a seven-point scale.” |
-| est_2_2 | supporting | Table 2, col (2) Grade, row AI | With task and language controls |  |  |  |  |  |  | 1499 | 0.2438 | 0.2438 | mean_difference | points | 0.1023 |  |  |  |  |  | p. 20 ✓ “AI \| -186.8728 \| 0.2038 \| -188.6417 \| 0.2438” |  |
-| est_2_3 | supporting | text | Standardized effect size |  |  |  |  |  |  |  | 0.14 | 0.14 | standardized_difference | SDs |  |  |  |  |  |  | p. 7 ✓ “This equates to an increase of 0.14 standard deviations in the average grade.” |  |
-
-*Why est_2_1 is the main estimate:* Main specification for grade improvement, quoted in text.
-
-### E3 — In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for full sample
+### E2 — In T1, Any AI versus Control on Quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_1 | main | Table 3, col (1) Time, row Training Compute (log) | No controls |  |  |  |  |  |  | 1392 | -51.35 | -51.35 | regression_coefficient | seconds | 15.82 |  | 0.001 |  |  |  | p. 21 ✓ “Training Compute (log) \| -51.35 \| -50.85 \| -0.0956 \| -0.0933” | p. 7 ✓ “When participants were given access to a model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time in completing tasks (p=0.001).” |
-| est_3_2 | supporting | Table 3, col (2) Time, row Training Compute (log) | With task and language controls |  |  |  |  |  |  | 1392 | -50.85 | -50.85 | regression_coefficient | seconds | 15.68 |  |  |  |  |  | p. 21 ✓ “Training Compute (log) \| -51.35 \| -50.85 \| -0.0956 \| -0.0933” |  |
-| est_3_3 | supporting | text | Percentage change |  |  |  |  |  |  |  | 12.3% | -12.3 | percent_change | percent |  |  |  |  |  |  | p. 7 ✓ “associated with a 12.3% reduction in time in completing tasks” |  |
+| est_E2_1 | main | Table 2, col (1) Grade, row AI | Bivariate regression without controls |  | 4.5094 |  |  |  |  | 1499 | 0.2038 | 0.2038 | regression_coefficient | points | 0.1408 |  | 0.148 | 0.148 |  |  | p. 20 ✓ “AI \| 0.2038” | p. 7 ✓ “When participants were able to use an AI model this increas ed to 4.71, an increase of 0.2 points on a seven-point scale.” |
+| est_E2_2 | supporting | Table 2, col (2) Grade, row AI | Regression with controls for language and task |  | 4.5094 |  |  |  |  | 1499 | 0.2438 | 0.2438 | regression_coefficient | points | 0.1023 |  |  |  |  |  | p. 20 ✓ “AI \| 0.2438” |  |
+| est_E2_3 | supporting | text | Standardized difference |  |  |  |  |  |  |  | 0.14 | 0.14 | standardized_difference | SDs |  |  |  |  |  |  | p. 7 ✓ “This equate s to an increase of 0.14 standard deviations in the average grade.” |  |
+| est_E2_4 | supporting | Figure 1, panel (b) Mean Quality | Raw means |  | 4.51 |  |  | 4.71 |  |  |  |  | mean_difference | points |  |  |  |  |  |  | p. 7 ✓ “Without AI Mean Quality: 4.51 With AI Mean Quality: 4.71” |  |
 
-*Why est_3_1 is the main estimate:* Main specification for time taken on compute scale without controls.
+*Why est_E2_1 is the main estimate:* Main table without controls, quoted in text
 
-### E4 — In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken (log), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_1 | main | Table 3, col (3) Time (log), row Training Compute (log) | No controls |  |  |  |  |  |  | 1392 | -0.0956 | -0.0956 | regression_coefficient | log points | 0.0375 |  |  |  |  |  | p. 21 ✓ “Training Compute (log) \| -51.35 \| -50.85 \| -0.0956 \| -0.0933” |  |
-| est_4_2 | supporting | Table 3, col (4) Time (log), row Training Compute (log) | With task and language controls |  |  |  |  |  |  | 1392 | -0.0933 | -0.0933 | regression_coefficient | log points | 0.0363 |  |  |  |  |  | p. 21 ✓ “Training Compute (log) \| -51.35 \| -50.85 \| -0.0956 \| -0.0933” |  |
-
-*Why est_4_1 is the main estimate:* Log specification without controls.
-
-### E5 — In Five translation tasks, Higher Compute AI versus Lower Compute AI on Quality grade, for full sample
+### E3 — In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5_1 | main | Table 4, col (1) Grade, row logmodelcompute | No controls |  |  |  |  |  |  | 1391 | 0.2584 | 0.2584 | regression_coefficient | points | 0.0442 |  | 0.0 |  |  |  | p. 22 ✓ “logmodelcompute \| 0.2584 \| 0.2510” | p. 8 ✓ “participants scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an order of magnitude greater (p=0.000).” |
-| est_5_2 | supporting | Table 4, col (2) Grade, row logmodelcompute | With task and language controls |  |  |  |  |  |  | 1391 | 0.2510 | 0.251 | regression_coefficient | points | 0.0322 |  |  |  |  |  | p. 22 ✓ “logmodelcompute \| 0.2584 \| 0.2510” |  |
-| est_5_3 | supporting | text | Standardized effect size |  |  |  |  |  |  |  | 0.18 | 0.18 | standardized_difference | SDs |  |  |  |  |  |  | p. 8 ✓ “This is equivalent to a 0.18 standard deviation improvement in grades.” |  |
+| est_E3_1 | main | Table 3, col (1) Time, row Training Compute (log) | Bivariate regression with log10 compute as regressor |  |  |  |  |  |  | 1392 | -51.35 | -51.35 | regression_coefficient | seconds | 15.82 |  | 0.001 | 0.001 |  |  | p. 21 ✓ “Training Compute (log) \| -51.35” | p. 7 ✓ “When participants were given access to a model with an in- crease in the amount of training compute of 10x this was associated with a 12.3% reduction in time in completing tasks (p=0.001).” |
+| est_E3_2 | supporting | Table 3, col (2) Time, row Training Compute (log) | Regression with controls for language and task |  |  |  |  |  |  | 1392 | -50.85 | -50.85 | regression_coefficient | seconds | 15.68 |  |  |  |  |  | p. 21 ✓ “Training Compute (log) \| -50.85” |  |
+| est_E3_3 | supporting | Table 3, col (3) Time (log), row Training Compute (log) | Bivariate regression with ln(time) as dependent variable |  |  |  |  |  |  | 1392 | -0.0956 | -0.0956 | regression_coefficient | log points | 0.0375 |  |  |  |  |  | p. 7 ✓ “training compute on” |  |
+| est_E3_4 | supporting | Table 3, col (4) Time (log), row Training Compute (log) | Regression with ln(time) as dependent variable and controls |  |  |  |  |  |  | 1392 | -0.0933 | -0.0933 | regression_coefficient | log points | 0.0363 |  |  |  |  |  | p. 7 ✓ “training compute on” |  |
+| est_E3_5 | supporting | text | Percentage change per 10x increase in compute |  |  |  |  |  |  |  | 12.3 | 12.3 | percent_change | percent |  |  |  |  |  |  | p. 7 ✓ “a 12.3% reduction in time in completing tasks (p=0.001).” |  |
+| est_E3_6 | supporting | Figure 2 | Percentage change per 10x compute increase |  |  |  |  |  |  |  | 12.65 | 12.65 | percent_change | percent |  |  |  |  |  |  | p. 8 ✓ “12.65% quicker per 10x compute” |  |
+| est_E3_7 | supporting | text | Percentage change rescaled per 70x compute increase (GPT-jump) |  |  |  |  |  |  |  | 22.7 | 22.7 | percent_change | percent |  |  |  |  |  |  | p. 7 ✓ “is assoc iated with a 22.7% decrease in the amount of time spent by participants.” |  |
 
-*Why est_5_1 is the main estimate:* Quoted in text as the main grade improvement per 10x compute.
+*Why est_E3_1 is the main estimate:* Base specification for dose-response without controls
 
-### E6 — In Five translation tasks, Higher Compute AI versus Lower Compute AI on Earnings per minute, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6_1 | main | Table 5, col (1) Total epm, row logmodelcompute | No controls |  |  |  |  |  |  | 1392 | 0.1921 | 0.1921 | regression_coefficient | $/minute | 0.0755 |  | 0.001 |  |  |  | p. 23 ✓ “logmodelcompute \| 0.1921 \| 0.1856” | p. 9 ✓ “This increased by $0.19 a minute for every 10x increase in compute the model they received was given in training (p= 0.001).” |
-| est_6_2 | supporting | Table 5, col (2) Total epm, row logmodelcompute | With task and language controls |  |  |  |  |  |  | 1392 | 0.1856 | 0.1856 | regression_coefficient | $/minute | 0.0718 |  |  |  |  |  | p. 23 ✓ “logmodelcompute \| 0.1921 \| 0.1856” |  |
-| est_6_3 | supporting | text | Percentage change |  |  |  |  |  |  |  | 16.1% | 16.1 | percent_change | percent |  |  |  |  |  |  | p. 9 ✓ “the average participant gained an 16.1% increase in earnings for every 10x increase in model training compute” |  |
-
-*Why est_6_1 is the main estimate:* Quoted in text as the main effect on earnings per minute.
-
-### E7 — In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for high-skill
+### E4 — In T1, AI (10x Compute) versus AI Reference (Base Compute) on Quality.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7_1 | main | Table 1, col (1) Coeﬃcient, row logmodelcompute | Base category effect (Skill=0) |  |  |  |  |  |  | 1392 | -20.845 | -20.845 | regression_coefficient | seconds | 20.449 |  |  |  | -1.02 |  | p. 12 ✓ “logmodelcompute \| -20.845 \| 20.449 \| -22.725 \| 20.642” |  |
-| est_7_2 | supporting | Table 1, col (2) Coeﬃcient, row logmodelcompute | Base category effect with controls |  |  |  |  |  |  | 1392 | -22.725 | -22.725 | regression_coefficient | seconds | 20.642 |  |  |  | -1.10 |  | p. 12 ✓ “logmodelcompute \| -20.845 \| 20.449 \| -22.725 \| 20.642” |  |
-| est_7_3 | supporting | text | Percentage change |  |  |  |  |  |  |  | 4.9% | -4.9 | percent_change | percent |  |  |  |  |  |  | p. 11 ✓ “whilst high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute” |  |
+| est_E4_1 | main | Table 4, col (1) Grade, row logmodelcompute | Bivariate regression with log10 compute as regressor |  |  |  |  |  |  | 1391 | 0.2584 | 0.2584 | regression_coefficient | points | 0.0442 |  | 0.0 | 0.000 |  |  | p. 22 ✓ “logmodelcompute \| 0.2584” | p. 8 ✓ “participants scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an ord er of magnitude greater (p=0.000).” |
+| est_E4_2 | supporting | Table 4, col (2) Grade, row logmodelcompute | Regression with controls for language and task |  |  |  |  |  |  | 1391 | 0.2510 | 0.251 | regression_coefficient | points | 0.0322 |  |  |  |  |  | p. 22 ✓ “logmodelcompute \| 0.2510” |  |
+| est_E4_3 | supporting | text | Standardized difference per 10x increase in compute |  |  |  |  |  |  |  | 0.18 | 0.18 | standardized_difference | SDs |  |  |  |  |  |  | p. 8 ✓ “This is equivalent to a 0.18 standard d eviation improvement in grades.” |  |
+| est_E4_4 | supporting | text | Standardized difference rescaled per 70x compute increase (GPT-jump) |  |  |  |  |  |  |  | 0.33 | 0.33 | standardized_difference | SDs |  |  |  |  |  |  | p. 8 ✓ “associated with a 0.33 standard deviation increase in gr ades.” |  |
+| est_E4_5 | supporting | Figure 3 | Regression coefficient |  |  |  |  |  |  |  | 0.25 | 0.25 | regression_coefficient | points |  |  |  |  |  |  | p. 9 ✓ “0.25 points per 10x compute” |  |
 
-*Why est_7_1 is the main estimate:* Main specification for high-skill effect.
+*Why est_E4_1 is the main estimate:* Base specification for dose-response without controls
 
-### E8 — In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for low-skill
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8_1 | main | text | Percentage change |  |  |  |  |  |  |  | 21.1% | -21.1 | percent_change | percent |  |  |  |  |  |  | p. 11 ✓ “those with low-skill have a 21.1% reduction” |  |
-
-*Why est_8_1 is the main estimate:* The only reported effect size for the low-skill subgroup.
-
-### E9 — In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for high-skill vs low-skill
+### E5 — In T1, AI (10x Compute) versus AI Reference (Base Compute) on Earnings per minute.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9_1 | main | Table 1, col (1) Coeﬃcient, row Skill logmodelcompute | Interaction term |  |  |  |  |  |  | 1392 | -69.399** | -69.399 | interaction | seconds | 29.141 |  | 0.017 | ** | -2.38 |  | p. 12 ✓ “Skill logmodelcompute \| -69.399** \| 29.141 \| -66.523** \| 29.386” | p. 11 ✓ “those with low-skill have a 21.1% reduction (p=0.017).” |
-| est_9_2 | supporting | Table 1, col (2) Coeﬃcient, row Skill logmodelcompute | Interaction term with controls |  |  |  |  |  |  | 1392 | -66.523** | -66.523 | interaction | seconds | 29.386 |  |  | ** | -2.26 |  | p. 12 ✓ “Skill logmodelcompute \| -69.399** \| 29.141 \| -66.523** \| 29.386” |  |
+| est_E5_1 | main | Table 5, col (1) Total epm, row logmodelcompute | Bivariate regression with log10 compute as regressor |  | 1.18 |  |  |  |  | 1392 | 0.1921 | 0.1921 | regression_coefficient | $/minute | 0.0755 |  | 0.001 | 0.001 |  |  | p. 23 ✓ “logmodelcompute \| 0.1921” | p. 9 ✓ “This increased by $0.19 a minute for every 10x increase in compute the model they received was given in training (p= 0.001).” |
+| est_E5_2 | supporting | Table 5, col (2) Total epm, row logmodelcompute | Regression with controls for language and task |  | 1.18 |  |  |  |  | 1392 | 0.1856 | 0.1856 | regression_coefficient | $/minute | 0.0718 |  |  |  |  |  | p. 23 ✓ “logmodelcompute 0.1921 0.1856” |  |
+| est_E5_3 | supporting | Figure 4 | Percentage change per 10x increase in compute |  |  |  |  |  |  |  | 16.1 | 16.1 | percent_change | percent |  |  |  |  |  |  | p. 10 ✓ “16.1% epm increase per 10x Compute” |  |
+| est_E5_4 | supporting | text | Percentage change rescaled per 70x compute increase (GPT-jump) |  |  |  |  |  |  |  | 29.7 | 29.7 | percent_change | percent |  |  |  |  |  |  | p. 9 ✓ “or a 29.7% increase for ev ery ‘GPT-jump’.” |  |
 
-*Why est_9_1 is the main estimate:* Main interaction specification without controls.
+*Why est_E5_1 is the main estimate:* Base specification for dose-response without controls
+
+### E6 — In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for high-skill.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E6_1 | main | Table 1, col (1) Coeﬃcient, row logmodelcompute | Interaction model without additional controls |  |  |  |  |  |  | 1392 | -20.845 | -20.845 | regression_coefficient | seconds | 20.449 |  |  |  |  |  | p. 12 ✓ “logmodelcompute \| -20.845” |  |
+| est_E6_2 | supporting | Table 1, col (2) Coeﬃcient, row logmodelcompute | Interaction model with language and task controls |  |  |  |  |  |  | 1392 | -22.725 | -22.725 | regression_coefficient | seconds | 20.642 |  |  |  |  |  | p. 12 ✓ “logmodelcompute -20.845 20” |  |
+| est_E6_3 | supporting | text | Percentage change per 10x increase in compute |  |  |  |  |  |  |  | 4.9 | 4.9 | percent_change | percent |  |  |  |  |  |  | p. 11 ✓ “whilst high-skilled participants re duce their time taken by 4.9% for every 10x increase in compute” |  |
+| est_E6_4 | supporting | text | Percentage change rescaled per 70x compute increase (GPT-jump) |  |  |  |  |  |  |  | 9 | 9.0 | percent_change | percent |  |  |  |  |  |  | p. 11 ✓ “These translate into 9% and 3 9.0% reductions in time taken per ’GPT-Jump’.” |  |
+
+*Why est_E6_1 is the main estimate:* Base coefficient for high-skill in the interaction model
+
+### E7 — In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for low-skill.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E7_1 | main | text | Percentage change per 10x increase in compute |  |  |  |  |  |  |  | 21.1 | 21.1 | percent_change | percent |  |  |  |  |  |  | p. 11 ✓ “those with low- skill have a 21.1% reduction” |  |
+| est_E7_2 | supporting | text | Percentage change rescaled per 70x compute increase (GPT-jump) |  |  |  |  |  |  |  | 39.0 | 39.0 | percent_change | percent |  |  |  |  |  |  | p. 11 ✓ “These translate into 9% and 3 9.0% reductions in time taken per ’GPT-Jump’.” |  |
+
+*Why est_E7_1 is the main estimate:* Reported in text for the low-skill subgroup
+
+### E8 — In T1, AI (10x Compute) versus AI Reference (Base Compute) on Time taken, for low-skill vs high-skill.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E8_1 | main | Table 1, col (1) Coeﬃcient, row Skill logmodelcompute | Interaction model without additional controls |  |  |  |  |  |  | 1392 | -69.399** | -69.399 | interaction | seconds | 29.141 |  | 0.017 | 0.017 |  |  | p. 12 ✓ “Skill logmodelcompute \| -69.399**” | p. 3 ✓ “whilst those with ‘low-skill’ saw a more than 4x larger reduction of 21.1% (p=0.017).” |
+| est_E8_2 | supporting | Table 1, col (2) Coeﬃcient, row Skill logmodelcompute | Interaction model with language and task controls |  |  |  |  |  |  | 1392 | -66.523** | -66.523 | interaction | seconds | 29.386 |  |  |  |  |  | p. 12 ✓ “Skill logmodelcompute -69.399** 29” |  |
+
+*Why est_E8_1 is the main estimate:* Interaction coefficient showing the difference by skill level
 
 ## d. Study, task and arm variables
 
@@ -417,8 +417,10 @@ Numbers found on the page: 12/12.
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 300 (p. 5 ✓) |
+| sample_size | 300 (p. 2 ✓) |
 | preregistered | "yes" (p. 1 ✓) |
+| preregistration_id | "AEARCTR-0013743" (p. 1 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 2 ✓) |
 | focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | ["inequality"] (p. 3 ✓) |
@@ -430,10 +432,10 @@ Numbers found on the page: 12/12.
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "ﬁve more tasks during the experiment. The tasks were all short... The texts to be translated covered a range of materials" |
+| task_name | "Translation of five short texts" |
 | task_label | "translation" (p. 5 ✓) |
-| soc_major_group | "27" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| soc_major_group | "27" (p. 2 ✓) |
+| task_structure | "open_ended" (p. 2 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
 | task_notes | null |
 
@@ -442,19 +444,20 @@ Numbers found on the page: 12/12.
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control (No AI)" |
+| arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "professional translators" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_population | "professional translators" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 2 ✓) |
-| arm_description | "Completed tasks without any AI assistance." (p. 2 ✓) |
+| arm_description | "completed tasks without any AI assistance" (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 2 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -463,67 +466,70 @@ Numbers found on the page: 12/12.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment (Any AI)" |
+| arm_label | "Any AI" |
 | is_baseline | false |
 | control_type | null (p. 2 ✓) |
-| sample_population | "professional translators" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_population | "professional translators" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 2 ✓) |
-| arm_description | "Access to one of thirteen LLMs of differing model training compute." (p. 2 ✓) |
+| arm_description | "utilize one of thirteen LLMs of differing model training compute to help them complete their task" (p. 2 ✓) |
 | arm_notes | null |
-| ai_model | null |
+| ai_model | "thirteen LLMs of differing model training compute" (p. 2 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 2 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Lower Compute AI" |
+| arm_label | "AI Reference (Base Compute)" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 2 ✓) |
-| sample_population | "professional translators" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| control_type | "other_ai" (p. 6 ✓) |
+| sample_population | "professional translators" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "An LLM with a given baseline amount of model training compute." (p. 2 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "assigned either one of thirteen AI models to aid them" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | null |
+| ai_model | "one of thirteen AI models" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 2 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Higher Compute AI" |
+| arm_label | "AI (10x Compute)" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
-| sample_population | "professional translators" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
+| sample_population | "professional translators" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | null (p. 7 ✓) |
-| arm_description | "An LLM with an order of magnitude (10x) greater model training compute." (p. 7 ✓) |
+| arm_description | "access to a model with an increase in the amount of training compute of 10x" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | null |
+| ai_model | "model with an increase in the amount of training compute of 10x" (p. 7 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 2 ✓) |
 | is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 2 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 32 result row(s) (9 reference-arm rows, 18 marked main). Quotes found: 117/117.
+1 task(s), 4 arm(s), 40 result row(s) (8 reference-arm rows, 16 marked main). Quotes found: 141/141.
 
 ### Result rows
 
@@ -532,80 +538,102 @@ Numbers found on the page: 12/12.
 | T1 | C |  | Time taken | full sample |  | reference | ✓ |  | 600.7017 |  |  |  |  | Table 2, col (1) Time, row AI |
 | T1 | T1 | C | Time taken | full sample |  | main | ✓ |  |  |  | -186.8728 | 50.9583 | 0.0 | Table 2, col (1) Time, row AI |
 | T1 | T1 | C | Time taken | full sample |  | supporting |  |  |  |  | -188.6417 | 50.581 |  | Table 2, col (2) Time, row AI |
-| T1 | T1 | C | Time taken | full sample |  | supporting |  |  |  |  | 31.1% |  |  | text |
-| T1 | C |  | Quality grade | full sample |  | reference | ✓ |  | 4.5094 |  |  |  |  | Table 2, col (1) Grade, row AI |
-| T1 | T1 | C | Quality grade | full sample |  | main | ✓ |  |  |  | 0.2038 | 0.1408 | 0.148 | Table 2, col (1) Grade, row AI |
-| T1 | T1 | C | Quality grade | full sample |  | supporting |  |  |  |  | 0.2438 | 0.1023 |  | Table 2, col (2) Grade, row AI |
-| T1 | T1 | C | Quality grade | full sample |  | supporting |  |  |  |  | 0.14 |  |  | text |
+| T1 | T1 | C | Time taken | full sample |  | supporting |  |  |  |  | 31.1 |  |  | text |
+| T1 | T1 | C | Time taken | full sample |  | supporting |  |  | 413.83 |  |  |  |  | Figure 1, panel (a) Time Taken |
+| T1 | C |  | Quality | full sample |  | reference | ✓ |  | 4.5094 |  |  |  |  | Table 2, col (1) Grade, row AI |
+| T1 | T1 | C | Quality | full sample |  | main | ✓ |  |  |  | 0.2038 | 0.1408 | 0.148 | Table 2, col (1) Grade, row AI |
+| T1 | T1 | C | Quality | full sample |  | supporting |  |  |  |  | 0.2438 | 0.1023 |  | Table 2, col (2) Grade, row AI |
+| T1 | T1 | C | Quality | full sample |  | supporting |  |  |  |  | 0.14 |  |  | text |
+| T1 | T1 | C | Quality | full sample |  | supporting |  |  | 4.71 |  |  |  |  | Figure 1, panel (b) Mean Quality |
 | T1 | C2 |  | Time taken | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (1) Time, row Training Compute (log) |
 | T1 | T2 | C2 | Time taken | full sample |  | main | ✓ |  |  |  | -51.35 | 15.82 | 0.001 | Table 3, col (1) Time, row Training Compute (log) |
 | T1 | T2 | C2 | Time taken | full sample |  | supporting |  |  |  |  | -50.85 | 15.68 |  | Table 3, col (2) Time, row Training Compute (log) |
-| T1 | T2 | C2 | Time taken | full sample |  | supporting |  |  |  |  | 12.3% |  |  | text |
-| T1 | C2 |  | Time taken (log) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (3) Time (log), row Training Compute (log) |
-| T1 | T2 | C2 | Time taken (log) | full sample |  | main | ✓ |  |  |  | -0.0956 | 0.0375 |  | Table 3, col (3) Time (log), row Training Compute (log) |
-| T1 | T2 | C2 | Time taken (log) | full sample |  | supporting |  |  |  |  | -0.0933 | 0.0363 |  | Table 3, col (4) Time (log), row Training Compute (log) |
-| T1 | C2 |  | Quality grade | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) Grade, row logmodelcompute |
-| T1 | T2 | C2 | Quality grade | full sample |  | main | ✓ |  |  |  | 0.2584 | 0.0442 | 0.0 | Table 4, col (1) Grade, row logmodelcompute |
-| T1 | T2 | C2 | Quality grade | full sample |  | supporting |  |  |  |  | 0.2510 | 0.0322 |  | Table 4, col (2) Grade, row logmodelcompute |
-| T1 | T2 | C2 | Quality grade | full sample |  | supporting |  |  |  |  | 0.18 |  |  | text |
+| T1 | T2 | C2 | Time taken | full sample |  | supporting |  |  |  |  | -0.0956 | 0.0375 |  | Table 3, col (3) Time (log), row Training Compute (log) |
+| T1 | T2 | C2 | Time taken | full sample |  | supporting |  |  |  |  | -0.0933 | 0.0363 |  | Table 3, col (4) Time (log), row Training Compute (log) |
+| T1 | T2 | C2 | Time taken | full sample |  | supporting |  |  |  |  | 12.3 |  |  | text |
+| T1 | T2 | C2 | Time taken | full sample |  | supporting |  |  |  |  | 12.65 |  |  | Figure 2 |
+| T1 | T2 | C2 | Time taken | full sample |  | supporting |  |  |  |  | 22.7 |  |  | text |
+| T1 | C2 |  | Quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) Grade, row logmodelcompute |
+| T1 | T2 | C2 | Quality | full sample |  | main | ✓ |  |  |  | 0.2584 | 0.0442 | 0.0 | Table 4, col (1) Grade, row logmodelcompute |
+| T1 | T2 | C2 | Quality | full sample |  | supporting |  |  |  |  | 0.2510 | 0.0322 |  | Table 4, col (2) Grade, row logmodelcompute |
+| T1 | T2 | C2 | Quality | full sample |  | supporting |  |  |  |  | 0.18 |  |  | text |
+| T1 | T2 | C2 | Quality | full sample |  | supporting |  |  |  |  | 0.33 |  |  | text |
+| T1 | T2 | C2 | Quality | full sample |  | supporting |  |  |  |  | 0.25 |  |  | Figure 3 |
 | T1 | C2 |  | Earnings per minute | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Total epm, row logmodelcompute |
 | T1 | T2 | C2 | Earnings per minute | full sample |  | main | ✓ |  |  |  | 0.1921 | 0.0755 | 0.001 | Table 5, col (1) Total epm, row logmodelcompute |
 | T1 | T2 | C2 | Earnings per minute | full sample |  | supporting |  |  |  |  | 0.1856 | 0.0718 |  | Table 5, col (2) Total epm, row logmodelcompute |
-| T1 | T2 | C2 | Earnings per minute | full sample |  | supporting |  |  |  |  | 16.1% |  |  | text |
+| T1 | T2 | C2 | Earnings per minute | full sample |  | supporting |  |  |  |  | 16.1 |  |  | Figure 4 |
+| T1 | T2 | C2 | Earnings per minute | full sample |  | supporting |  |  |  |  | 29.7 |  |  | text |
 | T1 | C2 |  | Time taken | high-skill |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (1) Coeﬃcient, row logmodelcompute |
 | T1 | T2 | C2 | Time taken | high-skill |  | main | ✓ |  |  |  | -20.845 | 20.449 |  | Table 1, col (1) Coeﬃcient, row logmodelcompute |
 | T1 | T2 | C2 | Time taken | high-skill |  | supporting |  |  |  |  | -22.725 | 20.642 |  | Table 1, col (2) Coeﬃcient, row logmodelcompute |
-| T1 | T2 | C2 | Time taken | high-skill |  | supporting |  |  |  |  | 4.9% |  |  | text |
+| T1 | T2 | C2 | Time taken | high-skill |  | supporting |  |  |  |  | 4.9 |  |  | text |
+| T1 | T2 | C2 | Time taken | high-skill |  | supporting |  |  |  |  | 9 |  |  | text |
 | T1 | C2 |  | Time taken | low-skill |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Time taken | low-skill |  | main | ✓ |  |  |  | 21.1% |  |  | text |
-| T1 | C2 |  | Time taken | high-skill vs low-skill |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (1) Coeﬃcient, row Skill logmodelcompute |
-| T1 | T2 | C2 | Time taken | high-skill vs low-skill |  | main | ✓ |  |  |  | -69.399** | 29.141 | ** | Table 1, col (1) Coeﬃcient, row Skill logmodelcompute |
-| T1 | T2 | C2 | Time taken | high-skill vs low-skill |  | supporting |  |  |  |  | -66.523** | 29.386 | ** | Table 1, col (2) Coeﬃcient, row Skill logmodelcompute |
+| T1 | T2 | C2 | Time taken | low-skill |  | main | ✓ |  |  |  | 21.1 |  |  | text |
+| T1 | T2 | C2 | Time taken | low-skill |  | supporting |  |  |  |  | 39.0 |  |  | text |
+| T1 | C2 |  | Time taken | low-skill vs high-skill |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (1) Coeﬃcient, row Skill logmodelcompute |
+| T1 | T2 | C2 | Time taken | low-skill vs high-skill |  | main | ✓ |  |  |  | -69.399** | 29.141 | 0.017 | Table 1, col (1) Coeﬃcient, row Skill logmodelcompute |
+| T1 | T2 | C2 | Time taken | low-skill vs high-skill |  | supporting |  |  |  |  | -66.523** | 29.386 |  | Table 1, col (2) Coeﬃcient, row Skill logmodelcompute |
 
-### Checks: 7 failing, 82 warnings
+### Checks: 14 failing, 95 warnings
 
-- **fail** `study.sample_size` number_not_in_quote: sample_size = 300 does not appear in its quote
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 600.7017 does not appear in its quote
-- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 4.5094 does not appear in its quote
-- **fail** `estimates[est_7_1]` se_differs_from_table: se 20.449 but the table prints “(-1.02)”
-- **fail** `estimates[est_7_2]` se_differs_from_table: se 20.642 but the table prints “(-1.10)”
-- **fail** `estimates[est_9_1]` se_differs_from_table: se 29.141 but the table prints “(-2.38)”
-- **fail** `estimates[est_9_2]` se_differs_from_table: se 29.386 but the table prints “(-2.26)”
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 4.5094 does not appear in its quote
+- **fail** `tasks[0].results[6].effect:p_value` number_not_in_quote: p_value = 0.148 does not appear in its quote
+- **fail** `tasks[0].results[13].effect:effect_value` number_not_in_quote: effect_value = -0.0956 does not appear in its quote
+- **fail** `tasks[0].results[13].effect:se` number_not_in_quote: se = 0.0375 does not appear in its quote
+- **fail** `tasks[0].results[14].effect:effect_value` number_not_in_quote: effect_value = -0.0933 does not appear in its quote
+- **fail** `tasks[0].results[14].effect:se` number_not_in_quote: se = 0.0363 does not appear in its quote
+- **fail** `tasks[0].results[31].effect:effect_value` number_not_in_quote: effect_value = -22.725 does not appear in its quote
+- **fail** `tasks[0].results[36].effect:effect_value` number_not_in_quote: effect_value = 39.0 does not appear in its quote
+- **fail** `tasks[0].results[39].effect:effect_value` number_not_in_quote: effect_value = -66.523 does not appear in its quote
+- **fail** `estimates[est_E6_1]` se_differs_from_table: se 20.449 but the table prints “(-1.02)”
+- **fail** `estimates[est_E6_2]` se_differs_from_table: se 20.642 but the table prints “(-1.10)”
+- **fail** `estimates[est_E8_1]` se_differs_from_table: se 29.141 but the table prints “(-2.38)”
+- **fail** `estimates[est_E8_2]` se_differs_from_table: se 29.386 but the table prints “(-2.26)”
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 1500 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 50.9583 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 1500 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 50.581 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` n_not_in_quote: n_obs = 1499 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.1408 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:p_value` number_on_page_not_in_quote: p_value = 0.148 is on the cited page but not in the quote
 - **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 1499 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.1023 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 15.82 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 15.68 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.0375 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.0363 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 1391 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.0442 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 1391 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.0322 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` n_not_in_quote: n_obs = 1392 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.0755 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.0718 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.1408 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 1499 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.1023 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 15.82 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 15.68 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` n_not_in_quote: n_obs = 1392 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[14].effect:n_obs` n_not_in_quote: n_obs = 1392 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 1391 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.0442 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 1391 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.0322 is on the cited page but not in the quote
 - **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.0755 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.0718 is on the cited page but not in the quote
 - **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 20.449 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
-- **warn** `estimates[est_1_1]` number_not_in_source_row: mean_ref = 600.7017 is not in the cited row “AI” nor its SE row
-- **warn** `estimates[est_2_1]` number_not_in_source_row: p_value = 0.148 is not in the cited row “AI” nor its SE row
-- **warn** `estimates[est_2_1]` number_not_in_source_row: mean_ref = 4.5094 is not in the cited row “AI” nor its SE row
-- **warn** `estimates[est_3_1]` number_not_in_source_row: p_value = 0.001 is not in the cited row “Training Compute (log)” nor its SE row
-- **warn** `estimates[est_6_1]` number_not_in_source_row: p_value = 0.001 is not in the cited row “logmodelcompute” nor its SE row
-- **warn** `estimates[est_9_1]` number_not_in_source_row: p_value = 0.017 is not in the cited row “Skill logmodelcompute” nor its SE row
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 20.642 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 29.141 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 1392 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 29.386 is on the cited page but not in the quote
+- **warn** `estimates[est_E1_1]` number_not_in_source_row: p_value = 0.0 is not in the cited row “AI” nor its SE row
+- **warn** `estimates[est_E1_1]` number_not_in_source_row: mean_ref = 600.7017 is not in the cited row “AI” nor its SE row
+- **warn** `estimates[est_E1_2]` number_not_in_source_row: mean_ref = 600.7017 is not in the cited row “AI” nor its SE row
+- **warn** `estimates[est_E2_1]` number_not_in_source_row: p_value = 0.148 is not in the cited row “AI” nor its SE row
+- **warn** `estimates[est_E2_1]` number_not_in_source_row: mean_ref = 4.5094 is not in the cited row “AI” nor its SE row
+- **warn** `estimates[est_E2_2]` number_not_in_source_row: mean_ref = 4.5094 is not in the cited row “AI” nor its SE row
+- **warn** `estimates[est_E3_1]` number_not_in_source_row: p_value = 0.001 is not in the cited row “Training Compute (log)” nor its SE row
+- **warn** `estimates[est_E4_1]` number_not_in_source_row: p_value = 0.0 is not in the cited row “logmodelcompute” nor its SE row
+- **warn** `estimates[est_E5_1]` number_not_in_source_row: p_value = 0.001 is not in the cited row “logmodelcompute” nor its SE row
+- **warn** `estimates[est_E5_1]` number_not_in_source_row: mean_ref = 1.18 is not in the cited row “logmodelcompute” nor its SE row
+- **warn** `estimates[est_E5_2]` number_not_in_source_row: mean_ref = 1.18 is not in the cited row “logmodelcompute” nor its SE row
+- **warn** `estimates[est_E8_1]` number_not_in_source_row: p_value = 0.017 is not in the cited row “Skill logmodelcompute” nor its SE row
 - **warn** `exhibits[Table 1].panels[0].rows[0]` exhibit_row_unreferenced: row “Skill” of Table 1 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 1].panels[0].rows[6]` exhibit_row_unreferenced: row “hindi” of Table 1 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 1].panels[0].rows[8]` exhibit_row_unreferenced: row “arabic” of Table 1 carries coefficients but no estimate cites it
@@ -624,19 +652,12 @@ Numbers found on the page: 12/12.
 - **warn** `exhibits[Table 2].panels[0].rows[12]` exhibit_row_unreferenced: row “Task 5” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].rows[14]` exhibit_row_unreferenced: row “Constant” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].rows[2]` exhibit_row_unreferenced: row “Arabic” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[4]` exhibit_row_unreferenced: row “Hindi” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[6]` exhibit_row_unreferenced: row “Task 2” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[8]` exhibit_row_unreferenced: row “Task 3” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[10]` exhibit_row_unreferenced: row “Task 4” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[12]` exhibit_row_unreferenced: row “Task 5” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 4].panels[0].rows[2]` exhibit_row_unreferenced: row “Arabic” of Table 4 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 4].panels[0].rows[4]` exhibit_row_unreferenced: row “Hindi” of Table 4 carries coefficients but no estimate cites it
 - …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 4 of 4
-- estimands: 9 in both runs, 0 only here, 0 only in r2
-- estimates: 23 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 4/4, arms 29/32
-- design cells over 0 runs and the primary: 47 agree, 0 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 3 of 3
+- estimands: 8 in both runs, 0 only here, 0 only in r2
+- estimates: 32 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 4/4, arms 30/32
+- design cells over 0 runs and the primary: 49 agree, 0 settled by a majority (uncertainty marker), 0 unsettled (for a coder)

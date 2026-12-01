@@ -1,6 +1,6 @@
 # Split extraction, a trial — ChatGPT Decreases Idea Diversity in Brainstorming (c4bdd4aa4c5a)
 
-Four passes run 2026-11-17 12:17 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 22,670 input and 20,678 output tokens, about $0.29. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:32 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 26,352 input and 21,834 output tokens, about $0.31. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,116 +8,114 @@ Four passes run 2026-11-17 12:17 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Experiment 1 | Participants generated ideas for using paper clips, water bottles, and paper bags. | participants generating ideas for using paper clips, water bottles, and paper bags | p. 1 ✓ “These challenges included tasks such as coming up with gift ideas, designing toys from various everyday objects, and repurposing household items.” |
-| T2 | Experiment 2a | Participants generated ideas for repurposing an old tennis racket and garden hose. | participants repurposing a tennis racket and garden hose | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |
-| T3 | Experiment 2b | Participants generated ideas to create a toy for a 7-year-old child using a paper bag, a brick, and a fan. | participants creating a toy | p. 2 ✓ “In the extreme case of study 2b (suggesting a toy for a 7-year-old child using a brick and a fan) only 6% of the Al-generated ideas (ChatGPT-only) were unique compared to 100% of human ideas.” |
-| T4 | Experiment 3 | Participants generated creative designs for a dining table. | participants designing a dining table | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| T5 | Experiment 4 | Participants generated creative gifts for a teenage girl under low or high constraints. | participants generating gift ideas | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| T6 | Experiment 5 | Participants generated ideas to repurpose a flashlight and hair spray with base or high empathy. | participants repurposing items | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
+| T1 | Experiment 1 | Brainstorming uses for paper clips, water bottles, and paper bags. | Participants in Experiment 1 | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted % Unique Ideas (T=.80) 96% 74% RD = -0.224 Z=-4.926” |
+| T2 | Experiment 2a | Repurposing an old tennis racket and garden hose. | Participants in Experiment 2a | p. 5 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.80) 91% 70% RD = -0.218 Z = -3.809” |
+| T3 | Experiment 2b | Creating a toy for a 7-year-old child using a paper bag, a leftover construction brick, and an unused fan. | Participants in Experiment 2b | p. 6 ✓ “2b Create a toy for a 7-year-old child using a paper bag, a leftover construction brick and an unused fan” |
+| T4 | Experiment 3 | Generating a creative design for a dining table. | Participants in Experiment 3 | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted % Unique Ideas (T=.80) 100% 88% RD = -0.116 Z = -3.486” |
+| T5 | Experiment 4 | Generating a creative gift for a teenage girl under low or high constraints. | Participants in Experiment 4 | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) % Unique Ideas (T=.80) 100% 94% RD = -0.064” |
+| T6 | Experiment 5 | Repurposing an old flashlight and a can of hair spray under base or high empathy instructions. | Participants in Experiment 5 | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) % Unique Ideas (T=.80) 98% 59% RD = -0.387” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | placebo_tool | Web-search-assisted | Participants used web searches for idea generation | participants generating ideas for using paper clips, water bottles, and paper bags |  |  | p. 2 ✓ “In our primary analysis using the percentage of unique idea concepts, Al-aided idea sets are less diverse than non-Al aided idea sets in all five experiments” |
-| T1 | T1 |  |  | ChatGPT-assisted | Participants instructed to use ChatGPT for idea generation | participants generating ideas for using paper clips, water bottles, and paper bags |  |  | p. 2 ✓ “In our primary analysis using the percentage of unique idea concepts, Al-aided idea sets are less diverse than non-Al aided idea sets in all five experiments” |
-| C2 | T2 | yes | placebo_tool | Web-search-assisted | Participants used web searches | participants repurposing a tennis racket and garden hose |  |  | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition” |
-| C3 | T2 | yes | no_ai_concurrent | Human-only | Participants generated ideas without AI or web search | participants repurposing a tennis racket and garden hose |  |  | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |
-| T2 | T2 |  |  | ChatGPT-assisted | Participants used ChatGPT | participants repurposing a tennis racket and garden hose | 96 | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler” | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler” |
-| C4 | T3 | yes | no_ai_concurrent | Human-Only | Participants generated ideas without AI | participants creating a toy |  |  | p. 2 ✓ “In the extreme case of study 2b (suggesting a toy for a 7-year-old child using a brick and a fan) only 6% of the Al-generated ideas (ChatGPT-only) were unique compared to 100% of human ideas.” |
-| C5 | T3 | yes | ai_alone | ChatGPT-Only (Comparison Group) | Ideas generated by AI without humans | AI generating toy ideas |  |  | p. 2 ✓ “In the extreme case of study 2b (suggesting a toy for a 7-year-old child using a brick and a fan) only 6% of the Al-generated ideas (ChatGPT-only) were unique compared to 100% of human ideas.” |
-| T3 | T3 |  |  | ChatGPT-Human | Participants used ChatGPT to generate ideas | participants creating a toy |  |  | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| T4 | T3 |  |  | ChatGPT-Only | Ideas generated by AI without humans | AI generating toy ideas |  |  | p. 2 ✓ “In the extreme case of study 2b (suggesting a toy for a 7-year-old child using a brick and a fan) only 6% of the Al-generated ideas (ChatGPT-only) were unique compared to 100% of human ideas.” |
-| C6 | T4 | yes | placebo_tool | Web-search-assisted | Participants used web searches | participants designing a dining table |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| T5 | T4 |  |  | ChatGPT-assisted | Participants used ChatGPT | participants designing a dining table |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| C7 | T5 | yes | placebo_tool | Web-search-assisted (low constraint) | Participants used web searches under low constraints | participants generating gift ideas |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| T6 | T5 |  |  | ChatGPT-assisted (low constraint) | Participants used ChatGPT under low constraints | participants generating gift ideas |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| C8 | T5 | yes | placebo_tool | Web-search-assisted (high constraint) | Participants used web searches under high constraints | participants generating gift ideas |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| T7 | T5 |  |  | ChatGPT-assisted (high constraint) | Participants used ChatGPT under high constraints | participants generating gift ideas |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| C9 | T6 | yes | placebo_tool | Web-search-assisted (base empathy) | Participants used web searches with base empathy | participants repurposing items |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| T8 | T6 |  |  | ChatGPT-assisted (base empathy) | Participants used ChatGPT with base empathy | participants repurposing items |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| C10 | T6 | yes | placebo_tool | Web-search-assisted (high empathy) | Participants used web searches with high empathy | participants repurposing items |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
-| T9 | T6 |  |  | ChatGPT-assisted (high empathy) | Participants used ChatGPT with high empathy | participants repurposing items |  |  | p. 2 ✓ “Specifically, we compare the diversity of idea sets created in each of their experiments with the aid of ChatGPT with the diversity of ideas in the various comparison sets” |
+| C | T1 | yes | placebo_tool | Websearch-assisted | Web search access | Participants in Experiment 1 web-search condition |  |  | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted Similarity 0.639 0.648 B = -0.0094 t(231) = -0.363” |
+| T1 | T1 |  |  | ChatGPT-assisted | ChatGPT assistance | Participants in Experiment 1 ChatGPT condition |  |  | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted Pairwise Similarity 0.412 0.425 B = -0.0129 t(231) = -0.766” |
+| C2 | T2 | yes | placebo_tool | Websearch-assisted | Web search access | Participants in Experiment 2a web-search condition |  |  | p. 6 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.75) 75% 53.1% RD = 0.219” |
+| C3 | T2 | yes | no_ai_concurrent | Human-only | No AI or web assistance | Participants in Experiment 2a human-only condition |  |  | p. 6 ✓ “Human-only % Unique Ideas 92% 70% RD = -0.212 Z = -3.754 (T=.80) 95% Cl [-0.081, -0” |
+| T2 | T2 |  |  | ChatGPT-assisted | ChatGPT assistance | Participants in Experiment 2a ChatGPT condition |  |  | p. 6 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted Similarity 0.637 0.7 B = -0.0630 t(288) = -2.406” |
+| C4 | T3 | yes | no_ai_concurrent | Human-only | No AI assistance | Participants in Experiment 2b human-only condition |  |  | p. 6 ✓ “Human-only % Unique Ideas (T=.80) 100% 41.2% RD = -0.588 z= -9.075 p < 0.001” |
+| C5 | T3 | yes | ai_alone | ChatGPT-Only | ChatGPT generating ideas without human | AI alone |  |  | p. 6 ✓ “GPT-only % Unique Ideas 6% 41.2% RD = 0.352 z=5.873 (T=.80) 95% Cl (0.222, 0” |
+| T3 | T3 |  |  | ChatGPT-Human | ChatGPT assistance with human | Participants in Experiment 2b ChatGPT-Human condition |  |  | p. 6 ✓ “GPT-only % Unique Ideas (T=.75) 4% 16.7% RD = 0.127 z=2.949 p = 0.010” |
+| C6 | T4 | yes | placebo_tool | Websearch-assisted | Web search access | Participants in Experiment 3 web-search condition |  |  | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted % Unique Ideas (T=.75) 100% 76.8% RD = -0.232” |
+| T4 | T4 |  |  | ChatGPT-assisted | ChatGPT assistance | Participants in Experiment 3 ChatGPT condition |  |  | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted Similarity 0.608 0.645 B = -0.0373 t(192) = -2.096” |
+| C7 | T5 | yes | placebo_tool | Websearch (low) | Web search access with low constraints | Participants in Experiment 4 low constraint condition |  |  | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) % Unique Ideas (T=.75)” |
+| T5 | T5 |  |  | ChatGPT (low) | ChatGPT assistance with low constraints | Participants in Experiment 4 low constraint ChatGPT condition |  |  | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) Similarity 0.447 0.524” |
+| C8 | T5 | yes | placebo_tool | Websearch (high) | Web search access with high constraints | Participants in Experiment 4 high constraint condition |  |  | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) % Unique Ideas (T=.80) 99% 93% RD = -0.059” |
+| T6 | T5 |  |  | ChatGPT (high) | ChatGPT assistance with high constraints | Participants in Experiment 4 high constraint ChatGPT condition |  |  | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) % Unique Ideas (T=.75) 96.5% 88.6% RD = -0.079” |
+| C9 | T6 | yes | placebo_tool | Websearch (base empathy) | Web search access with base empathy | Participants in Experiment 5 base empathy condition |  |  | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) % Unique Ideas (T=.75)” |
+| T7 | T6 |  |  | ChatGPT (base empathy) | ChatGPT assistance with base empathy | Participants in Experiment 5 base empathy ChatGPT condition |  |  | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) % Unique Ideas (T=.85)” |
+| C10 | T6 | yes | placebo_tool | Websearch (high empathy) | Web search access with high empathy | Participants in Experiment 5 high empathy condition |  |  | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) % Unique Ideas (T=.80) 98% 63% RD = -0.346” |
+| T8 | T6 |  |  | ChatGPT (high empathy) | ChatGPT assistance with high empathy | Participants in Experiment 5 high empathy ChatGPT condition |  |  | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) % Unique Ideas (T=.75) 91.4% 50% RD = -0.414” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Percentage of unique ideas (threshold 0.8) | percentage | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Cosine similarity between USE embeddings, identifying concepts that do not overlap with others at 0.8 threshold. | p. 2 ✓ “Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].” |
-| O2 | Percentage of unique ideas (threshold 0.75) | percentage | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Cosine similarity between USE embeddings, threshold 0.75. | p. 2 ✓ “To ensure that our conclusions do not depend on the use of this specific diversity operationalization, we report supplementary analyses using different thresholds (0.75 and 0.85)” |
-| O3 | Percentage of unique ideas (threshold 0.85) | percentage | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Cosine similarity between USE embeddings, threshold 0.85. | p. 2 ✓ “To ensure that our conclusions do not depend on the use of this specific diversity operationalization, we report supplementary analyses using different thresholds (0.75 and 0.85)” |
-| O4 | Similarity | score | down | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Cosine similarity between the idea's embedding and the average embedding of all other ideas (centroid). | p. 5 ✓ “we compute the similarity of each idea and all other ideas in the set by calculating the cosine similarity between the idea’s embedding and the average embedding” |
-| O5 | Pairwise Similarity | score | down | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Average of pairwise cosine similarity of one idea's embedding against all other embeddings. | p. 5 ✓ “we perform a pairwise comparison of the idea’s embedding against all other embeddings and then average the resulting similarity scores.” |
-| O6 | MST Distance | distance | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Mean edge distance in Minimum Spanning Tree mapping relative distances of ideas in embedding space. | p. 5 ✓ “We constructed a Minimum Spanning Tree (MST) that maps the relative distances of ideas in the embedding space.” |
-| O_sprinkler | Number of ideas including the word sprinkler | count | down | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Count of ideas containing the specific word. | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler” |
+| o1 | % Unique Ideas (T=.80) | % | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | percentage of unique, non-overlapping idea concepts for each set | p. 2 ✓ “Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].” |
+| o2 | % Unique Ideas (T=.75) | % | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | percentage of unique, non-overlapping idea concepts using threshold 0.75 | p. 2 ✓ “To ensure that our conclusions do not depend on the use of this specific diversity operationalization, we report supplementary analyses using different thresholds (0.75 and 0.85)” |
+| o3 | % Unique Ideas (T=.85) | % | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | percentage of unique, non-overlapping idea concepts using threshold 0.85 | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted % Unique Ideas (T=.85) 98.5% 93.2% RD = -0.053” |
+| o4 | Similarity | score | down | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | cosine similarity between the idea’s embedding and the average embedding of all other ideas | p. 5 ✓ “Following Doshi and Hauser [4], we compute the similarity of each idea and all other ideas in the set by calculating the cosine similarity” |
+| o5 | Pairwise Similarity | score | down | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | pairwise comparison of the idea’s embedding against all other embeddings | p. 5 ✓ “we perform a pairwise comparison of the idea’s embedding against all other embeddings and then average the resulting similarity scores.” |
+| o6 | MST Distance | score | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | mean edge distance (weight) in Minimum Spanning Tree | p. 5 ✓ “We constructed a Minimum Spanning Tree (MST) that maps the relative distances of ideas in the embedding space.” |
+| o7 | Ideas including the word 'sprinkler' | ideas | neutral | performance | output_count | productivity_time (from the kind; the model said other) | output | count of ideas including the word sprinkler | p. 1 ✓ “20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E5 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E6 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Web-search-assisted on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E7 | T2 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E8 | T2 | T2 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E9 | T2 | T2 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E10 | T2 | T2 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E11 | T2 | T2 vs C2 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E12 | T2 | T2 vs C2 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E13 | T2 | T2 vs C3 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E14 | T2 | T2 vs C3 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E15 | T2 | T2 vs C3 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E16 | T2 | T2 vs C3 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E17 | T2 | T2 vs C3 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E18 | T2 | T2 vs C3 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E19 | T2 | T2 vs C2 | O_sprinkler | full sample |  | ai_vs_no_ai |  |  | In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Number of ideas including the word sprinkler, for full sample | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |
-| E20 | T2 | T2 vs C3 | O_sprinkler | full sample |  | ai_vs_no_ai |  |  | In Experiment 2a, ChatGPT-assisted versus Human-only on Number of ideas including the word sprinkler, for full sample | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |
-| E21 | T3 | T3 vs C4 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-Only on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E22 | T3 | T3 vs C4 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-Only on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E23 | T3 | T3 vs C4 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-Only on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E24 | T3 | T3 vs C4 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-Only on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E25 | T3 | T3 vs C4 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-Only on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E26 | T3 | T3 vs C4 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-Only on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E27 | T3 | T3 vs C5 | O1 | full sample |  | human_ai_vs_ai |  | Figure 1, Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E28 | T3 | T3 vs C5 | O2 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E29 | T3 | T3 vs C5 | O3 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E30 | T3 | T3 vs C5 | O4 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E31 | T3 | T3 vs C5 | O5 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E32 | T3 | T3 vs C5 | O6 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E33 | T3 | T4 vs C4 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1 | In Experiment 2b, ChatGPT-Only versus Human-Only on Percentage of unique ideas (threshold 0.8), for full sample | p. 2 ✓ “In the extreme case of study 2b (suggesting a toy for a 7-year-old child using a brick and a fan) only 6% of the Al-generated ideas (ChatGPT-only) were unique compared to 100% of human ideas.” |
-| E34 | T4 | T5 vs C6 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E35 | T4 | T5 vs C6 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E36 | T4 | T5 vs C6 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E37 | T4 | T5 vs C6 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E38 | T4 | T5 vs C6 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E39 | T4 | T5 vs C6 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Web-search-assisted on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E40 | T5 | T6 vs C7 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E41 | T5 | T6 vs C7 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E42 | T5 | T6 vs C7 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E43 | T5 | T6 vs C7 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E44 | T5 | T6 vs C7 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E45 | T5 | T6 vs C7 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E46 | T5 | T7 vs C8 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E47 | T5 | T7 vs C8 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E48 | T5 | T7 vs C8 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E49 | T5 | T7 vs C8 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E50 | T5 | T7 vs C8 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E51 | T5 | T7 vs C8 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E52 | T6 | T8 vs C9 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E53 | T6 | T8 vs C9 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E54 | T6 | T8 vs C9 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E55 | T6 | T8 vs C9 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E56 | T6 | T8 vs C9 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E57 | T6 | T8 vs C9 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E58 | T6 | T9 vs C10 | O1 | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Percentage of unique ideas (threshold 0.8), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E59 | T6 | T9 vs C10 | O2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Percentage of unique ideas (threshold 0.75), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E60 | T6 | T9 vs C10 | O3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Percentage of unique ideas (threshold 0.85), for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E61 | T6 | T9 vs C10 | O4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E62 | T6 | T9 vs C10 | O5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Pairwise Similarity, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
-| E63 | T6 | T9 vs C10 | O6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on MST Distance, for full sample | p. 5 ✓ “Supplementary Table 1 shows the results for all four different metrics across all five experiments.” |
+| e1 | T1 | T1 vs C | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 1, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.80) | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted % Unique Ideas (T=.80) 96% 74% RD = -0.224 Z=-4.926” |
+| e2 | T1 | T1 vs C | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.75) | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted % Unique Ideas (T=.75) 76.9% 57.3% RD = -0.196 z= -3.198” |
+| e3 | T1 | T1 vs C | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.85) | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted % Unique Ideas (T=.85) 98.5% 93.2% RD = -0.053 Z = -2.068” |
+| e4 | T1 | T1 vs C | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Websearch-assisted on Similarity | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted Similarity 0.639 0.648 B = -0.0094 t(231) = -0.363” |
+| e5 | T1 | T1 vs C | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Websearch-assisted on Pairwise Similarity | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted Pairwise Similarity 0.412 0.425 B = -0.0129 t(231) = -0.766” |
+| e6 | T1 | T1 vs C | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 1, ChatGPT-assisted versus Websearch-assisted on MST Distance | p. 5 ✓ “1 Use of paper clips, water bottles, and paper bags Web-search-assisted MST Distance 0.3126 0.3041 Difference = -0.0084” |
+| e7 | T2 | T2 vs C2 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.80) | p. 5 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.80) 91% 70% RD = -0.218 Z = -3.809” |
+| e8 | T2 | T2 vs C2 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.75) | p. 6 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.75) 75% 53.1% RD = 0.219 z= 3.195” |
+| e9 | T2 | T2 vs C2 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.85) | p. 6 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.85) 97% 77.1% RD = 0.199 z=4.178” |
+| e10 | T2 | T2 vs C2 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on Similarity | p. 6 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted Similarity 0.637 0.7 B = -0.0630 t(288) = -2.406” |
+| e11 | T2 | T2 vs C2 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on Pairwise Similarity | p. 6 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted Pairwise Similarity 0.411 0.495 B = -0.0838 t(288) = -4.780” |
+| e12 | T2 | T2 vs C2 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on MST Distance | p. 6 ✗ “2a Repurpose old tennis racket and garden hose Web-search-assisted MST Distance 0.3272 0.2474 Difference = -0.0798” |
+| e13 | T2 | T2 vs C3 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on % Unique Ideas (T=.80) | p. 6 ✓ “Human-only % Unique Ideas 92% 70% RD = -0.212 Z = -3.754 (T=.80) 95% Cl [-0.081, -0” |
+| e14 | T2 | T2 vs C3 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on % Unique Ideas (T=.75) | p. 6 ✓ “Human-only % Unique Ideas (T=.75) 72.6% 53.1% RD = -0.195 Z = -2.789” |
+| e15 | T2 | T2 vs C3 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on % Unique Ideas (T=.85) | p. 6 ✓ “Human-only % Unique Ideas (T=.85) 97.9% 77.1% RD = -0.208 z= -4.339” |
+| e16 | T2 | T2 vs C3 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on Similarity | p. 6 ✓ “Human-only Similarity 0.671 0.7 B = -0.0290 t(288) = -1.092” |
+| e17 | T2 | T2 vs C3 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on Pairwise Similarity | p. 6 ✓ “Human-only Pairwise Similarity 0.455 0.495 B = -0.0394 t(288) = -2.216” |
+| e18 | T2 | T2 vs C3 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2a, ChatGPT-assisted versus Human-only on MST Distance | p. 6 ✓ “Human-only MST Distance 0.3129 0.2474 Difference = -0.0655” |
+| e19 | T2 | T2 vs C2 | o7 | full sample |  | ai_vs_no_ai |  |  | In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on Ideas including the word 'sprinkler' | p. 1 ✓ “20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |
+| e20 | T2 | T2 vs C3 | o7 | full sample |  | ai_vs_no_ai |  |  | In Experiment 2a, ChatGPT-assisted versus Human-only on Ideas including the word 'sprinkler' | p. 1 ✓ “20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |
+| e21 | T3 | T3 vs C4 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 2b, ChatGPT-Human versus Human-only on % Unique Ideas (T=.80) | p. 6 ✓ “Human-only % Unique Ideas (T=.80) 100% 41.2% RD = -0.588 z= -9.075 p < 0.001” |
+| e22 | T3 | T3 vs C4 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-only on % Unique Ideas (T=.75) | p. 6 ✓ “Human-only % Unique Ideas (T=.75) 88.8% 16.7% RD = -0.721 z= -10.204 p < 0.001” |
+| e23 | T3 | T3 vs C4 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-only on % Unique Ideas (T=.85) | p. 6 ✓ “Human-only % Unique Ideas (T=.85) 100% 71.6% RD = -0.284 z= -5.709” |
+| e24 | T3 | T3 vs C4 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-only on Similarity | p. 6 ✓ “and an unused Similarity 0.660 0.796 B = -0.1356 t(297) = -11.500” |
+| e25 | T3 | T3 vs C4 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-only on Pairwise Similarity | p. 6 ✓ “[-0.159, -0.112], p< 0.001 Pairwise Similarity 0.442 0.637 B = -0.1956 t(297) = -23.045” |
+| e26 | T3 | T3 vs C4 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus Human-only on MST Distance | p. 6 ✓ “Human-only MST Distance 0.3484 0.1761 Difference = -0.1723” |
+| e27 | T3 | T3 vs C5 | o1 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1, Figure 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on % Unique Ideas (T=.80) | p. 6 ✓ “GPT-only % Unique Ideas 6% 41.2% RD = 0.352 z=5.873 (T=.80) 95% Cl (0.222, 0” |
+| e28 | T3 | T3 vs C5 | o2 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on % Unique Ideas (T=.75) | p. 6 ✓ “GPT-only % Unique Ideas (T=.75) 4% 16.7% RD = 0.127 z=2.949 p = 0.010” |
+| e29 | T3 | T3 vs C5 | o3 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on % Unique Ideas (T=.85) | p. 6 ✓ “GPT-only % Unique Ideas (T=.85) 24% 71.6% RD = 0.476 Z=6.766” |
+| e30 | T3 | T3 vs C5 | o4 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on Similarity | p. 6 ✓ “p< 0,001 Similarity 0.869 0.796 B = 0.0725 (297) = 6.179” |
+| e31 | T3 | T3 vs C5 | o5 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on Pairwise Similarity | p. 6 ✓ “p< 0.001 Pairwise Similarity 0.757 0.637 B = 0.1196 (297) = 14.171” |
+| e32 | T3 | T3 vs C5 | o6 | full sample |  | human_ai_vs_ai |  | Supplementary Table 1 | In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on MST Distance | p. 6 ✓ “p< 0.001 MST Distance 0.1193 0.1761 Difference = 0.0568” |
+| e33 | T4 | T4 vs C6 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 3, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.80) | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted % Unique Ideas (T=.80) 100% 88% RD = -0.116 Z = -3.486” |
+| e34 | T4 | T4 vs C6 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.75) | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted % Unique Ideas (T=.75) 100% 76.8% RD = -0.232” |
+| e35 | T4 | T4 vs C6 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.85) | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted % Unique Ideas (T=.85) 100% 95.8% RD = -0.042 Z = -2.063” |
+| e36 | T4 | T4 vs C6 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Websearch-assisted on Similarity | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted Similarity 0.608 0.645 B = -0.0373 t(192) = -2.096” |
+| e37 | T4 | T4 vs C6 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Websearch-assisted on Pairwise Similarity | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted Pairwise Similarity 0.376 0.422 B = -0.0466 t(192) = -4.152” |
+| e38 | T4 | T4 vs C6 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 3, ChatGPT-assisted versus Websearch-assisted on MST Distance | p. 7 ✓ “3 Creative design for a dining table Web-search-assisted MST Distance 0.4019 0.3319 Difference = -0.0700” |
+| e39 | T5 | T5 vs C7 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 4, ChatGPT (low) versus Websearch (low) on % Unique Ideas (T=.80) | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) % Unique Ideas (T=.80) 100% 94% RD = -0.064” |
+| e40 | T5 | T5 vs C7 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (low) versus Websearch (low) on % Unique Ideas (T=.75) | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) % Unique Ideas (T=.75)” |
+| e41 | T5 | T5 vs C7 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (low) versus Websearch (low) on % Unique Ideas (T=.85) | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) % Unique Ideas (T=.85) 100% 97.3% RD = -0.027” |
+| e42 | T5 | T5 vs C7 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (low) versus Websearch (low) on Similarity | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) Similarity 0.447 0.524” |
+| e43 | T5 | T5 vs C7 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (low) versus Websearch (low) on Pairwise Similarity | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) Pairwise Similarity 0.208 0.281” |
+| e44 | T5 | T5 vs C7 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (low) versus Websearch (low) on MST Distance | p. 7 ✓ “4 Creative gift for a teenage girl Web-search-assisted (low) compared with GPT (low) MST Distance 0.5014 0.4059 Difference = -0.0954” |
+| e45 | T5 | T6 vs C8 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 4, ChatGPT (high) versus Websearch (high) on % Unique Ideas (T=.80) | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) % Unique Ideas (T=.80) 99% 93% RD = -0.059” |
+| e46 | T5 | T6 vs C8 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (high) versus Websearch (high) on % Unique Ideas (T=.75) | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) % Unique Ideas (T=.75) 96.5% 88.6% RD = -0.079” |
+| e47 | T5 | T6 vs C8 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (high) versus Websearch (high) on % Unique Ideas (T=.85) | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) % Unique Ideas (T=.85) 99.1% 97.7% RD = -0.014 Z = -0.813” |
+| e48 | T5 | T6 vs C8 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (high) versus Websearch (high) on Similarity | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) Similarity 0.464 0.526 B = -0.0625 t(396) = -2.816” |
+| e49 | T5 | T6 vs C8 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (high) versus Websearch (high) on Pairwise Similarity | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) Pairwise Similarity 0.221 0.284 B = -0.0629 t(396) = -5.628” |
+| e50 | T5 | T6 vs C8 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 4, ChatGPT (high) versus Websearch (high) on MST Distance | p. 7 ✓ “Web-search-assisted (high) compared with GPT (high) MST Distance 0.4856 0.4155 Difference = -0.0701 p = 0.007” |
+| e51 | T6 | T7 vs C9 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on % Unique Ideas (T=.80) | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) % Unique Ideas (T=.80) 98% 59% RD = -0.387” |
+| e52 | T6 | T7 vs C9 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on % Unique Ideas (T=.75) | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) % Unique Ideas (T=.75)” |
+| e53 | T6 | T7 vs C9 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on % Unique Ideas (T=.85) | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) % Unique Ideas (T=.85)” |
+| e54 | T6 | T7 vs C9 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on Similarity | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) Similarity 0.576 0.730 B = -0.1546 t(379) = -6.207” |
+| e55 | T6 | T7 vs C9 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on Pairwise Similarity | p. 7 ✓ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) Pairwise Similarity 0.338 0.537 B = -0.1991 t(379) = -11.938” |
+| e56 | T6 | T7 vs C9 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on MST Distance | p. 8 ✗ “5 Repurpose an old flashlight and a can of [??] hair spray (base empathy) compared with GPT (base empathy) MST Distance 0.3878 0.245 Difference = -0.1428” |
+| e57 | T6 | T8 vs C10 | o1 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1, Figure 1 | In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on % Unique Ideas (T=.80) | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) % Unique Ideas (T=.80) 98% 63% RD = -0.346” |
+| e58 | T6 | T8 vs C10 | o2 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on % Unique Ideas (T=.75) | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) % Unique Ideas (T=.75) 91.4% 50% RD = -0.414” |
+| e59 | T6 | T8 vs C10 | o3 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on % Unique Ideas (T=.85) | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) % Unique Ideas (T=.85) 97.5% 83.3% RD = -0.142 Z=-3.140” |
+| e60 | T6 | T8 vs C10 | o4 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on Similarity | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) Similarity 0.620 0.705 B = -0.0852 t(379) = -3.351” |
+| e61 | T6 | T8 vs C10 | o5 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on Pairwise Similarity | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) Pairwise Similarity 0.391 0.502 B = -0.1102 t(379) = -6.478” |
+| e62 | T6 | T8 vs C10 | o6 | full sample |  | ai_vs_no_ai |  | Supplementary Table 1 | In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on MST Distance | p. 8 ✓ “Web-search-assisted (high empathy) compared with GPT (high empathy) MST Distance 0.3648 0.2526 Difference = -0.1121” |
 
 ## b. The exhibits as printed
 
@@ -269,539 +267,535 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.8), for full sample
+### e1 — In Experiment 1, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.80)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1 | main | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) |  | 96 |  |  | 74 |  |  | RD = -0.224 | -0.224 | mean_difference |  |  | [-0.315, -0.133] | 0.001 | p<0.001 | Z=-4.926 |  | p. 5 ✓ “Unique Ideas 96% 74% RD = -0.224 Z=-4.926” |  |
+| est_e1 | main | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.80) | Raw difference (means in percent, effect as proportion) |  | 96 |  |  | 74 |  |  | -0.224 | -0.224 | mean_difference | percentage_points |  | [-0.315, -0.133] |  | <0.001 | Z=-4.926 |  | p. 5 ✓ “\| 1 \| Use of paper clips, water bottles, and paper bags \| Web-search-assisted \| % Unique Ideas (T=.80) \| 96% \| 74% \| RD = -0.224 \| Z=-4.926 \|” |  |
 
-*Why est_E1 is the main estimate:* The authors state: "Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8"
+*Why est_e1 is the main estimate:* Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].
 
-### E2 — In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.75), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2 | main | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) |  | 76.9 |  |  | 57.3 |  |  | RD = -0.196 | -0.196 | mean_difference |  |  | [-0.316, -0.077] | 0.001 | p= 0,001 | z= -3.198 |  | p. 5 ✓ “Unique Ideas 76.9% 57.3% RD = -0.196 z= -3.198” |  |
-
-*Why est_E2 is the main estimate:* The authors state: "To ensure that our conclusions do not depend on the use of this specific diversity operationalization, we report supplementary analyses using different thresholds"
-
-### E3 — In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.85), for full sample
+### e2 — In Experiment 1, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.75)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3 | main | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) |  | 98.5 |  |  | 93.2 |  |  | RD = -0.053 | -0.053 | mean_difference |  |  | [-0.106, 0.0] | 0.039 | p = 0.039 | Z = -2,068 |  | p. 5 ✓ “Unique Ideas 98.5% 93.2% RD = -0.053 Z = -2,068” |  |
+| est_e2 | main | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.75) | Raw difference (means in percent, effect as proportion) |  | 76.9 |  |  | 57.3 |  |  | -0.196 | -0.196 | mean_difference | percentage_points |  | [-0.316, -0.077] | 0.001 |  | z= -3.198 |  | p. 5 ✓ “\|  \|  \|  \| % Unique Ideas (T=.75) \| 76.9% \| 57.3% \| RD = -0.196 \| z= -3.198 \|” |  |
 
-*Why est_E3 is the main estimate:* Alternative threshold reported as supplementary analysis
+*Why est_e2 is the main estimate:* Supplementary analyses using different thresholds
 
-### E4 — In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4 | main | Supplementary Table 1, panel 1, col GPT-aided Diversity, row Similarity | Similarity |  | 0.639 |  |  | 0.648 |  |  | B = -0.0094 | -0.0094 | regression_coefficient |  |  | [-0.061, 0.042] | 0.717 | p=0.717 | t(231) = -0.363 |  | p. 5 ✓ “Similarity 0.639 0.648 B = -0.0094 (231) = -0.363” |  |
-
-*Why est_E4 is the main estimate:* Alternative metric reported as supplementary analysis
-
-### E5 — In Experiment 1, ChatGPT-assisted versus Web-search-assisted on Pairwise Similarity, for full sample
+### e3 — In Experiment 1, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.85)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5 | main | Supplementary Table 1, panel 1, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity |  | 0.412 |  |  | 0.425 |  |  | B = -0.0129 | -0.0129 | regression_coefficient |  |  | [-0.046, 0.02] | 0.445 | p= 0.445 | t(231) = -0.766 |  | p. 5 ✓ “Pairwise Similarity 0.412 0.425 B = -0.0129 (231) = -0.766” |  |
+| est_e3 | main | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.85) | Raw difference (means in percent, effect as proportion) |  | 98.5 |  |  | 93.2 |  |  | -0.053 | -0.053 | mean_difference | percentage_points |  | [-0.106, 0.0] | 0.039 |  | Z = -2,068 |  | p. 5 ✓ “\|  \|  \|  \| % Unique Ideas (T=.85) \| 98.5% \| 93.2% \| RD = -0.053 \| Z = -2,068 \|” |  |
 
-*Why est_E5 is the main estimate:* Alternative metric reported as supplementary analysis
+*Why est_e3 is the main estimate:* Supplementary analyses using different thresholds
 
-### E6 — In Experiment 1, ChatGPT-assisted versus Web-search-assisted on MST Distance, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6 | main | Supplementary Table 1, panel 1, col GPT-aided Diversity, row MST Distance | MST Distance |  | 0.3126 |  |  | 0.3041 |  |  | Difference = -0.0084 | -0.0084 | mean_difference |  |  | [-0.0533, 0.0193] | 0.681 | p=0.681 |  |  | p. 5 ✓ “MST Distance \| 0.3126 \| 0.3041 \| Difference = -0.0084 \| p=0.681” |  |
-
-*Why est_E6 is the main estimate:* Alternative metric reported as supplementary analysis
-
-### E7 — In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.8), for full sample
+### e4 — In Experiment 1, ChatGPT-assisted versus Websearch-assisted on Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Web-search |  | 91 |  |  | 70 |  |  | RD = -0.218 | -0.218 | mean_difference |  |  | [-0.349, -0.087] | 0.001 | p< 0.001 | Z = -3.809 |  | p. 5 ✓ “Unique Ideas 91% 70% RD = -0.218 Z = -3.809” |  |
+| est_e4 | main | Supplementary Table 1, panel 1, col Effect Size, row Similarity | Regression coefficient |  | 0.639 |  |  | 0.648 |  |  | -0.0094 | -0.0094 | regression_coefficient | score |  | [-0.061, 0.042] | 0.717 |  | t(231) = -0.363 |  | p. 5 ✓ “\|  \|  \|  \| Similarity \| 0.639 \| 0.648 \| B = -0.0094 \| t(231) = -0.363 \|” |  |
 
-*Why est_E7 is the main estimate:* Primary metric (T=0.80) for this experimental condition
+*Why est_e4 is the main estimate:* Alternative metrics
 
-### E8 — In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.75), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Web-search |  | 75 |  |  | 53.1 |  |  | RD = 0.219 | 0.219 | mean_difference |  |  | [0.059, 0.379] | 0.004 | p = 0.004 | z= 3,195 |  | p. 6 ✓ “Unique Ideas 75% 53.1% RD = 0.219 z= 3,195” |  |
-
-*Why est_E8 is the main estimate:* Alternative threshold for this condition
-
-### E9 — In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.85), for full sample
+### e5 — In Experiment 1, ChatGPT-assisted versus Websearch-assisted on Pairwise Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Web-search |  | 97 |  |  | 77.1 |  |  | RD = 0.199 | 0.199 | mean_difference |  |  | [0.089, 0.31] | 0.001 | p< 0.001 | z=4.178 |  | p. 6 ✓ “Unique Ideas 97% 77.1% RD = 0.199 z=4.178” |  |
+| est_e5 | main | Supplementary Table 1, panel 1, col Effect Size, row Pairwise Similarity | Regression coefficient |  | 0.412 |  |  | 0.425 |  |  | -0.0129 | -0.0129 | regression_coefficient | score |  | [-0.046, 0.02] | 0.445 |  | t(231) = -0.766 |  | p. 5 ✓ “\|  \|  \|  \| Pairwise Similarity \| 0.412 \| 0.425 \| B = -0.0129 \| t(231) = -0.766 \|” |  |
 
-*Why est_E9 is the main estimate:* Alternative threshold for this condition
+*Why est_e5 is the main estimate:* Alternative metrics
 
-### E10 — In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Similarity | Similarity vs Web-search |  | 0.637 |  |  |  |  |  | B = -0.0630 | -0.063 | regression_coefficient |  |  | [-0.115, -0.011] | 0.017 | p=0.017 | 1(288) = -2.406 |  | p. 6 ✓ “Similarity \| 0.637 \| 07 \| B = -0.0630 \| 1(288) = -2.406” |  |
-
-*Why est_E10 is the main estimate:* Alternative metric for this condition
-
-### E11 — In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Pairwise Similarity, for full sample
+### e6 — In Experiment 1, ChatGPT-assisted versus Websearch-assisted on MST Distance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Web-search |  | 0.411 |  |  | 0.495 |  |  | B = -0.0838 | -0.0838 | regression_coefficient |  |  | [-0.118, -0.049] | 0.001 | p< 0.001 | t(288) = -4.780 |  | p. 6 ✓ “Pairwise Similarity \| 0.411 \| 0.495 \| B = -0.0838 \| t(288) = -4.780” |  |
+| est_e6 | main | Supplementary Table 1, panel 1, col Effect Size, row MST Distance | Raw difference |  | 0.3126 |  |  | 0.3041 |  |  | -0.0084 | -0.0084 | mean_difference | distance |  | [-0.0533, 0.0193] | 0.681 |  |  |  | p. 5 ✓ “\|  \|  \|  \| MST Distance \| 0.3126 \| 0.3041 \| Difference = -0.0084 \| p=0.681 \|” |  |
 
-*Why est_E11 is the main estimate:* Alternative metric for this condition
+*Why est_e6 is the main estimate:* Alternative metrics
 
-### E12 — In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on MST Distance, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row MST Distance | MST Distance vs Web-search |  | 0.3272 |  |  | 0.2474 |  |  | Difference = -0.0798 | -0.0798 | mean_difference |  |  | [-0.0395, -0.1225] | 0.001 | p<0.001 |  |  | p. 6 ✓ “MST Distance \| 0.3272 \| 0.2474 \| Difference = -0.0798 \| p<0.001” |  |
-
-*Why est_E12 is the main estimate:* Alternative metric for this condition
-
-### E13 — In Experiment 2a, ChatGPT-assisted versus Human-only on Percentage of unique ideas (threshold 0.8), for full sample
+### e7 — In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.80)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Human-only |  | 92 |  |  | 70 |  |  | RD = -0.212 | -0.212 | mean_difference |  |  | [-0.081, -0.344] | 0.001 | p< 0.001 | Z = -3.754 |  | p. 6 ✓ “Unique Ideas 92% 70% RD = -0.212 Z = -3.754” |  |
+| est_e7 | main | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.80) | Raw difference (means in percent, effect as proportion) |  | 91.0 |  |  | 70.0 |  |  | -0.218 | -0.218 | mean_difference | percentage_points |  | [-0.349, -0.087] |  | < 0.001 | Z = -3.809 |  | p. 5 ✗ “\| 2a \| Repurpose old tennis racket and garden hose \| Web-search-assisted \| % Unique Ideas (T=.80) \| 91% \| 70% \| RD = -0.218 \| Z = -3.809 \|” |  |
 
-*Why est_E13 is the main estimate:* Primary metric (T=0.80) for this experimental condition
+*Why est_e7 is the main estimate:* Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].
 
-### E14 — In Experiment 2a, ChatGPT-assisted versus Human-only on Percentage of unique ideas (threshold 0.75), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Human-only |  | 72.6 |  |  | 53.1 |  |  | RD = -0.195 | -0.195 | mean_difference |  |  | [-0.359, -0.031] | 0.016 | p=0.016 | Z = -2.789 |  | p. 6 ✓ “Unique Ideas 72.6% 53.1% RD = -0.195 Z = -2.789” |  |
-
-*Why est_E14 is the main estimate:* Alternative threshold for this condition
-
-### E15 — In Experiment 2a, ChatGPT-assisted versus Human-only on Percentage of unique ideas (threshold 0.85), for full sample
+### e8 — In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.75)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Human-only |  | 97.9 |  |  | 77.1 |  |  | RD = -0.208 | -0.208 | mean_difference |  |  | [-0.317, -0.1] | 0.001 | p<0.001 | z= -4.339 |  | p. 6 ✓ “Unique Ideas 97.9% 77.1% RD = -0.208 z= -4.339” |  |
+| est_e8 | main | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.75) | Raw difference (means in percent, effect as proportion) |  | 75.0 |  |  | 53.1 |  |  | 0.219 | 0.219 | mean_difference | percentage_points |  | [0.059, 0.379] | 0.004 |  | z= 3,195 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.75) \| 75% \| 53.1% \| RD = 0.219 \| z= 3,195 \|” |  |
 
-*Why est_E15 is the main estimate:* Alternative threshold for this condition
+*Why est_e8 is the main estimate:* Supplementary analyses using different thresholds
 
-### E16 — In Experiment 2a, ChatGPT-assisted versus Human-only on Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Similarity | Similarity vs Human-only |  | 0.671 |  |  | 0.7 |  |  | B = -0.0290 | -0.029 | regression_coefficient |  |  | [-0.081, 0.023] | 0.276 | p=0.276 | t(288) = -1.092 |  | p. 6 ✓ “Similarity \| 0.671 \| 0.7 \| B = -0.0290 \| t(288) = -1.092” |  |
-
-*Why est_E16 is the main estimate:* Alternative metric for this condition
-
-### E17 — In Experiment 2a, ChatGPT-assisted versus Human-only on Pairwise Similarity, for full sample
+### e9 — In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.85)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Human-only |  | 0.455 |  |  | 0.495 |  |  | B = -0.0394 | -0.0394 | regression_coefficient |  |  | [-0.074, -0.004] | 0.027 | p= 0.027 | t(288) = -2.216 |  | p. 6 ✓ “Pairwise Similarity 0.455 0.495 B = -0.0394 (288) = -2.216” |  |
+| est_e9 | main | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.85) | Raw difference (means in percent, effect as proportion) |  | 97.0 |  |  | 77.1 |  |  | 0.199 | 0.199 | mean_difference | percentage_points |  | [0.089, 0.31] |  | < 0.001 | z=4.178 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.85) \| 97% \| 77.1% \| RD = 0.199 \| z=4.178 \|” |  |
 
-*Why est_E17 is the main estimate:* Alternative metric for this condition
+*Why est_e9 is the main estimate:* Supplementary analyses using different thresholds
 
-### E18 — In Experiment 2a, ChatGPT-assisted versus Human-only on MST Distance, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18 | main | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row MST Distance | MST Distance vs Human-only |  | 0.3129 |  |  | 0.2474 |  |  | Difference = -0.0655 | -0.0655 | mean_difference |  |  | [-0.1033, -0.027] | 0.001 | p< 0.001 |  |  | p. 6 ✓ “MST Distance \| 0.3129 \| 0.2474 \| Difference = -0.0655 \| p< 0.001” |  |
-
-*Why est_E18 is the main estimate:* Alternative metric for this condition
-
-### E19 — In Experiment 2a, ChatGPT-assisted versus Web-search-assisted on Number of ideas including the word sprinkler, for full sample
+### e10 — In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19 | main | text | Number of ideas including sprinkler vs Web-search |  | 7 |  | 96 | 20 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |  |
+| est_e10 | main | Supplementary Table 1, panel 2a, col Effect Size, row Similarity | Regression coefficient |  | 0.637 |  |  | 7.0 |  |  | -0.0630 | -0.063 | regression_coefficient | score |  | [-0.115, -0.011] | 0.017 |  | 1(288) = -2.406 |  | p. 6 ✓ “\|  \|  \|  \| Similarity \| 0.637 \| 07 \| B = -0.0630 \| 1(288) = -2.406 \|” |  |
 
-*Why est_E19 is the main estimate:* An additional illustrative example mentioned in text
+*Why est_e10 is the main estimate:* Alternative metrics
 
-### E20 — In Experiment 2a, ChatGPT-assisted versus Human-only on Number of ideas including the word sprinkler, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20 | main | text | Number of ideas including sprinkler vs Human-only |  | 12 |  | 96 | 20 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |  |
-
-*Why est_E20 is the main estimate:* An additional illustrative example mentioned in text
-
-### E21 — In Experiment 2b, ChatGPT-Human versus Human-Only on Percentage of unique ideas (threshold 0.8), for full sample
+### e11 — In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on Pairwise Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Human-only |  | 100 |  |  | 41.2 |  |  | RD = -0.588 | -0.588 | mean_difference |  |  | [-0.705, -0.472] | 0.001 | p< 0.001 | z= -9.075 |  | p. 6 ✓ “Unique Ideas 100% 41.2% RD = -0.588 z= -9.075” |  |
+| est_e11 | main | Supplementary Table 1, panel 2a, col Effect Size, row Pairwise Similarity | Regression coefficient |  | 0.411 |  |  | 0.495 |  |  | -0.0838 | -0.0838 | regression_coefficient | score |  | [-0.118, -0.049] |  | < 0.001 | t(288) = -4.780 |  | p. 6 ✓ “\|  \|  \|  \| Pairwise Similarity \| 0.411 \| 0.495 \| B = -0.0838 \| t(288) = -4.780 \|” |  |
 
-*Why est_E21 is the main estimate:* Primary metric (T=0.80) for this experimental condition
+*Why est_e11 is the main estimate:* Alternative metrics
 
-### E22 — In Experiment 2b, ChatGPT-Human versus Human-Only on Percentage of unique ideas (threshold 0.75), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Human-only |  | 88.8 |  |  | 16.7 |  |  | RD = -0.721 | -0.721 | mean_difference |  |  | [-0.838, -0.604] | 0.001 | p< 0.001 | z= -10.204 |  | p. 6 ✓ “Unique Ideas 88.8% 16.7% RD = -0.721 z= -10.204” |  |
-
-*Why est_E22 is the main estimate:* Alternative threshold for this condition
-
-### E23 — In Experiment 2b, ChatGPT-Human versus Human-Only on Percentage of unique ideas (threshold 0.85), for full sample
+### e12 — In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on MST Distance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E23 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Human-only |  | 100 |  |  | 71.6 |  |  | RD = -0.284 | -0.284 | mean_difference |  |  | [-0.391, -0.177] | 0.001 | p< 0.001 | z= -5.709 |  | p. 6 ✓ “Unique Ideas 100% 71.6% RD = -0.284 z= -5.709” |  |
+| est_e12 | main | Supplementary Table 1, panel 2a, col Effect Size, row MST Distance | Raw difference |  | 0.3272 |  |  | 0.2474 |  |  | -0.0798 | -0.0798 | mean_difference | distance |  | [-0.0395, -0.1225] |  | <0.001 |  |  | p. 6 ✓ “\|  \|  \|  \| MST Distance \| 0.3272 \| 0.2474 \| Difference = -0.0798 \| p<0.001 \|” |  |
 
-*Why est_E23 is the main estimate:* Alternative threshold for this condition
+*Why est_e12 is the main estimate:* Alternative metrics
 
-### E24 — In Experiment 2b, ChatGPT-Human versus Human-Only on Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E24 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Similarity | Similarity vs Human-only |  | 0.66 |  |  | 0.796 |  |  | B = -0.1356 | -0.1356 | regression_coefficient |  |  | [-0.159, -0.112] | 0.001 | p< 0.001 | t(297) = -11.500 |  | p. 6 ✓ “Similarity \| 0.660 \| 0.796 \| B = -0.1356 \| t(297) = -11.500” |  |
-
-*Why est_E24 is the main estimate:* Alternative metric for this condition
-
-### E25 — In Experiment 2b, ChatGPT-Human versus Human-Only on Pairwise Similarity, for full sample
+### e13 — In Experiment 2a, ChatGPT-assisted versus Human-only on % Unique Ideas (T=.80)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E25 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Human-only |  | 0.442 |  |  | 0.637 |  |  | B = -0.1956 | -0.1956 | regression_coefficient |  |  | [-0.212, -0.179] | 0.001 | p< 0.001 | t(297) = -23.045 |  | p. 6 ✓ “Pairwise Similarity \| 0.442 \| 0.637 \| B = -0.1956 \| t(297) = -23.045” |  |
+| est_e13 | main | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.80) | Raw difference (means in percent, effect as proportion) |  | 92.0 |  |  | 70.0 |  |  | -0.212 | -0.212 | mean_difference | percentage_points |  | [-0.081, -0.344] |  | < 0.001 | Z = -3.754 |  | p. 6 ✓ “\|  \|  \| Human-only \| % Unique Ideas (T=.80) \| 92% \| 70% \| RD = -0.212 \| Z = -3.754 \|” |  |
 
-*Why est_E25 is the main estimate:* Alternative metric for this condition
+*Why est_e13 is the main estimate:* Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].
 
-### E26 — In Experiment 2b, ChatGPT-Human versus Human-Only on MST Distance, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E26 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row MST Distance | MST Distance vs Human-only |  | 0.3484 |  |  | 0.1761 |  |  | Difference = -0.1723 | -0.1723 | mean_difference |  |  | [-0.2064, -0.1372] | 0.001 | p<0.001 |  |  | p. 6 ✓ “MST Distance \| 0.3484 \| 0.1761 \| Difference = -0.1723 \| p<0.001” |  |
-
-*Why est_E26 is the main estimate:* Alternative metric for this condition
-
-### E27 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Percentage of unique ideas (threshold 0.8), for full sample
+### e14 — In Experiment 2a, ChatGPT-assisted versus Human-only on % Unique Ideas (T=.75)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E27 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs GPT-only |  | 6 |  |  | 41.2 |  |  | RD = 0.352 | 0.352 | mean_difference |  |  | [0.222, 0.482] | 0.001 | p< 0.001 | z=5.873 |  | p. 6 ✓ “Unique Ideas 6% 41.2% RD = 0.352 z=5.873” |  |
+| est_e14 | main | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.75) | Raw difference (means in percent, effect as proportion) |  | 72.6 |  |  | 53.1 |  |  | -0.195 | -0.195 | mean_difference | percentage_points |  | [-0.359, -0.031] | 0.016 |  | Z = -2.789 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.75) \| 72.6% \| 53.1% \| RD = -0.195 \| Z = -2.789 \|” |  |
 
-*Why est_E27 is the main estimate:* Primary metric (T=0.80) for this experimental condition
+*Why est_e14 is the main estimate:* Supplementary analyses using different thresholds
 
-### E28 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Percentage of unique ideas (threshold 0.75), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E28 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs GPT-only |  | 4 |  |  | 16.7 |  |  | RD = 0.127 | 0.127 | mean_difference |  |  | [0.027, 0.227] | 0.01 | p =0.010 | Z=2.949 |  | p. 6 ✓ “% Unique Ideas (T=.75) \| 4% \| 16.7% \| RD = 0.127 \| Z=2.949” |  |
-
-*Why est_E28 is the main estimate:* Alternative threshold for this condition
-
-### E29 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Percentage of unique ideas (threshold 0.85), for full sample
+### e15 — In Experiment 2a, ChatGPT-assisted versus Human-only on % Unique Ideas (T=.85)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E29 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs GPT-only |  | 24 |  |  | 71.6 |  |  | RD = 0.476 | 0.476 | mean_difference |  |  | [0.328, 0.624] | 0.001 | p< 0,001 | Z=6.766 |  | p. 6 ✓ “Unique Ideas 24% 71.6% RD = 0.476 Z=6.766” |  |
+| est_e15 | main | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.85) | Raw difference (means in percent, effect as proportion) |  | 97.9 |  |  | 77.1 |  |  | -0.208 | -0.208 | mean_difference | percentage_points |  | [-0.317, -0.1] |  | <0.001 | z= -4.339 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.85) \| 97.9% \| 77.1% \| RD = -0.208 \| z= -4.339 \|” |  |
 
-*Why est_E29 is the main estimate:* Alternative threshold for this condition
+*Why est_e15 is the main estimate:* Supplementary analyses using different thresholds
 
-### E30 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E30 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Similarity | Similarity vs GPT-only |  | 0.869 |  |  | 0.796 |  |  | B = 0.0725 | 0.0725 | regression_coefficient |  |  | [0.049, 0.096] | 0.001 | p< 0.001 | t(297) = 6.179 |  | p. 6 ✓ “Similarity 0.869 0.796 B = 0.0725 (297) = 6.179” |  |
-
-*Why est_E30 is the main estimate:* Alternative metric for this condition
-
-### E31 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on Pairwise Similarity, for full sample
+### e16 — In Experiment 2a, ChatGPT-assisted versus Human-only on Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E31 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs GPT-only |  | 0.757 |  |  | 0.637 |  |  | B = 0.1196 | 0.1196 | regression_coefficient |  |  | [0.103, 0.136] | 0.001 | p< 0.001 | t(297) = 14.171 |  | p. 6 ✓ “Pairwise Similarity 0.757 0.637 B = 0.1196 (297) = 14.171” |  |
+| est_e16 | main | Supplementary Table 1, panel 2a, col Effect Size, row Similarity | Regression coefficient |  | 0.671 |  |  | 0.7 |  |  | -0.0290 | -0.029 | regression_coefficient | score |  | [-0.081, 0.023] | 0.276 |  | t(288) = -1.092 |  | p. 6 ✓ “\|  \|  \|  \| Similarity \| 0.671 \| 0.7 \| B = -0.0290 \| t(288) = -1.092 \|” |  |
 
-*Why est_E31 is the main estimate:* Alternative metric for this condition
+*Why est_e16 is the main estimate:* Alternative metrics
 
-### E32 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only (Comparison Group) on MST Distance, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E32 | main | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row MST Distance | MST Distance vs GPT-only |  | 0.1193 |  |  | 0.1761 |  |  | Difference = 0.0568 | 0.0568 | mean_difference |  |  | [0.0386, 0.0757] | 0.001 | p< 0.001 |  |  | p. 6 ✓ “MST Distance \| 0.1193 \| 0.1761 \| Difference = 0.0568 \| p< 0.001” |  |
-
-*Why est_E32 is the main estimate:* Alternative metric for this condition
-
-### E33 — In Experiment 2b, ChatGPT-Only versus Human-Only on Percentage of unique ideas (threshold 0.8), for full sample
+### e17 — In Experiment 2a, ChatGPT-assisted versus Human-only on Pairwise Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E33 | main | text | Percentage of unique ideas (threshold 0.8) vs Human-Only |  | 100 |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 2 ✓ “In the extreme case of study 2b (suggesting a toy for a 7-year-old child using a brick and a fan) only 6% of the Al-generated ideas (ChatGPT-only) were unique compared to 100% of human ideas.” |  |
+| est_e17 | main | Supplementary Table 1, panel 2a, col Effect Size, row Pairwise Similarity | Regression coefficient |  | 0.455 |  |  | 0.495 |  |  | -0.0394 | -0.0394 | regression_coefficient | score |  | [-0.074, -0.004] | 0.027 |  | t(288) = -2.216 |  | p. 6 ✓ “\|  \|  \|  \| Pairwise Similarity \| 0.455 \| 0.495 \| B = -0.0394 \| t(288) = -2.216 \|” |  |
 
-*Why est_E33 is the main estimate:* Stated as the extreme outcome case in the main text
+*Why est_e17 is the main estimate:* Alternative metrics
 
-### E34 — In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.8), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E34 | main | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Web-search |  | 100 |  |  | 88 |  |  | RD = -0.116 | -0.116 | mean_difference |  |  | [-0.18, -0.051] | 0.001 | p<0.001 | Z = -3.486 |  | p. 7 ✓ “Unique Ideas 100% 88% RD = -0.116 Z = -3.486” |  |
-
-*Why est_E34 is the main estimate:* Primary metric (T=0.80) for this experimental condition
-
-### E35 — In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.75), for full sample
+### e18 — In Experiment 2a, ChatGPT-assisted versus Human-only on MST Distance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E35 | main | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Web-search |  | 100 |  |  | 76.8 |  |  | RD = -0.232 | -0.232 | mean_difference |  |  | [-0.316, -0.147] | 0.001 | p< 0.001 | z= -5.085 |  | p. 7 ✓ “Unique Ideas 100% 76.8% RD = -0.232 z= -5.085” |  |
+| est_e18 | main | Supplementary Table 1, panel 2a, col Effect Size, row MST Distance | Raw difference |  | 0.3129 |  |  | 0.2474 |  |  | -0.0655 | -0.0655 | mean_difference | distance |  | [-0.1033, -0.027] |  | < 0.001 |  |  | p. 6 ✓ “\|  \|  \|  \| MST Distance \| 0.3129 \| 0.2474 \| Difference = -0.0655 \| p< 0.001 \|” |  |
 
-*Why est_E35 is the main estimate:* Alternative threshold for this condition
+*Why est_e18 is the main estimate:* Alternative metrics
 
-### E36 — In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Percentage of unique ideas (threshold 0.85), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E36 | main | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Web-search |  | 100 |  |  | 95.8 |  |  | RD = -0.042 | -0.042 | mean_difference |  |  | [-0.082, -0.002] | 0.039 | p = 0.039 | Z = -2.063 |  | p. 7 ✓ “Unique Ideas 100% 95.8% RD = -0.042 Z = -2.063” |  |
-
-*Why est_E36 is the main estimate:* Alternative threshold for this condition
-
-### E37 — In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Similarity, for full sample
+### e19 — In Experiment 2a, ChatGPT-assisted versus Websearch-assisted on Ideas including the word 'sprinkler'
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E37 | main | Supplementary Table 1, panel 3, col GPT-aided Diversity, row Similarity | Similarity vs Web-search |  | 0.608 |  |  | 0.645 |  |  | B = -0.0373 | -0.0373 | regression_coefficient |  |  | [-0.072, -0.002] | 0.037 | p = 0.037 | t(192) = -2.096 |  | p. 7 ✓ “Similarity \| 0.608 \| 0.645 \| B = -0.0373 \| t(192) = -2.096” |  |
+| est_e19 | main | text | Descriptive comparison |  | 7.0 |  | 96 | 20.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |  |
 
-*Why est_E37 is the main estimate:* Alternative metric for this condition
+*Why est_e19 is the main estimate:* Only estimate of this estimand.
 
-### E38 — In Experiment 3, ChatGPT-assisted versus Web-search-assisted on Pairwise Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E38 | main | Supplementary Table 1, panel 3, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Web-search |  | 0.376 |  |  | 0.422 |  |  | B = -0.0466 | -0.0466 | regression_coefficient |  |  | [-0.069, -0.024] | 0.001 | p< 0.001 | t(192) = -4.152 |  | p. 7 ✓ “Pairwise Similarity 0.376 0.422 B = -0.0466 (192) = -4.152” |  |
-
-*Why est_E38 is the main estimate:* Alternative metric for this condition
-
-### E39 — In Experiment 3, ChatGPT-assisted versus Web-search-assisted on MST Distance, for full sample
+### e20 — In Experiment 2a, ChatGPT-assisted versus Human-only on Ideas including the word 'sprinkler'
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E39 | main | Supplementary Table 1, panel 3, col GPT-aided Diversity, row MST Distance | MST Distance vs Web-search |  | 0.4019 |  |  | 0.3319 |  |  | Difference = -0.0700 | -0.07 | mean_difference |  |  | [-0.1101, -0.0335] | 0.001 | p<0.001 |  |  | p. 7 ✓ “MST Distance \| 0.4019 \| 0.3319 \| Difference = -0.0700 \| p<0.001” |  |
+| est_e20 | main | text | Descriptive comparison |  | 12.0 |  | 96 | 20.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 1 ✓ “Indeed, in Lee and Chung’s experiment 2A, 20 out of 96 ChatGPT-aided ideas included the word sprinkler, as opposed to only seven in the web-search-aided condition and 12 in the human-only condition.” |  |
 
-*Why est_E39 is the main estimate:* Alternative metric for this condition
+*Why est_e20 is the main estimate:* Only estimate of this estimand.
 
-### E40 — In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Percentage of unique ideas (threshold 0.8), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E40 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Web-search (low constraint) |  | 100 |  |  | 94 |  |  | RD = -0.064 | -0.064 | mean_difference |  |  | [-0.125, -0.002] | 0.096 | p = 0.096 | Z=-2,409 |  | p. 7 ✓ “Unique Ideas 100% 94% RD = -0.064 Z=-2,409” |  |
-
-*Why est_E40 is the main estimate:* Primary metric (T=0.80) for this experimental condition
-
-### E41 — In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Percentage of unique ideas (threshold 0.75), for full sample
+### e21 — In Experiment 2b, ChatGPT-Human versus Human-only on % Unique Ideas (T=.80)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E41 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Web-search (low constraint) |  | 95.5 |  |  | 88.2 |  |  | RD = -0.073 | -0.073 | mean_difference |  |  | [-0.173, 0.027] | 0.417 | p=0.417 | z=-1.815 |  | p. 7 ✓ “Unique Ideas 95.5% 88.2% RD = -0.073 z=-1.815” |  |
+| est_e21 | main | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.80) | Raw difference (means in percent, effect as proportion) |  | 100.0 |  |  | 41.2 |  |  | -0.588 | -0.588 | mean_difference | percentage_points |  | [-0.705, -0.472] |  | < 0.001 | z= -9.075 |  | p. 6 ✓ “\| 2b \| Create a toy for a 7-year-old child using a paper bag, a leftover construction brick and an unused fan \| Human-only \| % Unique Ideas (T=.80) \| 100% \| 41.2% \| RD = -0.588 \| z= -9.075 \|” |  |
 
-*Why est_E41 is the main estimate:* Alternative threshold for this condition
+*Why est_e21 is the main estimate:* Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].
 
-### E42 — In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Percentage of unique ideas (threshold 0.85), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E42 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Web-search (low constraint) |  | 100 |  |  | 97.3 |  |  | RD = -0.027 | -0.027 | mean_difference |  |  | [-0.068, 0.014] | 0.711 | p=0.711 | z=-1.561 |  | p. 7 ✓ “Unique Ideas 100% 97.3% RD = -0.027 z=-1.561” |  |
-
-*Why est_E42 is the main estimate:* Alternative threshold for this condition
-
-### E43 — In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Similarity, for full sample
+### e22 — In Experiment 2b, ChatGPT-Human versus Human-only on % Unique Ideas (T=.75)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E43 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Similarity | Similarity vs Web-search (low constraint) |  | 0.447 |  |  | 0.524 |  |  | B = -0.0768 | -0.0768 | regression_coefficient |  |  | [-0.121, -0.033] | 0.005 | p = 0.005 | t(396) = -2.816 |  | p. 7 ✓ “Similarity \| 0.447 \| 0.524 \| B = -0.0768 \| t(396) = -2.816” |  |
+| est_e22 | main | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.75) | Raw difference (means in percent, effect as proportion) |  | 88.8 |  |  | 16.7 |  |  | -0.721 | -0.721 | mean_difference | percentage_points |  | [-0.838, -0.604] |  | < 0.001 | z= -10.204 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.75) \| 88.8% \| 16.7% \| RD = -0.721 \| z= -10.204 \|” |  |
 
-*Why est_E43 is the main estimate:* Alternative metric for this condition
+*Why est_e22 is the main estimate:* Supplementary analyses using different thresholds
 
-### E44 — In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on Pairwise Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E44 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Web-search (low constraint) |  | 0.208 |  |  | 0.281 |  |  | B = -0.0597 | -0.0597 | regression_coefficient |  |  | [-0.08, -0.039] | 0.001 | p= 0.001 | t(396) = -3.433 |  | p. 7 ✓ “Pairwise Similarity \| 0.208 \| 0.281 \| B = -0.0597 \| t(396) = -3.433” |  |
-
-*Why est_E44 is the main estimate:* Alternative metric for this condition
-
-### E45 — In Experiment 4, ChatGPT-assisted (low constraint) versus Web-search-assisted (low constraint) on MST Distance, for full sample
+### e23 — In Experiment 2b, ChatGPT-Human versus Human-only on % Unique Ideas (T=.85)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E45 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row MST Distance | MST Distance vs Web-search (low constraint) |  | 0.5014 |  |  | 0.4059 |  |  | Difference = -0.0954 | -0.0954 | mean_difference |  |  | [-0.1309, -0.0362] | 0.001 | p<0.001 |  |  | p. 7 ✓ “MST Distance \| 0.5014 \| 0.4059 \| Difference = -0.0954 \| p<0.001” |  |
+| est_e23 | main | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.85) | Raw difference (means in percent, effect as proportion) |  | 100.0 |  |  | 71.6 |  |  | -0.284 | -0.284 | mean_difference | percentage_points |  | [-0.391, -0.177] |  | < 0.001 | z= -5.709 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.85) \| 100% \| 71.6% \| RD = -0.284 \| z= -5.709 \|” |  |
 
-*Why est_E45 is the main estimate:* Alternative metric for this condition
+*Why est_e23 is the main estimate:* Supplementary analyses using different thresholds
 
-### E46 — In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Percentage of unique ideas (threshold 0.8), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E46 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Web-search (high constraint) |  | 99 |  |  | 93 |  |  | RD = -0.059 | -0.059 | mean_difference |  |  | [-0.134, 0.015] | 0.132 | p=0.132 | Z = -2.289 |  | p. 7 ✓ “Unique Ideas 99% 93% RD = -0.059 Z = -2.289” |  |
-
-*Why est_E46 is the main estimate:* Primary metric (T=0.80) for this experimental condition
-
-### E47 — In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Percentage of unique ideas (threshold 0.75), for full sample
+### e24 — In Experiment 2b, ChatGPT-Human versus Human-only on Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E47 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Web-search (high constraint) |  | 96.5 |  |  | 88.6 |  |  | RD = -0.079 | -0.079 | mean_difference |  |  | [-0.179, 0.022] | 0.176 | p=0.176 | Z = -2.180 |  | p. 7 ✓ “Unique Ideas 96.5% 88.6% RD = -0.079 Z = -2.180” |  |
+| est_e24 | main | Supplementary Table 1, panel 2b, col Effect Size, row Similarity | Regression coefficient |  | 0.66 |  |  | 0.796 |  |  | -0.1356 | -0.1356 | regression_coefficient | score |  | [-0.159, -0.112] |  | < 0.001 | t(297) = -11.500 |  | p. 6 ✓ “\|  \|  \|  \| Similarity \| 0.660 \| 0.796 \| B = -0.1356 \| t(297) = -11.500 \|” |  |
 
-*Why est_E47 is the main estimate:* Alternative threshold for this condition
+*Why est_e24 is the main estimate:* Alternative metrics
 
-### E48 — In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Percentage of unique ideas (threshold 0.85), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E48 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Web-search (high constraint) |  | 99.1 |  |  | 97.7 |  |  | RD = -0.014 | -0.014 | mean_difference |  |  | [-0.062, 0.034] | 1.0 | p= 1.000 | Z = -0,.813 |  | p. 7 ✓ “Unique Ideas 99.1% 97.7% RD = -0.014 Z = -0,.813” |  |
-
-*Why est_E48 is the main estimate:* Alternative threshold for this condition
-
-### E49 — In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Similarity, for full sample
+### e25 — In Experiment 2b, ChatGPT-Human versus Human-only on Pairwise Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E49 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Similarity | Similarity vs Web-search (high constraint) |  | 0.464 |  |  | 0.526 |  |  | B = -0.0625 | -0.0625 | regression_coefficient |  |  | [-0.106, -0.019] | 0.005 | p = 0.005 | t(396) = -2.816 |  | p. 7 ✓ “Similarity 0.464 0.526 B = -0.0625 (396) = -2.816” |  |
+| est_e25 | main | Supplementary Table 1, panel 2b, col Effect Size, row Pairwise Similarity | Regression coefficient |  | 0.442 |  |  | 0.637 |  |  | -0.1956 | -0.1956 | regression_coefficient | score |  | [-0.212, -0.179] |  | < 0.001 | t(297) = -23.045 |  | p. 6 ✓ “\|  \|  \|  \| Pairwise Similarity \| 0.442 \| 0.637 \| B = -0.1956 \| t(297) = -23.045 \|” |  |
 
-*Why est_E49 is the main estimate:* Alternative metric for this condition
+*Why est_e25 is the main estimate:* Alternative metrics
 
-### E50 — In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on Pairwise Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E50 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Web-search (high constraint) |  | 0.221 |  |  | 0.284 |  |  | B = -0.0629 | -0.0629 | regression_coefficient |  |  | [-0.085, -0.041] | 0.001 | p< 0.001 | t(396) = -5.628 |  | p. 7 ✓ “Pairwise Similarity \| 0.221 \| 0.284 \| B = -0.0629 \| t(396) = -5.628” |  |
-
-*Why est_E50 is the main estimate:* Alternative metric for this condition
-
-### E51 — In Experiment 4, ChatGPT-assisted (high constraint) versus Web-search-assisted (high constraint) on MST Distance, for full sample
+### e26 — In Experiment 2b, ChatGPT-Human versus Human-only on MST Distance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E51 | main | Supplementary Table 1, panel 4, col GPT-aided Diversity, row MST Distance | MST Distance vs Web-search (high constraint) |  | 0.4856 |  |  | 0.4155 |  |  | Difference = -0.0701 | -0.0701 | mean_difference |  |  | [-0.128, -0.0383] | 0.007 | p = 0.007 |  |  | p. 7 ✓ “MST Distance \| 0.4856 \| 0.4155 \| Difference = -0.0701 \| p = 0.007” |  |
+| est_e26 | main | Supplementary Table 1, panel 2b, col Effect Size, row MST Distance | Raw difference |  | 0.3484 |  |  | 0.1761 |  |  | -0.1723 | -0.1723 | mean_difference | distance |  | [-0.2064, -0.1372] |  | <0.001 |  |  | p. 6 ✓ “\|  \|  \|  \| MST Distance \| 0.3484 \| 0.1761 \| Difference = -0.1723 \| p<0.001 \|” |  |
 
-*Why est_E51 is the main estimate:* Alternative metric for this condition
+*Why est_e26 is the main estimate:* Alternative metrics
 
-### E52 — In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Percentage of unique ideas (threshold 0.8), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E52 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Web-search (base empathy) |  | 98 |  |  | 59 |  |  | RD = -0.387 | -0.387 | mean_difference |  |  | [-0.52, -0.254] | 0.001 | p< 0.001 | Z = -6.364 |  | p. 7 ✓ “Unique Ideas 98% 59% RD = -0.387 Z = -6.364” |  |
-
-*Why est_E52 is the main estimate:* Primary metric (T=0.80) for this experimental condition
-
-### E53 — In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Percentage of unique ideas (threshold 0.75), for full sample
+### e27 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on % Unique Ideas (T=.80)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E53 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Web-search (base empathy) |  | 94.4 |  |  | 39 |  |  | RD = -0.553 | -0.553 | mean_difference |  |  | [-0.694, -0.412] | 0.001 | p<0,001 | Z = -8.022 |  | p. 7 ✓ “Unique Ideas 94.4% 39% RD = -0.553 Z = -8.022” |  |
+| est_e27 | main | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.80) | Raw difference (means in percent, effect as proportion) |  | 6.0 |  |  | 41.2 |  |  | 0.352 | 0.352 | mean_difference | percentage_points |  | [0.222, 0.482] |  | < 0.001 | z=5.873 |  | p. 6 ✓ “\|  \|  \| GPT-only \| % Unique Ideas (T=.80) \| 6% \| 41.2% \| RD = 0.352 \| z=5.873 \|” |  |
 
-*Why est_E53 is the main estimate:* Alternative threshold for this condition
+*Why est_e27 is the main estimate:* Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].
 
-### E54 — In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Percentage of unique ideas (threshold 0.85), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E54 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Web-search (base empathy) |  | 100 |  |  | 77.1 |  |  | RD = -0.229 | -0.229 | mean_difference |  |  | [-0.337, -0.12] | 0.001 | p< 0,001 | z=-4.818 |  | p. 7 ✓ “Unique Ideas 100% 77.1% RD = -0.229 z=-4.818” |  |
-
-*Why est_E54 is the main estimate:* Alternative threshold for this condition
-
-### E55 — In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Similarity, for full sample
+### e28 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on % Unique Ideas (T=.75)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E55 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Similarity | Similarity vs Web-search (base empathy) |  | 0.576 |  |  | 0.73 |  |  | B = -0.1546 | -0.1546 | regression_coefficient |  |  | [-0.204, -0.106] | 0.001 | p< 0.001 | t(379) = -6.207 |  | p. 7 ✓ “Similarity 0.576 0.730 B = -0.1546 (379) = -6.207” |  |
+| est_e28 | main | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.75) | Raw difference (means in percent, effect as proportion) |  | 4.0 |  |  | 16.7 |  |  | 0.127 | 0.127 | mean_difference | percentage_points |  | [0.027, 0.227] | 0.01 |  | Z=2.949 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.75) \| 4% \| 16.7% \| RD = 0.127 \| Z=2.949 \|” |  |
 
-*Why est_E55 is the main estimate:* Alternative metric for this condition
+*Why est_e28 is the main estimate:* Supplementary analyses using different thresholds
 
-### E56 — In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on Pairwise Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E56 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Web-search (base empathy) |  | 0.338 |  |  | 0.537 |  |  | B = -0.1991 | -0.1991 | regression_coefficient |  |  | [-0.232, -0.166] | 0.001 | p<0.001 | t(379) = -11.938 |  | p. 7 ✓ “Pairwise Similarity \| 0.338 \| 0.537 \| B = -0.1991 \| t(379) = -11.938” |  |
-
-*Why est_E56 is the main estimate:* Alternative metric for this condition
-
-### E57 — In Experiment 5, ChatGPT-assisted (base empathy) versus Web-search-assisted (base empathy) on MST Distance, for full sample
+### e29 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on % Unique Ideas (T=.85)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E57 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row MST Distance | MST Distance vs Web-search (base empathy) |  | 0.3878 |  |  | 0.245 |  |  | Difference = -0.1428 | -0.1428 | mean_difference |  |  | [-0.1832, -0.0917] | 0.001 | p< 0.001 |  |  | p. 8 ✓ “MST Distance \| 0.3878 \| 0.245 \| Difference = -0.1428 \| p< 0.001” |  |
+| est_e29 | main | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.85) | Raw difference (means in percent, effect as proportion) |  | 24.0 |  |  | 71.6 |  |  | 0.476 | 0.476 | mean_difference | percentage_points |  | [0.328, 0.624] |  | < 0,001 | Z=6.766 |  | p. 6 ✓ “\|  \|  \|  \| % Unique Ideas (T=.85) \| 24% \| 71.6% \| RD = 0.476 \| Z=6.766 \|” |  |
 
-*Why est_E57 is the main estimate:* Alternative metric for this condition
+*Why est_e29 is the main estimate:* Supplementary analyses using different thresholds
 
-### E58 — In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Percentage of unique ideas (threshold 0.8), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E58 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.80) | Percentage of unique ideas (threshold 0.8) vs Web-search (high empathy) |  | 98 |  |  | 63 |  |  | RD = -0.346 | -0.346 | mean_difference |  |  | [-0.476, -0.215] | 0.001 | p< 0.001 | z=-5.657 |  | p. 8 ✓ “Unique Ideas 98% 63% RD = -0.346 z=-5.657” |  |
-
-*Why est_E58 is the main estimate:* Primary metric (T=0.80) for this experimental condition
-
-### E59 — In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Percentage of unique ideas (threshold 0.75), for full sample
+### e30 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E59 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.75) | Percentage of unique ideas (threshold 0.75) vs Web-search (high empathy) |  | 91.4 |  |  | 50 |  |  | RD = -0.414 | -0.414 | mean_difference |  |  | [-0.565, -0.262] | 0.001 | p< 0.001 | Z=-6.018 |  | p. 8 ✓ “Unique Ideas 91.4% 50% RD = -0.414 Z=-6.018” |  |
+| est_e30 | main | Supplementary Table 1, panel 2b, col Effect Size, row Similarity | Regression coefficient |  | 0.869 |  |  | 0.796 |  |  | 0.0725 | 0.0725 | regression_coefficient | score |  | [0.049, 0.096] |  | < 0.001 | t(297) = 6.179 |  | p. 6 ✓ “\|  \|  \|  \| Similarity \| 0.869 \| 0.796 \| B = 0.0725 \| t(297) = 6.179 \|” |  |
 
-*Why est_E59 is the main estimate:* Alternative threshold for this condition
+*Why est_e30 is the main estimate:* Alternative metrics
 
-### E60 — In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Percentage of unique ideas (threshold 0.85), for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E60 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.85) | Percentage of unique ideas (threshold 0.85) vs Web-search (high empathy) |  | 97.5 |  |  | 83.3 |  |  | RD = -0.142 | -0.142 | mean_difference |  |  | [-0.247, -0.037] | 0.01 | p=0.010 | Z=-3.140 |  | p. 8 ✓ “Unique Ideas 97.5% 83.3% RD = -0.142 Z=-3.140” |  |
-
-*Why est_E60 is the main estimate:* Alternative threshold for this condition
-
-### E61 — In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Similarity, for full sample
+### e31 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on Pairwise Similarity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E61 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Similarity | Similarity vs Web-search (high empathy) |  | 0.62 |  |  | 0.705 |  |  | B = -0.0852 | -0.0852 | regression_coefficient |  |  | [-0.135, -0.035] | 0.001 | p= 0.001 | t(379) = -3.351 |  | p. 8 ✓ “Similarity \| 0.620 \| 0.705 \| B = -0.0852 \| t(379) = -3.351” |  |
+| est_e31 | main | Supplementary Table 1, panel 2b, col Effect Size, row Pairwise Similarity | Regression coefficient |  | 0.757 |  |  | 0.637 |  |  | 0.1196 | 0.1196 | regression_coefficient | score |  | [0.103, 0.136] |  | < 0.001 | t(297) = 14.171 |  | p. 6 ✓ “\|  \|  \|  \| Pairwise Similarity \| 0.757 \| 0.637 \| B = 0.1196 \| t(297) = 14.171 \|” |  |
 
-*Why est_E61 is the main estimate:* Alternative metric for this condition
+*Why est_e31 is the main estimate:* Alternative metrics
 
-### E62 — In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on Pairwise Similarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E62 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Pairwise Similarity | Pairwise Similarity vs Web-search (high empathy) |  | 0.391 |  |  | 0.502 |  |  | B = -0.1102 | -0.1102 | regression_coefficient |  |  | [-0.144, -0.077] | 0.001 | p< 0.001 | t(379) = -6.478 |  | p. 8 ✓ “Pairwise Similarity \| 0.391 \| 0.502 \| B = -0.1102 \| t(379) = -6.478” |  |
-
-*Why est_E62 is the main estimate:* Alternative metric for this condition
-
-### E63 — In Experiment 5, ChatGPT-assisted (high empathy) versus Web-search-assisted (high empathy) on MST Distance, for full sample
+### e32 — In Experiment 2b, ChatGPT-Human versus ChatGPT-Only on MST Distance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E63 | main | Supplementary Table 1, panel 5, col GPT-aided Diversity, row MST Distance | MST Distance vs Web-search (high empathy) |  | 0.3648 |  |  | 0.2526 |  |  | Difference = -0.1121 | -0.1121 | mean_difference |  |  | [-0.1446, -0.0599] | 0.001 | p<0.001 |  |  | p. 8 ✓ “MST Distance \| 0.3648 \| 0.2526 \| Difference = -0.1121 \| p<0.001” |  |
+| est_e32 | main | Supplementary Table 1, panel 2b, col Effect Size, row MST Distance | Raw difference |  | 0.1193 |  |  | 0.1761 |  |  | 0.0568 | 0.0568 | mean_difference | distance |  | [0.0386, 0.0757] |  | < 0.001 |  |  | p. 6 ✓ “\|  \|  \|  \| MST Distance \| 0.1193 \| 0.1761 \| Difference = 0.0568 \| p< 0.001 \|” |  |
 
-*Why est_E63 is the main estimate:* Alternative metric for this condition
+*Why est_e32 is the main estimate:* Alternative metrics
+
+### e33 — In Experiment 3, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.80)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e33 | main | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.80) | Raw difference (means in percent, effect as proportion) |  | 100.0 |  |  | 88.0 |  |  | -0.116 | -0.116 | mean_difference | percentage_points |  | [-0.18, -0.051] |  | <0.001 | Z = -3.486 |  | p. 7 ✓ “\| 3 \| Creative design for a dining table \| Web-search-assisted \| % Unique Ideas (T=.80) \| 100% \| 88% \| RD = -0.116 \| Z = -3.486 \|” |  |
+
+*Why est_e33 is the main estimate:* Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].
+
+### e34 — In Experiment 3, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.75)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e34 | main | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.75) | Raw difference (means in percent, effect as proportion) |  | 100.0 |  |  | 76.8 |  |  | -0.232 | -0.232 | mean_difference | percentage_points |  | [-0.316, -0.147] |  | < 0.001 | z= -5.085 |  | p. 7 ✓ “\|  \|  \|  \| % Unique Ideas (T=.75) \| 100% \| 76.8% \| RD = -0.232 \| z= -5.085 \|” |  |
+
+*Why est_e34 is the main estimate:* Supplementary analyses using different thresholds
+
+### e35 — In Experiment 3, ChatGPT-assisted versus Websearch-assisted on % Unique Ideas (T=.85)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e35 | main | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.85) | Raw difference (means in percent, effect as proportion) |  | 100.0 |  |  | 95.8 |  |  | -0.042 | -0.042 | mean_difference | percentage_points |  | [-0.082, -0.002] | 0.039 |  | Z = -2.063 |  | p. 7 ✓ “\|  \|  \|  \| % Unique Ideas (T=.85) \| 100% \| 95.8% \| RD = -0.042 \| Z = -2.063 \|” |  |
+
+*Why est_e35 is the main estimate:* Supplementary analyses using different thresholds
+
+### e36 — In Experiment 3, ChatGPT-assisted versus Websearch-assisted on Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e36 | main | Supplementary Table 1, panel 3, col Effect Size, row Similarity | Regression coefficient |  | 0.608 |  |  | 0.645 |  |  | -0.0373 | -0.0373 | regression_coefficient | score |  | [-0.072, -0.002] | 0.037 |  | t(192) = -2.096 |  | p. 7 ✓ “\|  \|  \|  \| Similarity \| 0.608 \| 0.645 \| B = -0.0373 \| t(192) = -2.096 \|” |  |
+
+*Why est_e36 is the main estimate:* Alternative metrics
+
+### e37 — In Experiment 3, ChatGPT-assisted versus Websearch-assisted on Pairwise Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e37 | main | Supplementary Table 1, panel 3, col Effect Size, row Pairwise Similarity | Regression coefficient |  | 0.376 |  |  | 0.422 |  |  | -0.0466 | -0.0466 | regression_coefficient | score |  | [-0.069, -0.024] |  | < 0.001 | t(192) = -4.152 |  | p. 7 ✓ “\|  \|  \|  \| Pairwise Similarity \| 0.376 \| 0.422 \| B = -0.0466 \| t(192) = -4.152 \|” |  |
+
+*Why est_e37 is the main estimate:* Alternative metrics
+
+### e38 — In Experiment 3, ChatGPT-assisted versus Websearch-assisted on MST Distance
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e38 | main | Supplementary Table 1, panel 3, col Effect Size, row MST Distance | Raw difference |  | 0.4019 |  |  | 0.3319 |  |  | -0.0700 | -0.07 | mean_difference | distance |  | [-0.1101, -0.0335] |  | <0.001 |  |  | p. 7 ✓ “\|  \|  \|  \| MST Distance \| 0.4019 \| 0.3319 \| Difference = -0.0700 \| p<0.001 \|” |  |
+
+*Why est_e38 is the main estimate:* Alternative metrics
+
+### e39 — In Experiment 4, ChatGPT (low) versus Websearch (low) on % Unique Ideas (T=.80)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e39 | main | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.80) | Raw difference (means in percent, effect as proportion) |  | 100.0 |  |  | 94.0 |  |  | -0.064 | -0.064 | mean_difference | percentage_points |  | [-0.125, -0.002] | 0.096 |  | Z=-2,409 |  | p. 7 ✓ “\| 4 \| Creative gift for a teenage girl \| Web-search-assisted (low) compared with GPT (low) \| % Unique Ideas (T=.80) \| 100% \| 94% \| RD = -0.064 \| Z=-2,409 \|” |  |
+
+*Why est_e39 is the main estimate:* Our main analysis defines two ideas as overlapping when their pairwise cosine similarity exceeds the threshold of 0.8 [2, 8].
+
+### e40 — In Experiment 4, ChatGPT (low) versus Websearch (low) on % Unique Ideas (T=.75)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e40 | main | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.75) | Raw difference (means in percent, effect as proportion) |  | 95.5 |  |  | 88.2 |  |  | -0.073 | -0.073 | mean_difference | percentage_points |  | [-0.173, 0.027] | 0.417 |  | z=-1.815 |  | p. 7 ✓ “\|  \|  \|  \| % Unique Ideas (T=.75) \| 95.5% \| 88.2% \| RD = -0.073 \| z=-1.815 \|” |  |
+
+*Why est_e40 is the main estimate:* Supplementary analyses using different thresholds
+
+### e41 — In Experiment 4, ChatGPT (low) versus Websearch (low) on % Unique Ideas (T=.85)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e41_1 | main | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.85) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 100 |  |  | 97.3 |  |  | RD = -0.027 | -0.027 | mean_difference | proportion |  | [-0.068, 0.014] | 0.711 |  | z=-1.561 |  | p. 7 ✓ “Unique Ideas 100% 97.3% RD = -0.027 z=-1.561 (T=.85) 95% Cl [-0.068, 0.014] p=0.711” |  |
+
+*Why e41_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e42 — In Experiment 4, ChatGPT (low) versus Websearch (low) on Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e42_1 | main | Supplementary Table 1, panel 4, col Effect Size, row Similarity | Difference or coefficient on similarity score. |  | 0.447 |  |  | 0.524 |  |  | B = -0.0768 | -0.0768 | regression_coefficient | score |  | [-0.121, -0.033] | 0.005 |  | t(396) = -2.816 |  | p. 7 ✓ “Similarity 0.447 0.524 B = -0.0768 t(396) = -2.816 95% C\| [-0.121, -0.033] p = 0.005” |  |
+
+*Why e42_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e43 — In Experiment 4, ChatGPT (low) versus Websearch (low) on Pairwise Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e43_1 | main | Supplementary Table 1, panel 4, col Effect Size, row Pairwise Similarity | Difference or coefficient on pairwise similarity score. |  | 0.208 |  |  | 0.281 |  |  | B = -0.0597 | -0.0597 | regression_coefficient | score |  | [-0.08, -0.039] | 0.001 |  | t(396) = -3.433 |  | p. 7 ✓ “Pairwise Similarity 0.208 0.281 B = -0.0597 t(396) = -3.433 95% Cl [-0.080, -0.039] p= 0.001” |  |
+
+*Why e43_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e44 — In Experiment 4, ChatGPT (low) versus Websearch (low) on MST Distance
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e44_1 | main | Supplementary Table 1, panel 4, col Effect Size, row MST Distance | Difference of means on MST Distance. |  | 0.5014 |  |  | 0.4059 |  |  | Difference = -0.0954 | -0.0954 | mean_difference | score |  | [-0.1309, -0.0362] |  | p<0.001 |  |  | p. 7 ✓ “MST Distance 0.5014 0.4059 Difference = -0.0954 p<0.001 95% Cl [-0.1309, -0.0362” |  |
+
+*Why e44_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e45 — In Experiment 4, ChatGPT (high) versus Websearch (high) on % Unique Ideas (T=.80)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e45_1 | main | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.80) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 99 |  |  | 93 |  |  | RD = -0.059 | -0.059 | mean_difference | proportion |  | [-0.134, 0.015] | 0.132 |  | Z = -2.289 |  | p. 7 ✓ “Unique Ideas 99% 93% RD = -0.059 Z = -2.289 assisted (T=.80) 95% Cl --0.134, 0.015] p=0.132” |  |
+
+*Why e45_1 is the main estimate:* The primary analysis uses the percentage of unique idea concepts with threshold 0.8.
+
+### e46 — In Experiment 4, ChatGPT (high) versus Websearch (high) on % Unique Ideas (T=.75)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e46_1 | main | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.75) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 96.5 |  |  | 88.6 |  |  | RD = -0.079 | -0.079 | mean_difference | proportion |  | [-0.179, 0.022] | 0.176 |  | Z = -2.180 |  | p. 7 ✓ “Unique Ideas 96.5% 88.6% RD = -0.079 Z = -2.180 with GPT (T=.75) 95% Cl [-0.179, 0.022] p=0.176” |  |
+
+*Why e46_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e47 — In Experiment 4, ChatGPT (high) versus Websearch (high) on % Unique Ideas (T=.85)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e47_1 | main | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.85) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 99.1 |  |  | 97.7 |  |  | RD = -0.014 | -0.014 | mean_difference | proportion |  | [-0.062, 0.034] | 1.0 |  | Z = -0,.813 |  | p. 7 ✓ “Unique Ideas 99.1% 97.7% RD = -0.014 Z = -0,.813 (T=.85) 95% Cl [-0.062, 0.034] p= 1.000” |  |
+
+*Why e47_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e48 — In Experiment 4, ChatGPT (high) versus Websearch (high) on Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e48_1 | main | Supplementary Table 1, panel 4, col Effect Size, row Similarity | Difference or coefficient on similarity score. |  | 0.464 |  |  | 0.526 |  |  | B = -0.0625 | -0.0625 | regression_coefficient | score |  | [-0.106, -0.019] | 0.005 |  | t(396) = -2.816 |  | p. 7 ✓ “Similarity 0.464 0.526 B = -0.0625 (396) = -2.816 95% Cl [-0.106, -0.019], p = 0.005” |  |
+
+*Why e48_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e49 — In Experiment 4, ChatGPT (high) versus Websearch (high) on Pairwise Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e49_1 | main | Supplementary Table 1, panel 4, col Effect Size, row Pairwise Similarity | Difference or coefficient on pairwise similarity score. |  | 0.221 |  |  | 0.284 |  |  | B = -0.0629 | -0.0629 | regression_coefficient | score |  | [-0.085, -0.041] |  | p< 0.001 | t(396) = -5.628 |  | p. 7 ✓ “Pairwise Similarity 0.221 0.284 B = -0.0629 t(396) = -5.628 95% Cl [-0.085, -0.041] p< 0.001” |  |
+
+*Why e49_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e50 — In Experiment 4, ChatGPT (high) versus Websearch (high) on MST Distance
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e50_1 | main | Supplementary Table 1, panel 4, col Effect Size, row MST Distance | Difference of means on MST Distance. |  | 0.4856 |  |  | 0.4155 |  |  | Difference = -0.0701 | -0.0701 | mean_difference | score |  | [-0.128, -0.0383] | 0.007 |  |  |  | p. 7 ✓ “MST Distance 0.4856 0.4155 Difference = -0.0701 p = 0.007 95% Cl [-0.1280, -0.0383” |  |
+
+*Why e50_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e51 — In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on % Unique Ideas (T=.80)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e51_1 | main | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.80) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 98 |  |  | 59 |  |  | RD = -0.387 | -0.387 | mean_difference | proportion |  | [-0.52, -0.254] |  | p< 0.001 | Z = -6.364 |  | p. 7 ✓ “Unique Ideas 98% 59% RD = -0.387 Z = -6.364 an old assisted (T=.80) 95% Cl -0.520, -0.254], p< 0.001” |  |
+
+*Why e51_1 is the main estimate:* The primary analysis uses the percentage of unique idea concepts with threshold 0.8.
+
+### e52 — In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on % Unique Ideas (T=.75)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e52_1 | main | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.75) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 94.4 |  |  | 39 |  |  | RD = -0.553 | -0.553 | mean_difference | proportion |  | [-0.694, -0.412] |  | p<0,001 | Z = -8.022 |  | p. 7 ✓ “Unique Ideas 94.4% 39% RD = -0.553 Z = -8.022 of [??] hair \| compared (T=.75) 95% Cl [-0.694, -0.412] p<0,001” |  |
+
+*Why e52_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e53 — In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on % Unique Ideas (T=.85)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e53_1 | main | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.85) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 100 |  |  | 77.1 |  |  | RD = -0.229 | -0.229 | mean_difference | proportion |  | [-0.337, -0.12] |  | p< 0,001 | z=-4.818 |  | p. 7 ✓ “Unique Ideas 100% 77.1% RD = -0.229 z=-4.818 empathy) (T=.85) 95% Cl [-0.337, -0.120] p< 0,001” |  |
+
+*Why e53_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e54 — In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e54_1 | main | Supplementary Table 1, panel 5, col Effect Size, row Similarity | Difference or coefficient on similarity score. |  | 0.576 |  |  | 0.73 |  |  | B = -0.1546 | -0.1546 | regression_coefficient | score |  | [-0.204, -0.106] |  | p< 0.001 | t(379) = -6.207 |  | p. 7 ✓ “Similarity 0.576 0.730 B = -0.1546 (379) = -6.207 95% Cl [-0.204, -0.106] p< 0.001” |  |
+
+*Why e54_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e55 — In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on Pairwise Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e55_1 | main | Supplementary Table 1, panel 5, col Effect Size, row Pairwise Similarity | Difference or coefficient on pairwise similarity score. |  | 0.338 |  |  | 0.537 |  |  | B = -0.1991 | -0.1991 | regression_coefficient | score |  | [-0.232, -0.166] |  | p<0.001 | t(379) = -11.938 |  | p. 7 ✓ “Pairwise Similarity 0.338 0.537 B = -0.1991 t(379) = -11.938 95% Cl [-0.232, -0.166] p<0.001” |  |
+
+*Why e55_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e56 — In Experiment 5, ChatGPT (base empathy) versus Websearch (base empathy) on MST Distance
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e56_1 | main | Supplementary Table 1, panel 5, col Effect Size, row MST Distance | Difference of means on MST Distance. |  | 0.3878 |  |  | 0.245 |  |  | Difference = -0.1428 | -0.1428 | mean_difference | score |  | [-0.1832, -0.0917] |  | p< 0.001 |  |  | p. 8 ✓ “MST Distance 0.3878 0.245 Difference = -0.1428 p< 0.001 95% Cl [-0.1832, -0.0917” |  |
+
+*Why e56_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e57 — In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on % Unique Ideas (T=.80)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e57_1 | main | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.80) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 98 |  |  | 63 |  |  | RD = -0.346 | -0.346 | mean_difference | proportion |  | [-0.476, -0.215] |  | p< 0.001 | z=-5.657 |  | p. 8 ✓ “Unique Ideas 98% 63% RD = -0.346 z=-5.657 assisted (T=.80) 95% Cl [-0.476, -0.215] p< 0.001” |  |
+
+*Why e57_1 is the main estimate:* The primary analysis uses the percentage of unique idea concepts with threshold 0.8.
+
+### e58 — In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on % Unique Ideas (T=.75)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e58_1 | main | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.75) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 91.4 |  |  | 50 |  |  | RD = -0.414 | -0.414 | mean_difference | proportion |  | [-0.565, -0.262] |  | p< 0.001 | Z=-6.018 |  | p. 8 ✓ “Unique Ideas 91.4% 50% RD = -0.414 Z=-6.018 compared (T=.75) 95% Cl [-0.565, -0.262] p< 0.001” |  |
+
+*Why e58_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e59 — In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on % Unique Ideas (T=.85)
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e59_1 | main | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.85) | Raw difference in proportions. Means are printed in percent, effect in proportions. |  | 97.5 |  |  | 83.3 |  |  | RD = -0.142 | -0.142 | mean_difference | proportion |  | [-0.247, -0.037] | 0.01 |  | Z=-3.140 |  | p. 8 ✓ “Unique Ideas 97.5% 83.3% RD = -0.142 Z=-3.140 empathy) (T=.85) 95% Cl [-0.247, -0.037] p=0.010” |  |
+
+*Why e59_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e60 — In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e60_1 | main | Supplementary Table 1, panel 5, col Effect Size, row Similarity | Difference or coefficient on similarity score. |  | 0.62 |  |  | 0.705 |  |  | B = -0.0852 | -0.0852 | regression_coefficient | score |  | [-0.135, -0.035] | 0.001 |  | t(379) = -3.351 |  | p. 8 ✓ “Similarity 0.620 0.705 B = -0.0852 t(379) = -3.351 95% Cl [-0.135, -0.035] p= 0.001” |  |
+
+*Why e60_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e61 — In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on Pairwise Similarity
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e61_1 | main | Supplementary Table 1, panel 5, col Effect Size, row Pairwise Similarity | Difference or coefficient on pairwise similarity score. |  | 0.391 |  |  | 0.502 |  |  | B = -0.1102 | -0.1102 | regression_coefficient | score |  | [-0.144, -0.077] |  | p< 0.001 | t(379) = -6.478 |  | p. 8 ✓ “Pairwise Similarity 0.391 0.502 B = -0.1102 t(379) = -6.478 95% Cl [-0.144, -0.077] p< 0.001” |  |
+
+*Why e61_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+### e62 — In Experiment 5, ChatGPT (high empathy) versus Websearch (high empathy) on MST Distance
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e62_1 | main | Supplementary Table 1, panel 5, col Effect Size, row MST Distance | Difference of means on MST Distance. |  | 0.3648 |  |  | 0.2526 |  |  | Difference = -0.1121 | -0.1121 | mean_difference | score |  | [-0.1446, -0.0599] |  | p<0.001 |  |  | p. 8 ✓ “MST Distance 0.3648 0.2526 Difference = -0.1121 p<0.001 95% Cl [-0.1446, -0.0599” |  |
+
+*Why e62_1 is the main estimate:* Alternative metric to the main T=.80 threshold.
+
+*Pass c was asked in 2 request(s) of 40, 22 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 1 ✓) |
-| research_design | "other" [proposed: randomized experiment] (p. 1 ✓) |
+| research_design | "other" [proposed: RCT] (p. 1 ✓) |
 | identification_strategy | "random_assignment" (p. 1 ✓) |
 | experimental_design | "across_person" (p. 1 ✓) |
 | unit_of_analysis | "individual" (p. 1 ✓) |
-| data_source | ["experimental_data"] (p. 1 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | -1 (p. 1 ✓) |
-| preregistered | "not_stated" |
-| incentivized | "not_stated" |
-| focus_topic | "other" [proposed: idea diversity] (p. 2 ✓) |
+| preregistered | "not_stated" (p. 1 ✓) |
+| preregistration_id | null |
+| also_reported_in | "An empirical investigation of the impact of ChatGPT on creativity" (p. 4 ✓) |
+| incentivized | "not_stated" (p. 1 ✓) |
+| focus_topic | "productivity" (p. 1 ✓) |
 | focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper re-analyzes publicly available data from a previous experiment by Lee and Chung (2024). Original experimental details are only briefly summarized." |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "The paper re-analyzes data from an earlier experiment (Lee and Chung 2024). Overall sample size is not stated as a single total, only implicit via degrees of freedom in tables." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Use of paper clips, water bottles, and paper bags" |
-| task_label | "ideation" (p. 1 ✓) |
+| task_name | "Experiment 1 — Brainstorming uses for paper clips, water bottles, and paper bags." |
+| task_label | "thinking_creatively" (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 5 ✗) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -812,19 +806,20 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Web-search-assisted" |
+| arm_label | "Websearch-assisted" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 2 ✓) |
+| control_type | "placebo_tool" (p. 5 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used web searches for idea generation" (p. 2 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Web search access" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 5 ✓) |
+| ai_role | "none" (p. 1 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -835,17 +830,18 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | arm_id | "T1" |
 | arm_label | "ChatGPT-assisted" |
 | is_baseline | false |
-| control_type | null (p. 2 ✓) |
+| control_type | null (p. 5 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants instructed to use ChatGPT for idea generation" (p. 2 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "ChatGPT assistance" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -854,8 +850,8 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "repurposing a tennis racket and garden hose" |
-| task_label | "ideation" (p. 1 ✓) |
+| task_name | "Experiment 2a — Repurposing an old tennis racket and garden hose." |
+| task_label | "thinking_creatively" (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -866,19 +862,20 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Web-search-assisted" |
+| arm_label | "Websearch-assisted" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 1 ✓) |
+| control_type | "placebo_tool" (p. 6 ✗) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 1 ✓) |
-| arm_description | "Participants used web searches" (p. 1 ✓) |
+| n_arm | null (p. 6 ✗) |
+| arm_description | "Web search access" (p. 6 ✗) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 5 ✓) |
+| ai_role | "none" (p. 1 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -889,17 +886,18 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | arm_id | "C3" |
 | arm_label | "Human-only" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 1 ✓) |
+| control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 1 ✓) |
-| arm_description | "Participants generated ideas without AI or web search" (p. 1 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "No AI or web assistance" (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 6 ✓) |
+| ai_role | "none" (p. 1 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -910,17 +908,18 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | arm_id | "T2" |
 | arm_label | "ChatGPT-assisted" |
 | is_baseline | false |
-| control_type | null (p. 1 ✓) |
+| control_type | null (p. 6 ✗) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | 96 (p. 1 ✓) |
-| arm_description | "Participants used ChatGPT" (p. 1 ✓) |
+| n_arm | null (p. 6 ✗) |
+| arm_description | "ChatGPT assistance" (p. 6 ✗) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 1 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -929,8 +928,8 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Create a toy for a 7-year-old child using a paper bag, a leftover construction brick and an unused fan" |
-| task_label | "ideation" (p. 1 ✓) |
+| task_name | "Experiment 2b — Creating a toy for a 7-year-old child using a paper bag, a leftover construction brick, and an unused fan." |
+| task_label | "thinking_creatively" (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 6 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -941,19 +940,20 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C4" |
-| arm_label | "Human-Only" |
+| arm_label | "Human-only" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 2 ✓) |
+| control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants generated ideas without AI" (p. 2 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "No AI assistance" (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 6 ✓) |
+| ai_role | "none" (p. 2 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -962,21 +962,22 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C5" |
-| arm_label | "ChatGPT-Only (Comparison Group)" |
+| arm_label | "ChatGPT-Only" |
 | is_baseline | true |
-| control_type | "ai_alone" (p. 2 ✓) |
-| sample_population | "participants" (p. 1 ✓) |
-| sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
-| countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Ideas generated by AI without humans" (p. 2 ✓) |
-| arm_notes | "AI-only baseline" |
-| ai_model | "ChatGPT" (p. 6 ✗) |
-| ai_role | "ai_only" (p. 6 ✗) |
-| is_agentic | false (p. 6 ✗) |
-| ai_measure | "experimental_access" (p. 6 ✗) |
+| control_type | "ai_alone" (p. 6 ✓) |
+| sample_population | "AI-generated ideas (ChatGPT-only)" (p. 2 ✓) |
+| sample_population_type | "ai_alone" (p. 2 ✓) |
+| sample_expertise | "not_applicable" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| countries | ["online, unspecified"] (p. 2 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "ChatGPT generating ideas without human" (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT" (p. 2 ✓) |
+| ai_role | "ai_only" (p. 2 ✓) |
+| ai_use_required | "required" (p. 2 ✓) |
+| is_agentic | false (p. 2 ✓) |
+| ai_measure | "experimental_access" (p. 2 ✓) |
 
 **Arm T3**
 
@@ -985,48 +986,28 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | arm_id | "T3" |
 | arm_label | "ChatGPT-Human" |
 | is_baseline | false |
-| control_type | null (p. 5 ✓) |
+| control_type | null (p. 6 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Participants used ChatGPT to generate ideas" (p. 5 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "ChatGPT assistance with human" (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT" (p. 1 ✓) |
+| ai_model | "ChatGPT" (p. 3 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
-
-**Arm T4**
-
-| field | value |
-|---|---|
-| arm_id | "T4" |
-| arm_label | "ChatGPT-Only" |
-| is_baseline | false |
-| control_type | null (p. 2 ✓) |
-| sample_population | "participants" (p. 1 ✓) |
-| sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
-| countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Ideas generated by AI without humans" (p. 2 ✓) |
-| arm_notes | "AI-only task performance" |
-| ai_model | "ChatGPT" (p. 6 ✗) |
-| ai_role | "ai_only" (p. 6 ✗) |
-| is_agentic | false (p. 6 ✗) |
-| ai_measure | "experimental_access" (p. 6 ✗) |
 
 ### Task T4
 
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "Creative design for a dining table" |
-| task_label | "ideation" (p. 1 ✓) |
+| task_name | "Experiment 3 — Generating a creative design for a dining table." |
+| task_label | "thinking_creatively" (p. 7 ✗) |
 | soc_major_group | "not_applicable" (p. 7 ✗) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -1037,40 +1018,42 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C6" |
-| arm_label | "Web-search-assisted" |
+| arm_label | "Websearch-assisted" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 2 ✓) |
+| control_type | "placebo_tool" (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 7 ✗) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used web searches" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "Web search access" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 7 ✓) |
+| ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T5**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
+| arm_id | "T4" |
 | arm_label | "ChatGPT-assisted" |
 | is_baseline | false |
-| control_type | null (p. 2 ✓) |
+| control_type | null (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 7 ✗) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used ChatGPT" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "ChatGPT assistance" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT" (p. 1 ✓) |
+| ai_model | "ChatGPT" (p. 3 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -1079,8 +1062,8 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | task_id | "T5" |
-| task_name | "Creative gift for a teenage girl" |
-| task_label | "ideation" (p. 1 ✓) |
+| task_name | "Experiment 4 — Generating a creative gift for a teenage girl under low or high constraints." |
+| task_label | "thinking_creatively" (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 7 ✗) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -1091,40 +1074,42 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C7" |
-| arm_label | "Web-search-assisted (low constraint)" |
+| arm_label | "Websearch (low)" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 2 ✓) |
+| control_type | "placebo_tool" (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used web searches under low constraints" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "Web search access with low constraints" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 7 ✓) |
+| ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T6**
+**Arm T5**
 
 | field | value |
 |---|---|
-| arm_id | "T6" |
-| arm_label | "ChatGPT-assisted (low constraint)" |
+| arm_id | "T5" |
+| arm_label | "ChatGPT (low)" |
 | is_baseline | false |
-| control_type | null (p. 2 ✓) |
+| control_type | null (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used ChatGPT under low constraints" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "ChatGPT assistance with low constraints" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT" (p. 7 ✗) |
+| ai_model | "ChatGPT" (p. 3 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -1133,40 +1118,42 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C8" |
-| arm_label | "Web-search-assisted (high constraint)" |
+| arm_label | "Websearch (high)" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 2 ✓) |
+| control_type | "placebo_tool" (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used web searches under high constraints" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "Web search access with high constraints" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T7**
+**Arm T6**
 
 | field | value |
 |---|---|
-| arm_id | "T7" |
-| arm_label | "ChatGPT-assisted (high constraint)" |
+| arm_id | "T6" |
+| arm_label | "ChatGPT (high)" |
 | is_baseline | false |
-| control_type | null (p. 2 ✓) |
+| control_type | null (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used ChatGPT under high constraints" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "ChatGPT assistance with high constraints" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT" (p. 7 ✗) |
+| ai_model | "ChatGPT" (p. 3 ✓) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -1175,8 +1162,8 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | task_id | "T6" |
-| task_name | "Repurpose an old flashlight and a can of hair spray" |
-| task_label | "ideation" (p. 1 ✓) |
+| task_name | "Experiment 5 — Repurposing an old flashlight and a can of hair spray under base or high empathy instructions." |
+| task_label | "thinking_creatively" (p. 1 ✓) |
 | soc_major_group | "not_applicable" (p. 7 ✗) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
@@ -1187,40 +1174,42 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C9" |
-| arm_label | "Web-search-assisted (base empathy)" |
+| arm_label | "Websearch (base empathy)" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 2 ✓) |
+| control_type | "placebo_tool" (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used web searches with base empathy" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "Web search access with base empathy" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 7 ✗) |
+| ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T8**
+**Arm T7**
 
 | field | value |
 |---|---|
-| arm_id | "T8" |
-| arm_label | "ChatGPT-assisted (base empathy)" |
+| arm_id | "T7" |
+| arm_label | "ChatGPT (base empathy)" |
 | is_baseline | false |
-| control_type | null (p. 2 ✓) |
+| control_type | null (p. 7 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used ChatGPT with base empathy" (p. 2 ✓) |
+| n_arm | null (p. 7 ✓) |
+| arm_description | "ChatGPT assistance with base empathy" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 7 ✗) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
@@ -1229,199 +1218,212 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 | field | value |
 |---|---|
 | arm_id | "C10" |
-| arm_label | "Web-search-assisted (high empathy)" |
+| arm_label | "Websearch (high empathy)" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 2 ✓) |
+| control_type | "placebo_tool" (p. 8 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used web searches with high empathy" (p. 2 ✓) |
+| n_arm | null (p. 8 ✓) |
+| arm_description | "Web search access with high empathy" (p. 8 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 8 ✗) |
+| ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T9**
+**Arm T8**
 
 | field | value |
 |---|---|
-| arm_id | "T9" |
-| arm_label | "ChatGPT-assisted (high empathy)" |
+| arm_id | "T8" |
+| arm_label | "ChatGPT (high empathy)" |
 | is_baseline | false |
-| control_type | null (p. 2 ✓) |
+| control_type | null (p. 8 ✓) |
 | sample_population | "participants" (p. 1 ✓) |
 | sample_population_type | "general_population" (p. 1 ✓) |
-| sample_expertise | "not_stated" (p. 1 ✓) |
+| sample_expertise | "not_applicable" (p. 1 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | null (p. 2 ✓) |
-| arm_description | "Participants used ChatGPT with high empathy" (p. 2 ✓) |
+| n_arm | null (p. 8 ✓) |
+| arm_description | "ChatGPT assistance with high empathy" (p. 8 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 8 ✗) |
 | ai_role | "open_ended_assistance" (p. 1 ✓) |
+| ai_use_required | "required" (p. 1 ✓) |
 | is_agentic | false (p. 1 ✓) |
 | ai_measure | "experimental_access" (p. 1 ✓) |
 
 ## The assembled record and its checks
 
-6 task(s), 19 arm(s), 125 result row(s) (62 reference-arm rows, 125 marked main). Quotes found: 428/446.
+6 task(s), 18 arm(s), 124 result row(s) (62 reference-arm rows, 124 marked main). Quotes found: 415/444.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 96 |  |  |  |  | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T1 | T1 | C | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 74 |  | RD = -0.224 |  | p<0.001 | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T1 | C |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 76.9 |  |  |  |  | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T1 | T1 | C | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 57.3 |  | RD = -0.196 |  | 0.001 | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T1 | C |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 98.5 |  |  |  |  | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T1 | T1 | C | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 93.2 |  | RD = -0.053 |  | 0.039 | Supplementary Table 1, panel 1, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T1 | C |  | Similarity | full sample |  | reference | ✓ |  | 0.639 |  |  |  |  | Supplementary Table 1, panel 1, col GPT-aided Diversity, row Similarity |
-| T1 | T1 | C | Similarity | full sample |  | main | ✓ |  | 0.648 |  | B = -0.0094 |  | 0.717 | Supplementary Table 1, panel 1, col GPT-aided Diversity, row Similarity |
-| T1 | C |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.412 |  |  |  |  | Supplementary Table 1, panel 1, col GPT-aided Diversity, row Pairwise Similarity |
-| T1 | T1 | C | Pairwise Similarity | full sample |  | main | ✓ |  | 0.425 |  | B = -0.0129 |  | 0.445 | Supplementary Table 1, panel 1, col GPT-aided Diversity, row Pairwise Similarity |
-| T1 | C |  | MST Distance | full sample |  | reference | ✓ |  | 0.3126 |  |  |  |  | Supplementary Table 1, panel 1, col GPT-aided Diversity, row MST Distance |
-| T1 | T1 | C | MST Distance | full sample |  | main | ✓ |  | 0.3041 |  | Difference = -0.0084 |  | 0.681 | Supplementary Table 1, panel 1, col GPT-aided Diversity, row MST Distance |
-| T2 | C2 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 91 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T2 | T2 | C2 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 70 |  | RD = -0.218 |  | p< 0.001 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T2 | C2 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 75 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T2 | T2 | C2 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 53.1 |  | RD = 0.219 |  | 0.004 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T2 | C2 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 97 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T2 | T2 | C2 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 77.1 |  | RD = 0.199 |  | p< 0.001 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T2 | C2 |  | Similarity | full sample |  | reference | ✓ |  | 0.637 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Similarity |
-| T2 | T2 | C2 | Similarity | full sample |  | main | ✓ |  |  |  | B = -0.0630 |  | 0.017 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Similarity |
-| T2 | C2 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.411 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Pairwise Similarity |
-| T2 | T2 | C2 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.495 |  | B = -0.0838 |  | p< 0.001 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Pairwise Similarity |
-| T2 | C2 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3272 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row MST Distance |
-| T2 | T2 | C2 | MST Distance | full sample |  | main | ✓ |  | 0.2474 |  | Difference = -0.0798 |  | p<0.001 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row MST Distance |
-| T2 | C3 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 92 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T2 | T2 | C3 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 70 |  | RD = -0.212 |  | p< 0.001 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T2 | C3 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 72.6 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T2 | T2 | C3 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 53.1 |  | RD = -0.195 |  | 0.016 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T2 | C3 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 97.9 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T2 | T2 | C3 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 77.1 |  | RD = -0.208 |  | p<0.001 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T2 | C3 |  | Similarity | full sample |  | reference | ✓ |  | 0.671 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Similarity |
-| T2 | T2 | C3 | Similarity | full sample |  | main | ✓ |  | 0.7 |  | B = -0.0290 |  | 0.276 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Similarity |
-| T2 | C3 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.455 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Pairwise Similarity |
-| T2 | T2 | C3 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.495 |  | B = -0.0394 |  | 0.027 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row Pairwise Similarity |
-| T2 | C3 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3129 |  |  |  |  | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row MST Distance |
-| T2 | T2 | C3 | MST Distance | full sample |  | main | ✓ |  | 0.2474 |  | Difference = -0.0655 |  | p< 0.001 | Supplementary Table 1, panel 2a, col GPT-aided Diversity, row MST Distance |
-| T2 | C2 |  | Number of ideas including the word sprinkler | full sample |  | reference | ✓ |  | 7 |  |  |  |  | text |
-| T2 | T2 | C2 | Number of ideas including the word sprinkler | full sample |  | main | ✓ | 96 | 20 |  |  |  |  | text |
-| T2 | C3 |  | Number of ideas including the word sprinkler | full sample |  | reference | ✓ |  | 12 |  |  |  |  | text |
-| T2 | T2 | C3 | Number of ideas including the word sprinkler | full sample |  | main | ✓ | 96 | 20 |  |  |  |  | text |
-| T3 | C4 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T3 | T3 | C4 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 41.2 |  | RD = -0.588 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T3 | C4 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 88.8 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T3 | T3 | C4 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 16.7 |  | RD = -0.721 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T3 | C4 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T3 | T3 | C4 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 71.6 |  | RD = -0.284 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T3 | C4 |  | Similarity | full sample |  | reference | ✓ |  | 0.66 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Similarity |
-| T3 | T3 | C4 | Similarity | full sample |  | main | ✓ |  | 0.796 |  | B = -0.1356 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Similarity |
-| T3 | C4 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.442 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Pairwise Similarity |
-| T3 | T3 | C4 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.637 |  | B = -0.1956 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Pairwise Similarity |
-| T3 | C4 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3484 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row MST Distance |
-| T3 | T3 | C4 | MST Distance | full sample |  | main | ✓ |  | 0.1761 |  | Difference = -0.1723 |  | p<0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row MST Distance |
-| T3 | C5 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 6 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T3 | T3 | C5 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 41.2 |  | RD = 0.352 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T3 | C5 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 4 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T3 | T3 | C5 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 16.7 |  | RD = 0.127 |  | 0.01 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T3 | C5 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 24 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T3 | T3 | C5 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 71.6 |  | RD = 0.476 |  | p< 0,001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T3 | C5 |  | Similarity | full sample |  | reference | ✓ |  | 0.869 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Similarity |
-| T3 | T3 | C5 | Similarity | full sample |  | main | ✓ |  | 0.796 |  | B = 0.0725 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Similarity |
-| T3 | C5 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.757 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Pairwise Similarity |
-| T3 | T3 | C5 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.637 |  | B = 0.1196 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row Pairwise Similarity |
-| T3 | C5 |  | MST Distance | full sample |  | reference | ✓ |  | 0.1193 |  |  |  |  | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row MST Distance |
-| T3 | T3 | C5 | MST Distance | full sample |  | main | ✓ |  | 0.1761 |  | Difference = 0.0568 |  | p< 0.001 | Supplementary Table 1, panel 2b, col GPT-aided Diversity, row MST Distance |
-| T3 | T4 | C4 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 6 |  |  |  |  | text |
-| T4 | C6 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T4 | T5 | C6 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 88 |  | RD = -0.116 |  | p<0.001 | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T4 | C6 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T4 | T5 | C6 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 76.8 |  | RD = -0.232 |  | p< 0.001 | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T4 | C6 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T4 | T5 | C6 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 95.8 |  | RD = -0.042 |  | 0.039 | Supplementary Table 1, panel 3, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T4 | C6 |  | Similarity | full sample |  | reference | ✓ |  | 0.608 |  |  |  |  | Supplementary Table 1, panel 3, col GPT-aided Diversity, row Similarity |
-| T4 | T5 | C6 | Similarity | full sample |  | main | ✓ |  | 0.645 |  | B = -0.0373 |  | 0.037 | Supplementary Table 1, panel 3, col GPT-aided Diversity, row Similarity |
-| T4 | C6 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.376 |  |  |  |  | Supplementary Table 1, panel 3, col GPT-aided Diversity, row Pairwise Similarity |
-| T4 | T5 | C6 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.422 |  | B = -0.0466 |  | p< 0.001 | Supplementary Table 1, panel 3, col GPT-aided Diversity, row Pairwise Similarity |
-| T4 | C6 |  | MST Distance | full sample |  | reference | ✓ |  | 0.4019 |  |  |  |  | Supplementary Table 1, panel 3, col GPT-aided Diversity, row MST Distance |
-| T4 | T5 | C6 | MST Distance | full sample |  | main | ✓ |  | 0.3319 |  | Difference = -0.0700 |  | p<0.001 | Supplementary Table 1, panel 3, col GPT-aided Diversity, row MST Distance |
-| T5 | C7 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T5 | T6 | C7 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 94 |  | RD = -0.064 |  | 0.096 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T5 | C7 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 95.5 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T5 | T6 | C7 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 88.2 |  | RD = -0.073 |  | 0.417 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T5 | C7 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T5 | T6 | C7 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 97.3 |  | RD = -0.027 |  | 0.711 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T5 | C7 |  | Similarity | full sample |  | reference | ✓ |  | 0.447 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Similarity |
-| T5 | T6 | C7 | Similarity | full sample |  | main | ✓ |  | 0.524 |  | B = -0.0768 |  | 0.005 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Similarity |
-| T5 | C7 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.208 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Pairwise Similarity |
-| T5 | T6 | C7 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.281 |  | B = -0.0597 |  | 0.001 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Pairwise Similarity |
-| T5 | C7 |  | MST Distance | full sample |  | reference | ✓ |  | 0.5014 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row MST Distance |
-| T5 | T6 | C7 | MST Distance | full sample |  | main | ✓ |  | 0.4059 |  | Difference = -0.0954 |  | p<0.001 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row MST Distance |
-| T5 | C8 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 99 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T5 | T7 | C8 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 93 |  | RD = -0.059 |  | 0.132 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T5 | C8 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 96.5 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T5 | T7 | C8 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 88.6 |  | RD = -0.079 |  | 0.176 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T5 | C8 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 99.1 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T5 | T7 | C8 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 97.7 |  | RD = -0.014 |  | 1.0 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T5 | C8 |  | Similarity | full sample |  | reference | ✓ |  | 0.464 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Similarity |
-| T5 | T7 | C8 | Similarity | full sample |  | main | ✓ |  | 0.526 |  | B = -0.0625 |  | 0.005 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Similarity |
-| T5 | C8 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.221 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Pairwise Similarity |
-| T5 | T7 | C8 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.284 |  | B = -0.0629 |  | p< 0.001 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row Pairwise Similarity |
-| T5 | C8 |  | MST Distance | full sample |  | reference | ✓ |  | 0.4856 |  |  |  |  | Supplementary Table 1, panel 4, col GPT-aided Diversity, row MST Distance |
-| T5 | T7 | C8 | MST Distance | full sample |  | main | ✓ |  | 0.4155 |  | Difference = -0.0701 |  | 0.007 | Supplementary Table 1, panel 4, col GPT-aided Diversity, row MST Distance |
-| T6 | C9 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 98 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T6 | T8 | C9 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 59 |  | RD = -0.387 |  | p< 0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T6 | C9 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 94.4 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T6 | T8 | C9 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 39 |  | RD = -0.553 |  | p<0,001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T6 | C9 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T6 | T8 | C9 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 77.1 |  | RD = -0.229 |  | p< 0,001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T6 | C9 |  | Similarity | full sample |  | reference | ✓ |  | 0.576 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Similarity |
-| T6 | T8 | C9 | Similarity | full sample |  | main | ✓ |  | 0.73 |  | B = -0.1546 |  | p< 0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Similarity |
-| T6 | C9 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.338 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Pairwise Similarity |
-| T6 | T8 | C9 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.537 |  | B = -0.1991 |  | p<0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Pairwise Similarity |
-| T6 | C9 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3878 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row MST Distance |
-| T6 | T8 | C9 | MST Distance | full sample |  | main | ✓ |  | 0.245 |  | Difference = -0.1428 |  | p< 0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row MST Distance |
-| T6 | C10 |  | Percentage of unique ideas (threshold 0.8) | full sample |  | reference | ✓ |  | 98 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T6 | T9 | C10 | Percentage of unique ideas (threshold 0.8) | full sample |  | main | ✓ |  | 63 |  | RD = -0.346 |  | p< 0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.80) |
-| T6 | C10 |  | Percentage of unique ideas (threshold 0.75) | full sample |  | reference | ✓ |  | 91.4 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T6 | T9 | C10 | Percentage of unique ideas (threshold 0.75) | full sample |  | main | ✓ |  | 50 |  | RD = -0.414 |  | p< 0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.75) |
-| T6 | C10 |  | Percentage of unique ideas (threshold 0.85) | full sample |  | reference | ✓ |  | 97.5 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T6 | T9 | C10 | Percentage of unique ideas (threshold 0.85) | full sample |  | main | ✓ |  | 83.3 |  | RD = -0.142 |  | 0.01 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row % Unique Ideas (T=.85) |
-| T6 | C10 |  | Similarity | full sample |  | reference | ✓ |  | 0.62 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Similarity |
-| T6 | T9 | C10 | Similarity | full sample |  | main | ✓ |  | 0.705 |  | B = -0.0852 |  | 0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Similarity |
-| T6 | C10 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.391 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Pairwise Similarity |
-| T6 | T9 | C10 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.502 |  | B = -0.1102 |  | p< 0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row Pairwise Similarity |
-| T6 | C10 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3648 |  |  |  |  | Supplementary Table 1, panel 5, col GPT-aided Diversity, row MST Distance |
-| T6 | T9 | C10 | MST Distance | full sample |  | main | ✓ |  | 0.2526 |  | Difference = -0.1121 |  | p<0.001 | Supplementary Table 1, panel 5, col GPT-aided Diversity, row MST Distance |
+| T1 | C |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 96 |  |  |  |  | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.80) |
+| T1 | T1 | C | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 74 |  | -0.224 |  | <0.001 | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.80) |
+| T1 | C |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 76.9 |  |  |  |  | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.75) |
+| T1 | T1 | C | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 57.3 |  | -0.196 |  | 0.001 | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.75) |
+| T1 | C |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 98.5 |  |  |  |  | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.85) |
+| T1 | T1 | C | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 93.2 |  | -0.053 |  | 0.039 | Supplementary Table 1, panel 1, col Effect Size, row % Unique Ideas (T=.85) |
+| T1 | C |  | Similarity | full sample |  | reference | ✓ |  | 0.639 |  |  |  |  | Supplementary Table 1, panel 1, col Effect Size, row Similarity |
+| T1 | T1 | C | Similarity | full sample |  | main | ✓ |  | 0.648 |  | -0.0094 |  | 0.717 | Supplementary Table 1, panel 1, col Effect Size, row Similarity |
+| T1 | C |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.412 |  |  |  |  | Supplementary Table 1, panel 1, col Effect Size, row Pairwise Similarity |
+| T1 | T1 | C | Pairwise Similarity | full sample |  | main | ✓ |  | 0.425 |  | -0.0129 |  | 0.445 | Supplementary Table 1, panel 1, col Effect Size, row Pairwise Similarity |
+| T1 | C |  | MST Distance | full sample |  | reference | ✓ |  | 0.3126 |  |  |  |  | Supplementary Table 1, panel 1, col Effect Size, row MST Distance |
+| T1 | T1 | C | MST Distance | full sample |  | main | ✓ |  | 0.3041 |  | -0.0084 |  | 0.681 | Supplementary Table 1, panel 1, col Effect Size, row MST Distance |
+| T2 | C2 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 91.0 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.80) |
+| T2 | T2 | C2 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 70.0 |  | -0.218 |  | < 0.001 | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.80) |
+| T2 | C2 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 75.0 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.75) |
+| T2 | T2 | C2 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 53.1 |  | 0.219 |  | 0.004 | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.75) |
+| T2 | C2 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 97.0 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.85) |
+| T2 | T2 | C2 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 77.1 |  | 0.199 |  | < 0.001 | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.85) |
+| T2 | C2 |  | Similarity | full sample |  | reference | ✓ |  | 0.637 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row Similarity |
+| T2 | T2 | C2 | Similarity | full sample |  | main | ✓ |  | 7.0 |  | -0.0630 |  | 0.017 | Supplementary Table 1, panel 2a, col Effect Size, row Similarity |
+| T2 | C2 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.411 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row Pairwise Similarity |
+| T2 | T2 | C2 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.495 |  | -0.0838 |  | < 0.001 | Supplementary Table 1, panel 2a, col Effect Size, row Pairwise Similarity |
+| T2 | C2 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3272 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row MST Distance |
+| T2 | T2 | C2 | MST Distance | full sample |  | main | ✓ |  | 0.2474 |  | -0.0798 |  | <0.001 | Supplementary Table 1, panel 2a, col Effect Size, row MST Distance |
+| T2 | C3 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 92.0 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.80) |
+| T2 | T2 | C3 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 70.0 |  | -0.212 |  | < 0.001 | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.80) |
+| T2 | C3 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 72.6 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.75) |
+| T2 | T2 | C3 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 53.1 |  | -0.195 |  | 0.016 | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.75) |
+| T2 | C3 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 97.9 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.85) |
+| T2 | T2 | C3 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 77.1 |  | -0.208 |  | <0.001 | Supplementary Table 1, panel 2a, col Effect Size, row % Unique Ideas (T=.85) |
+| T2 | C3 |  | Similarity | full sample |  | reference | ✓ |  | 0.671 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row Similarity |
+| T2 | T2 | C3 | Similarity | full sample |  | main | ✓ |  | 0.7 |  | -0.0290 |  | 0.276 | Supplementary Table 1, panel 2a, col Effect Size, row Similarity |
+| T2 | C3 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.455 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row Pairwise Similarity |
+| T2 | T2 | C3 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.495 |  | -0.0394 |  | 0.027 | Supplementary Table 1, panel 2a, col Effect Size, row Pairwise Similarity |
+| T2 | C3 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3129 |  |  |  |  | Supplementary Table 1, panel 2a, col Effect Size, row MST Distance |
+| T2 | T2 | C3 | MST Distance | full sample |  | main | ✓ |  | 0.2474 |  | -0.0655 |  | < 0.001 | Supplementary Table 1, panel 2a, col Effect Size, row MST Distance |
+| T2 | C2 |  | Ideas including the word 'sprinkler' | full sample |  | reference | ✓ |  | 7.0 |  |  |  |  | text |
+| T2 | T2 | C2 | Ideas including the word 'sprinkler' | full sample |  | main | ✓ | 96 | 20.0 |  |  |  |  | text |
+| T2 | C3 |  | Ideas including the word 'sprinkler' | full sample |  | reference | ✓ |  | 12.0 |  |  |  |  | text |
+| T2 | T2 | C3 | Ideas including the word 'sprinkler' | full sample |  | main | ✓ | 96 | 20.0 |  |  |  |  | text |
+| T3 | C4 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 100.0 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.80) |
+| T3 | T3 | C4 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 41.2 |  | -0.588 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.80) |
+| T3 | C4 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 88.8 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.75) |
+| T3 | T3 | C4 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 16.7 |  | -0.721 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.75) |
+| T3 | C4 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 100.0 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.85) |
+| T3 | T3 | C4 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 71.6 |  | -0.284 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.85) |
+| T3 | C4 |  | Similarity | full sample |  | reference | ✓ |  | 0.66 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row Similarity |
+| T3 | T3 | C4 | Similarity | full sample |  | main | ✓ |  | 0.796 |  | -0.1356 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row Similarity |
+| T3 | C4 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.442 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row Pairwise Similarity |
+| T3 | T3 | C4 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.637 |  | -0.1956 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row Pairwise Similarity |
+| T3 | C4 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3484 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row MST Distance |
+| T3 | T3 | C4 | MST Distance | full sample |  | main | ✓ |  | 0.1761 |  | -0.1723 |  | <0.001 | Supplementary Table 1, panel 2b, col Effect Size, row MST Distance |
+| T3 | C5 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 6.0 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.80) |
+| T3 | T3 | C5 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 41.2 |  | 0.352 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.80) |
+| T3 | C5 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 4.0 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.75) |
+| T3 | T3 | C5 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 16.7 |  | 0.127 |  | 0.01 | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.75) |
+| T3 | C5 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 24.0 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.85) |
+| T3 | T3 | C5 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 71.6 |  | 0.476 |  | < 0,001 | Supplementary Table 1, panel 2b, col Effect Size, row % Unique Ideas (T=.85) |
+| T3 | C5 |  | Similarity | full sample |  | reference | ✓ |  | 0.869 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row Similarity |
+| T3 | T3 | C5 | Similarity | full sample |  | main | ✓ |  | 0.796 |  | 0.0725 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row Similarity |
+| T3 | C5 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.757 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row Pairwise Similarity |
+| T3 | T3 | C5 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.637 |  | 0.1196 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row Pairwise Similarity |
+| T3 | C5 |  | MST Distance | full sample |  | reference | ✓ |  | 0.1193 |  |  |  |  | Supplementary Table 1, panel 2b, col Effect Size, row MST Distance |
+| T3 | T3 | C5 | MST Distance | full sample |  | main | ✓ |  | 0.1761 |  | 0.0568 |  | < 0.001 | Supplementary Table 1, panel 2b, col Effect Size, row MST Distance |
+| T4 | C6 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 100.0 |  |  |  |  | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.80) |
+| T4 | T4 | C6 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 88.0 |  | -0.116 |  | <0.001 | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.80) |
+| T4 | C6 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 100.0 |  |  |  |  | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.75) |
+| T4 | T4 | C6 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 76.8 |  | -0.232 |  | < 0.001 | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.75) |
+| T4 | C6 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 100.0 |  |  |  |  | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.85) |
+| T4 | T4 | C6 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 95.8 |  | -0.042 |  | 0.039 | Supplementary Table 1, panel 3, col Effect Size, row % Unique Ideas (T=.85) |
+| T4 | C6 |  | Similarity | full sample |  | reference | ✓ |  | 0.608 |  |  |  |  | Supplementary Table 1, panel 3, col Effect Size, row Similarity |
+| T4 | T4 | C6 | Similarity | full sample |  | main | ✓ |  | 0.645 |  | -0.0373 |  | 0.037 | Supplementary Table 1, panel 3, col Effect Size, row Similarity |
+| T4 | C6 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.376 |  |  |  |  | Supplementary Table 1, panel 3, col Effect Size, row Pairwise Similarity |
+| T4 | T4 | C6 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.422 |  | -0.0466 |  | < 0.001 | Supplementary Table 1, panel 3, col Effect Size, row Pairwise Similarity |
+| T4 | C6 |  | MST Distance | full sample |  | reference | ✓ |  | 0.4019 |  |  |  |  | Supplementary Table 1, panel 3, col Effect Size, row MST Distance |
+| T4 | T4 | C6 | MST Distance | full sample |  | main | ✓ |  | 0.3319 |  | -0.0700 |  | <0.001 | Supplementary Table 1, panel 3, col Effect Size, row MST Distance |
+| T5 | C7 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 100.0 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.80) |
+| T5 | T5 | C7 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 94.0 |  | -0.064 |  | 0.096 | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.80) |
+| T5 | C7 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 95.5 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.75) |
+| T5 | T5 | C7 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 88.2 |  | -0.073 |  | 0.417 | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.75) |
+| T5 | C7 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.85) |
+| T5 | T5 | C7 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 97.3 |  | RD = -0.027 |  | 0.711 | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.85) |
+| T5 | C7 |  | Similarity | full sample |  | reference | ✓ |  | 0.447 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row Similarity |
+| T5 | T5 | C7 | Similarity | full sample |  | main | ✓ |  | 0.524 |  | B = -0.0768 |  | 0.005 | Supplementary Table 1, panel 4, col Effect Size, row Similarity |
+| T5 | C7 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.208 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row Pairwise Similarity |
+| T5 | T5 | C7 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.281 |  | B = -0.0597 |  | 0.001 | Supplementary Table 1, panel 4, col Effect Size, row Pairwise Similarity |
+| T5 | C7 |  | MST Distance | full sample |  | reference | ✓ |  | 0.5014 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row MST Distance |
+| T5 | T5 | C7 | MST Distance | full sample |  | main | ✓ |  | 0.4059 |  | Difference = -0.0954 |  | p<0.001 | Supplementary Table 1, panel 4, col Effect Size, row MST Distance |
+| T5 | C8 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 99 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.80) |
+| T5 | T6 | C8 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 93 |  | RD = -0.059 |  | 0.132 | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.80) |
+| T5 | C8 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 96.5 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.75) |
+| T5 | T6 | C8 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 88.6 |  | RD = -0.079 |  | 0.176 | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.75) |
+| T5 | C8 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 99.1 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.85) |
+| T5 | T6 | C8 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 97.7 |  | RD = -0.014 |  | 1.0 | Supplementary Table 1, panel 4, col Effect Size, row % Unique Ideas (T=.85) |
+| T5 | C8 |  | Similarity | full sample |  | reference | ✓ |  | 0.464 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row Similarity |
+| T5 | T6 | C8 | Similarity | full sample |  | main | ✓ |  | 0.526 |  | B = -0.0625 |  | 0.005 | Supplementary Table 1, panel 4, col Effect Size, row Similarity |
+| T5 | C8 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.221 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row Pairwise Similarity |
+| T5 | T6 | C8 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.284 |  | B = -0.0629 |  | p< 0.001 | Supplementary Table 1, panel 4, col Effect Size, row Pairwise Similarity |
+| T5 | C8 |  | MST Distance | full sample |  | reference | ✓ |  | 0.4856 |  |  |  |  | Supplementary Table 1, panel 4, col Effect Size, row MST Distance |
+| T5 | T6 | C8 | MST Distance | full sample |  | main | ✓ |  | 0.4155 |  | Difference = -0.0701 |  | 0.007 | Supplementary Table 1, panel 4, col Effect Size, row MST Distance |
+| T6 | C9 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 98 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.80) |
+| T6 | T7 | C9 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 59 |  | RD = -0.387 |  | p< 0.001 | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.80) |
+| T6 | C9 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 94.4 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.75) |
+| T6 | T7 | C9 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 39 |  | RD = -0.553 |  | p<0,001 | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.75) |
+| T6 | C9 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 100 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.85) |
+| T6 | T7 | C9 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 77.1 |  | RD = -0.229 |  | p< 0,001 | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.85) |
+| T6 | C9 |  | Similarity | full sample |  | reference | ✓ |  | 0.576 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row Similarity |
+| T6 | T7 | C9 | Similarity | full sample |  | main | ✓ |  | 0.73 |  | B = -0.1546 |  | p< 0.001 | Supplementary Table 1, panel 5, col Effect Size, row Similarity |
+| T6 | C9 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.338 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row Pairwise Similarity |
+| T6 | T7 | C9 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.537 |  | B = -0.1991 |  | p<0.001 | Supplementary Table 1, panel 5, col Effect Size, row Pairwise Similarity |
+| T6 | C9 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3878 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row MST Distance |
+| T6 | T7 | C9 | MST Distance | full sample |  | main | ✓ |  | 0.245 |  | Difference = -0.1428 |  | p< 0.001 | Supplementary Table 1, panel 5, col Effect Size, row MST Distance |
+| T6 | C10 |  | % Unique Ideas (T=.80) | full sample |  | reference | ✓ |  | 98 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.80) |
+| T6 | T8 | C10 | % Unique Ideas (T=.80) | full sample |  | main | ✓ |  | 63 |  | RD = -0.346 |  | p< 0.001 | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.80) |
+| T6 | C10 |  | % Unique Ideas (T=.75) | full sample |  | reference | ✓ |  | 91.4 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.75) |
+| T6 | T8 | C10 | % Unique Ideas (T=.75) | full sample |  | main | ✓ |  | 50 |  | RD = -0.414 |  | p< 0.001 | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.75) |
+| T6 | C10 |  | % Unique Ideas (T=.85) | full sample |  | reference | ✓ |  | 97.5 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.85) |
+| T6 | T8 | C10 | % Unique Ideas (T=.85) | full sample |  | main | ✓ |  | 83.3 |  | RD = -0.142 |  | 0.01 | Supplementary Table 1, panel 5, col Effect Size, row % Unique Ideas (T=.85) |
+| T6 | C10 |  | Similarity | full sample |  | reference | ✓ |  | 0.62 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row Similarity |
+| T6 | T8 | C10 | Similarity | full sample |  | main | ✓ |  | 0.705 |  | B = -0.0852 |  | 0.001 | Supplementary Table 1, panel 5, col Effect Size, row Similarity |
+| T6 | C10 |  | Pairwise Similarity | full sample |  | reference | ✓ |  | 0.391 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row Pairwise Similarity |
+| T6 | T8 | C10 | Pairwise Similarity | full sample |  | main | ✓ |  | 0.502 |  | B = -0.1102 |  | p< 0.001 | Supplementary Table 1, panel 5, col Effect Size, row Pairwise Similarity |
+| T6 | C10 |  | MST Distance | full sample |  | reference | ✓ |  | 0.3648 |  |  |  |  | Supplementary Table 1, panel 5, col Effect Size, row MST Distance |
+| T6 | T8 | C10 | MST Distance | full sample |  | main | ✓ |  | 0.2526 |  | Difference = -0.1121 |  | p<0.001 | Supplementary Table 1, panel 5, col Effect Size, row MST Distance |
 
-### Checks: 26 failing, 267 warnings
+### Checks: 38 failing, 235 warnings
 
 - **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 5): "Use of paper clips, water bottles, and paper bags"
-- **fail** `tasks[2].arms[1].ai_model` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
-- **fail** `tasks[2].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
-- **fail** `tasks[2].arms[1].is_agentic` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
-- **fail** `tasks[2].arms[1].ai_measure` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
-- **fail** `tasks[2].arms[3].ai_model` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
-- **fail** `tasks[2].arms[3].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
-- **fail** `tasks[2].arms[3].is_agentic` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
-- **fail** `tasks[2].arms[3].ai_measure` quote_not_found: quote not found in the PDF text (p. 6): "GPT-only"
+- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 5): "Use of paper clips, water bottles, and paper bags"
+- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 5): "Use of paper clips, water bottles, and paper bags"
+- **fail** `tasks[1].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 6): "2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.75) 75% 53.1% RD = 0.219"
+- **fail** `tasks[1].arms[0].n_arm` quote_not_found: quote not found in the PDF text (p. 6): "2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.75) 75% 53.1% RD = 0.219"
+- **fail** `tasks[1].arms[0].arm_description` quote_not_found: quote not found in the PDF text (p. 6): "2a Repurpose old tennis racket and garden hose Web-search-assisted % Unique Ideas (T=.75) 75% 53.1% RD = 0.219"
+- **fail** `tasks[1].arms[2].control_type` quote_not_found: quote not found in the PDF text (p. 6): "2a Repurpose old tennis racket and garden hose Web-search-assisted Similarity 0.637 0.7 B = -0.0630 t(288) = -2.406"
+- **fail** `tasks[1].arms[2].n_arm` quote_not_found: quote not found in the PDF text (p. 6): "2a Repurpose old tennis racket and garden hose Web-search-assisted Similarity 0.637 0.7 B = -0.0630 t(288) = -2.406"
+- **fail** `tasks[1].arms[2].arm_description` quote_not_found: quote not found in the PDF text (p. 6): "2a Repurpose old tennis racket and garden hose Web-search-assisted Similarity 0.637 0.7 B = -0.0630 t(288) = -2.406"
+- **fail** `tasks[3].task_label` quote_not_found: quote not found in the PDF text (p. 7): "Creative design for a dining table"
 - **fail** `tasks[3].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Creative design for a dining table"
+- **fail** `tasks[3].knowledge_education` quote_not_found: quote not found in the PDF text (p. 7): "Creative design for a dining table"
+- **fail** `tasks[3].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Creative design for a dining table"
+- **fail** `tasks[3].resources_context` quote_not_found: quote not found in the PDF text (p. 7): "Creative design for a dining table"
+- **fail** `tasks[3].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 7): "Creative design for a dining table"
+- **fail** `tasks[3].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 7): "Creative design for a dining table"
 - **fail** `tasks[4].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Creative gift for a teenage girl"
-- **fail** `tasks[4].arms[1].ai_model` quote_not_found: quote not found in the PDF text (p. 7): "compared with GPT (low)"
-- **fail** `tasks[4].arms[3].ai_model` quote_not_found: quote not found in the PDF text (p. 7): "compared with GPT (high)"
-- **fail** `tasks[5].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Repurpose an old flashlight and a can of [??] hair spray"
-- **fail** `tasks[5].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 7): "Web-search-assisted (base empathy)"
-- **fail** `tasks[5].arms[1].ai_model` quote_not_found: quote not found in the PDF text (p. 7): "compared with GPT (base empathy)"
-- **fail** `tasks[5].arms[2].ai_role` quote_not_found: quote not found in the PDF text (p. 8): "Web-search-assisted (high empathy)"
-- **fail** `tasks[5].arms[3].ai_model` quote_not_found: quote not found in the PDF text (p. 8): "compared with GPT (high empathy)"
+- **fail** `tasks[4].knowledge_education` quote_not_found: quote not found in the PDF text (p. 7): "Creative gift for a teenage girl"
+- **fail** `tasks[4].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Creative gift for a teenage girl"
+- **fail** `tasks[4].resources_context` quote_not_found: quote not found in the PDF text (p. 7): "Creative gift for a teenage girl"
+- **fail** `tasks[5].soc_major_group` quote_not_found: quote not found in the PDF text (p. 7): "Repurpose an old flashlight and a can of hair spray"
+- **fail** `tasks[5].knowledge_education` quote_not_found: quote not found in the PDF text (p. 7): "Repurpose an old flashlight and a can of hair spray"
+- **fail** `tasks[5].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 7): "Repurpose an old flashlight and a can of hair spray"
+- **fail** `tasks[5].resources_context` quote_not_found: quote not found in the PDF text (p. 7): "Repurpose an old flashlight and a can of hair spray"
+- **fail** `tasks[5].arms[1].ai_model` quote_not_found: quote not found in the PDF text (p. 7): "ChatGPT (base empathy)"
+- **fail** `tasks[5].arms[3].ai_model` quote_not_found: quote not found in the PDF text (p. 8): "ChatGPT (high empathy)"
+- **fail** `tasks[1].results[0].stats` quote_not_found: quote not found in the PDF text (p. 5): "| 2a | Repurpose old tennis racket and garden hose | Web-search-assisted | % Unique Ideas (T=.80) | 91% | 70% | RD = -0."
+- **fail** `tasks[1].results[1].stats` quote_not_found: quote not found in the PDF text (p. 5): "| 2a | Repurpose old tennis racket and garden hose | Web-search-assisted | % Unique Ideas (T=.80) | 91% | 70% | RD = -0."
+- **fail** `tasks[1].results[1].effect` quote_not_found: quote not found in the PDF text (p. 5): "| 2a | Repurpose old tennis racket and garden hose | Web-search-assisted | % Unique Ideas (T=.80) | 91% | 70% | RD = -0."
 - **fail** `study.sample_size` number_not_in_quote: sample_size = -1 does not appear in its quote
-- **fail** `tasks[1].results[24].stats:mean` number_not_in_quote: mean = 7 does not appear in its quote
+- **fail** `tasks[1].results[7].stats:mean` number_not_in_quote: mean = 7.0 does not appear in its quote
+- **fail** `tasks[1].results[24].stats:mean` number_not_in_quote: mean = 7.0 does not appear in its quote
 - **fail** `tasks[1].results[11]` ci_reversed: ci_low is above ci_high
 - **fail** `tasks[1].results[11]` effect_outside_ci: effect_value lies outside its interval
 - **fail** `tasks[1].results[13]` ci_reversed: ci_low is above ci_high
@@ -1434,6 +1436,7 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 - **warn** `tasks[0].results[3].effect:ci_high` number_on_page_not_in_quote: ci_high = -0.077 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:p_value` number_on_page_not_in_quote: p_value = 0.001 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.106 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.0 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:p_value` number_on_page_not_in_quote: p_value = 0.039 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.061 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.042 is on the cited page but not in the quote
@@ -1487,5 +1490,4 @@ Bar charts displaying the proportion of unique ideas across six sub-experiments 
 - **warn** `tasks[2].results[13].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.222 is on the cited page but not in the quote
 - **warn** `tasks[2].results[13].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.482 is on the cited page but not in the quote
 - **warn** `tasks[2].results[15].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.027 is on the cited page but not in the quote
-- **warn** `tasks[2].results[15].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.227 is on the cited page but not in the quote
 - …

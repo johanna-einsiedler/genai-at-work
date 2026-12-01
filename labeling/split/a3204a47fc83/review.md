@@ -1,6 +1,6 @@
 # Split extraction, a trial — Does a general-purpose large language model improve physicians’ clinical reasoning? (a3204a47fc83)
 
-Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 131,658 input and 93,697 output tokens, about $1.39. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 109,304 input and 68,267 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,94 +8,75 @@ Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Clinical vignettes (Indonesia) | Physicians completed 4-5 clinical patient vignettes and a follow-up survey to assess clinical reasoning and AI tool perceptions. | 81 resident physicians in Indonesia | p. 11 ✓ “Through university networks in the participating institutions, we recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments...” |
-| T2 | Clinical vignettes (Kenya) | Physicians completed 4-5 clinical patient vignettes and a follow-up survey to assess clinical reasoning and AI tool perceptions. | 60 resident physicians in Kenya | p. 11 ✓ “...Kenya enrolled 60 residents (30 intervention, 30 control) with a median of 11 years...” |
-| T3 | Clinical vignettes (Netherlands) | Physicians completed 4-5 clinical patient vignettes and a follow-up survey to assess clinical reasoning and AI tool perceptions. | 109 physicians in the Netherlands | p. 11 ✓ “...and the Netherlands enrolled 109 participants (50 intervention, 58 control), comprising mostly residents (84%) alongside some attendings (16%)...” |
-| T4 | Clinical vignettes (Pooled cross-country) | Cross-country pooled data of physicians completing clinical vignettes to estimate differences in the AI effect across locations. | Physicians in Indonesia, Kenya, and the Netherlands | p. 15 ✓ “Table 3 reports on the statistical significance of cross-country differences.” |
+| T1 | Clinical vignettes | Physicians complete 4-5 standardized clinical vignettes, progressing from initial patient encounter to diagnosis and management. | Physicians in Indonesia, Kenya, and the Netherlands | p. 11 ✓ “we recruited 249 physicians to complete 4-5 clinical patent vignettes in controlled environments” |
+| T2 | Follow-up survey | A short survey capturing demographic information, experimental experience, beliefs on AI, and perceived usefulness. | Physicians in Indonesia, Kenya, and the Netherlands | p. 13 ✓ “After completing the vignettes, participants in all three countries were asked to complete a short survey.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Indonesia Control | Completed clinical vignettes without access to an LLM, internet search, or traditional scientific manuals. | Resident physicians in Indonesia | 40 | p. 11 ✓ “Indonesia enrolled 81 residents (41 intervention, 40 control) with a median of approximately 13 years since starting medical education...” | p. 11 ✓ “Indonesia enrolled 81 residents (41 intervention, 40 control) with a median of approximately 13 years since starting medical education...” |
-| T1 | T1 |  |  | Indonesia Intervention | Completed clinical vignettes with access to GPT-4o, with prompting instructions. | Resident physicians in Indonesia | 41 | p. 11 ✓ “Indonesia enrolled 81 residents (41 intervention, 40 control) with a median of approximately 13 years since starting medical education...” | p. 11 ✓ “Indonesia enrolled 81 residents (41 intervention, 40 control) with a median of approximately 13 years since starting medical education...” |
-| C2 | T2 | yes | no_ai_concurrent | Kenya Control | Completed clinical vignettes without access to an LLM, internet search, or traditional scientific manuals. | Resident physicians in Kenya | 30 | p. 11 ✓ “...Kenya enrolled 60 residents (30 intervention, 30 control) with a median of 11 years...” | p. 11 ✓ “...Kenya enrolled 60 residents (30 intervention, 30 control) with a median of 11 years...” |
-| T2 | T2 |  |  | Kenya Intervention | Completed clinical vignettes with access to GPT-4o, with prompting instructions. | Resident physicians in Kenya | 30 | p. 11 ✓ “...Kenya enrolled 60 residents (30 intervention, 30 control) with a median of 11 years...” | p. 11 ✓ “...Kenya enrolled 60 residents (30 intervention, 30 control) with a median of 11 years...” |
-| C3 | T3 | yes | no_ai_concurrent | Netherlands Control | Completed clinical vignettes without access to an LLM, internet search, or traditional scientific manuals. | Physicians in the Netherlands | 58 | p. 11 ✓ “...and the Netherlands enrolled 109 participants (50 intervention, 58 control), comprising mostly residents (84%) alongside some attendings (16%)...” | p. 11 ✓ “...and the Netherlands enrolled 109 participants (50 intervention, 58 control), comprising mostly residents (84%) alongside some attendings (16%)...” |
-| T3 | T3 |  |  | Netherlands Intervention | Completed clinical vignettes with access to GPT-4o, with prompting instructions. | Physicians in the Netherlands | 50 | p. 11 ✓ “...and the Netherlands enrolled 109 participants (50 intervention, 58 control), comprising mostly residents (84%) alongside some attendings (16%)...” | p. 11 ✓ “...and the Netherlands enrolled 109 participants (50 intervention, 58 control), comprising mostly residents (84%) alongside some attendings (16%)...” |
-| C4 | T1, T2, T3 | yes | ai_alone | LLM Alone (Zero-shot) | Vignette cases inputted exactly as shown to physicians into GPT-4o just once. | AI model output |  |  | p. 16 ✓ “To assess the baseline performance of the LLM alone, we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting (i.e. zero shot learning).” |
-| C5 | T1, T2, T3 | yes | none | No Comparison | Descriptive measurement without comparison group. | Intervention group participants |  |  | p. 13 ✓ “Second, intervention group participants reported on whether using the LLM made their diagnostic work faster, easier, and more effective” |
-| T4 | T1 |  |  | High Usage (Indonesia) | High LLM usage (above median). | Resident physicians in Indonesia with high LLM usage |  |  | p. 16 ✓ “We then classified participants into two subgroups, based on the median value for each country. If the participant was above the median, they were classified into a High Usage subgroup, if they used below, they were classified into a Low Usage subgroup.” |
-| C6 | T1 | yes | other | Low Usage (Indonesia) | Low LLM usage (below median). | Resident physicians in Indonesia with low LLM usage |  |  | p. 16 ✓ “We then classified participants into two subgroups, based on the median value for each country. If the participant was above the median, they were classified into a High Usage subgroup, if they used below, they were classified into a Low Usage subgroup.” |
-| T5 | T2 |  |  | High Usage (Kenya) | High LLM usage (above median). | Resident physicians in Kenya with high LLM usage |  |  | p. 16 ✓ “We then classified participants into two subgroups, based on the median value for each country. If the participant was above the median, they were classified into a High Usage subgroup, if they used below, they were classified into a Low Usage subgroup.” |
-| C7 | T2 | yes | other | Low Usage (Kenya) | Low LLM usage (below median). | Resident physicians in Kenya with low LLM usage |  |  | p. 16 ✓ “We then classified participants into two subgroups, based on the median value for each country. If the participant was above the median, they were classified into a High Usage subgroup, if they used below, they were classified into a Low Usage subgroup.” |
-| T6 | T3 |  |  | High Usage (Netherlands) | High LLM usage (above median). | Physicians in the Netherlands with high LLM usage |  |  | p. 16 ✓ “We then classified participants into two subgroups, based on the median value for each country. If the participant was above the median, they were classified into a High Usage subgroup, if they used below, they were classified into a Low Usage subgroup.” |
-| C8 | T3 | yes | other | Low Usage (Netherlands) | Low LLM usage (below median). | Physicians in the Netherlands with low LLM usage |  |  | p. 16 ✓ “We then classified participants into two subgroups, based on the median value for each country. If the participant was above the median, they were classified into a High Usage subgroup, if they used below, they were classified into a Low Usage subgroup.” |
-| C9 | T4 | yes | no_ai_concurrent | Pooled Control | Completed clinical vignettes without LLM access. | Pooled control physicians across countries | 128 |  | p. 15 ✓ “Table 3 reports on the statistical significance of cross-country differences.” |
-| T7 | T4 |  |  | Pooled Intervention | Completed clinical vignettes with LLM access. | Pooled intervention physicians across countries | 121 |  | p. 15 ✓ “Table 3 reports on the statistical significance of cross-country differences.” |
+| C | T1, T2 | yes | no_ai_concurrent | Without access | Without access to the LLM, asked not to use internet search or scientific manuals | Physicians assigned to the control group |  |  | p. 12 ✓ “control group (those "without access") participants were asked not to use internet search to avoid contamination.” |
+| T1 | T1, T2 |  |  | With access | Access to GPT-4o via an online interface | Physicians assigned to the intervention group |  |  | p. 12 ✓ “Intervention group participants were given access to an LLM (GPT-4o) via the OpenAI API through an interface developed by Maastricht University.” |
+| C2 | T1 | yes | ai_alone | LLM alone | GPT-4o solving the vignettes zero-shot | GPT-4o |  |  | p. 16 ✓ “we input the vignette cases exactly as they were shown to physicians into GPT-4o just once, using no fine-tuned prompting” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Percent correct score per vignette | Percentage (%) | up | performance | rating | productivity_quality | output | Open-ended participant responses were independently graded by two reviewers using locally adapted rubrics. | p. 13 ✓ “The primary outcome was calculated as the weighted sum of present items divided by the weighted sum of total possible items, creating a percent correct score per vignette.” |
-| O2 | Inter-quartile Range (IQR) of scores | Percentage points | neutral | performance | dispersion | performance_dispersion | output | Calculated from the distribution of percent correct scores. | p. 14 ✓ “In Indonesia, we found a larger dispersion of scores or Inter-quartile Range (IQR) for physicians with access (17.7%) compared to those without (10.1%).” |
-| O3 | Difference between the lowest and highest scores | Percentage points | neutral | performance | dispersion | performance_dispersion | output | Calculated from the distribution of percent correct scores. | p. 14 ✓ “In the Indonesian sample, the difference between the lowest and the highest scorers was greater for those with access (49.5%) than without (42.2%) (See Table 2) .” |
-| O4 | Standard deviation of scores | Percentage points | neutral | performance | dispersion | performance_dispersion | output | Calculated from the distribution of percent correct scores. | p. 14 ✓ “Standard deviations were larger for physicians with access in Indonesia (12.9) compared to those without (9.5)...” |
-| O5 | Agreement with 'My occupation is at risk of being replaced by Generative AI in the next 10 years' | Scale/Distribution of responses | neutral | subjective |  | secondary_outcome | worker | Self-reported on a follow-up survey. | p. 19 ✓ “In response to the statement: “My occupation is at the risk of being replaced by Generative AI in the next 10 years,” most doctors in all three countries disagreed with the statement” |
-| O6 | Agreement with 'Generative AI will make workers in my occupation more productive in the next 5 years' | Scale/Distribution of responses | up | subjective |  | secondary_outcome | worker | Self-reported on a follow-up survey. | p. 20 ✓ “The majority of doctors in all three countries agreed with the statement, “Generative AI will make workers in my occupation more productive in the next 5 years”” |
-| O7 | Agreement with 'Using Generative AI at work will reduce my stress' | Scale/Distribution of responses | up | subjective |  | secondary_outcome | worker | Self-reported on a follow-up survey. | p. 21 ✓ “Another dimension of perceived usefulness is whether the doctors agree with the statement, “Using Generative AI at work will reduce my stress.” (See Figure 7).” |
-| O8 | Agreement with 'using the chatbot improved my performance in this experiment' | Scale/Distribution of responses | up | subjective |  | secondary_outcome | worker | Self-reported on a follow-up survey by the intervention group. | p. 22 ✓ “Figure 8. Responses to “using the chatbot improved my performance in this experiment”, Indonesia and Kenya only” |
-| O9 | Agreement with 'using the chatbot was useful in providing diagnosis' | Scale/Distribution of responses | up | subjective |  | secondary_outcome | worker | Self-reported on a follow-up survey by the intervention group. | p. 22 ✓ “With respect to the tasks that it was most useful for, doctors in Indonesia and Kenya overwhelmingly reported that it was useful for diagnoses (see Figure 9].” |
-| O10 | Percentage of steps per vignette for which the participant made use of the LLM | Percentage (%) | up | behaviour |  | adoption_usage | worker | Recorded through the online environment interface. | p. 16 ✓ “We used the average of the percentage of steps per vignette for which the participant made use of the LLM.” |
+| O1 | Percent correct score | percent | up | performance | pass_rate | productivity_quality | output | Weighted sum of present items based on an evidence-based rubric | p. 13 ✓ “The primary outcome was calculated as the weighted sum of present items divided by the weighted sum of total possible items, creating a percent correct score per vignette.” |
+| O2 | Inter-quartile Range (IQR) of scores | percent | neutral | performance | dispersion | performance_dispersion | worker | Spread of the percent correct scores | p. 14 ✓ “In Indonesia, we found a larger dispersion of scores or Inter-quartile Range (IQR) for physicians with access” |
+| O3 | Standard deviation of scores | percentage points | neutral | performance | dispersion | performance_dispersion | worker | Standard deviation of the percent correct scores | p. 14 ✓ “Standard deviations were larger for physicians with access in Indonesia” |
+| O4 | Difference between highest and lowest scores | percent | neutral | performance | dispersion | performance_dispersion | worker | Difference between maximum and minimum scores | p. 14 ✓ “In the Indonesian sample, the difference between the lowest and the highest scorers was greater for those with access” |
+| O5 | Agreement with occupation replacement risk | Likert scale | neutral | subjective |  | secondary_outcome | worker | Self-reported on a survey scale | p. 19 ✓ “In response to the statement: "My occupation is at the risk of being replaced by Generative AI in the next 10 years,"” |
+| O6 | Agreement with productivity increase | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported on a survey scale | p. 20 ✓ “The majority of doctors in all three countries agreed with the statement, "Generative AI will make workers in my occupation more productive” |
+| O7 | Agreement with stress reduction | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported on a survey scale | p. 21 ✓ “Another dimension of perceived usefulness is whether the doctors agree with the statement, "Using Generative AI at work will reduce my stress."” |
+| O8 | Agreement that using chatbot improved performance | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported on a survey scale | p. 21 ✓ “The doctors were also asked about their perceptions about the overall usefulness of the LLM in improving performance.” |
+| O9 | Agreement that chatbot was useful in providing diagnosis | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported on a survey scale | p. 22 ✓ “With respect to the tasks that it was most useful for, doctors in Indonesia and Kenya overwhelmingly reported that it was useful for diagnoses” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Figure 2, Table 2 | In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Percent correct score per vignette, for Full sample | p. 14 ✓ “The results of the experiment demonstrated that overall physicians in all three countries “with access” to the LLM performed better than those without access.” |
-| E2 | T1 | T4 vs C6 | O1 | Full sample |  | dose |  | Figure 3 | In Clinical vignettes (Indonesia), High Usage (Indonesia) versus Low Usage (Indonesia) on Percent correct score per vignette, for Full sample | p. 16 ✓ “Figure 3 reports the estimated additional score difference between the high and low use groups.” |
-| E3 | T1 | T1 vs C4 | O1 | Highest scoring physicians |  | human_ai_vs_ai |  |  | In Clinical vignettes (Indonesia), Indonesia Intervention versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians | p. 16 ✓ “In Indonesia, the LLM scored 66.7%, putting it below the 90th percentile (69.4%).” |
-| E4 | T1 | C vs C4 | O1 | Highest scoring physicians |  | human_ai_vs_ai |  |  | In Clinical vignettes (Indonesia), Indonesia Control versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians | p. 16 ✓ “the model outperformed the highest-scoring physicians who did not have access to an LLM in Indonesia (LLM=66.7%, Best Physician=59.8%)” |
-| E5 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Inter-quartile Range (IQR) of scores, for Full sample | p. 14 ✓ “In Indonesia, we found a larger dispersion of scores or Inter-quartile Range (IQR) for physicians with access (17.7%) compared to those without (10.1%).” |
-| E6 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Difference between the lowest and highest scores, for Full sample | p. 14 ✓ “In the Indonesian sample, the difference between the lowest and the highest scorers was greater for those with access (49.5%) than without (42.2%) (See Table 2) .” |
-| E7 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Standard deviation of scores, for Full sample | p. 14 ✓ “Standard deviations were larger for physicians with access in Indonesia (12.9) compared to those without (9.5)...” |
-| E8 | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Figure 5 | In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Agreement with 'My occupation is at risk of being replaced by Generative AI in the next 10 years', for Full sample | p. 19 ✓ “In response to the statement: “My occupation is at the risk of being replaced by Generative AI in the next 10 years,” most doctors in all three countries disagreed with the statement... In Indonesia and Kenya, these sentiments were slightly stronger amongst the treatment group than the control group” |
-| E9 | T1 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Figure 6 | In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Agreement with 'Generative AI will make workers in my occupation more productive in the next 5 years', for Full sample | p. 20 ✓ “The majority of doctors in all three countries agreed with the statement, “Generative AI will make workers in my occupation more productive in the next 5 years,” with the treatment group responding slightly more positively in Kenya and the Netherlands” |
-| E10 | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Figure 7 | In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Agreement with 'Using Generative AI at work will reduce my stress', for Full sample | p. 21 ✓ “For this question, doctors in the Netherlands, particularly in the treatment group, are overwhelmingly neutral... In Indonesia and Kenya, on the other hand, most doctors agreed that it would reduce their stress.” |
-| E11 | T1 | T1 vs C5 | O8 | Full sample |  | other |  | Figure 8 | In Clinical vignettes (Indonesia), Indonesia Intervention versus No Comparison on Agreement with 'using the chatbot improved my performance in this experiment', for Full sample | p. 21 ✓ “The doctors were also asked about their perceptions about the overall usefulness of the LLM in improving performance... In Indonesia, 60% agreed...” |
-| E12 | T1 | T1 vs C5 | O9 | Full sample |  | other |  | Figure 9 | In Clinical vignettes (Indonesia), Indonesia Intervention versus No Comparison on Agreement with 'using the chatbot was useful in providing diagnosis', for Full sample | p. 22 ✓ “With respect to the tasks that it was most useful for, doctors in Indonesia and Kenya overwhelmingly reported that it was useful for diagnoses (see Figure 9].” |
-| E13 | T1 | T1 vs C5 | O10 | Full sample |  | other |  | Figure 3 | In Clinical vignettes (Indonesia), Indonesia Intervention versus No Comparison on Percentage of steps per vignette for which the participant made use of the LLM, for Full sample | p. 16 ✓ “For Indonesia, the median use was for 44% of steps (IQR 0.19 to 0.83) the lowest in our sample” |
-| E14 | T2 | T2 vs C2 | O1 | Full sample |  | ai_vs_no_ai |  | Figure 2, Table 2 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Full sample | p. 14 ✓ “The results of the experiment demonstrated that overall physicians in all three countries “with access” to the LLM performed better than those without access.” |
-| E15 | T2 | T5 vs C7 | O1 | Full sample |  | dose |  | Figure 3 | In Clinical vignettes (Kenya), High Usage (Kenya) versus Low Usage (Kenya) on Percent correct score per vignette, for Full sample | p. 16 ✓ “In Kenya, the estimated difference was 8.4%.” |
-| E16 | T2 | T2 vs C4 | O1 | Highest scoring physicians |  | human_ai_vs_ai |  |  | In Clinical vignettes (Kenya), Kenya Intervention versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians | p. 16 ✓ “In Kenya, the LLM scored 70.2%, putting it below the 75th percentile (72.4%).” |
-| E17 | T2 | C2 vs C4 | O1 | Highest scoring physicians |  | human_ai_vs_ai |  |  | In Clinical vignettes (Kenya), Kenya Control versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians | p. 16 ✓ “the model outperformed the highest-scoring physicians who did not have access... Kenya (LLM=70.2%, Best Physician=64.5%)” |
-| E18 | T2 | T2 vs C2 | O1 | Internal Medicine specialists |  | ai_vs_no_ai |  | Figure 4 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Internal Medicine specialists | p. 17 ✓ “The estimated mean difference for the internal medicine subgroup in Kenya is 10.7, while for the physicians in other specialisations the effect is 20.4.” |
-| E19 | T2 | T2 vs C2 | O1 | Other specialisations |  | ai_vs_no_ai |  | Figure 4 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Other specialisations | p. 17 ✓ “The estimated mean difference for the internal medicine subgroup in Kenya is 10.7, while for the physicians in other specialisations the effect is 20.4.” |
-| E20 | T2 | T2 vs C2 | O1 | Internal Medicine specialists vs Other specialisations |  | interaction |  | Figure 4 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Internal Medicine specialists vs Other specialisations | p. 17 ✓ “This indicates that LLM access may reduce performance variability between internal medicine specialists and non-specialists.” |
-| E21 | T2 | T2 vs C2 | O2 | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Inter-quartile Range (IQR) of scores, for Full sample | p. 14 ✓ “In contrast, for the Kenyan samples the dispersion (IQR) was narrower for those with access (9.7%) compared to those without (16.9%).” |
-| E22 | T2 | T2 vs C2 | O3 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Difference between the lowest and highest scores, for Full sample | p. 15 ✓ “In Kenya, we detected a similar difference for those with access (39.9%) compared to those without (37.4%).” |
-| E23 | T2 | T2 vs C2 | O4 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Standard deviation of scores, for Full sample | p. 14 ✓ “Standard deviations were broadly similar in Kenya.” |
-| E24 | T2 | T2 vs C2 | O5 | Full sample |  | ai_vs_no_ai |  | Figure 5 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Agreement with 'My occupation is at risk of being replaced by Generative AI in the next 10 years', for Full sample | p. 19 ✓ “In response to the statement: “My occupation is at the risk of being replaced by Generative AI in the next 10 years,” most doctors in all three countries disagreed with the statement... In Indonesia and Kenya, these sentiments were slightly stronger amongst the treatment group than the control group” |
-| E25 | T2 | T2 vs C2 | O6 | Full sample |  | ai_vs_no_ai |  | Figure 6 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Agreement with 'Generative AI will make workers in my occupation more productive in the next 5 years', for Full sample | p. 20 ✓ “The majority of doctors in all three countries agreed with the statement, “Generative AI will make workers in my occupation more productive in the next 5 years,” with the treatment group responding slightly more positively in Kenya and the Netherlands” |
-| E26 | T2 | T2 vs C2 | O7 | Full sample |  | ai_vs_no_ai |  | Figure 7 | In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Agreement with 'Using Generative AI at work will reduce my stress', for Full sample | p. 21 ✓ “For this question, doctors in the Netherlands, particularly in the treatment group, are overwhelmingly neutral... In Indonesia and Kenya, on the other hand, most doctors agreed that it would reduce their stress.” |
-| E27 | T2 | T2 vs C5 | O8 | Full sample |  | other |  | Figure 8 | In Clinical vignettes (Kenya), Kenya Intervention versus No Comparison on Agreement with 'using the chatbot improved my performance in this experiment', for Full sample | p. 21 ✓ “The doctors were also asked about their perceptions about the overall usefulness of the LLM in improving performance... Kenyan doctors were also overwhelmingly positive” |
-| E28 | T2 | T2 vs C5 | O9 | Full sample |  | other |  | Figure 9 | In Clinical vignettes (Kenya), Kenya Intervention versus No Comparison on Agreement with 'using the chatbot was useful in providing diagnosis', for Full sample | p. 22 ✓ “With respect to the tasks that it was most useful for, doctors in Indonesia and Kenya overwhelmingly reported that it was useful for diagnoses (see Figure 9].” |
-| E29 | T2 | T2 vs C5 | O10 | Full sample |  | other |  | Figure 3 | In Clinical vignettes (Kenya), Kenya Intervention versus No Comparison on Percentage of steps per vignette for which the participant made use of the LLM, for Full sample | p. 16 ✓ “Kenya had the highest use, using it on average for 93% of steps (IQR 0.78 to 0.97)” |
-| E30 | T3 | T3 vs C3 | O1 | Full sample |  | ai_vs_no_ai |  | Figure 2, Table 2 | In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Percent correct score per vignette, for Full sample | p. 14 ✓ “The results of the experiment demonstrated that overall physicians in all three countries “with access” to the LLM performed better than those without access.” |
-| E31 | T3 | T6 vs C8 | O1 | Full sample |  | dose |  | Figure 3 | In Clinical vignettes (Netherlands), High Usage (Netherlands) versus Low Usage (Netherlands) on Percent correct score per vignette, for Full sample | p. 16 ✓ “In the Netherlands, the difference was 7.5%.” |
-| E32 | T3 | T3 vs C4 | O1 | Highest scoring physicians |  | human_ai_vs_ai |  |  | In Clinical vignettes (Netherlands), Netherlands Intervention versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians | p. 16 ✓ “While, in the Netherlands the LLM scored 74.2%, putting it above the 90th percentile (72.9%), but below the 95th percentile (77.4%).” |
-| E33 | T3 | C3 vs C4 | O1 | Highest scoring physicians |  | human_ai_vs_ai |  |  | In Clinical vignettes (Netherlands), Netherlands Control versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians | p. 16 ✓ “the model outperformed the highest-scoring physicians who did not have access... the Netherlands (LLM=74.2%, Best Physician=64.4%).” |
-| E34 | T3 | T3 vs C3 | O2 | Full sample |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Inter-quartile Range (IQR) of scores, for Full sample | p. 14 ✓ “In the Netherlands, we observed a similar IQR for those with access (10.8%) to those without (9%).” |
-| E35 | T3 | T3 vs C3 | O3 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Difference between the lowest and highest scores, for Full sample | p. 18 ✓ “ILO Working Paper 175 for the Netherlands, where the difference for those with access (55.9%) was larger than for those without (25.4” |
-| E36 | T3 | T3 vs C3 | O4 | Full sample |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Standard deviation of scores, for Full sample | p. 14 ✓ “...and also for those with access in the Netherlands (10.9) compared to without (6.5).” |
-| E37 | T3 | T3 vs C3 | O5 | Full sample |  | ai_vs_no_ai |  | Figure 5 | In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Agreement with 'My occupation is at risk of being replaced by Generative AI in the next 10 years', for Full sample | p. 19 ✓ “In response to the statement: “My occupation is at the risk of being replaced by Generative AI in the next 10 years,” most doctors in all three countries disagreed with the statement; views were even more sanguine in the Netherlands...” |
-| E38 | T3 | T3 vs C3 | O6 | Full sample |  | ai_vs_no_ai |  | Figure 6 | In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Agreement with 'Generative AI will make workers in my occupation more productive in the next 5 years', for Full sample | p. 20 ✓ “The majority of doctors in all three countries agreed with the statement, “Generative AI will make workers in my occupation more productive in the next 5 years,” with the treatment group responding slightly more positively in Kenya and the Netherlands” |
-| E39 | T3 | T3 vs C3 | O7 | Full sample |  | ai_vs_no_ai |  | Figure 7 | In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Agreement with 'Using Generative AI at work will reduce my stress', for Full sample | p. 21 ✓ “For this question, doctors in the Netherlands, particularly in the treatment group, are overwhelmingly neutral... ” |
-| E40 | T3 | T3 vs C5 | O10 | Full sample |  | other |  | Figure 3 | In Clinical vignettes (Netherlands), Netherlands Intervention versus No Comparison on Percentage of steps per vignette for which the participant made use of the LLM, for Full sample | p. 16 ✓ “physicians in the Netherlands used it in 68% of steps (IQR 0.44 to 0.88).” |
-| E41 | T4 | T7 vs C9 | O1 | Indonesia vs Kenya |  | interaction |  | Table 3 | In Clinical vignettes (Pooled cross-country), Pooled Intervention versus Pooled Control on Percent correct score per vignette, for Indonesia vs Kenya | p. 15 ✓ “We found a smaller, but still negative, effect for the difference between the Indonesian and Dutch physicians of -3.5% and a corresponding larger difference between the Indonesian and Kenyan physicians of 7.3%.” |
-| E42 | T4 | T7 vs C9 | O1 | Indonesia vs The Netherlands |  | interaction |  | Table 3 | In Clinical vignettes (Pooled cross-country), Pooled Intervention versus Pooled Control on Percent correct score per vignette, for Indonesia vs The Netherlands | p. 15 ✓ “We found a smaller, but still negative, effect for the difference between the Indonesian and Dutch physicians of -3.5% and a corresponding larger difference between the Indonesian and Kenyan physicians of 7.3%.” |
-| E43 | T4 | T7 vs C9 | O1 | Kenya vs The Netherlands |  | interaction |  | Table 3 | In Clinical vignettes (Pooled cross-country), Pooled Intervention versus Pooled Control on Percent correct score per vignette, for Kenya vs The Netherlands | p. 15 ✓ “We found a significant reduction in the cross-country difference in mean physicians scores between the Kenyan and Dutch samples (-10.8%).” |
+| E1 | T1 | T1 vs C | O1 | Indonesia |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Clinical vignettes, T1 versus C on Percent correct score, for Indonesia. | p. 14 ✓ “The results of the experiment demonstrated that overall physicians in all three countries "with access" to the LLM performed better than those without access.” |
+| E2 | T1 | T1 vs C | O1 | Kenya |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Clinical vignettes, T1 versus C on Percent correct score, for Kenya. | p. 14 ✓ “We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%” |
+| E3 | T1 | T1 vs C | O1 | The Netherlands |  | ai_vs_no_ai |  | Table 2, Figure 2 | In Clinical vignettes, T1 versus C on Percent correct score, for The Netherlands. | p. 14 ✓ “and the Netherlands 7.2%” |
+| E4 | T1 | T1 vs C | O1 | Indonesia vs Kenya |  | interaction |  | Table 3 | In Clinical vignettes, T1 versus C on Percent correct score, for Indonesia vs Kenya. | p. 15 ✓ “a corresponding larger difference between the Indonesian and Kenyan physicians of 7.3%.” |
+| E5 | T1 | T1 vs C | O1 | Indonesia vs The Netherlands |  | interaction |  | Table 3 | In Clinical vignettes, T1 versus C on Percent correct score, for Indonesia vs The Netherlands. | p. 15 ✓ “difference between the Indonesian and Dutch physicians of -3.5%” |
+| E6 | T1 | T1 vs C | O1 | Kenya vs The Netherlands |  | interaction |  | Table 3 | In Clinical vignettes, T1 versus C on Percent correct score, for Kenya vs The Netherlands. | p. 15 ✓ “We found a significant reduction in the cross-country difference in mean physicians scores between the Kenyan and Dutch samples (-10.8%).” |
+| E7 | T1 | T1 vs C2 | O1 | Indonesia |  | human_ai_vs_ai |  |  | In Clinical vignettes, T1 versus C2 on Percent correct score, for Indonesia. | p. 16 ✓ “In Indonesia, the LLM scored 66.7%, putting it below the 90th percentile (69.4%).” |
+| E8 | T1 | T1 vs C2 | O1 | Kenya |  | human_ai_vs_ai |  |  | In Clinical vignettes, T1 versus C2 on Percent correct score, for Kenya. | p. 16 ✓ “In Kenya, the LLM scored 70.2%, putting it below the 75th percentile (72.4%).” |
+| E9 | T1 | T1 vs C2 | O1 | The Netherlands |  | human_ai_vs_ai |  |  | In Clinical vignettes, T1 versus C2 on Percent correct score, for The Netherlands. | p. 16 ✓ “While, in the Netherlands the LLM scored 74.2%, putting it above the 90th percentile (72.9%)” |
+| E10 | T1 | C vs C2 | O1 | Indonesia |  | human_ai_vs_ai |  |  | In Clinical vignettes, C versus C2 on Percent correct score, for Indonesia. | p. 16 ✓ “the model outperformed the highest-scoring physicians who did not have access to an LLM in Indonesia” |
+| E11 | T1 | C vs C2 | O1 | Kenya |  | human_ai_vs_ai |  |  | In Clinical vignettes, C versus C2 on Percent correct score, for Kenya. | p. 16 ✓ “Kenya (LLM=70.2%, Best Physician=64.5%)” |
+| E12 | T1 | C vs C2 | O1 | The Netherlands |  | human_ai_vs_ai |  |  | In Clinical vignettes, C versus C2 on Percent correct score, for The Netherlands. | p. 16 ✓ “and the Netherlands (LLM=74.2%, Best Physician=64.4%)” |
+| E13 | T1 | T1 vs C | O1 | High Usage vs Low Usage (Indonesia) |  | ai_vs_no_ai |  | Figure 3 | In Clinical vignettes, T1 versus C on Percent correct score, for High Usage vs Low Usage (Indonesia). | p. 16 ✓ “In Indonesia, we found that the High Usage sub-group scored higher than the Low Usage subgroup on our vignettes by 16.1%.” |
+| E14 | T1 | T1 vs C | O1 | High Usage vs Low Usage (Kenya) |  | ai_vs_no_ai |  | Figure 3 | In Clinical vignettes, T1 versus C on Percent correct score, for High Usage vs Low Usage (Kenya). | p. 16 ✓ “In Kenya, the estimated difference was 8.4%.” |
+| E15 | T1 | T1 vs C | O1 | High Usage vs Low Usage (The Netherlands) |  | ai_vs_no_ai |  | Figure 3 | In Clinical vignettes, T1 versus C on Percent correct score, for High Usage vs Low Usage (The Netherlands). | p. 16 ✓ “In the Netherlands, the difference was 7.5%.” |
+| E16 | T1 | T1 vs C | O1 | Internal Medicine (Kenya) |  | ai_vs_no_ai |  | Figure 4 | In Clinical vignettes, T1 versus C on Percent correct score, for Internal Medicine (Kenya). | p. 17 ✓ “estimated mean difference for the internal medicine subgroup in Kenya is 10.7” |
+| E17 | T1 | T1 vs C | O1 | Other specializations (Kenya) |  | ai_vs_no_ai |  | Figure 4 | In Clinical vignettes, T1 versus C on Percent correct score, for Other specializations (Kenya). | p. 17 ✓ “while for the physicians in other specialisations the effect is 20.4.” |
+| E18 | T1 | T1 vs C | O1 | Other specializations vs Internal Medicine (Kenya) |  | interaction |  | Figure 4 | In Clinical vignettes, T1 versus C on Percent correct score, for Other specializations vs Internal Medicine (Kenya). | p. 17 ✓ “LLM access may reduce performance variability between internal medicine specialists and non-specialists.” |
+| E19 | T1 | T1 vs C | O2 | Indonesia |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Inter-quartile Range (IQR) of scores, for Indonesia. | p. 14 ✓ “for physicians with access (17.7%) compared to those without (10.1%)” |
+| E20 | T1 | T1 vs C | O2 | Kenya |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Inter-quartile Range (IQR) of scores, for Kenya. | p. 14 ✓ “In contrast, for the Kenyan samples the dispersion (IQR) was narrower for those with access (9.7%) compared to those without” |
+| E21 | T1 | T1 vs C | O2 | The Netherlands |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Inter-quartile Range (IQR) of scores, for The Netherlands. | p. 14 ✓ “In the Netherlands, we observed a similar IQR for those with access (10.8%) to those without (9%).” |
+| E22 | T1 | T1 vs C | O3 | Indonesia |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Standard deviation of scores, for Indonesia. | p. 14 ✓ “compared to those without (9.5)” |
+| E23 | T1 | T1 vs C | O3 | Kenya |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Standard deviation of scores, for Kenya. | p. 14 ✓ “Standard deviations were broadly similar in Kenya.” |
+| E24 | T1 | T1 vs C | O3 | The Netherlands |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Standard deviation of scores, for The Netherlands. | p. 14 ✓ “and also for those with access in the Netherlands (10.9) compared to without (6.5).” |
+| E25 | T1 | T1 vs C | O4 | Indonesia |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Difference between highest and lowest scores, for Indonesia. | p. 14 ✓ “was greater for those with access (49.5%) than without (42.2%)” |
+| E26 | T1 | T1 vs C | O4 | Kenya |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Difference between highest and lowest scores, for Kenya. | p. 15 ✓ “In Kenya, we detected a similar difference for those with access (39.9%) compared to those without (37.4%).” |
+| E27 | T1 | T1 vs C | O4 | The Netherlands |  | ai_vs_no_ai |  | Table 2 | In Clinical vignettes, T1 versus C on Difference between highest and lowest scores, for The Netherlands. | p. 15 ✓ “where the difference for those with access (55.9%) was larger than for those without (25.4%).” |
+| E28 | T2 | T1 vs C | O5 | Indonesia |  | ai_vs_no_ai |  | Figure 5 | In Follow-up survey, T1 versus C on Agreement with occupation replacement risk, for Indonesia. | p. 19 ✓ “In Indonesia and Kenya, these sentiments were slightly stronger amongst the treatment group than the control group” |
+| E29 | T2 | T1 vs C | O5 | Kenya |  | ai_vs_no_ai |  | Figure 5 | In Follow-up survey, T1 versus C on Agreement with occupation replacement risk, for Kenya. | p. 19 ✓ “these sentiments were slightly stronger amongst the treatment group than the control group” |
+| E30 | T2 | T1 vs C | O5 | The Netherlands |  | ai_vs_no_ai |  | Figure 5 | In Follow-up survey, T1 versus C on Agreement with occupation replacement risk, for The Netherlands. | p. 19 ✓ “views were even more sanguine in the Netherlands, with the majority disagreeing or strongly disagreeing.” |
+| E31 | T2 | T1 vs C | O6 | Indonesia |  | ai_vs_no_ai |  | Figure 6 | In Follow-up survey, T1 versus C on Agreement with productivity increase, for Indonesia. | p. 20 ✓ “with the treatment group responding slightly more positively in Kenya and the Netherlands in comparison with Indonesia.” |
+| E32 | T2 | T1 vs C | O6 | Kenya |  | ai_vs_no_ai |  | Figure 6 | In Follow-up survey, T1 versus C on Agreement with productivity increase, for Kenya. | p. 20 ✓ “the treatment group responding slightly more positively in Kenya” |
+| E33 | T2 | T1 vs C | O6 | The Netherlands |  | ai_vs_no_ai |  | Figure 6 | In Follow-up survey, T1 versus C on Agreement with productivity increase, for The Netherlands. | p. 20 ✓ “and the Netherlands in comparison with Indonesia.” |
+| E34 | T2 | T1 vs C | O7 | Indonesia |  | ai_vs_no_ai |  | Figure 7 | In Follow-up survey, T1 versus C on Agreement with stress reduction, for Indonesia. | p. 21 ✓ “In Indonesia and Kenya, on the other hand, most doctors agreed that it would reduce their stress.” |
+| E35 | T2 | T1 vs C | O7 | Kenya |  | ai_vs_no_ai |  | Figure 7 | In Follow-up survey, T1 versus C on Agreement with stress reduction, for Kenya. | p. 21 ✓ “most doctors agreed that it would reduce their stress.” |
+| E36 | T2 | T1 vs C | O7 | The Netherlands |  | ai_vs_no_ai |  | Figure 7 | In Follow-up survey, T1 versus C on Agreement with stress reduction, for The Netherlands. | p. 21 ✓ “doctors in the Netherlands, particularly in the treatment group, are overwhelmingly neutral” |
+| E37 | T2 | T1 vs C | O8 | Indonesia |  | ai_vs_no_ai |  | Figure 8 | In Follow-up survey, T1 versus C on Agreement that using chatbot improved performance, for Indonesia. | p. 21 ✓ “In Indonesia, 60% agreed and 10% strongly agreed with the statement that it improved performance” |
+| E38 | T2 | T1 vs C | O8 | Kenya |  | ai_vs_no_ai |  | Figure 8 | In Follow-up survey, T1 versus C on Agreement that using chatbot improved performance, for Kenya. | p. 21 ✓ “Kenyan doctors were also overwhelmingly positive with 70% agreeing” |
+| E39 | T2 | T1 vs C | O9 | Indonesia |  | ai_vs_no_ai |  | Figure 9 | In Follow-up survey, T1 versus C on Agreement that chatbot was useful in providing diagnosis, for Indonesia. | p. 22 ✓ “doctors in Indonesia and Kenya overwhelmingly reported that it was useful for diagnoses” |
+| E40 | T2 | T1 vs C | O9 | Kenya |  | ai_vs_no_ai |  | Figure 9 | In Follow-up survey, T1 versus C on Agreement that chatbot was useful in providing diagnosis, for Kenya. | p. 22 ✓ “reported that it was useful for diagnoses” |
 
 ## b. The exhibits as printed
 
@@ -241,334 +222,303 @@ Responses to usefulness in diagnosis
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Percent correct score per vignette, for Full sample
+### E1 — In Clinical vignettes, T1 versus C on Percent correct score, for Indonesia.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | Table 2, panel Indonesia, row Mean score (Std. Dev) | Difference in means | 40 | 39.2 | 9.5 | 41 | 49.9 | 12.9 | 81 | 10.7% | 10.7 | mean_difference | percentage points |  |  |  |  |  |  | p. 15 ✓ “Mean score (Std. Dev) 39.2 (9.5) 49.9 (12.9)” | p. 14 ✓ “We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%, followed by Indonesia 10.7% and the Netherlands 7.2%.” |
+| E1_text | main | text | Raw difference in means |  | 39.2 | 9.5 |  | 49.9 | 12.9 |  | 10.7% | 10.7 | mean_difference | percent |  |  |  |  |  |  | p. 14 ✓ “We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%, followed by Indonesia 10.7% and the Netherlands 7.2%.” |  |
 
-*Why E1_main is the main estimate:* Main result reported in the text and Table 2 for Indonesia.
+*Why E1_text is the main estimate:* Primary result stated in the text
 
-### E2 — In Clinical vignettes (Indonesia), High Usage (Indonesia) versus Low Usage (Indonesia) on Percent correct score per vignette, for Full sample
+### E2 — In Clinical vignettes, T1 versus C on Percent correct score, for Kenya.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | text | Difference between high and low usage subgroups |  |  |  |  |  |  |  | 16.1% | 16.1 | mean_difference | percentage points |  |  |  |  |  |  | p. 16 ✓ “In Indonesia, we found that the High Usage sub-group scored higher than the Low Usage subgroup on our vignettes by 16.1%.” |  |
+| E2_text | main | text | Raw difference in means |  | 47.0 | 10.0 |  | 65.0 | 10.4 |  | 18% | 18 | mean_difference | percent |  |  |  |  |  |  | p. 14 ✓ “We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%, followed by Indonesia 10.7% and the Netherlands 7.2%.” |  |
 
-*Why E2_main is the main estimate:* Stated in the text as the main difference between high and low usage subgroups in Indonesia.
+*Why E2_text is the main estimate:* Primary result stated in the text
 
-### E3 — In Clinical vignettes (Indonesia), Indonesia Intervention versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians
+### E3 — In Clinical vignettes, T1 versus C on Percent correct score, for The Netherlands.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E3_text | main | text | Raw difference in means |  | 54.2 | 6.5 |  | 61.4 | 10.9 |  | 7.2% | 7.2 | mean_difference | percent |  |  |  |  |  |  | p. 14 ✓ “We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%, followed by Indonesia 10.7% and the Netherlands 7.2%.” |  |
+
+*Why E3_text is the main estimate:* Primary result stated in the text
+
+### E4 — In Clinical vignettes, T1 versus C on Percent correct score, for Indonesia vs Kenya.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E4_tab3 | main | Table 3, row Indonesia - Kenya | Difference-in-differences across countries |  |  |  |  |  |  |  | 7.3% | 7.3 | difference_in_differences | percent |  | [0.1, 14.5] | 0.05 | p=0.05 |  |  | p. 15 ✓ “7.3% (95% CI: 0.1 to 14.5, p=0.05)” | p. 15 ✓ “We found a smaller, but still negative, effect for the difference between the Indonesian and Dutch physicians of -3.5% and a corresponding larger difference between the Indonesian and Kenyan physicians of 7.3%.” |
+
+*Why E4_tab3 is the main estimate:* Primary result for cross-country difference
+
+### E5 — In Clinical vignettes, T1 versus C on Percent correct score, for Indonesia vs The Netherlands.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E5_tab3 | main | Table 3, row Indonesia - The Netherlands ভর্তি | Difference-in-differences across countries |  |  |  |  |  |  |  | -3.5% | -3.5 | difference_in_differences | percent |  | [-9.6, 2.5] | 0.25 | p=0.25 |  |  | p. 15 ✓ “-3.5% (95% CI: -9.6 to 2.5, p=0.25)” | p. 15 ✓ “We found a smaller, but still negative, effect for the difference between the Indonesian and Dutch physicians of -3.5%” |
+
+*Why E5_tab3 is the main estimate:* Primary result for cross-country difference
+
+### E6 — In Clinical vignettes, T1 versus C on Percent correct score, for Kenya vs The Netherlands.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E6_tab3 | main | Table 3, row Kenya - The Netherlands | Difference-in-differences across countries |  |  |  |  |  |  |  | -10.8% | -10.8 | difference_in_differences | percent |  | [-17, -4.6] |  | p<0.001 |  |  | p. 15 ✓ “-10.8% (95% CI: -17 to -4.6, p<0.001)” | p. 15 ✓ “We found a significant reduction in the cross-country difference in mean physicians scores between the Kenyan and Dutch samples (-10.8%).” |
+
+*Why E6_tab3 is the main estimate:* Primary result for cross-country difference
+
+### E7 — In Clinical vignettes, T1 versus C2 on Percent correct score, for Indonesia.
 
 *No estimate mapped.*
 
-### E4 — In Clinical vignettes (Indonesia), Indonesia Control versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | text | Comparison of LLM benchmark to best physician without access |  | 66.7 |  |  | 59.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 16 ✓ “the model outperformed the highest-scoring physicians who did not have access to an LLM in Indonesia (LLM=66.7%, Best Physician=59.8%)” |  |
-
-*Why E4_main is the main estimate:* Text compares best physician without access to LLM alone.
-
-### E5 — In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Inter-quartile Range (IQR) of scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | Table 2, panel Indonesia, row Median score (IQR) | Comparison of Inter-quartile Range |  | 10.1 |  |  | 17.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Median score (IQR) 38.9 (34.4-44.5) 49.0 (39.7-57.4)” | p. 14 ✓ “In Indonesia, we found a larger dispersion of scores or Inter-quartile Range (IQR) for physicians with access (17.7%) compared to those without (10.1%).” |
-
-*Why E5_main is the main estimate:* IQR comparison reported in Table 2 and the text.
-
-### E6 — In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Difference between the lowest and highest scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | Table 2, panel Indonesia, row Min-Max diff. (Min-Max) | Comparison of Min-Max difference |  | 42.2 |  |  | 49.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Min-Max diff. (Min-Max) 42.2 (17.6-59.8) 49.5 (27.1-76.6)” | p. 14 ✓ “In the Indonesian sample, the difference between the lowest and the highest scorers was greater for those with access (49.5%) than without (42.2%) (See Table 2).” |
-
-*Why E6_main is the main estimate:* Min-max difference reported in Table 2 and the text.
-
-### E7 — In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Standard deviation of scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | Table 2, panel Indonesia, row Mean score (Std. Dev) | Comparison of Standard Deviation |  | 9.5 |  |  | 12.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Mean score (Std. Dev) 39.2 (9.5) 49.9 (12.9)” | p. 14 ✓ “Standard deviations were larger for physicians with access in Indonesia (12.9) compared to those without (9.5)” |
-
-*Why E7_main is the main estimate:* SD comparison reported in Table 2 and the text.
-
-### E8 — In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Agreement with 'My occupation is at risk of being replaced by Generative AI in the next 10 years', for Full sample
+### E8 — In Clinical vignettes, T1 versus C2 on Percent correct score, for Kenya.
 
 *No estimate mapped.*
 
-### E9 — In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Agreement with 'Generative AI will make workers in my occupation more productive in the next 5 years', for Full sample
+### E9 — In Clinical vignettes, T1 versus C2 on Percent correct score, for The Netherlands.
 
 *No estimate mapped.*
 
-### E10 — In Clinical vignettes (Indonesia), Indonesia Intervention versus Indonesia Control on Agreement with 'Using Generative AI at work will reduce my stress', for Full sample
+### E10 — In Clinical vignettes, C versus C2 on Percent correct score, for Indonesia.
 
 *No estimate mapped.*
 
-### E11 — In Clinical vignettes (Indonesia), Indonesia Intervention versus No Comparison on Agreement with 'using the chatbot improved my performance in this experiment', for Full sample
+### E11 — In Clinical vignettes, C versus C2 on Percent correct score, for Kenya.
 
 *No estimate mapped.*
 
-### E12 — In Clinical vignettes (Indonesia), Indonesia Intervention versus No Comparison on Agreement with 'using the chatbot was useful in providing diagnosis', for Full sample
+### E12 — In Clinical vignettes, C versus C2 on Percent correct score, for The Netherlands.
 
 *No estimate mapped.*
 
-### E13 — In Clinical vignettes (Indonesia), Indonesia Intervention versus No Comparison on Percentage of steps per vignette for which the participant made use of the LLM, for Full sample
+### E13 — In Clinical vignettes, T1 versus C on Percent correct score, for High Usage vs Low Usage (Indonesia).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | text | Median LLM usage per vignette step |  |  |  |  | 44 |  |  |  |  |  |  |  |  |  |  |  |  | p. 16 ✓ “For Indonesia, the median use was for 44% of steps (IQR 0.19 to 0.83) the lowest in our sample;” |  |
+| E13_text | main | text | Difference in means by usage subgroup |  |  |  |  |  |  |  | 16.1% | 16.1 | mean_difference | percent |  |  |  |  |  |  | p. 16 ✓ “In Indonesia, we found that the High Usage sub-group scored higher than the Low Usage subgroup on our vignettes by 16.1%.” |  |
 
-*Why E13_main is the main estimate:* Descriptive usage statistic reported in the text.
+*Why E13_text is the main estimate:* Subgroup analysis based on usage intensity
 
-### E14 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | Table 2, panel Kenya, row Mean score (Std. Dev) | Difference in means | 30 | 47.0 | 10.0 | 30 | 65.0 | 10.4 | 60 | 18% | 18 | mean_difference | percentage points |  |  |  |  |  |  | p. 15 ✓ “Mean score (Std. Dev) 47.0 (10.0) 65.0 (10.4)” | p. 14 ✓ “We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%” |
-
-*Why E14_main is the main estimate:* Main result reported in the text and Table 2 for Kenya.
-
-### E15 — In Clinical vignettes (Kenya), High Usage (Kenya) versus Low Usage (Kenya) on Percent correct score per vignette, for Full sample
+### E14 — In Clinical vignettes, T1 versus C on Percent correct score, for High Usage vs Low Usage (Kenya).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | text | Difference between high and low usage subgroups |  |  |  |  |  |  |  | 8.4% | 8.4 | mean_difference | percentage points |  |  |  |  |  |  | p. 16 ✓ “In Kenya, the estimated difference was 8.4%.” |  |
+| E14_text | main | text | Difference in means by usage subgroup |  |  |  |  |  |  |  | 8.4% | 8.4 | mean_difference | percent |  |  |  |  |  |  | p. 16 ✓ “In Kenya, the estimated difference was 8.4%.” |  |
 
-*Why E15_main is the main estimate:* Stated in the text as the difference between high and low usage subgroups in Kenya.
+*Why E14_text is the main estimate:* Subgroup analysis based on usage intensity
 
-### E16 — In Clinical vignettes (Kenya), Kenya Intervention versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians
+### E15 — In Clinical vignettes, T1 versus C on Percent correct score, for High Usage vs Low Usage (The Netherlands).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_text | main | text | Difference in means by usage subgroup |  |  |  |  |  |  |  | 7.5% | 7.5 | mean_difference | percent |  |  |  |  |  |  | p. 16 ✓ “In the Netherlands, the difference was 7.5%.” |  |
+
+*Why E15_text is the main estimate:* Subgroup analysis based on usage intensity
+
+### E16 — In Clinical vignettes, T1 versus C on Percent correct score, for Internal Medicine (Kenya).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_text | main | text | Difference in means for Internal Medicine subgroup |  |  |  |  |  |  |  | 10.7 | 10.7 | mean_difference | percent |  |  |  |  |  |  | p. 17 ✓ “The estimated mean difference for the internal medicine subgroup in Kenya is 10.7” |  |
+
+*Why E16_text is the main estimate:* Subgroup analysis by specialization
+
+### E17 — In Clinical vignettes, T1 versus C on Percent correct score, for Other specializations (Kenya).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_text | main | text | Difference in means for other specializations subgroup |  |  |  |  |  |  |  | 20.4 | 20.4 | mean_difference | percent |  |  |  |  |  |  | p. 17 ✓ “while for the physicians in other specialisations the effect is 20.4.” |  |
+
+*Why E17_text is the main estimate:* Subgroup analysis by specialization
+
+### E18 — In Clinical vignettes, T1 versus C on Percent correct score, for Other specializations vs Internal Medicine (Kenya).
 
 *No estimate mapped.*
 
-### E17 — In Clinical vignettes (Kenya), Kenya Control versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians
+### E19 — In Clinical vignettes, T1 versus C on Inter-quartile Range (IQR) of scores, for Indonesia.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | text | Comparison of LLM benchmark to best physician without access |  | 70.2 |  |  | 64.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 16 ✓ “Kenya (LLM=70.2%, Best Physician=64.5%)” |  |
+| E19_text | main | text | Inter-quartile Range of scores |  | 10.1 |  |  | 17.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 14 ✓ “In Indonesia, we found a larger dispersion of scores or Inter-quartile Range (IQR) for physicians with access (17.7%) compared to those without (10.1%).” |  |
 
-*Why E17_main is the main estimate:* Text compares best physician without access to LLM alone.
+*Why E19_text is the main estimate:* Outcome is a measure of score dispersion
 
-### E18 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Internal Medicine specialists
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | text | Difference in means for internal medicine subgroup |  |  |  |  |  |  |  | 10.7 | 10.7 | mean_difference | percentage points |  |  |  |  |  |  | p. 17 ✓ “The estimated mean difference for the internal medicine subgroup in Kenya is 10.7” |  |
-
-*Why E18_main is the main estimate:* Stated in the text for the Internal Medicine subgroup in Kenya.
-
-### E19 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Other specialisations
+### E20 — In Clinical vignettes, T1 versus C on Inter-quartile Range (IQR) of scores, for Kenya.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | text | Difference in means for other specialisations subgroup |  |  |  |  |  |  |  | 20.4 | 20.4 | mean_difference | percentage points |  |  |  |  |  |  | p. 17 ✓ “while for the physicians in other specialisations the effect is 20.4.” |  |
+| E20_text | main | text | Inter-quartile Range of scores |  | 16.9 |  |  | 9.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 14 ✓ “In contrast, for the Kenyan samples the dispersion (IQR) was narrower for those with access (9.7%) compared to those without (16.9%).” |  |
 
-*Why E19_main is the main estimate:* Stated in the text for the other specialisations subgroup in Kenya.
+*Why E20_text is the main estimate:* Outcome is a measure of score dispersion
 
-### E20 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Percent correct score per vignette, for Internal Medicine specialists vs Other specialisations
+### E21 — In Clinical vignettes, T1 versus C on Inter-quartile Range (IQR) of scores, for The Netherlands.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E21_text | main | text | Inter-quartile Range of scores |  | 9.0 |  |  | 10.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 14 ✓ “In the Netherlands, we observed a similar IQR for those with access (10.8%) to those without (9%).” |  |
+
+*Why E21_text is the main estimate:* Outcome is a measure of score dispersion
+
+### E22 — In Clinical vignettes, T1 versus C on Standard deviation of scores, for Indonesia.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E22_tab2 | main | Table 2, panel Indonesia, row Mean score (Std. Dev) | Standard deviation of scores |  | 9.5 |  |  | 12.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 18 ✓ “39.2 (9.5)” | p. 14 ✓ “Standard deviations were larger for physicians with access in Indonesia (12.9) compared to those without (9.5)” |
+
+*Why E22_tab2 is the main estimate:* Outcome is a measure of score dispersion
+
+### E23 — In Clinical vignettes, T1 versus C on Standard deviation of scores, for Kenya.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_tab2 | main | Table 2, panel Kenya, row Mean score (Std. Dev) | Standard deviation of scores |  | 10.0 |  |  | 10.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 18 ✓ “47.0 (10.0)” |  |
+
+*Why E23_tab2 is the main estimate:* Outcome is a measure of score dispersion
+
+### E24 — In Clinical vignettes, T1 versus C on Standard deviation of scores, for The Netherlands.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_tab2 | main | Table 2, panel The Netherlands, row Mean score (Std. Dev) | Standard deviation of scores |  | 6.5 |  |  | 10.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 18 ✓ “54.2 (6.5)” | p. 14 ✓ “also for those with access in the Netherlands (10.9) compared to without (6.5).” |
+
+*Why E24_tab2 is the main estimate:* Outcome is a measure of score dispersion
+
+### E25 — In Clinical vignettes, T1 versus C on Difference between highest and lowest scores, for Indonesia.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_tab2 | main | Table 2, panel Indonesia, row Min-Max diff. (Min-Max) | Difference between highest and lowest scores |  | 42.2 |  |  | 49.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “42.2 (17.6-59.8)” | p. 14 ✓ “In the Indonesian sample, the difference between the lowest and the highest scorers was greater for those with access (49.5%) than without (42.2%) (See Table 2).” |
+
+*Why E25_tab2 is the main estimate:* Outcome is a measure of score dispersion
+
+### E26 — In Clinical vignettes, T1 versus C on Difference between highest and lowest scores, for Kenya.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E26_tab2 | main | Table 2, panel Kenya, row Min-Max diff. (Min-Max) | Difference between highest and lowest scores |  | 37.4 |  |  | 39.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “37.4 (27.1-64.5)” | p. 15 ✓ “In Kenya, we detected a similar difference for those with access (39.9%) compared to those without (37.4%).” |
+
+*Why E26_tab2 is the main estimate:* Outcome is a measure of score dispersion
+
+### E27 — In Clinical vignettes, T1 versus C on Difference between highest and lowest scores, for The Netherlands.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E27_tab2 | main | Table 2, panel The Netherlands, row Min-Max diff. (Min-Max) | Difference between highest and lowest scores |  | 25.4 |  |  | 55.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “25.4 (39-64.4)” | p. 18 ✓ “ILO Working Paper 175 for the Netherlands, where the difference for those with access (55.9%) was larger than for those without (25.4” |
+
+*Why E27_tab2 is the main estimate:* Outcome is a measure of score dispersion
+
+### E28 — In Follow-up survey, T1 versus C on Agreement with occupation replacement risk, for Indonesia.
 
 *No estimate mapped.*
 
-### E21 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Inter-quartile Range (IQR) of scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | Table 2, panel Kenya, row Median score (IQR) | Comparison of Inter-quartile Range |  | 16.9 |  |  | 9.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Median score (IQR) 48.1 (37.8-54.7) 66.8 (62.7-72.4)” | p. 14 ✓ “for the Kenyan samples the dispersion (IQR) was narrower for those with access (9.7%) compared to those without (16.9%).” |
-
-*Why E21_main is the main estimate:* IQR comparison reported in Table 2 and the text.
-
-### E22 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Difference between the lowest and highest scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | Table 2, panel Kenya, row Min-Max diff. (Min-Max) | Comparison of Min-Max difference |  | 37.4 |  |  | 39.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Min-Max diff. (Min-Max) 37.4 (27.1-64.5) 39.9 (41-80.9)” | p. 15 ✓ “In Kenya, we detected a similar difference for those with access (39.9%) compared to those without (37.4%).” |
-
-*Why E22_main is the main estimate:* Min-max difference reported in Table 2 and the text.
-
-### E23 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Standard deviation of scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | Table 2, panel Kenya, row Mean score (Std. Dev) | Comparison of Standard Deviation |  | 10.0 |  |  | 10.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Mean score (Std. Dev) 47.0 (10.0) 65.0 (10.4)” |  |
-
-*Why E23_main is the main estimate:* SD comparison reported in Table 2 and the text.
-
-### E24 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Agreement with 'My occupation is at risk of being replaced by Generative AI in the next 10 years', for Full sample
+### E29 — In Follow-up survey, T1 versus C on Agreement with occupation replacement risk, for Kenya.
 
 *No estimate mapped.*
 
-### E25 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Agreement with 'Generative AI will make workers in my occupation more productive in the next 5 years', for Full sample
+### E30 — In Follow-up survey, T1 versus C on Agreement with occupation replacement risk, for The Netherlands.
 
 *No estimate mapped.*
 
-### E26 — In Clinical vignettes (Kenya), Kenya Intervention versus Kenya Control on Agreement with 'Using Generative AI at work will reduce my stress', for Full sample
+### E31 — In Follow-up survey, T1 versus C on Agreement with productivity increase, for Indonesia.
 
 *No estimate mapped.*
 
-### E27 — In Clinical vignettes (Kenya), Kenya Intervention versus No Comparison on Agreement with 'using the chatbot improved my performance in this experiment', for Full sample
+### E32 — In Follow-up survey, T1 versus C on Agreement with productivity increase, for Kenya.
 
 *No estimate mapped.*
 
-### E28 — In Clinical vignettes (Kenya), Kenya Intervention versus No Comparison on Agreement with 'using the chatbot was useful in providing diagnosis', for Full sample
+### E33 — In Follow-up survey, T1 versus C on Agreement with productivity increase, for The Netherlands.
 
 *No estimate mapped.*
 
-### E29 — In Clinical vignettes (Kenya), Kenya Intervention versus No Comparison on Percentage of steps per vignette for which the participant made use of the LLM, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_main | main | text | Median LLM usage per vignette step |  |  |  |  | 93 |  |  |  |  |  |  |  |  |  |  |  |  | p. 16 ✓ “Kenya had the highest use, using it on average for 93% of steps (IQR 0.78 to 0.97);” |  |
-
-*Why E29_main is the main estimate:* Descriptive usage statistic reported in the text.
-
-### E30 — In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Percent correct score per vignette, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | Table 2, panel The Netherlands, row Mean score (Std. Dev) | Difference in means | 58 | 54.2 | 6.5 | 50 | 61.4 | 10.9 | 108 | 7.2% | 7.2 | mean_difference | percentage points |  |  |  |  |  |  | p. 15 ✓ “Mean score (Std. Dev) 54.2 (6.5) 61.4 (10.9)” | p. 14 ✓ “We observed the largest difference between physicians with and without LLM access in the Kenyan sample 18%, followed by Indonesia 10.7% and the Netherlands 7.2%.” |
-
-*Why E30_main is the main estimate:* Main result reported in the text and Table 2 for the Netherlands.
-
-### E31 — In Clinical vignettes (Netherlands), High Usage (Netherlands) versus Low Usage (Netherlands) on Percent correct score per vignette, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31_main | main | text | Difference between high and low usage subgroups |  |  |  |  |  |  |  | 7.5% | 7.5 | mean_difference | percentage points |  |  |  |  |  |  | p. 16 ✓ “In the Netherlands, the difference was 7.5%.” |  |
-
-*Why E31_main is the main estimate:* Stated in the text as the difference between high and low usage subgroups in the Netherlands.
-
-### E32 — In Clinical vignettes (Netherlands), Netherlands Intervention versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians
+### E34 — In Follow-up survey, T1 versus C on Agreement with stress reduction, for Indonesia.
 
 *No estimate mapped.*
 
-### E33 — In Clinical vignettes (Netherlands), Netherlands Control versus LLM Alone (Zero-shot) on Percent correct score per vignette, for Highest scoring physicians
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E33_main | main | text | Comparison of LLM benchmark to best physician without access |  | 74.2 |  |  | 64.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 16 ✓ “the Netherlands (LLM=74.2%, Best Physician=64.4%)” |  |
-
-*Why E33_main is the main estimate:* Text compares best physician without access to LLM alone.
-
-### E34 — In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Inter-quartile Range (IQR) of scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34_main | main | Table 2, panel The Netherlands, row Median score (IQR) | Comparison of Inter-quartile Range |  | 9.0 |  |  | 10.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Median score (IQR) 55.5 (50.6-59.6) 61.9 (57.9-68.7)” | p. 14 ✓ “In the Netherlands, we observed a similar IQR for those with access (10.8%) to those without (9%).” |
-
-*Why E34_main is the main estimate:* IQR comparison reported in Table 2 and the text.
-
-### E35 — In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Difference between the lowest and highest scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_main | main | Table 2, panel The Netherlands, row Min-Max diff. (Min-Max) | Comparison of Min-Max difference |  | 25.4 |  |  | 55.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Min-Max diff. (Min-Max) 25.4 (39-64.4) 55.9 (24.4-80.3)” | p. 18 ✓ “ILO Working Paper 175 for the Netherlands, where the difference for those with access (55.9%) was larger than for those without (25.4” |
-
-*Why E35_main is the main estimate:* Min-max difference reported in Table 2 and the text.
-
-### E36 — In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Standard deviation of scores, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E36_main | main | Table 2, panel The Netherlands, row Mean score (Std. Dev) | Comparison of Standard Deviation |  | 6.5 |  |  | 10.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Mean score (Std. Dev) 54.2 (6.5) 61.4 (10.9)” | p. 14 ✓ “also for those with access in the Netherlands (10.9) compared to without (6.5).” |
-
-*Why E36_main is the main estimate:* SD comparison reported in Table 2 and the text.
-
-### E37 — In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Agreement with 'My occupation is at risk of being replaced by Generative AI in the next 10 years', for Full sample
+### E35 — In Follow-up survey, T1 versus C on Agreement with stress reduction, for Kenya.
 
 *No estimate mapped.*
 
-### E38 — In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Agreement with 'Generative AI will make workers in my occupation more productive in the next 5 years', for Full sample
+### E36 — In Follow-up survey, T1 versus C on Agreement with stress reduction, for The Netherlands.
 
 *No estimate mapped.*
 
-### E39 — In Clinical vignettes (Netherlands), Netherlands Intervention versus Netherlands Control on Agreement with 'Using Generative AI at work will reduce my stress', for Full sample
+### E37 — In Follow-up survey, T1 versus C on Agreement that using chatbot improved performance, for Indonesia.
 
 *No estimate mapped.*
 
-### E40 — In Clinical vignettes (Netherlands), Netherlands Intervention versus No Comparison on Percentage of steps per vignette for which the participant made use of the LLM, for Full sample
+### E38 — In Follow-up survey, T1 versus C on Agreement that using chatbot improved performance, for Kenya.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E40_main | main | text | Median LLM usage per vignette step |  |  |  |  | 68 |  |  |  |  |  |  |  |  |  |  |  |  | p. 16 ✓ “physicians in the Netherlands used it in 68% of steps (IQR 0.44 to 0.88).” |  |
+*No estimate mapped.*
 
-*Why E40_main is the main estimate:* Descriptive usage statistic reported in the text.
+### E39 — In Follow-up survey, T1 versus C on Agreement that chatbot was useful in providing diagnosis, for Indonesia.
 
-### E41 — In Clinical vignettes (Pooled cross-country), Pooled Intervention versus Pooled Control on Percent correct score per vignette, for Indonesia vs Kenya
+*No estimate mapped.*
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E41_main | main | Table 3, row Indonesia - Kenya | Difference-in-differences across countries |  |  |  |  |  |  |  | 7.3% | 7.3 | difference_in_differences | percentage points |  | [0.1, 14.5] | 0.05 |  |  |  | p. 15 ✓ “Indonesia - Kenya 7.3% (95% CI: 0.1 to 14.5, p=0.05)” | p. 15 ✓ “and a corresponding larger difference between the Indonesian and Kenyan physicians of 7.3%.” |
+### E40 — In Follow-up survey, T1 versus C on Agreement that chatbot was useful in providing diagnosis, for Kenya.
 
-*Why E41_main is the main estimate:* Main interaction result in Table 3.
-
-### E42 — In Clinical vignettes (Pooled cross-country), Pooled Intervention versus Pooled Control on Percent correct score per vignette, for Indonesia vs The Netherlands
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E42_main | main | Table 3, row Indonesia - The Netherlands ভর্তি | Difference-in-differences across countries |  |  |  |  |  |  |  | -3.5% | -3.5 | difference_in_differences | percentage points |  | [-9.6, 2.5] | 0.25 |  |  |  | p. 15 ✓ “Indonesia - The Netherlands ভর্তি -3.5% (95% CI: -9.6 to 2.5, p=0.25)” | p. 15 ✓ “We found a smaller, but still negative, effect for the difference between the Indonesian and Dutch physicians of -3.5%” |
-
-*Why E42_main is the main estimate:* Main interaction result in Table 3.
-
-### E43 — In Clinical vignettes (Pooled cross-country), Pooled Intervention versus Pooled Control on Percent correct score per vignette, for Kenya vs The Netherlands
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E43_main | main | Table 3, row Kenya - The Netherlands | Difference-in-differences across countries |  |  |  |  |  |  |  | -10.8% | -10.8 | difference_in_differences | percentage points |  | [-17.0, -4.6] |  | <0.001 |  |  | p. 15 ✓ “Kenya - The Netherlands -10.8% (95% CI: -17 to -4.6, p<0.001)” | p. 15 ✓ “We found a significant reduction in the cross-country difference in mean physicians scores between the Kenyan and Dutch samples (-10.8%).” |
-
-*Why E43_main is the main estimate:* Main interaction result in Table 3.
+*No estimate mapped.*
 
 ### Estimands without a number
 
-- E3: The text compares the AI performance to the 90th percentile of human physicians with AI access but does not provide a direct difference or estimate for this specific estimand.
-- E8: Figure 5 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E9: Figure 6 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E10: Figure 7 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E11: The text mentions that '60% agreed and 10% strongly agreed' but does not present a single clean point estimate for the whole arm.
-- E12: The text mentions '80% of Indonesian and Kenyan doctors agreed or strongly agreed' but combines the countries and does not provide an isolated estimate.
-- E16: The text compares the AI performance to the 75th percentile of human physicians with AI access but does not provide a true mean estimate.
-- E20: The text states the effects for the Internal Medicine subgroup and the other specialisations subgroup, but a formal interaction term is not estimated.
-- E24: Figure 5 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E25: Figure 6 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E26: Figure 7 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E27: The text states '70% agreeing, 10% strongly agreeing' but does not present a single point estimate for the whole arm.
-- E28: The text states '80% of Indonesian and Kenyan doctors agreed or strongly agreed' but combines the countries and does not provide an isolated estimate.
-- E32: The text compares the AI performance to the 95th percentile of human physicians with AI access but does not provide a direct difference or estimate for this specific estimand.
-- E37: Figure 5 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E38: Figure 6 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
-- E39: Figure 7 is a bar chart providing visual distributions without printing numerical estimates or percentages for the differences.
+- E7: The text reports the AI score alone but does not print a difference between the T1 and C2 arms.
+- E8: The text reports the AI score alone but does not print a difference between the T1 and C2 arms.
+- E9: The text reports the AI score alone but does not print a difference between the T1 and C2 arms.
+- E10: The text does not print a comparison of means between C and C2.
+- E11: The text does not print a comparison of means between C and C2.
+- E12: The text does not print a comparison of means between C and C2.
+- E18: The interaction effect between specializations in Kenya is not explicitly estimated as a single number.
+- E28: Figure 5 provides a visual comparison between intervention and control on occupation replacement risk but does not print the numbers.
+- E29: Figure 5 provides a visual comparison between intervention and control on occupation replacement risk but does not print the numbers.
+- E30: Figure 5 provides a visual comparison between intervention and control on occupation replacement risk but does not print the numbers.
+- E31: Figure 6 visually compares intervention and control on productivity increase without printing numbers.
+- E32: Figure 6 visually compares intervention and control on productivity increase without printing numbers.
+- E33: Figure 6 visually compares intervention and control on productivity increase without printing numbers.
+- E34: Figure 7 visually compares intervention and control on stress reduction without printing numbers.
+- E35: Figure 7 visually compares intervention and control on stress reduction without printing numbers.
+- E36: Figure 7 visually compares intervention and control on stress reduction without printing numbers.
+- E37: Figures 8 and the related text survey only the intervention group regarding perceived performance improvement; the T1 vs C comparison is not estimated.
+- E38: Figures 8 and the related text survey only the intervention group regarding perceived performance improvement; the T1 vs C comparison is not estimated.
+- E39: Figures 9 and the related text survey only the intervention group regarding perceived usefulness; the T1 vs C comparison is not estimated.
+- E40: Figures 9 and the related text survey only the intervention group regarding perceived usefulness; the T1 vs C comparison is not estimated.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 12 ✓) |
-| research_design | "lab_rct" (p. 13 ✓) |
-| identification_strategy | "random_assignment" (p. 13 ✓) |
-| experimental_design | "across_person" (p. 14 ✓) |
-| unit_of_analysis | "individual" (p. 12 ✓) |
-| data_source | ["experimental_data"] (p. 13 ✓) |
+| scale | "micro" (p. 9 ✓) |
+| research_design | "lab_rct" (p. 11 ✓) |
+| identification_strategy | "random_assignment" (p. 11 ✓) |
+| experimental_design | "across_person" (p. 12 ✓) |
+| unit_of_analysis | "individual" (p. 9 ✓) |
+| data_source | ["experimental_data"] (p. 11 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 249 (p. 13 ✓) |
-| preregistered | "not_stated" |
-| incentivized | "not_stated" |
-| focus_topic | "productivity" (p. 12 ✓) |
-| focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 12 ✓) |
-| study_notes | null |
+| sample_size | 249 (p. 11 ✓) |
+| preregistered | "not_stated" (p. 11 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "not_stated" (p. 11 ✓) |
+| focus_topic | "productivity" (p. 9 ✓) |
+| focus_topic_secondary | ["inequality"] (p. 9 ✓) |
+| focus_dimension | ["supply"] (p. 9 ✓) |
+| study_notes | "Multi-country lab experiment with physicians." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Clinical vignettes (Indonesia)" |
-| task_label | "problem_solving_reasoning" (p. 14 ✓) |
-| soc_major_group | "29" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
-| task_embodiment | "remote" (p. 15 ✓) |
+| task_name | "complete 4-5 clinical patent vignettes" |
+| task_label | "analytical_problem_solving" (p. 12 ✓) |
+| soc_major_group | "29" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 13 ✓) |
+| task_embodiment | "remote" (p. 12 ✓) |
 | task_notes | null |
 
 **Arm C**
@@ -576,19 +526,20 @@ Responses to usefulness in diagnosis
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Indonesia Control" |
+| arm_label | "Without access" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "residents" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Indonesia"] (p. 13 ✓) |
-| n_arm | 40 (p. 11 ✓) |
-| arm_description | "Completed clinical vignettes without access to an LLM, internet search, or traditional scientific manuals." (p. 11 ✓) |
+| control_type | "no_ai_concurrent" (p. 12 ✓) |
+| sample_population | "physicians in Indonesia, Kenya, and the Netherlands" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Indonesia", "Kenya", "Netherlands"] (p. 9 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "Without access to the LLM, asked not to use internet search or scientific manuals" (p. 12 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 14 ✓) |
+| ai_role | "none" (p. 12 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -597,602 +548,196 @@ Responses to usefulness in diagnosis
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Indonesia Intervention" |
+| arm_label | "With access" |
 | is_baseline | false |
-| control_type | null (p. 11 ✓) |
-| sample_population | "residents" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Indonesia"] (p. 13 ✓) |
-| n_arm | 41 (p. 11 ✓) |
-| arm_description | "Completed clinical vignettes with access to GPT-4o, with prompting instructions." (p. 11 ✓) |
+| control_type | null (p. 12 ✓) |
+| sample_population | "physicians in Indonesia, Kenya, and the Netherlands" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Indonesia", "Kenya", "Netherlands"] (p. 9 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "Access to GPT-4o via an online interface" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 14 ✓) |
-| ai_role | "open_ended_assistance" (p. 14 ✓) |
-| is_agentic | false (p. 14 ✓) |
-| ai_measure | "experimental_access" (p. 14 ✓) |
-
-**Arm C4**
-
-| field | value |
-|---|---|
-| arm_id | "C4" |
-| arm_label | "LLM Alone (Zero-shot)" |
-| is_baseline | true |
-| control_type | "ai_alone" (p. 16 ✓) |
-| sample_population | "LLM alone" (p. 18 ✓) |
-| sample_population_type | "other" [proposed: AI model] (p. 18 ✓) |
-| sample_expertise | "not_applicable" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["online, unspecified"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "Vignette cases inputted exactly as shown to physicians into GPT-4o just once." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o" (p. 18 ✓) |
-| ai_role | "ai_only" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-**Arm C5**
-
-| field | value |
-|---|---|
-| arm_id | "C5" |
-| arm_label | "No Comparison" |
-| is_baseline | true |
-| control_type | "none" (p. 13 ✓) |
-| sample_population | "Intervention group participants" (p. 15 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
-| sample_expertise | "expert" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["Indonesia"] (p. 15 ✓) |
-| n_arm | null (p. 13 ✓) |
-| arm_description | "Descriptive measurement without comparison group." (p. 13 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
-| ai_measure | "experimental_access" (p. 15 ✓) |
-
-**Arm T4**
-
-| field | value |
-|---|---|
-| arm_id | "T4" |
-| arm_label | "High Usage (Indonesia)" |
-| is_baseline | false |
-| control_type | null (p. 16 ✓) |
-| sample_population | "High Usage subgroup" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
-| sample_expertise | "expert" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["Indonesia"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "High LLM usage (above median)." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 18 ✓) |
-| ai_role | "open_ended_assistance" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-**Arm C6**
-
-| field | value |
-|---|---|
-| arm_id | "C6" |
-| arm_label | "Low Usage (Indonesia)" |
-| is_baseline | true |
-| control_type | "other" (p. 16 ✓) |
-| sample_population | "Low Usage subgroup" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
-| sample_expertise | "expert" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["Indonesia"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "Low LLM usage (below median)." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 18 ✓) |
-| ai_role | "open_ended_assistance" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-### Task T2
-
-| field | value |
-|---|---|
-| task_id | "T2" |
-| task_name | "Clinical vignettes (Kenya)" |
-| task_label | "problem_solving_reasoning" (p. 14 ✓) |
-| soc_major_group | "29" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
-| task_embodiment | "remote" (p. 15 ✓) |
-| task_notes | null |
+| ai_model | "GPT-4o" (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 12 ✓) |
+| ai_use_required | "optional" (p. 12 ✓) |
+| is_agentic | false (p. 12 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Kenya Control" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "residents" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Kenya"] (p. 13 ✓) |
-| n_arm | 30 (p. 11 ✓) |
-| arm_description | "Completed clinical vignettes without access to an LLM, internet search, or traditional scientific manuals." (p. 11 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 14 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "Kenya Intervention" |
-| is_baseline | false |
-| control_type | null (p. 11 ✓) |
-| sample_population | "residents" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Kenya"] (p. 13 ✓) |
-| n_arm | 30 (p. 11 ✓) |
-| arm_description | "Completed clinical vignettes with access to GPT-4o, with prompting instructions." (p. 11 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 14 ✓) |
-| ai_role | "open_ended_assistance" (p. 14 ✓) |
-| is_agentic | false (p. 14 ✓) |
-| ai_measure | "experimental_access" (p. 14 ✓) |
-
-**Arm C4**
-
-| field | value |
-|---|---|
-| arm_id | "C4" |
-| arm_label | "LLM Alone (Zero-shot)" |
+| arm_label | "LLM alone" |
 | is_baseline | true |
 | control_type | "ai_alone" (p. 16 ✓) |
-| sample_population | "LLM alone" (p. 18 ✓) |
-| sample_population_type | "other" [proposed: AI model] (p. 18 ✓) |
-| sample_expertise | "not_applicable" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["online, unspecified"] (p. 18 ✓) |
+| sample_population | "GPT-4o" (p. 16 ✓) |
+| sample_population_type | "ai_alone" (p. 16 ✓) |
+| sample_expertise | "not_stated" (p. 16 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
+| countries | ["online, unspecified"] (p. 16 ✓) |
 | n_arm | null (p. 16 ✓) |
-| arm_description | "Vignette cases inputted exactly as shown to physicians into GPT-4o just once." (p. 16 ✓) |
+| arm_description | "GPT-4o solving the vignettes zero-shot" (p. 16 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4o" (p. 18 ✓) |
-| ai_role | "ai_only" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
+| ai_model | "GPT-4o" (p. 16 ✓) |
+| ai_role | "ai_only" (p. 16 ✓) |
+| ai_use_required | null |
+| is_agentic | false (p. 16 ✓) |
+| ai_measure | "experimental_access" (p. 16 ✓) |
 
-**Arm C5**
+### Task T2
 
 | field | value |
 |---|---|
-| arm_id | "C5" |
-| arm_label | "No Comparison" |
-| is_baseline | true |
-| control_type | "none" (p. 13 ✓) |
-| sample_population | "Intervention group participants" (p. 15 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
-| sample_expertise | "expert" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["Kenya"] (p. 15 ✓) |
-| n_arm | null (p. 13 ✓) |
-| arm_description | "Descriptive measurement without comparison group." (p. 13 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
-| ai_measure | "experimental_access" (p. 15 ✓) |
-
-**Arm T5**
-
-| field | value |
-|---|---|
-| arm_id | "T5" |
-| arm_label | "High Usage (Kenya)" |
-| is_baseline | false |
-| control_type | null (p. 16 ✓) |
-| sample_population | "High Usage subgroup" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
-| sample_expertise | "expert" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["Kenya"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "High LLM usage (above median)." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 18 ✓) |
-| ai_role | "open_ended_assistance" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-**Arm C7**
-
-| field | value |
-|---|---|
-| arm_id | "C7" |
-| arm_label | "Low Usage (Kenya)" |
-| is_baseline | true |
-| control_type | "other" (p. 16 ✓) |
-| sample_population | "Low Usage subgroup" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
-| sample_expertise | "expert" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["Kenya"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "Low LLM usage (below median)." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 18 ✓) |
-| ai_role | "open_ended_assistance" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-### Task T3
-
-| field | value |
-|---|---|
-| task_id | "T3" |
-| task_name | "Clinical vignettes (Netherlands)" |
-| task_label | "problem_solving_reasoning" (p. 14 ✓) |
-| soc_major_group | "29" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
-| task_embodiment | "remote" (p. 15 ✓) |
+| task_id | "T2" |
+| task_name | "complete a short survey" |
+| task_label | null (p. 13 ✓) |
+| soc_major_group | "not_applicable" (p. 13 ✓) |
+| task_structure | null (p. 13 ✓) |
+| task_embodiment | "remote" (p. 12 ✓) |
 | task_notes | null |
 
-**Arm C3**
+**Arm C**
 
 | field | value |
 |---|---|
-| arm_id | "C3" |
-| arm_label | "Netherlands Control" |
+| arm_id | "C" |
+| arm_label | "Without access" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 11 ✓) |
-| sample_population | "participants" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Netherlands"] (p. 13 ✓) |
-| n_arm | 58 (p. 11 ✓) |
-| arm_description | "Completed clinical vignettes without access to an LLM, internet search, or traditional scientific manuals." (p. 11 ✓) |
+| control_type | "no_ai_concurrent" (p. 12 ✓) |
+| sample_population | "physicians in Indonesia, Kenya, and the Netherlands" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Indonesia", "Kenya", "Netherlands"] (p. 9 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "Without access to the LLM, asked not to use internet search or scientific manuals" (p. 12 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 14 ✓) |
+| ai_role | "none" (p. 12 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T3**
+**Arm T1**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
-| arm_label | "Netherlands Intervention" |
+| arm_id | "T1" |
+| arm_label | "With access" |
 | is_baseline | false |
-| control_type | null (p. 11 ✓) |
-| sample_population | "participants" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Netherlands"] (p. 13 ✓) |
-| n_arm | 50 (p. 11 ✓) |
-| arm_description | "Completed clinical vignettes with access to GPT-4o, with prompting instructions." (p. 11 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 14 ✓) |
-| ai_role | "open_ended_assistance" (p. 14 ✓) |
-| is_agentic | false (p. 14 ✓) |
-| ai_measure | "experimental_access" (p. 14 ✓) |
-
-**Arm C4**
-
-| field | value |
-|---|---|
-| arm_id | "C4" |
-| arm_label | "LLM Alone (Zero-shot)" |
-| is_baseline | true |
-| control_type | "ai_alone" (p. 16 ✓) |
-| sample_population | "LLM alone" (p. 18 ✓) |
-| sample_population_type | "other" [proposed: AI model] (p. 18 ✓) |
-| sample_expertise | "not_applicable" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["online, unspecified"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "Vignette cases inputted exactly as shown to physicians into GPT-4o just once." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o" (p. 18 ✓) |
-| ai_role | "ai_only" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-**Arm C5**
-
-| field | value |
-|---|---|
-| arm_id | "C5" |
-| arm_label | "No Comparison" |
-| is_baseline | true |
-| control_type | "none" (p. 13 ✓) |
-| sample_population | "Intervention group participants" (p. 15 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 15 ✓) |
-| sample_expertise | "expert" (p. 15 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
-| countries | ["Netherlands"] (p. 15 ✓) |
-| n_arm | null (p. 13 ✓) |
-| arm_description | "Descriptive measurement without comparison group." (p. 13 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
-| ai_measure | "experimental_access" (p. 15 ✓) |
-
-**Arm T6**
-
-| field | value |
-|---|---|
-| arm_id | "T6" |
-| arm_label | "High Usage (Netherlands)" |
-| is_baseline | false |
-| control_type | null (p. 16 ✓) |
-| sample_population | "High Usage subgroup" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
-| sample_expertise | "expert" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["Netherlands"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "High LLM usage (above median)." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 18 ✓) |
-| ai_role | "open_ended_assistance" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-**Arm C8**
-
-| field | value |
-|---|---|
-| arm_id | "C8" |
-| arm_label | "Low Usage (Netherlands)" |
-| is_baseline | true |
-| control_type | "other" (p. 16 ✓) |
-| sample_population | "Low Usage subgroup" (p. 18 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 18 ✓) |
-| sample_expertise | "expert" (p. 18 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["Netherlands"] (p. 18 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "Low LLM usage (below median)." (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 18 ✓) |
-| ai_role | "open_ended_assistance" (p. 18 ✓) |
-| is_agentic | false (p. 18 ✓) |
-| ai_measure | "experimental_access" (p. 18 ✓) |
-
-### Task T4
-
-| field | value |
-|---|---|
-| task_id | "T4" |
-| task_name | "Clinical vignettes (Pooled cross-country)" |
-| task_label | "problem_solving_reasoning" (p. 14 ✓) |
-| soc_major_group | "29" (p. 10 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
-| task_embodiment | "remote" (p. 15 ✓) |
-| task_notes | null |
-
-**Arm C9**
-
-| field | value |
-|---|---|
-| arm_id | "C9" |
-| arm_label | "Pooled Control" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 15 ✓) |
-| sample_population | "physicians" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Indonesia", "Kenya", "Netherlands"] (p. 13 ✓) |
-| n_arm | 128 (p. 15 ✓) |
-| arm_description | "Completed clinical vignettes without LLM access." (p. 15 ✓) |
+| control_type | null (p. 12 ✓) |
+| sample_population | "physicians in Indonesia, Kenya, and the Netherlands" (p. 9 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 9 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 11 ✓) |
+| countries | ["Indonesia", "Kenya", "Netherlands"] (p. 9 ✓) |
+| n_arm | null (p. 12 ✓) |
+| arm_description | "Access to GPT-4o via an online interface" (p. 12 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 14 ✓) |
+| ai_role | "none" (p. 13 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
-
-**Arm T7**
-
-| field | value |
-|---|---|
-| arm_id | "T7" |
-| arm_label | "Pooled Intervention" |
-| is_baseline | false |
-| control_type | null (p. 15 ✓) |
-| sample_population | "physicians" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["Indonesia", "Kenya", "Netherlands"] (p. 13 ✓) |
-| n_arm | 121 (p. 15 ✓) |
-| arm_description | "Completed clinical vignettes with LLM access." (p. 15 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4o via the OpenAI API" (p. 14 ✓) |
-| ai_role | "open_ended_assistance" (p. 14 ✓) |
-| is_agentic | false (p. 14 ✓) |
-| ai_measure | "experimental_access" (p. 14 ✓) |
 
 ## The assembled record and its checks
 
-4 task(s), 20 arm(s), 52 result row(s) (26 reference-arm rows, 52 marked main). Quotes found: 347/347.
+2 task(s), 5 arm(s), 40 result row(s) (20 reference-arm rows, 40 marked main). Quotes found: 139/140.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Percent correct score per vignette | Full sample |  | reference | ✓ | 40 | 39.2 | 9.5 |  |  |  | Table 2, panel Indonesia, row Mean score (Std. Dev) |
-| T1 | T1 | C | Percent correct score per vignette | Full sample |  | main | ✓ | 41 | 49.9 | 12.9 | 10.7% |  |  | Table 2, panel Indonesia, row Mean score (Std. Dev) |
-| T1 | C6 |  | Percent correct score per vignette | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T4 | C6 | Percent correct score per vignette | Full sample |  | main | ✓ |  |  |  | 16.1% |  |  | text |
-| T1 | C4 |  | Percent correct score per vignette | Highest scoring physicians |  | reference | ✓ |  | 66.7 |  |  |  |  | text |
-| T1 | C | C4 | Percent correct score per vignette | Highest scoring physicians |  | main | ✓ |  | 59.8 |  |  |  |  | text |
-| T1 | C |  | Inter-quartile Range (IQR) of scores | Full sample |  | reference | ✓ |  | 10.1 |  |  |  |  | Table 2, panel Indonesia, row Median score (IQR) |
-| T1 | T1 | C | Inter-quartile Range (IQR) of scores | Full sample |  | main | ✓ |  | 17.7 |  |  |  |  | Table 2, panel Indonesia, row Median score (IQR) |
-| T1 | C |  | Difference between the lowest and highest scores | Full sample |  | reference | ✓ |  | 42.2 |  |  |  |  | Table 2, panel Indonesia, row Min-Max diff. (Min-Max) |
-| T1 | T1 | C | Difference between the lowest and highest scores | Full sample |  | main | ✓ |  | 49.5 |  |  |  |  | Table 2, panel Indonesia, row Min-Max diff. (Min-Max) |
-| T1 | C |  | Standard deviation of scores | Full sample |  | reference | ✓ |  | 9.5 |  |  |  |  | Table 2, panel Indonesia, row Mean score (Std. Dev) |
-| T1 | T1 | C | Standard deviation of scores | Full sample |  | main | ✓ |  | 12.9 |  |  |  |  | Table 2, panel Indonesia, row Mean score (Std. Dev) |
-| T1 | C5 |  | Percentage of steps per vignette for which the participant made use of the LLM | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C5 | Percentage of steps per vignette for which the participant made use of the LLM | Full sample |  | main | ✓ |  | 44 |  |  |  |  | text |
-| T2 | C2 |  | Percent correct score per vignette | Full sample |  | reference | ✓ | 30 | 47.0 | 10.0 |  |  |  | Table 2, panel Kenya, row Mean score (Std. Dev) |
-| T2 | T2 | C2 | Percent correct score per vignette | Full sample |  | main | ✓ | 30 | 65.0 | 10.4 | 18% |  |  | Table 2, panel Kenya, row Mean score (Std. Dev) |
-| T2 | C7 |  | Percent correct score per vignette | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T5 | C7 | Percent correct score per vignette | Full sample |  | main | ✓ |  |  |  | 8.4% |  |  | text |
-| T2 | C4 |  | Percent correct score per vignette | Highest scoring physicians |  | reference | ✓ |  | 70.2 |  |  |  |  | text |
-| T2 | C2 | C4 | Percent correct score per vignette | Highest scoring physicians |  | main | ✓ |  | 64.5 |  |  |  |  | text |
-| T2 | C2 |  | Percent correct score per vignette | Internal Medicine specialists |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T2 | C2 | Percent correct score per vignette | Internal Medicine specialists |  | main | ✓ |  |  |  | 10.7 |  |  | text |
-| T2 | C2 |  | Percent correct score per vignette | Other specialisations |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T2 | C2 | Percent correct score per vignette | Other specialisations |  | main | ✓ |  |  |  | 20.4 |  |  | text |
-| T2 | C2 |  | Inter-quartile Range (IQR) of scores | Full sample |  | reference | ✓ |  | 16.9 |  |  |  |  | Table 2, panel Kenya, row Median score (IQR) |
-| T2 | T2 | C2 | Inter-quartile Range (IQR) of scores | Full sample |  | main | ✓ |  | 9.7 |  |  |  |  | Table 2, panel Kenya, row Median score (IQR) |
-| T2 | C2 |  | Difference between the lowest and highest scores | Full sample |  | reference | ✓ |  | 37.4 |  |  |  |  | Table 2, panel Kenya, row Min-Max diff. (Min-Max) |
-| T2 | T2 | C2 | Difference between the lowest and highest scores | Full sample |  | main | ✓ |  | 39.9 |  |  |  |  | Table 2, panel Kenya, row Min-Max diff. (Min-Max) |
-| T2 | C2 |  | Standard deviation of scores | Full sample |  | reference | ✓ |  | 10.0 |  |  |  |  | Table 2, panel Kenya, row Mean score (Std. Dev) |
-| T2 | T2 | C2 | Standard deviation of scores | Full sample |  | main | ✓ |  | 10.4 |  |  |  |  | Table 2, panel Kenya, row Mean score (Std. Dev) |
-| T2 | C5 |  | Percentage of steps per vignette for which the participant made use of the LLM | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T2 | C5 | Percentage of steps per vignette for which the participant made use of the LLM | Full sample |  | main | ✓ |  | 93 |  |  |  |  | text |
-| T3 | C3 |  | Percent correct score per vignette | Full sample |  | reference | ✓ | 58 | 54.2 | 6.5 |  |  |  | Table 2, panel The Netherlands, row Mean score (Std. Dev) |
-| T3 | T3 | C3 | Percent correct score per vignette | Full sample |  | main | ✓ | 50 | 61.4 | 10.9 | 7.2% |  |  | Table 2, panel The Netherlands, row Mean score (Std. Dev) |
-| T3 | C8 |  | Percent correct score per vignette | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T3 | T6 | C8 | Percent correct score per vignette | Full sample |  | main | ✓ |  |  |  | 7.5% |  |  | text |
-| T3 | C4 |  | Percent correct score per vignette | Highest scoring physicians |  | reference | ✓ |  | 74.2 |  |  |  |  | text |
-| T3 | C3 | C4 | Percent correct score per vignette | Highest scoring physicians |  | main | ✓ |  | 64.4 |  |  |  |  | text |
-| T3 | C3 |  | Inter-quartile Range (IQR) of scores | Full sample |  | reference | ✓ |  | 9.0 |  |  |  |  | Table 2, panel The Netherlands, row Median score (IQR) |
-| T3 | T3 | C3 | Inter-quartile Range (IQR) of scores | Full sample |  | main | ✓ |  | 10.8 |  |  |  |  | Table 2, panel The Netherlands, row Median score (IQR) |
-| T3 | C3 |  | Difference between the lowest and highest scores | Full sample |  | reference | ✓ |  | 25.4 |  |  |  |  | Table 2, panel The Netherlands, row Min-Max diff. (Min-Max) |
-| T3 | T3 | C3 | Difference between the lowest and highest scores | Full sample |  | main | ✓ |  | 55.9 |  |  |  |  | Table 2, panel The Netherlands, row Min-Max diff. (Min-Max) |
-| T3 | C3 |  | Standard deviation of scores | Full sample |  | reference | ✓ |  | 6.5 |  |  |  |  | Table 2, panel The Netherlands, row Mean score (Std. Dev) |
-| T3 | T3 | C3 | Standard deviation of scores | Full sample |  | main | ✓ |  | 10.9 |  |  |  |  | Table 2, panel The Netherlands, row Mean score (Std. Dev) |
-| T3 | C5 |  | Percentage of steps per vignette for which the participant made use of the LLM | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T3 | T3 | C5 | Percentage of steps per vignette for which the participant made use of the LLM | Full sample |  | main | ✓ |  | 68 |  |  |  |  | text |
-| T4 | C9 |  | Percent correct score per vignette | Indonesia vs Kenya |  | reference | ✓ |  |  |  |  |  |  | Table 3, row Indonesia - Kenya |
-| T4 | T7 | C9 | Percent correct score per vignette | Indonesia vs Kenya |  | main | ✓ |  |  |  | 7.3% |  | 0.05 | Table 3, row Indonesia - Kenya |
-| T4 | C9 |  | Percent correct score per vignette | Indonesia vs The Netherlands |  | reference | ✓ |  |  |  |  |  |  | Table 3, row Indonesia - The Netherlands ভর্তি |
-| T4 | T7 | C9 | Percent correct score per vignette | Indonesia vs The Netherlands |  | main | ✓ |  |  |  | -3.5% |  | 0.25 | Table 3, row Indonesia - The Netherlands ভর্তি |
-| T4 | C9 |  | Percent correct score per vignette | Kenya vs The Netherlands |  | reference | ✓ |  |  |  |  |  |  | Table 3, row Kenya - The Netherlands |
-| T4 | T7 | C9 | Percent correct score per vignette | Kenya vs The Netherlands |  | main | ✓ |  |  |  | -10.8% |  | <0.001 | Table 3, row Kenya - The Netherlands |
+| T1 | C |  | Percent correct score | Indonesia |  | reference | ✓ |  | 39.2 | 9.5 |  |  |  | text |
+| T1 | T1 | C | Percent correct score | Indonesia |  | main | ✓ |  | 49.9 | 12.9 | 10.7% |  |  | text |
+| T1 | C |  | Percent correct score | Kenya |  | reference | ✓ |  | 47.0 | 10.0 |  |  |  | text |
+| T1 | T1 | C | Percent correct score | Kenya |  | main | ✓ |  | 65.0 | 10.4 | 18% |  |  | text |
+| T1 | C |  | Percent correct score | The Netherlands |  | reference | ✓ |  | 54.2 | 6.5 |  |  |  | text |
+| T1 | T1 | C | Percent correct score | The Netherlands |  | main | ✓ |  | 61.4 | 10.9 | 7.2% |  |  | text |
+| T1 | C |  | Percent correct score | Indonesia vs Kenya |  | reference | ✓ |  |  |  |  |  |  | Table 3, row Indonesia - Kenya |
+| T1 | T1 | C | Percent correct score | Indonesia vs Kenya |  | main | ✓ |  |  |  | 7.3% |  | 0.05 | Table 3, row Indonesia - Kenya |
+| T1 | C |  | Percent correct score | Indonesia vs The Netherlands |  | reference | ✓ |  |  |  |  |  |  | Table 3, row Indonesia - The Netherlands ভর্তি |
+| T1 | T1 | C | Percent correct score | Indonesia vs The Netherlands |  | main | ✓ |  |  |  | -3.5% |  | 0.25 | Table 3, row Indonesia - The Netherlands ভর্তি |
+| T1 | C |  | Percent correct score | Kenya vs The Netherlands |  | reference | ✓ |  |  |  |  |  |  | Table 3, row Kenya - The Netherlands |
+| T1 | T1 | C | Percent correct score | Kenya vs The Netherlands |  | main | ✓ |  |  |  | -10.8% |  | p<0.001 | Table 3, row Kenya - The Netherlands |
+| T1 | C |  | Percent correct score | High Usage vs Low Usage (Indonesia) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Percent correct score | High Usage vs Low Usage (Indonesia) |  | main | ✓ |  |  |  | 16.1% |  |  | text |
+| T1 | C |  | Percent correct score | High Usage vs Low Usage (Kenya) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Percent correct score | High Usage vs Low Usage (Kenya) |  | main | ✓ |  |  |  | 8.4% |  |  | text |
+| T1 | C |  | Percent correct score | High Usage vs Low Usage (The Netherlands) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Percent correct score | High Usage vs Low Usage (The Netherlands) |  | main | ✓ |  |  |  | 7.5% |  |  | text |
+| T1 | C |  | Percent correct score | Internal Medicine (Kenya) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Percent correct score | Internal Medicine (Kenya) |  | main | ✓ |  |  |  | 10.7 |  |  | text |
+| T1 | C |  | Percent correct score | Other specializations (Kenya) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Percent correct score | Other specializations (Kenya) |  | main | ✓ |  |  |  | 20.4 |  |  | text |
+| T1 | C |  | Inter-quartile Range (IQR) of scores | Indonesia |  | reference | ✓ |  | 10.1 |  |  |  |  | text |
+| T1 | T1 | C | Inter-quartile Range (IQR) of scores | Indonesia |  | main | ✓ |  | 17.7 |  |  |  |  | text |
+| T1 | C |  | Inter-quartile Range (IQR) of scores | Kenya |  | reference | ✓ |  | 16.9 |  |  |  |  | text |
+| T1 | T1 | C | Inter-quartile Range (IQR) of scores | Kenya |  | main | ✓ |  | 9.7 |  |  |  |  | text |
+| T1 | C |  | Inter-quartile Range (IQR) of scores | The Netherlands |  | reference | ✓ |  | 9.0 |  |  |  |  | text |
+| T1 | T1 | C | Inter-quartile Range (IQR) of scores | The Netherlands |  | main | ✓ |  | 10.8 |  |  |  |  | text |
+| T1 | C |  | Standard deviation of scores | Indonesia |  | reference | ✓ |  | 9.5 |  |  |  |  | Table 2, panel Indonesia, row Mean score (Std. Dev) |
+| T1 | T1 | C | Standard deviation of scores | Indonesia |  | main | ✓ |  | 12.9 |  |  |  |  | Table 2, panel Indonesia, row Mean score (Std. Dev) |
+| T1 | C |  | Standard deviation of scores | Kenya |  | reference | ✓ |  | 10.0 |  |  |  |  | Table 2, panel Kenya, row Mean score (Std. Dev) |
+| T1 | T1 | C | Standard deviation of scores | Kenya |  | main | ✓ |  | 10.4 |  |  |  |  | Table 2, panel Kenya, row Mean score (Std. Dev) |
+| T1 | C |  | Standard deviation of scores | The Netherlands |  | reference | ✓ |  | 6.5 |  |  |  |  | Table 2, panel The Netherlands, row Mean score (Std. Dev) |
+| T1 | T1 | C | Standard deviation of scores | The Netherlands |  | main | ✓ |  | 10.9 |  |  |  |  | Table 2, panel The Netherlands, row Mean score (Std. Dev) |
+| T1 | C |  | Difference between highest and lowest scores | Indonesia |  | reference | ✓ |  | 42.2 |  |  |  |  | Table 2, panel Indonesia, row Min-Max diff. (Min-Max) |
+| T1 | T1 | C | Difference between highest and lowest scores | Indonesia |  | main | ✓ |  | 49.5 |  |  |  |  | Table 2, panel Indonesia, row Min-Max diff. (Min-Max) |
+| T1 | C |  | Difference between highest and lowest scores | Kenya |  | reference | ✓ |  | 37.4 |  |  |  |  | Table 2, panel Kenya, row Min-Max diff. (Min-Max) |
+| T1 | T1 | C | Difference between highest and lowest scores | Kenya |  | main | ✓ |  | 39.9 |  |  |  |  | Table 2, panel Kenya, row Min-Max diff. (Min-Max) |
+| T1 | C |  | Difference between highest and lowest scores | The Netherlands |  | reference | ✓ |  | 25.4 |  |  |  |  | Table 2, panel The Netherlands, row Min-Max diff. (Min-Max) |
+| T1 | T1 | C | Difference between highest and lowest scores | The Netherlands |  | main | ✓ |  | 55.9 |  |  |  |  | Table 2, panel The Netherlands, row Min-Max diff. (Min-Max) |
 
-### Checks: 2 failing, 230 warnings
+### Checks: 8 failing, 22 warnings
 
-- **fail** `tasks[3].arms[0].n_arm` number_not_in_quote: n_arm = 128 does not appear in its quote
-- **fail** `tasks[3].arms[1].n_arm` number_not_in_quote: n_arm = 121 does not appear in its quote
-- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 40 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 41 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 81 is on the cited page but not in the quote
-- **warn** `tasks[1].results[0].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
-- **warn** `tasks[1].results[1].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
-- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 60 is on the cited page but not in the quote
-- **warn** `tasks[2].results[0].stats:n` number_on_page_not_in_quote: n = 58 is on the cited page but not in the quote
-- **warn** `tasks[2].results[1].stats:n` number_on_page_not_in_quote: n = 50 is on the cited page but not in the quote
-- **warn** `tasks[2].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 108 is on the cited page but not in the quote
-- **warn** `tasks[0].arms` baseline_ai_role: a no-AI reference arm has an AI role
-- **warn** `tasks[1].arms` baseline_ai_role: a no-AI reference arm has an AI role
-- **warn** `tasks[2].arms` baseline_ai_role: a no-AI reference arm has an AI role
-- **warn** `tasks[0].arms[5].control_type` other_without_term: control_type is other without a proposed term
-- **warn** `tasks[1].arms[5].control_type` other_without_term: control_type is other without a proposed term
-- **warn** `tasks[2].arms[5].control_type` other_without_term: control_type is other without a proposed term
-- **warn** `estimates[E5_main]` number_not_in_source_row: mean_ref = 10.1 is not in the cited row “Median score (IQR)” nor its SE row
-- **warn** `estimates[E5_main]` number_not_in_source_row: mean_treat = 17.7 is not in the cited row “Median score (IQR)” nor its SE row
-- **warn** `estimates[E14_main]` number_not_in_source_row: mean_ref = 47.0 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E14_main]` number_not_in_source_row: mean_treat = 65.0 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E14_main]` number_not_in_source_row: sd_ref = 10.0 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E14_main]` number_not_in_source_row: sd_treat = 10.4 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E21_main]` number_not_in_source_row: mean_ref = 16.9 is not in the cited row “Median score (IQR)” nor its SE row
-- **warn** `estimates[E21_main]` number_not_in_source_row: mean_treat = 9.7 is not in the cited row “Median score (IQR)” nor its SE row
-- **warn** `estimates[E22_main]` number_not_in_source_row: mean_ref = 37.4 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
-- **warn** `estimates[E22_main]` number_not_in_source_row: mean_treat = 39.9 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
-- **warn** `estimates[E23_main]` number_not_in_source_row: mean_ref = 10.0 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E23_main]` number_not_in_source_row: mean_treat = 10.4 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E30_main]` number_not_in_source_row: mean_ref = 54.2 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E30_main]` number_not_in_source_row: mean_treat = 61.4 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E30_main]` number_not_in_source_row: sd_ref = 6.5 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E30_main]` number_not_in_source_row: sd_treat = 10.9 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E34_main]` number_not_in_source_row: mean_ref = 9.0 is not in the cited row “Median score (IQR)” nor its SE row
-- **warn** `estimates[E34_main]` number_not_in_source_row: mean_treat = 10.8 is not in the cited row “Median score (IQR)” nor its SE row
-- **warn** `estimates[E35_main]` number_not_in_source_row: mean_ref = 25.4 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
-- **warn** `estimates[E35_main]` number_not_in_source_row: mean_treat = 55.9 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
-- **warn** `estimates[E36_main]` number_not_in_source_row: mean_ref = 6.5 is not in the cited row “Mean score (Std. Dev)” nor its SE row
-- **warn** `estimates[E36_main]` number_not_in_source_row: mean_treat = 10.9 is not in the cited row “Mean score (Std. Dev)” nor its SE row
+- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 12): "without access to internet search or scientific manuals"
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 49.9 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 12.9 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 65.0 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 10.4 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 61.4 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:sd` number_not_in_quote: sd = 10.9 does not appear in its quote
+- **fail** `tasks[0].results[31].stats:mean` number_not_in_quote: mean = 10.4 does not appear in its quote
+- **warn** `estimates[E23_tab2]` number_not_in_source_row: mean_ref = 10.0 is not in the cited row “Mean score (Std. Dev)” nor its SE row
+- **warn** `estimates[E23_tab2]` number_not_in_source_row: mean_treat = 10.4 is not in the cited row “Mean score (Std. Dev)” nor its SE row
+- **warn** `estimates[E24_tab2]` number_not_in_source_row: mean_ref = 6.5 is not in the cited row “Mean score (Std. Dev)” nor its SE row
+- **warn** `estimates[E24_tab2]` number_not_in_source_row: mean_treat = 10.9 is not in the cited row “Mean score (Std. Dev)” nor its SE row
+- **warn** `estimates[E26_tab2]` number_not_in_source_row: mean_ref = 37.4 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
+- **warn** `estimates[E26_tab2]` number_not_in_source_row: mean_treat = 39.9 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
+- **warn** `estimates[E27_tab2]` number_not_in_source_row: mean_ref = 25.4 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
+- **warn** `estimates[E27_tab2]` number_not_in_source_row: mean_treat = 55.9 is not in the cited row “Min-Max diff. (Min-Max)” nor its SE row
 - **warn** `exhibits[Table 2].panels[0].rows[7]` exhibit_row_unreferenced: row “Min-Max diff. (Min-Max)” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “Without Access” of Table 2 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “With Access” of Table 2 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O4
-- …
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
+- **info** `estimates[E4_tab3]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E5_tab3]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E6_tab3]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E13_text]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E14_text]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E15_text]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E16_text]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[E17_text]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 4 of 4 aligned (4 in r2); arms 16 of 16; outcomes 10 of 10
-- estimands: 43 in both runs, 0 only here, 0 only in r2
-- estimates: 26 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/14, tasks 16/16, arms 140/160
-- design cells over 0 runs and the primary: 158 agree, 32 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 2 of 2 aligned (2 in r2); arms 3 of 3; outcomes 9 of 9
+- estimands: 40 in both runs, 0 only here, 0 only in r2
+- estimates: 20 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 13/14, tasks 7/8, arms 37/40
+- design cells over 0 runs and the primary: 55 agree, 6 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
 - `study.focus_topic_secondary`: ('inequality',) by 2 of 3 readings; also () (1)
-- `tasks[0].task_label`: 'problem_solving_reasoning' by 2 of 3 readings; also advising_recommending (1)
-- `tasks[0].task_structure`: 'open_ended' by 2 of 3 readings; also closed (1)
-- `tasks[0].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[0].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[0].arms[3].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[0].arms[4].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[0].arms[4].ai_measure`: 'experimental_access' by 2 of 3 readings; also observed_usage (1)
-- `tasks[0].arms[5].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[0].arms[5].ai_measure`: 'experimental_access' by 2 of 3 readings; also observed_usage (1)
-- `tasks[1].task_label`: 'problem_solving_reasoning' by 2 of 3 readings; also advising_recommending (1)
-- `tasks[1].task_structure`: 'open_ended' by 2 of 3 readings; also closed (1)
-- `tasks[1].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[1].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[1].arms[3].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[1].arms[4].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[1].arms[4].ai_measure`: 'experimental_access' by 2 of 3 readings; also observed_usage (1)
-- `tasks[1].arms[5].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[1].arms[5].ai_measure`: 'experimental_access' by 2 of 3 readings; also observed_usage (1)
-- `tasks[2].task_label`: 'problem_solving_reasoning' by 2 of 3 readings; also advising_recommending (1)
-- `tasks[2].task_structure`: 'open_ended' by 2 of 3 readings; also closed (1)
-- `tasks[2].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[2].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[2].arms[3].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[2].arms[4].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[2].arms[4].ai_measure`: 'experimental_access' by 2 of 3 readings; also observed_usage (1)
-- `tasks[2].arms[5].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[2].arms[5].ai_measure`: 'experimental_access' by 2 of 3 readings; also observed_usage (1)
-- `tasks[3].task_label`: 'problem_solving_reasoning' by 2 of 3 readings; also advising_recommending (1)
-- `tasks[3].task_structure`: 'open_ended' by 2 of 3 readings; also closed (1)
-- `tasks[3].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
-- `tasks[3].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
+- `tasks[0].arms[2].sample_expertise`: 'not_applicable' by 2 of 3 readings; also not_stated (1)
+- `tasks[1].task_embodiment`: None by 2 of 3 readings; also remote (1)
+- `tasks[1].arms[1].ai_role`: 'none' by 2 of 3 readings; also open_ended_assistance (1)
+- `tasks[1].arms[1].is_agentic`: False by 2 of 3 readings; also None (1)
+- `tasks[1].arms[1].ai_measure`: 'experimental_access' by 2 of 3 readings; also None (1)

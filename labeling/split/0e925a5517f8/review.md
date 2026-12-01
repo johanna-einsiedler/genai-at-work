@@ -1,6 +1,6 @@
 # Split extraction, a trial — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 67,289 input and 89,989 output tokens, about $1.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 61,679 input and 69,598 output tokens, about $0.96. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,73 +8,61 @@ Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Software development on GitHub | Developers contribute pull requests, test code, and perform code reviews in GitHub repositories, observed before and after the introduction of AI coding agents, compared with control developers in repositories without AI agents. | 669 developer-repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories | p. 2 ✓ “To answer this question, we conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and complement within-subject analyses with a (DiD) design using 228 control developers from repositories without agent activity.” |
+| T1 | Software development and code review | Developers submitted and reviewed pull requests in GitHub repositories over a 14-month window. | 669 treatment developers and 228 control developers. | p. 2 ✓ “To answer this question, we conduct a longitudinal study of 669 developers across 103 repositories using the AIDev dataset and complement within-subject analyses with a (DiD) design using 228 control developers from repositories without agent activity.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_prior | Treatment group pre-adoption | No AI coding agents (pre-adoption period) | Developers in treatment repositories before the first agent-authored pull request | 669 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.” | p. 3 ✓ “For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request, representing the earliest repository-level evidence of autonomous AI-agent participation.” |
-| T1 | T1 |  |  | Treatment group post-adoption | AI coding agents | Developers in treatment repositories after the first agent-authored pull request | 669 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.” | p. 3 ✓ “For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request, representing the earliest repository-level evidence of autonomous AI-agent participation.” |
-| C2 | T1 | yes | no_ai_prior | Control group pre-adoption | No AI coding agents (pre-pseudo-adoption period) | Developers in control repositories before the median pull request creation date | 228 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.” | p. 3 ✓ “For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria, yielding 228 qualified developers.” |
-| C3 | T1 | yes | no_ai_concurrent | Control group post-adoption | No AI coding agents (post-pseudo-adoption period) | Developers in control repositories after the median pull request creation date | 228 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.” | p. 3 ✓ “Because control repositories do not have a natural adoption event, we use the median pull request creation date as a pseudo-adoption point to partition repository history into balanced pre- and post-periods.” |
+| C | T1 | yes | no_ai_concurrent | Control repositories | Repositories with no agent activity. | Developers contributing to control repositories. | 228 | p. 3 ✓ “For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria, yielding 228 qualified developers.” | p. 3 ✓ “For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria” |
+| C2 | T1 | yes | no_ai_prior | Pre-adoption period | Development before the first observable agent-authored pull request. | Developers contributing to treatment repositories before agent adoption. | 669 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.” | p. 3 ✓ “For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request” |
+| T1 | T1 |  |  | Post-adoption period | Development alongside AI coding agents that act as semi-autonomous collaborators. | Developers contributing to treatment repositories after agent adoption. | 669 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories” | p. 3 ✓ “We retain repositories that exhibit sustained agent activity spanning at least 90 calendar days” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| out_1 | PR Size |  | neutral | performance | other | productivity_time | output | aggregated per developer per period using medians for volume-based metrics | p. 4 ✓ “Coding effort is captured through PR size, files changed, commits per PR, and PR description length.” |
-| out_2 | Files Changed | files | neutral | performance | output_count | productivity_time | output | aggregated per developer per period using medians for volume-based metrics | p. 4 ✓ “Coding effort is captured through PR size, files changed, commits per PR, and PR description length.” |
-| out_3 | Commits per PR | commits | neutral | performance | output_count | productivity_time | output | aggregated per developer per period using medians for volume-based metrics | p. 4 ✓ “Coding effort is captured through PR size, files changed, commits per PR, and PR description length.” |
-| out_4 | PR Description Length | characters | neutral | performance | other | productivity_time | output | aggregated per developer per period using medians for volume-based metrics | p. 4 ✓ “Coding effort is captured through PR size, files changed, commits per PR, and PR description length.” |
-| out_5 | Test File Ratio | ratio | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | aggregated per developer per period using means for proportions | p. 4 ✓ “Testing discipline is measured via test file ratio, co-change rate, and production-conditioned co-change rate” |
-| out_6 | Co-change Rate | rate | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | aggregated per developer per period using means for proportions | p. 4 ✓ “Testing discipline is measured via test file ratio, co-change rate, and production-conditioned co-change rate” |
-| out_7 | Production-Conditioned Co-change Rate | rate | up | performance | completion_share | productivity_time (from the kind; the model said productivity_quality) | output | aggregated per developer per period using means for proportions | p. 4 ✓ “Testing discipline is measured via test file ratio, co-change rate, and production-conditioned co-change rate” |
-| out_8 | Inline Review Comments | comments | neutral | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | output | aggregated per developer per period using medians for volume-based metrics | p. 4 ✓ “review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.” |
-| out_9 | Review Turnaround Time | hours | neutral | performance | duration | productivity_time | worker | aggregated per developer per period using medians for volume-based metrics | p. 4 ✓ “review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.” |
-| out_10 | Changes Requested | ratio | neutral | performance | pass_rate | productivity_quality | output | aggregated per developer per period using means for proportions | p. 4 ✓ “review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.” |
-| out_11 | Approval Rate | rate | neutral | performance | pass_rate | productivity_quality | output | aggregated per developer per period using means for proportions | p. 4 ✓ “review behavior is assessed through inline comments, review turnaround time, changes-requested ratio, and approval rate.” |
+| O_pr_size | PR Size |  | neutral | performance | output_count | productivity_time | worker | Aggregated using medians per developer per period. | p. 4 ✓ “Coding effort is captured through PR size, files changed, commits per PR, and PR description length.” |
+| O_files_changed | Files Changed | files | neutral | performance | output_count | productivity_time | worker | Aggregated using medians per developer per period. | p. 5 ✓ “Files Changed and Commits per PR shows statistically significant within-subject differences” |
+| O_commits_pr | Commits/PR | commits | neutral | performance | output_count | productivity_time | worker | Aggregated using medians per developer per period. | p. 9 ✓ “files changed and commits per PR show within-subject differences that disappear under DiD validation, suggesting broader ecosystem trends rather than agent-associated effects.” |
+| O_pr_desc | PR Description | characters | up | performance | output_count | productivity_time | worker | Aggregated using medians per developer per period. | p. 5 ✓ “Additionally, PR Description Length shows the largest effect among all coding effort metrics.” |
+| O_test_file_ratio | Test File Ratio | ratio | up | performance | pass_rate | productivity_quality | worker | Aggregated using means for proportions per developer per period; test files identified using standard filename heuristics. | p. 4 ✓ “Testing discipline is measured via test file ratio, co-change rate, and production-conditioned co-change rate” |
+| O_cochange | Co-change Rate | rate | up | performance | pass_rate | productivity_quality | worker | Proportion of PRs that include both production and test changes. | p. 7 ✓ “The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase” |
+| O_prod_cochange | Prod. Co-change | rate | up | performance | pass_rate | productivity_quality | worker | Proportion of PRs that include test changes, conditioned on modifying production code. | p. 7 ✓ “When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231” |
+| O_inline_comments | Inline Comments | comments | up | performance | output_count | productivity_time (from the kind; the model said productivity_quality) | worker | Aggregated using medians per reviewer per period. | p. 8 ✓ “The median number of inline comments per review decreases from 5.0 to 4.0” |
+| O_turnaround | Turnaround (h) | hours | down | performance | duration | productivity_time | worker | Time taken to complete reviews, aggregated using medians. | p. 8 ✓ “Review Turnaround Time: Median turnaround time decreases from 20.43 to 16.75 hours” |
+| O_changes_req | Changes Req'd | ratio | neutral | performance | other | productivity_quality | worker | Proportion of reviews where changes were requested. | p. 8 ✓ “Changes Requested: The proportion of reviews requesting changes declines” |
+| O_approval_rate | Approval Rate | rate | neutral | performance | pass_rate | productivity_quality | worker | Proportion of PRs approved. | p. 8 ✓ “Approval Rate: The approval rate increases from 0.333 to 0.441” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| est_1_1 | T1 | T1 vs C | out_1 | full sample |  | pre_vs_post |  | Table 2, Table 5, Figure 2 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Size, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_1_2 | T1 | C3 vs C2 | out_1 | full sample |  | ai_vs_no_ai |  | Table 2 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on PR Size, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_1_3 | T1 | T1 vs C3 | out_1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on PR Size, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_2_1 | T1 | T1 vs C | out_2 | full sample |  | pre_vs_post |  | Table 2, Table 5, Figure 2 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Files Changed, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_2_2 | T1 | C3 vs C2 | out_2 | full sample |  | ai_vs_no_ai |  | Table 2 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Files Changed, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_2_3 | T1 | T1 vs C3 | out_2 | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Files Changed, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_3_1 | T1 | T1 vs C | out_3 | full sample |  | pre_vs_post |  | Table 2, Table 5, Figure 2 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Commits per PR, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_3_2 | T1 | C3 vs C2 | out_3 | full sample |  | ai_vs_no_ai |  | Table 2 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Commits per PR, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_3_3 | T1 | T1 vs C3 | out_3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Commits per PR, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_4_1 | T1 | T1 vs C | out_4 | full sample |  | pre_vs_post |  | Table 2, Table 5, Figure 2 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_4_2 | T1 | C3 vs C2 | out_4 | full sample |  | ai_vs_no_ai |  | Table 2 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on PR Description Length, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_4_3 | T1 | T1 vs C3 | out_4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on PR Description Length, for full sample | p. 6 ✓ “Table 2 DiD results for coding effort (BH-adjusted).” |
-| est_4_4 | T1 | T1 vs C | out_4 | Low-exposure |  | pre_vs_post |  |  | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for Low-exposure | p. 6 ✓ “Low-exposure developers increase description length by +67.5% (p < 0.001, r = 0.601), while high-exposure developers increase by +107.4% (p < 0.001, r = 0.545), a difference of +39.8 percentage points.” |
-| est_4_5 | T1 | T1 vs C | out_4 | High-exposure |  | pre_vs_post |  |  | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for High-exposure | p. 6 ✓ “Low-exposure developers increase description length by +67.5% (p < 0.001, r = 0.601), while high-exposure developers increase by +107.4% (p < 0.001, r = 0.545), a difference of +39.8 percentage points.” |
-| est_4_6 | T1 | T1 vs C | out_4 | High-exposure vs Low-exposure |  | interaction |  |  | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for High-exposure vs Low-exposure | p. 6 ✓ “Low-exposure developers increase description length by +67.5% (p < 0.001, r = 0.601), while high-exposure developers increase by +107.4% (p < 0.001, r = 0.545), a difference of +39.8 percentage points.” |
-| est_5_1 | T1 | T1 vs C | out_5 | full sample |  | pre_vs_post |  | Table 3, Table 5, Figure 3 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Test File Ratio, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_5_2 | T1 | C3 vs C2 | out_5 | full sample |  | ai_vs_no_ai |  | Table 3 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Test File Ratio, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_5_3 | T1 | T1 vs C3 | out_5 | full sample |  | ai_vs_no_ai |  | Table 3, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Test File Ratio, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_6_1 | T1 | T1 vs C | out_6 | full sample |  | pre_vs_post |  | Table 3, Table 5, Figure 3 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Co-change Rate, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_6_2 | T1 | C3 vs C2 | out_6 | full sample |  | ai_vs_no_ai |  | Table 3 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Co-change Rate, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_6_3 | T1 | T1 vs C3 | out_6 | full sample |  | ai_vs_no_ai |  | Table 3, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Co-change Rate, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_7_1 | T1 | T1 vs C | out_7 | full sample |  | pre_vs_post |  | Table 3, Table 5, Figure 3 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Production-Conditioned Co-change Rate, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_7_2 | T1 | C3 vs C2 | out_7 | full sample |  | ai_vs_no_ai |  | Table 3 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Production-Conditioned Co-change Rate, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_7_3 | T1 | T1 vs C3 | out_7 | full sample |  | ai_vs_no_ai |  | Table 3, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Production-Conditioned Co-change Rate, for full sample | p. 7 ✓ “Table 3 DiD results for testing discipline (BH-adjusted). All three effects remained significant after comparative validation.” |
-| est_8_1 | T1 | T1 vs C | out_8 | full sample |  | pre_vs_post |  | Table 4, Table 5, Figure 4 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Inline Review Comments, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_8_2 | T1 | C3 vs C2 | out_8 | full sample |  | ai_vs_no_ai |  | Table 4 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Inline Review Comments, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_8_3 | T1 | T1 vs C3 | out_8 | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Inline Review Comments, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_9_1 | T1 | T1 vs C | out_9 | full sample |  | pre_vs_post |  | Table 4, Table 5, Figure 4 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Review Turnaround Time, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_9_2 | T1 | C3 vs C2 | out_9 | full sample |  | ai_vs_no_ai |  | Table 4 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Review Turnaround Time, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_9_3 | T1 | T1 vs C3 | out_9 | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Review Turnaround Time, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_10_1 | T1 | T1 vs C | out_10 | full sample |  | pre_vs_post |  | Table 4, Table 5, Figure 4 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Changes Requested, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_10_2 | T1 | C3 vs C2 | out_10 | full sample |  | ai_vs_no_ai |  | Table 4 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Changes Requested, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_10_3 | T1 | T1 vs C3 | out_10 | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Changes Requested, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_11_1 | T1 | T1 vs C | out_11 | full sample |  | pre_vs_post |  | Table 4, Table 5, Figure 4 | In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Approval Rate, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_11_2 | T1 | C3 vs C2 | out_11 | full sample |  | ai_vs_no_ai |  | Table 4 | In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Approval Rate, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
-| est_11_3 | T1 | T1 vs C3 | out_11 | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Approval Rate, for full sample | p. 8 ✓ “Table 4 DiD results for review behavior (BH-adjusted). None remained significant after comparative validation.” |
+| E_pr_size_ws | T1 | T1 vs C2 | O_pr_size | full sample |  | pre_vs_post |  | Figure 2, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on PR Size, for full sample. | p. 5 ✓ “PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).” |
+| E_pr_size_did | T1 | T1 vs C | O_pr_size | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on PR Size, for full sample. | p. 9 ✓ “PR size remains stable under both within-subject and DiD analyses, while files changed and commits per PR show within-subject differences” |
+| E_files_changed_ws | T1 | T1 vs C2 | O_files_changed | full sample |  | pre_vs_post |  | Figure 2, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Files Changed, for full sample. | p. 5 ✓ “Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.” |
+| E_files_changed_did | T1 | T1 vs C | O_files_changed | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Files Changed, for full sample. | p. 5 ✓ “However, this same pattern is observed among control developers in the DiD analysis (Table 2), indicating that it reflects broader ecosystem trends rather than agent-associated effects.” |
+| E_commits_pr_ws | T1 | T1 vs C2 | O_commits_pr | full sample |  | pre_vs_post |  | Figure 2, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Commits/PR, for full sample. | p. 5 ✓ “These effects reflect compression in the upper tails of the distribution: developers who previously submitted broader, multi-file PRs narrow their scope, while the majority remain stable.” |
+| E_commits_pr_did | T1 | T1 vs C | O_commits_pr | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Commits/PR, for full sample. | p. 5 ✓ “The near-equal split between developers who increase versus decrease PR size (49.8% vs. 50.2%) indicates the absence of any systematic directional shift.” |
+| E_pr_desc_ws | T1 | T1 vs C2 | O_pr_desc | full sample |  | pre_vs_post |  | Figure 2, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for full sample. | p. 5 ✓ “The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions” |
+| E_pr_desc_did | T1 | T1 vs C | O_pr_desc | full sample |  | ai_vs_no_ai |  | Table 2, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on PR Description, for full sample. | p. 5 ✓ “Treatment developers increase descriptions by +121.5 characters, while control developers show no change (pad j < 0.001, r = −0.323, medium effect).” |
+| E_pr_desc_ws_low | T1 | T1 vs C2 | O_pr_desc | low exposure |  | pre_vs_post |  |  | In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for low exposure. | p. 6 ✓ “Low-exposure developers increase description length by +67.5% (p < 0.001, r = 0.601), while high-exposure developers increase by +107.4% (p < 0.001, r = 0.545), a difference of +39.8 percentage points.” |
+| E_pr_desc_ws_high | T1 | T1 vs C2 | O_pr_desc | high exposure |  | pre_vs_post |  |  | In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for high exposure. | p. 9 ✓ “Developers in high-exposure repositories increase PR description length by +107.4%, compared with +67.5% in low-exposure repositories, indicating that the magnitude of the effect scales with agent usage.” |
+| E_pr_desc_ws_int | T1 | T1 vs C2 | O_pr_desc | high vs low exposure |  | pre_vs_post |  |  | In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for high vs low exposure. | p. 6 ✓ “The significant difference between low- and high-exposure repositories indicates that the effect scales with agent exposure, supporting the interpretation of behavioral adaptation” |
+| E_test_file_ratio_ws | T1 | T1 vs C2 | O_test_file_ratio | full sample |  | pre_vs_post |  | Figure 3, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Test File Ratio, for full sample. | p. 6 ✓ “The median test file ratio is zero in both periods, indicating that most developers do not include test files in the majority of their PRs.” |
+| E_test_file_ratio_did | T1 | T1 vs C | O_test_file_ratio | full sample |  | ai_vs_no_ai |  | Table 3, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Test File Ratio, for full sample. | p. 7 ✓ “All three testing metrics remain significant after DiD validation, suggesting that the observed improvements are more strongly associated with agent adoption than broader ecosystem trends.” |
+| E_cochange_ws | T1 | T1 vs C2 | O_cochange | full sample |  | pre_vs_post |  | Figure 3, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Co-change Rate, for full sample. | p. 7 ✓ “The proportion of PRs that include both production and test changes rises, indicating that developers are more likely to couple code changes with corresponding test updates after agent adoption.” |
+| E_cochange_did | T1 | T1 vs C | O_cochange | full sample |  | ai_vs_no_ai |  | Table 3, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Co-change Rate, for full sample. | p. 7 ✓ “Treatment developers exhibit systematically more positive shifts than controls across all three testing metrics, indicating that the effect is distributional rather than a shift in the median.” |
+| E_prod_cochange_ws | T1 | T1 vs C2 | O_prod_cochange | full sample |  | pre_vs_post |  | Figure 3, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Prod. Co-change, for full sample. | p. 7 ✓ “This provides a more conservative estimate by focusing specifically on scenarios where testing is most relevant.” |
+| E_prod_cochange_did | T1 | T1 vs C | O_prod_cochange | full sample |  | ai_vs_no_ai |  | Table 3, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Prod. Co-change, for full sample. | p. 7 ✓ “The consistent pattern strengthens confidence that testing improvements are associated with agent adoption rather than broader ecosystem evolution.” |
+| E_inline_comments_ws | T1 | T1 vs C2 | O_inline_comments | full sample |  | pre_vs_post |  | Figure 4, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Inline Comments, for full sample. | p. 8 ✓ “Only 34.8% of reviewers increase their commenting activity, indicating a broad reduction in review detail after adoption.” |
+| E_inline_comments_did | T1 | T1 vs C | O_inline_comments | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Inline Comments, for full sample. | p. 8 ✓ “None of the four metrics remains significant after DiD validation.” |
+| E_turnaround_ws | T1 | T1 vs C2 | O_turnaround | full sample |  | pre_vs_post |  | Figure 4, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Turnaround (h), for full sample. | p. 8 ✓ “Review Turnaround Time: Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j < 0.001, r = 0.192), with 57.0% of reviewers completing reviews more quickly.” |
+| E_turnaround_did | T1 | T1 vs C | O_turnaround | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Turnaround (h), for full sample. | p. 8 ✓ “Turnaround time shows the largest treatment–control difference (−1.54 hours) but does not survive multiple testing correction (pad j = 0.090).” |
+| E_changes_req_ws | T1 | T1 vs C2 | O_changes_req | full sample |  | pre_vs_post |  | Figure 4, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Changes Req'd, for full sample. | p. 8 ✓ “Only 18.2% of reviewers increase their rate of requesting changes, indicating that most reviewers become less strict in enforcing revisions.” |
+| E_changes_req_did | T1 | T1 vs C | O_changes_req | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Changes Req'd, for full sample. | p. 8 ✓ “Control developers exhibit the same directional patterns as treatment developers, including fewer comments, faster reviews, and higher approval rates.” |
+| E_approval_rate_ws | T1 | T1 vs C2 | O_approval_rate | full sample |  | pre_vs_post |  | Figure 4, Table 5 | In Software development and code review, Post-adoption period versus Pre-adoption period on Approval Rate, for full sample. | p. 8 ✓ “A majority of reviewers (60.2%) approve a higher proportion of PRs after adoption, reinforcing the shift toward more permissive review practices.” |
+| E_approval_rate_did | T1 | T1 vs C | O_approval_rate | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Software development and code review, Post-adoption period versus Control repositories on Approval Rate, for full sample. | p. 8 ✓ “All DiD effect sizes are negligible (\|r\| ≤ 0.039 for three metrics).” |
 
 ## b. The exhibits as printed
 
@@ -199,294 +187,228 @@ Distribution plots illustrating review behavior metrics differences before and a
 
 ## c. The estimates mapped to the estimands
 
-### est_1_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Size, for full sample
+### E_pr_size_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on PR Size, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1_1_tbl2 | main | Table 2, col T reat. ∆, row PR Size | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | +0.0 | 0.0 | other |  |  |  | 0.805 | 0.805 |  |  | p. 6 ✓ “PR Size \| +0.0 \| −10.5 \| +10.5 \| 0.053 \| −0.101 \| No” | p. 5 ✓ “PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).” |
+| est_pr_size_ws_t2 | supporting | Table 2, col T reat. ∆, row PR Size | Within-subject comparison |  |  |  |  |  |  |  | +0.0 | 0.0 | other | outcome units |  |  |  |  |  |  | p. 6 ✓ “PR Size \| +0.0” |  |
+| est_pr_size_ws_t5 | main | Table 5, col r, row PR Size | Within-subject comparison (Wilcoxon signed-rank test) |  |  |  |  |  |  |  | 0.011 | 0.011 | other | correlation |  |  | 0.805 | 0.805 |  |  | p. 10 ✓ “PR Size \| 0.805 \| 0.011” | p. 5 ✓ “PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).” |
 
-*Why est_1_1_tbl2 is the main estimate:* Within-subject baseline change, before Difference-in-Differences validation.
+*Why est_pr_size_ws_t5 is the main estimate:* The text directly quotes this table's p-value and rank-biserial correlation.
 
-### est_1_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on PR Size, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1_2_tbl2 | main | Table 2, col Ctrl. ∆, row PR Size | Within-subject difference (Control group) |  |  |  |  |  |  |  | −10.5 | -10.5 | other |  |  |  |  |  |  |  | p. 6 ✓ “PR Size \| +0.0 \| −10.5 \| +10.5 \| 0.053 \| −0.101 \| No” |  |
-
-*Why est_1_2_tbl2 is the main estimate:* Control group pre-post difference to establish baseline trends.
-
-### est_1_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on PR Size, for full sample
+### E_pr_size_did — In Software development and code review, Post-adoption period versus Control repositories on PR Size, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1_3_tbl2 | main | Table 2, col DiD, row PR Size | Difference-in-differences |  |  |  |  |  |  |  | +10.5 | 10.5 | difference_in_differences |  |  |  | 0.053 | 0.053 |  |  | p. 6 ✓ “PR Size \| +0.0 \| −10.5 \| +10.5 \| 0.053 \| −0.101 \| No” |  |
+| est_pr_size_did_main | main | Table 2, col DiD, row PR Size | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | +10.5 | 10.5 | difference_in_differences | outcome units |  |  | 0.053 | 0.053 |  |  | p. 6 ✓ “PR Size \| +0.0 \| −10.5 \| +10.5 \| 0.053” |  |
+| est_pr_size_did_r | supporting | Table 2, col r, row PR Size | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | −0.101 | -0.101 | other | correlation |  |  |  |  |  |  | p. 6 ✓ “PR Size \| +0.0 \| −10.5 \| +10.5 \| 0.053 \| −0.101” |  |
 
-*Why est_1_3_tbl2 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
+*Why est_pr_size_did_main is the main estimate:* Main DiD specification table.
 
-### est_2_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Files Changed, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2_1_tbl2 | main | Table 2, col T reat. ∆, row Files Changed | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | +0.0 | 0.0 | other |  |  |  | 0.004 | 0.004 |  |  | p. 6 ✓ “Files Changed \| +0.0 \| +0.0 \| +0.0 \| 0.877 \| 0.007 \| No” | p. 5 ✓ “Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.” |
-
-*Why est_2_1_tbl2 is the main estimate:* Within-subject baseline change, before Difference-in-Differences validation.
-
-### est_2_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Files Changed, for full sample
+### E_files_changed_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Files Changed, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2_2_tbl2 | main | Table 2, col Ctrl. ∆, row Files Changed | Within-subject difference (Control group) |  |  |  |  |  |  |  | +0.0 | 0.0 | other |  |  |  |  |  |  |  | p. 6 ✓ “Files Changed \| +0.0 \| +0.0 \| +0.0 \| 0.877 \| 0.007 \| No” |  |
+| est_files_changed_ws_t2 | supporting | Table 2, col T reat. ∆, row Files Changed | Within-subject comparison |  |  |  |  |  |  |  | +0.0 | 0.0 | other | outcome units |  |  |  |  |  |  | p. 6 ✓ “Files Changed \| +0.0” |  |
+| est_files_changed_ws_t5 | main | Table 5, col r, row Files Changed | Within-subject comparison (Wilcoxon signed-rank test) |  |  |  |  |  |  |  | 0.154 | 0.154 | other | correlation |  |  | 0.004 | 0.004 |  |  | p. 10 ✓ “Files Changed \| 0.004 \| 0.154” | p. 5 ✓ “Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.” |
 
-*Why est_2_2_tbl2 is the main estimate:* Control group pre-post difference to establish baseline trends.
+*Why est_files_changed_ws_t5 is the main estimate:* The text directly quotes this table's p-value and rank-biserial correlation.
 
-### est_2_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Files Changed, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2_3_tbl2 | main | Table 2, col DiD, row Files Changed | Difference-in-differences |  |  |  |  |  |  |  | +0.0 | 0.0 | difference_in_differences |  |  |  | 0.877 | 0.877 |  |  | p. 6 ✓ “Files Changed \| +0.0 \| +0.0 \| +0.0 \| 0.877 \| 0.007 \| No” |  |
-
-*Why est_2_3_tbl2 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
-
-### est_3_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Commits per PR, for full sample
+### E_files_changed_did — In Software development and code review, Post-adoption period versus Control repositories on Files Changed, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_1_tbl2 | main | Table 2, col T reat. ∆, row Commits/PR | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | +0.0 | 0.0 | other |  |  |  | 0.022 | 0.022 |  |  | p. 6 ✓ “Commits/PR \| +0.0 \| +0.0 \| +0.0 \| 0.836 \| −0.018 \| No” | p. 5 ✓ “Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.” |
+| est_files_changed_did_main | main | Table 2, col DiD, row Files Changed | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | +0.0 | 0.0 | difference_in_differences | outcome units |  |  | 0.877 | 0.877 |  |  | p. 6 ✓ “Files Changed \| +0.0 \| +0.0 \| +0.0 \| 0.877” |  |
 
-*Why est_3_1_tbl2 is the main estimate:* Within-subject baseline change, before Difference-in-Differences validation.
+*Why est_files_changed_did_main is the main estimate:* Main DiD specification table.
 
-### est_3_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Commits per PR, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_2_tbl2 | main | Table 2, col Ctrl. ∆, row Commits/PR | Within-subject difference (Control group) |  |  |  |  |  |  |  | +0.0 | 0.0 | other |  |  |  |  |  |  |  | p. 6 ✓ “Commits/PR \| +0.0 \| +0.0 \| +0.0 \| 0.836 \| −0.018 \| No” |  |
-
-*Why est_3_2_tbl2 is the main estimate:* Control group pre-post difference to establish baseline trends.
-
-### est_3_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Commits per PR, for full sample
+### E_commits_pr_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Commits/PR, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_3_tbl2 | main | Table 2, col DiD, row Commits/PR | Difference-in-differences |  |  |  |  |  |  |  | +0.0 | 0.0 | difference_in_differences |  |  |  | 0.836 | 0.836 |  |  | p. 6 ✓ “Commits/PR \| +0.0 \| +0.0 \| +0.0 \| 0.836 \| −0.018 \| No” |  |
+| est_commits_pr_ws_t2 | supporting | Table 2, col T reat. ∆, row Commits/PR | Within-subject comparison |  |  |  |  |  |  |  | +0.0 | 0.0 | other | outcome units |  |  |  |  |  |  | p. 6 ✓ “Commits/PR \| +0.0” |  |
+| est_commits_pr_ws_t5 | main | Table 5, col r, row Commits/PR | Within-subject comparison (Wilcoxon signed-rank test) |  |  |  |  |  |  |  | 0.121 | 0.121 | other | correlation |  |  | 0.022 | 0.022 |  |  | p. 10 ✓ “Commits/PR \| 0.022 \| 0.121” | p. 5 ✓ “Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.” |
 
-*Why est_3_3_tbl2 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
+*Why est_commits_pr_ws_t5 is the main estimate:* The text directly quotes this table's p-value and rank-biserial correlation.
 
-### est_4_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_1_tbl2 | supporting | Table 2, col T reat. ∆, row PR Description | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | +121.5 | 121.5 | other | characters |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “PR Description \| +121.5 \| +0.0 \| +121.5 \| <0.001 \| −0.323 \| Y es” | p. 5 ✓ “The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large)...” |
-| est_4_1_text1 | robustness | text | Percent change based on medians |  | 304.0 |  |  | 537.5 |  |  | +76.8% | 76.8 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 5 ✓ “The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large)...” |  |
-| est_4_1_text2 | robustness | text | Median of paired differences |  |  |  |  |  |  |  | +117 | 117 | other | characters |  |  |  |  |  |  | p. 5 ✓ “...and a median paired difference of +117 characters.” |  |
-
-### est_4_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on PR Description Length, for full sample
+### E_commits_pr_did — In Software development and code review, Post-adoption period versus Control repositories on Commits/PR, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_2_tbl2 | main | Table 2, col Ctrl. ∆, row PR Description | Within-subject difference (Control group) |  |  |  |  |  |  |  | +0.0 | 0.0 | other | characters |  |  |  |  |  |  | p. 6 ✓ “PR Description \| +121.5 \| +0.0 \| +121.5 \| <0.001 \| −0.323 \| Y es” |  |
+| est_commits_pr_did_main | main | Table 2, col DiD, row Commits/PR | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | +0.0 | 0.0 | difference_in_differences | outcome units |  |  | 0.836 | 0.836 |  |  | p. 6 ✓ “Commits/PR \| +0.0 \| +0.0 \| +0.0 \| 0.836” |  |
 
-*Why est_4_2_tbl2 is the main estimate:* Control group pre-post difference to establish baseline trends.
+*Why est_commits_pr_did_main is the main estimate:* Main DiD specification table.
 
-### est_4_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on PR Description Length, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_3_tbl2 | main | Table 2, col DiD, row PR Description | Difference-in-differences |  |  |  |  |  |  |  | +121.5 | 121.5 | difference_in_differences | characters |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “PR Description \| +121.5 \| +0.0 \| +121.5 \| <0.001 \| −0.323 \| Y es” | p. 5 ✓ “Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).” |
-
-*Why est_4_3_tbl2 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
-
-### est_4_4 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for Low-exposure
+### E_pr_desc_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_4_text | main | text | Within-subject difference (Low-exposure subgroup) |  |  |  |  |  |  |  | +67.5% | 67.5 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 6 ✓ “Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601)...” |  |
+| est_pr_desc_ws_text | main | text | Within-subject comparison (Wilcoxon signed-rank test) |  | 304.0 |  |  | 537.5 |  |  | +117 | 117.0 | other | characters |  |  |  |  |  |  | p. 5 ✓ “The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.” |  |
+| est_pr_desc_ws_text_pct | supporting | text | Within-subject comparison (Wilcoxon signed-rank test) |  | 304.0 |  |  | 537.5 |  |  | +76.8% | 76.8 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 5 ✓ “The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.” |  |
+| est_pr_desc_ws_t5 | supporting | Table 5, col r, row PR Description | Within-subject comparison (Wilcoxon signed-rank test) |  |  |  |  |  |  |  | 0.561 | 0.561 | other | correlation |  |  | 0.001 | <.001 |  |  | p. 10 ✓ “PR Description \| <.001 \| 0.561” |  |
 
-*Why est_4_4_text is the main estimate:* Dose-response subgroup analysis for low-exposure developers.
+*Why est_pr_desc_ws_text is the main estimate:* The text directly states the main difference of medians and relative increase.
 
-### est_4_5 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for High-exposure
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_5_text | main | text | Within-subject difference (High-exposure subgroup) |  |  |  |  |  |  |  | +107.4% | 107.4 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 6 ✓ “...while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545)...” |  |
-
-*Why est_4_5_text is the main estimate:* Dose-response subgroup analysis for high-exposure developers.
-
-### est_4_6 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on PR Description Length, for High-exposure vs Low-exposure
+### E_pr_desc_did — In Software development and code review, Post-adoption period versus Control repositories on PR Description, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4_6_text | main | text | Difference of percent changes (High vs Low exposure) |  |  |  |  |  |  |  | +39.8 | 39.8 | interaction | percentage points |  |  |  |  |  |  | p. 6 ✓ “...a difference of+39.8 percentage points.” |  |
+| est_pr_desc_did_main | main | Table 2, col DiD, row PR Description | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | +121.5 | 121.5 | difference_in_differences | outcome units |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “PR Description \| +121.5 \| +0.0 \| +121.5 \| <0.001” | p. 5 ✓ “Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).” |
+| est_pr_desc_did_r | supporting | Table 2, col r, row PR Description | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | −0.323 | -0.323 | other | correlation |  |  |  |  |  |  | p. 6 ✓ “PR Description \| +121.5 \| +0.0 \| +121.5 \| <0.001 \| −0.323” |  |
 
-*Why est_4_6_text is the main estimate:* Interaction test for dose-response relationship.
+*Why est_pr_desc_did_main is the main estimate:* Main DiD specification table.
 
-### est_5_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Test File Ratio, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5_1_tbl3 | main | Table 3, col T reat. ∆, row Test File Ratio | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | 0.0 | 0.0 | mean_difference |  |  |  | 0.021 | 0.021 |  |  | p. 7 ✓ “Test File Ratio \| 0.0 \| 0.0 \| 0.0 \| <0.001 \| −0.158 \| Y es” | p. 6 ✓ “Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).” |
-
-*Why est_5_1_tbl3 is the main estimate:* Within-subject baseline change, before Difference-in-Differences validation.
-
-### est_5_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Test File Ratio, for full sample
+### E_pr_desc_ws_low — In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for low exposure.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5_2_tbl3 | main | Table 3, col Ctrl. ∆, row Test File Ratio | Within-subject difference (Control group) |  |  |  |  |  |  |  | 0.0 | 0.0 | mean_difference |  |  |  |  |  |  |  | p. 7 ✓ “Test File Ratio \| 0.0 \| 0.0 \| 0.0 \| <0.001 \| −0.158 \| Y es” |  |
+| est_pr_desc_ws_low_main | main | text | Within-subject comparison for low-exposure repositories |  |  |  |  |  |  |  | +67.5% | 67.5 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 6 ✓ “Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601)” |  |
 
-*Why est_5_2_tbl3 is the main estimate:* Control group pre-post difference to establish baseline trends.
+*Why est_pr_desc_ws_low_main is the main estimate:* The only text-reported estimate for this subgroup.
 
-### est_5_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Test File Ratio, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5_3_tbl3 | main | Table 3, col DiD, row Test File Ratio | Difference-in-differences |  |  |  |  |  |  |  | 0.0 | 0.0 | difference_in_differences |  |  |  | 0.001 | <0.001 |  |  | p. 7 ✓ “Test File Ratio \| 0.0 \| 0.0 \| 0.0 \| <0.001 \| −0.158 \| Y es” |  |
-
-*Why est_5_3_tbl3 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
-
-### est_6_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Co-change Rate, for full sample
+### E_pr_desc_ws_high — In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for high exposure.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6_1_tbl3 | supporting | Table 3, col T reat. ∆, row Co-change Rate | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | 0.0 | 0.0 | mean_difference |  |  |  | 0.008 | 0.008 |  |  | p. 7 ✓ “Co-change Rate \| 0.0 \| 0.0 \| 0.0 \| <0.001 \| −0.157 \| Y es” | p. 7 ✓ “The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).” |
-| est_6_1_text | robustness | text | Percent change based on medians |  | 0.15 |  |  | 0.2 |  |  | 33.3% | 33.3 | percent_change | percent |  |  | 0.008 | 0.008 |  |  | p. 7 ✓ “The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).” |  |
+| est_pr_desc_ws_high_main | main | text | Within-subject comparison for high-exposure repositories |  |  |  |  |  |  |  | +107.4% | 107.4 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 6 ✓ “while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545)” |  |
 
-### est_6_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Co-change Rate, for full sample
+*Why est_pr_desc_ws_high_main is the main estimate:* The only text-reported estimate for this subgroup.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6_2_tbl3 | main | Table 3, col Ctrl. ∆, row Co-change Rate | Within-subject difference (Control group) |  |  |  |  |  |  |  | 0.0 | 0.0 | mean_difference |  |  |  |  |  |  |  | p. 7 ✓ “Co-change Rate \| 0.0 \| 0.0 \| 0.0 \| <0.001 \| −0.157 \| Y es” |  |
-
-*Why est_6_2_tbl3 is the main estimate:* Control group pre-post difference to establish baseline trends.
-
-### est_6_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Co-change Rate, for full sample
+### E_pr_desc_ws_int — In Software development and code review, Post-adoption period versus Pre-adoption period on PR Description, for high vs low exposure.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6_3_tbl3 | main | Table 3, col DiD, row Co-change Rate | Difference-in-differences |  |  |  |  |  |  |  | 0.0 | 0.0 | difference_in_differences |  |  |  | 0.001 | <0.001 |  |  | p. 7 ✓ “Co-change Rate \| 0.0 \| 0.0 \| 0.0 \| <0.001 \| −0.157 \| Y es” |  |
+| est_pr_desc_ws_int_main | main | text | Difference in differences (high vs low exposure within-subject change) |  |  |  |  |  |  |  | +39.8 | 39.8 | interaction | percentage points |  |  |  |  |  |  | p. 6 ✓ “a difference of+39.8 percentage points.” |  |
 
-*Why est_6_3_tbl3 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
+*Why est_pr_desc_ws_int_main is the main estimate:* The difference between subgroups is explicitly highlighted in the text.
 
-### est_7_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Production-Conditioned Co-change Rate, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7_1_tbl3 | supporting | Table 3, col T reat. ∆, row Prod. Co-change | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | 0.0 | 0.0 | mean_difference |  |  |  | 0.01 | 0.010 |  |  | p. 7 ✓ “Prod. Co-change \| 0.0 \| 0.0 \| 0.0 \| 0.006 \| −0.139 \| Y es” | p. 7 ✓ “When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).” |
-| est_7_1_text | robustness | text | Percent change based on medians |  | 0.211 |  |  | 0.231 |  |  | +9.6% | 9.6 | percent_change | percent |  |  | 0.01 | 0.010 |  |  | p. 7 ✓ “When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).” |  |
-
-### est_7_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Production-Conditioned Co-change Rate, for full sample
+### E_test_file_ratio_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Test File Ratio, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7_2_tbl3 | main | Table 3, col Ctrl. ∆, row Prod. Co-change | Within-subject difference (Control group) |  |  |  |  |  |  |  | 0.0 | 0.0 | mean_difference |  |  |  |  |  |  |  | p. 7 ✓ “Prod. Co-change \| 0.0 \| 0.0 \| 0.0 \| 0.006 \| −0.139 \| Y es” |  |
+| est_test_file_ratio_ws_t5 | main | Table 5, col r, row Test File Ratio | Within-subject comparison (Wilcoxon signed-rank test) |  |  |  |  |  |  |  | 0.203 | 0.203 | other | correlation |  |  | 0.021 | 0.021 |  |  | p. 10 ✓ “Test File Ratio \| 0.021 \| 0.203” | p. 6 ✓ “Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).” |
+| est_test_file_ratio_ws_text | supporting | text | Within-subject comparison |  | 0.0 |  |  | 0.0 |  |  |  |  | other | outcome units |  |  |  |  |  |  | p. 6 ✓ “The median test file ratio is zero in both periods” |  |
 
-*Why est_7_2_tbl3 is the main estimate:* Control group pre-post difference to establish baseline trends.
+*Why est_test_file_ratio_ws_t5 is the main estimate:* The text relies on the rank-based effect size from Table 5 to denote significance since medians are identical.
 
-### est_7_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Production-Conditioned Co-change Rate, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7_3_tbl3 | main | Table 3, col DiD, row Prod. Co-change | Difference-in-differences |  |  |  |  |  |  |  | 0.0 | 0.0 | difference_in_differences |  |  |  | 0.006 | 0.006 |  |  | p. 7 ✓ “Prod. Co-change \| 0.0 \| 0.0 \| 0.0 \| 0.006 \| −0.139 \| Y es” |  |
-
-*Why est_7_3_tbl3 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
-
-### est_8_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Inline Review Comments, for full sample
+### E_test_file_ratio_did — In Software development and code review, Post-adoption period versus Control repositories on Test File Ratio, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8_1_tbl4 | supporting | Table 4, col T reat. ∆, row Inline Comments | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | −1.00 | -1.0 | other |  |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “Inline Comments \| −1.00 \| +0.00 \| −1.00 \| 0.649 \| −0.039 \| No” | p. 8 ✓ “The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).” |
-| est_8_1_text | robustness | text | Percent change based on medians |  | 5.0 |  |  | 4.0 |  |  | −20.0% | -20.0 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).” |  |
+| est_test_file_ratio_did_main | main | Table 3, col DiD, row Test File Ratio | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | 0.0 | 0.0 | difference_in_differences | outcome units |  |  | 0.001 | <0.001 |  |  | p. 7 ✓ “Test File Ratio \| 0.0 \| 0.0 \| 0.0 \| <0.001” |  |
+| est_test_file_ratio_did_r | supporting | Table 3, col r, row Test File Ratio | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | −0.158 | -0.158 | other | correlation |  |  |  |  |  |  | p. 7 ✓ “Test File Ratio \| 0.0 \| 0.0 \| 0.0 \| <0.001 \| −0.158” |  |
 
-### est_8_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Inline Review Comments, for full sample
+*Why est_test_file_ratio_did_main is the main estimate:* Main DiD table.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8_2_tbl4 | main | Table 4, col Ctrl. ∆, row Inline Comments | Within-subject difference (Control group) |  |  |  |  |  |  |  | +0.00 | 0.0 | other |  |  |  |  |  |  |  | p. 8 ✓ “Inline Comments \| −1.00 \| +0.00 \| −1.00 \| 0.649 \| −0.039 \| No” |  |
-
-*Why est_8_2_tbl4 is the main estimate:* Control group pre-post difference to establish baseline trends.
-
-### est_8_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Inline Review Comments, for full sample
+### E_cochange_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Co-change Rate, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8_3_tbl4 | main | Table 4, col DiD, row Inline Comments | Difference-in-differences |  |  |  |  |  |  |  | −1.00 | -1.0 | difference_in_differences |  |  |  | 0.649 | 0.649 |  |  | p. 8 ✓ “Inline Comments \| −1.00 \| +0.00 \| −1.00 \| 0.649 \| −0.039 \| No” |  |
+| est_cochange_ws_text | main | text | Within-subject comparison (Wilcoxon signed-rank test) |  | 0.15 |  |  | 0.2 |  |  | 33.3% | 33.3 | percent_change | percent |  |  | 0.008 | 0.008 |  |  | p. 7 ✓ “The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).” |  |
+| est_cochange_ws_t5 | supporting | Table 5, col r, row Co-change Rate | Within-subject comparison (Wilcoxon signed-rank test) |  |  |  |  |  |  |  | 0.144 | 0.144 | other | correlation |  |  | 0.008 | 0.008 |  |  | p. 10 ✓ “Co-change Rate \| 0.008 \| 0.144” |  |
 
-*Why est_8_3_tbl4 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
+*Why est_cochange_ws_text is the main estimate:* The text directly states the relative percentage increase and prints the baseline mean.
 
-### est_9_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Review Turnaround Time, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9_1_tbl4 | supporting | Table 4, col T reat. ∆, row Turnaround (h) | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | −1.59 | -1.59 | other | hours |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “Turnaround (h) \| −1.59 \| −0.05 \| −1.54 \| 0.090 \| 0.094 \| No” | p. 8 ✓ “Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)...” |
-| est_9_1_text | robustness | text | Percent change based on medians |  | 20.43 |  |  | 16.75 |  |  | −18.0% | -18.0 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)...” |  |
-
-### est_9_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Review Turnaround Time, for full sample
+### E_cochange_did — In Software development and code review, Post-adoption period versus Control repositories on Co-change Rate, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9_2_tbl4 | main | Table 4, col Ctrl. ∆, row Turnaround (h) | Within-subject difference (Control group) |  |  |  |  |  |  |  | −0.05 | -0.05 | other | hours |  |  |  |  |  |  | p. 8 ✓ “Turnaround (h) \| −1.59 \| −0.05 \| −1.54 \| 0.090 \| 0.094 \| No” |  |
+| est_cochange_did_main | main | Table 3, col DiD, row Co-change Rate | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | 0.0 | 0.0 | difference_in_differences | outcome units |  |  | 0.001 | <0.001 |  |  | p. 7 ✓ “Co-change Rate \| 0.0 \| 0.0 \| 0.0 \| <0.001” |  |
 
-*Why est_9_2_tbl4 is the main estimate:* Control group pre-post difference to establish baseline trends.
+*Why est_cochange_did_main is the main estimate:* Main DiD table.
 
-### est_9_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Review Turnaround Time, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9_3_tbl4 | main | Table 4, col DiD, row Turnaround (h) | Difference-in-differences |  |  |  |  |  |  |  | −1.54 | -1.54 | difference_in_differences | hours |  |  | 0.09 | 0.090 |  |  | p. 8 ✓ “Turnaround (h) \| −1.59 \| −0.05 \| −1.54 \| 0.090 \| 0.094 \| No” |  |
-
-*Why est_9_3_tbl4 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
-
-### est_10_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Changes Requested, for full sample
+### E_prod_cochange_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Prod. Co-change, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10_1_tbl4 | supporting | Table 4, col T reat. ∆, row Changes Req’d | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | +0.00 | 0.0 | mean_difference |  |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “Changes Req’d \| +0.00 \| +0.00 \| +0.00 \| 0.828 \| 0.022 \| No” | p. 8 ✓ “The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).” |
-| est_10_1_text | robustness | text | Treatment-group levels |  | 3.5 |  |  | 2.6 |  |  |  |  |  |  |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).” |  |
+| est_prod_cochange_ws_text | main | text | Within-subject comparison (Wilcoxon signed-rank test) |  | 0.211 |  |  | 0.231 |  |  | +9.6% | 9.6 | percent_change | percent |  |  | 0.01 | 0.010 |  |  | p. 7 ✓ “increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).” |  |
 
-### est_10_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Changes Requested, for full sample
+*Why est_prod_cochange_ws_text is the main estimate:* The text directly states the relative percentage increase and prints the baseline mean.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10_2_tbl4 | main | Table 4, col Ctrl. ∆, row Changes Req’d | Within-subject difference (Control group) |  |  |  |  |  |  |  | +0.00 | 0.0 | mean_difference |  |  |  |  |  |  |  | p. 8 ✓ “Changes Req’d \| +0.00 \| +0.00 \| +0.00 \| 0.828 \| 0.022 \| No” |  |
-
-*Why est_10_2_tbl4 is the main estimate:* Control group pre-post difference to establish baseline trends.
-
-### est_10_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Changes Requested, for full sample
+### E_prod_cochange_did — In Software development and code review, Post-adoption period versus Control repositories on Prod. Co-change, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10_3_tbl4 | main | Table 4, col DiD, row Changes Req’d | Difference-in-differences |  |  |  |  |  |  |  | +0.00 | 0.0 | difference_in_differences |  |  |  | 0.828 | 0.828 |  |  | p. 8 ✓ “Changes Req’d \| +0.00 \| +0.00 \| +0.00 \| 0.828 \| 0.022 \| No” |  |
+| est_prod_cochange_did_main | main | Table 3, col DiD, row Prod. Co-change | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | 0.0 | 0.0 | difference_in_differences | outcome units |  |  | 0.006 | 0.006 |  |  | p. 7 ✓ “Prod. Co-change \| 0.0 \| 0.0 \| 0.0 \| 0.006” |  |
 
-*Why est_10_3_tbl4 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
+*Why est_prod_cochange_did_main is the main estimate:* Main DiD table.
 
-### est_11_1 — In Software development on GitHub, Treatment group post-adoption versus Treatment group pre-adoption on Approval Rate, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11_1_tbl4 | supporting | Table 4, col T reat. ∆, row Approval Rate | Within-subject difference (Treatment group) |  |  |  |  |  |  |  | +0.05 | 0.05 | mean_difference |  |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “Approval Rate \| +0.05 \| +0.00 \| +0.05 \| 0.877 \| −0.009 \| No” | p. 8 ✓ “The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)...” |
-| est_11_1_text | robustness | text | Percent change based on means |  | 0.333 |  |  | 0.441 |  |  | +32.2% | 32.2 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)...” |  |
-
-### est_11_2 — In Software development on GitHub, Control group post-adoption versus Control group pre-adoption on Approval Rate, for full sample
+### E_inline_comments_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Inline Comments, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11_2_tbl4 | main | Table 4, col Ctrl. ∆, row Approval Rate | Within-subject difference (Control group) |  |  |  |  |  |  |  | +0.00 | 0.0 | mean_difference |  |  |  |  |  |  |  | p. 8 ✓ “Approval Rate \| +0.05 \| +0.00 \| +0.05 \| 0.877 \| −0.009 \| No” |  |
+| est_inline_comments_ws_text | main | text | Within-subject comparison (Wilcoxon signed-rank test) |  | 5.0 |  |  | 4.0 |  |  | −20.0% | -20.0 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).” |  |
 
-*Why est_11_2_tbl4 is the main estimate:* Control group pre-post difference to establish baseline trends.
+*Why est_inline_comments_ws_text is the main estimate:* Text states the percentage decrease and baseline.
 
-### est_11_3 — In Software development on GitHub, Treatment group post-adoption versus Control group post-adoption on Approval Rate, for full sample
+### E_inline_comments_did — In Software development and code review, Post-adoption period versus Control repositories on Inline Comments, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11_3_tbl4 | main | Table 4, col DiD, row Approval Rate | Difference-in-differences |  |  |  |  |  |  |  | +0.05 | 0.05 | difference_in_differences |  |  |  | 0.877 | 0.877 |  |  | p. 8 ✓ “Approval Rate \| +0.05 \| +0.00 \| +0.05 \| 0.877 \| −0.009 \| No” |  |
+| est_inline_comments_did_main | main | Table 4, col DiD, row Inline Comments | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | −1.00 | -1.0 | difference_in_differences | outcome units |  |  | 0.649 | 0.649 |  |  | p. 8 ✓ “Inline Comments \| −1.00 \| +0.00 \| −1.00 \| 0.649” |  |
 
-*Why est_11_3_tbl4 is the main estimate:* Difference-in-differences is the primary causal design to isolate agent-related changes.
+*Why est_inline_comments_did_main is the main estimate:* Main DiD table.
+
+### E_turnaround_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Turnaround (h), for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_turnaround_ws_text | main | text | Within-subject comparison (Wilcoxon signed-rank test) |  | 20.43 |  |  | 16.75 |  |  | −18.0% | -18.0 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)” |  |
+
+*Why est_turnaround_ws_text is the main estimate:* Text states the percentage decrease and baseline.
+
+### E_turnaround_did — In Software development and code review, Post-adoption period versus Control repositories on Turnaround (h), for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_turnaround_did_main | main | Table 4, col DiD, row Turnaround (h) | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | −1.54 | -1.54 | difference_in_differences | outcome units |  |  | 0.09 | 0.090 |  |  | p. 8 ✓ “Turnaround (h) \| −1.59 \| −0.05 \| −1.54 \| 0.090” |  |
+
+*Why est_turnaround_did_main is the main estimate:* Main DiD table.
+
+### E_changes_req_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Changes Req'd, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_changes_req_ws_t5 | main | Table 5, col r, row Changes Req’d | Within-subject comparison (Wilcoxon signed-rank test) |  | 3.5 |  |  | 2.6 |  |  | 0.259 | 0.259 | other | correlation |  |  | 0.001 | <.001 |  |  | p. 10 ✓ “Changes Req’d \| <.001 \| 0.259” | p. 8 ✓ “The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).” |
+
+*Why est_changes_req_ws_t5 is the main estimate:* Table 5 prints the effect measure (correlation), while the text only gives levels for this metric without a direct effect number.
+
+### E_changes_req_did — In Software development and code review, Post-adoption period versus Control repositories on Changes Req'd, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_changes_req_did_main | main | Table 4, col DiD, row Changes Req’d | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | +0.00 | 0.0 | difference_in_differences | outcome units |  |  | 0.828 | 0.828 |  |  | p. 8 ✓ “Changes Req’d \| +0.00 \| +0.00 \| +0.00 \| 0.828” |  |
+
+*Why est_changes_req_did_main is the main estimate:* Main DiD table.
+
+### E_approval_rate_ws — In Software development and code review, Post-adoption period versus Pre-adoption period on Approval Rate, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_approval_rate_ws_text | main | text | Within-subject comparison (Wilcoxon signed-rank test) |  | 0.333 |  |  | 0.441 |  |  | +32.2% | 32.2 | percent_change | percent |  |  | 0.001 | < 0.001 |  |  | p. 8 ✓ “The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)” |  |
+
+*Why est_approval_rate_ws_text is the main estimate:* Text states the percentage increase and baseline.
+
+### E_approval_rate_did — In Software development and code review, Post-adoption period versus Control repositories on Approval Rate, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_approval_rate_did_main | main | Table 4, col DiD, row Approval Rate | Difference-in-differences (Mann-Whitney U test) |  |  |  |  |  |  |  | +0.05 | 0.05 | difference_in_differences | outcome units |  |  | 0.877 | 0.877 |  |  | p. 8 ✓ “Approval Rate \| +0.05 \| +0.00 \| +0.05 \| 0.877” |  |
+
+*Why est_approval_rate_did_main is the main estimate:* Main DiD table.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- Table 2, Column 'Ctrl. ∆': Pre-post change in control repositories
+- Table 3, Column 'Ctrl. ∆': Pre-post change in control repositories
+- Table 4, Column 'Ctrl. ∆': Pre-post change in control repositories
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 3 ✓) |
-| research_design | "observational" [proposed: quasi-experimental design] (p. 3 ✓) |
+| research_design | "observational" (p. 3 ✓) |
 | identification_strategy | "difference_in_differences" (p. 3 ✓) |
 | experimental_design | "within_person" (p. 3 ✓) |
 | unit_of_analysis | "individual" (p. 3 ✓) |
@@ -497,42 +419,67 @@ Distribution plots illustrating review behavior metrics differences before and a
 | period_end_month | null |
 | sample_size | 897 (p. 4 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" |
-| focus_topic | "other" [proposed: developer behavior] (p. 2 ✓) |
+| focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "Observational study examining developer behavior before and after the natural adoption of AI coding agents in GitHub repositories, using a difference-in-differences design." |
+| study_notes | "Observational study employing a DiD and within-subject design on GitHub pull request data." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Software development on GitHub" |
-| task_label | "programming" (p. 2 ✓) |
+| task_name | "Software development and code review" |
+| task_label | "programming" (p. 1 ✓) |
 | soc_major_group | "15" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 1 ✓) |
 | task_embodiment | "remote" (p. 1 ✓) |
-| task_notes | "Analyzes changes in pull request size, testing discipline, and code review behavior." |
+| task_notes | "Task measures coding effort, testing discipline, and review behaviors based on GitHub PR data." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Treatment group pre-adoption" |
+| arm_label | "Control repositories" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 3 ✓) |
+| sample_population | "control developers from repositories without agent activity" (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
+| countries | ["online, unspecified"] (p. 3 ✓) |
+| n_arm | 228 (p. 3 ✓) |
+| arm_description | "Repositories with no agent activity." (p. 3 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Pre-adoption period" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 3 ✓) |
 | sample_population | "developers across 103 repositories" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 1 ✓) |
+| countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
-| arm_description | "No AI coding agents (pre-adoption period)" (p. 3 ✓) |
+| arm_description | "Development before the first observable agent-authored pull request." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -541,216 +488,143 @@ Distribution plots illustrating review behavior metrics differences before and a
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment group post-adoption" |
+| arm_label | "Post-adoption period" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
 | sample_population | "developers across 103 repositories" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 1 ✓) |
+| countries | ["online, unspecified"] (p. 3 ✓) |
 | n_arm | 669 (p. 4 ✓) |
-| arm_description | "AI coding agents" (p. 3 ✓) |
+| arm_description | "Development alongside AI coding agents that act as semi-autonomous collaborators." (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "AI coding agents" (p. 1 ✓) |
-| ai_role | "other" [proposed: autonomous collaborator] (p. 1 ✓) |
+| ai_model | "GitHub Copilot, Cursor, and Claude Code" (p. 1 ✓) |
+| ai_role | "ai_as_counterpart" (p. 1 ✓) |
+| ai_use_required | "optional" (p. 3 ✓) |
 | is_agentic | true (p. 1 ✓) |
 | ai_measure | "adoption" (p. 2 ✓) |
 
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Control group pre-adoption" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 3 ✓) |
-| sample_population | "control developers from repositories without agent activity" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | 228 (p. 4 ✓) |
-| arm_description | "No AI coding agents (pre-pseudo-adoption period)" (p. 3 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "Control group post-adoption" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "control developers from repositories without agent activity" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["online, unspecified"] (p. 1 ✓) |
-| n_arm | 228 (p. 4 ✓) |
-| arm_description | "No AI coding agents (post-pseudo-adoption period)" (p. 3 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
-
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 80 result row(s) (36 reference-arm rows, 58 marked main). Quotes found: 177/177.
+1 task(s), 3 arm(s), 60 result row(s) (25 reference-arm rows, 50 marked main). Quotes found: 143/143.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col T reat. ∆, row PR Size |
-| T1 | T1 | C | PR Size | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.805 | Table 2, col T reat. ∆, row PR Size |
-| T1 | C2 |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Ctrl. ∆, row PR Size |
-| T1 | C3 | C2 | PR Size | full sample |  | main | ✓ |  |  |  | −10.5 |  |  | Table 2, col Ctrl. ∆, row PR Size |
-| T1 | C3 |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Size |
-| T1 | T1 | C3 | PR Size | full sample |  | main | ✓ |  |  |  | +10.5 |  | 0.053 | Table 2, col DiD, row PR Size |
-| T1 | C |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col T reat. ∆, row Files Changed |
-| T1 | T1 | C | Files Changed | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.004 | Table 2, col T reat. ∆, row Files Changed |
-| T1 | C2 |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Ctrl. ∆, row Files Changed |
-| T1 | C3 | C2 | Files Changed | full sample |  | main | ✓ |  |  |  | +0.0 |  |  | Table 2, col Ctrl. ∆, row Files Changed |
-| T1 | C3 |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Files Changed |
-| T1 | T1 | C3 | Files Changed | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.877 | Table 2, col DiD, row Files Changed |
-| T1 | C |  | Commits per PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col T reat. ∆, row Commits/PR |
-| T1 | T1 | C | Commits per PR | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.022 | Table 2, col T reat. ∆, row Commits/PR |
-| T1 | C2 |  | Commits per PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Ctrl. ∆, row Commits/PR |
-| T1 | C3 | C2 | Commits per PR | full sample |  | main | ✓ |  |  |  | +0.0 |  |  | Table 2, col Ctrl. ∆, row Commits/PR |
-| T1 | C3 |  | Commits per PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Commits/PR |
-| T1 | T1 | C3 | Commits per PR | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.836 | Table 2, col DiD, row Commits/PR |
-| T1 | T1 | C | PR Description Length | full sample |  | supporting |  |  |  |  | +121.5 |  | <0.001 | Table 2, col T reat. ∆, row PR Description |
-| T1 | C |  | PR Description Length | full sample |  | reference |  |  | 304.0 |  |  |  |  | text |
-| T1 | T1 | C | PR Description Length | full sample |  | robustness |  |  | 537.5 |  | +76.8% |  | < 0.001 | text |
-| T1 | T1 | C | PR Description Length | full sample |  | robustness |  |  |  |  | +117 |  |  | text |
-| T1 | C2 |  | PR Description Length | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Ctrl. ∆, row PR Description |
-| T1 | C3 | C2 | PR Description Length | full sample |  | main | ✓ |  |  |  | +0.0 |  |  | Table 2, col Ctrl. ∆, row PR Description |
-| T1 | C3 |  | PR Description Length | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Description |
-| T1 | T1 | C3 | PR Description Length | full sample |  | main | ✓ |  |  |  | +121.5 |  | <0.001 | Table 2, col DiD, row PR Description |
-| T1 | C |  | PR Description Length | Low-exposure |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | PR Description Length | Low-exposure |  | main | ✓ |  |  |  | +67.5% |  | < 0.001 | text |
-| T1 | C |  | PR Description Length | High-exposure |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | PR Description Length | High-exposure |  | main | ✓ |  |  |  | +107.4% |  | < 0.001 | text |
-| T1 | C |  | PR Description Length | High-exposure vs Low-exposure |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | PR Description Length | High-exposure vs Low-exposure |  | main | ✓ |  |  |  | +39.8 |  |  | text |
-| T1 | C |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col T reat. ∆, row Test File Ratio |
-| T1 | T1 | C | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.0 |  | 0.021 | Table 3, col T reat. ∆, row Test File Ratio |
-| T1 | C2 |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Ctrl. ∆, row Test File Ratio |
-| T1 | C3 | C2 | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.0 |  |  | Table 3, col Ctrl. ∆, row Test File Ratio |
-| T1 | C3 |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Test File Ratio |
-| T1 | T1 | C3 | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Test File Ratio |
-| T1 | T1 | C | Co-change Rate | full sample |  | supporting |  |  |  |  | 0.0 |  | 0.008 | Table 3, col T reat. ∆, row Co-change Rate |
-| T1 | C |  | Co-change Rate | full sample |  | reference |  |  | 0.15 |  |  |  |  | text |
-| T1 | T1 | C | Co-change Rate | full sample |  | robustness |  |  | 0.2 |  | 33.3% |  | 0.008 | text |
-| T1 | C2 |  | Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Ctrl. ∆, row Co-change Rate |
-| T1 | C3 | C2 | Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  |  | Table 3, col Ctrl. ∆, row Co-change Rate |
-| T1 | C3 |  | Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Co-change Rate |
-| T1 | T1 | C3 | Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Co-change Rate |
-| T1 | T1 | C | Production-Conditioned Co-change Rate | full sample |  | supporting |  |  |  |  | 0.0 |  | 0.01 | Table 3, col T reat. ∆, row Prod. Co-change |
-| T1 | C |  | Production-Conditioned Co-change Rate | full sample |  | reference |  |  | 0.211 |  |  |  |  | text |
-| T1 | T1 | C | Production-Conditioned Co-change Rate | full sample |  | robustness |  |  | 0.231 |  | +9.6% |  | 0.01 | text |
-| T1 | C2 |  | Production-Conditioned Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Ctrl. ∆, row Prod. Co-change |
-| T1 | C3 | C2 | Production-Conditioned Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  |  | Table 3, col Ctrl. ∆, row Prod. Co-change |
-| T1 | C3 |  | Production-Conditioned Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Prod. Co-change |
-| T1 | T1 | C3 | Production-Conditioned Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  | 0.006 | Table 3, col DiD, row Prod. Co-change |
-| T1 | T1 | C | Inline Review Comments | full sample |  | supporting |  |  |  |  | −1.00 |  | < 0.001 | Table 4, col T reat. ∆, row Inline Comments |
-| T1 | C |  | Inline Review Comments | full sample |  | reference |  |  | 5.0 |  |  |  |  | text |
-| T1 | T1 | C | Inline Review Comments | full sample |  | robustness |  |  | 4.0 |  | −20.0% |  | < 0.001 | text |
-| T1 | C2 |  | Inline Review Comments | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Ctrl. ∆, row Inline Comments |
-| T1 | C3 | C2 | Inline Review Comments | full sample |  | main | ✓ |  |  |  | +0.00 |  |  | Table 4, col Ctrl. ∆, row Inline Comments |
-| T1 | C3 |  | Inline Review Comments | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Inline Comments |
-| T1 | T1 | C3 | Inline Review Comments | full sample |  | main | ✓ |  |  |  | −1.00 |  | 0.649 | Table 4, col DiD, row Inline Comments |
-| T1 | T1 | C | Review Turnaround Time | full sample |  | supporting |  |  |  |  | −1.59 |  | < 0.001 | Table 4, col T reat. ∆, row Turnaround (h) |
-| T1 | C |  | Review Turnaround Time | full sample |  | reference |  |  | 20.43 |  |  |  |  | text |
-| T1 | T1 | C | Review Turnaround Time | full sample |  | robustness |  |  | 16.75 |  | −18.0% |  | < 0.001 | text |
-| T1 | C2 |  | Review Turnaround Time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Ctrl. ∆, row Turnaround (h) |
-| T1 | C3 | C2 | Review Turnaround Time | full sample |  | main | ✓ |  |  |  | −0.05 |  |  | Table 4, col Ctrl. ∆, row Turnaround (h) |
-| T1 | C3 |  | Review Turnaround Time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Turnaround (h) |
-| T1 | T1 | C3 | Review Turnaround Time | full sample |  | main | ✓ |  |  |  | −1.54 |  | 0.09 | Table 4, col DiD, row Turnaround (h) |
-| T1 | T1 | C | Changes Requested | full sample |  | supporting |  |  |  |  | +0.00 |  | < 0.001 | Table 4, col T reat. ∆, row Changes Req’d |
-| T1 | C |  | Changes Requested | full sample |  | reference |  |  | 3.5 |  |  |  |  | text |
-| T1 | T1 | C | Changes Requested | full sample |  | robustness |  |  | 2.6 |  |  |  | < 0.001 | text |
-| T1 | C2 |  | Changes Requested | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Ctrl. ∆, row Changes Req’d |
-| T1 | C3 | C2 | Changes Requested | full sample |  | main | ✓ |  |  |  | +0.00 |  |  | Table 4, col Ctrl. ∆, row Changes Req’d |
-| T1 | C3 |  | Changes Requested | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Changes Req’d |
-| T1 | T1 | C3 | Changes Requested | full sample |  | main | ✓ |  |  |  | +0.00 |  | 0.828 | Table 4, col DiD, row Changes Req’d |
-| T1 | T1 | C | Approval Rate | full sample |  | supporting |  |  |  |  | +0.05 |  | < 0.001 | Table 4, col T reat. ∆, row Approval Rate |
-| T1 | C |  | Approval Rate | full sample |  | reference |  |  | 0.333 |  |  |  |  | text |
-| T1 | T1 | C | Approval Rate | full sample |  | robustness |  |  | 0.441 |  | +32.2% |  | < 0.001 | text |
-| T1 | C2 |  | Approval Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Ctrl. ∆, row Approval Rate |
-| T1 | C3 | C2 | Approval Rate | full sample |  | main | ✓ |  |  |  | +0.00 |  |  | Table 4, col Ctrl. ∆, row Approval Rate |
-| T1 | C3 |  | Approval Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Approval Rate |
-| T1 | T1 | C3 | Approval Rate | full sample |  | main | ✓ |  |  |  | +0.05 |  | 0.877 | Table 4, col DiD, row Approval Rate |
+| T1 | T1 | C2 | PR Size | full sample |  | supporting |  |  |  |  | +0.0 |  |  | Table 2, col T reat. ∆, row PR Size |
+| T1 | C2 |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row PR Size |
+| T1 | T1 | C2 | PR Size | full sample |  | main | ✓ |  |  |  | 0.011 |  | 0.805 | Table 5, col r, row PR Size |
+| T1 | C |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Size |
+| T1 | T1 | C | PR Size | full sample |  | main | ✓ |  |  |  | +10.5 |  | 0.053 | Table 2, col DiD, row PR Size |
+| T1 | T1 | C | PR Size | full sample |  | supporting |  |  |  |  | −0.101 |  |  | Table 2, col r, row PR Size |
+| T1 | T1 | C2 | Files Changed | full sample |  | supporting |  |  |  |  | +0.0 |  |  | Table 2, col T reat. ∆, row Files Changed |
+| T1 | C2 |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row Files Changed |
+| T1 | T1 | C2 | Files Changed | full sample |  | main | ✓ |  |  |  | 0.154 |  | 0.004 | Table 5, col r, row Files Changed |
+| T1 | C |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Files Changed |
+| T1 | T1 | C | Files Changed | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.877 | Table 2, col DiD, row Files Changed |
+| T1 | T1 | C2 | Commits/PR | full sample |  | supporting |  |  |  |  | +0.0 |  |  | Table 2, col T reat. ∆, row Commits/PR |
+| T1 | C2 |  | Commits/PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row Commits/PR |
+| T1 | T1 | C2 | Commits/PR | full sample |  | main | ✓ |  |  |  | 0.121 |  | 0.022 | Table 5, col r, row Commits/PR |
+| T1 | C |  | Commits/PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Commits/PR |
+| T1 | T1 | C | Commits/PR | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.836 | Table 2, col DiD, row Commits/PR |
+| T1 | C2 |  | PR Description | full sample |  | reference | ✓ |  | 304.0 |  |  |  |  | text |
+| T1 | T1 | C2 | PR Description | full sample |  | main | ✓ |  | 537.5 |  | +117 |  |  | text |
+| T1 | T1 | C2 | PR Description | full sample |  | supporting |  |  | 537.5 |  | +76.8% |  | < 0.001 | text |
+| T1 | T1 | C2 | PR Description | full sample |  | supporting |  |  |  |  | 0.561 |  | <.001 | Table 5, col r, row PR Description |
+| T1 | C |  | PR Description | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Description |
+| T1 | T1 | C | PR Description | full sample |  | main | ✓ |  |  |  | +121.5 |  | <0.001 | Table 2, col DiD, row PR Description |
+| T1 | T1 | C | PR Description | full sample |  | supporting |  |  |  |  | −0.323 |  |  | Table 2, col r, row PR Description |
+| T1 | C2 |  | PR Description | low exposure |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | PR Description | low exposure |  | main | ✓ |  |  |  | +67.5% |  | < 0.001 | text |
+| T1 | C2 |  | PR Description | high exposure |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | PR Description | high exposure |  | main | ✓ |  |  |  | +107.4% |  | < 0.001 | text |
+| T1 | C2 |  | PR Description | high vs low exposure |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | PR Description | high vs low exposure |  | main | ✓ |  |  |  | +39.8 |  |  | text |
+| T1 | C2 |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row Test File Ratio |
+| T1 | T1 | C2 | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.203 |  | 0.021 | Table 5, col r, row Test File Ratio |
+| T1 | T1 | C2 | Test File Ratio | full sample |  | supporting |  |  | 0.0 |  |  |  |  | text |
+| T1 | C |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Test File Ratio |
+| T1 | T1 | C | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Test File Ratio |
+| T1 | T1 | C | Test File Ratio | full sample |  | supporting |  |  |  |  | −0.158 |  |  | Table 3, col r, row Test File Ratio |
+| T1 | C2 |  | Co-change Rate | full sample |  | reference | ✓ |  | 0.15 |  |  |  |  | text |
+| T1 | T1 | C2 | Co-change Rate | full sample |  | main | ✓ |  | 0.2 |  | 33.3% |  | 0.008 | text |
+| T1 | T1 | C2 | Co-change Rate | full sample |  | supporting |  |  |  |  | 0.144 |  | 0.008 | Table 5, col r, row Co-change Rate |
+| T1 | C |  | Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Co-change Rate |
+| T1 | T1 | C | Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Co-change Rate |
+| T1 | C2 |  | Prod. Co-change | full sample |  | reference | ✓ |  | 0.211 |  |  |  |  | text |
+| T1 | T1 | C2 | Prod. Co-change | full sample |  | main | ✓ |  | 0.231 |  | +9.6% |  | 0.01 | text |
+| T1 | C |  | Prod. Co-change | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Prod. Co-change |
+| T1 | T1 | C | Prod. Co-change | full sample |  | main | ✓ |  |  |  | 0.0 |  | 0.006 | Table 3, col DiD, row Prod. Co-change |
+| T1 | C2 |  | Inline Comments | full sample |  | reference | ✓ |  | 5.0 |  |  |  |  | text |
+| T1 | T1 | C2 | Inline Comments | full sample |  | main | ✓ |  | 4.0 |  | −20.0% |  | < 0.001 | text |
+| T1 | C |  | Inline Comments | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Inline Comments |
+| T1 | T1 | C | Inline Comments | full sample |  | main | ✓ |  |  |  | −1.00 |  | 0.649 | Table 4, col DiD, row Inline Comments |
+| T1 | C2 |  | Turnaround (h) | full sample |  | reference | ✓ |  | 20.43 |  |  |  |  | text |
+| T1 | T1 | C2 | Turnaround (h) | full sample |  | main | ✓ |  | 16.75 |  | −18.0% |  | < 0.001 | text |
+| T1 | C |  | Turnaround (h) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Turnaround (h) |
+| T1 | T1 | C | Turnaround (h) | full sample |  | main | ✓ |  |  |  | −1.54 |  | 0.09 | Table 4, col DiD, row Turnaround (h) |
+| T1 | C2 |  | Changes Req'd | full sample |  | reference | ✓ |  | 3.5 |  |  |  |  | Table 5, col r, row Changes Req’d |
+| T1 | T1 | C2 | Changes Req'd | full sample |  | main | ✓ |  | 2.6 |  | 0.259 |  | <.001 | Table 5, col r, row Changes Req’d |
+| T1 | C |  | Changes Req'd | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Changes Req’d |
+| T1 | T1 | C | Changes Req'd | full sample |  | main | ✓ |  |  |  | +0.00 |  | 0.828 | Table 4, col DiD, row Changes Req’d |
+| T1 | C2 |  | Approval Rate | full sample |  | reference | ✓ |  | 0.333 |  |  |  |  | text |
+| T1 | T1 | C2 | Approval Rate | full sample |  | main | ✓ |  | 0.441 |  | +32.2% |  | < 0.001 | text |
+| T1 | C |  | Approval Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Approval Rate |
+| T1 | T1 | C | Approval Rate | full sample |  | main | ✓ |  |  |  | +0.05 |  | 0.877 | Table 4, col DiD, row Approval Rate |
 
-### Checks: 1 failing, 31 warnings
+### Checks: 2 failing, 38 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 897 does not appear in its quote
-- **warn** `estimates[est_1_1_tbl2]` number_not_in_source_row: p_value = 0.805 is not in the cited row “PR Size” nor its SE row
-- **warn** `estimates[est_9_1_tbl4]` number_not_in_source_row: p_value = 0.001 is not in the cited row “Turnaround (h)” nor its SE row
+- **fail** `tasks[0].results[31].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **warn** `estimates[est_pr_size_ws_t5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'PR Size', 'page': 10}
+- **warn** `estimates[est_files_changed_ws_t5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Files Changed', 'page': 10}
+- **warn** `estimates[est_commits_pr_ws_t5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Commits/PR', 'page': 10}
+- **warn** `estimates[est_pr_desc_ws_t5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'PR Description', 'page': 10}
+- **warn** `estimates[est_test_file_ratio_ws_t5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Test File Ratio', 'page': 10}
+- **warn** `estimates[est_cochange_ws_t5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Co-change Rate', 'page': 10}
+- **warn** `estimates[est_changes_req_ws_t5]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Changes Req’d', 'page': 10}
+- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 2 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 2 is never cited although the panel is in use
-- **warn** `exhibits[Table 2].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 2 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 2 is never cited although the panel is in use
+- **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 3 is never cited although the panel is in use
-- **warn** `exhibits[Table 3].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 3 is never cited although the panel is in use
+- **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “Ctrl. ∆” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 4 is never cited although the panel is in use
-- **warn** `estimands[est_4_1]` no_main: 3 estimates, none marked main
-- **warn** `estimands[est_6_1]` no_main: 2 estimates, none marked main
-- **warn** `estimands[est_7_1]` no_main: 2 estimates, none marked main
-- **warn** `estimands[est_8_1]` no_main: 2 estimates, none marked main
-- **warn** `estimands[est_9_1]` no_main: 2 estimates, none marked main
-- **warn** `estimands[est_10_1]` no_main: 2 estimates, none marked main
-- **warn** `estimands[est_11_1]` no_main: 2 estimates, none marked main
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_2
-- **warn** `estimates[est_4_1_tbl2]` duplicate_numbers_across_estimands: the same numbers (effect_value = 121.5, p_value = 0.001) under estimands est_4_1, est_4_3: est_4_1_tbl2, est_4_3_tbl2
-- **warn** `estimates[est_5_3_tbl3]` duplicate_numbers_across_estimands: the same numbers (effect_value = 0, p_value = 0.001) under estimands est_10_1, est_5_3, est_6_3: est_5_3_tbl3, est_6_3_tbl3, est_10_1_tbl4
+- **warn** `estimates[est_test_file_ratio_did_main]` duplicate_numbers_across_estimands: the same numbers (effect_value = 0, p_value = 0.001) under estimands E_cochange_did, E_test_file_ratio_did: est_test_file_ratio_did_main, est_cochange_did_main
+- **info** `estimates[est_pr_size_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_files_changed_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_commits_pr_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_pr_desc_ws_text]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_pr_desc_ws_text_pct]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_pr_desc_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_test_file_ratio_ws_text]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_test_file_ratio_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_cochange_ws_text]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_cochange_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_prod_cochange_ws_text]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_prod_cochange_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_inline_comments_ws_text]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_inline_comments_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_turnaround_ws_text]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_turnaround_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_changes_req_ws_t5]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_changes_req_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_approval_rate_ws_text]` mean_ref_not_outcome_mean: the reference mean is a baseline mean
+- **info** `estimates[est_approval_rate_did_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 3 of 4; outcomes 11 of 11
-- estimands: 25 in both runs, 11 only here, 0 only in r2
-- estimates: 8 stable, 17 with a differing field, 19 without a counterpart in r2, 22 extra in r2 (6 matched by their cell under another estimand)
-- design cells equal: study 14/14, tasks 4/4, arms 21/24
-- design cells over 0 runs and the primary: 45 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 1 of 1 aligned (1 in r2); arms 3 of 3; outcomes 11 of 11
+- estimands: 25 in both runs, 0 only here, 0 only in r2
+- estimates: 35 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 13/14, tasks 4/4, arms 23/24
+- design cells over 0 runs and the primary: 40 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate est_1_1_tbl2: run r2 gives p_value=None, role=supporting
-- `tasks[0].results[7]`: estimate est_2_1_tbl2: run r2 gives p_value=None, role=supporting
-- `tasks[0].results[9]`: estimate est_2_2_tbl2: run r2 gives p_value=0.877
-- `tasks[0].results[13]`: estimate est_3_1_tbl2: run r2 gives p_value=None, role=supporting
-- `tasks[0].results[15]`: estimate est_3_2_tbl2: run r2 gives p_value=0.836
-- `tasks[0].results[18]`: estimate est_4_1_tbl2: run r2 gives p_value=None
-- `tasks[0].results[33]`: estimate est_5_1_tbl3: run r2 gives p_value=None, role=supporting
-- `tasks[0].results[35]`: estimate est_5_2_tbl3: run r2 gives p_value=0.001
-- `tasks[0].results[38]`: estimate est_6_1_tbl3: run r2 gives p_value=None
-- `tasks[0].results[42]`: estimate est_6_2_tbl3: run r2 gives p_value=0.001
-- `tasks[0].results[45]`: estimate est_7_1_tbl3: run r2 gives p_value=None
-- `tasks[0].results[49]`: estimate est_7_2_tbl3: run r2 gives p_value=0.006
-- `tasks[0].results[52]`: estimate est_8_1_tbl4: run r2 gives p_value=None
-- `tasks[0].results[59]`: estimate est_9_1_tbl4: run r2 gives p_value=None
-- `tasks[0].results[66]`: estimate est_10_1_tbl4: run r2 gives p_value=None
-- `tasks[0].results[70]`: estimate est_10_2_tbl4: run r2 gives p_value=0.828
-- `tasks[0].results[73]`: estimate est_11_1_tbl4: run r2 gives p_value=None
-- `study.preregistered`: 'not_stated' by 2 of 3 readings; also None (1)
-- `study.incentivized`: 'not_stated' by 2 of 3 readings; also None (1)
-- `tasks[0].arms[1].ai_role`: 'other' by 2 of 3 readings; also open_ended_assistance (1)
-- `tasks[0].arms[2].control_type`: 'no_ai_prior' by 2 of 3 readings; also no_ai_concurrent (1)
+- `study.focus_topic`: 'other' by 2 of 3 readings; also productivity (1)

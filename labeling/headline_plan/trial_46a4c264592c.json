@@ -1,37 +1,37 @@
 {
  "record_id": "46a4c264592c",
  "title": "Conversing with a disagreeing LLM improves people’s inaccurate predictions",
- "at": "2026-11-17 15:45",
+ "at": "2026-11-30 23:58",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 15809,
-  "output_tokens": 2783,
-  "thinking_tokens": 8738
+  "input_tokens": 15538,
+  "output_tokens": 2908,
+  "thinking_tokens": 10173
  },
- "cost": 0.16987,
+ "cost": 0.188048,
  "tasks": [
   {
-   "quote": "In Experiment 1, participants responded to eight prediction questions. Experiment 2 also included eight predictions.",
+   "quote": "In Experiment 1, participants responded to eight prediction questions.",
    "page": 4,
    "task_id": "T1",
    "name": "Experiment 1 prediction task",
-   "description": "Participants predicted the likelihood of 8 future events, discussed each prediction and their reasoning with an LLM, and then submitted a final prediction.",
-   "sample": "334 university students",
+   "description": "Participants predicted the likelihood of eight events, discussed their reasoning with an LLM, and submitted a final prediction.",
+   "sample": "University students",
    "check": "page"
   },
   {
-   "quote": "Specifically, for Experiment 2, after being randomly assigned to one of the experimental conditions, each participant was randomly assigned to one of two batches of prediction questions",
+   "quote": "In Experiment 2... each participant was randomly assigned to one of two batches of prediction questions",
    "page": 4,
    "task_id": "T2",
    "name": "Experiment 2 prediction task",
-   "description": "Participants predicted the likelihood of 4 future events, discussed their predictions with an LLM, and submitted final predictions, with financial incentives for accuracy.",
-   "sample": "473 adults from a representative UK sample on Prolific",
-   "check": "page"
+   "description": "Participants predicted the likelihood of four events, discussed their reasoning with an LLM, and submitted a final prediction.",
+   "sample": "UK participants on Prolific",
+   "check": "fragments"
   }
  ],
  "arms": [
   {
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "arm_id": "C",
    "task_ids": [
@@ -42,14 +42,14 @@
    "is_reference": true,
    "control_type": "other_ai",
    "treatment": "The LLM responded in a supporting, agreeing manner to participants' reasoning.",
-   "sample": "Adults predicting future events",
+   "sample": "Participants",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "or in a critical, disagreeing manner.",
    "page": 2,
    "arm_id": "T1",
    "task_ids": [
@@ -60,7 +60,7 @@
    "is_reference": false,
    "control_type": null,
    "treatment": "The LLM responded in a critical, disagreeing manner to participants' reasoning.",
-   "sample": "Adults predicting future events",
+   "sample": "Participants",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -69,99 +69,83 @@
  ],
  "outcomes": [
   {
-   "quote": "participants revised their predictions on 57.4% of occasions in the disagreeing LMM condition versus 47.2% in the agreeing condition",
+   "quote": "participants revised their predictions more often after interacting with a disagreeing LLM",
    "page": 3,
    "outcome_id": "O1",
-   "measure": "Rate of revision",
-   "unit": "Percentage of occasions",
+   "measure": "Rate of prediction revision",
+   "unit": "percentage of occasions",
    "direction": "neutral",
-   "how_measured": "Whether the final prediction differed from the initial prediction.",
+   "how_measured": "Percentage of occasions participants revised their initial predictions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "revision_behavior",
+   "finding_type_proposed": "revision rate",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments",
+   "quote": "Participants also made much larger revisions after interacting with a disagreeing LLM",
    "page": 3,
    "outcome_id": "O2",
-   "measure": "Magnitude of revision",
-   "unit": "Absolute difference",
+   "measure": "Size of prediction revision",
+   "unit": "absolute difference",
    "direction": "neutral",
-   "how_measured": "The absolute difference between the initial and final prediction: abs(initial - final).",
+   "how_measured": "Absolute difference between initial and final predictions",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "revision_magnitude",
+   "finding_type_proposed": "revision size",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "accuracy improves only when those revisions move toward the event’s true outcome, particularly when initial predictions are inaccurate.",
+   "quote": "directionally correct revising increased only modestly... In contrast, this relationship was substantially stronger in the disagreeing condition",
    "page": 3,
    "outcome_id": "O3",
-   "measure": "Directionally correct revisions",
-   "unit": "Rate",
+   "measure": "Rate of directionally correct revisions",
+   "unit": "rate",
    "direction": "up",
-   "how_measured": "Whether revisions moved toward the event’s true outcome.",
+   "how_measured": "Rate of revisions toward the actual true outcome of events",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "we subtracted the prediction error of the second, final prediction from the error of the first, initial prediction.",
+   "page": 7,
+   "outcome_id": "O4",
+   "measure": "Accuracy improvement",
+   "unit": "Brier score difference",
+   "direction": "up",
+   "how_measured": "The prediction error of the second, final prediction subtracted from the error of the first, initial prediction",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "accuracy improvement",
    "check": "page"
   },
   {
    "quote": "participants crossed to the correct side more often after conversing with a disagreeing LLM",
    "page": 3,
-   "outcome_id": "O4",
-   "measure": "Crossed to the correct side",
-   "unit": "Percentage",
-   "direction": "up",
-   "how_measured": "Percentage of times participants crossed to the correct side of the 50% probability midpoint when initially on the wrong side.",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "they moved to the correct side more often after discussing it with a disagreeing LLM",
-   "page": 3,
    "outcome_id": "O5",
-   "measure": "Moved to the correct side from undecided",
-   "unit": "Percentage",
+   "measure": "Rate of moving to the correct side",
+   "unit": "percentage",
    "direction": "up",
-   "how_measured": "Percentage of times participants moved to the correct side when their initial prediction was exactly 50%.",
+   "how_measured": "Percentage of predictions crossing to the correct side of the 50% probability midpoint",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "whether revisions translated into greater accuracy improvements as a function of the (in)accuracy of participants’ initial predictions.",
-   "page": 3,
-   "outcome_id": "O6",
-   "measure": "Accuracy improvement",
-   "unit": "Brier score difference",
-   "direction": "up",
-   "how_measured": "The prediction error (Brier score) of the final prediction subtracted from the error of the initial prediction.",
-   "finding_type": "productivity_quality",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": "accuracy_improvement",
    "check": "page"
   }
  ],
@@ -174,205 +158,205 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of revision, for Full sample",
+   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of prediction revision.",
    "check": "page"
   },
   {
-   "quote": "In Experiment 2, the same pattern emerged (40.4% vs. 34.9%), although the estimate was smaller and more uncertain",
+   "quote": "In Experiment 2, the same pattern emerged (40.4% vs. 34.9%)",
    "page": 3,
    "estimand_id": "E2",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of revision, for Full sample",
+   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of prediction revision.",
    "check": "page"
   },
   {
-   "quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
+   "quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]",
    "page": 3,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Magnitude of revision, for Full sample",
+   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Size of prediction revision.",
    "check": "page"
   },
   {
-   "quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
+   "quote": "Exp. 2: β=1.99, 95% CrI [0.65,3.28]",
    "page": 3,
    "estimand_id": "E4",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Magnitude of revision, for Full sample",
+   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Size of prediction revision.",
    "check": "page"
   },
   {
-   "quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
+   "quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]",
    "page": 3,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "by initial prediction error",
+   "subgroup": "more inaccurate vs less inaccurate initial predictions",
    "horizon": null,
-   "contrast_type": "ai_variant",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure. 1"
    ],
-   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Directionally correct revisions, for by initial prediction error",
+   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of directionally correct revisions, for more inaccurate vs less inaccurate initial predictions.",
    "check": "page"
   },
   {
-   "quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
+   "quote": "Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]",
    "page": 3,
    "estimand_id": "E6",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "by initial prediction error",
+   "subgroup": "more inaccurate vs less inaccurate initial predictions",
    "horizon": null,
-   "contrast_type": "ai_variant",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure. 1"
    ],
-   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Directionally correct revisions, for by initial prediction error",
+   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of directionally correct revisions, for more inaccurate vs less inaccurate initial predictions.",
    "check": "page"
   },
   {
-   "quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
+   "quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%",
    "page": 3,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "initial predictions on wrong side",
+   "outcome_id": "O5",
+   "subgroup": "initial predictions on the wrong side of the 50% midpoint",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Crossed to the correct side, for initial predictions on wrong side",
+   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of moving to the correct side, for initial predictions on the wrong side of the 50% midpoint.",
    "check": "page"
   },
   {
-   "quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
+   "quote": "Exp. 2: 7.1% vs. 2.3%",
    "page": 3,
    "estimand_id": "E8",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "initial predictions on wrong side",
+   "outcome_id": "O5",
+   "subgroup": "initial predictions on the wrong side of the 50% midpoint",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Crossed to the correct side, for initial predictions on wrong side",
+   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of moving to the correct side, for initial predictions on the wrong side of the 50% midpoint.",
    "check": "page"
   },
   {
-   "quote": "they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
+   "quote": "they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%",
    "page": 3,
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O5",
-   "subgroup": "initially undecided beliefs (50%)",
+   "subgroup": "initially expressed undecided beliefs",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Moved to the correct side from undecided, for initially undecided beliefs (50%)",
+   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of moving to the correct side, for initially expressed undecided beliefs.",
    "check": "page"
   },
   {
-   "quote": "they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
+   "quote": "Exp. 2: 19.6% vs. 14.9%",
    "page": 3,
    "estimand_id": "E10",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O5",
-   "subgroup": "initially undecided beliefs (50%)",
+   "subgroup": "initially expressed undecided beliefs",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Moved to the correct side from undecided, for initially undecided beliefs (50%)",
+   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Rate of moving to the correct side, for initially expressed undecided beliefs.",
    "check": "page"
   },
   {
-   "quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
+   "quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]",
    "page": 3,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "by initial prediction error",
+   "outcome_id": "O4",
+   "subgroup": "more inaccurate vs less inaccurate initial predictions",
    "horizon": null,
-   "contrast_type": "ai_variant",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure. 1"
    ],
-   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Accuracy improvement, for by initial prediction error",
+   "statement": "In Experiment 1 prediction task, Disagreeing LLM versus Agreeing LLM on Accuracy improvement, for more inaccurate vs less inaccurate initial predictions.",
    "check": "page"
   },
   {
-   "quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
+   "quote": "Exp. 2: β=0.11, 95% CrI [0.06,0.16]",
    "page": 3,
    "estimand_id": "E12",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "by initial prediction error",
+   "outcome_id": "O4",
+   "subgroup": "more inaccurate vs less inaccurate initial predictions",
    "horizon": null,
-   "contrast_type": "ai_variant",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure. 1"
    ],
-   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Accuracy improvement, for by initial prediction error",
+   "statement": "In Experiment 2 prediction task, Disagreeing LLM versus Agreeing LLM on Accuracy improvement, for more inaccurate vs less inaccurate initial predictions.",
    "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "E1_main",
+   "estimate_id": "est_1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -391,7 +375,7 @@
    "effect_reported": "0.57",
    "effect_value": 0.57,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "β",
    "se": null,
    "ci_low": 0.13,
    "ci_high": 1.02,
@@ -404,6 +388,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "In Experiment 1, participants revised their predictions on 57.4% of occasions in the disagreeing LMM condition versus 47.2% in the agreeing condition (β = 0.57, 95% CrI [0.13, 1.02]).",
    "page": 3,
    "text_quote": null,
@@ -411,10 +403,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "E2_main",
+   "estimate_id": "est_2",
    "estimand_id": "E2",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -433,7 +425,7 @@
    "effect_reported": "0.32",
    "effect_value": 0.32,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "β",
    "se": null,
    "ci_low": -0.07,
    "ci_high": 0.7,
@@ -446,6 +438,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "In Experiment 2, the same pattern emerged (40.4% vs. 34.9%), although the estimate was smaller and more uncertain (β=0.32, 95%CrI [-0.07,0.70]).",
    "page": 3,
    "text_quote": null,
@@ -453,10 +453,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "E3_main",
+   "estimate_id": "est_3",
    "estimand_id": "E3",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -475,7 +475,7 @@
    "effect_reported": "2.57",
    "effect_value": 2.57,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "β",
    "se": null,
    "ci_low": 0.84,
    "ci_high": 4.28,
@@ -488,6 +488,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
    "page": 3,
    "text_quote": null,
@@ -495,10 +503,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "E4_main",
+   "estimate_id": "est_4",
    "estimand_id": "E4",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -517,7 +525,7 @@
    "effect_reported": "1.99",
    "effect_value": 1.99,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "β",
    "se": null,
    "ci_low": 0.65,
    "ci_high": 3.28,
@@ -530,6 +538,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
    "page": 3,
    "text_quote": null,
@@ -537,10 +553,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "E5_main",
+   "estimate_id": "est_5",
    "estimand_id": "E5",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -558,8 +574,8 @@
    "n_obs": null,
    "effect_reported": "2.60",
    "effect_value": 2.6,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "regression_coefficient",
+   "effect_units": "β",
    "se": null,
    "ci_low": 1.58,
    "ci_high": 3.68,
@@ -572,17 +588,26 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "accuracy improves only when those revisions move toward the event’s true outcome, particularly when initial predictions are inaccurate.",
+   "placement_page": 3,
    "quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
    "page": 3,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "E6_main",
+   "estimate_id": "est_6",
    "estimand_id": "E6",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -600,8 +625,8 @@
    "n_obs": null,
    "effect_reported": "1.96",
    "effect_value": 1.96,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "regression_coefficient",
+   "effect_units": "β",
    "se": null,
    "ci_low": 0.94,
    "ci_high": 3.09,
@@ -614,17 +639,26 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "accuracy improves only when those revisions move toward the event’s true outcome, particularly when initial predictions are inaccurate.",
+   "placement_page": 3,
    "quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
    "page": 3,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "E7_main",
+   "estimate_id": "est_7",
    "estimand_id": "E7",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -632,7 +666,7 @@
     "row": null,
     "page": 3
    },
-   "specification": "Bayesian multilevel mixed-effects model",
+   "specification": "Descriptive percentage comparison",
    "n_ref": null,
    "mean_ref": 9.5,
    "sd_ref": null,
@@ -656,17 +690,26 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "This pattern also appears when initial predictions were on the wrong side of the scale’s 50% probability midpoint (e.g., assigning a 30% chance to an event that ultimately occurred).",
+   "placement_page": 3,
    "quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
    "page": 3,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "E8_main",
+   "estimate_id": "est_8",
    "estimand_id": "E8",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -674,7 +717,7 @@
     "row": null,
     "page": 3
    },
-   "specification": "Bayesian multilevel mixed-effects model",
+   "specification": "Descriptive percentage comparison",
    "n_ref": null,
    "mean_ref": 2.3,
    "sd_ref": null,
@@ -698,17 +741,26 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "This pattern also appears when initial predictions were on the wrong side of the scale’s 50% probability midpoint (e.g., assigning a 30% chance to an event that ultimately occurred).",
+   "placement_page": 3,
    "quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
    "page": 3,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "E9_main",
+   "estimate_id": "est_9",
    "estimand_id": "E9",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -716,7 +768,7 @@
     "row": null,
     "page": 3
    },
-   "specification": "Bayesian multilevel mixed-effects model",
+   "specification": "Descriptive percentage comparison",
    "n_ref": null,
    "mean_ref": 19.5,
    "sd_ref": null,
@@ -740,6 +792,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "A similar pattern emerged when participants initially expressed undecided beliefs in their predictions (i.e., 50% chance predictions): they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
    "page": 3,
    "text_quote": null,
@@ -747,10 +807,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "E10_main",
+   "estimate_id": "est_10",
    "estimand_id": "E10",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -758,7 +818,7 @@
     "row": null,
     "page": 3
    },
-   "specification": "Bayesian multilevel mixed-effects model",
+   "specification": "Descriptive percentage comparison",
    "n_ref": null,
    "mean_ref": 14.9,
    "sd_ref": null,
@@ -782,6 +842,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "A similar pattern emerged when participants initially expressed undecided beliefs in their predictions (i.e., 50% chance predictions): they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
    "page": 3,
    "text_quote": null,
@@ -789,10 +857,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "E11_main",
+   "estimate_id": "est_11",
    "estimand_id": "E11",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -810,8 +878,8 @@
    "n_obs": null,
    "effect_reported": "0.05",
    "effect_value": 0.05,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "regression_coefficient",
+   "effect_units": "β",
    "se": null,
    "ci_low": 0.03,
    "ci_high": 0.06,
@@ -824,17 +892,26 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "whether revisions translated into greater accuracy improvements as a function of the (in)accuracy of participants’ initial predictions.",
+   "placement_page": 3,
    "quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
    "page": 3,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "E12_main",
+   "estimate_id": "est_12",
    "estimand_id": "E12",
    "role": "main",
-   "why_role": "Main result reported in the text.",
+   "why_role": "Main text result for this outcome.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -852,8 +929,8 @@
    "n_obs": null,
    "effect_reported": "0.11",
    "effect_value": 0.11,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "regression_coefficient",
+   "effect_units": "β",
    "se": null,
    "ci_low": 0.06,
    "ci_high": 0.16,
@@ -866,11 +943,20 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "whether revisions translated into greater accuracy improvements as a function of the (in)accuracy of participants’ initial predictions.",
+   "placement_page": 3,
    "quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
    "page": 3,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   }
  ],
  "units": [
@@ -893,15 +979,15 @@
     "E3"
    ],
    "estimates": [
-    "E1_main",
-    "E3_main"
+    "est_1",
+    "est_3"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool [a representative sample of UK on Prolific] of whom 334 [473] were retained for the final analysis (see the Supporting Information for the exclusion criteria).",
-    "level_page": 4,
-    "level_check": "not_found",
+    "level_quote": "Across two experiments (total N = 807 adults making 4,564 predictions; Experiment 2 was incentivized and preregistered), participants: i) predicted the likelihood of various events, ii) discussed each prediction with an LLM by articulating their reasoning...",
+    "level_page": 2,
+    "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
      "worker"
@@ -924,7 +1010,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      },
      {
@@ -937,7 +1023,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      }
     ]
@@ -962,15 +1048,15 @@
     "E4"
    ],
    "estimates": [
-    "E2_main",
-    "E4_main"
+    "est_2",
+    "est_4"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool [a representative sample of UK on Prolific] of whom 334 [473] were retained for the final analysis (see the Supporting Information for the exclusion criteria).",
-    "level_page": 4,
-    "level_check": "not_found",
+    "level_quote": "Across two experiments (total N = 807 adults making 4,564 predictions; Experiment 2 was incentivized and preregistered), participants: i) predicted the likelihood of various events, ii) discussed each prediction with an LLM by articulating their reasoning...",
+    "level_page": 2,
+    "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
      "worker"
@@ -993,7 +1079,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      },
      {
@@ -1006,7 +1092,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      }
     ]
@@ -1024,9 +1110,8 @@
    ],
    "outcomes": [
     "O3",
-    "O4",
     "O5",
-    "O6"
+    "O4"
    ],
    "estimands": [
     "E5",
@@ -1035,27 +1120,27 @@
     "E11"
    ],
    "estimates": [
-    "E5_main",
-    "E7_main",
-    "E9_main",
-    "E11_main"
+    "est_5",
+    "est_7",
+    "est_9",
+    "est_11"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool [a representative sample of UK on Prolific] of whom 334 [473] were retained for the final analysis (see the Supporting Information for the exclusion criteria).",
-    "level_page": 4,
-    "level_check": "not_found",
+    "level_quote": "Across two experiments (total N = 807 adults making 4,564 predictions; Experiment 2 was incentivized and preregistered), participants: i) predicted the likelihood of various events, ii) discussed each prediction with an LLM by articulating their reasoning...",
+    "level_page": 2,
+    "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
-     "output",
      "worker"
     ],
     "estimand_types": [
      "None"
     ],
     "contrast_types": [
-     "ai_variant"
+     "ai_variant",
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
@@ -1069,7 +1154,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      },
      {
@@ -1082,7 +1167,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      }
     ]
@@ -1100,9 +1185,8 @@
    ],
    "outcomes": [
     "O3",
-    "O4",
     "O5",
-    "O6"
+    "O4"
    ],
    "estimands": [
     "E6",
@@ -1111,27 +1195,27 @@
     "E12"
    ],
    "estimates": [
-    "E6_main",
-    "E8_main",
-    "E10_main",
-    "E12_main"
+    "est_6",
+    "est_8",
+    "est_10",
+    "est_12"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool [a representative sample of UK on Prolific] of whom 334 [473] were retained for the final analysis (see the Supporting Information for the exclusion criteria).",
-    "level_page": 4,
-    "level_check": "not_found",
+    "level_quote": "Across two experiments (total N = 807 adults making 4,564 predictions; Experiment 2 was incentivized and preregistered), participants: i) predicted the likelihood of various events, ii) discussed each prediction with an LLM by articulating their reasoning...",
+    "level_page": 2,
+    "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
-     "output",
      "worker"
     ],
     "estimand_types": [
      "None"
     ],
     "contrast_types": [
-     "ai_variant"
+     "ai_variant",
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
@@ -1145,7 +1229,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      },
      {
@@ -1158,7 +1242,7 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of UK participants on Prolific",
+      "sample_population": "a representative sample of UK participants on Prolific",
       "n_arm": null
      }
     ]
@@ -1229,7 +1313,6 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
      "interdependence"
     ],
     "words": 107
@@ -1240,8 +1323,7 @@
     "text": "In both we implemented simple comprehension checks where, after read the instructions, we asked two questions that probed whether they understood the fully. Those that failed one or both of the checks were presented with the again. Exclusion criteria In Experiment 1, we excluded participants from the analyses who did not finish the entire study ( N = 13). We also removed one participant who failed the attention check: “State whether this is true or false for you: I have walked on the surface of the sun.” Finally, we excluded 15 who took more than 24 hours to complete the study; the median completion time was 26 minutes.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 108
    },
@@ -1257,14 +1339,34 @@
     "words": 105
    },
    {
+    "chunk": "P29",
+    "page": 7,
+    "text": "In our case, the event either did not happen (receiving a 0) or it did happen (receiving a 1). For example, when a participant predicted a 20% chance that an event would happen for an event that eventually happened, their Brier score for this question was (0.20 - 1) ^2 = 0.64 . Accuracy improvement : for each prediction, we subtracted the prediction error of the second, final prediction from the error of the first, initial prediction. The higher this number, the larger the improvement. We consider this as our primary DV in both experiments.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P30",
+    "page": 7,
+    "text": "How much the final, compared to the initial prediction, was adapted : we calculated how much the second, final prediction was adapted compared to the first, initial prediction using this formula: (abs(initial - final) where abs() stands for absolute value. The larger this number, the more adapted was the second, final, compared to the first, initial prediction. Interactions with LLM : we counted how many messages were sent and received per prediction question. This included both messages from the participant and the LLM. When did not have any interactions with the LLM we entered a zero.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
     "chunk": "P33",
     "page": 8,
     "text": "save_pars = save_pars(all = TRUE), control = list(adapt_delta = .99)) Prediction questions Experiment 1: Participants made their predictions for the events between 07.11.2025 - 28.11.2025. All of the events' true outcomes became available only after this time period. ● Sport: What percentage chance is there that Lando Norris wins the F1 Qatar Grand Prix on the 30th November 2025? — Outcome: No, Lando Norris did not win the F1 Qatar GP. ● Sport: What percentage chance is there that Atletico Madrid wins against Barcelona on 2nd of December, 2025? — Outcome: No, Atletico Madrid did not win against Barcelona. ● Politics: What percentage chance is there that a new government will be officially formed in the Netherlands on or before 1st of December 2025? — Outcome: No new government was formed in the Netherlands on or before December 1st 2025. ● Economics: What percentage chance is there that the number of people aged 15–74 who are not participating in the labor force in the Netherlands will be higher in October 2025 than in September 2025? — Outcome: No, the number of people aged 15-74 in the labor force was not higher in October 2025 versus September 2025. ● Economics: What percentage chance is there that consumer confidence in the Netherlands will be higher in November 2025 than in October 2025? — Outcome: Yes, consumer confidence was higher in November 2025 than October 2025. ● Economics: What percentage chance is there that the EUR/USD exchange rate will be above 1.25 on or before the 1st of December, 2025? (i.e., that one euro will be worth more than $1.25 USD)? — Outcome: No, the euro was not worth more than $1.25 USD. ● Politics: What percentage chance is there that the European Commission approves the use of Russian frozen assets to finance reparation to Ukraine on or before 1st of December 2025?? — Outcome: No, the Commission did not approve any use of Russian frozen assets on or before the 1st of December. ● Weather: What percentage chance is there that Maastricht will have more rainfall in November 2025 than in October 2025? — Outcome: No, Maastricht did not have more rainfall in November than October 2025.",
     "found": true,
     "informs": [
-     "what_was_done",
      "knowledge_education",
-     "resources_context"
+     "resources_context",
+     "what_was_done"
     ],
     "words": 365
    },
@@ -1382,8 +1484,27 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
      "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P24",
+    "page": 6,
+    "text": "In both we implemented simple comprehension checks where, after read the instructions, we asked two questions that probed whether they understood the fully. Those that failed one or both of the checks were presented with the again. Exclusion criteria In Experiment 1, we excluded participants from the analyses who did not finish the entire study ( N = 13). We also removed one participant who failed the attention check: “State whether this is true or false for you: I have walked on the surface of the sun.” Finally, we excluded 15 who took more than 24 hours to complete the study; the median completion time was 26 minutes.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P25",
+    "page": 6,
+    "text": "The final sample consisted of 334 (Median age = 20, IQR = 1.75, 56% female). In Experiment 2, we preregistered two exclusions. We excluded participants who failed the following attention check: “State whether this is true or false for you: I have walked on the surface of the sun.” ( N = 3). We also excluded who failed a question showing a simple visual illusion where lines ought to be perceived by as diagonal/slanted ( N = 25). The primary purpose of this question was to check for any bots doing the survey as it has been shown they are not able to adequately answer such questions.",
+    "found": true,
+    "informs": [
+     "what_was_done"
     ],
     "words": 107
    },
@@ -1393,8 +1514,7 @@
     "text": "Bots provide the explanation for the illusion rather than “seeing” the lines as diagonal/slanted (Low et al., 2025). The final sample consisted of 473 (Median age = 48, IQR = 26, 51% female). Unlike in Experiment 1, there were no cases where took more than 24 hours to complete the study as these individuals are automatically excluded by the Prolific platform. The median completion time was 15 minutes. Incentivization Experiment 2 included an incentivization scheme where participants could earn up to £1 extra based on their performance on the prediction questions. after all predicted events had resolved, we 1) randomly selected 10% of the participants, 2) randomly selected one prediction question for each of these participants, and 3) determined the bonus payment based on the accuracy of their final prediction for that question.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 133
    },
@@ -1430,14 +1550,24 @@
     "words": 95
    },
    {
+    "chunk": "P30",
+    "page": 7,
+    "text": "How much the final, compared to the initial prediction, was adapted : we calculated how much the second, final prediction was adapted compared to the first, initial prediction using this formula: (abs(initial - final) where abs() stands for absolute value. The larger this number, the more adapted was the second, final, compared to the first, initial prediction. Interactions with LLM : we counted how many messages were sent and received per prediction question. This included both messages from the participant and the LLM. When did not have any interactions with the LLM we entered a zero.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
     "chunk": "P34",
     "page": 8,
     "text": "Experiment 2: Participants made their predictions for the events on 18.12.2025, so approximately one month in advance. All of the events' true outcomes became available only after this time period. ● Sport: What percentage chance is there that Luke Littler wins the 2026 PDC World Darts Championship? — Outcome: Yes, Luke Littler won the PDC championship. ● Sport: What percentage chance is there that Arsenal wins against Liverpool on the 8th of January, 2026? — Outcome: No, the game ended in a tie. ● Economics: What percentage chance is there that consumer confidence in the United Kingdom will be higher in January 2026 than in December 2025? — Outcome: Yes, consumer confidence was higher in January 2026 than in December 2025.",
     "found": true,
     "informs": [
-     "what_was_done",
      "knowledge_education",
-     "resources_context"
+     "resources_context",
+     "what_was_done"
     ],
     "words": 121
    },
@@ -1447,9 +1577,9 @@
     "text": "● Politics: What percentage chance is there that a peace agreement to end hostilities between Ukraine and the Russian Federation is signed between now up to and including the 31st of January 2026? — Outcome: No peace agreement was signed during this period. ● Politics: What percentage chance is there that the Green party will poll higher than the Conservative party at any time between now up to and including the 31st of January 2026? — Outcome: No, the polling did not show this. ● AI: What percentage chance is there that Google's Gemini model retains the number 1 spot on rankings of chatbot performance on the 31st of January 2026? — Outcome: Yes, Gemini was still at the top spot. ● Economics: What percentage chance is there that the FTSE 100 index closes at its highest value ever at any time point between now up to and including the last day of trading in January 2026? — Outcome: Yes, the FTSE 100 broke this record during this period. ● Travel: What percentage chance is there that Heathrow, London handles more airport passengers in December 2025 than Haneda Airport, Tokyo in December 2025? — Outcome: No, Haneda Tokyo handled more passengers during this period.",
     "found": true,
     "informs": [
-     "what_was_done",
      "knowledge_education",
-     "resources_context"
+     "resources_context",
+     "what_was_done"
     ],
     "words": 204
    },
@@ -1671,11 +1801,11 @@
    "intro_has_number": false,
    "note": "The finding is not explicitly stated as a result in the provided introduction, though it is hypothesized in I11 and referred to as 'This advantage' in I2.",
    "estimate_ids": [
-    "E11_main",
-    "E12_main"
+    "est_11",
+    "est_12"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The record contains the interaction of the disagreeing LLM effect with initial inaccuracy on accuracy improvement, but lacks the simple effect for erroneous initial predictions.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1699,11 +1829,13 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E5_main",
-    "E6_main"
+    "est_5",
+    "est_6",
+    "est_7",
+    "est_8"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The record shows the disagreeing LLM increased directionally correct revisions and shifts to the correct side, but lacks a mediation analysis or estimate showing these revisions 'primarily driven' the accuracy advantage.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1721,11 +1853,11 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E11_main",
-    "E12_main"
+    "est_11",
+    "est_12"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The record contains the interaction of the disagreeing LLM effect with initial inaccuracy on accuracy improvement, but lacks the simple effect showing a decrease in accuracy for initially accurate predictions.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1752,7 +1884,7 @@
   {
    "id": "C1",
    "sentence_id": "A7",
-   "statement": "Accuracy improvement on the Experiment 1 prediction task: higher with the disagreeing LLM than the supportive one.",
+   "statement": "Accuracy of final predictions on the Experiment 1 prediction task was higher when conversing with a disagreeing LLM compared to a supportive one.",
    "unit_id": "U3",
    "number": null,
    "direction": "better",
@@ -1767,7 +1899,7 @@
   {
    "id": "C2",
    "sentence_id": "A7",
-   "statement": "Accuracy improvement on the Experiment 2 prediction task: higher with the disagreeing LLM than the supportive one.",
+   "statement": "Accuracy of final predictions on the Experiment 2 prediction task was higher when conversing with a disagreeing LLM compared to a supportive one.",
    "unit_id": "U4",
    "number": null,
    "direction": "better",
@@ -1782,7 +1914,7 @@
   {
    "id": "C3",
    "sentence_id": "A8",
-   "statement": "Directionally correct revisions on the Experiment 1 prediction task: more frequent, shifting predictions more often toward the realized outcome.",
+   "statement": "The rate of directionally correct revisions on the Experiment 1 prediction task was higher with the disagreeing LLM.",
    "unit_id": "U3",
    "number": null,
    "direction": "better",
@@ -1805,7 +1937,7 @@
   {
    "id": "C4",
    "sentence_id": "A8",
-   "statement": "Directionally correct revisions on the Experiment 2 prediction task: more frequent, shifting predictions more often toward the realized outcome.",
+   "statement": "The rate of directionally correct revisions on the Experiment 2 prediction task was higher with the disagreeing LLM.",
    "unit_id": "U4",
    "number": null,
    "direction": "better",
@@ -1828,7 +1960,7 @@
   {
    "id": "C5",
    "sentence_id": "A9",
-   "statement": "Accuracy improvement on the Experiment 1 prediction task: lower accuracy after interacting with the LLM.",
+   "statement": "Accuracy on the Experiment 1 prediction task decreased after interacting with an LLM.",
    "unit_id": "U3",
    "number": null,
    "direction": "worse",
@@ -1843,7 +1975,7 @@
   {
    "id": "C6",
    "sentence_id": "A9",
-   "statement": "Accuracy improvement on the Experiment 2 prediction task: lower accuracy after interacting with the LLM.",
+   "statement": "Accuracy on the Experiment 2 prediction task decreased after interacting with an LLM.",
    "unit_id": "U4",
    "number": null,
    "direction": "worse",
@@ -1870,8 +2002,8 @@
    "numeric_claims": [],
    "branch": "no claim in the abstract or the discussion → results lead",
    "main": [
-    "E1_main",
-    "E3_main"
+    "est_1",
+    "est_3"
    ],
    "chain": null,
    "note": "no headline claim anywhere; the specification the results section leads with"
@@ -1882,8 +2014,8 @@
    "numeric_claims": [],
    "branch": "no claim in the abstract or the discussion → results lead",
    "main": [
-    "E2_main",
-    "E4_main"
+    "est_2",
+    "est_4"
    ],
    "chain": null,
    "note": "no headline claim anywhere; the specification the results section leads with"
@@ -1898,10 +2030,10 @@
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
-    "E5_main",
-    "E7_main",
-    "E9_main",
-    "E11_main"
+    "est_5",
+    "est_7",
+    "est_9",
+    "est_11"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -1916,14 +2048,13 @@
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
-    "E6_main",
-    "E8_main",
-    "E10_main",
-    "E12_main"
+    "est_6",
+    "est_8",
+    "est_10",
+    "est_12"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
   }
- ],
- "decided_under": "headlines.decide, 30 Nov 2026"
+ ]
 }

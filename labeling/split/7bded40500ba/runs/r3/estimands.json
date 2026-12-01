@@ -1,50 +1,50 @@
 {
  "tasks": [
   {
-   "quote": "A longitudinal quasi-experimental study was carried out across outpatient clinics at a large midwestern healthcare system.",
+   "quote": "Primary care provider (PCP) encounters of clinicians provisioned AI scribe access, occurring between January 5, 2024, and October 31, 2025, were included.",
    "page": 4,
    "task_id": "T1",
-   "name": "Primary care patient encounters documentation",
-   "description": "Primary care clinicians documenting patient encounters using an electronic health record (EHR), before and after the introduction of an ambient AI scribe.",
-   "sample": "220 primary care clinicians (attending physicians and advanced practice providers) in 36 outpatient clinics.",
+   "name": "Primary care encounters",
+   "description": "Primary care clinicians conducted outpatient encounters, documented clinical notes in the electronic health record, and generated billing wRVUs over a 48-week period.",
+   "sample": "Primary care attending physicians and advanced practice providers (APPs) at a midwestern healthcare system.",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "We used an interrupted time series design to investigate the causal effect of AI scribe tool introduction on provider-patient encounter level outcomes over a 48-week period (24 weeks pre-implementation, 24 weeks post-implementation)",
+   "quote": "24 weeks pre-implementation... centered on first date of a clinician’s AI scribe access.",
    "page": 4,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Pre-implementation",
+   "label": "Pre-period",
    "is_reference": true,
    "control_type": "no_ai_prior",
-   "treatment": "Usual electronic health record (EHR) documentation without the AI scribe.",
-   "sample": "Primary care provider encounters before AI scribe access.",
+   "treatment": "Standard clinical documentation in the electronic health record without the ambient AI scribe.",
+   "sample": "Primary care clinicians during the 24 weeks prior to receiving AI scribe access.",
    "n": 138252,
    "n_quote": "Pre (N=138252)",
    "n_page": 12,
-   "check": "page",
+   "check": "fragments",
    "n_check": "table_cells"
   },
   {
-   "quote": "Primary care provider (PCP) encounters of clinicians provisioned AI scribe access, occurring between January 5, 2024, and October 31, 2025, were included.",
+   "quote": "Primary care clinicians... were provisioned access to an ambient AI scribe (Abridge Inc, New York) integrated within the Epic EHR",
    "page": 4,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Post-implementation",
+   "label": "Post-period",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Provisioned access to an ambient AI scribe (Abridge) integrated within the Epic EHR.",
-   "sample": "Primary care provider encounters after AI scribe access.",
+   "treatment": "Access to an ambient AI scribe integrated within the Epic EHR, which generates a draft clinical note from the patient-clinician conversation.",
+   "sample": "Primary care clinicians during the 24 weeks after their first date of AI scribe access.",
    "n": 176593,
    "n_quote": "Post (N=176593)",
    "n_page": 12,
-   "check": "page",
+   "check": "fragments",
    "n_check": "table_cells"
   }
  ],
@@ -56,7 +56,7 @@
    "measure": "Note writing time",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "Estimated from active actions (keystrokes, mouse clicks/movements) recorded in the Epic EHR's User Action Log Lite tables.",
+   "how_measured": "Active actions on the note (keystrokes, mouse clicks, scrolling) with pre-determined timeouts.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -72,7 +72,7 @@
    "measure": "Pajama time",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "Time spent on note writing from 5:30 PM to 7:00 AM, logged in the EHR.",
+   "how_measured": "Time spent on note writing between 5:30 PM and 7:00 AM.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -88,7 +88,7 @@
    "measure": "Time Outside of Scheduled Hours",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "Note writing time outside of scheduled clinic hours but during the normal workday, logged in the EHR.",
+   "how_measured": "Time spent note writing outside scheduled clinic hours but during a normal workday (7:30 AM to 5:00 PM).",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -109,8 +109,8 @@
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "text length",
-   "measure_kind_proposed": "character count",
+   "finding_type_proposed": "document_length",
+   "measure_kind_proposed": "character_count",
    "check": "page"
   },
   {
@@ -120,7 +120,7 @@
    "measure": "Note closed <24h",
    "unit": "share",
    "direction": "up",
-   "how_measured": "Indicator of whether the clinical note was signed within 24 hours of the scheduled encounter.",
+   "how_measured": "Indicator of whether the clinical note was signed within the first 24 hours after the encounter.",
    "finding_type": "productivity_time",
    "measure_kind": "completion_share",
    "outcome_class": "performance",
@@ -133,42 +133,24 @@
    "quote": "total work RVUs associated with an encounter as reported in the final billing data.",
    "page": 4,
    "outcome_id": "O6",
-   "measure": "Total work Relative Value Units (wRVU)",
+   "measure": "Total work Relative Value Units",
    "unit": "wRVU",
    "direction": "up",
-   "how_measured": "Total work Relative Value Units retrieved from final billing data.",
+   "how_measured": "Work RVUs associated with the encounter from final billing data.",
    "finding_type": "productivity_time",
-   "measure_kind": "output_count",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
+   "measure_kind_proposed": "relative_value_units",
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
-   "page": 5,
-   "estimand_id": "E1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note writing time, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time",
    "page": 6,
-   "estimand_id": "E2",
+   "estimand_id": "E_O1_Day_0",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -181,13 +163,13 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note writing time, for full sample, at Day 0.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note writing time, for full sample, at Day 0",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E3",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O1_Day_30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -199,13 +181,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note writing time, for full sample, at Day 30.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note writing time, for full sample, at Day 30",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E4",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O1_Day_60",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -217,13 +199,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note writing time, for full sample, at Day 60.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note writing time, for full sample, at Day 60",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E5",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O1_Day_90",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -235,13 +217,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note writing time, for full sample, at Day 90.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note writing time, for full sample, at Day 90",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E6",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O1_Day_120",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -253,13 +235,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note writing time, for full sample, at Day 120.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note writing time, for full sample, at Day 120",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "continued decrease to 15% below expected time varying trends prior to the AI scribe introduction (IRR 0.85, 95%CI [0.83, 0.87]) by day 150.",
    "page": 6,
-   "estimand_id": "E7",
+   "estimand_id": "E_O1_Day_150",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -272,31 +254,31 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note writing time, for full sample, at Day 150.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note writing time, for full sample, at Day 150",
    "check": "page"
   },
   {
-   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "quote": "average note writing time [4.39 mins (SD=3.78) vs. 3.83 mins (SD=3.45)]",
    "page": 5,
-   "estimand_id": "E8",
+   "estimand_id": "E_O1_overall",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "O1",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "overall post-period",
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Pajama time, for full sample.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note writing time, for full sample, at overall post-period",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "Compared to the pre-period, there was no evidence of a change in pajama time at day zero",
    "page": 6,
-   "estimand_id": "E9",
+   "estimand_id": "E_O2_Day_0",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -309,13 +291,13 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Pajama time, for full sample, at Day 0.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Pajama time, for full sample, at Day 0",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E10",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O2_Day_30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -327,13 +309,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Pajama time, for full sample, at Day 30.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Pajama time, for full sample, at Day 30",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E11",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O2_Day_60",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -345,13 +327,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Pajama time, for full sample, at Day 60.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Pajama time, for full sample, at Day 60",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E12",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O2_Day_90",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -363,13 +345,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Pajama time, for full sample, at Day 90.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Pajama time, for full sample, at Day 90",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E13",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O2_Day_120",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -381,13 +363,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Pajama time, for full sample, at Day 120.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Pajama time, for full sample, at Day 120",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "at day 150 we found evidence of a 18% decrease in pajama time",
    "page": 6,
-   "estimand_id": "E14",
+   "estimand_id": "E_O2_Day_150",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -400,31 +382,31 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Pajama time, for full sample, at Day 150.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Pajama time, for full sample, at Day 150",
    "check": "page"
   },
   {
-   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "quote": "and pajama time [1.71 mins (SD=6.31) vs. 1.62 mins (SD=6.23)] were marginally lower, compared to the pre-period.",
    "page": 5,
-   "estimand_id": "E15",
+   "estimand_id": "E_O2_overall",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "outcome_id": "O2",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "overall post-period",
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Time Outside of Scheduled Hours, for full sample.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Pajama time, for full sample, at overall post-period",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "There was no evidence of a change in TOSH at day zero",
    "page": 6,
-   "estimand_id": "E16",
+   "estimand_id": "E_O3_Day_0",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -437,13 +419,13 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Time Outside of Scheduled Hours, for full sample, at Day 0.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Time Outside of Scheduled Hours, for full sample, at Day 0",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E17",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O3_Day_30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -455,13 +437,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Time Outside of Scheduled Hours, for full sample, at Day 30.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Time Outside of Scheduled Hours, for full sample, at Day 30",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E18",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O3_Day_60",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -473,13 +455,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Time Outside of Scheduled Hours, for full sample, at Day 60.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Time Outside of Scheduled Hours, for full sample, at Day 60",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E19",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O3_Day_90",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -491,13 +473,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Time Outside of Scheduled Hours, for full sample, at Day 90.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Time Outside of Scheduled Hours, for full sample, at Day 90",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E20",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O3_Day_120",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -509,13 +491,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Time Outside of Scheduled Hours, for full sample, at Day 120.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Time Outside of Scheduled Hours, for full sample, at Day 120",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "at day 150 we found evidence of a 13% decrease in TOSH",
    "page": 6,
-   "estimand_id": "E21",
+   "estimand_id": "E_O3_Day_150",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -528,31 +510,31 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Time Outside of Scheduled Hours, for full sample, at Day 150.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Time Outside of Scheduled Hours, for full sample, at Day 150",
    "check": "page"
   },
   {
-   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
+   "quote": "average TOSH [1.23 mins (SD=5.54) vs. 1.19 mins (SD=5.79)]",
    "page": 5,
-   "estimand_id": "E22",
+   "estimand_id": "E_O3_overall",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "outcome_id": "O3",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "overall post-period",
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note length, for full sample.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Time Outside of Scheduled Hours, for full sample, at overall post-period",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "There was evidence of increase in note length by 5% (1.05, 95%CI [1.00, 1.10]) at day zero;",
    "page": 6,
-   "estimand_id": "E23",
+   "estimand_id": "E_O4_Day_0",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -565,13 +547,13 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note length, for full sample, at Day 0.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note length, for full sample, at Day 0",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E24",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O4_Day_30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -583,13 +565,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note length, for full sample, at Day 30.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note length, for full sample, at Day 30",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E25",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O4_Day_60",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -601,13 +583,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note length, for full sample, at Day 60.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note length, for full sample, at Day 60",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E26",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O4_Day_90",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -619,13 +601,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note length, for full sample, at Day 90.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note length, for full sample, at Day 90",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E27",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O4_Day_120",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -637,13 +619,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note length, for full sample, at Day 120.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note length, for full sample, at Day 120",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "no evidence of note length differences compared to the pre-period by day 150",
    "page": 6,
-   "estimand_id": "E28",
+   "estimand_id": "E_O4_Day_150",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -656,31 +638,31 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note length, for full sample, at Day 150.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note length, for full sample, at Day 150",
    "check": "page"
   },
   {
-   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
-   "page": 5,
-   "estimand_id": "E29",
+   "quote": "average note length [8900 characters (SD=8050) vs. 9140 characters (SD=7480)]",
+   "page": 6,
+   "estimand_id": "E_O4_overall",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "O4",
    "subgroup": "full sample",
-   "horizon": null,
+   "horizon": "overall post-period",
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note closed <24h, for full sample.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note length, for full sample, at overall post-period",
    "check": "page"
   },
   {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "quote": "Similarly, at day zero, note closures within 24h were 31% higher",
    "page": 6,
-   "estimand_id": "E30",
+   "estimand_id": "E_O5_Day_0",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -693,13 +675,13 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note closed <24h, for full sample, at Day 0.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note closed <24h, for full sample, at Day 0",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E31",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O5_Day_30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -711,13 +693,13 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note closed <24h, for full sample, at Day 30.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note closed <24h, for full sample, at Day 30",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E32",
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O5_Day_60",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -729,212 +711,214 @@
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note closed <24h, for full sample, at Day 60.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note closed <24h, for full sample, at Day 60",
    "check": "page"
   },
   {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E33",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Day 90",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note closed <24h, for full sample, at Day 90.",
-   "check": "page"
-  },
-  {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E34",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Day 120",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note closed <24h, for full sample, at Day 120.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
-   "page": 6,
-   "estimand_id": "E35",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Day 150",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Note closed <24h, for full sample, at Day 150.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 1 provides encounter-level pre- and post-AI scribe period summary statistics.",
-   "page": 5,
-   "estimand_id": "E36",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
-   "page": 6,
-   "estimand_id": "E37",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": "Day 0",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for full sample, at Day 0.",
-   "check": "page"
-  },
-  {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E38",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": "Day 30",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for full sample, at Day 30.",
-   "check": "page"
-  },
-  {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E39",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": "Day 60",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for full sample, at Day 60.",
-   "check": "page"
-  },
-  {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E40",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": "Day 90",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for full sample, at Day 90.",
-   "check": "page"
-  },
-  {
-   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
-   "page": 15,
-   "estimand_id": "E41",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": "Day 120",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for full sample, at Day 120.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
-   "page": 6,
-   "estimand_id": "E42",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": "Day 150",
-   "contrast_type": "pre_vs_post",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Figure 2"
-   ],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for full sample, at Day 150.",
-   "check": "page"
-  },
-  {
-   "quote": "For example, there were no gains in wRVUs for APPs across the post-period.",
+   "quote": "After day 90, there was no evidence for note closure within 24h compared to the pre-period",
    "page": 7,
-   "estimand_id": "E43",
+   "estimand_id": "E_O5_Day_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 90",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note closed <24h, for full sample, at Day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O5_Day_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 120",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note closed <24h, for full sample, at Day 120",
+   "check": "page"
+  },
+  {
+   "quote": "By day 150, there was no evidence of differences in note closures within 24h compared to the pre-period",
+   "page": 6,
+   "estimand_id": "E_O5_Day_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 150",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note closed <24h, for full sample, at Day 150",
+   "check": "page"
+  },
+  {
+   "quote": "percentage of notes closed within the first 24 hours [84.2% vs. 84.3%]",
+   "page": 6,
+   "estimand_id": "E_O5_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "overall post-period",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Note closed <24h, for full sample, at overall post-period",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 provides a summary of the IRR and predicted changes in outcomes in the clinician week starting at day 0 and day 150",
+   "page": 6,
+   "estimand_id": "E_O6_Day_0",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O6",
-   "subgroup": "APPs",
-   "horizon": null,
+   "subgroup": "full sample",
+   "horizon": "Day 0",
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for APPs.",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for full sample, at Day 0",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O6_Day_30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 30",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for full sample, at Day 30",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O6_Day_60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 60",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for full sample, at Day 60",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O6_Day_90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 90",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for full sample, at Day 90",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 illustrates the post-AI scribe initiation IRRs for each outcome over time with 95% CIs;",
+   "page": 6,
+   "estimand_id": "E_O6_Day_120",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 120",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for full sample, at Day 120",
+   "check": "page"
+  },
+  {
+   "quote": "Finally, there was evidence of a 2% increase total wRVU at day 150",
+   "page": 6,
+   "estimand_id": "E_O6_Day_150",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 150",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for full sample, at Day 150",
+   "check": "page"
+  },
+  {
+   "quote": "and wRVU [2.12 (SD=0.88) vs. 2.16 (SD=0.85)] were higher.",
+   "page": 6,
+   "estimand_id": "E_O6_overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "overall post-period",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for full sample, at overall post-period",
    "check": "page"
   },
   {
    "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
    "page": 7,
-   "estimand_id": "E44",
+   "estimand_id": "E_O6_physicians",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -944,7 +928,149 @@
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Primary care patient encounters documentation, T1 versus C on Total work Relative Value Units (wRVU), for physicians, at Day 150.",
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for physicians, at Day 150",
+   "check": "page"
+  },
+  {
+   "quote": "For example, there were no gains in wRVUs for APPs across the post-period.",
+   "page": 7,
+   "estimand_id": "E_O6_APPs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "APPs",
+   "horizon": "overall post-period",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for APPs, at overall post-period",
+   "check": "page"
+  },
+  {
+   "quote": "there were considerable differences between physicians and APPs",
+   "page": 7,
+   "estimand_id": "E_O6_interaction",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "physicians vs APPs",
+   "horizon": "overall post-period",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Primary care encounters, Post-period versus Pre-period on Total work Relative Value Units, for physicians vs APPs, at overall post-period",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "However, there was a marginal increase in RVUs over the post-period for physicians, with a 3% increase by day 150.",
+   "page": 7,
+   "label": "physicians",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Clinicians who are attending physicians (MD or DO).",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "For example, there were no gains in wRVUs for APPs across the post-period.",
+   "page": 7,
+   "label": "APPs",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Clinicians who are advanced practice providers (NPs or PAs).",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "there were considerable differences between physicians and APPs",
+   "page": 7,
+   "label": "physicians vs APPs",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in the effect of AI scribe introduction between attending physicians and APPs.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "At day zero, compared to the pre-period, there was evidence of an immediate 7% decrease on average in note writing time",
+   "page": 6,
+   "label": "Day 0",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Day 0 in the post-period, representing the immediate effect of AI scribe introduction.",
+   "check": "page"
+  },
+  {
+   "quote": "Note: in the manuscript we report IRRs at specific time intervals of 0, 30, 60, 90, 120 and 150 days corresponding to approximately monthly intervals",
+   "page": 15,
+   "label": "Day 30",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "30 days after the initial access to the AI scribe.",
+   "check": "page"
+  },
+  {
+   "quote": "Additional IRRs and predicted changes at day 30, 60, 90, and 120 are provided in Supplementary material (Section D).",
+   "page": 6,
+   "label": "Day 60",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "60 days after the initial access to the AI scribe.",
+   "check": "page"
+  },
+  {
+   "quote": "After day 90, there was no evidence for note closure within 24h compared to the pre-period",
+   "page": 7,
+   "label": "Day 90",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "90 days after the initial access to the AI scribe.",
+   "check": "page"
+  },
+  {
+   "quote": "at approximately monthly time points over a 24-week period (e.g., 0-, 30-, 120- and 150-days).",
+   "page": 3,
+   "label": "Day 120",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "120 days after the initial access to the AI scribe.",
+   "check": "page"
+  },
+  {
+   "quote": "by day 150. This translated to approximately 34.5 minutes of note writing time savings per week",
+   "page": 6,
+   "label": "Day 150",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "150 days after the initial access to the AI scribe.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on unadjusted analysis, in the post AI scribe period (66.7% of total encounters) the average note writing time",
+   "page": 5,
+   "label": "overall post-period",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The entire 24-week period after AI scribe access, aggregated.",
    "check": "page"
   }
  ]

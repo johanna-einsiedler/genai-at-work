@@ -1,12 +1,12 @@
 {
  "tasks": [
   {
-   "quote": "We simulate an abstract editing and reviewing process mimicking the process of scientific publication in a laboratory setting using the methodology of incentivized behavioral experiments",
+   "quote": "Authors edit the abstracts, and we quantify author reliance based on the extent of their modifications to make them submission-ready for a hypothetical conference publication.",
    "page": 2,
    "task_id": "T1",
    "name": "Editing scientific abstracts",
-   "description": "Authors read research excerpts and edit a provided abstract (either human-written or AI-generated, with or without source disclosure) to make it submission-ready. Reviewers subsequently Accept or Reject the edited abstracts.",
-   "sample": "297 authors from Prolific with computer science backgrounds",
+   "description": "Authors are provided with research excerpts and a draft abstract (either human-written or AI-generated), and edit the abstract within a custom interface to make it submission-ready for a hypothetical conference publication.",
+   "sample": "Authors (domain experts in computer science)",
    "check": "page"
   }
  ],
@@ -18,34 +18,17 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Human-noInfo",
+   "label": "Human-written, No Info",
    "is_reference": true,
-   "control_type": "placebo_tool",
-   "treatment": "Provided with a human-written abstract to edit, without disclosure of its source.",
-   "sample": "Authors in the Human-noInfo condition",
+   "control_type": "no_ai_concurrent",
+   "treatment": "Authors are provided with human-written original abstracts from selected published research papers and are not informed of the source.",
+   "sample": "Authors in the Human-noInfo treatment",
    "n": 225,
-   "n_quote": "when they were not told that the abstract was human-written (M = 309.98, SD = 353.40, N = 225).",
+   "n_quote": "human-written (𝑀= 309.98, 𝑆𝐷= 353.40, 𝑁= 225",
    "n_page": 10,
    "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
-   "page": 10,
-   "arm_id": "C2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Human-withInfo",
-   "is_reference": true,
-   "control_type": "placebo_tool",
-   "treatment": "Provided with a human-written abstract to edit, with disclosure that it is human-written.",
-   "sample": "Authors in the Human-withInfo condition",
-   "n": 219,
-   "n_quote": "than when source information is disclosed (M = 247.87, SD = 294.86, N = 219)",
-   "n_page": 10,
-   "check": "page",
-   "n_check": "page"
+   "model_n_quote": "Human-noInfo (M = 309.98, SD = 353.40, N = 225)",
+   "n_check": "snapped"
   },
   {
    "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
@@ -54,66 +37,100 @@
    "task_ids": [
     "T1"
    ],
-   "label": "AI-noInfo",
+   "label": "AI-generated, No Info",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Provided with an AI-generated abstract to edit, without disclosure of its source.",
-   "sample": "Authors in the AI-noInfo condition",
+   "treatment": "Authors are provided with AI-generated abstracts of the selected published research paper and are not informed of the source.",
+   "sample": "Authors in the AI-noInfo treatment",
    "n": 225,
-   "n_quote": "in the no-information condition (M = 245.09, SD = 306.50, N = 225)",
+   "n_quote": "condition (𝑀= 245.09, 𝑆𝐷= 306.50, 𝑁= 225",
+   "n_page": 10,
+   "check": "page",
+   "model_n_quote": "AI-noInfo (M = 245.09, SD = 306.50, N = 225)",
+   "n_check": "snapped"
+  },
+  {
+   "quote": "we also provide the authors with human-written abstracts under the same source information conditions.",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-written, With Info",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Authors are provided with human-written abstracts and are informed that the abstract was written by a human expert.",
+   "sample": "Authors in the Human-withInfo treatment",
+   "n": 219,
+   "n_quote": "than when source information is disclosed (M = 247.87, SD = 294.86, N = 219)",
    "n_page": 10,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
-   "page": 10,
+   "quote": "authors are informed that the original abstract provided to them was AI-generated",
+   "page": 2,
    "arm_id": "T2",
    "task_ids": [
     "T1"
    ],
-   "label": "AI-withInfo",
+   "label": "AI-generated, With Info",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Provided with an AI-generated abstract to edit, with disclosure that it is AI-generated.",
-   "sample": "Authors in the AI-withInfo condition",
+   "treatment": "Authors are provided with AI-generated abstracts and are informed of the source.",
+   "sample": "Authors in the AI-withInfo treatment",
    "n": 222,
-   "n_quote": "when AI origin was disclosed (M = 210.50, SD = 228.27, N = 222)",
+   "n_quote": "AI-withInfo (M = 210.50, SD = 228.27, N = 222)",
    "n_page": 10,
    "check": "page",
-   "n_check": "page"
+   "n_check": "table_cells"
   }
  ],
  "outcomes": [
   {
-   "quote": "we compileedit distance scoremeasures the character-level Levenshtein distance16 between the original and edited abstract",
+   "quote": "edit distance score measures the character-level Levenshtein distance between the original and edited abstract.",
    "page": 9,
    "outcome_id": "O1",
-   "measure": "Edit distance",
+   "measure": "Character-level edit distance",
    "unit": "characters",
    "direction": "neutral",
-   "how_measured": "Computed character-level Levenshtein distance between original and edited texts",
+   "how_measured": "edit distance score measures the character-level Levenshtein distance between the original and edited abstract.",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "editing effort",
+   "measured_on": "output",
+   "finding_type_proposed": "editing_effort",
    "measure_kind_proposed": null,
-   "model_quote": "we compile edit distance score measures the character-level Levenshtein distance between the original and edited abstract.",
-   "check": "snapped"
+   "check": "near_page"
   },
   {
    "quote": "rate the readability of the provided abstracts, using a slider scale where 0 indicates no readability and 100 indicates complete readability.",
    "page": 6,
    "outcome_id": "O2",
    "measure": "Perceived readability",
-   "unit": "0-100 scale",
+   "unit": "score (0-100)",
    "direction": "up",
-   "how_measured": "Self-reported on a slider scale",
+   "how_measured": "rate the readability of the provided abstracts, using a slider scale where 0 indicates no readability and 100 indicates complete readability.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
-   "measured_on": "output",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "evaluate the edited abstract, which now includes their own revisions, and indicate how likely they believe it is to receive at least two Accept decisions from reviewers.",
+   "page": 6,
+   "outcome_id": "O3",
+   "measure": "Confidence in edits (post-edit)",
+   "unit": "score (0-50)",
+   "direction": "up",
+   "how_measured": "evaluate the edited abstract, which now includes their own revisions, and indicate how likely they believe it is to receive at least two Accept decisions from reviewers.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
@@ -121,11 +138,11 @@
   {
    "quote": "evaluate the provided abstract and indicate how likely they believe it is to receive at least two Accept decisions by the reviewers.",
    "page": 6,
-   "outcome_id": "O3",
-   "measure": "Original confidence",
-   "unit": "0-50 scale",
+   "outcome_id": "O14",
+   "measure": "Original confidence (pre-edit)",
+   "unit": "score (0-50)",
    "direction": "up",
-   "how_measured": "Self-reported expected acceptance of the unedited abstract",
+   "how_measured": "evaluate the provided abstract and indicate how likely they believe it is to receive at least two Accept decisions by the reviewers.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -135,13 +152,13 @@
    "check": "page"
   },
   {
-   "quote": "evaluate the edited abstract, which now includes their own revisions, and indicate how likely they believe it is to receive at least two Accept decisions",
-   "page": 6,
+   "quote": "confidence change—the difference between confidence in the edited and original abstract.",
+   "page": 11,
    "outcome_id": "O4",
    "measure": "Confidence change",
-   "unit": "0-50 scale",
+   "unit": "points",
    "direction": "up",
-   "how_measured": "Self-reported expected acceptance of the edited abstract",
+   "how_measured": "confidence change—the difference between confidence in the edited and original abstract.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -151,13 +168,13 @@
    "check": "page"
   },
   {
-   "quote": "we compute a final decision (\"Accept\"/\"Reject\") using the majority voting rule.",
+   "quote": "three independent \"Accept\"/\"Reject\" decisions are collected, and we compute a final decision (\"Accept\"/\"Reject\") using the majority voting rule.",
    "page": 9,
    "outcome_id": "O5",
    "measure": "Acceptance rate",
-   "unit": "probability",
+   "unit": "proportion",
    "direction": "up",
-   "how_measured": "Majority vote by three independent reviewers",
+   "how_measured": "final decision (\"Accept\"/\"Reject\") using the majority voting rule.",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -167,140 +184,137 @@
    "check": "page"
   },
   {
-   "quote": "Topic-Continuity Index represents cohesion & coherence by tracking whether successive sentences maintains the same topic",
+   "quote": "Nominalization Density detects when actions are hidden in nouns;",
    "page": 12,
    "outcome_id": "O6",
-   "measure": "Topic-Continuity Index",
-   "unit": "index",
-   "direction": "up",
-   "how_measured": "Extracted linguistic feature using Spacy",
+   "measure": "Nominalization Density change",
+   "unit": "difference in index",
+   "direction": "neutral",
+   "how_measured": "Nominalization Density detects when actions are hidden in nouns;",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "style metric",
+   "measure_kind_proposed": "stylistic_metric",
    "check": "page"
   },
   {
-   "quote": "Nominalization Density detects when actions are hidden in nouns",
+   "quote": "Topic-Continuity Index represents cohesion & coherence by tracking whether successive sentences maintains the same topic;",
    "page": 12,
    "outcome_id": "O7",
-   "measure": "Nominalization Density",
-   "unit": "density",
-   "direction": "down",
-   "how_measured": "Extracted linguistic feature using Spacy",
+   "measure": "Topic-Continuity Index change",
+   "unit": "difference in index",
+   "direction": "neutral",
+   "how_measured": "Topic-Continuity Index represents cohesion & coherence by tracking whether successive sentences maintains the same topic;",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "style metric",
+   "measure_kind_proposed": "stylistic_metric",
    "check": "page"
   },
   {
-   "quote": "New-at-End Score tests whether novel information is delivered in the stress position",
+   "quote": "New-at-End Score tests whether novel information is delivered in the stress position;",
    "page": 12,
    "outcome_id": "O8",
-   "measure": "New-at-End Score",
-   "unit": "score",
-   "direction": "up",
-   "how_measured": "Extracted linguistic feature using Spacy",
+   "measure": "New-at-End Score change",
+   "unit": "difference in index",
+   "direction": "neutral",
+   "how_measured": "New-at-End Score tests whether novel information is delivered in the stress position;",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "style metric",
+   "measure_kind_proposed": "stylistic_metric",
    "check": "page"
   },
   {
-   "quote": "Passive-Voice Share reveals disguised agency of the main sentence character",
+   "quote": "Passive-Voice Share reveals disguised agency of the main sentence character;",
    "page": 12,
    "outcome_id": "O9",
-   "measure": "Passive-Voice Share",
-   "unit": "share",
-   "direction": "down",
-   "how_measured": "Extracted linguistic feature using Spacy",
+   "measure": "Passive-Voice Share change",
+   "unit": "difference in proportion",
+   "direction": "neutral",
+   "how_measured": "Passive-Voice Share reveals disguised agency of the main sentence character;",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "style metric",
+   "measure_kind_proposed": "stylistic_metric",
    "check": "page"
   },
   {
-   "quote": "Subject-Onset Distance, 6)Initial-Momentum, and 7)Pre-Main-Clause Lengthjointly estimates the sentence shape objective of reaching the subject and verb quickly",
+   "quote": "Subject-Onset Distance, 6) Initial-Momentum, and 7) Pre-Main-Clause Length jointly estimates the sentence shape objective of reaching the subject and verb quickly.",
    "page": 12,
    "outcome_id": "O10",
-   "measure": "Initial-Momentum",
-   "unit": "score",
-   "direction": "down",
-   "how_measured": "Extracted linguistic feature using Spacy",
+   "measure": "Initial-Momentum change",
+   "unit": "difference in index",
+   "direction": "neutral",
+   "how_measured": "Initial-Momentum, and 7) Pre-Main-Clause Length jointly estimates the sentence shape objective of reaching the subject and verb quickly.",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "style metric",
-   "model_quote": "Subject-Onset Distance, Initial-Momentum, and Pre-Main-Clause Length jointly estimates the sentence shape objective of reaching the subject and verb quickly.",
-   "check": "snapped"
+   "measure_kind_proposed": "stylistic_metric",
+   "check": "page"
   },
   {
-   "quote": "Subject-Onset Distance, 6)Initial-Momentum, and 7)Pre-Main-Clause Lengthjointly estimates the sentence shape objective of reaching the subject and verb quickly",
+   "quote": "For each of 36 stylistic metrics, we computed the change from the original to the edited version",
    "page": 12,
    "outcome_id": "O11",
-   "measure": "Subject-Onset Distance",
-   "unit": "distance",
-   "direction": "down",
-   "how_measured": "Extracted linguistic feature using Spacy",
+   "measure": "Subject-Onset Distance change",
+   "unit": "difference in index",
+   "direction": "neutral",
+   "how_measured": "Each metric can be computed with a part-of-speech tagger and first-order dependency labels",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "style metric",
-   "model_quote": "Subject-Onset Distance, Initial-Momentum, and Pre-Main-Clause Length jointly estimates the sentence shape objective of reaching the subject and verb quickly.",
-   "check": "snapped"
+   "measure_kind_proposed": "stylistic_metric",
+   "check": "page"
   },
   {
-   "quote": "Subject-Onset Distance, 6)Initial-Momentum, and 7)Pre-Main-Clause Lengthjointly estimates the sentence shape objective of reaching the subject and verb quickly",
+   "quote": "jointly estimates the sentence shape objective of reaching the subject and verb quickly.",
    "page": 12,
    "outcome_id": "O12",
-   "measure": "Pre-Main-Clause Length",
-   "unit": "length",
-   "direction": "down",
-   "how_measured": "Extracted linguistic feature using Spacy",
+   "measure": "Pre-Main-Clause Length change",
+   "unit": "difference in index",
+   "direction": "neutral",
+   "how_measured": "jointly estimates the sentence shape objective of reaching the subject and verb quickly.",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "style metric",
-   "model_quote": "Subject-Onset Distance, Initial-Momentum, and Pre-Main-Clause Length jointly estimates the sentence shape objective of reaching the subject and verb quickly.",
-   "check": "snapped"
+   "measure_kind_proposed": "stylistic_metric",
+   "check": "page"
   },
   {
-   "quote": "probability that an edited abstract is no longer classified as AI",
+   "quote": "use Pangram, an automated AI detection tool, to find cases where author’s edit made the edited abstract more human-written.",
    "page": 13,
    "outcome_id": "O13",
-   "measure": "Human-like classification rate",
-   "unit": "probability",
-   "direction": "up",
-   "how_measured": "Automated classification using Pangram AI detection tool",
+   "measure": "Probability that edited abstract is no longer classified as AI",
+   "unit": "proportion",
+   "direction": "neutral",
+   "how_measured": "use Pangram, an automated AI detection tool, to find cases where author’s edit made the edited abstract more human-written.",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "near_page"
   }
  ],
  "estimands": [
   {
-   "quote": "authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer",
+   "quote": "the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer",
    "page": 9,
    "estimand_id": "E1",
    "task_id": "T1",
@@ -314,7 +328,7 @@
    "exhibits": [
     "Figure 5"
    ],
-   "statement": "In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Edit distance, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for full sample.",
    "check": "page"
   },
   {
@@ -325,36 +339,38 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "doctorate vs undergrad/masters",
+   "subgroup": "doctorate-level",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 5"
    ],
-   "statement": "In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Edit distance, for doctorate vs undergrad/masters.",
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for doctorate-level.",
    "check": "page"
   },
   {
-   "quote": "Authors express consistently higher confidence in their edits on AI-generated abstracts (β = 2.34, p = 0.011 from an OLS) compared to human-generated ones",
-   "page": 10,
-   "estimand_id": "E4",
+   "quote": "On the contrary, those with undergraduate or master’s degrees made smaller changes (see Figure 5, Middle).",
+   "page": 9,
+   "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
+   "outcome_id": "O1",
+   "subgroup": "undergraduate or master's",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Confidence change, for full sample.",
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for undergraduate or master's.",
    "check": "page"
   },
   {
    "quote": "Authors rate AI-generated abstracts as more readable on average (M = 73.01, SD = 19.91) than those written by humans",
    "page": 10,
-   "estimand_id": "E5",
+   "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -366,7 +382,25 @@
    "exhibits": [
     "Figure 5"
    ],
-   "statement": "In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Perceived readability, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Perceived readability, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Authors express consistently higher confidence in their edits on AI-generated abstracts (β = 2.34, p = 0.011 from an OLS) compared to human-generated ones",
+   "page": 10,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Confidence in edits (post-edit), for full sample.",
    "check": "page"
   },
   {
@@ -382,31 +416,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Acceptance rate, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Acceptance rate, for full sample.",
    "check": "page"
   },
   {
    "quote": "When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower Topic-Continuity Index",
    "page": 12,
    "estimand_id": "E7",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8"
-   ],
-   "statement": "In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Topic-Continuity Index, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007",
-   "page": 13,
-   "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -418,145 +434,107 @@
    "exhibits": [
     "Figure 8"
    ],
-   "statement": "In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Nominalization Density, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Topic-Continuity Index change, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Nominalization Density change, for full sample.",
    "model_quote": "and higher Nominalization Density (ΔAI − ΔHuman = −0.0036; p = 0.0007).",
    "check": "snapped"
   },
   {
-   "quote": "Authors make substantially larger edits when they were not told that the abstract was human-written... than when source information is disclosed",
+   "quote": "Edits were moderately higher (p = .176) in the no-information condition (M = 245.09, SD = 306.50, N = 225) than when AI origin was disclosed",
    "page": 10,
    "estimand_id": "E9",
    "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
    "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "disclosure_effect_on_human_text",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure 6"
    ],
-   "statement": "In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Edit distance, for full sample.",
-   "check": "fragments",
-   "contrast_type_model": "other"
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for full sample.",
+   "check": "page"
   },
   {
-   "quote": "Authors’ confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions.",
+   "quote": "Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (p = 0.030) compared when authors who would not",
    "page": 11,
    "estimand_id": "E10",
    "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "willing to use AI",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "disclosure_effect_on_human_text",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure 6"
    ],
-   "statement": "In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Original confidence, for full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for willing to use AI.",
+   "check": "page"
   },
   {
-   "quote": "Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10), suggesting that disclosing human authorship does not influence",
+   "quote": "among those not willing to use AI, disclosure had little impact;",
    "page": 11,
    "estimand_id": "E11",
    "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "not willing to use AI",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "disclosure_effect_on_human_text",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure 6"
    ],
-   "statement": "In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Confidence change, for full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for not willing to use AI.",
+   "check": "page"
   },
   {
-   "quote": "The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo",
-   "page": 12,
+   "quote": "Authors show slightly higher original confidence when AI authorship remains undisclosed (β ≈ −0.15, p = .08)",
+   "page": 11,
    "estimand_id": "E12",
    "task_id": "T1",
-   "arm_id": "C2",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O14",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "disclosure_effect_on_human_text",
-   "exhibits": [],
-   "statement": "In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Acceptance rate, for full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Original confidence (pre-edit), for full sample.",
+   "check": "page"
   },
   {
-   "quote": "Edits were moderately higher (p = .176) in the no-information condition (M = 245.09, SD = 306.50, N = 225) than when AI origin was disclosed",
-   "page": 10,
+   "quote": "as well as confidence change did not differ significantly.",
+   "page": 11,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "T1",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Edit distance, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "For AI-noInfo vs. AI-withInfo (N=447), we observe a significant moderation by author’s willingness to use AI.",
-   "page": 11,
-   "estimand_id": "E14",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T1",
-   "outcome_id": "O1",
-   "subgroup": "willingness to use AI",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Edit distance, for willingness to use AI.",
-   "check": "page"
-  },
-  {
-   "quote": "Authors show slightly higher original confidence when AI authorship remains undisclosed... slightly lowers self-reported pre-edit confidence",
-   "page": 11,
-   "estimand_id": "E15",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T1",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Original confidence, for full sample.",
-   "check": "fragments"
-  },
-  {
-   "quote": "as well as confidence change did not differ significantly. Thus, disclosure of AI authorship marginally lowers authors’ original confidence",
-   "page": 11,
-   "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T1",
    "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": null,
@@ -565,13 +543,13 @@
    "exhibits": [
     "Figure 6"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Confidence change, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Confidence change, for full sample.",
    "check": "page"
   },
   {
-   "quote": "We find disclosure of AI authorship slightly reduces perceived readability (p = .06), and readability positively predicts original confidence",
+   "quote": "We find disclosure of AI authorship slightly reduces perceived readability (p = .06)",
    "page": 11,
-   "estimand_id": "E17",
+   "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "T1",
@@ -580,14 +558,16 @@
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Perceived readability, for full sample.",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Perceived readability, for full sample.",
    "check": "page"
   },
   {
    "quote": "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure",
-   "page": 12,
-   "estimand_id": "E18",
+   "page": 11,
+   "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "T1",
@@ -599,13 +579,13 @@
    "exhibits": [
     "Figure 7"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Acceptance rate, for full sample.",
-   "check": "page"
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Acceptance rate, for full sample.",
+   "check": "other_page"
   },
   {
-   "quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, N = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition",
+   "quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, N = 225)",
    "page": 13,
-   "estimand_id": "E19",
+   "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "T1",
@@ -615,13 +595,13 @@
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Human-like classification rate, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Probability that edited abstract is no longer classified as AI, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts",
+   "quote": "authors tend to make larger edits to human-authored original abstracts (M = 247.87, SD = 294.86) than to AI-authored ones",
    "page": 11,
-   "estimand_id": "E20",
+   "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -630,62 +610,66 @@
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for full sample.",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for full sample.",
    "check": "page"
   },
   {
    "quote": "First, authors who believe others would use GPT show a larger human-versus-AI difference β = +193.86, p = 0.005.",
    "page": 11,
-   "estimand_id": "E21",
+   "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "believe others use GPT",
+   "subgroup": "believe others would use GPT",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for believe others use GPT.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for believe others would use GPT.",
    "check": "page"
   },
   {
    "quote": "Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference β = −189.80, p = 0.028.",
    "page": 11,
-   "estimand_id": "E22",
+   "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "would not use GPT",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for would not use GPT.",
-   "check": "page"
-  },
-  {
-   "quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
-   "page": 11,
-   "estimand_id": "E23",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
+   "subgroup": "believe others would not use GPT",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Original confidence, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for believe others would not use GPT.",
    "check": "page"
   },
   {
-   "quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+   "quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly",
    "page": 11,
-   "estimand_id": "E24",
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Original confidence (pre-edit), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "neither original confidence nor confidence change differed significantly (p > .10), indicating that once source information is provided",
+   "page": 11,
+   "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -694,14 +678,16 @@
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Confidence change, for full sample.",
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Confidence change, for full sample.",
    "check": "page"
   },
   {
    "quote": "Comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
    "page": 12,
-   "estimand_id": "E25",
+   "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -710,18 +696,20 @@
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Acceptance rate, for full sample.",
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Acceptance rate, for full sample.",
    "check": "page"
   },
   {
    "quote": "All six metrics show significant changes: Topic-Continuity Index (p = 0.0032), New-at-End-Score (p = 0.0032), Passive-Voice Share",
    "page": 13,
-   "estimand_id": "E26",
+   "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
-   "outcome_id": "O6",
+   "outcome_id": "O7",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -729,13 +717,13 @@
    "exhibits": [
     "Figure 8"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Topic-Continuity Index, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Topic-Continuity Index change, for full sample.",
    "check": "page"
   },
   {
-   "quote": "New-at-End-Score (p = 0.0032), Passive-Voice Share (p = 0.021), Initial-Momentum (p = 0.024)",
+   "quote": "New-at-End-Score (p = 0.0032), Passive-Voice Share (p = 0.021), Initial-Momentum (p = 0.024),",
    "page": 13,
-   "estimand_id": "E27",
+   "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -747,13 +735,13 @@
    "exhibits": [
     "Figure 8"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on New-at-End Score, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on New-at-End Score change, for full sample.",
    "check": "page"
   },
   {
    "quote": "Passive-Voice Share (p = 0.021), Initial-Momentum (p = 0.024), Subject-Onset Distance (p = 0.036)",
    "page": 13,
-   "estimand_id": "E28",
+   "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -765,13 +753,13 @@
    "exhibits": [
     "Figure 8"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Passive-Voice Share, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Passive-Voice Share change, for full sample.",
    "check": "page"
   },
   {
    "quote": "Initial-Momentum (p = 0.024), Subject-Onset Distance (p = 0.036), and Pre-Main-Clause Length (p = 0.044).",
    "page": 13,
-   "estimand_id": "E29",
+   "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -783,13 +771,13 @@
    "exhibits": [
     "Figure 8"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Initial-Momentum, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Initial-Momentum change, for full sample.",
    "check": "page"
   },
   {
    "quote": "Subject-Onset Distance (p = 0.036), and Pre-Main-Clause Length (p = 0.044).",
    "page": 13,
-   "estimand_id": "E30",
+   "estimand_id": "E27",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -801,13 +789,13 @@
    "exhibits": [
     "Figure 8"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Subject-Onset Distance, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Subject-Onset Distance change, for full sample.",
    "check": "page"
   },
   {
-   "quote": "and Pre-Main-Clause Length (p = 0.044). Across all six, edits to AI-generated abstracts were to make them structurally shorter",
+   "quote": "and Pre-Main-Clause Length (p = 0.044).",
    "page": 13,
-   "estimand_id": "E31",
+   "estimand_id": "E28",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -819,8 +807,83 @@
    "exhibits": [
     "Figure 8"
    ],
-   "statement": "In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Pre-Main-Clause Length, for full sample.",
+   "statement": "In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Pre-Main-Clause Length change, for full sample.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "Authors with doctoral degrees made substantially more edits to AI-generated abstracts",
+   "page": 9,
+   "label": "doctorate-level",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Authors with doctoral degrees",
+   "ordered_by": "education",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, those with undergraduate or master’s degrees made smaller changes (see Figure 5, Middle).",
+   "page": 9,
+   "label": "undergraduate or master's",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "those with undergraduate or master's degrees",
+   "ordered_by": "education",
+   "position": "low",
+   "check": "near_page"
+  },
+  {
+   "quote": "among those willing to use AI, edit intensity fell markedly in the AI-withInfo condition",
+   "page": 11,
+   "label": "willing to use AI",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "participants who reported they would use AI to edit/generate",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "among those not willing to use AI, disclosure had little impact; among those willing to use AI, edit intensity fell markedly",
+   "page": 11,
+   "label": "not willing to use AI",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "authors who would not",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "First, authors who believe others would use GPT show a larger human-versus-AI difference",
+   "page": 11,
+   "label": "believe others would use GPT",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "authors who believe others would use GPT",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference",
+   "page": 11,
+   "label": "believe others would not use GPT",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "authors who reported they would not use GPT",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

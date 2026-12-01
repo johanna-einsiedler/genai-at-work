@@ -1,6 +1,6 @@
 # Split extraction, a trial — How and for whom using generative AI affects creativity: A field experiment. (6df65e1380c5)
 
-Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 119,837 input and 64,360 output tokens, about $1.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 102,872 input and 54,237 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,37 +8,49 @@ Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | General work and creative problem solving task | Employees continued their regular work over a one-week period while their general creativity was rated by supervisors, and at the end of the week they completed a survey question proposing solutions for employee privacy protection, which was evaluated by external raters. | Nonmanagerial employees at a technology consulting firm in China | p. 4 ✓ “All nonmanagerial employees, except those experimenting with ChatGPT API service, were invited to participate, yielding a pool of 286 eligible employees across three departments” |
+| T1 | Regular consulting work | Employees performed their regular consulting tasks over a week. Outcomes include supervisor ratings of creativity, self-reported cognitive job resources, and ChatGPT usage. | Nonmanagerial employees at a technology consulting firm in China. | p. 4 ✓ “Creativity is highly valued in consulting wherein employees need to generate original ideas and develop customized solutions for diverse clients” |
+| T2 | Privacy protection suggestions | Employees provided detailed written responses of at least 70 Chinese characters with suggestions on how to protect employee privacy in the digital workplace, which were externally rated for novelty and usefulness. | Nonmanagerial employees at a technology consulting firm in China. | p. 5 ✓ “employees were asked to respond to the following: "In today’s era of widespread digitalization, companies use numerous digital devices.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control condition | No LLM assistance | Employees assigned to the control group |  |  | p. 4 ✓ “participants were randomly assigned to either the treatment or control group using a random number This document” |
-| T1 | T1 |  |  | LLM assistance condition | ChatGPT accounts with usage examples | Employees assigned to the experimental group |  |  | p. 5 ✓ “Employees in the treatment group received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only” |
+| C | T1, T2 | yes | no_ai_concurrent | Control condition | No LLM assistance. | Nonmanagerial employees at a technology consulting firm. |  |  | p. 5 ✓ “while none in the control group reported any usage” |
+| T1 | T1, T2 |  |  | LLM assistance condition | Received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only. | Nonmanagerial employees at a technology consulting firm. |  |  | p. 5 ✓ “Employees in the treatment group received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only and not to be shared or discussed with others.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Cognitive job resources | 1-5 scale | up | subjective |  | secondary_outcome | worker | Self-report survey scale | p. 5 ✓ “We measured cognitive job resources using the scale from de Jonge et al. (2012).” |
-| O2 | Creativity (supervisor rating) | 1-5 scale | up | performance | rating | productivity_quality | worker | Supervisor ratings using a survey scale | p. 5 ✓ “employees’ direct supervisors rated their general creative performance over the week using Zhou and George’s (2001) creativity scale.” |
-| O3 | Novelty (external raters' rating) | 1-5 scale | up | performance | rating | productivity_quality | output | Evaluation by independent external raters | p. 5 ✓ “the raters independently evaluated the novelty and usefulness of each response” |
-| O4 | Usefulness (external raters' rating) | 1-5 scale | up | performance | rating | productivity_quality | output | Evaluation by independent external raters | p. 5 ✓ “the raters independently evaluated the novelty and usefulness of each response” |
-| O5 | ChatGPT usage frequency | 1-5 scale | neutral | behaviour |  | adoption_usage | worker | Self-report survey scale | p. 5 ✓ “we collected self-reported data on ChatGPT usage (0 = no, 1 = yes) and usage frequency (1 = never, 5 = very often).” |
+| O_CJR | Cognitive job resources | 5-point scale | up | subjective |  | secondary_outcome | worker | Self-reported using a multi-item scale. | p. 5 ✓ “We measured cognitive job resources using the scale from de Jonge et al. (2012).” |
+| O_CREAT | Creativity | 5-point scale | up | performance | rating | productivity_quality | worker | Rated by employees' direct supervisors using a creativity scale. | p. 5 ✓ “employees’ direct supervisors rated their general creative performance over the week using Zhou and George’s (2001) creativity scale.” |
+| O_NOV | Novelty | 5-point scale | up | performance | rating | productivity_quality | output | Independently evaluated by two external raters. | p. 5 ✓ “two external raters independently evaluated employees’ responses to a question on privacy protection in the digital workplace.” |
+| O_USE | Usefulness | 5-point scale | up | performance | rating | productivity_quality | output | Independently evaluated by two external raters. | p. 5 ✓ “Following the consensual assessment technique (Amabile, 1982), the raters independently evaluated the novelty and usefulness of each response (1 = least, 5 = most; Lu et al., 2017).” |
+| O_USE_BIN | ChatGPT usage | indicator | neutral | behaviour |  | adoption_usage | worker | Self-reported binary indicator. | p. 5 ✓ “we collected self-reported data on ChatGPT usage (0 = no, 1 = yes) and usage frequency” |
+| O_USE_FREQ | ChatGPT usage frequency | 5-point scale | neutral | behaviour |  | adoption_usage | worker | Self-reported frequency score. | p. 5 ✓ “usage frequency (1 = never, 5 = very often).” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In T1, T1 versus C on Cognitive job resources, for the full sample. | p. 5 ✓ “In support of H1, LLM assistance increased cognitive job resources (Table 3 Model 1: γ = 0.66, SE = 0.10, p < .001).” |
-| E2 | T1 | T1 vs C | O1 | Interaction: High vs Low metacognitive strategies |  | interaction |  | Table 3 | In T1, T1 versus C on Cognitive job resources, for the interaction between high and low metacognitive strategies. | p. 6 ✓ “Supporting this, we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources (Table 3 Model 8: γ = 0.62, SE = 0.16, p < .001).” |
-| E3 | T1 | T1 vs C | O1 | High metacognitive strategies |  | ai_vs_no_ai |  | Figure 3, Figure 4 | In T1, T1 versus C on Cognitive job resources, for employees with high metacognitive strategies. | p. 6 ✓ “however, when metacognitive strategies were high, this relationship became significant (γ = 1.01, SE = 0.14, p < .001).” |
-| E4 | T1 | T1 vs C | O1 | Low metacognitive strategies |  | ai_vs_no_ai |  | Figure 3, Figure 4 | In T1, T1 versus C on Cognitive job resources, for employees with low metacognitive strategies. | p. 6 ✓ “As shown in Figure 3, when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources ( γ = 0.26, SE = 0.14, p = .067)” |
-| E5 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In T1, T1 versus C on Creativity (supervisor rating), for the full sample. | p. 5 ✓ “In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001)” |
-| E6 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In T1, T1 versus C on Novelty (external raters' rating), for the full sample. | p. 5 ✓ “In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001) and novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).” |
-| E7 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In T1, T1 versus C on Usefulness (external raters' rating), for the full sample. | p. 5 ✓ “Although the effect on usefulness was not significant with controls ( Table 3 Model 4: γ = 0.17, SE = 0.11, p = .136), it was significant without controls” |
-| E8 | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on ChatGPT usage frequency, for the full sample. | p. 5 ✓ “All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).” |
+| E_CJR_FULL | T1 | T1 vs C | O_CJR | full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources. | p. 5 ✓ “In support of H1, LLM assistance increased cognitive job resources” |
+| E_CREAT_FULL | T1 | T1 vs C | O_CREAT | full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In Regular consulting work, LLM assistance condition versus Control condition on Creativity. | p. 5 ✓ “In support of H2, LLM assistance increased creativity” |
+| E_NOV_FULL | T2 | T1 vs C | O_NOV | full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty. | p. 5 ✓ “and novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).” |
+| E_USE_FULL | T2 | T1 vs C | O_USE | full sample |  | ai_vs_no_ai |  | Table 1, Table 2, Table 3, Figure 2 | In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness. | p. 5 ✓ “Although the effect on usefulness was not significant with controls” |
+| E_CJR_LOW | T1 | T1 vs C | O_CJR | low metacognitive strategies |  | ai_vs_no_ai |  | Figure 3 | In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for low metacognitive strategies. | p. 6 ✓ “when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources” |
+| E_CJR_HIGH | T1 | T1 vs C | O_CJR | high metacognitive strategies |  | ai_vs_no_ai |  | Figure 3 | In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for high metacognitive strategies. | p. 6 ✓ “however, when metacognitive strategies were high, this relationship became significant” |
+| E_CJR_INT | T1 | T1 vs C | O_CJR | high vs low metacognitive strategies |  | interaction |  | Table 3, Figure 4 | In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for high vs low metacognitive strategies. | p. 6 ✓ “we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources” |
+| E_CREAT_LOW | T1 | T1 vs C | O_CREAT | low metacognitive strategies |  | ai_vs_no_ai |  |  | In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for low metacognitive strategies. | p. 6 ✓ “When metacognitive strategies were low, the effects were nonsignificant: creativity (0.06, 95% CI [−0.005, 0.142]), novelty (0.04, 95% CI [−0.006, 0.118]), and usefulness (0.06, 95% CI [−0.005, 0.142]).” |
+| E_CREAT_HIGH | T1 | T1 vs C | O_CREAT | high metacognitive strategies |  | ai_vs_no_ai |  |  | In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for high metacognitive strategies. | p. 6 ✓ “When metacognitive strategies were high, the indirect effects were significant for creativity (0.23, 95% CI [0.099, 0.375]), novelty (0.16, 95% CI [0.008, 0.328]), and usefulness (0.22, 95% CI [0.083, 0.376]).” |
+| E_CREAT_INT | T1 | T1 vs C | O_CREAT | high vs low metacognitive strategies |  | interaction |  |  | In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for high vs low metacognitive strategies. | p. 6 ✓ “In all cases, the difference between the conditional indirect effects at high versus low levels of metacognitive strategies was statistically significant: creativity (Δ = 0.17, 95% CI [0.057, 0.315]), novelty (Δ = 0.12, 95% CI [0.005, 0.267]), and usefulness (Δ = 0.16, 95% CI [0.050, 0.314]).” |
+| E_NOV_LOW | T2 | T1 vs C | O_NOV | low metacognitive strategies |  | ai_vs_no_ai |  |  | In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for low metacognitive strategies. | p. 6 ✓ “When metacognitive strategies were low, the effects were nonsignificant: creativity (0.06, 95% CI [−0.005, 0.142]), novelty (0.04, 95% CI [−0.006, 0.118]), and usefulness (0.06, 95% CI [−0.005, 0.142]).” |
+| E_NOV_HIGH | T2 | T1 vs C | O_NOV | high metacognitive strategies |  | ai_vs_no_ai |  |  | In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for high metacognitive strategies. | p. 6 ✓ “When metacognitive strategies were high, the indirect effects were significant for creativity (0.23, 95% CI [0.099, 0.375]), novelty (0.16, 95% CI [0.008, 0.328]), and usefulness (0.22, 95% CI [0.083, 0.376]).” |
+| E_NOV_INT | T2 | T1 vs C | O_NOV | high vs low metacognitive strategies |  | interaction |  |  | In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for high vs low metacognitive strategies. | p. 6 ✓ “In all cases, the difference between the conditional indirect effects at high versus low levels of metacognitive strategies was statistically significant: creativity (Δ = 0.17, 95% CI [0.057, 0.315]), novelty (Δ = 0.12, 95% CI [0.005, 0.267]), and usefulness (Δ = 0.16, 95% CI [0.050, 0.314]).” |
+| E_USE_LOW | T2 | T1 vs C | O_USE | low metacognitive strategies |  | ai_vs_no_ai |  |  | In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for low metacognitive strategies. | p. 6 ✓ “When metacognitive strategies were low, the effects were nonsignificant: creativity (0.06, 95% CI [−0.005, 0.142]), novelty (0.04, 95% CI [−0.006, 0.118]), and usefulness (0.06, 95% CI [−0.005, 0.142]).” |
+| E_USE_HIGH | T2 | T1 vs C | O_USE | high metacognitive strategies |  | ai_vs_no_ai |  |  | In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for high metacognitive strategies. | p. 6 ✓ “When metacognitive strategies were high, the indirect effects were significant for creativity (0.23, 95% CI [0.099, 0.375]), novelty (0.16, 95% CI [0.008, 0.328]), and usefulness (0.22, 95% CI [0.083, 0.376]).” |
+| E_USE_INT | T2 | T1 vs C | O_USE | high vs low metacognitive strategies |  | interaction |  |  | In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for high vs low metacognitive strategies. | p. 6 ✓ “In all cases, the difference between the conditional indirect effects at high versus low levels of metacognitive strategies was statistically significant: creativity (Δ = 0.17, 95% CI [0.057, 0.315]), novelty (Δ = 0.12, 95% CI [0.005, 0.267]), and usefulness (Δ = 0.16, 95% CI [0.050, 0.314]).” |
+| E_USE_BIN | T1 | T1 vs C | O_USE_BIN | full sample |  | ai_vs_no_ai |  |  | In Regular consulting work, LLM assistance condition versus Control condition on ChatGPT usage. | p. 5 ✓ “All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).” |
+| E_USE_FREQ | T1 | T1 vs C | O_USE_FREQ | full sample |  | ai_vs_no_ai |  |  | In Regular consulting work, LLM assistance condition versus Control condition on ChatGPT usage frequency. | p. 5 ✓ “All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).” |
 
 ## b. The exhibits as printed
 
@@ -199,96 +211,159 @@ Numbers found on the page: 15/15.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C on Cognitive job resources, for the full sample.
+### E_CJR_FULL — In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | Table 3, col Model 1: Cognitive job resources, row LLM assistance condition | Multilevel regression for main effects |  |  |  |  |  |  | 250 | 0.66*** | 0.66 | regression_coefficient |  | 0.1 |  |  | <.001 |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10)” | p. 5 ✓ “In support of H1, LLM assistance increased cognitive job resources (Table 3 Model 1: γ = 0.66, SE = 0.10, p < .001).” |
-| est_2 | supporting | Table 2, col Cognitive job resources, row Cohen’s d | Independent-samples t-test |  | 3.38 | 1.03 |  | 4.15 | 0.56 | 250 | 0.92 | 0.92 | standardized_difference |  |  |  | 0.0 | .000 |  |  | p. 7 ✓ “Cohen’s d \| 0.92” |  |
-| est_3 | robustness | Table 3, col Model 8: Cognitive job resources, row LLM assistance condition | Multilevel regression with interaction term |  |  |  |  |  |  | 250 | 0.63 *** | 0.63 | regression_coefficient |  | 0.1 |  |  | *** |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10” |  |
+| E_CJR_FULL_1 | supporting | Table 2, col Cognitive job resources: Control condition, row Cohen’s d | Independent-samples t-test standardized mean difference. |  | 3.38 | 1.03 |  | 4.15 | 0.56 | 250 | 0.92 | 0.92 | standardized_difference | sd_units |  |  | 0.0 | .000 |  |  | p. 7 ✓ “0.92” |  |
+| E_CJR_FULL_2 | main | Table 3, col Model 1: Cognitive job resources, row LLM assistance condition | Multilevel regression with controls. |  | 3.38 |  |  |  |  | 250 | 0.66*** | 0.66 | regression_coefficient | outcome_units | 0.1 |  |  | *** |  |  | p. 9 ✓ “0.66*** (0.10)” | p. 5 ✓ “In support of H1, LLM assistance increased cognitive job resources (Table 3 Model 1: γ = 0.66, SE = 0.10, p < .001).” |
+| E_CJR_FULL_3 | supporting | Table 3, col Model 8: Cognitive job resources, row LLM assistance condition | Multilevel regression with interaction, moderator mean-centered. |  | 3.38 |  |  |  |  | 250 | 0.63 *** | 0.63 | regression_coefficient | outcome_units | 0.1 |  |  | *** |  |  | p. 9 ✓ “0.63 *** (0.10)” |  |
 
-*Why est_1 is the main estimate:* Referred to in text as the main test of Hypothesis 1.
+*Why E_CJR_FULL_2 is the main estimate:* Main regression model with controls testing the primary hypothesis for this outcome.
 
-### E2 — In T1, T1 versus C on Cognitive job resources, for the interaction between high and low metacognitive strategies.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4 | main | Table 3, col Model 8: Cognitive job resources, row LLM Assistance Condition × Metacognitive Strategies | Multilevel regression interaction term |  |  |  |  |  |  | 250 | 0.62*** | 0.62 | interaction |  | 0.16 |  |  | < .001 |  |  | p. 9 ✓ “LLM Assistance Condition × Metacognitive Strategies 0.62*** (0.16)” | p. 6 ✓ “Supporting this, we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources (Table 3 Model 8: γ= 0.62, SE = 0.16, p < .001).” |
-
-*Why est_4 is the main estimate:* Main test for the interaction hypothesis.
-
-### E3 — In T1, T1 versus C on Cognitive job resources, for employees with high metacognitive strategies.
+### E_CREAT_FULL — In Regular consulting work, LLM assistance condition versus Control condition on Creativity.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5 | main | Figure 3, row High Metacognitive Strategies | Simple slope at 1 SD above the mean of metacognitive strategies |  |  |  |  |  |  |  | 1.01 | 1.01 | regression_coefficient |  | 0.14 |  |  | < .001 |  |  | p. 10 ✓ “High Metacognitive Strategies r: 1.01 p: < .001” | p. 6 ✓ “however, when metacognitive strategies were high, this relationship became significant (γ = 1.01, SE = 0.14, p < .001).” |
+| E_CREAT_FULL_1 | supporting | Table 2, col Creativity (supervisor rating): Control condition, row Cohen’s d | Independent-samples t-test standardized mean difference. |  | 3.05 | 1.09 |  | 4.14 | 0.58 | 250 | 1.25 | 1.25 | standardized_difference | sd_units |  |  | 0.0 | .000 |  |  | p. 7 ✓ “1.25” |  |
+| E_CREAT_FULL_2 | main | Table 3, col Model 2: Creativity (supervisor rating), row LLM assistance condition | Multilevel regression with controls. |  | 3.05 |  |  |  |  | 250 | 0.84 *** | 0.84 | regression_coefficient | outcome_units | 0.1 |  |  | *** |  |  | p. 9 ✓ “0.84 *** (0.10)” | p. 5 ✓ “In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001)” |
+| E_CREAT_FULL_3 | supporting | Table 3, col Model 9: Creativity (supervisor rating), row LLM assistance condition | Multilevel regression with interaction, moderator mean-centered. |  | 3.05 |  |  |  |  | 250 | 0.70 *** | 0.7 | regression_coefficient | outcome_units | 0.11 |  |  | *** |  |  | p. 9 ✓ “0.70 *** (0.11)” |  |
 
-*Why est_5 is the main estimate:* Simple slope analysis for the interaction.
+*Why E_CREAT_FULL_2 is the main estimate:* Main regression model with controls testing the primary hypothesis for this outcome.
 
-### E4 — In T1, T1 versus C on Cognitive job resources, for employees with low metacognitive strategies.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6 | main | Figure 3, row Low Metacognitive Strategies | Simple slope at 1 SD below the mean of metacognitive strategies |  |  |  |  |  |  |  | 0.26 | 0.26 | regression_coefficient |  | 0.14 |  | 0.067 | .067 |  |  | p. 10 ✓ “Low Metacognitive Strategies r: 0.26 p: .067” | p. 6 ✓ “As shown in Figure 3, when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources (γ = 0.26, SE = 0.14, p = .067)” |
-
-*Why est_6 is the main estimate:* Simple slope analysis for the interaction.
-
-### E5 — In T1, T1 versus C on Creativity (supervisor rating), for the full sample.
+### E_NOV_FULL — In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7 | main | Table 3, col Model 2: Creativity (supervisor rating), row LLM assistance condition | Multilevel regression for main effects |  |  |  |  |  |  | 250 | 0.84 *** | 0.84 | regression_coefficient |  | 0.1 |  |  | < .001 |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10” | p. 5 ✓ “In support of H2, LLM assistance increased creativity (Table 3 Model 2: γ = 0.84, SE = 0.10, p < .001)” |
-| est_8 | supporting | Table 2, col Creativity (supervisor rating), row Cohen’s d | Independent-samples t-test |  | 3.05 | 1.09 |  | 4.14 | 0.58 | 250 | 1.25 | 1.25 | standardized_difference |  |  |  | 0.0 | .000 |  |  | p. 7 ✓ “Cohen’s d \| ... \| 1.25” |  |
-| est_9 | robustness | Table 3, col Model 5: Creativity (supervisor rating), row LLM assistance condition | Multilevel regression with mediator |  |  |  |  |  |  | 250 | 0.71*** | 0.71 | regression_coefficient |  | 0.11 |  |  | *** |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10” |  |
-| est_10 | robustness | Table 3, col Model 9: Creativity (supervisor rating), row LLM assistance condition | Multilevel regression with mediator and interaction term |  |  |  |  |  |  | 250 | 0.70 *** | 0.7 | regression_coefficient |  | 0.11 |  |  | *** |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10” |  |
+| E_NOV_FULL_1 | supporting | Table 2, col Novelty (external raters’ rating): Control condition, row Cohen’s d | Independent-samples t-test standardized mean difference. |  | 2.78 | 0.96 |  | 3.11 | 0.95 | 250 | 0.35 | 0.35 | standardized_difference | sd_units |  |  | 0.006 | .006 |  |  | p. 7 ✓ “0.35” |  |
+| E_NOV_FULL_2 | main | Table 3, col Model 3: Novelty (external raters’ rating), row LLM assistance condition | Multilevel regression with controls. |  | 2.78 |  |  |  |  | 250 | 0.25 * | 0.25 | regression_coefficient | outcome_units | 0.13 |  |  | * |  |  | p. 9 ✓ “0.25 * (0.13)” | p. 5 ✓ “novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).” |
+| E_NOV_FULL_3 | supporting | Table 3, col Model 10: Novelty (external raters’ rating), row LLM assistance condition | Multilevel regression with interaction, moderator mean-centered. |  | 2.78 |  |  |  |  | 250 | 0.13 | 0.13 | regression_coefficient | outcome_units | 0.13 |  |  |  |  |  | p. 9 ✓ “0.13 (0.13)” |  |
 
-*Why est_7 is the main estimate:* Referred to in text as the main test of Hypothesis 2.
+*Why E_NOV_FULL_2 is the main estimate:* Main regression model with controls testing the primary hypothesis for this outcome.
 
-### E6 — In T1, T1 versus C on Novelty (external raters' rating), for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11 | main | Table 3, col Model 3: Novelty (external raters’ rating), row LLM assistance condition | Multilevel regression for main effects |  |  |  |  |  |  | 250 | 0.25 * | 0.25 | regression_coefficient |  | 0.13 |  | 0.049 | .049 |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10” | p. 5 ✓ “and novelty (Table 3 Model 3: γ = 0.25, SE = 0.13, p = .049).” |
-| est_12 | supporting | Table 2, col Novelty (external raters’ rating), row Cohen’s d | Independent-samples t-test |  | 2.78 | 0.96 |  | 3.11 | 0.95 | 250 | 0.35 | 0.35 | standardized_difference |  |  |  | 0.006 | .006 |  |  | p. 7 ✓ “Cohen’s d \| ... \| 0.35” |  |
-| est_13 | robustness | Table 3, col Model 6: Novelty (external raters’ rating), row LLM assistance condition | Multilevel regression with mediator |  |  |  |  |  |  | 250 | 0.13 | 0.13 | regression_coefficient |  | 0.13 |  |  |  |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10” |  |
-| est_14 | robustness | Table 3, col Model 10: Novelty (external raters’ rating), row LLM assistance condition | Multilevel regression with mediator and interaction term |  |  |  |  |  |  | 250 | 0.13 | 0.13 | regression_coefficient |  | 0.13 |  |  |  |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10” |  |
-
-*Why est_11 is the main estimate:* Referred to in text as testing H2 for novelty.
-
-### E7 — In T1, T1 versus C on Usefulness (external raters' rating), for the full sample.
+### E_USE_FULL — In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15 | main | Table 3, col Model 4: Usefulness (external raters’ rating), row LLM assistance condition | Multilevel regression for main effects |  |  |  |  |  |  | 250 | 0.17 | 0.17 | regression_coefficient |  | 0.11 |  | 0.136 | .136 |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10) 0.84 *** (0.10” | p. 5 ✓ “Although the effect on usefulness was not significant with controls (Table 3 Model 4: γ = 0.17, SE = 0.11, p = .136)” |
-| est_16 | supporting | Table 2, col Usefulness (external raters’ rating), row Cohen’s d | Independent-samples t-test |  | 2.87 | 0.82 |  | 3.15 | 0.89 | 250 | 0.33 | 0.33 | standardized_difference |  |  |  | 0.01 | .010 |  |  | p. 7 ✓ “Cohen’s d \| ... \| 0.33” |  |
-| est_17 | robustness | Table 3, col Model 7: Usefulness (external raters’ rating), row LLM assistance condition | Multilevel regression with mediator |  |  |  |  |  |  | 250 | 0.02 | 0.02 | regression_coefficient |  | 0.12 |  |  |  |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10” |  |
-| est_18 | robustness | Table 3, col Model 11: Usefulness (external raters’ rating), row LLM assistance condition | Multilevel regression with mediator and interaction term |  |  |  |  |  |  | 250 | 0.02 | 0.02 | regression_coefficient |  | 0.12 |  |  |  |  |  | p. 9 ✓ “LLM assistance condition 0.66*** (0.10” |  |
+| E_USE_FULL_1 | supporting | Table 2, col Usefulness (external raters’ rating): Control condition, row Cohen’s d | Independent-samples t-test standardized mean difference. |  | 2.87 | 0.82 |  | 3.15 | 0.89 | 250 | 0.33 | 0.33 | standardized_difference | sd_units |  |  | 0.01 | .010 |  |  | p. 7 ✓ “0.33” |  |
+| E_USE_FULL_2 | main | Table 3, col Model 4: Usefulness (external raters’ rating), row LLM assistance condition | Multilevel regression with controls. |  | 2.87 |  |  |  |  | 250 | 0.17 | 0.17 | regression_coefficient | outcome_units | 0.11 |  |  |  |  |  | p. 9 ✓ “0.17 (0.11)” | p. 5 ✓ “Although the effect on usefulness was not significant with controls (Table 3 Model 4: γ = 0.17, SE = 0.11, p = .136)” |
+| E_USE_FULL_3 | supporting | Table 3, col Model 11: Usefulness (external raters’ rating), row LLM assistance condition | Multilevel regression with interaction, moderator mean-centered. |  | 2.87 |  |  |  |  | 250 | 0.02 | 0.02 | regression_coefficient | outcome_units | 0.12 |  |  |  |  |  | p. 9 ✓ “0.02 (0.12)” |  |
+| E_USE_FULL_4 | robustness | text | Multilevel analyses without control variables. |  | 2.87 |  |  |  |  | 250 | 0.28 | 0.28 | regression_coefficient | outcome_units | 0.11 |  | 0.009 | .009 |  |  | p. 5 ✓ “it was significant without controls (Supplemental Table S5 Model 4: γ = 0.28, SE = 0.11, p = .009).” |  |
 
-*Why est_15 is the main estimate:* Referred to in text as main model testing H2 for usefulness.
+*Why E_USE_FULL_2 is the main estimate:* Main regression model with controls testing the primary hypothesis for this outcome.
 
-### E8 — In T1, T1 versus C on ChatGPT usage frequency, for the full sample.
+### E_CJR_LOW — In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for low metacognitive strategies.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_19 | main | text | Means and SDs for ChatGPT usage frequency by condition |  | 1.0 | 0.0 |  | 4.14 | 0.81 |  |  |  | mean_difference | score |  |  |  |  |  |  | p. 5 ✓ “All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).” |  |
+| E_CJR_LOW_1 | main | Figure 3, row Low Metacognitive Strategies r: 0.26 | Simple slope. |  |  |  |  |  |  | 250 | 0.26 | 0.26 | regression_coefficient | outcome_units | 0.14 |  | 0.067 | .067 |  |  | p. 10 ✓ “Low Metacognitive Strategies r: 0.26” | p. 6 ✓ “when metacognitive strategies were low, LLM use did not significantly increase cognitive job resources (γ = 0.26, SE = 0.14, p = .067)” |
 
-*Why est_19 is the main estimate:* Only estimate of ChatGPT usage frequency.
+*Why E_CJR_LOW_1 is the main estimate:* Simple slope for the low metacognitive strategies subgroup probing the interaction.
+
+### E_CJR_HIGH — In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for high metacognitive strategies.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_CJR_HIGH_1 | main | Figure 3, row High Metacognitive Strategies r: 1.01 | Simple slope. |  |  |  |  |  |  | 250 | 1.01 | 1.01 | regression_coefficient | outcome_units | 0.14 |  | 0.0 |  |  |  | p. 10 ✓ “High Metacognitive Strategies r: 1.01” | p. 6 ✓ “when metacognitive strategies were high, this relationship became significant (γ = 1.01, SE = 0.14, p < .001).” |
+
+*Why E_CJR_HIGH_1 is the main estimate:* Simple slope for the high metacognitive strategies subgroup probing the interaction.
+
+### E_CJR_INT — In Regular consulting work, LLM assistance condition versus Control condition on Cognitive job resources, for high vs low metacognitive strategies.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_CJR_INT_1 | main | Table 3, col Model 8: Cognitive job resources, row LLM Assistance Condition × Metacognitive Strategies | Multilevel regression with interaction. |  |  |  |  |  |  | 250 | 0.62*** | 0.62 | interaction | outcome_units | 0.16 |  |  | *** |  |  | p. 9 ✓ “0.62*** (0.16)” | p. 6 ✓ “we found a significant interaction between LLM assistance and metacognitive strategies on cognitive job resources (Table 3 Model 8: γ= 0.62, SE = 0.16, p < .001).” |
+
+*Why E_CJR_INT_1 is the main estimate:* Main interaction effect reported in Table 3 testing moderation.
+
+### E_CREAT_LOW — In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for low metacognitive strategies.
+
+*No estimate mapped.*
+
+### E_CREAT_HIGH — In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for high metacognitive strategies.
+
+*No estimate mapped.*
+
+### E_CREAT_INT — In Regular consulting work, LLM assistance condition versus Control condition on Creativity, for high vs low metacognitive strategies.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_CREAT_INT_1 | main | Table 3, col Model 9: Creativity (supervisor rating), row LLM Assistance Condition × Metacognitive Strategies | Multilevel regression with interaction. |  |  |  |  |  |  | 250 | −0.17 | -0.17 | interaction | outcome_units | 0.17 |  |  |  |  |  | p. 9 ✓ “−0.17 (0.17)” |  |
+
+*Why E_CREAT_INT_1 is the main estimate:* Main interaction effect reported in Table 3.
+
+### E_NOV_LOW — In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for low metacognitive strategies.
+
+*No estimate mapped.*
+
+### E_NOV_HIGH — In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for high metacognitive strategies.
+
+*No estimate mapped.*
+
+### E_NOV_INT — In Privacy protection suggestions, LLM assistance condition versus Control condition on Novelty, for high vs low metacognitive strategies.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_NOV_INT_1 | main | Table 3, col Model 10: Novelty (external raters’ rating), row LLM Assistance Condition × Metacognitive Strategies | Multilevel regression with interaction. |  |  |  |  |  |  | 250 | 0.45 * | 0.45 | interaction | outcome_units | 0.21 |  |  | * |  |  | p. 9 ✓ “0.45 * (0.21)” |  |
+
+*Why E_NOV_INT_1 is the main estimate:* Main interaction effect reported in Table 3.
+
+### E_USE_LOW — In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for low metacognitive strategies.
+
+*No estimate mapped.*
+
+### E_USE_HIGH — In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for high metacognitive strategies.
+
+*No estimate mapped.*
+
+### E_USE_INT — In Privacy protection suggestions, LLM assistance condition versus Control condition on Usefulness, for high vs low metacognitive strategies.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_USE_INT_1 | main | Table 3, col Model 11: Usefulness (external raters’ rating), row LLM Assistance Condition × Metacognitive Strategies | Multilevel regression with interaction. |  |  |  |  |  |  | 250 | 0.32 | 0.32 | interaction | outcome_units | 0.18 |  |  |  |  |  | p. 9 ✓ “0.32 (0.18)” |  |
+
+*Why E_USE_INT_1 is the main estimate:* Main interaction effect reported in Table 3.
+
+### E_USE_BIN — In Regular consulting work, LLM assistance condition versus Control condition on ChatGPT usage.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_USE_BIN_1 | main | text | Descriptive means per arm. |  | 0.0 |  |  | 1.0 |  | 250 |  |  |  |  |  |  |  |  |  |  | p. 5 ✓ “All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).” |  |
+
+*Why E_USE_BIN_1 is the main estimate:* Descriptive statistics presented in the text.
+
+### E_USE_FREQ — In Regular consulting work, LLM assistance condition versus Control condition on ChatGPT usage frequency.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E_USE_FREQ_1 | main | text | Descriptive means per arm. |  | 1.0 | 0.0 |  | 4.14 | 0.81 | 250 |  |  |  |  |  |  |  |  |  |  | p. 5 ✓ “All participants in the experimental group reported usage (Mfrequency = 4.14, SD = 0.81), while none in the control group reported any usage (Mfrequency = 1, SD = 0).” |  |
+
+*Why E_USE_FREQ_1 is the main estimate:* Descriptive statistics presented in the text.
+
+### Estimands without a number
+
+- E_CREAT_LOW: The paper estimates the interaction effect, but does not probe or report the simple slopes for these outcomes in subgroups.
+- E_CREAT_HIGH: The paper estimates the interaction effect, but does not probe or report the simple slopes for these outcomes in subgroups.
+- E_NOV_LOW: The paper estimates the interaction effect, but does not probe or report the simple slopes for these outcomes in subgroups.
+- E_NOV_HIGH: The paper estimates the interaction effect, but does not probe or report the simple slopes for these outcomes in subgroups.
+- E_USE_LOW: The paper estimates the interaction effect, but does not probe or report the simple slopes for these outcomes in subgroups.
+- E_USE_HIGH: The paper estimates the interaction effect, but does not probe or report the simple slopes for these outcomes in subgroups.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 3, Model 9, row 'LLM Assistance Condition × Metacognitive Strategies': Interaction of LLM and Metacognitive Strategies on Creativity
-- Table 3, Model 10, row 'LLM Assistance Condition × Metacognitive Strategies': Interaction of LLM and Metacognitive Strategies on Novelty
-- Table 3, Model 11, row 'LLM Assistance Condition × Metacognitive Strategies': Interaction of LLM and Metacognitive Strategies on Usefulness
+- text, page 6, 'indirect effect = 0.14': Indirect effect of LLM assistance on creativity via cognitive job resources
+- text, page 6, 'indirect effect = 0.12': Indirect effect of LLM assistance on novelty via cognitive job resources
+- text, page 6, 'indirect effect = 0.15': Indirect effect of LLM assistance on usefulness via cognitive job resources
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
-| research_design | "field_rct" (p. 2 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "field_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 2 ✓) |
+| unit_of_analysis | "individual" (p. 4 ✓) |
 | data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | 2023 (p. 4 ✓) |
 | period_start_month | 8 |
@@ -296,6 +371,8 @@ Numbers found on the page: 15/15.
 | period_end_month | 8 |
 | sample_size | 250 (p. 4 ✓) |
 | preregistered | "no" (p. 4 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "no" (p. 4 ✓) |
 | focus_topic | "other" [proposed: creativity] (p. 1 ✓) |
 | focus_topic_secondary | [] |
@@ -307,12 +384,12 @@ Numbers found on the page: 15/15.
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "General work and creative problem solving task" |
-| task_label | "ideation" (p. 5 ✓) |
-| soc_major_group | "not_applicable" (p. 4 ✓) |
+| task_name | "Regular consulting work" |
+| task_label | null (p. 5 ✓) |
+| soc_major_group | "15" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "The task includes both the employees' general work over the week evaluated by supervisors and a specific survey question on privacy protection evaluated by external raters." |
+| task_notes | "Employees performed their regular consulting tasks over a week, encompassing varied duties." |
 
 **Arm C**
 
@@ -321,17 +398,18 @@ Numbers found on the page: 15/15.
 | arm_id | "C" |
 | arm_label | "Control condition" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 4 ✓) |
-| sample_population | "control group" (p. 5 ✓) |
+| control_type | "no_ai_concurrent" (p. 5 ✓) |
+| sample_population | "All nonmanagerial employees, except those experimenting with ChatGPT API service" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["China"] (p. 4 ✓) |
-| n_arm | null (p. 4 ✓) |
-| arm_description | "No LLM assistance" (p. 4 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "No LLM assistance." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -343,143 +421,208 @@ Numbers found on the page: 15/15.
 | arm_label | "LLM assistance condition" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "treatment group" (p. 4 ✓) |
+| sample_population | "All nonmanagerial employees, except those experimenting with ChatGPT API service" (p. 4 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 4 ✓) |
 | sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["China"] (p. 4 ✓) |
 | n_arm | null (p. 5 ✓) |
-| arm_description | "ChatGPT accounts with usage examples" (p. 5 ✓) |
+| arm_description | "Received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only." (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT" (p. 4 ✓) |
 | ai_role | "open_ended_assistance" (p. 4 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_use_required | "optional" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
+| ai_measure | "experimental_access" (p. 4 ✓) |
+
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "Privacy protection suggestions" |
+| task_label | "thinking_creatively" (p. 5 ✓) |
+| soc_major_group | "15" (p. 4 ✓) |
+| task_structure | "open_ended" (p. 5 ✓) |
+| task_embodiment | "remote" (p. 5 ✓) |
+| task_notes | "Participants provided detailed written responses (at least 70 characters) on protecting employee privacy." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "Control condition" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 5 ✓) |
+| sample_population | "All nonmanagerial employees, except those experimenting with ChatGPT API service" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["China"] (p. 4 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "No LLM assistance." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "LLM assistance condition" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "All nonmanagerial employees, except those experimenting with ChatGPT API service" (p. 4 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 4 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 4 ✓) |
+| countries | ["China"] (p. 4 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Received ChatGPT accounts with usage examples and were instructed that the accounts were for personal use only." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT" (p. 4 ✓) |
+| ai_role | "open_ended_assistance" (p. 4 ✓) |
+| ai_use_required | "optional" (p. 4 ✓) |
+| is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 27 result row(s) (8 reference-arm rows, 16 marked main). Quotes found: 88/88.
+2 task(s), 4 arm(s), 33 result row(s) (12 reference-arm rows, 20 marked main). Quotes found: 127/127.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Cognitive job resources | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 1: Cognitive job resources, row LLM assistance condition |
-| T1 | T1 | C | Cognitive job resources | Full sample |  | main | ✓ |  |  |  | 0.66*** | 0.1 | <.001 | Table 3, col Model 1: Cognitive job resources, row LLM assistance condition |
-| T1 | T1 | C | Cognitive job resources | Full sample |  | supporting |  |  | 4.15 | 0.56 | 0.92 |  | 0.0 | Table 2, col Cognitive job resources, row Cohen’s d |
-| T1 | T1 | C | Cognitive job resources | Full sample |  | robustness |  |  |  |  | 0.63 *** | 0.1 | *** | Table 3, col Model 8: Cognitive job resources, row LLM assistance condition |
-| T1 | C |  | Cognitive job resources | Interaction: High vs Low metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 8: Cognitive job resources, row LLM Assistance Condition × Metacognitive Strategies |
-| T1 | T1 | C | Cognitive job resources | Interaction: High vs Low metacognitive strategies |  | main | ✓ |  |  |  | 0.62*** | 0.16 | < .001 | Table 3, col Model 8: Cognitive job resources, row LLM Assistance Condition × Metacognitive Strategies |
-| T1 | C |  | Cognitive job resources | High metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Figure 3, row High Metacognitive Strategies |
-| T1 | T1 | C | Cognitive job resources | High metacognitive strategies |  | main | ✓ |  |  |  | 1.01 | 0.14 | < .001 | Figure 3, row High Metacognitive Strategies |
-| T1 | C |  | Cognitive job resources | Low metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Figure 3, row Low Metacognitive Strategies |
-| T1 | T1 | C | Cognitive job resources | Low metacognitive strategies |  | main | ✓ |  |  |  | 0.26 | 0.14 | 0.067 | Figure 3, row Low Metacognitive Strategies |
-| T1 | C |  | Creativity (supervisor rating) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 2: Creativity (supervisor rating), row LLM assistance condition |
-| T1 | T1 | C | Creativity (supervisor rating) | Full sample |  | main | ✓ |  |  |  | 0.84 *** | 0.1 | < .001 | Table 3, col Model 2: Creativity (supervisor rating), row LLM assistance condition |
-| T1 | T1 | C | Creativity (supervisor rating) | Full sample |  | supporting |  |  | 4.14 | 0.58 | 1.25 |  | 0.0 | Table 2, col Creativity (supervisor rating), row Cohen’s d |
-| T1 | T1 | C | Creativity (supervisor rating) | Full sample |  | robustness |  |  |  |  | 0.71*** | 0.11 | *** | Table 3, col Model 5: Creativity (supervisor rating), row LLM assistance condition |
-| T1 | T1 | C | Creativity (supervisor rating) | Full sample |  | robustness |  |  |  |  | 0.70 *** | 0.11 | *** | Table 3, col Model 9: Creativity (supervisor rating), row LLM assistance condition |
-| T1 | C |  | Novelty (external raters' rating) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 3: Novelty (external raters’ rating), row LLM assistance condition |
-| T1 | T1 | C | Novelty (external raters' rating) | Full sample |  | main | ✓ |  |  |  | 0.25 * | 0.13 | 0.049 | Table 3, col Model 3: Novelty (external raters’ rating), row LLM assistance condition |
-| T1 | T1 | C | Novelty (external raters' rating) | Full sample |  | supporting |  |  | 3.11 | 0.95 | 0.35 |  | 0.006 | Table 2, col Novelty (external raters’ rating), row Cohen’s d |
-| T1 | T1 | C | Novelty (external raters' rating) | Full sample |  | robustness |  |  |  |  | 0.13 | 0.13 |  | Table 3, col Model 6: Novelty (external raters’ rating), row LLM assistance condition |
-| T1 | T1 | C | Novelty (external raters' rating) | Full sample |  | robustness |  |  |  |  | 0.13 | 0.13 |  | Table 3, col Model 10: Novelty (external raters’ rating), row LLM assistance condition |
-| T1 | C |  | Usefulness (external raters' rating) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 4: Usefulness (external raters’ rating), row LLM assistance condition |
-| T1 | T1 | C | Usefulness (external raters' rating) | Full sample |  | main | ✓ |  |  |  | 0.17 | 0.11 | 0.136 | Table 3, col Model 4: Usefulness (external raters’ rating), row LLM assistance condition |
-| T1 | T1 | C | Usefulness (external raters' rating) | Full sample |  | supporting |  |  | 3.15 | 0.89 | 0.33 |  | 0.01 | Table 2, col Usefulness (external raters’ rating), row Cohen’s d |
-| T1 | T1 | C | Usefulness (external raters' rating) | Full sample |  | robustness |  |  |  |  | 0.02 | 0.12 |  | Table 3, col Model 7: Usefulness (external raters’ rating), row LLM assistance condition |
-| T1 | T1 | C | Usefulness (external raters' rating) | Full sample |  | robustness |  |  |  |  | 0.02 | 0.12 |  | Table 3, col Model 11: Usefulness (external raters’ rating), row LLM assistance condition |
-| T1 | C |  | ChatGPT usage frequency | Full sample |  | reference | ✓ |  | 1.0 | 0.0 |  |  |  | text |
-| T1 | T1 | C | ChatGPT usage frequency | Full sample |  | main | ✓ |  | 4.14 | 0.81 |  |  |  | text |
+| T1 | C |  | Cognitive job resources | full sample |  | reference |  |  | 3.38 | 1.03 |  |  |  | Table 2, col Cognitive job resources: Control condition, row Cohen’s d |
+| T1 | T1 | C | Cognitive job resources | full sample |  | supporting |  |  | 4.15 | 0.56 | 0.92 |  | 0.0 | Table 2, col Cognitive job resources: Control condition, row Cohen’s d |
+| T1 | T1 | C | Cognitive job resources | full sample |  | main | ✓ |  |  |  | 0.66*** | 0.1 | *** | Table 3, col Model 1: Cognitive job resources, row LLM assistance condition |
+| T1 | T1 | C | Cognitive job resources | full sample |  | supporting |  |  |  |  | 0.63 *** | 0.1 | *** | Table 3, col Model 8: Cognitive job resources, row LLM assistance condition |
+| T1 | C |  | Creativity | full sample |  | reference |  |  | 3.05 | 1.09 |  |  |  | Table 2, col Creativity (supervisor rating): Control condition, row Cohen’s d |
+| T1 | T1 | C | Creativity | full sample |  | supporting |  |  | 4.14 | 0.58 | 1.25 |  | 0.0 | Table 2, col Creativity (supervisor rating): Control condition, row Cohen’s d |
+| T1 | T1 | C | Creativity | full sample |  | main | ✓ |  |  |  | 0.84 *** | 0.1 | *** | Table 3, col Model 2: Creativity (supervisor rating), row LLM assistance condition |
+| T1 | T1 | C | Creativity | full sample |  | supporting |  |  |  |  | 0.70 *** | 0.11 | *** | Table 3, col Model 9: Creativity (supervisor rating), row LLM assistance condition |
+| T1 | C |  | Cognitive job resources | low metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Figure 3, row Low Metacognitive Strategies r: 0.26 |
+| T1 | T1 | C | Cognitive job resources | low metacognitive strategies |  | main | ✓ |  |  |  | 0.26 | 0.14 | 0.067 | Figure 3, row Low Metacognitive Strategies r: 0.26 |
+| T1 | C |  | Cognitive job resources | high metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Figure 3, row High Metacognitive Strategies r: 1.01 |
+| T1 | T1 | C | Cognitive job resources | high metacognitive strategies |  | main | ✓ |  |  |  | 1.01 | 0.14 | 0.0 | Figure 3, row High Metacognitive Strategies r: 1.01 |
+| T1 | C |  | Cognitive job resources | high vs low metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 8: Cognitive job resources, row LLM Assistance Condition × Metacognitive Strategies |
+| T1 | T1 | C | Cognitive job resources | high vs low metacognitive strategies |  | main | ✓ |  |  |  | 0.62*** | 0.16 | *** | Table 3, col Model 8: Cognitive job resources, row LLM Assistance Condition × Metacognitive Strategies |
+| T1 | C |  | Creativity | high vs low metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 9: Creativity (supervisor rating), row LLM Assistance Condition × Metacognitive Strategies |
+| T1 | T1 | C | Creativity | high vs low metacognitive strategies |  | main | ✓ |  |  |  | −0.17 | 0.17 |  | Table 3, col Model 9: Creativity (supervisor rating), row LLM Assistance Condition × Metacognitive Strategies |
+| T1 | C |  | ChatGPT usage frequency | full sample |  | reference | ✓ |  | 1.0 | 0.0 |  |  |  | text |
+| T1 | T1 | C | ChatGPT usage frequency | full sample |  | main | ✓ |  | 4.14 | 0.81 |  |  |  | text |
+| T1 | C |  | ChatGPT usage | full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | text |
+| T1 | T1 | C | ChatGPT usage | full sample |  | main | ✓ |  | 1.0 |  |  |  |  | text |
+| T2 | C |  | Novelty | full sample |  | reference |  |  | 2.78 | 0.96 |  |  |  | Table 2, col Novelty (external raters’ rating): Control condition, row Cohen’s d |
+| T2 | T1 | C | Novelty | full sample |  | supporting |  |  | 3.11 | 0.95 | 0.35 |  | 0.006 | Table 2, col Novelty (external raters’ rating): Control condition, row Cohen’s d |
+| T2 | T1 | C | Novelty | full sample |  | main | ✓ |  |  |  | 0.25 * | 0.13 | * | Table 3, col Model 3: Novelty (external raters’ rating), row LLM assistance condition |
+| T2 | T1 | C | Novelty | full sample |  | supporting |  |  |  |  | 0.13 | 0.13 |  | Table 3, col Model 10: Novelty (external raters’ rating), row LLM assistance condition |
+| T2 | C |  | Usefulness | full sample |  | reference |  |  | 2.87 | 0.82 |  |  |  | Table 2, col Usefulness (external raters’ rating): Control condition, row Cohen’s d |
+| T2 | T1 | C | Usefulness | full sample |  | supporting |  |  | 3.15 | 0.89 | 0.33 |  | 0.01 | Table 2, col Usefulness (external raters’ rating): Control condition, row Cohen’s d |
+| T2 | T1 | C | Usefulness | full sample |  | main | ✓ |  |  |  | 0.17 | 0.11 |  | Table 3, col Model 4: Usefulness (external raters’ rating), row LLM assistance condition |
+| T2 | T1 | C | Usefulness | full sample |  | supporting |  |  |  |  | 0.02 | 0.12 |  | Table 3, col Model 11: Usefulness (external raters’ rating), row LLM assistance condition |
+| T2 | T1 | C | Usefulness | full sample |  | robustness |  |  |  |  | 0.28 | 0.11 | 0.009 | text |
+| T2 | C |  | Novelty | high vs low metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 10: Novelty (external raters’ rating), row LLM Assistance Condition × Metacognitive Strategies |
+| T2 | T1 | C | Novelty | high vs low metacognitive strategies |  | main | ✓ |  |  |  | 0.45 * | 0.21 | * | Table 3, col Model 10: Novelty (external raters’ rating), row LLM Assistance Condition × Metacognitive Strategies |
+| T2 | C |  | Usefulness | high vs low metacognitive strategies |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Model 11: Usefulness (external raters’ rating), row LLM Assistance Condition × Metacognitive Strategies |
+| T2 | T1 | C | Usefulness | high vs low metacognitive strategies |  | main | ✓ |  |  |  | 0.32 | 0.18 |  | Table 3, col Model 11: Usefulness (external raters’ rating), row LLM Assistance Condition × Metacognitive Strategies |
 
-### Checks: 15 failing, 77 warnings
+### Checks: 16 failing, 84 warnings
 
-- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 4.15 does not appear in its quote
-- **fail** `tasks[0].results[2].stats:sd` number_not_in_quote: sd = 0.56 does not appear in its quote
-- **fail** `tasks[0].results[3].effect:effect_value` number_not_in_quote: effect_value = 0.63 does not appear in its quote
-- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 4.14 does not appear in its quote
-- **fail** `tasks[0].results[12].stats:sd` number_not_in_quote: sd = 0.58 does not appear in its quote
-- **fail** `tasks[0].results[13].effect:effect_value` number_not_in_quote: effect_value = 0.71 does not appear in its quote
-- **fail** `tasks[0].results[14].effect:effect_value` number_not_in_quote: effect_value = 0.7 does not appear in its quote
-- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 3.11 does not appear in its quote
-- **fail** `tasks[0].results[17].stats:sd` number_not_in_quote: sd = 0.95 does not appear in its quote
-- **fail** `tasks[0].results[18].effect:effect_value` number_not_in_quote: effect_value = 0.13 does not appear in its quote
-- **fail** `tasks[0].results[19].effect:effect_value` number_not_in_quote: effect_value = 0.13 does not appear in its quote
-- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 3.15 does not appear in its quote
-- **fail** `tasks[0].results[22].stats:sd` number_not_in_quote: sd = 0.89 does not appear in its quote
-- **fail** `tasks[0].results[23].effect:effect_value` number_not_in_quote: effect_value = 0.02 does not appear in its quote
-- **fail** `tasks[0].results[24].effect:effect_value` number_not_in_quote: effect_value = 0.02 does not appear in its quote
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 3.38 does not appear in its quote
+- **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 1.03 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 4.15 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 0.56 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 3.05 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:sd` number_not_in_quote: sd = 1.09 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 4.14 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:sd` number_not_in_quote: sd = 0.58 does not appear in its quote
+- **fail** `tasks[1].results[0].stats:mean` number_not_in_quote: mean = 2.78 does not appear in its quote
+- **fail** `tasks[1].results[0].stats:sd` number_not_in_quote: sd = 0.96 does not appear in its quote
+- **fail** `tasks[1].results[1].stats:mean` number_not_in_quote: mean = 3.11 does not appear in its quote
+- **fail** `tasks[1].results[1].stats:sd` number_not_in_quote: sd = 0.95 does not appear in its quote
+- **fail** `tasks[1].results[4].stats:mean` number_not_in_quote: mean = 2.87 does not appear in its quote
+- **fail** `tasks[1].results[4].stats:sd` number_not_in_quote: sd = 0.82 does not appear in its quote
+- **fail** `tasks[1].results[5].stats:mean` number_not_in_quote: mean = 3.15 does not appear in its quote
+- **fail** `tasks[1].results[5].stats:sd` number_not_in_quote: sd = 0.89 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
 - **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:p_value` number_on_page_not_in_quote: p_value = 0.0 is on the cited page but not in the quote
 - **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
 - **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:p_value` number_on_page_not_in_quote: p_value = 0.006 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.13 is on the cited page but not in the quote
 - **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.13 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:p_value` number_on_page_not_in_quote: p_value = 0.01 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.12 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.12 is on the cited page but not in the quote
-- **warn** `estimates[est_2]` number_not_in_source_row: mean_ref = 3.38 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_2]` number_not_in_source_row: mean_treat = 4.15 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_2]` number_not_in_source_row: sd_ref = 1.03 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_2]` number_not_in_source_row: sd_treat = 0.56 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_8]` number_not_in_source_row: mean_ref = 3.05 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_8]` number_not_in_source_row: mean_treat = 4.14 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_8]` number_not_in_source_row: sd_ref = 1.09 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_8]` number_not_in_source_row: sd_treat = 0.58 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_11]` number_not_in_source_row: p_value = 0.049 is not in the cited row “LLM assistance condition” nor its SE row
-- **warn** `estimates[est_12]` number_not_in_source_row: p_value = 0.006 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_12]` number_not_in_source_row: mean_ref = 2.78 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_12]` number_not_in_source_row: mean_treat = 3.11 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_12]` number_not_in_source_row: sd_ref = 0.96 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_12]` number_not_in_source_row: sd_treat = 0.95 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_15]` number_not_in_source_row: p_value = 0.136 is not in the cited row “LLM assistance condition” nor its SE row
-- **warn** `estimates[est_16]` number_not_in_source_row: mean_ref = 2.87 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_16]` number_not_in_source_row: mean_treat = 3.15 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_16]` number_not_in_source_row: sd_ref = 0.82 is not in the cited row “Cohen’s d” nor its SE row
-- **warn** `estimates[est_16]` number_not_in_source_row: sd_treat = 0.89 is not in the cited row “Cohen’s d” nor its SE row
-- **info** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “M” of Table 2 carries coefficients but no estimate cites it
+- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.006 is on the cited page but not in the quote
+- **warn** `tasks[1].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:p_value` number_on_page_not_in_quote: p_value = 0.01 is on the cited page but not in the quote
+- **warn** `tasks[1].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `tasks[1].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 250 is on the cited page but not in the quote
+- **warn** `estimates[E_CJR_FULL_1]` number_not_in_source_row: p_value = 0.0 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CJR_FULL_1]` number_not_in_source_row: mean_ref = 3.38 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CJR_FULL_1]` number_not_in_source_row: mean_treat = 4.15 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CJR_FULL_1]` number_not_in_source_row: sd_ref = 1.03 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CJR_FULL_1]` number_not_in_source_row: sd_treat = 0.56 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CJR_FULL_2]` number_not_in_source_row: mean_ref = 3.38 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `estimates[E_CJR_FULL_3]` number_not_in_source_row: mean_ref = 3.38 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `estimates[E_CREAT_FULL_1]` number_not_in_source_row: p_value = 0.0 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CREAT_FULL_1]` number_not_in_source_row: mean_ref = 3.05 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CREAT_FULL_1]` number_not_in_source_row: mean_treat = 4.14 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CREAT_FULL_1]` number_not_in_source_row: sd_ref = 1.09 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CREAT_FULL_1]` number_not_in_source_row: sd_treat = 0.58 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_CREAT_FULL_2]` number_not_in_source_row: mean_ref = 3.05 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `estimates[E_CREAT_FULL_3]` number_not_in_source_row: mean_ref = 3.05 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `estimates[E_NOV_FULL_1]` number_not_in_source_row: p_value = 0.006 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_NOV_FULL_1]` number_not_in_source_row: mean_ref = 2.78 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_NOV_FULL_1]` number_not_in_source_row: mean_treat = 3.11 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_NOV_FULL_1]` number_not_in_source_row: sd_ref = 0.96 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_NOV_FULL_1]` number_not_in_source_row: sd_treat = 0.95 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_NOV_FULL_2]` number_not_in_source_row: mean_ref = 2.78 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `estimates[E_NOV_FULL_3]` number_not_in_source_row: mean_ref = 2.78 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `estimates[E_USE_FULL_1]` number_not_in_source_row: p_value = 0.01 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_USE_FULL_1]` number_not_in_source_row: mean_ref = 2.87 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_USE_FULL_1]` number_not_in_source_row: mean_treat = 3.15 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_USE_FULL_1]` number_not_in_source_row: sd_ref = 0.82 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_USE_FULL_1]` number_not_in_source_row: sd_treat = 0.89 is not in the cited row “Cohen’s d” nor its SE row
+- **warn** `estimates[E_USE_FULL_2]` number_not_in_source_row: mean_ref = 2.87 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `estimates[E_USE_FULL_3]` number_not_in_source_row: mean_ref = 2.87 is not in the cited row “LLM assistance condition” nor its SE row
+- **warn** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “M” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].rows[1]` exhibit_row_unreferenced: row “SD” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “p value of t-test” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Cognitive job resources: LLM assistance condition” of Table 2 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[4]` exhibit_column_unreferenced: column “Creativity (supervisor rating): LLM assistance condition” of Table 2 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[6]` exhibit_column_unreferenced: column “Novelty (external raters’ rating): LLM assistance condition” of Table 2 is never cited although the panel is in use
-- **warn** `exhibits[Table 2].panels[0].header[8]` exhibit_column_unreferenced: column “Usefulness (external raters’ rating): LLM assistance condition” of Table 2 is never cited although the panel is in use
-- **warn** `exhibits[Table 3].panels[0].rows[2]` exhibit_row_unreferenced: row “Cognitive job resources” of Table 3 carries coefficients but no estimate cites it
-- **info** `exhibits[Table 3].panels[0].rows[3]` exhibit_row_unreferenced: row “Metacognitive strategies” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[5]` exhibit_row_unreferenced: row “Heuristic task characteristics: Unclear means” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[6]` exhibit_row_unreferenced: row “Heuristic task characteristics: Unclear ends” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[7]` exhibit_row_unreferenced: row “Past job performance” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[8]` exhibit_row_unreferenced: row “Job insecurity” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[9]` exhibit_row_unreferenced: row “Creative self-efficacy” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[10]` exhibit_row_unreferenced: row “Intrinsic motivation” of Table 3 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 3].panels[0].rows[11]` exhibit_row_unreferenced: row “Variance (Level 3 intercept)” of Table 3 carries coefficients but no estimate cites it
 - …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 5 of 5
-- estimands: 8 in both runs, 0 only here, 0 only in r2
-- estimates: 19 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/14, tasks 3/4, arms 16/16
-- design cells over 0 runs and the primary: 32 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 2 of 2 aligned (2 in r2); arms 2 of 2; outcomes 6 of 6
+- estimands: 18 in both runs, 0 only here, 0 only in r2
+- estimates: 21 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 5/8, arms 32/32
+- design cells over 0 runs and the primary: 51 agree, 2 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: 'other' by 2 of 3 readings; also productivity (1)
-- `tasks[0].soc_major_group`: '13' by 2 of 3 readings; also not_applicable (1)
+- `tasks[0].soc_major_group`: '13' by 2 of 3 readings; also 15 (1)
+- `tasks[1].task_label`: 'analytical_problem_solving' by 2 of 3 readings; also thinking_creatively (1)
+- `tasks[1].soc_major_group`: 3 readings, no majority: 15 (1), 13 (1), not_applicable (1)

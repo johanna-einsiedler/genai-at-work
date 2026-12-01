@@ -7,40 +7,41 @@
    "_check": "page"
   },
   "research_design": {
-   "value": "quasi_experiment",
-   "quote": "We conduct descriptive analyses and quasi-experiments to examine the effect of enabling AI tools on work activities by comparing users’ behavior before and after enablement",
-   "page": 3,
+   "value": "observational",
+   "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks). The control group is constructed using propensity score matching based on pre-enablement activity",
+   "page": 4,
    "proposed": null,
    "_check": "page"
   },
   "identification_strategy": {
    "value": "difference_in_differences",
-   "quote": "Difference-in-Differences analyses show that the adoption of AI is related to a significant increase in both productivity (21.2% gain) and communication (7.1% gain)",
-   "page": 2,
+   "quote": "We apply a Difference-in-Differences (DiD) model to quantify the increase for the treatment group on these actions after enabling Copilot",
+   "page": 4,
    "proposed": null,
    "_check": "page"
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "comparing users’ behavior before and after enablement, as well as against later adopters who share similar work activities and seniority.",
-   "page": 3,
-   "_check": "page"
+   "quote": "The treatment group consists of users who enabled Copilot... For comparison, we also present results for a control group of users who enabled Copilot after our observation window",
+   "page": 4,
+   "_check": "fragments"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "we use internal action count data from two types of work applications... The actions capture users’ intended activities",
-   "page": 10,
+   "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
+   "page": 4,
    "proposed": null,
-   "_check": "fragments"
+   "_check": "page"
   },
   "data_source": {
    "value": [
-    "private_admin_data"
+    "private_admin_data",
+    "ai_usage_data"
    ],
-   "quote": "Specifically, we analyze digital trace data from multiple large international companies",
-   "page": 1,
+   "quote": "we use internal action count data from two types of work applications... We also have AI (Copilot) use data, which allows us to tabulate the number of Copilot uses",
+   "page": 10,
    "proposed": null,
-   "_check": "page"
+   "_check": "fragments"
   },
   "period_start_year": {
    "value": 2024,
@@ -57,133 +58,148 @@
   },
   "period_end_month": 9,
   "sample_size": {
-   "value": 40164,
-   "quote": "In total, we have 40,164 users who are enabled during this time",
+   "value": -1,
+   "quote": "In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks",
    "page": 10,
    "_check": "page"
   },
   "preregistered": {
    "value": "not_stated",
-   "quote": "",
-   "page": 1
+   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work",
+   "page": 1,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work",
+   "page": 1,
+   "_check": "page"
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work",
+   "page": 1,
+   "_check": "page"
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "",
-   "page": 1
+   "quote": "The dataset tracks employee-trigger actions in communication tools (e.g., email, chat, video meetings) and productivity tools",
+   "page": 3,
+   "_check": "page"
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions",
+   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions recorded in the Microsoft M365 application suite.",
    "page": 1,
    "proposed": null,
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [],
-   "quote": "",
+   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions recorded in the Microsoft M365 application suite.",
    "page": 1,
-   "proposed": null
+   "proposed": null,
+   "_check": "page"
   },
   "focus_dimension": {
    "value": [
     "supply"
    ],
-   "quote": "examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities among knowledge workers",
-   "page": 1,
-   "_check": "not_found"
+   "quote": "The dataset tracks employee-trigger actions in communication tools (e.g., email, chat, video meetings) and productivity tools (e.g., document, spreadsheet, and presentation applications) before and after AI adoption.",
+   "page": 3,
+   "_check": "page"
   },
-  "study_notes": "Observational Difference-in-Differences studying the staggered enablement of Microsoft Copilot among knowledge workers in 11 companies.",
+  "study_notes": "The paper estimates a difference-in-differences matching design based on pre-enablement activity. While 40,164 users enabled Copilot, the main treatment group consists of 7,831 users who used it at least 100 times. The exact number of control users analyzed in the matched sample is not explicitly stated in the text.",
   "confidence": {
    "design": {
-    "level": "high",
-    "notes": "Clearly stated as a quasi-experiment using a Difference-in-Differences design on internal digital trace data."
+    "level": "medium",
+    "notes": "Exact total sample size analyzed in the matching models is not clearly given, though user pool sizes are provided."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "knowledge work using Microsoft 365",
+   "task_name": "Regular knowledge work in Microsoft M365",
    "task_label": {
-    "value": "other",
-    "quote": "communication and productivity-oriented activities (e.g., content creation in Word)",
+    "value": null,
+    "quote": "work typically falls into two fundamental domains: communication work–emails, meetings, and coordination–and focus work",
     "page": 2,
-    "proposed": "general knowledge work",
+    "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "not_applicable",
-    "quote": "knowledge workers across 11 international companies",
+    "quote": "11 international companies across different industries, collectively employing more than 10,000 employees",
     "page": 10,
-    "_check": "not_found"
+    "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
+    "quote": "work typically falls into two fundamental domains: communication work–emails, meetings, and coordination–and focus work",
     "page": 2,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications including Word, PowerPoint, Excel",
-    "page": 10,
+    "quote": "digital trace data from multiple large international companies",
+    "page": 1,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Participants were knowledge workers who needed to know how to perform their regular duties in a corporate environment using Microsoft 365 tools.",
-    "quote": "knowledge workers across 11 international companies",
+    "value": "Participants were regular employees at international companies doing their daily professional work.",
+    "quote": "11 international companies across different industries, collectively employing more than 10,000 employees",
     "page": 10,
-    "_check": "not_found"
+    "_check": "page"
    },
    "goal_path_specification": {
-    "value": "The task was their normal daily work, with various open-ended goals defined by their specific roles and responsibilities.",
-    "quote": "communication and productivity-oriented activities (e.g., content creation in Word)",
-    "page": 2,
+    "value": "Employees determined their own goals and paths as part of their regular daily work.",
+    "quote": "we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions recorded in the Microsoft M365 application suite.",
+    "page": 1,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Their work likely involved a mix of independent tasks and interdependent collaborative activities, as they used both productivity and communication tools.",
-    "quote": "shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
+    "value": "Work involves both individual focus tasks and collaborative communication tasks with co-workers.",
+    "quote": "work typically falls into two fundamental domains: communication work–emails, meetings, and coordination–and focus work–deep, individual tasks",
     "page": 2,
     "_check": "page"
    },
    "resources_context": {
-    "value": "They used their normal workplace resources, including organizational data, emails, documents, and standard software applications.",
-    "quote": "internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications including Word, PowerPoint, Excel",
-    "page": 10,
+    "value": "Employees used their regular Microsoft 365 applications like Word, Excel, PowerPoint, Outlook, and Teams within their company.",
+    "quote": "The dataset tracks employee-trigger actions in communication tools (e.g., email, chat, video meetings) and productivity tools",
+    "page": 3,
     "_check": "page"
    },
-   "task_notes": "Observational study of digital trace data capturing normal workplace tasks performed within Microsoft 365 applications.",
+   "task_notes": "This entry describes the general work activities of employees across several M365 applications. Since this comprises various undifferentiated real-world activities spanning different types of outputs, it falls under general work and thus receives a null task label.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control (Later Adopters)",
+     "arm_label": "Control group",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
       "page": 4,
       "proposed": null
      },
      "sample_population": {
       "value": "users who enabled Copilot after our observation window",
-      "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
       "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "proposed": "knowledge workers",
-      "_check": "not_found"
+      "value": "professionals_in_domain",
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "_check": "not_found"
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -193,7 +209,7 @@
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "international, unspecified"
       ],
       "quote": "11 international companies across different industries",
       "page": 10,
@@ -201,50 +217,60 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "",
-      "page": 10
+      "quote": "control group of users who enabled Copilot after our observation window",
+      "page": 4
      },
      "arm_description": {
-      "value": "users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group",
-      "quote": "users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group",
-      "page": 10
+      "value": "Matched users performing normal work who only received access to Copilot after the observation window.",
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "",
-      "page": 10
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4,
+      "_check": "page"
      },
      "ai_role": {
       "value": "none",
-      "quote": "",
-      "page": 10,
-      "proposed": null
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4,
+      "_check": "page"
      },
      "is_agentic": {
       "value": null,
-      "quote": "",
-      "page": 10
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4,
+      "_check": "page"
      },
      "ai_measure": {
       "value": null,
-      "quote": "",
-      "page": 10
+      "quote": "control group of users who enabled Copilot after our observation window (post-20 weeks).",
+      "page": 4,
+      "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Matched control group comprised of later adopters."
+       "notes": "Control arm is cleanly described as later adopters."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Copilot (>=100 uses)",
+     "arm_label": "Copilot enabled",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "",
+      "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times",
       "page": 4,
       "proposed": null
      },
@@ -255,17 +281,17 @@
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "proposed": "knowledge workers",
-      "_check": "not_found"
+      "value": "professionals_in_domain",
+      "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "_check": "not_found"
+      "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
+      "page": 4,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -275,7 +301,7 @@
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "international, unspecified"
       ],
       "quote": "11 international companies across different industries",
       "page": 10,
@@ -287,14 +313,14 @@
       "page": 10
      },
      "arm_description": {
-      "value": "users who enabled Copilot and used it at least 100 times during the enablement period.",
+      "value": "Users who were enabled with Microsoft Copilot and used it at least 100 times during the period.",
       "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
       "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": "Microsoft Copilot",
-      "quote": "adopted Microsoft Copilot in early 2024.",
+      "quote": "companies that adopted Microsoft Copilot in early 2024. Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
       "page": 3,
       "_check": "page"
      },
@@ -305,92 +331,12 @@
       "proposed": null,
       "_check": "page"
      },
-     "is_agentic": {
-      "value": false,
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications (e.g., Word, Excel, Outlook, Teams).",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "observed_usage",
-      "quote": "users who enabled Copilot and used it at least 100 times during the enablement period.",
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "users who enabled Copilot and used it at least 100 times",
       "page": 4,
       "_check": "page"
      },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clearly defined treatment group based on >=100 usage occasions."
-      }
-     }
-    },
-    {
-     "arm_id": "T2",
-     "arm_label": "Copilot (>=200 uses)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "users who used Copilot at least 200 times",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "proposed": "knowledge workers",
-      "_check": "not_found"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "_check": "not_found"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "users who used Copilot at least 200 times within the first 20 weeks",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "Microsoft Copilot",
-      "quote": "adopted Microsoft Copilot in early 2024.",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
      "is_agentic": {
       "value": false,
       "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
@@ -399,272 +345,14 @@
      },
      "ai_measure": {
       "value": "observed_usage",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
+      "quote": "treatment group defined as users who generated at least 100 Gen-AI inputs within the first 20 weeks",
+      "page": 16,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment group conditioned on usage intensity."
-      }
-     }
-    },
-    {
-     "arm_id": "T3",
-     "arm_label": "Copilot (>=300 uses)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "users who used Copilot at least 300 times",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "proposed": "knowledge workers",
-      "_check": "not_found"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "_check": "not_found"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "users who used Copilot at least 300 times within the first 20 weeks",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "Microsoft Copilot",
-      "quote": "adopted Microsoft Copilot in early 2024.",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "observed_usage",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Treatment group conditioned on usage intensity."
-      }
-     }
-    },
-    {
-     "arm_id": "T4",
-     "arm_label": "Copilot (>=400 uses)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "users who used Copilot at least 400 times",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "proposed": "knowledge workers",
-      "_check": "not_found"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "_check": "not_found"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "users who used Copilot at least 400 times within the first 20 weeks",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "Microsoft Copilot",
-      "quote": "adopted Microsoft Copilot in early 2024.",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "observed_usage",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Treatment group conditioned on usage intensity."
-      }
-     }
-    },
-    {
-     "arm_id": "T5",
-     "arm_label": "Copilot (>=500 uses)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "users who used Copilot at least 500 times",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "proposed": "knowledge workers",
-      "_check": "not_found"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers across 11 international companies",
-      "page": 10,
-      "_check": "not_found"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "11 international companies across different industries",
-      "page": 10,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "users who used Copilot at least 500 times within the first 20 weeks",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "Microsoft Copilot",
-      "quote": "adopted Microsoft Copilot in early 2024.",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "observed_usage",
-      "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Treatment group conditioned on usage intensity."
+       "notes": "Treatment criteria based on at least 100 uses explicitly detailed."
       }
      }
     }
@@ -672,11 +360,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Description of normal workplace digital activity is straightforward."
+     "notes": "Task correctly identified as general work recorded from trace data."
     },
     "complexity": {
-     "level": "high",
-     "notes": "Tasks represent a broad array of normal work duties, so specific structures are inferred from the context of generalized knowledge work."
+     "level": "medium",
+     "notes": "Descriptions are based on the general knowledge work environment portrayed in the paper, since no specific structured task is detailed."
     }
    }
   }

@@ -1,83 +1,84 @@
 {
  "record_id": "409d732b51ea",
  "title": "Creative or uncreative partner: Comparing humans and AI in collaborative creative tasks",
- "at": "2026-11-17 15:45",
+ "at": "2026-11-30 23:57",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 53164,
-  "output_tokens": 5301,
-  "thinking_tokens": 17612
+  "input_tokens": 49634,
+  "output_tokens": 4932,
+  "thinking_tokens": 21570
  },
- "cost": 0.381284,
+ "cost": 0.417292,
  "tasks": [
   {
-   "quote": "The core experimental session consisted of two trials of the Alternate Uses Task (AUT) and a short story writing task, both utilizing a structured turn-taking format.",
-   "page": 3,
+   "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
+   "page": 4,
    "task_id": "T1",
    "name": "Alternate Uses Task (AUT)",
-   "description": "Participants collaborate in pairs to generate creative uses for everyday objects in a turn-taking format.",
-   "sample": "US residents from Prolific",
-   "check": "page"
+   "description": "Participants generated as many creative uses as possible for everyday objects (bottle and book) in a structured turn-taking format.",
+   "sample": "Prolific participants in dyads",
+   "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object",
+   "check": "snapped"
   },
   {
-   "quote": "In the creative short story task, participants constructed a narrative based on a given set of three words (“stamp-letter-send”) and alternate with their partner (human or AI)",
+   "quote": "In the creative short story task, participants constructed a narrative based on a given set of three words (“stamp-letter-send”) and alternate with their partner",
    "page": 4,
    "task_id": "T2",
    "name": "Creative Short Story Task",
-   "description": "Participants collaborate to construct a narrative based on three provided words, contributing one sentence per turn.",
-   "sample": "US residents from Prolific",
+   "description": "Participants constructed a narrative based on a set of three words, alternating with their partner to develop a coherent story.",
+   "sample": "Prolific participants in dyads",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+   "quote": "participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
    "page": 3,
    "arm_id": "C",
    "task_ids": [
     "T1",
     "T2"
    ],
-   "label": "Human-Human condition",
+   "label": "Human-Human",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Participants were paired with another human participant.",
-   "sample": "US residents from Prolific",
+   "treatment": "Collaborated with another human participant in a structured turn-taking format.",
+   "sample": "Prolific participants assigned to human-human dyads",
    "n": 136,
-   "n_quote": "208 72 136",
-   "n_page": 5,
+   "n_quote": "Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+   "n_page": 3,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+   "quote": "The study used prompt engineering to engage ChatGPT-4o as a creativity collaborator in the human-AI condition, tasking the model with generating original ideas",
    "page": 3,
    "arm_id": "T1",
    "task_ids": [
     "T1",
     "T2"
    ],
-   "label": "Human-AI condition",
+   "label": "Human-AI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Participants were paired with ChatGPT-4o.",
-   "sample": "US residents from Prolific",
+   "treatment": "Collaborated with ChatGPT-4o in a structured turn-taking format.",
+   "sample": "Prolific participants assigned to human-AI dyads",
    "n": 72,
-   "n_quote": "208 72 136",
-   "n_page": 5,
+   "n_quote": "Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+   "n_page": 3,
    "check": "page",
    "n_check": "page"
   }
  ],
  "outcomes": [
   {
-   "quote": "Originality of AUT responses was assessed using Cross-Lingual Alternate Uses Scoring (CLAUS) (Patterson et al., 2025), a transformer model fine-tuned to match human ratings",
+   "quote": "Originality of AUT responses was assessed using Cross-Lingual Alternate Uses Scoring (CLAUS)",
    "page": 4,
-   "outcome_id": "O1",
-   "measure": "AUT originality score",
-   "unit": "score",
+   "outcome_id": "aut_originality",
+   "measure": "Originality of AUT responses",
+   "unit": "CLAUS score",
    "direction": "up",
-   "how_measured": "Assessed using Cross-Lingual Alternate Uses Scoring (CLAUS)",
+   "how_measured": "Assessed using Cross-Lingual Alternate Uses Scoring (CLAUS), a transformer model fine-tuned to match human ratings.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -87,221 +88,147 @@
    "check": "page"
   },
   {
-   "quote": "For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance of scores between the two conditions",
-   "page": 7,
-   "outcome_id": "O2",
-   "measure": "Variance of AUT originality scores",
+   "quote": "Levene's test for the variance differences in AUT originality scores, and forward flow (hypothesis 2).",
+   "page": 4,
+   "outcome_id": "aut_diversity_variance",
+   "measure": "Variance in AUT originality scores",
    "unit": "variance",
    "direction": "up",
-   "how_measured": "Levene's test for homogeneity of variance on originality scores",
+   "how_measured": "Levene's test for the homogeneity of variance in originality scores.",
    "finding_type": "performance_dispersion",
    "measure_kind": "dispersion",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page",
-   "finding_type_model": "output_diversity"
+   "check": "page"
   },
   {
-   "quote": "similarity between consecutive response embeddings, where higher values indicate greater conceptual divergence",
-   "page": 5,
-   "outcome_id": "O3",
-   "measure": "Semantic distance between consecutive AUT responses",
-   "unit": "semantic distance (1 - cosine similarity)",
+   "quote": "By measuring the semantic distance between consecutive thoughts, forward flow serves as a proxy for diversity and flexibility",
+   "page": 4,
+   "outcome_id": "aut_diversity_flow",
+   "measure": "Semantic distance between consecutive ideas (forward flow)",
+   "unit": "cosine distance",
    "direction": "up",
-   "how_measured": "Pairwise semantic distances using cosine similarity of sentence embeddings from a multilingual sentence transformer model",
+   "how_measured": "Cumulative semantic distance between consecutive responses using cosine similarity of sentence embeddings.",
    "finding_type": "output_diversity",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": "semantic distance",
-   "model_quote": "The semantic distance was computed as one minus the cosine similarity between consecutive response embeddings, where higher values indicate greater conceptual divergence",
-   "check": "snapped"
+   "check": "page"
   },
   {
-   "quote": "We expected that AI collaborations to yield higher elaboration (word count) in hypothesis 3, as AI can rapidly expand ideas with detailed explanations.",
+   "quote": "Elaboration is traditionally operationalized through word count or the number of added details, reflecting the degree of persistence and depth",
    "page": 5,
-   "outcome_id": "O4",
+   "outcome_id": "aut_elaboration",
    "measure": "Elaboration of AUT responses",
-   "unit": "words",
+   "unit": "word count",
    "direction": "up",
-   "how_measured": "Word count",
-   "finding_type": "productivity_time",
+   "how_measured": "Operationalized through word count per response.",
+   "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "elaboration",
    "measure_kind_proposed": "word count",
    "check": "page"
   },
   {
-   "quote": "Following the model indicated in the pre-registration, a linear mixed-effects model was conducted to examine the effects of condition and participant role on originality",
-   "page": 9,
-   "outcome_id": "O5",
-   "measure": "Originality of creative short stories",
-   "unit": "score",
+   "quote": "Divergent semantic integration (DSI; Johnson et al., 2022) was used as a calculation of the story's creativity by computing the semantic distance between all pairs of words",
+   "page": 4,
+   "outcome_id": "story_originality",
+   "measure": "Originality of short stories",
+   "unit": "DSI score",
    "direction": "up",
-   "how_measured": "Assessed using a linear mixed-effects model for originality accuracy",
+   "how_measured": "Divergent semantic integration (DSI) based on semantic distance between pairs of words.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "page"
   },
   {
    "quote": "To assess the unique impact of each text, a diversity contribution score was computed by subtracting the group's diversity score (calculated without that text) from the total diversity score.",
    "page": 5,
-   "outcome_id": "O6",
+   "outcome_id": "story_diversity_contribution",
    "measure": "Diversity contribution score of short stories",
    "unit": "score",
    "direction": "up",
-   "how_measured": "Sentence-BERT sentence embeddings calculating mean pairwise cosine dissimilarity",
-   "finding_type": "performance_dispersion",
-   "measure_kind": "dispersion",
+   "how_measured": "Subtracting the group's diversity score (calculated without that text) from the total diversity score.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page",
-   "finding_type_model": "output_diversity"
+   "measure_kind_proposed": "contribution score",
+   "check": "page"
   },
   {
    "quote": "Exploratory forward flow analysis with the sequence of sentences in the creative short story task revealed no main effect of running sequence",
-   "page": 9,
-   "outcome_id": "O7",
-   "measure": "Semantic distance across sentences in short stories",
-   "unit": "semantic distance",
+   "page": 8,
+   "outcome_id": "story_diversity_flow",
+   "measure": "Semantic distance across sentences (forward flow)",
+   "unit": "cosine distance",
    "direction": "up",
-   "how_measured": "Forward flow analysis with the sequence of sentences",
+   "how_measured": "Forward flow analysis across the sequence of sentences using sentence embeddings.",
    "finding_type": "output_diversity",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": "semantic distance",
-   "check": "other_page"
+   "check": "page"
   },
   {
    "quote": "a separate linear mixed-effects model was conducted to examine elaboration, operationalized as story word count, with condition and participant role as predictors",
-   "page": 9,
-   "outcome_id": "O8",
+   "page": 8,
+   "outcome_id": "story_elaboration",
    "measure": "Elaboration of short stories",
-   "unit": "words",
+   "unit": "word count",
    "direction": "up",
-   "how_measured": "Story word count",
-   "finding_type": "productivity_time",
+   "how_measured": "Operationalized as the total word count of the story.",
+   "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "elaboration",
    "measure_kind_proposed": "word count",
-   "check": "other_page"
+   "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "The Human-Human condition showed a negative effect (B = -0.065, SE = 0.007, t = -9.69, p < .001), while participant role B had a small but significant positive effect",
+   "quote": "The base model (Model 1) revealed a significant main effect of condition.",
    "page": 5,
-   "estimand_id": "E1",
+   "estimand_id": "aut_orig_full",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Role A",
+   "outcome_id": "aut_originality",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 2",
+    "Fig. 3"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role A.",
-   "check": "table_cells"
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses.",
+   "check": "page"
   },
   {
-   "quote": "Additionally, a significant interaction between the Human-Human condition and participant role B was observed (B = -0.021, SE = 0.007, t = -2.87, p = .005)",
+   "quote": "suggesting that the effect of condition varied depending on participant role.",
    "page": 6,
-   "estimand_id": "E2",
+   "estimand_id": "aut_orig_role",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "aut_originality",
    "subgroup": "Role B vs Role A",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role B vs Role A.",
-   "check": "page"
-  },
-  {
-   "quote": "The inclusion of covariates eliminated both the main effect of condition (B = 0.010, SE = 0.008, t = 1.28, p = .201), and the condition × participant role interaction",
-   "page": 6,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Role A",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role A.",
-   "check": "page"
-  },
-  {
-   "quote": "The inclusion of covariates eliminated both the main effect of condition (B = 0.010, SE = 0.008, t = 1.28, p = .201), and the condition × participant role interaction",
-   "page": 6,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Role B vs Role A",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role B vs Role A.",
-   "check": "page"
-  },
-  {
-   "quote": "In this restricted sample, the condition effect re-emerged as significant (B = 0.0293, SE = 0.0104, t = 2.83, p = .005), with human-human pairs showing more originality.",
-   "page": 6,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "human responses only, Role A",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for human responses only, Role A.",
-   "check": "page"
-  },
-  {
-   "quote": "However, the condition × participant role interaction remained non-significant (B = 0.0119, SE = 0.0106, t = 1.12, p = .263), suggesting that partner role did not substantially moderate the effect of condition.",
-   "page": 6,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "human responses only, Role B vs Role A",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -309,151 +236,156 @@
     "Table 2",
     "Fig. 3"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for human responses only, Role B vs Role A.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A.",
    "check": "page"
   },
   {
-   "quote": "Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition, B = 0.027, SE = 0.011, t(175.5) = 2.518, p = .013.",
-   "page": 7,
-   "estimand_id": "E7",
+   "quote": "In this restricted sample, the condition effect re-emerged as significant",
+   "page": 6,
+   "estimand_id": "aut_orig_human",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "randomly selected humans only",
+   "outcome_id": "aut_originality",
+   "subgroup": "Human responses only",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Human responses only.",
+   "check": "page"
+  },
+  {
+   "quote": "However, the condition × participant role interaction remained non-significant",
+   "page": 6,
+   "estimand_id": "aut_orig_human_role",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_originality",
+   "subgroup": "Role B vs Role A among human responses",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A among human responses.",
+   "check": "page"
+  },
+  {
+   "quote": "Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition",
+   "page": 7,
+   "estimand_id": "aut_orig_random_human",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "aut_originality",
+   "subgroup": "Randomly selected human responses",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for randomly selected humans only.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Randomly selected human responses.",
    "check": "page"
   },
   {
-   "quote": "For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance of scores between the two conditions, F(1, 3036) = 3.72, p = .054.",
+   "quote": "For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance",
    "page": 7,
-   "estimand_id": "E8",
+   "estimand_id": "aut_div_var_full",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
+   "outcome_id": "aut_diversity_variance",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Fig. 4"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Variance of AUT originality scores, for full sample.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores.",
    "check": "page"
   },
   {
-   "quote": "However, removing the AI's responses indicated no difference, F(1, 2132) = 0.15, p = .70.",
+   "quote": "However, removing the AI's responses indicated no difference",
    "page": 7,
-   "estimand_id": "E9",
+   "estimand_id": "aut_div_var_human",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "human responses only",
+   "outcome_id": "aut_diversity_variance",
+   "subgroup": "Human responses only",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Variance of AUT originality scores, for human responses only.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores, for Human responses only.",
    "check": "page"
   },
   {
-   "quote": "The model revealed a significant main effect of condition, (B = 0.091, SE = 0.014, t = 6.34, p < .001) and running idea sequence (B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction (p = .50).",
+   "quote": "The model revealed a significant main effect of condition",
    "page": 7,
-   "estimand_id": "E10",
+   "estimand_id": "aut_div_flow_full",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
+   "outcome_id": "aut_diversity_flow",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Fig. 5"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for full sample.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow).",
    "check": "page"
   },
   {
-   "quote": "The model revealed a significant main effect of condition, (B = 0.091, SE = 0.014, t = 6.34, p < .001) and running idea sequence (B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction (p = .50).",
+   "quote": "The results from the model that focused only on the human ideas were similar to the analysis that included the AI responses",
    "page": 7,
-   "estimand_id": "E11",
+   "estimand_id": "aut_div_flow_human",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "by sequence position",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for by sequence position.",
-   "check": "page"
-  },
-  {
-   "quote": "The model revealed a significant main effect of condition (B = 0.064, SE = 0.024, t = 2.65, p = .008).",
-   "page": 7,
-   "estimand_id": "E12",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "human responses only",
+   "outcome_id": "aut_diversity_flow",
+   "subgroup": "Human responses only",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for human responses only.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow), for Human responses only.",
    "check": "page"
   },
   {
-   "quote": "Running sequence (p = .47) and their interaction (p = .34) were both not significant.",
+   "quote": "The initial model (N = 2970 observations) with condition... revealed significant effects for all predictors",
    "page": 7,
-   "estimand_id": "E13",
+   "estimand_id": "aut_elab_full",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "human responses only, by sequence position",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for human responses only, by sequence position.",
-   "check": "page"
-  },
-  {
-   "quote": "The initial model (N = 2970 observations) with condition, participant role, scaled DAT score, and condition x participant role interaction revealed significant effects for all predictors (ps < 0.001)",
-   "page": 7,
-   "estimand_id": "E14",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Role A",
+   "outcome_id": "aut_elaboration",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3"
+    "Table 3",
+    "Fig. 6"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role A.",
-   "check": "page"
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses.",
+   "check": "fragments"
   },
   {
-   "quote": "There were also significant positive effects for the scaled DAT score (B = 2.12, SE = 0.14, t = 14.73, p < .001) and a condition × role interaction (B = -2.44, SE = 0.47, t = -5.20, p < .001) (see Fig. 6).",
+   "quote": "There were also significant positive effects for the scaled DAT score... and a condition × role interaction",
    "page": 7,
-   "estimand_id": "E15",
+   "estimand_id": "aut_elab_role",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "outcome_id": "aut_elaboration",
    "subgroup": "Role B vs Role A",
    "horizon": null,
    "contrast_type": "interaction",
@@ -462,137 +394,71 @@
     "Table 3",
     "Fig. 6"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role B vs Role A.",
-   "check": "page"
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A.",
+   "check": "fragments"
   },
   {
-   "quote": "When adding item type and fluency covariates (N = 2970), the model showed comparable effects with significant negative fluency effects (B = -0.31, SE = 0.05, t = -5.88, p < .001)",
+   "quote": "Results across all three variations of the model remain consistent",
    "page": 7,
-   "estimand_id": "E16",
+   "estimand_id": "aut_elab_human",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Role A",
+   "outcome_id": "aut_elaboration",
+   "subgroup": "Human responses only",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role A.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Human responses only.",
    "check": "page"
   },
   {
-   "quote": "It maintained similar effects for the scaled DAT score (B = 2.09, SE = 0.14, t = 14.78, p < .001) while showing a slightly stronger interaction (B = -2.56, SE = 0.46, t = -5.51, p < .001).",
+   "quote": "The human-only subset model (N = 2066) showed stronger condition × role interaction",
    "page": 7,
-   "estimand_id": "E17",
+   "estimand_id": "aut_elab_human_role",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Role B vs Role A",
+   "outcome_id": "aut_elaboration",
+   "subgroup": "Role B vs Role A among human responses",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role B vs Role A.",
+   "statement": "In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A among human responses.",
    "check": "page"
   },
   {
-   "quote": "The human-only subset model (N = 2066) showed stronger condition × role interaction (B = -3.15, SE = 0.69, t = -4.55, p < .001) and non-significant DAT score effects (p = .956).",
-   "page": 7,
-   "estimand_id": "E18",
-   "task_id": "T1",
+   "quote": "No significant main effects were found for condition",
+   "page": 8,
+   "estimand_id": "story_orig_full",
+   "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "human responses only, Role A",
+   "outcome_id": "story_originality",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3"
+    "Fig. 7"
    ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for human responses only, Role A.",
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories.",
    "check": "page"
   },
   {
-   "quote": "The human-only subset model (N = 2066) showed stronger condition × role interaction (B = -3.15, SE = 0.69, t = -4.55, p < .001) and non-significant DAT score effects (p = .956).",
-   "page": 7,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "human responses only, Role B vs Role A",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for human responses only, Role B vs Role A.",
-   "check": "page"
-  },
-  {
-   "quote": "No significant main effects were found for condition (B = -0.006, SE = 0.008, t = -0.79, p = .431) or participant role (B = 0.003, SE = 0.007, t = 0.43, p = .667)",
-   "page": 9,
-   "estimand_id": "E20",
+   "quote": "The interaction between condition and participant role also became significant",
+   "page": 8,
+   "estimand_id": "story_orig_role",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Role A",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role A.",
-   "check": "other_page"
-  },
-  {
-   "quote": "The interaction between condition and participant role approached significance (B = -0.019, SE = 0.010, t = -1.83, p = .070).",
-   "page": 9,
-   "estimand_id": "E21",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Role B vs Role A",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role B vs Role A.",
-   "check": "other_page"
-  },
-  {
-   "quote": "while main effects for condition (B = 0.006, SE = 0.008, t = 0.72, p = .472) and participant role (B = 0.006, SE = 0.007, t = 0.86, p = .393) remained non-significant (see Fig. 7).",
-   "page": 9,
-   "estimand_id": "E22",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Role A",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role A.",
-   "check": "other_page"
-  },
-  {
-   "quote": "The interaction between condition and participant role also became significant (B = -0.020, SE = 0.010, t = -2.03, p = .045), indicating that the effect of condition on originality accuracy differed significantly",
-   "page": 9,
-   "estimand_id": "E23",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "story_originality",
    "subgroup": "Role B vs Role A",
    "horizon": null,
    "contrast_type": "interaction",
@@ -600,101 +466,71 @@
    "exhibits": [
     "Fig. 7"
    ],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role B vs Role A.",
-   "check": "other_page"
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories, for Role B vs Role A.",
+   "check": "page"
   },
   {
-   "quote": "The Mann-Whitney U test comparing differences in median of diversity contribution scores between Human-AI (n = 72 pairs) and Human-Human (n = 68 pairs) conditions found no significant difference in their central tendencies",
-   "page": 9,
-   "estimand_id": "E24",
+   "quote": "The Mann-Whitney U test comparing differences in median of diversity contribution scores between Human-AI... and Human-Human... conditions found no significant difference",
+   "page": 8,
+   "estimand_id": "story_div_cont_full",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Diversity contribution score of short stories, for full sample.",
-   "check": "other_page"
-  },
-  {
-   "quote": "However, the Kolmogorov-Smirnov test examining overall distributional differences to determine if two independent samples are drawn from the same underlying probability distribution yielded a marginally non-significant result (D = 0.217, p = .061)",
-   "page": 9,
-   "estimand_id": "E25",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
+   "outcome_id": "story_diversity_contribution",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Fig. 8"
    ],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Diversity contribution score of short stories, for full sample.",
-   "check": "other_page"
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Diversity contribution score of short stories.",
+   "check": "fragments"
   },
   {
-   "quote": "The main effect of condition was not significant (B = 0.002, SE = 0.016, t = 0.17, p = .90).",
-   "page": 9,
-   "estimand_id": "E26",
+   "quote": "As shown in Fig. 8b, human participants in Human-AI pairs demonstrated relatively stable semantic distance over the sentence sequence",
+   "page": 8,
+   "estimand_id": "story_div_flow_full",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
+   "outcome_id": "story_diversity_flow",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Semantic distance across sentences in short stories, for full sample.",
-   "check": "other_page"
-  },
-  {
-   "quote": "and a significant interaction between condition and running sequence (B = 0.004, SE = 0.002, t = 2.37, p = .018).",
-   "page": 9,
-   "estimand_id": "E27",
-   "task_id": "T2",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "by sequence position",
-   "horizon": null,
-   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Fig. 8"
    ],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Semantic distance across sentences in short stories, for by sequence position.",
-   "check": "other_page"
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Semantic distance across sentences (forward flow).",
+   "check": "page"
   },
   {
-   "quote": "A significant main effect of the condition emerged (B = -48.38, SE = 7.68, t = -6.30, p < .001), with human-human interactions producing significantly fewer words compared to the AI condition.",
-   "page": 9,
-   "estimand_id": "E28",
+   "quote": "A significant main effect of the condition emerged",
+   "page": 8,
+   "estimand_id": "story_elab_full",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Role A",
+   "outcome_id": "story_elaboration",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Elaboration of short stories, for Role A.",
-   "check": "other_page"
+   "exhibits": [
+    "Fig. 9"
+   ],
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories.",
+   "check": "page"
   },
   {
-   "quote": "However, the interaction between condition and participant role was not significant (B = 7.14, SE = 8.05, t = 0.89, p = .377), indicating that the effect of condition on elaboration did not differ significantly",
-   "page": 9,
-   "estimand_id": "E29",
+   "quote": "However, the interaction between condition and participant role was not significant",
+   "page": 8,
+   "estimand_id": "story_elab_role",
    "task_id": "T2",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
+   "outcome_id": "story_elaboration",
    "subgroup": "Role B vs Role A",
    "horizon": null,
    "contrast_type": "interaction",
@@ -702,91 +538,56 @@
    "exhibits": [
     "Fig. 9"
    ],
-   "statement": "In Creative Short Story Task, Human-AI condition versus Human-Human condition on Elaboration of short stories, for Role B vs Role A.",
-   "check": "other_page"
+   "statement": "In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories, for Role B vs Role A.",
+   "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_E1_base",
-   "estimand_id": "E1",
-   "role": "supporting",
-   "why_role": "Base model without preferred covariates.",
-   "source": {
-    "exhibit": "Table 2",
-    "panel": "Fixed Effects",
-    "column": "Base",
-    "row": "Condition (Human- Human)",
-    "page": 6
-   },
-   "specification": "Base model",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 2970,
-   "effect_reported": "0.065***",
-   "effect_value": 0.065,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.007,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "***",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "0.065***",
-   "se_cell_as_printed": "(0.007)",
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Condition (Human- Human) | 0.065*** (0.007) | 0.010 (0.008) | 0.029** (0.010)",
-   "page": 6,
-   "text_quote": "The Human-Human condition showed a negative effect ( B =   0.065, SE = 0.007, t =   9.69, p < .001)",
-   "text_page": 6,
-   "check": "page",
-   "text_check": "other_page"
-  },
-  {
-   "estimate_id": "est_E1_cov",
-   "estimand_id": "E1",
+   "estimate_id": "aut_orig_full_cov",
+   "estimand_id": "aut_orig_full",
    "role": "main",
-   "why_role": "Preferred full-sample specification in text that controls for verbosity bias.",
+   "why_role": "The authors state that the inclusion of covariates substantially improved model fit and eliminated the main effect, indicating it as their preferred specification.",
    "source": {
     "exhibit": "Table 2",
-    "panel": "Fixed Effects",
+    "panel": null,
     "column": "Covariates",
     "row": "Condition (Human- Human)",
     "page": 6
    },
-   "specification": "Covariates model",
+   "specification": "Covariates model controlling for item type, fluency, and word count",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 0.458,
    "sd_treat": null,
    "n_obs": 2970,
    "effect_reported": "0.010",
    "effect_value": 0.01,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "CLAUS score",
    "se": 0.008,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
    "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.010",
-   "se_cell_as_printed": "(0.008)",
+   "cell_as_printed": "0.010 (0.008)",
+   "se_cell_as_printed": "0.010 (0.008)",
    "sign_as_printed": "effect_of_removal",
-   "quote": "Condition (Human- Human) | 0.065*** (0.007) | 0.010 (0.008) | 0.029** (0.010)",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Notably, the inclusion of covariates eliminated both the main effect of condition ( B = 0.010, SE = 0.008, t = 1.28, p = .201)",
    "page": 6,
    "text_quote": "Notably, the inclusion of covariates eliminated both the main effect of condition ( B = 0.010, SE = 0.008, t = 1.28, p = .201)",
    "text_page": 6,
@@ -794,61 +595,69 @@
    "text_check": "page"
   },
   {
-   "estimate_id": "est_E2_base",
-   "estimand_id": "E2",
+   "estimate_id": "aut_orig_full_base",
+   "estimand_id": "aut_orig_full",
    "role": "supporting",
-   "why_role": "Base model without preferred covariates.",
+   "why_role": "Initial base model presented alongside the covariates model.",
    "source": {
     "exhibit": "Table 2",
-    "panel": "Fixed Effects",
+    "panel": null,
     "column": "Base",
-    "row": "Condition × Role B",
+    "row": "Condition (Human- Human)",
     "page": 6
    },
-   "specification": "Base model",
+   "specification": "Base model controlling for DAT",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 0.569,
    "sd_treat": null,
    "n_obs": 2970,
-   "effect_reported": "0.021**",
-   "effect_value": 0.021,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_reported": "0.065***",
+   "effect_value": 0.065,
+   "effect_type": "regression_coefficient",
+   "effect_units": "CLAUS score",
    "se": 0.007,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "**",
+   "p_reported": "<.001",
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.021**",
-   "se_cell_as_printed": "(0.007)",
+   "cell_as_printed": "0.065*** (0.007)",
+   "se_cell_as_printed": "0.065*** (0.007)",
    "sign_as_printed": "effect_of_removal",
-   "quote": "Condition × Role B | 0.021** (0.007) | 0.002 (0.006) | 0.012 (0.011)",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human-Human condition showed a negative effect ( B =   0.065, SE = 0.007, t =   9.69, p < .001)",
    "page": 6,
-   "text_quote": "Additionally, a significant interaction between the Human-Human condition and participant role B was observed ( B =   0.021, SE = 0.007, t =   2.87, p = .005)",
+   "text_quote": "The Human-Human condition showed a negative effect ( B =   0.065, SE = 0.007, t =   9.69, p < .001)",
    "text_page": 6,
-   "check": "page",
-   "text_check": "page"
+   "check": "other_page",
+   "text_check": "other_page"
   },
   {
-   "estimate_id": "est_E2_cov",
-   "estimand_id": "E2",
+   "estimate_id": "aut_orig_role_cov",
+   "estimand_id": "aut_orig_role",
    "role": "main",
-   "why_role": "Preferred full-sample specification in text.",
+   "why_role": "Interaction from the preferred covariates model.",
    "source": {
     "exhibit": "Table 2",
-    "panel": "Fixed Effects",
+    "panel": null,
     "column": "Covariates",
     "row": "Condition × Role B",
     "page": 6
    },
-   "specification": "Covariates model",
+   "specification": "Covariates model interaction term",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -859,20 +668,28 @@
    "effect_reported": "0.002",
    "effect_value": 0.002,
    "effect_type": "interaction",
-   "effect_units": null,
+   "effect_units": "CLAUS score",
    "se": 0.006,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
    "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.002",
-   "se_cell_as_printed": "(0.006)",
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Condition × Role B | 0.021** (0.007) | 0.002 (0.006) | 0.012 (0.011)",
+   "cell_as_printed": "0.002 (0.006)",
+   "se_cell_as_printed": "0.002 (0.006)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and the condition × participant role interaction ( B = 0.002, SE = 0.006, t = 0.24, p = .814).",
    "page": 6,
    "text_quote": "and the condition × participant role interaction ( B = 0.002, SE = 0.006, t = 0.24, p = .814).",
    "text_page": 6,
@@ -880,61 +697,121 @@
    "text_check": "page"
   },
   {
-   "estimate_id": "est_E5",
-   "estimand_id": "E5",
-   "role": "main",
-   "why_role": "The authors highlight this as the key model comparing only human responses.",
+   "estimate_id": "aut_orig_role_base",
+   "estimand_id": "aut_orig_role",
+   "role": "supporting",
+   "why_role": "Interaction from the initial base model.",
    "source": {
     "exhibit": "Table 2",
-    "panel": "Fixed Effects",
-    "column": "Human-Only",
-    "row": "Condition (Human- Human)",
+    "panel": null,
+    "column": "Base",
+    "row": "Condition × Role B",
     "page": 6
    },
-   "specification": "Human-Only model",
+   "specification": "Base model interaction term",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
-   "n_obs": 2066,
-   "effect_reported": "0.029**",
-   "effect_value": 0.029,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.01,
+   "n_obs": 2970,
+   "effect_reported": "0.021**",
+   "effect_value": 0.021,
+   "effect_type": "interaction",
+   "effect_units": "CLAUS score",
+   "se": 0.007,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "**",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.029**",
-   "se_cell_as_printed": "(0.010)",
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Condition (Human- Human) | 0.065*** (0.007) | 0.010 (0.008) | 0.029** (0.010)",
+   "cell_as_printed": "0.021** (0.007)",
+   "se_cell_as_printed": "0.021** (0.007)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Additionally, a significant interaction between the Human-Human condition and participant role B was observed ( B =   0.021, SE = 0.007, t =   2.87, p = .005)",
    "page": 6,
-   "text_quote": "In this restricted sample, the condition effect re- emerged as significant ( B = 0.0293, SE = 0.0104, t = 2.83, p = .005)",
+   "text_quote": "Additionally, a significant interaction between the Human-Human condition and participant role B was observed ( B =   0.021, SE = 0.007, t =   2.87, p = .005)",
    "text_page": 6,
    "check": "page",
    "text_check": "page"
   },
   {
-   "estimate_id": "est_E6",
-   "estimand_id": "E6",
+   "estimate_id": "aut_orig_human_only",
+   "estimand_id": "aut_orig_human",
    "role": "main",
-   "why_role": "The authors highlight this as the key model comparing only human responses.",
+   "why_role": "Main estimate restricting the sample to human responses only.",
    "source": {
     "exhibit": "Table 2",
-    "panel": "Fixed Effects",
+    "panel": null,
+    "column": "Human-Only",
+    "row": "Condition (Human- Human)",
+    "page": 6
+   },
+   "specification": "Human-Only Model excluding AI-generated responses",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.431,
+   "sd_treat": null,
+   "n_obs": 2066,
+   "effect_reported": "0.029**",
+   "effect_value": 0.029,
+   "effect_type": "regression_coefficient",
+   "effect_units": "CLAUS score",
+   "se": 0.01,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Group ID and Response ID",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.029** (0.010)",
+   "se_cell_as_printed": "0.029** (0.010)",
+   "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Human-Only Model excludes AI-generated responses.",
+   "placement_page": 6,
+   "quote": "In this restricted sample, the condition effect re- emerged as significant ( B = 0.0293, SE = 0.0104, t = 2.83, p = .005)",
+   "page": 6,
+   "text_quote": "In this restricted sample, the condition effect re- emerged as significant ( B = 0.0293, SE = 0.0104, t = 2.83, p = .005)",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "aut_orig_human_role_only",
+   "estimand_id": "aut_orig_human_role",
+   "role": "main",
+   "why_role": "Main estimate of interaction restricting the sample to human responses only.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
     "column": "Human-Only",
     "row": "Condition × Role B",
     "page": 6
    },
-   "specification": "Human-Only model",
+   "specification": "Human-Only Model interaction excluding AI-generated responses",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -945,31 +822,40 @@
    "effect_reported": "0.012",
    "effect_value": 0.012,
    "effect_type": "interaction",
-   "effect_units": null,
+   "effect_units": "CLAUS score",
    "se": 0.011,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
    "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "0.012",
-   "se_cell_as_printed": "(0.011)",
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Condition × Role B | 0.021** (0.007) | 0.002 (0.006) | 0.012 (0.011)",
+   "cell_as_printed": "0.012 (0.011)",
+   "se_cell_as_printed": "0.012 (0.011)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Human-Only Model excludes AI-generated responses.",
+   "placement_page": 6,
+   "quote": "However, the condition × participant role interaction remained non-significant ( B = 0.0119, SE = 0.0106, t = 1.12, p = .263)",
    "page": 6,
    "text_quote": "However, the condition × participant role interaction remained non-significant ( B = 0.0119, SE = 0.0106, t = 1.12, p = .263)",
    "text_page": 6,
    "check": "page",
-   "text_check": "page"
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E7",
-   "estimand_id": "E7",
+   "estimate_id": "aut_orig_random_human",
+   "estimand_id": "aut_orig_random_human",
    "role": "main",
-   "why_role": "Reported in text as a robustness check for the human-only analysis.",
+   "why_role": "Robustness check with randomly selected human responses to ensure results were not driven by sample size differences.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -977,7 +863,7 @@
     "row": null,
     "page": 7
    },
-   "specification": "Randomly selected humans in the human-human condition vs human in the AI condition",
+   "specification": "Randomly selected humans in the human-human condition compared to the human in the AI partner condition",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -988,7 +874,7 @@
    "effect_reported": "0.027",
    "effect_value": 0.027,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "CLAUS score",
    "se": 0.011,
    "ci_low": null,
    "ci_high": null,
@@ -1001,17 +887,26 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition, B = 0.027, SE = 0.011, t (175.5) = 2.518, p = .013.",
    "page": 7,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "role_model": "robustness"
   },
   {
-   "estimate_id": "est_E8",
-   "estimand_id": "E8",
+   "estimate_id": "aut_div_var_full_levene",
+   "estimand_id": "aut_div_var_full",
    "role": "main",
-   "why_role": "Main test of variance difference between conditions.",
+   "why_role": "Primary test reported for variance differences.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1019,7 +914,7 @@
     "row": null,
     "page": 7
    },
-   "specification": "Levene's test using the median as the center on all responses",
+   "specification": "Levene's test for homogeneity of variance on all responses",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1039,10 +934,18 @@
    "statistic": "F (1, 3036) = 3.72",
    "cluster_level": null,
    "estimand_type": "itt",
-   "effect_type_proposed": "variance_comparison",
+   "effect_type_proposed": "Levene's test statistic",
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance of scores between the two conditions, F (1, 3036) = 3.72, p = .054.",
    "page": 7,
    "text_quote": null,
@@ -1050,10 +953,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_E9",
-   "estimand_id": "E9",
+   "estimate_id": "aut_div_var_human_levene",
+   "estimand_id": "aut_div_var_human",
    "role": "main",
-   "why_role": "Main test of variance difference for human responses only.",
+   "why_role": "Primary test reported for variance differences restricting to human responses.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1061,7 +964,7 @@
     "row": null,
     "page": 7
    },
-   "specification": "Levene's test removing the AI's responses",
+   "specification": "Levene's test for homogeneity of variance removing AI's responses",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1081,21 +984,30 @@
    "statistic": "F(1, 2132) = 0.15",
    "cluster_level": null,
    "estimand_type": "itt",
-   "effect_type_proposed": "variance_comparison",
+   "effect_type_proposed": "Levene's test statistic",
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "removing the AI's responses",
+   "placement_page": 7,
    "quote": "However, removing the AI's responses indicated no difference, F(1, 2132) = 0.15, p = .70.",
    "page": 7,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E10",
-   "estimand_id": "E10",
+   "estimate_id": "aut_div_flow_full_reg",
+   "estimand_id": "aut_div_flow_full",
    "role": "main",
-   "why_role": "Main effect in forward flow analysis.",
+   "why_role": "Main effect of condition from forward flow analysis.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1103,7 +1015,7 @@
     "row": null,
     "page": 7
    },
-   "specification": "Forward flow analysis, full sample",
+   "specification": "Linear regression predicting semantic distance over sequence position",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1114,12 +1026,12 @@
    "effect_reported": "0.091",
    "effect_value": 0.091,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "cosine distance",
    "se": 0.014,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "< .001",
+   "p_reported": "<.001",
    "statistic": "t = 6.34",
    "cluster_level": null,
    "estimand_type": "itt",
@@ -1127,17 +1039,25 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
-   "quote": "The model revealed a significant main effect of condition, ( B = 0.091, SE = 0.014, t = 6.34, p < .001)",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The model revealed a significant main effect of condition, ( B = 0.091, SE = 0.014, t = 6.34, p < .001) and running idea sequence ( B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction ( p = .50).",
    "page": 7,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_E11",
-   "estimand_id": "E11",
+   "estimate_id": "aut_div_flow_human_reg",
+   "estimand_id": "aut_div_flow_human",
    "role": "main",
-   "why_role": "Interaction test in forward flow analysis.",
+   "why_role": "Main effect of condition from forward flow analysis restricted to human responses.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1145,49 +1065,7 @@
     "row": null,
     "page": 7
    },
-   "specification": "Forward flow analysis, full sample interaction with running sequence",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.5,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_removal",
-   "quote": "and running idea sequence ( B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction ( p = .50).",
-   "page": 7,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E12",
-   "estimand_id": "E12",
-   "role": "main",
-   "why_role": "Main effect in human-only forward flow analysis.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 7
-   },
-   "specification": "Forward flow analysis, human responses only",
+   "specification": "Linear regression focused only on human ideas",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1198,7 +1076,7 @@
    "effect_reported": "0.064",
    "effect_value": 0.064,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "cosine distance",
    "se": 0.024,
    "ci_low": null,
    "ci_high": null,
@@ -1211,195 +1089,137 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The results from the model that focused only on the human ideas",
+   "placement_page": 7,
    "quote": "The model revealed a significant main effect of condition ( B = 0.064, SE = 0.024, t = 2.65, p = .008).",
    "page": 7,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E13",
-   "estimand_id": "E13",
-   "role": "main",
-   "why_role": "Interaction test in human-only forward flow analysis.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 7
-   },
-   "specification": "Forward flow analysis, human responses only interaction with sequence",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": null,
-   "effect_value": null,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.34,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Running sequence ( p = .47) and their interaction ( p = .34) were both not significant.",
-   "page": 7,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E14_base",
-   "estimand_id": "E14",
-   "role": "supporting",
-   "why_role": "Base model without covariates.",
-   "source": {
-    "exhibit": "Table 3",
-    "panel": "Fixed Effects",
-    "column": "Base",
-    "row": "Condition (Human- Human)",
-    "page": 8
-   },
-   "specification": "Base model",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": 2970,
-   "effect_reported": "7.08***",
-   "effect_value": 7.08,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.55,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": null,
-   "p_reported": "***",
-   "statistic": null,
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": "7.08***",
-   "se_cell_as_printed": "(0.55)",
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Condition (Human- Human) | 7.08*** (0.55) | 9.13*** (0.63) | 5.04*** (0.64)",
-   "page": 8,
-   "text_quote": "with a negative Human-Human condition effect ( B =   7.08, SE = 0.55, t =   12.79)",
-   "text_page": 7,
    "check": "page",
-   "text_check": "page"
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E14_cov",
-   "estimand_id": "E14",
+   "estimate_id": "aut_elab_full_cov",
+   "estimand_id": "aut_elab_full",
    "role": "main",
-   "why_role": "Preferred full sample model with covariates.",
+   "why_role": "Covariates model treated as the primary test for elaboration effect.",
    "source": {
     "exhibit": "Table 3",
-    "panel": "Fixed Effects",
+    "panel": null,
     "column": "Covariates",
     "row": "Condition (Human- Human)",
     "page": 8
    },
-   "specification": "Covariates model",
+   "specification": "Covariates model adding item type and fluency",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.34,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 12.7,
    "sd_treat": null,
    "n_obs": 2970,
    "effect_reported": "9.13***",
    "effect_value": 9.13,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "word count",
    "se": 0.63,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "9.13***",
-   "se_cell_as_printed": "(0.63)",
+   "cell_as_printed": "9.13*** (0.63)",
+   "se_cell_as_printed": "9.13*** (0.63)",
    "sign_as_printed": "effect_of_removal",
-   "quote": "Condition (Human- Human) | 7.08*** (0.55) | 9.13*** (0.63) | 5.04*** (0.64)",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "On average, pairs in the human-human condition produced 10 responses (book: 9.81; bottle: 10.20) with 3.34 words per idea, while pairs in the human-AI condition produced 11.7 responses (book: 11.80; bottle: 11.50) with 12.7 words per idea.",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Condition (Human- Human) | 7.08*** (0.55) | 9.13*** (0.63)",
    "page": 8,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_E15_base",
-   "estimand_id": "E15",
+   "estimate_id": "aut_elab_full_base",
+   "estimand_id": "aut_elab_full",
    "role": "supporting",
-   "why_role": "Base model without covariates.",
+   "why_role": "Initial base model for elaboration.",
    "source": {
     "exhibit": "Table 3",
-    "panel": "Fixed Effects",
+    "panel": null,
     "column": "Base",
-    "row": "Condition × Role B",
+    "row": "Condition (Human- Human)",
     "page": 8
    },
-   "specification": "Base model",
+   "specification": "Base Model includes condition, participant role, and DAT as predictors.",
    "n_ref": null,
-   "mean_ref": null,
+   "mean_ref": 3.34,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 12.7,
    "sd_treat": null,
    "n_obs": 2970,
-   "effect_reported": "2.44***",
-   "effect_value": 2.44,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": 0.47,
+   "effect_reported": "7.08***",
+   "effect_value": 7.08,
+   "effect_type": "regression_coefficient",
+   "effect_units": "word count",
+   "se": 0.55,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "2.44***",
-   "se_cell_as_printed": "(0.47)",
+   "cell_as_printed": "7.08*** (0.55)",
+   "se_cell_as_printed": "7.08*** (0.55)",
    "sign_as_printed": "effect_of_removal",
-   "quote": "Condition × Role B | 2.44*** (0.47) | 2.56*** (0.46) | 3.15*** (0.69)",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "On average, pairs in the human-human condition produced 10 responses (book: 9.81; bottle: 10.20) with 3.34 words per idea, while pairs in the human-AI condition produced 11.7 responses (book: 11.80; bottle: 11.50) with 12.7 words per idea.",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "with a negative Human-Human condition effect ( B =   7.08, SE = 0.55, t =   12.79)",
    "page": 8,
-   "text_quote": "and a condition × role interaction ( B =   2.44, SE = 0.47, t =   5.20, p < .001)",
+   "text_quote": "with a negative Human-Human condition effect ( B =   7.08, SE = 0.55, t =   12.79)",
    "text_page": 7,
-   "check": "page",
-   "text_check": "page"
+   "check": "other_page",
+   "text_check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_E15_cov",
-   "estimand_id": "E15",
+   "estimate_id": "aut_elab_role_cov",
+   "estimand_id": "aut_elab_role",
    "role": "main",
-   "why_role": "Preferred full sample model with covariates.",
+   "why_role": "Interaction in the preferred covariates model.",
    "source": {
     "exhibit": "Table 3",
-    "panel": "Fixed Effects",
+    "panel": null,
     "column": "Covariates",
     "row": "Condition × Role B",
     "page": 8
    },
-   "specification": "Covariates model",
+   "specification": "Covariates model adding item type and fluency",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1410,81 +1230,150 @@
    "effect_reported": "2.56***",
    "effect_value": 2.56,
    "effect_type": "interaction",
-   "effect_units": null,
+   "effect_units": "word count",
    "se": 0.46,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "2.56***",
-   "se_cell_as_printed": "(0.46)",
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Condition × Role B | 2.44*** (0.47) | 2.56*** (0.46) | 3.15*** (0.69)",
+   "cell_as_printed": "2.56*** (0.46)",
+   "se_cell_as_printed": "2.56*** (0.46)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "while showing a slightly stronger interaction ( B =   2.56, SE = 0.46, t =   5.51, p < .001).",
    "page": 8,
    "text_quote": "while showing a slightly stronger interaction ( B =   2.56, SE = 0.46, t =   5.51, p < .001).",
    "text_page": 7,
-   "check": "page",
+   "check": "other_page",
    "text_check": "page"
   },
   {
-   "estimate_id": "est_E18",
-   "estimand_id": "E18",
-   "role": "main",
-   "why_role": "Key model restricting to human responses.",
+   "estimate_id": "aut_elab_role_base",
+   "estimand_id": "aut_elab_role",
+   "role": "supporting",
+   "why_role": "Interaction in the base model.",
    "source": {
     "exhibit": "Table 3",
-    "panel": "Fixed Effects",
-    "column": "Human-Only",
-    "row": "Condition (Human- Human)",
+    "panel": null,
+    "column": "Base",
+    "row": "Condition × Role B",
     "page": 8
    },
-   "specification": "Human-Only model",
+   "specification": "Base Model includes condition, participant role, and DAT as predictors.",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
+   "n_obs": 2970,
+   "effect_reported": "2.44***",
+   "effect_value": 2.44,
+   "effect_type": "interaction",
+   "effect_units": "word count",
+   "se": 0.47,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Group ID and Response ID",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "2.44*** (0.47)",
+   "se_cell_as_printed": "2.44*** (0.47)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and a condition × role interaction ( B =   2.44, SE = 0.47, t =   5.20, p < .001)",
+   "page": 8,
+   "text_quote": "and a condition × role interaction ( B =   2.44, SE = 0.47, t =   5.20, p < .001)",
+   "text_page": 7,
+   "check": "other_page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "aut_elab_human_only",
+   "estimand_id": "aut_elab_human",
+   "role": "main",
+   "why_role": "Main estimate restricting the sample to human responses.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Human-Only",
+    "row": "Condition (Human- Human)",
+    "page": 8
+   },
+   "specification": "Human-Only Model excludes AI-generated responses.",
+   "n_ref": null,
+   "mean_ref": 3.34,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 10.04,
+   "sd_treat": null,
    "n_obs": 2066,
    "effect_reported": "5.04***",
    "effect_value": 5.04,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "word count",
    "se": 0.64,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "5.04***",
-   "se_cell_as_printed": "(0.64)",
+   "cell_as_printed": "5.04*** (0.64)",
+   "se_cell_as_printed": "5.04*** (0.64)",
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "On average, pairs in the human-human condition produced 10 responses (book: 9.81; bottle: 10.20) with 3.34 words per idea",
+   "mean_ref_page": 5,
+   "placement_quote": "Human-Only Model excludes AI- generated responses.",
+   "placement_page": 8,
    "quote": "Condition (Human- Human) | 7.08*** (0.55) | 9.13*** (0.63) | 5.04*** (0.64)",
    "page": 8,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_E19",
-   "estimand_id": "E19",
+   "estimate_id": "aut_elab_human_role_only",
+   "estimand_id": "aut_elab_human_role",
    "role": "main",
-   "why_role": "Key model restricting to human responses.",
+   "why_role": "Main interaction estimate in the human-only sample.",
    "source": {
     "exhibit": "Table 3",
-    "panel": "Fixed Effects",
+    "panel": null,
     "column": "Human-Only",
     "row": "Condition × Role B",
     "page": 8
    },
-   "specification": "Human-Only model",
+   "specification": "Human-Only Model excludes AI-generated responses.",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1495,31 +1384,40 @@
    "effect_reported": "3.15***",
    "effect_value": 3.15,
    "effect_type": "interaction",
-   "effect_units": null,
+   "effect_units": "word count",
    "se": 0.69,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "***",
+   "p_reported": null,
    "statistic": null,
-   "cluster_level": null,
+   "cluster_level": "Group ID and Response ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
-   "cell_as_printed": "3.15***",
-   "se_cell_as_printed": "(0.69)",
-   "sign_as_printed": "effect_of_removal",
-   "quote": "Condition × Role B | 2.44*** (0.47) | 2.56*** (0.46) | 3.15*** (0.69)",
+   "cell_as_printed": "3.15*** (0.69)",
+   "se_cell_as_printed": "3.15*** (0.69)",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Human-Only Model excludes AI- generated responses.",
+   "placement_page": 8,
+   "quote": "The human-only subset model (N = 2066) showed stronger condition × role interaction ( B =   3.15, SE = 0.69, t =   4.55, p < .001)",
    "page": 8,
    "text_quote": "The human-only subset model (N = 2066) showed stronger condition × role interaction ( B =   3.15, SE = 0.69, t =   4.55, p < .001)",
    "text_page": 7,
-   "check": "page",
-   "text_check": "page"
+   "check": "other_page",
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_E20_base",
-   "estimand_id": "E20",
-   "role": "supporting",
-   "why_role": "Initial model before adding word count.",
+   "estimate_id": "story_orig_full_cov",
+   "estimand_id": "story_orig_full",
+   "role": "main",
+   "why_role": "Model with word count covariate presented as final analysis.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1527,7 +1425,7 @@
     "row": null,
     "page": 8
    },
-   "specification": "Initial model",
+   "specification": "Covariates model adding word count",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1538,19 +1436,77 @@
    "effect_reported": "0.006",
    "effect_value": 0.006,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "DSI score",
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.472,
+   "p_reported": null,
+   "statistic": "t = 0.72",
+   "cluster_level": "Group ID",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "while main effects for condition ( B = 0.006, SE = 0.008, t = 0.72, p = .472) and participant role... remained non-significant",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "fragments"
+  },
+  {
+   "estimate_id": "story_orig_full_base",
+   "estimand_id": "story_orig_full",
+   "role": "supporting",
+   "why_role": "Initial base model presented before adding word count covariate.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Base model controlling for scaled DAT and accounting for random effects of group ID",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.812,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.006",
+   "effect_value": 0.006,
+   "effect_type": "regression_coefficient",
+   "effect_units": "DSI score",
    "se": 0.008,
    "ci_low": null,
    "ci_high": null,
    "p_value": 0.431,
    "p_reported": null,
    "statistic": "t =   0.79",
-   "cluster_level": null,
+   "cluster_level": "Group ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "No significant main effects were found for condition ( B =   0.006, SE = 0.008, t =   0.79, p = .431)",
    "page": 8,
    "text_quote": null,
@@ -1558,10 +1514,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_E20_cov",
-   "estimand_id": "E20",
+   "estimate_id": "story_orig_role_cov",
+   "estimand_id": "story_orig_role",
    "role": "main",
-   "why_role": "Preferred model controlling for word count.",
+   "why_role": "Interaction in the preferred model controlling for word count.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1569,91 +1525,7 @@
     "row": null,
     "page": 8
    },
-   "specification": "Model with word count",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "0.006",
-   "effect_value": 0.006,
-   "effect_type": "regression_coefficient",
-   "effect_units": null,
-   "se": 0.008,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.472,
-   "p_reported": null,
-   "statistic": "t = 0.72",
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_removal",
-   "quote": "while main effects for condition ( B = 0.006, SE = 0.008, t = 0.72, p = .472) and participant role ( B = 0.006, SE = 0.007, t = 0.86, p = .393) remained non-significant",
-   "page": 8,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E21_base",
-   "estimand_id": "E21",
-   "role": "supporting",
-   "why_role": "Initial model before adding word count.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 8
-   },
-   "specification": "Initial model",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "0.019",
-   "effect_value": 0.019,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": 0.01,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.07,
-   "p_reported": null,
-   "statistic": "t =   1.83",
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_removal",
-   "quote": "The interaction between condition and participant role approached significance ( B =   0.019, SE = 0.010, t =   1.83, p = .070).",
-   "page": 8,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E21_cov",
-   "estimand_id": "E21",
-   "role": "main",
-   "why_role": "Preferred model controlling for word count.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 8
-   },
-   "specification": "Model with word count",
+   "specification": "Model adding word count as a predictor",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1664,19 +1536,27 @@
    "effect_reported": "0.020",
    "effect_value": 0.02,
    "effect_type": "interaction",
-   "effect_units": null,
+   "effect_units": "DSI score",
    "se": 0.01,
    "ci_low": null,
    "ci_high": null,
    "p_value": 0.045,
    "p_reported": null,
    "statistic": "t =   2.03",
-   "cluster_level": null,
+   "cluster_level": "Group ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": null,
    "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_removal",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "The interaction between condition and participant role also became significant ( B =   0.020, SE = 0.010, t =   2.03, p = .045)",
    "page": 8,
    "text_quote": null,
@@ -1684,10 +1564,60 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_E24_mw",
-   "estimand_id": "E24",
+   "estimate_id": "story_orig_role_base",
+   "estimand_id": "story_orig_role",
+   "role": "supporting",
+   "why_role": "Interaction in the base model.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Base model with scaled DAT controlling for random effects of group ID",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.019",
+   "effect_value": 0.019,
+   "effect_type": "interaction",
+   "effect_units": "DSI score",
+   "se": 0.01,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.07,
+   "p_reported": null,
+   "statistic": "t =   1.83",
+   "cluster_level": "Group ID",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The interaction between condition and participant role approached significance ( B =   0.019, SE = 0.010, t =   1.83, p = .070).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "story_div_cont_full_mw",
+   "estimand_id": "story_div_cont_full",
    "role": "main",
-   "why_role": "Main test of diversity difference between conditions for short stories.",
+   "why_role": "Primary non-parametric test comparing central tendencies.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1715,10 +1645,18 @@
    "statistic": "U = 2674",
    "cluster_level": null,
    "estimand_type": "itt",
-   "effect_type_proposed": "median_comparison",
+   "effect_type_proposed": "Mann-Whitney U",
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "The Mann- Whitney U test comparing differences in median of diversity contribution scores between Human-AI (n = 72 pairs) and Human-Human (n = 68 pairs) conditions found no significant difference in their cen - tral tendencies (U = 2674, p = .347).",
    "page": 8,
    "text_quote": null,
@@ -1726,10 +1664,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_E24_ks",
-   "estimand_id": "E24",
-   "role": "supporting",
-   "why_role": "Additional test of distributional differences.",
+   "estimate_id": "story_div_cont_full_ks",
+   "estimand_id": "story_div_cont_full",
+   "role": "robustness",
+   "why_role": "Secondary test examining overall distributional differences.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1757,21 +1695,29 @@
    "statistic": "D = 0.217",
    "cluster_level": null,
    "estimand_type": "itt",
-   "effect_type_proposed": "distribution_comparison",
+   "effect_type_proposed": "Kolmogorov-Smirnov D",
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": null,
-   "quote": "However, the Kolmogorov- Smirnov test examining overall distributional differences to determine if two independent samples are drawn from the same underlying prob - ability distribution yielded a marginally non-significant result (D = 0.217, p = .061)",
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, the Kolmogorov- Smirnov test examining overall distributional differences... yielded a marginally non-significant result (D = 0.217, p = .061)",
    "page": 8,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "fragments"
   },
   {
-   "estimate_id": "est_E26",
-   "estimand_id": "E26",
+   "estimate_id": "story_div_flow_full_reg",
+   "estimand_id": "story_div_flow_full",
    "role": "main",
-   "why_role": "Main effect in short story forward flow analysis.",
+   "why_role": "Main effect of condition from story forward flow analysis.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1779,7 +1725,7 @@
     "row": null,
     "page": 8
    },
-   "specification": "Exploratory forward flow analysis",
+   "specification": "Exploratory forward flow analysis with the sequence of sentences",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1790,7 +1736,7 @@
    "effect_reported": "0.002",
    "effect_value": 0.002,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "cosine distance",
    "se": 0.016,
    "ci_low": null,
    "ci_high": null,
@@ -1803,6 +1749,14 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "The main effect of condition was not significant ( B = 0.002, SE = 0.016, t = 0.17, p = .90).",
    "page": 8,
    "text_quote": null,
@@ -1810,10 +1764,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_E27",
-   "estimand_id": "E27",
+   "estimate_id": "story_elab_full_reg",
+   "estimand_id": "story_elab_full",
    "role": "main",
-   "why_role": "Interaction test in short story forward flow analysis.",
+   "why_role": "Only model reported estimating elaboration for creative short stories.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1821,83 +1775,49 @@
     "row": null,
     "page": 8
    },
-   "specification": "Exploratory forward flow analysis interaction with sequence",
+   "specification": "Linear mixed-effects model examining elaboration (story word count)",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
    "n_treat": null,
-   "mean_treat": null,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "0.004",
-   "effect_value": 0.004,
-   "effect_type": "interaction",
-   "effect_units": null,
-   "se": 0.002,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.018,
-   "p_reported": null,
-   "statistic": "t = 2.37",
-   "cluster_level": null,
-   "estimand_type": "itt",
-   "effect_type_proposed": null,
-   "cell_as_printed": null,
-   "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_removal",
-   "quote": "and a significant interaction between condition and running sequence ( B = 0.004, SE = 0.002, t = 2.37, p = .018).",
-   "page": 8,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E28",
-   "estimand_id": "E28",
-   "role": "main",
-   "why_role": "Main effect in short story elaboration analysis.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 8
-   },
-   "specification": "Linear mixed-effects model for word count",
-   "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
-   "n_treat": null,
-   "mean_treat": null,
+   "mean_treat": 133.36,
    "sd_treat": null,
    "n_obs": null,
    "effect_reported": "48.38",
    "effect_value": 48.38,
    "effect_type": "regression_coefficient",
-   "effect_units": null,
+   "effect_units": "word count",
    "se": 7.68,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "< .001",
+   "p_reported": "<.001",
    "statistic": "t =   6.30",
-   "cluster_level": null,
+   "cluster_level": "Group ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_removal",
-   "quote": "A significant main effect of the condition emerged ( B =   48.38, SE = 7.68, t =   6.30, p < .001)",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "A significant main effect of the condition emerged ( B =   48.38, SE = 7.68, t =   6.30, p < .001), with human-human in - teractions producing significantly fewer words compared to the AI condition.",
    "page": 8,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_E29",
-   "estimand_id": "E29",
+   "estimate_id": "story_elab_role_reg",
+   "estimand_id": "story_elab_role",
    "role": "main",
-   "why_role": "Interaction effect in short story elaboration analysis.",
+   "why_role": "Only interaction reported estimating elaboration depending on role.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -1905,7 +1825,7 @@
     "row": null,
     "page": 8
    },
-   "specification": "Linear mixed-effects model for word count interaction",
+   "specification": "Linear mixed-effects model interaction term",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -1916,19 +1836,27 @@
    "effect_reported": "7.14",
    "effect_value": 7.14,
    "effect_type": "interaction",
-   "effect_units": null,
+   "effect_units": "word count",
    "se": 8.05,
    "ci_low": null,
    "ci_high": null,
    "p_value": 0.377,
    "p_reported": null,
    "statistic": "t = 0.89",
-   "cluster_level": null,
+   "cluster_level": "Group ID",
    "estimand_type": "itt",
    "effect_type_proposed": null,
    "cell_as_printed": null,
    "se_cell_as_printed": null,
-   "sign_as_printed": "effect_of_removal",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "However, the interaction between condition and participant role was not significant ( B = 7.14, SE = 8.05, t = 0.89, p = .377)",
    "page": 8,
    "text_quote": null,
@@ -1948,30 +1876,28 @@
     ]
    ],
    "outcomes": [
-    "O1"
+    "aut_originality"
    ],
    "estimands": [
-    "E1",
-    "E2",
-    "E3",
-    "E4",
-    "E5",
-    "E6",
-    "E7"
+    "aut_orig_full",
+    "aut_orig_role",
+    "aut_orig_human",
+    "aut_orig_human_role",
+    "aut_orig_random_human"
    ],
    "estimates": [
-    "est_E1_base",
-    "est_E1_cov",
-    "est_E2_base",
-    "est_E2_cov",
-    "est_E5",
-    "est_E6",
-    "est_E7"
+    "aut_orig_full_cov",
+    "aut_orig_full_base",
+    "aut_orig_role_cov",
+    "aut_orig_role_base",
+    "aut_orig_human_only",
+    "aut_orig_human_role_only",
+    "aut_orig_random_human"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+    "level_quote": "After providing informed consent via Qualtrics, participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -1985,11 +1911,13 @@
      "ai_vs_no_ai",
      "interaction"
     ],
-    "cluster_levels": [],
+    "cluster_levels": [
+     "Group ID and Response ID"
+    ],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Human-Human condition",
+      "label": "Human-Human",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -1997,20 +1925,20 @@
       "ai_measure": null,
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 136
      },
      {
       "arm_id": "T1",
-      "label": "Human-AI condition",
+      "label": "Human-AI",
       "is_reference": false,
       "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 72
      }
     ]
@@ -2027,20 +1955,20 @@
     ]
    ],
    "outcomes": [
-    "O2"
+    "aut_diversity_variance"
    ],
    "estimands": [
-    "E8",
-    "E9"
+    "aut_div_var_full",
+    "aut_div_var_human"
    ],
    "estimates": [
-    "est_E8",
-    "est_E9"
+    "aut_div_var_full_levene",
+    "aut_div_var_human_levene"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+    "level_quote": "After providing informed consent via Qualtrics, participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -2057,7 +1985,7 @@
     "arms": [
      {
       "arm_id": "C",
-      "label": "Human-Human condition",
+      "label": "Human-Human",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -2065,20 +1993,20 @@
       "ai_measure": null,
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 136
      },
      {
       "arm_id": "T1",
-      "label": "Human-AI condition",
+      "label": "Human-AI",
       "is_reference": false,
       "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 72
      }
     ]
@@ -2095,243 +2023,20 @@
     ]
    ],
    "outcomes": [
-    "O3"
+    "aut_diversity_flow"
    ],
    "estimands": [
-    "E10",
-    "E11",
-    "E12",
-    "E13"
+    "aut_div_flow_full",
+    "aut_div_flow_human"
    ],
    "estimates": [
-    "est_E10",
-    "est_E11",
-    "est_E12",
-    "est_E13"
+    "aut_div_flow_full_reg",
+    "aut_div_flow_human_reg"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
-    "level_page": 3,
-    "level_check": "page",
-    "study_unit_of_analysis": "individual",
-    "measured_on": [
-     "output"
-    ],
-    "estimand_types": [
-     "None"
-    ],
-    "contrast_types": [
-     "ai_vs_no_ai",
-     "interaction"
-    ],
-    "cluster_levels": [],
-    "arms": [
-     {
-      "arm_id": "C",
-      "label": "Human-Human condition",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "crowdworkers_online_panel",
-      "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
-      "n_arm": 136
-     },
-     {
-      "arm_id": "T1",
-      "label": "Human-AI condition",
-      "is_reference": false,
-      "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
-      "is_agentic": false,
-      "ai_measure": "experimental_access",
-      "sample_population_type": "crowdworkers_online_panel",
-      "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
-      "n_arm": 72
-     }
-    ]
-   }
-  },
-  {
-   "id": "U4",
-   "task": "T1",
-   "category": "productivity_time",
-   "arm_pairs": [
-    [
-     "T1",
-     "C"
-    ]
-   ],
-   "outcomes": [
-    "O4"
-   ],
-   "estimands": [
-    "E14",
-    "E15",
-    "E16",
-    "E17",
-    "E18",
-    "E19"
-   ],
-   "estimates": [
-    "est_E14_base",
-    "est_E14_cov",
-    "est_E15_base",
-    "est_E15_cov",
-    "est_E18",
-    "est_E19"
-   ],
-   "attributes": {
-    "level": "individual",
-    "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
-    "level_page": 3,
-    "level_check": "page",
-    "study_unit_of_analysis": "individual",
-    "measured_on": [
-     "output"
-    ],
-    "estimand_types": [
-     "None"
-    ],
-    "contrast_types": [
-     "ai_vs_no_ai",
-     "interaction"
-    ],
-    "cluster_levels": [],
-    "arms": [
-     {
-      "arm_id": "C",
-      "label": "Human-Human condition",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "crowdworkers_online_panel",
-      "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
-      "n_arm": 136
-     },
-     {
-      "arm_id": "T1",
-      "label": "Human-AI condition",
-      "is_reference": false,
-      "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
-      "is_agentic": false,
-      "ai_measure": "experimental_access",
-      "sample_population_type": "crowdworkers_online_panel",
-      "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
-      "n_arm": 72
-     }
-    ]
-   }
-  },
-  {
-   "id": "U5",
-   "task": "T2",
-   "category": "productivity_quality",
-   "arm_pairs": [
-    [
-     "T1",
-     "C"
-    ]
-   ],
-   "outcomes": [
-    "O5"
-   ],
-   "estimands": [
-    "E20",
-    "E21",
-    "E22",
-    "E23"
-   ],
-   "estimates": [
-    "est_E20_base",
-    "est_E20_cov",
-    "est_E21_base",
-    "est_E21_cov"
-   ],
-   "attributes": {
-    "level": "individual",
-    "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
-    "level_page": 3,
-    "level_check": "page",
-    "study_unit_of_analysis": "individual",
-    "measured_on": [
-     "output"
-    ],
-    "estimand_types": [
-     "None"
-    ],
-    "contrast_types": [
-     "ai_vs_no_ai",
-     "interaction"
-    ],
-    "cluster_levels": [],
-    "arms": [
-     {
-      "arm_id": "C",
-      "label": "Human-Human condition",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "crowdworkers_online_panel",
-      "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
-      "n_arm": 136
-     },
-     {
-      "arm_id": "T1",
-      "label": "Human-AI condition",
-      "is_reference": false,
-      "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
-      "is_agentic": false,
-      "ai_measure": "experimental_access",
-      "sample_population_type": "crowdworkers_online_panel",
-      "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
-      "n_arm": 72
-     }
-    ]
-   }
-  },
-  {
-   "id": "U6",
-   "task": "T2",
-   "category": "performance_dispersion",
-   "arm_pairs": [
-    [
-     "T1",
-     "C"
-    ]
-   ],
-   "outcomes": [
-    "O6"
-   ],
-   "estimands": [
-    "E24",
-    "E25"
-   ],
-   "estimates": [
-    "est_E24_mw",
-    "est_E24_ks"
-   ],
-   "attributes": {
-    "level": "individual",
-    "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+    "level_quote": "After providing informed consent via Qualtrics, participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -2348,7 +2053,7 @@
     "arms": [
      {
       "arm_id": "C",
-      "label": "Human-Human condition",
+      "label": "Human-Human",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -2356,27 +2061,177 @@
       "ai_measure": null,
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 136
      },
      {
       "arm_id": "T1",
-      "label": "Human-AI condition",
+      "label": "Human-AI",
       "is_reference": false,
       "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 72
      }
     ]
    }
   },
   {
-   "id": "U7",
+   "id": "U4",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "aut_elaboration"
+   ],
+   "estimands": [
+    "aut_elab_full",
+    "aut_elab_role",
+    "aut_elab_human",
+    "aut_elab_human_role"
+   ],
+   "estimates": [
+    "aut_elab_full_cov",
+    "aut_elab_full_base",
+    "aut_elab_role_cov",
+    "aut_elab_role_base",
+    "aut_elab_human_only",
+    "aut_elab_human_role_only"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "After providing informed consent via Qualtrics, participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "Group ID and Response ID"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-Human",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific",
+      "n_arm": 136
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human-AI",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4o",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific",
+      "n_arm": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "story_originality"
+   ],
+   "estimands": [
+    "story_orig_full",
+    "story_orig_role"
+   ],
+   "estimates": [
+    "story_orig_full_cov",
+    "story_orig_full_base",
+    "story_orig_role_cov",
+    "story_orig_role_base"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "After providing informed consent via Qualtrics, participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "Group ID"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-Human",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific",
+      "n_arm": 136
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human-AI",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4o",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific",
+      "n_arm": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
    "task": "T2",
    "category": "output_diversity",
    "arm_pairs": [
@@ -2386,20 +2241,22 @@
     ]
    ],
    "outcomes": [
-    "O7"
+    "story_diversity_contribution",
+    "story_diversity_flow"
    ],
    "estimands": [
-    "E26",
-    "E27"
+    "story_div_cont_full",
+    "story_div_flow_full"
    ],
    "estimates": [
-    "est_E26",
-    "est_E27"
+    "story_div_cont_full_mw",
+    "story_div_cont_full_ks",
+    "story_div_flow_full_reg"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+    "level_quote": "After providing informed consent via Qualtrics, participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -2410,14 +2267,13 @@
      "None"
     ],
     "contrast_types": [
-     "ai_vs_no_ai",
-     "interaction"
+     "ai_vs_no_ai"
     ],
     "cluster_levels": [],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Human-Human condition",
+      "label": "Human-Human",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -2425,29 +2281,29 @@
       "ai_measure": null,
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 136
      },
      {
       "arm_id": "T1",
-      "label": "Human-AI condition",
+      "label": "Human-AI",
       "is_reference": false,
       "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 72
      }
     ]
    }
   },
   {
-   "id": "U8",
+   "id": "U7",
    "task": "T2",
-   "category": "productivity_time",
+   "category": "other",
    "arm_pairs": [
     [
      "T1",
@@ -2455,20 +2311,20 @@
     ]
    ],
    "outcomes": [
-    "O8"
+    "story_elaboration"
    ],
    "estimands": [
-    "E28",
-    "E29"
+    "story_elab_full",
+    "story_elab_role"
    ],
    "estimates": [
-    "est_E28",
-    "est_E29"
+    "story_elab_full_reg",
+    "story_elab_role_reg"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.",
+    "level_quote": "After providing informed consent via Qualtrics, participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).",
     "level_page": 3,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -2482,11 +2338,13 @@
      "ai_vs_no_ai",
      "interaction"
     ],
-    "cluster_levels": [],
+    "cluster_levels": [
+     "Group ID"
+    ],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Human-Human condition",
+      "label": "Human-Human",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -2494,20 +2352,20 @@
       "ai_measure": null,
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 136
      },
      {
       "arm_id": "T1",
-      "label": "Human-AI condition",
+      "label": "Human-AI",
       "is_reference": false,
       "ai_model": "ChatGPT-4o",
-      "ai_role": "other",
+      "ai_role": "ai_as_counterpart",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "residents of the United States who maintained a minimum Prolific approval rating of 99%",
+      "sample_population": "Prolific",
       "n_arm": 72
      }
     ]
@@ -2517,23 +2375,13 @@
  "task_evidence": {
   "T1": [
    {
-    "chunk": "P20",
-    "page": 3,
-    "text": "For an independent two-samples t -test with a small effect size ( d = 0.35), a significance level of 0.05, and a power of 0.8 to minimize Type II errors, a minimum sample size of 65 pairs per group was required to detect a statistically significant difference. Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition. To ensure high data quality and a standardized demographic context, recruitment was restricted to cur rent residents of the United States who maintained a minimum Prolific approval rating of 99%.",
-    "found": true,
-    "informs": [
-     "knowledge_education",
-     "what_was_done"
-    ],
-    "words": 99
-   },
-   {
     "chunk": "P21",
     "page": 3,
     "text": "In exchange for their participation for 30 min, participants received $6. Materials and procedure Participants completed two collaborative tasks, a verbal creativity task, and several questionnaires. Upon clicking the study link, they were first presented with the consent page and could only proceed after providing consent. The experiment was administered on Qualtrics, while the collaborative tasks were hosted on a custom external website. The matching of human participants was performed using the SMAR - TRIQS platform, a free, open-source tool for interactive Qualtrics ex periments involving communication between multiple human participants or chatbots ( Molnar, 2019 ).",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "resources_context"
     ],
     "words": 97
    },
@@ -2547,6 +2395,16 @@
      "interdependence"
     ],
     "words": 104
+   },
+   {
+    "chunk": "P23",
+    "page": 3,
+    "text": "After finishing the collabo rative tasks, each participant individually completed a test of verbal creative ability; then, they answered a series of questions regarding their perception of their partner and their general perception of AI. Finally, they answered personality and demographic questions. The full exper imental workflow is summarized in Fig. 1 . The study used prompt engineering to engage ChatGPT-4o as a creativity collaborator in the human-AI condition, tasking the model with generating original ideas for both the Alternate Uses Task (AUT) and creative short story writing. This means prompts were carefully designed with explicit constraints and instructions, so that it served as a creative and useful collaborator in the relevant tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 113
    },
    {
     "chunk": "P24",
@@ -2575,7 +2433,9 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification"
+     "goal_path_specification",
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 90
    },
@@ -2587,19 +2447,10 @@
     "informs": [
      "what_was_done",
      "goal_path_specification",
-     "interdependence"
+     "interdependence",
+     "knowledge_education"
     ],
     "words": 101
-   },
-   {
-    "chunk": "P32",
-    "page": 4,
-    "text": "To verify participant attention and manipulation awareness, attention check questions were administered. Participants were asked to identify whether they were told they were working with another human participant or AI based on the study instructions, and separately to report their own perception of their partner's identity. An honesty check inquired whether participants used external internet or AI resources during the study, with assurance that responses would not affect their compensation. Participants' data were removed if they admitted to using external internet or AI resources not provided to them during the study.",
-    "found": true,
-    "informs": [
-     "resources_context"
-    ],
-    "words": 91
    },
    {
     "chunk": "P74",
@@ -2624,23 +2475,13 @@
   ],
   "T2": [
    {
-    "chunk": "P20",
-    "page": 3,
-    "text": "For an independent two-samples t -test with a small effect size ( d = 0.35), a significance level of 0.05, and a power of 0.8 to minimize Type II errors, a minimum sample size of 65 pairs per group was required to detect a statistically significant difference. Upon taking part in the study, par ticipants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition. To ensure high data quality and a standardized demographic context, recruitment was restricted to cur rent residents of the United States who maintained a minimum Prolific approval rating of 99%.",
-    "found": true,
-    "informs": [
-     "knowledge_education",
-     "what_was_done"
-    ],
-    "words": 99
-   },
-   {
     "chunk": "P21",
     "page": 3,
     "text": "In exchange for their participation for 30 min, participants received $6. Materials and procedure Participants completed two collaborative tasks, a verbal creativity task, and several questionnaires. Upon clicking the study link, they were first presented with the consent page and could only proceed after providing consent. The experiment was administered on Qualtrics, while the collaborative tasks were hosted on a custom external website. The matching of human participants was performed using the SMAR - TRIQS platform, a free, open-source tool for interactive Qualtrics ex periments involving communication between multiple human participants or chatbots ( Molnar, 2019 ).",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "resources_context"
     ],
     "words": 97
    },
@@ -2654,6 +2495,16 @@
      "interdependence"
     ],
     "words": 104
+   },
+   {
+    "chunk": "P23",
+    "page": 3,
+    "text": "After finishing the collabo rative tasks, each participant individually completed a test of verbal creative ability; then, they answered a series of questions regarding their perception of their partner and their general perception of AI. Finally, they answered personality and demographic questions. The full exper imental workflow is summarized in Fig. 1 . The study used prompt engineering to engage ChatGPT-4o as a creativity collaborator in the human-AI condition, tasking the model with generating original ideas for both the Alternate Uses Task (AUT) and creative short story writing. This means prompts were carefully designed with explicit constraints and instructions, so that it served as a creative and useful collaborator in the relevant tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 113
    },
    {
     "chunk": "P24",
@@ -2673,7 +2524,9 @@
     "informs": [
      "what_was_done",
      "goal_path_specification",
-     "interdependence"
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
     ],
     "words": 107
    },
@@ -2683,19 +2536,10 @@
     "text": "Participants were given a total of 10 min to complete the story. Divergent semantic integration (DSI; Johnson et al., 2022 ) was used as a calculation of the story's creativity by computing the semantic distance between all pairs of words in the story text. A higher DSI score reflects greater integration of semantically diverse ideas within narra tives and higher originality. Verbal Creative Thinking Ability. To assess each individual's baseline level of verbal creative thinking ability, the Divergent Associ ation Task (DAT) was used. In this task, participants are asked to generate 10 unrelated words (excluding proper nouns and technical terms) “ that are as different from each other as possible, in all meanings and uses of the words ” ( Haase et al., 2025 ; Olson et al., 2021 ).",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "goal_path_specification"
     ],
     "words": 131
-   },
-   {
-    "chunk": "P32",
-    "page": 4,
-    "text": "To verify participant attention and manipulation awareness, attention check questions were administered. Participants were asked to identify whether they were told they were working with another human participant or AI based on the study instructions, and separately to report their own perception of their partner's identity. An honesty check inquired whether participants used external internet or AI resources during the study, with assurance that responses would not affect their compensation. Participants' data were removed if they admitted to using external internet or AI resources not provided to them during the study.",
-    "found": true,
-    "informs": [
-     "resources_context"
-    ],
-    "words": 91
    },
    {
     "chunk": "P74",
@@ -2826,13 +2670,12 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E1_base",
-    "est_E1_cov",
-    "est_E14_base",
-    "est_E14_cov",
-    "est_E20_base",
-    "est_E20_cov",
-    "est_E28"
+    "aut_orig_full_cov",
+    "aut_orig_full_base",
+    "aut_elab_full_cov",
+    "story_orig_full_cov",
+    "story_orig_full_base",
+    "story_elab_full_reg"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2853,13 +2696,13 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E1_base",
-    "est_E5",
-    "est_E7",
-    "est_E8",
-    "est_E20_base",
-    "est_E24_mw",
-    "est_E24_ks"
+    "aut_orig_human_only",
+    "aut_orig_random_human",
+    "aut_div_var_full_levene",
+    "aut_div_var_human_levene",
+    "story_orig_full_cov",
+    "story_div_cont_full_mw",
+    "story_div_flow_full_reg"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2880,11 +2723,10 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E10",
-    "est_E12",
-    "est_E14_base",
-    "est_E27",
-    "est_E28"
+    "aut_div_flow_full_reg",
+    "aut_div_flow_human_reg",
+    "aut_elab_full_cov",
+    "story_elab_full_reg"
    ],
    "coverage": "consistent",
    "why": null,
@@ -2912,154 +2754,10 @@
  ],
  "atomic_claims": [
   {
-   "id": "A5_U1",
+   "id": "c1",
    "sentence_id": "A5",
-   "statement": "The apparent advantage of AI in producing higher output quality (originality) on the Alternate Uses Task is illusory, as it is driven by verbosity rather than actual enhanced creativity.",
-   "unit_id": "U1",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I55",
-    "I60"
-   ],
-   "conclusion_ids": [
-    "D3",
-    "D6",
-    "D8",
-    "D9",
-    "D10",
-    "D74"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I55",
-     "page": 2,
-     "text": "However, the specific impact on human cognitive responses remains underexplored, particularly whether AI collaboration enhances or diminishes the originality of human ideas."
-    },
-    {
-     "id": "I60",
-     "page": 3,
-     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D3",
-     "page": 9,
-     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
-     "id": "D8",
-     "page": 9,
-     "text": "Supporting our first hypothesis, human-AI collaboration initially appeared to produce more original ideas than human-human teams, consistent with previous findings ( Hubert et al., 2024 ; B. C. Lee & Chung, 2024 ; Luchini et al., 2025 ; Urban et al., 2024 )."
-    },
-    {
-     "id": "D9",
-     "page": 9,
-     "text": "However, this apparent advantage disappeared when controlling for response length, fluency, and item-level effects."
-    },
-    {
-     "id": "D10",
-     "page": 9,
-     "text": "The initial “ AI advantage ” ap pears to be an artifact of AI's tendency to produce longer, more elaborate responses."
-    },
-    {
-     "id": "D74",
-     "page": 11,
-     "text": "Our findings demonstrate that AI collaborations do not guar antee enhanced originality; instead, controlling for verbosity results in worse originality in humans."
-    }
-   ],
-   "numbers_in_restatements": [
-    "1,"
-   ]
-  },
-  {
-   "id": "A5_U5",
-   "sentence_id": "A5",
-   "statement": "The apparent advantage of AI in producing higher output quality (originality) on the Creative Short Story Task is illusory, as it is driven by verbosity rather than actual enhanced creativity.",
-   "unit_id": "U5",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I55",
-    "I60"
-   ],
-   "conclusion_ids": [
-    "D3",
-    "D6",
-    "D8",
-    "D9",
-    "D10",
-    "D23",
-    "D74"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I55",
-     "page": 2,
-     "text": "However, the specific impact on human cognitive responses remains underexplored, particularly whether AI collaboration enhances or diminishes the originality of human ideas."
-    },
-    {
-     "id": "I60",
-     "page": 3,
-     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D3",
-     "page": 9,
-     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
-     "id": "D8",
-     "page": 9,
-     "text": "Supporting our first hypothesis, human-AI collaboration initially appeared to produce more original ideas than human-human teams, consistent with previous findings ( Hubert et al., 2024 ; B. C. Lee & Chung, 2024 ; Luchini et al., 2025 ; Urban et al., 2024 )."
-    },
-    {
-     "id": "D9",
-     "page": 9,
-     "text": "However, this apparent advantage disappeared when controlling for response length, fluency, and item-level effects."
-    },
-    {
-     "id": "D10",
-     "page": 9,
-     "text": "The initial “ AI advantage ” ap pears to be an artifact of AI's tendency to produce longer, more elaborate responses."
-    },
-    {
-     "id": "D23",
-     "page": 10,
-     "text": "In creative short stories, originality remained constant across conditions, though starting first (Role A) only boosted creativity in human-human collaborations."
-    },
-    {
-     "id": "D74",
-     "page": 11,
-     "text": "Our findings demonstrate that AI collaborations do not guar antee enhanced originality; instead, controlling for verbosity results in worse originality in humans."
-    }
-   ],
-   "numbers_in_restatements": [
-    "1,"
-   ]
-  },
-  {
-   "id": "A5_U4",
-   "sentence_id": "A5",
-   "statement": "Collaboration with AI led to increased response verbosity (elaboration) on the Alternate Uses Task.",
-   "unit_id": "U4",
+   "statement": "Output elaboration and verbosity across creative collaborative tasks: higher with AI, driving an apparent advantage.",
+   "unit_id": null,
    "number": null,
    "direction": "better",
    "subgroup_or_horizon": null,
@@ -3067,11 +2765,8 @@
     "I62"
    ],
    "conclusion_ids": [
-    "D5",
-    "D6",
     "D10",
-    "D51",
-    "D76"
+    "D11"
    ],
    "source": "abstract",
    "intro": [
@@ -3083,556 +2778,465 @@
    ],
    "conclusion": [
     {
-     "id": "D5",
-     "page": 9,
-     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
      "id": "D10",
      "page": 9,
      "text": "The initial “ AI advantage ” ap pears to be an artifact of AI's tendency to produce longer, more elaborate responses."
     },
     {
-     "id": "D51",
-     "page": 11,
-     "text": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
-    },
-    {
-     "id": "D76",
-     "page": 11,
-     "text": "While humans produce longer responses when working with AI partners, this may be due to anchoring effects from AI's elaborate outputs."
-    }
-   ],
-   "numbers_in_restatements": [
-    "3",
-    "3,"
-   ]
-  },
-  {
-   "id": "A5_U8",
-   "sentence_id": "A5",
-   "statement": "Collaboration with AI led to increased response verbosity (elaboration) on the Creative Short Story Task.",
-   "unit_id": "U8",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I62"
-   ],
-   "conclusion_ids": [
-    "D5",
-    "D6",
-    "D10",
-    "D51",
-    "D76"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I62",
-     "page": 3,
-     "text": "Third, we hypothesize that AI collaborations will result in higher elaboration ( Nijstad & Stroebe, 2006 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D5",
+     "id": "D11",
      "page": 9,
-     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
-     "id": "D10",
-     "page": 9,
-     "text": "The initial “ AI advantage ” ap pears to be an artifact of AI's tendency to produce longer, more elaborate responses."
-    },
-    {
-     "id": "D51",
-     "page": 11,
-     "text": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
-    },
-    {
-     "id": "D76",
-     "page": 11,
-     "text": "While humans produce longer responses when working with AI partners, this may be due to anchoring effects from AI's elaborate outputs."
-    }
-   ],
-   "numbers_in_restatements": [
-    "3",
-    "3,"
-   ]
-  },
-  {
-   "id": "A6_U1",
-   "sentence_id": "A6",
-   "statement": "Collaboration with AI partners negatively impacted the humans' own idea originality on the Alternate Uses Task compared to human-human partnerships.",
-   "unit_id": "U1",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I55",
-    "I60"
-   ],
-   "conclusion_ids": [
-    "D3",
-    "D6",
-    "D16",
-    "D74"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I55",
-     "page": 2,
-     "text": "However, the specific impact on human cognitive responses remains underexplored, particularly whether AI collaboration enhances or diminishes the originality of human ideas."
-    },
-    {
-     "id": "I60",
-     "page": 3,
-     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D3",
-     "page": 9,
-     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
-     "id": "D16",
-     "page": 10,
-     "text": "collaboration was shown to produce more original responses than humans in the human-AI collaboration."
-    },
-    {
-     "id": "D74",
-     "page": 11,
-     "text": "Our findings demonstrate that AI collaborations do not guar antee enhanced originality; instead, controlling for verbosity results in worse originality in humans."
-    }
-   ],
-   "numbers_in_restatements": [
-    "1,"
-   ]
-  },
-  {
-   "id": "A6_U5",
-   "sentence_id": "A6",
-   "statement": "Collaboration with AI partners negatively impacted the humans' own idea originality on the Creative Short Story Task compared to human-human partnerships.",
-   "unit_id": "U5",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I55",
-    "I60"
-   ],
-   "conclusion_ids": [
-    "D3",
-    "D6",
-    "D16",
-    "D23",
-    "D74"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I55",
-     "page": 2,
-     "text": "However, the specific impact on human cognitive responses remains underexplored, particularly whether AI collaboration enhances or diminishes the originality of human ideas."
-    },
-    {
-     "id": "I60",
-     "page": 3,
-     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D3",
-     "page": 9,
-     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
-     "id": "D16",
-     "page": 10,
-     "text": "collaboration was shown to produce more original responses than humans in the human-AI collaboration."
-    },
-    {
-     "id": "D23",
-     "page": 10,
-     "text": "In creative short stories, originality remained constant across conditions, though starting first (Role A) only boosted creativity in human-human collaborations."
-    },
-    {
-     "id": "D74",
-     "page": 11,
-     "text": "Our findings demonstrate that AI collaborations do not guar antee enhanced originality; instead, controlling for verbosity results in worse originality in humans."
-    }
-   ],
-   "numbers_in_restatements": [
-    "1,"
-   ]
-  },
-  {
-   "id": "A6_U3",
-   "sentence_id": "A6",
-   "statement": "Human-AI collaboration failed to enhance the diversity of ideas on the Alternate Uses Task relative to human-human collaboration.",
-   "unit_id": "U3",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I61"
-   ],
-   "conclusion_ids": [
-    "D4",
-    "D6",
-    "D34",
-    "D36",
-    "D59",
-    "D77"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I61",
-     "page": 3,
-     "text": "Second, we predict that human collaborations will generate more diverse ideas than AI collab orations, as human collaborators bring varied experiences and cognitive starting points ( Fink et al., 2012 ), while AI tends toward interaction patterns involving prompting and responsive agreement ( Malmqvist, 2024 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D4",
-     "page": 9,
-     "text": "For hypothesis 2, human-human pairs showed greater semantic diversity."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
-     "id": "D34",
-     "page": 10,
-     "text": "Hypothesis 2: diversity Our second hypothesis that human collaboration will be more diverse was supported."
-    },
-    {
-     "id": "D36",
-     "page": 10,
-     "text": "In both the AUT and creative short story, forward flow analysis showed that human collaboration had higher semantic jumps."
-    },
-    {
-     "id": "D59",
-     "page": 11,
-     "text": "Second, the evidence affirms the enduring value of human-human collaboration for creative endeavors, as it sustains greater semantic diversity and mitigates the trend toward creative ho mogeneity observed with AI over time."
-    },
-    {
-     "id": "D77",
-     "page": 11,
-     "text": "In contrast, human- human collaborations promote continuous exploration of semantic space over time and foster relationship dynamics that encourage sus tained cognitive engagement."
-    }
-   ],
-   "numbers_in_restatements": [
-    "2",
-    "2,"
-   ]
-  },
-  {
-   "id": "A6_U7",
-   "sentence_id": "A6",
-   "statement": "Human-AI collaboration failed to enhance the diversity of ideas on the Creative Short Story Task relative to human-human collaboration.",
-   "unit_id": "U7",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I61"
-   ],
-   "conclusion_ids": [
-    "D4",
-    "D6",
-    "D34",
-    "D36",
-    "D59",
-    "D77"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I61",
-     "page": 3,
-     "text": "Second, we predict that human collaborations will generate more diverse ideas than AI collab orations, as human collaborators bring varied experiences and cognitive starting points ( Fink et al., 2012 ), while AI tends toward interaction patterns involving prompting and responsive agreement ( Malmqvist, 2024 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D4",
-     "page": 9,
-     "text": "For hypothesis 2, human-human pairs showed greater semantic diversity."
-    },
-    {
-     "id": "D6",
-     "page": 9,
-     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
-    },
-    {
-     "id": "D34",
-     "page": 10,
-     "text": "Hypothesis 2: diversity Our second hypothesis that human collaboration will be more diverse was supported."
-    },
-    {
-     "id": "D36",
-     "page": 10,
-     "text": "In both the AUT and creative short story, forward flow analysis showed that human collaboration had higher semantic jumps."
-    },
-    {
-     "id": "D59",
-     "page": 11,
-     "text": "Second, the evidence affirms the enduring value of human-human collaboration for creative endeavors, as it sustains greater semantic diversity and mitigates the trend toward creative ho mogeneity observed with AI over time."
-    },
-    {
-     "id": "D77",
-     "page": 11,
-     "text": "In contrast, human- human collaborations promote continuous exploration of semantic space over time and foster relationship dynamics that encourage sus tained cognitive engagement."
-    }
-   ],
-   "numbers_in_restatements": [
-    "2",
-    "2,"
-   ]
-  },
-  {
-   "id": "A7_U4",
-   "sentence_id": "A7",
-   "statement": "Current generative AI systems produced more verbose outputs (elaboration) on the Alternate Uses Task than human partners.",
-   "unit_id": "U4",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I62"
-   ],
-   "conclusion_ids": [
-    "D5",
-    "D51",
-    "D76"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I62",
-     "page": 3,
-     "text": "Third, we hypothesize that AI collaborations will result in higher elaboration ( Nijstad & Stroebe, 2006 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D5",
-     "page": 9,
-     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-    },
-    {
-     "id": "D51",
-     "page": 11,
-     "text": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
-    },
-    {
-     "id": "D76",
-     "page": 11,
-     "text": "While humans produce longer responses when working with AI partners, this may be due to anchoring effects from AI's elaborate outputs."
-    }
-   ],
-   "numbers_in_restatements": [
-    "3",
-    "3,"
-   ]
-  },
-  {
-   "id": "A7_U8",
-   "sentence_id": "A7",
-   "statement": "Current generative AI systems produced more verbose outputs (elaboration) on the Creative Short Story Task than human partners.",
-   "unit_id": "U8",
-   "number": null,
-   "direction": "better",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I62"
-   ],
-   "conclusion_ids": [
-    "D5",
-    "D51",
-    "D76"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I62",
-     "page": 3,
-     "text": "Third, we hypothesize that AI collaborations will result in higher elaboration ( Nijstad & Stroebe, 2006 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D5",
-     "page": 9,
-     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-    },
-    {
-     "id": "D51",
-     "page": 11,
-     "text": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
-    },
-    {
-     "id": "D76",
-     "page": 11,
-     "text": "While humans produce longer responses when working with AI partners, this may be due to anchoring effects from AI's elaborate outputs."
-    }
-   ],
-   "numbers_in_restatements": [
-    "3",
-    "3,"
-   ]
-  },
-  {
-   "id": "A7_U3",
-   "sentence_id": "A7",
-   "statement": "Generative AI systems do not replicate the collective creativity and diversity that strengthened over time in human-human collaborations on the Alternate Uses Task.",
-   "unit_id": "U3",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": "over time",
-   "intro_ids": [
-    "I61"
-   ],
-   "conclusion_ids": [
-    "D36",
-    "D37",
-    "D38",
-    "D59",
-    "D77"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I61",
-     "page": 3,
-     "text": "Second, we predict that human collaborations will generate more diverse ideas than AI collab orations, as human collaborators bring varied experiences and cognitive starting points ( Fink et al., 2012 ), while AI tends toward interaction patterns involving prompting and responsive agreement ( Malmqvist, 2024 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D36",
-     "page": 10,
-     "text": "In both the AUT and creative short story, forward flow analysis showed that human collaboration had higher semantic jumps."
-    },
-    {
-     "id": "D37",
-     "page": 10,
-     "text": "A potential explanation is that the current AI systems may lack the capacity to elicit the type of conceptual leaps that lead to progressively divergent idea evolution over time."
-    },
-    {
-     "id": "D38",
-     "page": 10,
-     "text": "A recent study supports this finding in that AI usage trends toward homogeneity over time, calling it a ‘creative scar inked in the temporal creativity trajec tory ’ ( Zhou et al., 2026 )."
-    },
-    {
-     "id": "D59",
-     "page": 11,
-     "text": "Second, the evidence affirms the enduring value of human-human collaboration for creative endeavors, as it sustains greater semantic diversity and mitigates the trend toward creative ho mogeneity observed with AI over time."
-    },
-    {
-     "id": "D77",
-     "page": 11,
-     "text": "In contrast, human- human collaborations promote continuous exploration of semantic space over time and foster relationship dynamics that encourage sus tained cognitive engagement."
+     "text": "This is aligned with literature highlighting AI's ‘elaboration bias ’ when scored by another AI ( Tang et al., 2024 ), where longer re sponses receive higher originality scores simply due to its verbosity."
     }
    ],
    "numbers_in_restatements": []
   },
   {
-   "id": "A7_U7",
-   "sentence_id": "A7",
-   "statement": "Generative AI systems do not replicate the collective creativity and diversity that strengthened over time in human-human collaborations on the Creative Short Story Task.",
-   "unit_id": "U7",
-   "number": null,
-   "direction": "worse",
-   "subgroup_or_horizon": "over time",
-   "intro_ids": [
-    "I61"
-   ],
-   "conclusion_ids": [
-    "D36",
-    "D37",
-    "D38",
-    "D59",
-    "D77"
-   ],
-   "source": "abstract",
-   "intro": [
-    {
-     "id": "I61",
-     "page": 3,
-     "text": "Second, we predict that human collaborations will generate more diverse ideas than AI collab orations, as human collaborators bring varied experiences and cognitive starting points ( Fink et al., 2012 ), while AI tends toward interaction patterns involving prompting and responsive agreement ( Malmqvist, 2024 )."
-    }
-   ],
-   "conclusion": [
-    {
-     "id": "D36",
-     "page": 10,
-     "text": "In both the AUT and creative short story, forward flow analysis showed that human collaboration had higher semantic jumps."
-    },
-    {
-     "id": "D37",
-     "page": 10,
-     "text": "A potential explanation is that the current AI systems may lack the capacity to elicit the type of conceptual leaps that lead to progressively divergent idea evolution over time."
-    },
-    {
-     "id": "D38",
-     "page": 10,
-     "text": "A recent study supports this finding in that AI usage trends toward homogeneity over time, calling it a ‘creative scar inked in the temporal creativity trajec tory ’ ( Zhou et al., 2026 )."
-    },
-    {
-     "id": "D59",
-     "page": 11,
-     "text": "Second, the evidence affirms the enduring value of human-human collaboration for creative endeavors, as it sustains greater semantic diversity and mitigates the trend toward creative ho mogeneity observed with AI over time."
-    },
-    {
-     "id": "D77",
-     "page": 11,
-     "text": "In contrast, human- human collaborations promote continuous exploration of semantic space over time and foster relationship dynamics that encourage sus tained cognitive engagement."
-    }
-   ],
-   "numbers_in_restatements": []
-  },
-  {
-   "id": "d1",
-   "sentence_id": "D35",
-   "statement": "While we observed a wider range of originality scores for human-AI pairs in the AUT at first, this was, once again, driven by the presence of AI's responses, as the effect disappeared when excluding AI responses from the analysis.",
-   "unit_id": "U2",
+   "id": "c2",
+   "sentence_id": "A5",
+   "statement": "Overall creativity and originality across collaborative tasks: no genuine enhancement with AI when controlling for verbosity, meaning the apparent advantage is illusory.",
+   "unit_id": null,
    "number": null,
    "direction": "null_effect",
    "subgroup_or_horizon": null,
    "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D8",
+    "D9"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 3,
+     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 9,
+     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
+    },
+    {
+     "id": "D8",
+     "page": 9,
+     "text": "Supporting our first hypothesis, human-AI collaboration initially appeared to produce more original ideas than human-human teams, consistent with previous findings ( Hubert et al., 2024 ; B. C. Lee & Chung, 2024 ; Luchini et al., 2025 ; Urban et al., 2024 )."
+    },
+    {
+     "id": "D9",
+     "page": 9,
+     "text": "However, this apparent advantage disappeared when controlling for response length, fluency, and item-level effects."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1,"
+   ]
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A6",
+   "statement": "Humans' own independent creative responses across creative tasks: negatively impacted and worse when collaborating with AI compared to human partners.",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "Humans' independent responses",
+   "intro_ids": [
+    "I55",
+    "I58"
+   ],
+   "conclusion_ids": [
+    "D16",
+    "D28",
+    "D74"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I55",
+     "page": 2,
+     "text": "However, the specific impact on human cognitive responses remains underexplored, particularly whether AI collaboration enhances or diminishes the originality of human ideas."
+    },
+    {
+     "id": "I58",
+     "page": 2,
+     "text": "Unlike prior studies that aggregate dyadic scores, we also isolate the human partner's responses to determine if generative AI responses affect the 2"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D16",
+     "page": 10,
+     "text": "collaboration was shown to produce more original responses than humans in the human-AI collaboration."
+    },
+    {
+     "id": "D28",
+     "page": 10,
+     "text": "In a recent study, participants paired with other humans produced significantly less original content - taking a “ backseat ” - whereas those paired with AI maintained stable, original output."
+    },
+    {
+     "id": "D74",
+     "page": 11,
+     "text": "Our findings demonstrate that AI collaborations do not guar antee enhanced originality; instead, controlling for verbosity results in worse originality in humans."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2"
+   ]
+  },
+  {
+   "id": "c4",
+   "sentence_id": "A6",
+   "statement": "Idea originality across creative tasks: lower or failing to be enhanced in human-AI collaboration relative to human-human collaboration.",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D6"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 3,
+     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 9,
+     "text": "Three key hypotheses were examined: 1) Human-AI collaboration produces more original re sponses, 2) Human-Human collaboration yields higher diversity, and 3) Human-AI collaboration produces more elaborate outputs."
+    },
+    {
+     "id": "D3",
+     "page": 9,
+     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
+    },
+    {
+     "id": "D6",
+     "page": 9,
+     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "1,",
+    "2",
+    "3",
+    "three"
+   ]
+  },
+  {
+   "id": "c5",
+   "sentence_id": "A6",
+   "statement": "Idea diversity across creative tasks: lower or failing to be enhanced in human-AI collaboration relative to human-human collaboration.",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
     "I61"
    ],
+   "conclusion_ids": [
+    "D2",
+    "D4",
+    "D6",
+    "D34"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I61",
+     "page": 3,
+     "text": "Second, we predict that human collaborations will generate more diverse ideas than AI collab orations, as human collaborators bring varied experiences and cognitive starting points ( Fink et al., 2012 ), while AI tends toward interaction patterns involving prompting and responsive agreement ( Malmqvist, 2024 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 9,
+     "text": "Three key hypotheses were examined: 1) Human-AI collaboration produces more original re sponses, 2) Human-Human collaboration yields higher diversity, and 3) Human-AI collaboration produces more elaborate outputs."
+    },
+    {
+     "id": "D4",
+     "page": 9,
+     "text": "For hypothesis 2, human-human pairs showed greater semantic diversity."
+    },
+    {
+     "id": "D6",
+     "page": 9,
+     "text": "Collectively, our results point to a potential trade-off: AI collaboration may increase output volume but reduce originality and diversity compared to human partnership."
+    },
+    {
+     "id": "D34",
+     "page": 10,
+     "text": "Hypothesis 2: diversity Our second hypothesis that human collaboration will be more diverse was supported."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "2",
+    "2,",
+    "3",
+    "three"
+   ]
+  },
+  {
+   "id": "c6",
+   "sentence_id": "A7",
+   "statement": "Collective collaborative creativity across creative tasks: lower and fails to strengthen over time with AI systems compared to human partners.",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "Over time",
+   "intro_ids": [
+    "I10"
+   ],
+   "conclusion_ids": [
+    "D37",
+    "D59",
+    "D77"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I10",
+     "page": 1,
+     "text": "Background Collaborating with other humans, particularly humans from diverse backgrounds, benefits creativity and idea generation ( Astutik et al., 2020 ; Ou et al., 2023 ; Tadmor et al., 2012 ; Xue et al., 2018 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D37",
+     "page": 10,
+     "text": "A potential explanation is that the current AI systems may lack the capacity to elicit the type of conceptual leaps that lead to progressively divergent idea evolution over time."
+    },
+    {
+     "id": "D59",
+     "page": 11,
+     "text": "Second, the evidence affirms the enduring value of human-human collaboration for creative endeavors, as it sustains greater semantic diversity and mitigates the trend toward creative ho mogeneity observed with AI over time."
+    },
+    {
+     "id": "D77",
+     "page": 11,
+     "text": "In contrast, human- human collaborations promote continuous exploration of semantic space over time and foster relationship dynamics that encourage sus tained cognitive engagement."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c7",
+   "sentence_id": "A7",
+   "statement": "Output verbosity on collaborative creative tasks: higher with generative AI systems.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I62"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D51",
+    "D76"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I62",
+     "page": 3,
+     "text": "Third, we hypothesize that AI collaborations will result in higher elaboration ( Nijstad & Stroebe, 2006 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
+    },
+    {
+     "id": "D51",
+     "page": 11,
+     "text": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
+    },
+    {
+     "id": "D76",
+     "page": 11,
+     "text": "While humans produce longer responses when working with AI partners, this may be due to anchoring effects from AI's elaborate outputs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3",
+    "3,"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D8",
+   "statement": "human-AI collaboration initially appeared to produce more original ideas than human-human teams",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 3,
+     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 9,
+     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1,"
+   ]
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D9",
+   "statement": "this apparent advantage disappeared when controlling for response length, fluency, and item-level effects.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "controlling for response length, fluency, and item-level effects",
+   "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D74"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 3,
+     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 9,
+     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
+    },
+    {
+     "id": "D74",
+     "page": 11,
+     "text": "Our findings demonstrate that AI collaborations do not guar antee enhanced originality; instead, controlling for verbosity results in worse originality in humans."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1,"
+   ]
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D16",
+   "statement": "collaboration was shown to produce more original responses than humans in the human-AI collaboration.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "excluding AI contributions",
+   "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D74"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 3,
+     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 9,
+     "text": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
+    },
+    {
+     "id": "D74",
+     "page": 11,
+     "text": "Our findings demonstrate that AI collaborations do not guar antee enhanced originality; instead, controlling for verbosity results in worse originality in humans."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1,"
+   ]
+  },
+  {
+   "id": "d4",
+   "sentence_id": "D35",
+   "statement": "we observed a wider range of originality scores for human-AI pairs in the AUT at first",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
    "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d5",
+   "sentence_id": "D35",
+   "statement": "the effect disappeared when excluding AI responses from the analysis.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "excluding AI responses",
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d6",
+   "sentence_id": "D36",
+   "statement": "In both the AUT and creative short story, forward flow analysis showed that human collaboration had higher semantic jumps.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I61"
+   ],
+   "conclusion_ids": [
+    "D4",
+    "D34",
+    "D59",
+    "D77"
+   ],
    "source": "discussion",
    "intro": [
     {
@@ -3641,6 +3245,238 @@
      "text": "Second, we predict that human collaborations will generate more diverse ideas than AI collab orations, as human collaborators bring varied experiences and cognitive starting points ( Fink et al., 2012 ), while AI tends toward interaction patterns involving prompting and responsive agreement ( Malmqvist, 2024 )."
     }
    ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 9,
+     "text": "For hypothesis 2, human-human pairs showed greater semantic diversity."
+    },
+    {
+     "id": "D34",
+     "page": 10,
+     "text": "Hypothesis 2: diversity Our second hypothesis that human collaboration will be more diverse was supported."
+    },
+    {
+     "id": "D59",
+     "page": 11,
+     "text": "Second, the evidence affirms the enduring value of human-human collaboration for creative endeavors, as it sustains greater semantic diversity and mitigates the trend toward creative ho mogeneity observed with AI over time."
+    },
+    {
+     "id": "D77",
+     "page": 11,
+     "text": "In contrast, human- human collaborations promote continuous exploration of semantic space over time and foster relationship dynamics that encourage sus tained cognitive engagement."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "2,"
+   ]
+  },
+  {
+   "id": "d7",
+   "sentence_id": "D51",
+   "statement": "AI as a creative partner greatly increased the length of human responses, even when analyzing only human contributions.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I62"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D76"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I62",
+     "page": 3,
+     "text": "Third, we hypothesize that AI collaborations will result in higher elaboration ( Nijstad & Stroebe, 2006 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
+    },
+    {
+     "id": "D76",
+     "page": 11,
+     "text": "While humans produce longer responses when working with AI partners, this may be due to anchoring effects from AI's elaborate outputs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3,"
+   ]
+  },
+  {
+   "id": "d8",
+   "sentence_id": "D52",
+   "statement": "This effect was particularly pronounced for Role B in the AUT",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Role B",
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d9",
+   "sentence_id": "D23",
+   "statement": "In creative short stories, originality remained constant across conditions",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 3,
+     "text": "First, we hypothesize that AI collaborations will produce ideas with greater originality compared to human collaborations, as AI systems can generate novel combinations from vast training datasets ( Amabile, 2020 )."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d10",
+   "sentence_id": "D23",
+   "statement": "though starting first (Role A) only boosted creativity in human-human collaborations.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "Role A",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D5"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3,"
+   ]
+  },
+  {
+   "id": "d11",
+   "sentence_id": "D36",
+   "statement": "In both the AUT and creative short story, forward flow analysis showed that human collaboration had higher semantic jumps.",
+   "unit_id": "U6",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I61"
+   ],
+   "conclusion_ids": [
+    "D4",
+    "D34",
+    "D59",
+    "D77"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I61",
+     "page": 3,
+     "text": "Second, we predict that human collaborations will generate more diverse ideas than AI collab orations, as human collaborators bring varied experiences and cognitive starting points ( Fink et al., 2012 ), while AI tends toward interaction patterns involving prompting and responsive agreement ( Malmqvist, 2024 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 9,
+     "text": "For hypothesis 2, human-human pairs showed greater semantic diversity."
+    },
+    {
+     "id": "D34",
+     "page": 10,
+     "text": "Hypothesis 2: diversity Our second hypothesis that human collaboration will be more diverse was supported."
+    },
+    {
+     "id": "D59",
+     "page": 11,
+     "text": "Second, the evidence affirms the enduring value of human-human collaboration for creative endeavors, as it sustains greater semantic diversity and mitigates the trend toward creative ho mogeneity observed with AI over time."
+    },
+    {
+     "id": "D77",
+     "page": 11,
+     "text": "In contrast, human- human collaborations promote continuous exploration of semantic space over time and foster relationship dynamics that encourage sus tained cognitive engagement."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "2,"
+   ]
+  },
+  {
+   "id": "d12",
+   "sentence_id": "D51",
+   "statement": "AI as a creative partner greatly increased the length of human responses, even when analyzing only human contributions.",
+   "unit_id": "U7",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I62"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D76"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I62",
+     "page": 3,
+     "text": "Third, we hypothesize that AI collaborations will result in higher elaboration ( Nijstad & Stroebe, 2006 )."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
+    },
+    {
+     "id": "D76",
+     "page": 11,
+     "text": "While humans produce longer responses when working with AI partners, this may be due to anchoring effects from AI's elaborate outputs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3,"
+   ]
+  },
+  {
+   "id": "d13",
+   "sentence_id": "D52",
+   "statement": "and Role A in the creative stories.",
+   "unit_id": "U7",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Role A",
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
    "conclusion": [],
    "numbers_in_restatements": []
   }
@@ -4068,135 +3904,95 @@
   }
  ],
  "uncovered_units": [
+  "U1",
   "U2",
-  "U6"
+  "U3",
+  "U4",
+  "U5",
+  "U6",
+  "U7"
  ],
  "numeric_claims": [
   {
-   "claim_id": "A5_U1/D3",
+   "claim_id": "d1/D3",
    "number": "1,",
    "unit_id": "U1",
    "from": "D3",
    "statement": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
   },
   {
-   "claim_id": "A5_U5/D3",
-   "number": "1,",
-   "unit_id": "U5",
-   "from": "D3",
-   "statement": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
-  },
-  {
-   "claim_id": "A5_U4/D5",
-   "number": "3,",
-   "unit_id": "U4",
-   "from": "D5",
-   "statement": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-  },
-  {
-   "claim_id": "A5_U4/D51",
-   "number": "3",
-   "unit_id": "U4",
-   "from": "D51",
-   "statement": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
-  },
-  {
-   "claim_id": "A5_U8/D5",
-   "number": "3,",
-   "unit_id": "U8",
-   "from": "D5",
-   "statement": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-  },
-  {
-   "claim_id": "A5_U8/D51",
-   "number": "3",
-   "unit_id": "U8",
-   "from": "D51",
-   "statement": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
-  },
-  {
-   "claim_id": "A6_U1/D3",
+   "claim_id": "d2/D3",
    "number": "1,",
    "unit_id": "U1",
    "from": "D3",
    "statement": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
   },
   {
-   "claim_id": "A6_U5/D3",
+   "claim_id": "d3/D3",
    "number": "1,",
-   "unit_id": "U5",
+   "unit_id": "U1",
    "from": "D3",
    "statement": "For hypoth esis 1, we found consistently that human-AI collaboration appeared beneficial to originality until we controlled for verbosity, then humans had worse performance."
   },
   {
-   "claim_id": "A6_U3/D4",
+   "claim_id": "d6/D4",
    "number": "2,",
    "unit_id": "U3",
    "from": "D4",
    "statement": "For hypothesis 2, human-human pairs showed greater semantic diversity."
   },
   {
-   "claim_id": "A6_U3/D34",
+   "claim_id": "d6/D34",
    "number": "2",
    "unit_id": "U3",
    "from": "D34",
    "statement": "Hypothesis 2: diversity Our second hypothesis that human collaboration will be more diverse was supported."
   },
   {
-   "claim_id": "A6_U7/D4",
+   "claim_id": "d7/D5",
+   "number": "3,",
+   "unit_id": "U4",
+   "from": "D5",
+   "statement": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
+  },
+  {
+   "claim_id": "d10/D5",
+   "number": "3,",
+   "unit_id": "U5",
+   "from": "D5",
+   "statement": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
+  },
+  {
+   "claim_id": "d11/D4",
    "number": "2,",
-   "unit_id": "U7",
+   "unit_id": "U6",
    "from": "D4",
    "statement": "For hypothesis 2, human-human pairs showed greater semantic diversity."
   },
   {
-   "claim_id": "A6_U7/D34",
+   "claim_id": "d11/D34",
    "number": "2",
-   "unit_id": "U7",
+   "unit_id": "U6",
    "from": "D34",
    "statement": "Hypothesis 2: diversity Our second hypothesis that human collaboration will be more diverse was supported."
   },
   {
-   "claim_id": "A7_U4/D5",
+   "claim_id": "d12/D5",
    "number": "3,",
-   "unit_id": "U4",
+   "unit_id": "U7",
    "from": "D5",
    "statement": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-  },
-  {
-   "claim_id": "A7_U4/D51",
-   "number": "3",
-   "unit_id": "U4",
-   "from": "D51",
-   "statement": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
-  },
-  {
-   "claim_id": "A7_U8/D5",
-   "number": "3,",
-   "unit_id": "U8",
-   "from": "D5",
-   "statement": "Finally for hypothesis 3, human respondents in the AI collaboration wrote longer responses than participants in the human collaboration, and whether a human or AI collaborator starts first impacted the originality of the creative short stories and their elaboration."
-  },
-  {
-   "claim_id": "A7_U8/D51",
-   "number": "3",
-   "unit_id": "U8",
-   "from": "D51",
-   "statement": "Hypothesis 3: elaboration Lastly, our third hypothesis received strong support for both AUT and creative short stories: AI as a creative partner greatly increased the length of human responses, even when analyzing only human contri butions."
   }
  ],
  "chains": [
   {
-   "claim_id": "A5_U1/D3",
+   "claim_id": "d1/D3",
    "number": "1",
-   "estimate_ids": [
-    "est_E1_base",
-    "est_E1_cov"
-   ],
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number designates the hypothesis number and is not derived from the printed estimates.",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -4204,99 +4000,13 @@
    "cells": []
   },
   {
-   "claim_id": "A5_U5/D3",
+   "claim_id": "d2/D3",
    "number": "1",
-   "estimate_ids": [
-    "est_E20_base",
-    "est_E20_cov"
-   ],
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number designates the hypothesis number and is not derived from the printed estimates.",
-   "unit_id": "U5",
-   "claimed_value": 1.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A5_U4/D5",
-   "number": "3",
-   "estimate_ids": [
-    "est_E14_base",
-    "est_E14_cov"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number refers to the hypothesis number, not a quantitative result from the estimates.",
-   "unit_id": "U4",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A5_U4/D51",
-   "number": "3",
-   "estimate_ids": [
-    "est_E18"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number indicates the hypothesis number, not a data value.",
-   "unit_id": "U4",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A5_U8/D5",
-   "number": "3",
-   "estimate_ids": [
-    "est_E28",
-    "est_E29"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number refers to the hypothesis being discussed rather than an estimated quantity.",
-   "unit_id": "U8",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A5_U8/D51",
-   "number": "3",
-   "estimate_ids": [
-    "est_E28"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number refers to the hypothesis being discussed rather than an estimated quantity.",
-   "unit_id": "U8",
-   "claimed_value": 3.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A6_U1/D3",
-   "number": "1",
-   "estimate_ids": [
-    "est_E1_base",
-    "est_E1_cov"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number specifies the hypothesis number and is not a quantitative estimate.",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -4304,32 +4014,27 @@
    "cells": []
   },
   {
-   "claim_id": "A6_U5/D3",
+   "claim_id": "d3/D3",
    "number": "1",
-   "estimate_ids": [
-    "est_E20_base",
-    "est_E20_cov"
-   ],
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number specifies the hypothesis number and is not a quantitative estimate.",
-   "unit_id": "U5",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
+   "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "A6_U3/D4",
+   "claim_id": "d6/D4",
    "number": "2",
-   "estimate_ids": [
-    "est_E10"
-   ],
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number designates the hypothesis number and is not derived from the estimates.",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
    "unit_id": "U3",
    "claimed_value": 2.0,
    "verified": null,
@@ -4337,15 +4042,13 @@
    "cells": []
   },
   {
-   "claim_id": "A6_U3/D34",
+   "claim_id": "d6/D34",
    "number": "2",
-   "estimate_ids": [
-    "est_E10"
-   ],
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number designates the hypothesis number and is not derived from the estimates.",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
    "unit_id": "U3",
    "claimed_value": 2.0,
    "verified": null,
@@ -4353,48 +4056,13 @@
    "cells": []
   },
   {
-   "claim_id": "A6_U7/D4",
-   "number": "2",
-   "estimate_ids": [
-    "est_E26"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number specifies the hypothesis number.",
-   "unit_id": "U7",
-   "claimed_value": 2.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A6_U7/D34",
-   "number": "2",
-   "estimate_ids": [
-    "est_E26"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The number specifies the hypothesis number.",
-   "unit_id": "U7",
-   "claimed_value": 2.0,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A7_U4/D5",
+   "claim_id": "d7/D5",
    "number": "3",
-   "estimate_ids": [
-    "est_E14_base",
-    "est_E15_base"
-   ],
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number identifies the hypothesis and is not an estimate.",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
    "unit_id": "U4",
    "claimed_value": 3.0,
    "verified": null,
@@ -4402,51 +4070,56 @@
    "cells": []
   },
   {
-   "claim_id": "A7_U4/D51",
+   "claim_id": "d10/D5",
    "number": "3",
-   "estimate_ids": [
-    "est_E18",
-    "est_E19"
-   ],
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number identifies the hypothesis and is not an estimate.",
-   "unit_id": "U4",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
+   "unit_id": "U5",
    "claimed_value": 3.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "A7_U8/D5",
-   "number": "3",
-   "estimate_ids": [
-    "est_E28",
-    "est_E29"
-   ],
+   "claim_id": "d11/D4",
+   "number": "2",
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number identifies the hypothesis being stated.",
-   "unit_id": "U8",
-   "claimed_value": 3.0,
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
+   "unit_id": "U6",
+   "claimed_value": 2.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "A7_U8/D51",
-   "number": "3",
-   "estimate_ids": [
-    "est_E28",
-    "est_E29"
-   ],
+   "claim_id": "d11/D34",
+   "number": "2",
+   "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number identifies the hypothesis being stated.",
-   "unit_id": "U8",
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
+   "unit_id": "U6",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d12/D5",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number specifies a hypothesis label rather than a quantity derived from the estimates.",
+   "unit_id": "U7",
    "claimed_value": 3.0,
    "verified": null,
    "computed": null,
@@ -4457,17 +4130,18 @@
   {
    "unit": "U1",
    "claims": [
-    "A5_U1",
-    "A6_U1"
+    "d1",
+    "d2",
+    "d3"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_E1_cov",
-    "est_E2_cov",
-    "est_E5",
-    "est_E6",
-    "est_E7"
+    "aut_orig_full_cov",
+    "aut_orig_role_cov",
+    "aut_orig_human_only",
+    "aut_orig_human_role_only",
+    "aut_orig_random_human"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -4475,13 +4149,14 @@
   {
    "unit": "U2",
    "claims": [
-    "d1"
+    "d4",
+    "d5"
    ],
    "numeric_claims": [],
-   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_E8",
-    "est_E9"
+    "aut_div_var_full_levene",
+    "aut_div_var_human_levene"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -4489,16 +4164,13 @@
   {
    "unit": "U3",
    "claims": [
-    "A6_U3",
-    "A7_U3"
+    "d6"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "est_E10",
-    "est_E11",
-    "est_E12",
-    "est_E13"
+    "aut_div_flow_full_reg",
+    "aut_div_flow_human_reg"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -4506,16 +4178,16 @@
   {
    "unit": "U4",
    "claims": [
-    "A5_U4",
-    "A7_U4"
+    "d7",
+    "d8"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_E14_cov",
-    "est_E15_cov",
-    "est_E18",
-    "est_E19"
+    "aut_elab_full_cov",
+    "aut_elab_role_cov",
+    "aut_elab_human_only",
+    "aut_elab_human_role_only"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -4523,59 +4195,46 @@
   {
    "unit": "U5",
    "claims": [
-    "A5_U5",
-    "A6_U5"
+    "d9",
+    "d10"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_E20_cov",
-    "est_E21_cov"
+    "story_orig_full_cov",
+    "story_orig_role_cov"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U6",
-   "claims": [],
+   "claims": [
+    "d11"
+   ],
    "numeric_claims": [],
-   "branch": "no claim in the abstract or the discussion → results lead",
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "est_E24_mw"
+    "story_div_cont_full_mw",
+    "story_div_flow_full_reg"
    ],
    "chain": null,
-   "note": "no headline claim anywhere; the specification the results section leads with"
+   "note": "the restatements carry no number about this unit"
   },
   {
    "unit": "U7",
    "claims": [
-    "A6_U7",
-    "A7_U7"
+    "d12",
+    "d13"
    ],
    "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_E26",
-    "est_E27"
-   ],
-   "chain": null,
-   "note": "the restatements carry no number about this unit"
-  },
-  {
-   "unit": "U8",
-   "claims": [
-    "A5_U8",
-    "A7_U8"
-   ],
-   "numeric_claims": [],
-   "branch": "several claims, none numeric → no numbers → results lead",
-   "main": [
-    "est_E28",
-    "est_E29"
+    "story_elab_full_reg",
+    "story_elab_role_reg"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
   }
- ],
- "decided_under": "headlines.decide, 30 Nov 2026"
+ ]
 }

@@ -1,28 +1,28 @@
 {
  "tasks": [
   {
-   "quote": "In our first study, we recruited 189 undergraduates from a business school program at a large public university.",
+   "quote": "In our first study, we recruited 189 undergraduates from a business school program at a large public university. Participants were split into groups of one to three and randomly assigned to a role within a supply chain.",
    "page": 8,
    "task_id": "T1",
    "name": "Beer Game Study 1",
-   "description": "Participants played a 4-role supply chain simulation where upstream and downstream segments were randomly assigned to different free-form AI advisors. A post-game quiz on learning was administered but is excluded from outcomes as it is a post-treatment measure taken without the AI.",
-   "sample": "189 undergraduate students (final dataset: 122 roles across 31 supply chains)",
+   "description": "Participants played the Beer Game in four-role supply chains and were randomly assigned by segment to receive free-form qualitative AI advice, quantitative AI advice, or no AI advice. Post-game quiz on learning was measured afterwards without AI.",
+   "sample": "189 undergraduates from a business school program",
    "check": "page"
   },
   {
-   "quote": "We recruited 204 undergraduate students from a business school program at a large public university. Participants played individually through a custom Beer Game application",
+   "quote": "We recruited 204 undergraduate students from a business school program at a large public university. Participants played individually through a custom Beer Game application developed for this project.",
    "page": 17,
    "task_id": "T2",
    "name": "Beer Game Study 2",
-   "description": "Participants played a 4-role supply chain simulation individually, with their entire supply chain randomly assigned to a recommendation environment. A post-game quiz was administered but is excluded from outcomes as a post-treatment measure.",
-   "sample": "204 undergraduate students (final dataset: 202 roles across 51 supply chains)",
+   "description": "Participants played the Beer Game individually in a custom application where supply chains were randomly assigned to no recommendation, a standard algorithm recommendation, or a standard algorithm recommendation with a generative AI amendment. Post-game quiz on learning was measured afterwards without AI.",
+   "sample": "204 undergraduate students from a business school program",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "We study three experimental conditions: (1) the control condition, a role receives no AI advisor",
-   "page": 8,
+   "quote": "Participants in control segments were instructed not to use external AI tools during gameplay and were closely monitored by proctors.",
+   "page": 9,
    "arm_id": "C",
    "task_ids": [
     "T1"
@@ -30,16 +30,16 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No AI advisor",
-   "sample": "Supply chain segments without AI",
+   "treatment": "no AI advisor",
+   "sample": "undergraduates assigned to control segments",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Treatment 1, a role receives a qualitative AI advisor; and, (3) Treatment 2, a role receives a quantitative AI advisor. Treatment randomization occurs at the segment level",
-   "page": 8,
+   "quote": "the qualitative advisor offered only logical guidance for the ordering decision, with no explicit numerical order recommendation.",
+   "page": 9,
    "arm_id": "T1",
    "task_ids": [
     "T1"
@@ -47,16 +47,16 @@
    "label": "Qualitative AI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Qualitative AI advisor providing directional guidance without an exact order quantity",
-   "sample": "Supply chain segments assigned to qualitative AI",
+   "treatment": "qualitative AI advisor providing directional guidance without an exact order quantity",
+   "sample": "undergraduates assigned to qualitative AI segments",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Treatment 2, a role receives a quantitative AI advisor. Treatment randomization occurs at the segment level within each supply chain.",
-   "page": 8,
+   "quote": "the quantitative advisor provided explicit numerical ordering guidance with a brief rationale.",
+   "page": 9,
    "arm_id": "T2",
    "task_ids": [
     "T1"
@@ -64,8 +64,8 @@
    "label": "Quantitative AI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Quantitative AI advisor providing explicit numerical ordering guidance",
-   "sample": "Supply chain segments assigned to quantitative AI",
+   "treatment": "quantitative AI advisor providing explicit numerical ordering guidance",
+   "sample": "undergraduates assigned to quantitative AI segments",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -81,8 +81,8 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No recommendation",
-   "sample": "Supply chains in the control condition",
+   "treatment": "no order recommendation",
+   "sample": "undergraduates in control supply chains",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -91,15 +91,15 @@
   {
    "quote": "In Treatment 1, participants received a standard algorithmic order suggestion based on a transparent adaptive base-stock rule.",
    "page": 18,
-   "arm_id": "C3",
+   "arm_id": "T3",
    "task_ids": [
     "T2"
    ],
    "label": "Std. Algorithm",
-   "is_reference": true,
-   "control_type": "placebo_tool",
-   "treatment": "Standard algorithmic order suggestion (non-generative software rule)",
-   "sample": "Supply chains assigned to the standard algorithmic recommendation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "standard algorithmic order suggestion based on an adaptive base-stock rule",
+   "sample": "undergraduates in Std. Algorithm supply chains",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -108,15 +108,15 @@
   {
    "quote": "In Treatment 2, participants received both the standard algorithmic suggestion and an AI-adjusted suggestion.",
    "page": 18,
-   "arm_id": "T3",
+   "arm_id": "T4",
    "task_ids": [
     "T2"
    ],
    "label": "Std. Algorithm with AI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Generative AI recommendation layered on top of the standard algorithmic recommendation",
-   "sample": "Supply chains assigned to the standard algorithmic suggestion and generative AI amendment",
+   "treatment": "both the standard algorithmic suggestion and an AI-adjusted suggestion",
+   "sample": "undergraduates in Std. Algorithm with AI supply chains",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -127,11 +127,11 @@
   {
    "quote": "Weekly cost is calculated using the common Beer Game cost structure described above, with holding costs for excess inventory and backorder costs for unmet demand.",
    "page": 7,
-   "outcome_id": "S1_Cost",
+   "outcome_id": "O1",
    "measure": "Weekly Cost",
    "unit": "$",
    "direction": "down",
-   "how_measured": "calculated using the common Beer Game cost structure",
+   "how_measured": "calculated using holding costs for excess inventory and backorder costs for unmet demand",
    "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
@@ -141,10 +141,10 @@
    "check": "page"
   },
   {
-   "quote": "Order volatility is measured using the average variance of orders placed (A VPO), calculated at the role level over the course of the game",
+   "quote": "Order volatility is measured using the average variance of orders placed (AVPO), calculated at the role level over the course of the game",
    "page": 7,
-   "outcome_id": "S1_AVPO",
-   "measure": "Average Variance of Placed Orders (AVPO)",
+   "outcome_id": "O2",
+   "measure": "Average variance of orders placed (AVPO)",
    "unit": "variance",
    "direction": "down",
    "how_measured": "time-series variance of placed orders for a given role",
@@ -157,93 +157,46 @@
    "check": "page"
   },
   {
-   "quote": "We regress this order on three key state variables observed by the participant in that week: current downstream demand, current inventory or backorder position, and outstanding orders",
+   "quote": "Let Order_ict denote the order placed by role i in chain c during week t.",
    "page": 13,
-   "outcome_id": "S1_Order",
+   "outcome_id": "O3",
    "measure": "Order Volume",
-   "unit": "cases",
+   "unit": "units",
    "direction": "neutral",
-   "how_measured": "the order placed by the role during the week",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
+   "how_measured": "the order placed by the participant in that week",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
    "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
+   "finding_type_proposed": "order volume",
    "measure_kind_proposed": null,
-   "check": "not_found"
+   "check": "other_page",
+   "finding_type_model": "other"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "outcome_id": "S1_Resp_Inv",
-   "measure": "Responsiveness to Inventory/Backlog",
-   "unit": "coefficient",
-   "direction": "neutral",
-   "how_measured": "interaction between inventory/backlog and treatment condition",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "outcome_id": "S1_Resp_Out",
-   "measure": "Responsiveness to Outstanding Orders",
-   "unit": "coefficient",
-   "direction": "neutral",
-   "how_measured": "interaction between outstanding orders and treatment condition",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "outcome_id": "S1_Resp_Dem",
-   "measure": "Responsiveness to Downstream Demand",
-   "unit": "coefficient",
-   "direction": "neutral",
-   "how_measured": "interaction between downstream demand and treatment condition",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "We measure order deviation as the absolute difference between the realized order and this benchmark",
+   "quote": "We measure order deviation as the absolute difference between the realized order and this benchmark: Deviation_ict = |O_ict - O*_ict|.",
    "page": 33,
-   "outcome_id": "S1_Dev",
-   "measure": "Absolute Order Deviation from Benchmark",
-   "unit": "cases",
+   "outcome_id": "O4",
+   "measure": "Absolute Order Deviation",
+   "unit": "units",
    "direction": "down",
-   "how_measured": "absolute difference between the realized order and an adaptive base-stock target",
-   "finding_type": "other",
+   "how_measured": "absolute difference between the realized order and the adaptive base-stock benchmark",
+   "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "worker",
-   "finding_type_proposed": "benchmark deviation",
-   "measure_kind_proposed": "benchmark deviation",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "deviation",
    "check": "page"
   },
   {
    "quote": "Participants who received advice also rated the helpfulness of the advice on a 5-point scale.",
    "page": 8,
-   "outcome_id": "S1_Help",
-   "measure": "Perceived Helpfulness",
-   "unit": "1 to 5 scale",
+   "outcome_id": "O5",
+   "measure": "Helpfulness rating",
+   "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "participants rated the helpfulness of the advice on a 5-point scale",
+   "how_measured": "self-reported rating on a 5-point scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -251,130 +204,34 @@
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
-  },
-  {
-   "quote": "Weekly cost is computed using the same holding and backorder cost structure as in the main Beer Game environment.",
-   "page": 20,
-   "outcome_id": "S2_Cost",
-   "measure": "Weekly Cost",
-   "unit": "$",
-   "direction": "down",
-   "how_measured": "calculated using the common Beer Game cost structure",
-   "finding_type": "other",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": "cost",
-   "measure_kind_proposed": "cost",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 4 plots ln(A V PO) by role and treatment condition. As in Study 1, order variance generally increases moving upstream",
-   "page": 20,
-   "outcome_id": "S2_AVPO",
-   "measure": "Average Variance of Placed Orders (AVPO)",
-   "unit": "variance",
-   "direction": "down",
-   "how_measured": "time-series variance of placed orders for a given role",
-   "finding_type": "performance_dispersion",
-   "measure_kind": "dispersion",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Following the Study 1 order-volume analysis, we regress weekly orders on inventory/backlog, outstanding orders, and downstream demand",
-   "page": 22,
-   "outcome_id": "S2_Order",
-   "measure": "Order Volume",
-   "unit": "cases",
-   "direction": "neutral",
-   "how_measured": "the order placed by the role during the week",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "and then interact those behavioral drivers with the two recommendation-treatment indicators.",
-   "page": 22,
-   "outcome_id": "S2_Resp_Inv",
-   "measure": "Responsiveness to Inventory/Backlog",
-   "unit": "coefficient",
-   "direction": "neutral",
-   "how_measured": "interaction between inventory/backlog and treatment condition",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
-   "measure_kind_proposed": null,
-   "check": "not_found"
-  },
-  {
-   "quote": "and then interact those behavioral drivers with the two recommendation-treatment indicators.",
-   "page": 22,
-   "outcome_id": "S2_Resp_Out",
-   "measure": "Responsiveness to Outstanding Orders",
-   "unit": "coefficient",
-   "direction": "neutral",
-   "how_measured": "interaction between outstanding orders and treatment condition",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
-   "measure_kind_proposed": null,
-   "check": "not_found"
-  },
-  {
-   "quote": "and then interact those behavioral drivers with the two recommendation-treatment indicators.",
-   "page": 22,
-   "outcome_id": "S2_Resp_Dem",
-   "measure": "Responsiveness to Downstream Demand",
-   "unit": "coefficient",
-   "direction": "neutral",
-   "how_measured": "interaction between downstream demand and treatment condition",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "ordering behavior",
-   "measure_kind_proposed": null,
-   "check": "not_found"
   },
   {
    "quote": "Standard algorithm deviation (StdAlgDeviation) is the absolute distance between the participant’s order and the displayed standard algorithmic recommendation",
    "page": 20,
-   "outcome_id": "S2_Dev",
+   "outcome_id": "O6",
    "measure": "Standard Algorithm Deviation",
-   "unit": "cases",
+   "unit": "units",
    "direction": "down",
-   "how_measured": "absolute distance between the participant's order and the displayed standard algorithmic recommendation",
-   "finding_type": "other",
+   "how_measured": "absolute distance between the participant’s order and the displayed standard algorithmic recommendation",
+   "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "worker",
-   "finding_type_proposed": "benchmark deviation",
-   "measure_kind_proposed": "benchmark deviation",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "deviation",
    "check": "page"
   },
   {
-   "quote": "We first examine participants’ helpfulness ratings of the displayed recommendations; see Table D6.",
-   "page": 39,
-   "outcome_id": "S2_Help",
-   "measure": "Perceived Helpfulness",
-   "unit": "1 to 5 scale",
-   "direction": "up",
-   "how_measured": "participants rated the helpfulness of the advice on a 5-point scale",
-   "finding_type": "secondary_outcome",
+   "quote": "we define an AI amendment weight as AIWeight_ict = min{1, max{0, (O_ict - O^StdAlg_ict)/(O^AI_ict - O^StdAlg_ict)}}.",
+   "page": 20,
+   "outcome_id": "O7",
+   "measure": "AI Amendment Weight",
+   "unit": "index (0 to 1)",
+   "direction": "neutral",
+   "how_measured": "ratio measuring extent to which participants move from the standard algorithm recommendation toward the AI-amended recommendation",
+   "finding_type": "adoption_usage",
    "measure_kind": null,
-   "outcome_class": "subjective",
+   "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
@@ -383,738 +240,1080 @@
  ],
  "estimands": [
   {
-   "quote": "We first estimate a baseline specification without spillover terms to assess whether treated roles incur lower weekly costs than untreated roles.",
-   "page": 10,
-   "estimand_id": "S1_E1",
+   "quote": "In the baseline model in column (1), qualitative AI assistance is associated with significantly lower weekly costs relative to control",
+   "page": 11,
+   "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
-   "subgroup": "Full sample",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 1",
+    "Figure 3",
+    "Table B4"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for the full sample.",
+   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for full sample.",
    "check": "page"
   },
   {
-   "quote": "We first estimate a baseline specification without spillover terms to assess whether treated roles incur lower weekly costs than untreated roles.",
-   "page": 10,
-   "estimand_id": "S1_E2",
+   "quote": "whereas quantitative AI assistance is associated with significantly higher weekly costs relative to control",
+   "page": 11,
+   "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
-   "subgroup": "Full sample",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 1",
+    "Figure 3",
+    "Table B4"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for the full sample.",
+   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for full sample.",
    "check": "page"
   },
   {
-   "quote": "We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)",
-   "page": 10,
-   "estimand_id": "S1_E3",
+   "quote": "Having an immediately adjacent qualitative-treated neighbor increases weekly cost by 102.1",
+   "page": 11,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by L1 Qualitative Neighbors",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Beer Game Study 1, Control versus Control on Weekly Cost, for by L1 Qualitative Neighbors.",
+   "check": "page"
+  },
+  {
+   "quote": "while an immediately adjacent quantitative-treated neighbor increases weekly cost by 50.71",
+   "page": 11,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by L1 Quantitative Neighbors",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Beer Game Study 1, Control versus Control on Weekly Cost, for by L1 Quantitative Neighbors.",
+   "check": "page"
+  },
+  {
+   "quote": "The small and statistically insignificant coefficients on more distant treated neighbors suggest that these externalities attenuate",
+   "page": 11,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by L2 Qualitative Neighbors",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Beer Game Study 1, Control versus Control on Weekly Cost, for by L2 Qualitative Neighbors.",
+   "check": "page"
+  },
+  {
+   "quote": "The small and statistically insignificant coefficients on more distant treated neighbors suggest that these externalities attenuate",
+   "page": 11,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by L2 Quantitative Neighbors",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Beer Game Study 1, Control versus Control on Weekly Cost, for by L2 Quantitative Neighbors.",
+   "check": "page"
+  },
+  {
+   "quote": "The baseline model in column (1) estimates how participants in the control condition map locally available information into orders on average",
+   "page": 13,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Inventory/Backlog",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Beer Game Study 1, Control versus Control on Order Volume, for by Inventory/Backlog.",
+   "check": "page"
+  },
+  {
+   "quote": "At the same time, the coefficient on outstanding orders is positive, highly significant",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Outstanding Orders",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Beer Game Study 1, Control versus Control on Order Volume, for by Outstanding Orders.",
+   "check": "page"
+  },
+  {
+   "quote": "while the coefficient on downstream demand is also small",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Downstream Demand",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Beer Game Study 1, Control versus Control on Order Volume, for by Downstream Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between outstanding orders and qualitative treatment is large and negative",
+   "page": 13,
+   "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
-   "subgroup": "L1 Qualitative Neighbors",
+   "outcome_id": "O3",
+   "subgroup": "by Outstanding Orders",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "spillover_effect",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 2"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for L1 Qualitative Neighbors.",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Outstanding Orders.",
+   "check": "page"
   },
   {
-   "quote": "We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)",
-   "page": 10,
-   "estimand_id": "S1_E4",
+   "quote": "and the corresponding interaction for quantitative treatment is also negative",
+   "page": 13,
+   "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
-   "subgroup": "L1 Quantitative Neighbors",
+   "outcome_id": "O3",
+   "subgroup": "by Outstanding Orders",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "spillover_effect",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 2"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for L1 Quantitative Neighbors.",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Outstanding Orders.",
+   "check": "page"
   },
   {
-   "quote": "We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)",
-   "page": 10,
-   "estimand_id": "S1_E5",
+   "quote": "In addition, the qualitative advisor substantially increases responsiveness to downstream demand: the interaction term is positive",
+   "page": 14,
+   "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
-   "subgroup": "L2 Qualitative Neighbors",
+   "outcome_id": "O3",
+   "subgroup": "by Downstream Demand",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "spillover_effect",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 2"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for L2 Qualitative Neighbors.",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Downstream Demand.",
+   "check": "page"
   },
   {
-   "quote": "We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)",
-   "page": 10,
-   "estimand_id": "S1_E6",
+   "quote": "By contrast, the quantitative advisor shows a weaker and statistically insignificant change on this margin.",
+   "page": 14,
+   "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
-   "subgroup": "L2 Quantitative Neighbors",
+   "outcome_id": "O3",
+   "subgroup": "by Downstream Demand",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "spillover_effect",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 2"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for L2 Quantitative Neighbors.",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Downstream Demand.",
+   "check": "page"
   },
   {
-   "quote": "we estimate a variation of (1) that includes each role’s engagement with the AI assistant and its interaction with the qualitative- and quantitative-treatment indicators.",
+   "quote": "The interaction between inventory/backlog and qualitative",
+   "page": 14,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Inventory/Backlog",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Inventory/Backlog.",
+   "check": "not_found"
+  },
+  {
+   "quote": "The interaction between inventory/backlog and quantitative",
+   "page": 14,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Inventory/Backlog",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Inventory/Backlog.",
+   "check": "not_found"
+  },
+  {
+   "quote": "We include fixed effects and spillover controls as in the main specification.",
    "page": 15,
-   "estimand_id": "S1_E7",
+   "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
+   "outcome_id": "O1",
    "subgroup": "by AI Engagement",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table B4",
-    "Figure 3"
+    "Figure 3",
+    "Table B4"
    ],
    "statement": "In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for by AI Engagement.",
    "check": "page"
   },
   {
-   "quote": "we estimate a variation of (1) that includes each role’s engagement with the AI assistant and its interaction with the qualitative- and quantitative-treatment indicators.",
+   "quote": "Second, quantitative AI performs worse at low levels of engagement but improves as engagement increases",
    "page": 15,
-   "estimand_id": "S1_E8",
+   "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "S1_Cost",
+   "outcome_id": "O1",
    "subgroup": "by AI Engagement",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table B4",
-    "Figure 3"
+    "Figure 3",
+    "Table B4"
    ],
    "statement": "In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for by AI Engagement.",
    "check": "page"
   },
   {
-   "quote": "Figure 2 presents ln(A V PO) by role and chain treatment condition.",
-   "page": 10,
-   "estimand_id": "S1_E9",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_AVPO",
-   "subgroup": "Full sample",
+   "quote": "The standard algorithm recommendation reduces weekly cost by 5.954",
+   "page": 21,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 3"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Weekly Cost, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Figure 2 presents ln(A V PO) by role and chain treatment condition.",
-   "page": 10,
-   "estimand_id": "S1_E10",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_AVPO",
-   "subgroup": "Full sample",
+   "quote": "while the standard-algorithm-plus-AI condition reduces weekly cost by 8.634",
+   "page": 21,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 3"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Weekly Cost, for full sample.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E11",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Order",
-   "subgroup": "Full sample",
+   "quote": "Treatment 2 lowers weekly cost by an additional 2.680 relative to Treatment 1",
+   "page": 21,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 3",
+    "Table 4"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for full sample.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E12",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Order",
-   "subgroup": "Full sample",
+   "quote": "greater distance from the standard algorithm recommendation is associated with higher weekly cost",
+   "page": 21,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T3",
+   "outcome_id": "O1",
+   "subgroup": "by StdAlgDeviation",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 4"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm versus Std. Algorithm on Weekly Cost, for by StdAlgDeviation.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E13",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Resp_Inv",
-   "subgroup": "Full sample",
+   "quote": "In column (2), AIWeight_ict is negative and significant.",
+   "page": 21,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T4",
+   "outcome_id": "O1",
+   "subgroup": "by AI Amendment Weight",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 4"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Inventory/Backlog, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm with AI on Weekly Cost, for by AI Amendment Weight.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E14",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Resp_Inv",
-   "subgroup": "Full sample",
+   "quote": "Control participants respond strongly to downstream demand",
+   "page": 23,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "C2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "by Downstream Demand",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 5"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Inventory/Backlog, for the full sample.",
+   "statement": "In Beer Game Study 2, Control versus Control on Order Volume, for by Downstream Demand.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E15",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Resp_Out",
-   "subgroup": "Full sample",
+   "quote": "while inventory/backlog has little independent association with order volume.",
+   "page": 23,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "C2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "by Inventory/Backlog",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 5"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Outstanding Orders, for the full sample.",
+   "statement": "In Beer Game Study 2, Control versus Control on Order Volume, for by Inventory/Backlog.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E16",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Resp_Out",
-   "subgroup": "Full sample",
+   "quote": "At the same time, outstanding orders are positively associated with orders placed",
+   "page": 23,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "C2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "by Outstanding Orders",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 5"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Outstanding Orders, for the full sample.",
+   "statement": "In Beer Game Study 2, Control versus Control on Order Volume, for by Outstanding Orders.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Resp_Dem",
-   "subgroup": "Full sample",
+   "quote": "Both recommendation treatments reduce the positive response to outstanding orders: the interaction is negative for Treatment 1",
+   "page": 23,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "by Outstanding Orders",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 5"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Downstream Demand, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for by Outstanding Orders.",
    "check": "page"
   },
   {
-   "quote": "The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns",
-   "page": 13,
-   "estimand_id": "S1_E18",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Resp_Dem",
-   "subgroup": "Full sample",
+   "quote": "and even more negative for Treatment 2",
+   "page": 23,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "by Outstanding Orders",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 5"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Downstream Demand, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for by Outstanding Orders.",
    "check": "page"
   },
   {
-   "quote": "Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications",
-   "page": 33,
-   "estimand_id": "S1_E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Dev",
-   "subgroup": "Full sample",
+   "quote": "Both treatments also increase responsiveness to downstream demand",
+   "page": 23,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "by Downstream Demand",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table B1"
+    "Table 5"
    ],
-   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Absolute Order Deviation from Benchmark, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for by Downstream Demand.",
    "check": "page"
   },
   {
-   "quote": "Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications, whereas quantitative AI does not.",
-   "page": 33,
-   "estimand_id": "S1_E20",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "S1_Dev",
-   "subgroup": "Full sample",
+   "quote": "Both treatments also increase responsiveness to downstream demand",
+   "page": 23,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "by Downstream Demand",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table B1"
+    "Table 5"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Absolute Order Deviation from Benchmark, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for by Downstream Demand.",
    "check": "page"
   },
   {
-   "quote": "Table B2 shows that participants assigned to the quantitative AI condition rated the advisor as significantly more helpful than those assigned to the qualitative AI condition",
+   "quote": "These results show that Treatment 2 participants deviate 3.886 fewer units from the displayed benchmark than Treatment 1 participants",
+   "page": 26,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Standard Algorithm Deviation, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants assigned to the quantitative AI condition rated the advisor as significantly more helpful than those assigned to the qualitative AI condition",
    "page": 34,
-   "estimand_id": "S1_E21",
+   "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "T1",
-   "outcome_id": "S1_Help",
-   "subgroup": "Full sample",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table B2"
    ],
-   "statement": "In Beer Game Study 1, Quantitative AI versus Qualitative AI on Perceived Helpfulness, for the full sample.",
+   "statement": "In Beer Game Study 1, Quantitative AI versus Qualitative AI on Helpfulness rating, for full sample.",
    "check": "page"
   },
   {
-   "quote": "We first estimate the role-week cost model from (1), replacing the Study 1 treatment indicators with indicators for Treatment 1 (Std. Algorithm) and Treatment 2",
-   "page": 21,
-   "estimand_id": "S2_E1",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Cost",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "placebo_vs_no_ai",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Weekly Cost, for the full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "We first estimate the role-week cost model from (1), replacing the Study 1 treatment indicators with indicators for Treatment 1 (Std. Algorithm) and Treatment 2",
-   "page": 21,
-   "estimand_id": "S2_E2",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Cost",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Weekly Cost, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The difference between Treatment 2 and Treatment 1 is also statistically significant: Treatment 2 lowers weekly cost by an additional 2.680",
-   "page": 21,
-   "estimand_id": "S2_E3",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "S2_Cost",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Table 4 restricts the sample to treated observations, where the standard algorithm recommendation was displayed.",
-   "page": 21,
-   "estimand_id": "S2_E4",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "S2_Cost",
-   "subgroup": "Controlling for recommendation adherence",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for Controlling for recommendation adherence.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 4 plots ln(A V PO) by role and treatment condition.",
-   "page": 20,
-   "estimand_id": "S2_E5",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_AVPO",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "placebo_vs_no_ai",
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Average Variance of Placed Orders (AVPO), for the full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Figure 4 plots ln(A V PO) by role and treatment condition.",
-   "page": 20,
-   "estimand_id": "S2_E6",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_AVPO",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 4 plots ln(A V PO) by role and treatment condition.",
-   "page": 20,
-   "estimand_id": "S2_E7",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "S2_AVPO",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Average Variance of Placed Orders (AVPO), for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E8",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Order",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "placebo_vs_no_ai",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for the full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E9",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Order",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E10",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Resp_Inv",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "placebo_vs_no_ai",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Inventory/Backlog, for the full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E11",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Resp_Inv",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Inventory/Backlog, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E12",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Resp_Out",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "placebo_vs_no_ai",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Outstanding Orders, for the full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E13",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Resp_Out",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Outstanding Orders, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E14",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Resp_Dem",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "placebo_vs_no_ai",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Downstream Demand, for the full sample.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.",
-   "page": 23,
-   "estimand_id": "S2_E15",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Resp_Dem",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Downstream Demand, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Figure 5 plots week-specific estimates of absolute distance from the standard algorithm recommendation.",
-   "page": 23,
-   "estimand_id": "S2_E16",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Dev",
-   "subgroup": "Full sample",
-   "horizon": "Over time",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "placebo_vs_no_ai",
-   "exhibits": [
-    "Figure 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Standard Algorithm Deviation, at Over time.",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Figure 5 plots week-specific estimates of absolute distance from the standard algorithm recommendation.",
-   "page": 23,
-   "estimand_id": "S2_E17",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C2",
-   "outcome_id": "S2_Dev",
-   "subgroup": "Full sample",
-   "horizon": "Over time",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Standard Algorithm Deviation, at Over time.",
-   "check": "page"
-  },
-  {
-   "quote": "To do so, we focus only on observations where the benchmark recommendation was displayed, comparing Treatment 2 to Treatment 1",
-   "page": 26,
-   "estimand_id": "S2_E18",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "S2_Dev",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 6",
-    "Figure 5"
-   ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Standard Algorithm Deviation, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Columns (1) and (2) compare ratings of the standard algorithm recommendation across the two recommendation conditions.",
+   "quote": "The Treatment 1 coefficient is small and statistically insignificant in both specifications, indicating no evidence that adding the AI recommendation reduced perceived helpfulness",
    "page": 39,
-   "estimand_id": "S2_E19",
+   "estimand_id": "E32",
    "task_id": "T2",
    "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "S2_Help",
-   "subgroup": "Full sample",
+   "vs_arm_id": "T4",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table D6"
    ],
-   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Perceived Helpfulness, for the full sample.",
+   "statement": "In Beer Game Study 2, Std. Algorithm versus Std. Algorithm with AI on Helpfulness rating, for full sample.",
    "check": "page"
+  },
+  {
+   "quote": "Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications",
+   "page": 33,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B1"
+   ],
+   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Absolute Order Deviation, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications, whereas quantitative AI does not.",
+   "page": 33,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B1"
+   ],
+   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Absolute Order Deviation, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The figure illustrates how advisor format and treatment location correspond to differences in ordering variability across the supply chain.",
+   "page": 10,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Beer Game Study 1, Qualitative AI versus Control on Average variance of orders placed (AVPO), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The figure illustrates how advisor format and treatment location correspond to differences in ordering variability across the supply chain.",
+   "page": 10,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Beer Game Study 1, Quantitative AI versus Control on Average variance of orders placed (AVPO), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The figure plots the log-transformed mean average variance of orders placed (AVPO) by role and treatment condition.",
+   "page": 21,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Beer Game Study 2, Std. Algorithm versus Control on Average variance of orders placed (AVPO), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The Treatment 2 (Std. Algorithm with AI) condition shows lower mean order variance than the other conditions.",
+   "page": 21,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Control on Average variance of orders placed (AVPO), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The right panel plots mean AI amendment weight by game phase among observations where the AI differed from the standard algorithm.",
+   "page": 26,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T4",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "none",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm with AI on AI Amendment Weight, for full sample.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "InvBkOrder_ict, OutstandingOrder_ict, and DownstreamDemand_ict represent the inventory (positive) or backorder (negative) level",
+   "page": 13,
+   "label": "by Inventory/Backlog",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "the inventory (positive) or backorder (negative) level",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the current outstanding orders placed by role i that have not yet been delivered",
+   "page": 13,
+   "label": "by Outstanding Orders",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "the current outstanding orders placed by role i that have not yet been delivered",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "downstream customer demand for the current week",
+   "page": 13,
+   "label": "by Downstream Demand",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "downstream customer demand for the current week",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measure AI engagement as the average number of user-entered characters per chat dialogue over the full game.",
+   "page": 15,
+   "label": "by AI Engagement",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "average number of user-entered characters per chat dialogue over the full game",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "We then define QualNeighbors(1)_ic and QualNeighbors(2)_ic as the number of qualitative-treated neighbors at those distances for role i in chain c",
+   "page": 11,
+   "label": "by L1 Qualitative Neighbors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the number of qualitative-treated neighbors at those distances for role i in chain c",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "and QuantNeighbors(1)_ic and QuantNeighbors(2)_ic analogously for quantitative-treated neighbors.",
+   "page": 11,
+   "label": "by L1 Quantitative Neighbors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the number of quantitative-treated neighbors at those distances for role i in chain c",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the number of qualitative-treated neighbors at those distances for role i in chain c",
+   "page": 11,
+   "label": "by L2 Qualitative Neighbors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the number of qualitative-treated neighbors at those distances for role i in chain c",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "and QuantNeighbors(1)_ic and QuantNeighbors(2)_ic analogously for quantitative-treated neighbors.",
+   "page": 11,
+   "label": "by L2 Quantitative Neighbors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the number of quantitative-treated neighbors at those distances for role i in chain c",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Standard algorithm deviation (StdAlgDeviation) is the absolute distance between the participant’s order and the displayed standard algorithmic recommendation",
+   "page": 20,
+   "label": "by StdAlgDeviation",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "absolute distance between the participant’s order and the displayed standard algorithmic recommendation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "we define an AI amendment weight as AIWeight_ict = min{1, max{0, (O_ict - O^StdAlg_ict)/(O^AI_ict - O^StdAlg_ict)}}.",
+   "page": 20,
+   "label": "by AI Amendment Weight",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "extent to which Treatment 2 participants move from the standard algorithm recommendation toward the AI-amended recommendation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 2",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 2 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 3",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 3 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 4",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 4 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 5",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 5 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 6",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 6 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 7",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 7 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 8",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 8 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 9",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 9 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 10",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 10 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 11",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 11 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 12",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 12 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 13",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 13 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 14",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 14 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 15",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 15 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 16",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 16 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 17",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 17 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 18",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 18 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 19",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 19 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 20",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 20 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 21",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 21 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 22",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 22 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 23",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 23 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 24",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 24 relative to Week 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "week-specific estimates of absolute distance between participants’ orders and the standard algorithm recommendation... relative to Week 1, the omitted reference week.",
+   "page": 24,
+   "label": "Week 25",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Week 25 relative to Week 1",
+   "check": "fragments"
   }
  ]
 }

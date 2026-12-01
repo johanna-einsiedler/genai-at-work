@@ -1,18 +1,18 @@
 {
  "tasks": [
   {
-   "quote": "Between September 2023 and October 2024, Microsoft partnered with 66 large firms to run a cross-industry field experiment to measure how access to an integrated generative AI tool, Microsoft 365 Copilot... changed work patterns.",
-   "page": 1,
+   "quote": "We use telemetry data collected by Microsoft products to track workers’ behavior during the experiment",
+   "page": 2,
    "task_id": "T1",
-   "name": "Routine knowledge work in Microsoft Office applications",
-   "description": "Knowledge workers across 66 large firms completing their regular tasks using Outlook, Teams, and Word.",
-   "sample": "7,137 participating workers across 66 firms",
-   "check": "fragments"
+   "name": "Knowledge Work in MS Office",
+   "description": "Regular daily work activities using the Microsoft Office suite (Outlook, Teams, Word) over a 6-month experiment.",
+   "sample": "7,137 knowledge workers across 66 large firms",
+   "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "quote": "controls continued working with their current technologies.",
    "page": 1,
    "arm_id": "C",
    "task_ids": [
@@ -21,8 +21,8 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Continued working with their current technologies without Microsoft 365 Copilot.",
-   "sample": "Knowledge workers randomly assigned to the control group",
+   "treatment": "continued working with their current technologies",
+   "sample": "Control group workers",
    "n": 3453,
    "n_quote": "Number of workers 3453",
    "n_page": 24,
@@ -30,7 +30,7 @@
    "n_check": "page"
   },
   {
-   "quote": "treated workers received access to this new generative AI tool while controls continued working with their current technologies.",
+   "quote": "Treated workers received access to this new generative AI tool",
    "page": 1,
    "arm_id": "T1",
    "task_ids": [
@@ -39,24 +39,126 @@
    "label": "Copilot Access",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Received access to Microsoft 365 Copilot.",
-   "sample": "Knowledge workers randomly assigned to receive Copilot",
+   "treatment": "access to this new generative AI tool, Microsoft 365 Copilot",
+   "sample": "Treated workers",
    "n": 3684,
-   "n_quote": "Number of workers 3684",
+   "n_quote": "Number of workers ... 3684",
    "n_page": 24,
    "check": "page",
    "n_check": "table_cells"
+  },
+  {
+   "quote": "proportion of weeks in post-period months 4-6 that each worker used",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "None",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "None (descriptive)",
+   "sample": "Treated workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "having a close coworker who received Copilot through the experiment",
+   "page": 12,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treated Teammate",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "having a close coworker who received Copilot through the experiment",
+   "sample": "Workers with a treated close coworker",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
+   "page": 10,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Outlook Copilot Use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "use of Copilot... Outlook Copilot",
+   "sample": "Treated workers using Outlook Copilot",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
+   "page": 10,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Teams Copilot Use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "use of Copilot... Teams Copilot",
+   "sample": "Treated workers using Teams Copilot",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
+   "page": 10,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Word Copilot Use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "use of Copilot... Word Copilot",
+   "sample": "Treated workers using Word Copilot",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "reduced form regressions of outcomes on application-specific Copilot use",
+   "page": 10,
+   "arm_id": "T6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Other Copilot Use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "use of Copilot... Other Copilot",
+   "sample": "Treated workers using Other Copilot",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   }
  ],
  "outcomes": [
   {
-   "quote": "Outlook total session time",
-   "page": 9,
+   "quote": "The time spent aggregated across all Outlook sessions in a week",
+   "page": 20,
    "outcome_id": "O1",
    "measure": "Outlook total session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The time spent aggregated across all Outlook sessions in a week, measured in hours.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -66,13 +168,13 @@
    "check": "page"
   },
   {
-   "quote": "Outlook sessions",
-   "page": 9,
+   "quote": "The number of Outlook sessions in a week.",
+   "page": 20,
    "outcome_id": "O2",
    "measure": "Outlook sessions",
    "unit": "count",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The number of Outlook sessions in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -82,13 +184,13 @@
    "check": "page"
   },
   {
-   "quote": "Email-free work time",
-   "page": 9,
+   "quote": "total time spent during an individual’s working day in non-Outlook blocks",
+   "page": 20,
    "outcome_id": "O3",
    "measure": "Email-free work time",
    "unit": "hours",
    "direction": "up",
-   "how_measured": "telemetry data",
+   "how_measured": "The total time spent during an individual’s working day in non-Outlook blocks at least 30 minutes long",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -98,13 +200,13 @@
    "check": "page"
   },
   {
-   "quote": "Outlook out-of-hours session time",
-   "page": 9,
+   "quote": "subset of Outlook session time that occurred outside the individual’s working day",
+   "page": 20,
    "outcome_id": "O4",
    "measure": "Outlook out-of-hours session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The subset of Outlook session time that occurred outside the individual’s working day",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -114,13 +216,13 @@
    "check": "page"
   },
   {
-   "quote": "Emails read",
-   "page": 9,
+   "quote": "The number of distinct emails read within a week.",
+   "page": 21,
    "outcome_id": "O5",
    "measure": "Emails read",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "The number of distinct emails read within a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -130,13 +232,13 @@
    "check": "page"
   },
   {
-   "quote": "Unique email threads replied to",
-   "page": 9,
+   "quote": "number of unique email threads/conversations among emails that are received",
+   "page": 20,
    "outcome_id": "O6",
    "measure": "Unique email threads replied to",
    "unit": "count",
-   "direction": "neutral",
-   "how_measured": "telemetry data",
+   "direction": "up",
+   "how_measured": "The number of unique email threads/conversations among emails that are received that week and replied to within 7 days.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -146,13 +248,13 @@
    "check": "page"
   },
   {
-   "quote": "Time to reply from email delivery",
-   "page": 9,
+   "quote": "average length of time it takes to reply to an email",
+   "page": 21,
    "outcome_id": "O7",
    "measure": "Time to reply from email delivery",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The average length of time it takes to reply to an email among emails received that week and replied to within 7 days",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -162,13 +264,13 @@
    "check": "page"
   },
   {
-   "quote": "Teams meeting time",
-   "page": 9,
+   "quote": "time spent in scheduled Teams meetings (excluding spontaneous calls) in",
+   "page": 21,
    "outcome_id": "O8",
    "measure": "Teams meeting time",
    "unit": "hours",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "The time spent in scheduled Teams meetings (excluding spontaneous calls) in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -178,13 +280,13 @@
    "check": "page"
   },
   {
-   "quote": "Total Teams meetings attended",
-   "page": 9,
+   "quote": "The number of Teams meetings attended in a week.",
+   "page": 21,
    "outcome_id": "O9",
    "measure": "Total Teams meetings attended",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "The number of Teams meetings attended in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -194,29 +296,29 @@
    "check": "page"
   },
   {
-   "quote": "Share of mtgs. attended early/late (%)",
-   "page": 9,
+   "quote": "share of scheduled Teams meetings joined either >= 5 minutes after",
+   "page": 21,
    "outcome_id": "O10",
    "measure": "Share of mtgs. attended early/late (%)",
    "unit": "%",
    "direction": "neutral",
-   "how_measured": "telemetry data",
-   "finding_type": "productivity_time",
+   "how_measured": "The share of scheduled Teams meetings joined either >= 5 minutes after the Teams meeting was started or left >= 5 minutes before the meeting was ended.",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": "share",
+   "finding_type_proposed": "meeting_punctuality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Recurring Teams meeting time",
-   "page": 9,
+   "quote": "The time spent in recurring meetings.",
+   "page": 21,
    "outcome_id": "O11",
    "measure": "Recurring Teams meeting time",
    "unit": "hours",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "The time spent in recurring meetings.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -226,13 +328,13 @@
    "check": "page"
   },
   {
-   "quote": "Word total session time",
-   "page": 9,
+   "quote": "time spent in Word sessions, identified as blocks of actions",
+   "page": 22,
    "outcome_id": "O12",
    "measure": "Word total session time",
    "unit": "hours",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "The time spent in Word sessions, identified as blocks of actions with <15 minute gaps.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -242,13 +344,13 @@
    "check": "page"
   },
   {
-   "quote": "Avg. document time to complete",
-   "page": 9,
+   "quote": "average time between the creation (first edit) and completion of",
+   "page": 22,
    "outcome_id": "O13",
    "measure": "Avg. document time to complete",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The average time between the creation (first edit) and completion of a document",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -258,13 +360,13 @@
    "check": "page"
   },
   {
-   "quote": "Avg. collaborative document TTC",
-   "page": 9,
+   "quote": "The same as “avg. document time to complete” but only for",
+   "page": 22,
    "outcome_id": "O14",
    "measure": "Avg. collaborative document TTC",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The same as “avg. document time to complete” but only for documents with multiple collaborators.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -274,13 +376,13 @@
    "check": "page"
   },
   {
-   "quote": "Avg. non-collaborative document TTC",
-   "page": 9,
+   "quote": "The same as the “avg. document time to complete” but only",
+   "page": 22,
    "outcome_id": "O15",
    "measure": "Avg. non-collaborative document TTC",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The same as the “avg. document time to complete” but only for documents with no collaborators (one editor).",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -290,13 +392,13 @@
    "check": "page"
   },
   {
-   "quote": "Completed documents",
-   "page": 9,
+   "quote": "number of documents completed in a week where the target",
+   "page": 22,
    "outcome_id": "O16",
    "measure": "Completed documents",
    "unit": "count",
    "direction": "up",
-   "how_measured": "telemetry data",
+   "how_measured": "The number of documents completed in a week where the target worker is the primary editor.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -306,13 +408,13 @@
    "check": "page"
   },
   {
-   "quote": "Completed collaborative documents",
-   "page": 9,
+   "quote": "The same as “completed documents” but only for documents with",
+   "page": 22,
    "outcome_id": "O17",
    "measure": "Completed collaborative documents",
    "unit": "count",
    "direction": "up",
-   "how_measured": "telemetry data",
+   "how_measured": "The same as “completed documents” but only for documents with multiple collaborators.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -322,13 +424,13 @@
    "check": "page"
   },
   {
-   "quote": "Total out-of-hours session time",
-   "page": 9,
+   "quote": "sum of Outlook, Teams, and Word out-of-hours session time",
+   "page": 22,
    "outcome_id": "O18",
    "measure": "Total out-of-hours session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The sum of Outlook, Teams, and Word out-of-hours session time",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -338,13 +440,13 @@
    "check": "page"
   },
   {
-   "quote": "Total emails in email threads replied to",
-   "page": 29,
+   "quote": "total number of emails in the threads/conversations among emails that",
+   "page": 21,
    "outcome_id": "O19",
    "measure": "Total emails in email threads replied to",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "The total number of emails in the threads/conversations among emails that are received that week and replied to within 7 days.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -354,13 +456,13 @@
    "check": "page"
   },
   {
-   "quote": "Average email read duration (s)",
-   "page": 29,
+   "quote": "average time spent interacting with (reading) an email, measured in",
+   "page": 21,
    "outcome_id": "O20",
    "measure": "Average email read duration (s)",
    "unit": "seconds",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The average time spent interacting with (reading) an email, measured in seconds.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -370,13 +472,13 @@
    "check": "page"
   },
   {
-   "quote": "Total recurring meetings",
-   "page": 29,
+   "quote": "number of Teams meetings that were marked recurring attended in",
+   "page": 21,
    "outcome_id": "O21",
    "measure": "Total recurring meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "The number of Teams meetings that were marked recurring attended in a week.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -386,13 +488,13 @@
    "check": "page"
   },
   {
-   "quote": "Big, short meetings",
-   "page": 29,
+   "quote": "Teams meetings of length less than 1 hour with over",
+   "page": 21,
    "outcome_id": "O22",
    "measure": "Big, short meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "Teams meetings of length less than 1 hour with over 8 people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -402,13 +504,13 @@
    "check": "page"
   },
   {
-   "quote": "Big, long meetings",
-   "page": 29,
+   "quote": "Teams meetings of length 1 hour or more with over",
+   "page": 21,
    "outcome_id": "O23",
    "measure": "Big, long meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "Teams meetings of length 1 hour or more with over 8 people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -418,13 +520,13 @@
    "check": "page"
   },
   {
-   "quote": "Small, short meetings",
-   "page": 29,
+   "quote": "Teams meetings of length less than 1 hour with 8",
+   "page": 21,
    "outcome_id": "O24",
    "measure": "Small, short meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "Teams meetings of length less than 1 hour with 8 or fewer people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -434,13 +536,13 @@
    "check": "page"
   },
   {
-   "quote": "Small, long meetings",
-   "page": 29,
+   "quote": "Teams meetings of length 1 hour or more with 8",
+   "page": 21,
    "outcome_id": "O25",
    "measure": "Small, long meetings",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "telemetry data",
+   "how_measured": "Teams meetings of length 1 hour or more with 8 or fewer people.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -450,13 +552,13 @@
    "check": "page"
   },
   {
-   "quote": "Teams out-of-hours meeting time",
-   "page": 29,
+   "quote": "subset of Teams meeting time that occurred outside the individual’s",
+   "page": 21,
    "outcome_id": "O26",
    "measure": "Teams out-of-hours meeting time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The subset of Teams meeting time that occurred outside the individual’s working day",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -466,16 +568,32 @@
    "check": "page"
   },
   {
-   "quote": "Word out-of-hours session time",
-   "page": 29,
+   "quote": "subset of Word session time that occurred outside the individual’s",
+   "page": 22,
    "outcome_id": "O27",
    "measure": "Word out-of-hours session time",
    "unit": "hours",
    "direction": "down",
-   "how_measured": "telemetry data",
+   "how_measured": "The subset of Word session time that occurred outside the individual’s working day",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the share of weeks in post-period months 4-6 that an",
+   "page": 6,
+   "outcome_id": "O28",
+   "measure": "Individual average Copilot use",
+   "unit": "share of weeks",
+   "direction": "up",
+   "how_measured": "the share of weeks in post-period months 4-6 that an individual treated worker used Copilot.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
@@ -484,2398 +602,1318 @@
  ],
  "estimands": [
   {
-   "quote": "Effects of Copilot Provision and Takeup",
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
    "page": 9,
-   "estimand_id": "E1_1",
+   "estimand_id": "E1_T2_O1_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2",
-    "Table 3"
+    "Table 2"
    ],
-   "statement": "In T1, T1 versus C on O1, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O1, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E1_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Time Allocation",
-   "page": 11,
-   "estimand_id": "E1_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E1_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E1_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E1_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Group-Average Treatment Effects by Proxy CATEs",
-   "page": 31,
-   "estimand_id": "E1_7",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Top 20% by CATE (Elastic Net)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.4"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Top 20% by CATE (Elastic Net)",
-   "check": "page"
-  },
-  {
-   "quote": "Group-Average Treatment Effects by Proxy CATEs",
-   "page": 31,
-   "estimand_id": "E1_8",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Bottom 20% by CATE (Elastic Net)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.4"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Bottom 20% by CATE (Elastic Net)",
-   "check": "page"
-  },
-  {
-   "quote": "Group-Average Treatment Effects by Proxy CATEs",
-   "page": 31,
-   "estimand_id": "E1_9",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Top vs Bottom 20% by CATE (Elastic Net)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.4"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Top vs Bottom 20% by CATE (Elastic Net)",
-   "check": "page"
-  },
-  {
-   "quote": "Group-Average Treatment Effects by Proxy CATEs",
-   "page": 31,
-   "estimand_id": "E1_10",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Top 20% by CATE (Neural Network)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.4"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Top 20% by CATE (Neural Network)",
-   "check": "page"
-  },
-  {
-   "quote": "Group-Average Treatment Effects by Proxy CATEs",
-   "page": 31,
-   "estimand_id": "E1_11",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Bottom 20% by CATE (Neural Network)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.4"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Bottom 20% by CATE (Neural Network)",
-   "check": "page"
-  },
-  {
-   "quote": "Group-Average Treatment Effects by Proxy CATEs",
-   "page": 31,
-   "estimand_id": "E1_12",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Top vs Bottom 20% by CATE (Neural Network)",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.4"
-   ],
-   "statement": "In T1, T1 versus C on O1, for Top vs Bottom 20% by CATE (Neural Network)",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
    "page": 9,
-   "estimand_id": "E2_1",
+   "estimand_id": "E2_T2_O1_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E3_T2_O2_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2",
-    "Table 3"
+    "Table 2"
    ],
-   "statement": "In T1, T1 versus C on O2, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O2, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E2_2",
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E4_T2_O2_LATE",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.1"
+    "Table 2"
    ],
-   "statement": "In T1, T1 versus C on O2, for Full sample, at all post-period weeks",
+   "statement": "In T1, T1 vs C1 on O2, for Adopters (LATE), at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E2_3",
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E5_T2_O3_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O3, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E6_T2_O3_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O3, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E7_T2_O4_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O4, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E8_T2_O4_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O4, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E9_T2_O5_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O5, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E10_T2_O5_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O5, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E11_T2_O6_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O6, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E12_T2_O6_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O6, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E13_T2_O7_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O7, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E14_T2_O7_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O7, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E15_T2_O8_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O8, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E16_T2_O8_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O8, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E17_T2_O9_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O9, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E18_T2_O9_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O9, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E19_T2_O10_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O10, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E20_T2_O10_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O10, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E21_T2_O11_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O11, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E22_T2_O11_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O11, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E23_T2_O12_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O12, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E24_T2_O12_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O12, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E25_T2_O13_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O13, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E26_T2_O13_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O13, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E27_T2_O14_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O14, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E28_T2_O14_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O14, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E29_T2_O15_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O15, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E30_T2_O15_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O15, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E31_T2_O16_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O16, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E32_T2_O16_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O16, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E33_T2_O17_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O17, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E34_T2_O17_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O17, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "intent-to-treat coefficients for the effect of Copilot (Column 2)",
+   "page": 9,
+   "estimand_id": "E35_T2_O18_ITT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O18, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "LATE coefficients for Copilot adopters (Column 3). All time metrics",
+   "page": 9,
+   "estimand_id": "E36_T2_O18_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O18, for Adopters (LATE), at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O1_Direct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Close coworker not treated",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Close coworker not treated, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O1_Teammate",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T_teammate vs C1 on O1, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O1_Interaction",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Close coworker treated vs not treated",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Close coworker treated vs not treated, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O2_Direct",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
-   "horizon": "event months",
+   "subgroup": "Close coworker not treated",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.1"
+    "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O2, for Full sample, at event months",
+   "statement": "In T1, T1 vs C1 on O2, for Close coworker not treated, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E2_4",
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O2_Teammate",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T_teammate vs C1 on O2, at Months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "estimates resulting from a triply-interacted version of the main",
+   "page": 13,
+   "estimand_id": "E_T3_O2_Interaction",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E2_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E2_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
+   "subgroup": "Close coworker treated vs not treated",
+   "horizon": "Months 4-6",
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O2, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E3_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O3, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O2, for Close coworker treated vs not treated, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E3_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O3, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E3_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O3, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E3_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O3, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E3_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O3, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E3_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O3, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E4_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O4, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E4_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O4, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E4_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O4, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E4_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O4, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E4_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O4, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E4_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O4, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E5_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O5, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E5_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O5, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E5_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O5, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E5_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O5, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E5_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O5, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E5_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O5, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E6_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O6, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E6_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O6, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E6_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O6, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E6_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O6, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E6_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O6, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E6_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O6, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E7_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O7, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E7_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O7, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E7_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O7, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E7_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O7, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E7_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O7, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E7_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O7, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E8_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E8_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Time Allocation",
-   "page": 11,
-   "estimand_id": "E8_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E8_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E8_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E8_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O8, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E9_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E9_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E9_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E9_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E9_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E9_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O9, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E10_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E10_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E10_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E10_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E10_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E10_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O10, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E11_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O11, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E11_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O11, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes",
-   "page": 33,
-   "estimand_id": "E11_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.1"
-   ],
-   "statement": "In T1, T1 versus C on O11, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E11_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O11, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E11_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O11, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E11_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O11, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E12_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O12, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E12_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O12, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Time Allocation",
-   "page": 11,
-   "estimand_id": "E12_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on O12, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E12_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O12, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E12_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O12, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E12_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O12, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E13_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O13, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E13_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O13, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes - Continued",
-   "page": 34,
-   "estimand_id": "E13_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.2"
-   ],
-   "statement": "In T1, T1 versus C on O13, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E13_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O13, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E13_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O13, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E13_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O13, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E14_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O14, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E14_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O14, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes - Continued",
-   "page": 34,
-   "estimand_id": "E14_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.2"
-   ],
-   "statement": "In T1, T1 versus C on O14, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E14_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O14, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E14_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O14, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E14_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O14, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E15_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O15, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E15_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O15, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes - Continued",
-   "page": 34,
-   "estimand_id": "E15_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.2"
-   ],
-   "statement": "In T1, T1 versus C on O15, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E15_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O15, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E15_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O15, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E15_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O15, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E16_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O16, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E16_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O16, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes - Continued",
-   "page": 34,
-   "estimand_id": "E16_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.2"
-   ],
-   "statement": "In T1, T1 versus C on O16, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E16_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O16, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E16_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O16, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E16_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O16, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E17_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O17, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E17_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O17, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes - Continued",
-   "page": 34,
-   "estimand_id": "E17_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.2"
-   ],
-   "statement": "In T1, T1 versus C on O17, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E17_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O17, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E17_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O17, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E17_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O17, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot Provision and Takeup",
-   "page": 9,
-   "estimand_id": "E18_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2",
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O18, for Full sample, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot in All Post-Period Weeks",
-   "page": 28,
-   "estimand_id": "E18_2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Full sample",
-   "horizon": "all post-period weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.1"
-   ],
-   "statement": "In T1, T1 versus C on O18, for Full sample, at all post-period weeks",
-   "check": "page"
-  },
-  {
-   "quote": "Event Study Plots for the Effect of Copilot on Other Outcomes - Continued",
-   "page": 34,
-   "estimand_id": "E18_3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.2"
-   ],
-   "statement": "In T1, T1 versus C on O18, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E18_4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Below-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O18, for Below-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E18_5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Above-median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O18, for Above-median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot - Split by Coworkers with Copilot",
-   "page": 32,
-   "estimand_id": "E18_6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Above vs below median share of close coworkers with Copilot",
-   "horizon": "months 4-6",
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table D.5"
-   ],
-   "statement": "In T1, T1 versus C on O18, for Above vs below median share of close coworkers with Copilot, at months 4-6",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
    "page": 29,
-   "estimand_id": "E19_1",
+   "estimand_id": "E_D2_O19_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O19",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table D.2"
    ],
-   "statement": "In T1, T1 versus C on O19, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O19, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E19_2",
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
+   "page": 29,
+   "estimand_id": "E_D2_O19_LATE",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O19",
-   "subgroup": "Full sample",
-   "horizon": "event months",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Table D.2"
    ],
-   "statement": "In T1, T1 versus C on O19, for Full sample, at event months",
+   "statement": "In T1, T1 vs C1 on O19, for Adopters (LATE), at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
    "page": 29,
-   "estimand_id": "E20_1",
+   "estimand_id": "E_D2_O20_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O20",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table D.2"
    ],
-   "statement": "In T1, T1 versus C on O20, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O20, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E20_2",
+   "quote": "repeats the regressions in Table 2 for some additional outcomes.",
+   "page": 29,
+   "estimand_id": "E_D2_O20_LATE",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O20",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure D.3"
-   ],
-   "statement": "In T1, T1 versus C on O20, for Full sample, at event months",
-   "check": "page"
-  },
-  {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
-   "page": 29,
-   "estimand_id": "E21_1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O21",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table D.2"
    ],
-   "statement": "In T1, T1 versus C on O21, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O20, for Adopters (LATE), at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E21_2",
+   "quote": "data from every post-period week instead of only months 4-6",
+   "page": 28,
+   "estimand_id": "E_D1_O1_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O21",
-   "subgroup": "Full sample",
-   "horizon": "event months",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "All post-period weeks",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Table D.1"
    ],
-   "statement": "In T1, T1 versus C on O21, for Full sample, at event months",
+   "statement": "In T1, T1 vs C1 on O1, at All post-period weeks",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
-   "page": 29,
-   "estimand_id": "E22_1",
+   "quote": "data from every post-period week instead of only months 4-6",
+   "page": 28,
+   "estimand_id": "E_D1_O1_LATE",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O22",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "outcome_id": "O1",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "All post-period weeks",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.2"
+    "Table D.1"
    ],
-   "statement": "In T1, T1 versus C on O22, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O1, for Adopters (LATE), at All post-period weeks",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E22_2",
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Outlook",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T3",
    "vs_arm_id": "C",
-   "outcome_id": "O22",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Table D.3"
    ],
-   "statement": "In T1, T1 versus C on O22, for Full sample, at event months",
+   "statement": "In T1, T_outlook vs C1 on O1, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
-   "page": 29,
-   "estimand_id": "E23_1",
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Teams",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T4",
    "vs_arm_id": "C",
-   "outcome_id": "O23",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.2"
+    "Table D.3"
    ],
-   "statement": "In T1, T1 versus C on O23, for Full sample, at months 4-6",
+   "statement": "In T1, T_teams vs C1 on O1, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E23_2",
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Word",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T5",
    "vs_arm_id": "C",
-   "outcome_id": "O23",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Table D.3"
    ],
-   "statement": "In T1, T1 versus C on O23, for Full sample, at event months",
+   "statement": "In T1, T_word vs C1 on O1, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
-   "page": 29,
-   "estimand_id": "E24_1",
+   "quote": "reduced-form regressions of our main outcomes on weekly indicators for",
+   "page": 30,
+   "estimand_id": "E_D3_O1_Other",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T6",
    "vs_arm_id": "C",
-   "outcome_id": "O24",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
-   "contrast_type": "ai_vs_no_ai",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "association",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.2"
+    "Table D.3"
    ],
-   "statement": "In T1, T1 versus C on O24, for Full sample, at months 4-6",
+   "statement": "In T1, T_other vs C1 on O1, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E24_2",
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "estimand_id": "E_D4_O1_EN_Most",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O24",
-   "subgroup": "Full sample",
-   "horizon": "event months",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Most",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Table D.4"
    ],
-   "statement": "In T1, T1 versus C on O24, for Full sample, at event months",
+   "statement": "In T1, T1 vs C1 on O1, for Elastic Net 20% Most, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
-   "page": 29,
-   "estimand_id": "E25_1",
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "estimand_id": "E_D4_O1_EN_Least",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O25",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Least",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.2"
+    "Table D.4"
    ],
-   "statement": "In T1, T1 versus C on O25, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O1, for Elastic Net 20% Least, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E25_2",
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "estimand_id": "E_D4_O1_EN_Diff",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O25",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
+   "outcome_id": "O1",
+   "subgroup": "Elastic Net 20% Most vs Least",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Table D.4"
    ],
-   "statement": "In T1, T1 versus C on O25, for Full sample, at event months",
+   "statement": "In T1, T1 vs C1 on O1, for Elastic Net 20% Most vs Least, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
-   "page": 29,
-   "estimand_id": "E26_1",
+   "quote": "comparing estimated effects for a baseline group of workers who",
+   "page": 32,
+   "estimand_id": "E_D5_O1_Below_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O26",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "outcome_id": "O1",
+   "subgroup": "Below median coworkers with Copilot",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.2"
+    "Table D.5"
    ],
-   "statement": "In T1, T1 versus C on O26, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O1, for Below median coworkers with Copilot, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E26_2",
+   "quote": "comparing estimated effects for a baseline group of workers who",
+   "page": 32,
+   "estimand_id": "E_D5_O1_Delta_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O26",
-   "subgroup": "Full sample",
-   "horizon": "event months",
-   "contrast_type": "ai_vs_no_ai",
+   "outcome_id": "O1",
+   "subgroup": "Below vs Above median coworkers with Copilot",
+   "horizon": "Months 4-6",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Table D.5"
    ],
-   "statement": "In T1, T1 versus C on O26, for Full sample, at event months",
+   "statement": "In T1, T1 vs C1 on O1, for Below vs Above median coworkers with Copilot, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Effects of Copilot on Additional Outcome Measures",
-   "page": 29,
-   "estimand_id": "E27_1",
+   "quote": "comparing estimated effects for a baseline group of workers who",
+   "page": 32,
+   "estimand_id": "E_D5_O1_Below_LATE",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O27",
-   "subgroup": "Full sample",
-   "horizon": "months 4-6",
+   "outcome_id": "O1",
+   "subgroup": "Adopters - Below median coworkers",
+   "horizon": "Months 4-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table D.2"
+    "Table D.5"
    ],
-   "statement": "In T1, T1 versus C on O27, for Full sample, at months 4-6",
+   "statement": "In T1, T1 vs C1 on O1, for Adopters - Below median coworkers, at Months 4-6",
    "check": "page"
   },
   {
-   "quote": "Event Study Plots for the Effect of Copilot on Table D.2 Outcomes",
-   "page": 35,
-   "estimand_id": "E27_2",
+   "quote": "event-study versions of the regressions defined in Equations (1) and",
+   "page": 11,
+   "estimand_id": "E_Fig2_O1_ITT",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O27",
-   "subgroup": "Full sample",
-   "horizon": "event months",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Event months 0-6",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure D.3"
+    "Figure 2"
    ],
-   "statement": "In T1, T1 versus C on O27, for Full sample, at event months",
+   "statement": "In T1, T1 vs C1 on O1, at Event months 0-6",
    "check": "page"
+  },
+  {
+   "quote": "event-study versions of the regressions defined in Equations (1) and",
+   "page": 11,
+   "estimand_id": "E_Fig2_O1_LATE",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Adopters (LATE)",
+   "horizon": "Event months 0-6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 vs C1 on O1, for Adopters (LATE), at Event months 0-6",
+   "check": "page"
+  },
+  {
+   "quote": "dependent variable is the share of weeks in post-period months",
+   "page": 6,
+   "estimand_id": "E_Tab1_O28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O28",
+   "subgroup": "full sample",
+   "horizon": "Months 4-6",
+   "contrast_type": "other",
+   "contrast_type_proposed": "prediction",
+   "exhibits": [
+    "Table 1",
+    "Table C.2"
+   ],
+   "statement": "In T1, T1 vs C_none on O28, at Months 4-6",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "individuals that used Copilot in months 4 through 6",
+   "page": 8,
+   "label": "Adopters (LATE)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "individuals that used Copilot in months 4 through 6",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the median worker had no experimental coworkers with Copilot.",
+   "page": 25,
+   "label": "Close coworker not treated",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "workers without a close coworker who received Copilot",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "having a close coworker who received Copilot through the experiment",
+   "page": 12,
+   "label": "Close coworker treated",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "having a close coworker who received Copilot through the experiment",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "being in the treatment group while also having a treated coworker",
+   "page": 13,
+   "label": "Close coworker treated vs not treated",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "having a close coworker who received Copilot through the experiment",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Elastic Net 20% Most",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top quintile of workers by CATE via Elastic Net",
+   "ordered_by": "CATE (Elastic Net)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Elastic Net 20% Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "bottom quintile of workers by CATE via Elastic Net",
+   "ordered_by": "CATE (Elastic Net)",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Elastic Net 20% Most vs Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top vs bottom quintile of workers by CATE via Elastic Net",
+   "ordered_by": "CATE (Elastic Net)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Nnet 20% Most",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top quintile of workers by CATE via Neural Network",
+   "ordered_by": "CATE (Neural Network)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Nnet 20% Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "bottom quintile of workers by CATE via Neural Network",
+   "ordered_by": "CATE (Neural Network)",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "grouping workers by quintile of their proxy estimate. All statistics",
+   "page": 31,
+   "label": "Nnet 20% Most vs Least",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "top vs bottom quintile of workers by CATE via Neural Network",
+   "ordered_by": "CATE (Neural Network)",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Below median coworkers with Copilot",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "below-median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Above median coworkers with Copilot",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "above-median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Below vs Above median coworkers with Copilot",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "interaction of below vs above median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Adopters - Below median coworkers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "LATE for below-median number of close coworkers with Copilot",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "workers who had a below-median number of close coworkers with",
+   "page": 32,
+   "label": "Adopters - Below vs Above median",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "LATE interaction for below vs above median number of close coworkers",
+   "ordered_by": "number of close coworkers with Copilot",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "proportion of weeks in post-period months 4-6 that each worker",
+   "page": 5,
+   "label": "Months 4-6",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "post-period months 4-6",
+   "check": "page"
+  },
+  {
+   "quote": "data from every post-period week instead of only months 4-6",
+   "page": 28,
+   "label": "All post-period weeks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "all post-period weeks",
+   "check": "page"
+  },
+  {
+   "quote": "event month-specific treatment effects,β τ using Yit =α i +δ mt +γ f,τf t + P k̸=−1 βτ Zi",
+   "page": 11,
+   "label": "Event months 0-6",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "event month-specific treatment effects at a monthly frequency",
+   "model_quote": "event month-specific treatment effects, beta_tau using Yit = alpha_i +",
+   "check": "snapped"
   }
  ]
 }

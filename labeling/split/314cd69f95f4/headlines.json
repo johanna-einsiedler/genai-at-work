@@ -7,8 +7,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 34,
-   "headline": "est_E1_main",
+   "candidates": 24,
+   "headline": "E2_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -19,12 +19,12 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 19,
-    "in_record": 19,
-    "in_tier": 10
+    "named": 20,
+    "in_record": 20,
+    "in_tier": 2
    },
-   "outcome": "O1",
-   "measure": "Log(TradeNum)",
+   "outcome": "O2",
+   "measure": "Total trading amount",
    "horizon": null
   },
   {
@@ -33,7 +33,7 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E19",
+   "headline": "E28_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -48,8 +48,58 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O10",
-   "measure": "AccurateRatio",
+   "outcome": "O6",
+   "measure": "Prediction accuracy",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 9,
+   "headline": "E1_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 7,
+    "in_record": 7,
+    "in_tier": 1
+   },
+   "outcome": "O1",
+   "measure": "Number of trades",
+   "horizon": null
+  },
+  {
+   "kind": "wages_earnings",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E29_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O7",
+   "measure": "Trading profit",
    "horizon": null
   },
   {
@@ -58,7 +108,7 @@
    "arm": "T2",
    "vs_arm": "C2",
    "candidates": 3,
-   "headline": "est_E21",
+   "headline": "E30_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -73,8 +123,8 @@
     "in_record": 3,
     "in_tier": 3
    },
-   "outcome": "O12",
-   "measure": "Likelihood of trading",
+   "outcome": "O8",
+   "measure": "Choice to trade",
    "horizon": null
   },
   {
@@ -83,11 +133,11 @@
    "arm": "T2",
    "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E23",
+   "headline": "E32_1",
    "rule": "order",
    "tier": {
     "composite": false,
-    "full_sample": false,
+    "full_sample": true,
     "itt": true
    },
    "composite": null,
@@ -98,8 +148,8 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O14",
-   "measure": "Information acquisition time",
+   "outcome": "O10",
+   "measure": "Time spent reviewing news",
    "horizon": null
   },
   {
@@ -107,33 +157,8 @@
    "task": "T3",
    "arm": "T3",
    "vs_arm": "C3",
-   "candidates": 2,
-   "headline": "est_E27",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
-    "named": 2,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "O18",
-   "measure": "Log(TradeNum)",
-   "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T3",
-   "arm": "T3",
-   "vs_arm": "C3",
-   "candidates": 4,
-   "headline": "est_E25",
+   "candidates": 3,
+   "headline": "E35_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -144,22 +169,75 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 4,
-    "in_record": 4,
+    "named": 3,
+    "in_record": 3,
     "in_tier": 2
    },
-   "outcome": "O16",
-   "measure": "BrierScore",
+   "outcome": "O13",
+   "measure": "Informational inefficiency",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T3",
+   "arm": "T3",
+   "vs_arm": "C3",
+   "candidates": 2,
+   "headline": "E34_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 1
+   },
+   "outcome": "O12",
+   "measure": "Prediction accuracy (market level)",
+   "horizon": null
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T3",
+   "arm": "T3",
+   "vs_arm": "C3",
+   "candidates": 1,
+   "headline": "E36_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O14",
+   "measure": "Number of trades (market level)",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_E1_main",
-  "est_E19",
-  "est_E21",
-  "est_E23",
-  "est_E27",
-  "est_E25"
+  "E2_1",
+  "E28_1",
+  "E1_1",
+  "E29_1",
+  "E30_1",
+  "E32_1",
+  "E35_1",
+  "E34_1",
+  "E36_1"
  ],
  "excluded": [],
  "ai_alone_units": []

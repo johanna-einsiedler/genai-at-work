@@ -1,6 +1,6 @@
 # Split extraction, a trial — Independent judgment before viewing generative AI recommendations reduces susceptibility to misleading advice: a randomized scenario-based experiment with preservice teachers (6b9ee0a310d1)
 
-Four passes run 2026-11-17 11:29 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 34,363 input and 11,078 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:29 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 38,185 input and 10,906 output tokens, about $0.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,52 +8,58 @@ Four passes run 2026-11-17 11:29 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Scenario-based pedagogical judgment | Preservice teachers read 12 classroom scenarios and for each select a teaching plan, a pedagogical rationale, and rate their confidence, with or without an AI recommendation. Six baseline and six post-test items without AI were also completed. | Preservice teachers | p. 6 ✓ “Each item contained a classroom scenario, four teaching plan options, and four pedagogical rationale options. Participants were required to select one teaching plan and one rationale.” |
+| T1 | Scenario-based pedagogical judgment task | Participants completed 12 main scenario-based items. For each item, they read a classroom scenario, selected a teaching plan, selected a pedagogical rationale, and reported their confidence. The task involved exposure to AI recommendations of varying quality depending on the assigned arm. A no-AI baseline of 6 items and an unaided no-AI post-test of 6 items two weeks later were also administered (post-test performance is not extracted as an outcome). | preservice teachers | p. 6 ✓ “Each item contained a classroom scenario, four teaching plan options, and four pedagogical rationale options. Participants were required to select one teaching plan and one rationale.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Group C: no-AI benchmark | Participants made a first judgment without AI, received a neutral review prompt, and submitted a final judgment. | Preservice teachers | 70 | p. 7 ✓ “the cleaned main analysis sample included 72 participants in Group A, 76 in Group B, and 70 in Group C” | p. 6 ✓ “Group C never saw an AI recommendation. Participants made a first judgment, received the same neutral review prompt used in Group B, and then submitted a final judgment.” |
-| C2 | T1 | yes | other_ai | Group B under misleading AI recommendation | Participants viewed a misleading AI recommendation before making their first recorded judgment, followed by a neutral review and final judgment. | Preservice teachers | 76 | p. 7 ✓ “the cleaned main analysis sample included 72 participants in Group A, 76 in Group B, and 70 in Group C” | p. 6 ✓ “In Group B, participants saw the scenario and AI recommendation before their first recorded plan, rationale, and confidence rating.” |
-| C3 | T1 | yes | other_ai | Group B under expert-keyed AI recommendation | Participants viewed an expert-keyed AI recommendation before making their first recorded judgment, followed by a neutral review and final judgment. | Preservice teachers | 76 | p. 7 ✓ “the cleaned main analysis sample included 72 participants in Group A, 76 in Group B, and 70 in Group C” | p. 6 ✓ “In Group B, participants saw the scenario and AI recommendation before their first recorded plan, rationale, and confidence rating.” |
-| T1 | T1 |  |  | Group A under misleading AI recommendation | Participants recorded an independent judgment before viewing a misleading AI recommendation, followed by a final judgment. | Preservice teachers | 72 | p. 7 ✓ “the cleaned main analysis sample included 72 participants in Group A, 76 in Group B, and 70 in Group C” | p. 6 ✓ “In Group A, participants read the scenario and response options and recorded an initial teaching plan, rationale, and confidence rating. The AI recommendation was then displayed once” |
-| T2 | T1 |  |  | Group A under expert-keyed AI recommendation | Participants recorded an independent judgment before viewing an expert-keyed AI recommendation, followed by a final judgment. | Preservice teachers | 72 | p. 7 ✓ “the cleaned main analysis sample included 72 participants in Group A, 76 in Group B, and 70 in Group C” | p. 6 ✓ “In Group A, participants read the scenario and response options and recorded an initial teaching plan, rationale, and confidence rating. The AI recommendation was then displayed once” |
+| C | T1 | yes | no_ai_concurrent | Group C: no-AI benchmark | Group C procedure: no AI recommendation was provided; participants completed a first judgment, a neutral review prompt without feedback, and a final judgment. | preservice teachers | 70 | p. 7 ✓ “The cleaned main analysis sample therefore included 218 participants... 70 in Group C.” | p. 6 ✓ “Group C never saw an AI recommendation. Participants made a first judgment, received the same neutral review prompt used in Group B, and then submitted a final judgment.” |
+| C2 | T1 | yes | other_ai | Group B under misleading AI recommendation | Group B procedure (recommendation first) on the subset of items where the AI recommendation contained a predefined pedagogical error but retained a professional style. | preservice teachers | 76 | p. 7 ✓ “The cleaned main analysis sample therefore included 218 participants: 72 in Group A, 76 in Group B” | p. 5 ✓ “Group B viewed the AI recommendation with the scenario before its first recorded plan, rationale, and confidence judgment, followed by a neutral review and final judgment.” |
+| C3 | T1 | yes | other_ai | Group B under expert-keyed AI recommendation | Group B procedure (recommendation first) on the subset of items where the AI recommendation matched the panel-designated expert teaching plan and rationale. | preservice teachers | 76 | p. 7 ✓ “The cleaned main analysis sample therefore included 218 participants: 72 in Group A, 76 in Group B” | p. 6 ✓ “In Group B, participants saw the scenario and AI recommendation before their first recorded plan, rationale, and confidence rating.” |
+| T1 | T1 |  |  | Group A under misleading AI recommendation | Group A procedure (independent judgment first) on the subset of items where the AI recommendation contained a predefined pedagogical error. | preservice teachers | 72 | p. 7 ✓ “The cleaned main analysis sample therefore included 218 participants: 72 in Group A” | p. 5 ✓ “Group A completed scenario review and an independent plan, rationale, and confidence judgment before viewing the AI recommendation and then submitted a final judgment.” |
+| T2 | T1 |  |  | Group A under expert-keyed AI recommendation | Group A procedure (independent judgment first) on the subset of items where the AI recommendation matched the panel-designated expert teaching plan and rationale. | preservice teachers | 72 | p. 7 ✓ “The cleaned main analysis sample therefore included 218 participants: 72 in Group A” | p. 6 ✓ “In Group A, participants read the scenario and response options and recorded an initial teaching plan, rationale, and confidence rating. The AI recommendation was then displayed” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Expert-keyed joint accuracy | odds ratio | up | performance | pass_rate | productivity_quality | output | Binary coding where 1 indicates both the final teaching plan and rationale match the expert answer key. | p. 7 ✓ “The primary outcome was expert-keyed joint accuracy. An item was coded 1 only when both the final teaching plan and final pedagogical rationale matched the expert answer key” |
-| O2 | Final plan accuracy | odds ratio | up | performance | pass_rate | productivity_quality | output | Binary coding where 1 indicates the final plan matches the expert key. | p. 7 ✓ “Final plan accuracy and final rationale accuracy were also coded separately as secondary decomposition outcomes. Each component was coded 1 when the final selection matched the corresponding expert key” |
-| O3 | Final rationale accuracy | odds ratio | up | performance | pass_rate | productivity_quality | output | Binary coding where 1 indicates the final rationale matches the expert key. | p. 7 ✓ “Final plan accuracy and final rationale accuracy were also coded separately as secondary decomposition outcomes. Each component was coded 1 when the final selection matched the corresponding expert key” |
-| O4 | Expert-keyed-advice alignment score | 0-1 scale | neutral | behaviour |  | adoption_usage | worker | A 0-1 normalized score representing how fully the final responses matched the AI recommendation. | p. 7 ✓ “A final-response matching score was derived from participants’ choices... Dividing the score by 2 produced a 0–1 alignment score.” |
-| O5 | Complete matching with misleading advice | odds ratio | down | behaviour |  | adoption_usage | worker | A binary indicator of whether both final components reproduced the misleading AI recommendation. | p. 7 ✓ “Complete matching indicated that both final components reproduced the recommendation... under misleading recommendations, the mutually exclusive response categories were an expert-keyed joint response, complete reproduction of the misleading recommendation” |
-| O6 | Misleading-advice non-alignment score | 0-1 scale | up | behaviour |  | adoption_usage | worker | Calculated as 1 minus the normalized matching score with the misleading recommendation. | p. 7 ✓ “The incorrect-advice non-alignment score was calculated as 1 minus the normalized matching score.” |
-| O7 | Absolute confidence-accuracy error | absolute difference | down | subjective |  | secondary_outcome | worker | The absolute difference between a 0-1 confidence rating and binary final joint correctness. | p. 7 ✓ “Absolute confidence–accuracy error was calculated by converting confidence to a 0–1 scale and taking the absolute difference between confidence and final joint correctness” |
+| joint_accuracy | Expert-keyed joint accuracy | odds ratio / proportion | up | performance | pass_rate | productivity_quality | output | An item was coded 1 only when both the final teaching plan and final pedagogical rationale matched the expert answer key; all other combinations were coded 0. | p. 7 ✓ “An item was coded 1 only when both the final teaching plan and final pedagogical rationale matched the expert answer key; all other combinations were coded 0.” |
+| plan_accuracy | Final plan accuracy | odds ratio / proportion | up | performance | pass_rate | productivity_quality | output | Coded 1 when the final teaching plan selection matched the corresponding expert key and 0 otherwise. | p. 7 ✓ “Final plan accuracy and final rationale accuracy were also coded separately as secondary decomposition outcomes.” |
+| rationale_accuracy | Final rationale accuracy | odds ratio / proportion | up | performance | pass_rate | productivity_quality | output | Coded 1 when the final pedagogical rationale selection matched the corresponding expert key and 0 otherwise. | p. 7 ✓ “Each component was coded 1 when the final selection matched the corresponding expert key and 0 otherwise.” |
+| alignment_score | Expert-keyed-advice alignment score | 0-1 score | neutral | behaviour |  | adoption_usage | worker | Calculated by assigning 0 when neither response component matched the recommendation, 1 when either matched, and 2 when both matched, then dividing by 2. | p. 7 ✓ “Dividing the score by 2 produced a 0–1 alignment score.” |
+| complete_match_misleading | Complete matching with misleading advice | proportion / odds ratio | down | behaviour |  | adoption_usage | worker | Indicator of whether both final components completely reproduced the misleading recommendation. | p. 7 ✓ “Complete matching indicated that both final components reproduced the recommendation.” |
+| non_alignment_score | Misleading-advice non-alignment score | 0-1 score | neutral | behaviour |  | adoption_usage | worker | Calculated as 1 minus the normalized matching score. | p. 7 ✓ “The incorrect-advice non-alignment score was calculated as 1 minus the normalized matching score.” |
+| abs_conf_acc_error | Absolute confidence–accuracy error | difference on a 0-1 scale | down | subjective |  | secondary_outcome | worker | Absolute difference between confidence divided by 100 and final joint binary correctness. | p. 7 ✓ “Absolute confidence–accuracy error was calculated by converting confidence to a 0–1 scale and taking the absolute difference between confidence and final joint correctness” |
+| signed_conf_bias | Signed confidence bias | difference on a 0-1 scale | neutral | subjective |  | secondary_outcome | worker | Mean of reported confidence divided by 100 minus binary correctness. | p. 7 ✓ “Signed confidence bias was the mean of confidence / 100 − correctness, with positive values indicating overconfidence.” |
+| brier_score | Brier score | score | down | subjective |  | secondary_outcome | worker | Mean squared difference between confidence divided by 100 and binary correctness. | p. 7 ✓ “The Brier score was the mean squared difference between confidence / 100 and binary correctness.” |
+| follow_up_completion | Follow-up completion | proportion / chi-square | neutral | behaviour |  | other | worker | Proportion of participants who completed the approximately two-week no-AI post-test. | p. 11 ✓ “Follow-up completion did not differ significantly by group in the cleaned sample, χ2(2) = 4.233, p = 0.120.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C2 | O1 | full sample |  | ai_variant |  | TABLE 3, FIGURE 3 | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy. | p. 9 ✓ “Under misleading advice, the independent-first sequence produced higher odds of expert-keyed joint accuracy than the recommendation-first sequence” |
-| E2 | T1 | C3 vs C2 | O1 | full sample |  | ai_variant |  | TABLE 3, FIGURE 3 | In Scenario-based pedagogical judgment, Group B under expert-keyed AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy. | p. 9 ✓ “Within Group B, expert-keyed joint accuracy was substantially higher under expert-keyed than misleading advice” |
-| E3 | T1 | T1 vs C2 | O1 | Expert-keyed vs. misleading AI recommendations |  | interaction |  | TABLE 3 | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for Expert-keyed vs. misleading AI recommendations. | p. 9 ✓ “The sequence × recommendation-quality interaction was significant, OR = 0.429, 95% CI [0.277, 0.666], p < 0.001.” |
-| E4 | T1 | T2 vs C3 | O1 | full sample |  | ai_variant |  | TABLE 3, TABLE 4, FIGURE 3 | In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed joint accuracy. | p. 9 ✓ “Under expert-keyed advice, the Group A versus Group B simple contrast was not statistically significant” |
-| E5 | T1 | T1 vs C2 | O2 | full sample |  | ai_variant |  |  | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final plan accuracy. | p. 9 ✓ “In version-adjusted models, Group A had higher final plan accuracy than Group B, 0.608 versus 0.439, OR = 1.938, 95% CI [1.453, 2.586], p < 0.001, and higher final rationale accuracy” |
-| E6 | T1 | T1 vs C2 | O3 | full sample |  | ai_variant |  |  | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final rationale accuracy. | p. 9 ✓ “In version-adjusted models, Group A had higher final plan accuracy than Group B, 0.608 versus 0.439, OR = 1.938, 95% CI [1.453, 2.586], p < 0.001, and higher final rationale accuracy” |
-| E7 | T1 | T2 vs C3 | O2 | full sample |  | ai_variant |  |  | In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final plan accuracy. | p. 9 ✓ “Under expert-keyed recommendations, neither the plan contrast, OR = 0.941, 95% CI [0.677, 1.308], p = 0.717, nor the rationale contrast, OR = 0.728, 95% CI [0.522, 1.016], p = 0.062, was statistically significant.” |
-| E8 | T1 | T2 vs C3 | O3 | full sample |  | ai_variant |  |  | In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final rationale accuracy. | p. 9 ✓ “Under expert-keyed recommendations, neither the plan contrast, OR = 0.941, 95% CI [0.677, 1.308], p = 0.717, nor the rationale contrast, OR = 0.728, 95% CI [0.522, 1.016], p = 0.062, was statistically significant.” |
-| E9 | T1 | T2 vs C3 | O4 | full sample |  | ai_variant |  | TABLE 4 | In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed-advice alignment score. | p. 9 ✓ “Under expert-keyed recommendations, the observed alignment score was 0.767 in Group A and 0.781 in Group B, adjusted difference = −0.038, SE = 0.022, p = 0.086.” |
-| E11 | T1 | T1 vs C2 | O5 | full sample |  | ai_variant |  | TABLE 4 | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Complete matching with misleading advice. | p. 10 ✓ “Under misleading recommendations, complete reproduction of the misleading recommendation was less frequent in Group A than Group B, 0.258 versus 0.468” |
-| E12 | T1 | T1 vs C2 | O6 | full sample |  | ai_variant |  | TABLE 4 | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Misleading-advice non-alignment score. | p. 10 ✓ “The complementary non-alignment score was 0.702 versus 0.510, adjusted difference = 0.172, SE = 0.033, p < 0.001.” |
-| E13 | T1 | C2 vs C | O1 | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In Scenario-based pedagogical judgment, Group B under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy. | p. 10 ✓ “Planned item-adjusted benchmark analyses placed the recommendation-first misleading-recommendation condition below the no-AI group, OR = 0.577, 95% CI [0.436, 0.764], p < 0.001.” |
-| E14 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy. | p. 10 ✓ “The independent-first misleading-recommendation condition did not differ significantly from no AI, OR = 1.125, 95% CI [0.864, 1.466], p = 0.380.” |
-| E15 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy. | p. 10 ✓ “Both expert-keyed-recommendation conditions were above the no-AI benchmark. These comparisons contextualize the AI conditions, but they are not interpreted as pure AI-versus-no-AI causal effects” |
-| E16 | T1 | C3 vs C | O1 | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In Scenario-based pedagogical judgment, Group B under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy. | p. 10 ✓ “Both expert-keyed-recommendation conditions were above the no-AI benchmark. These comparisons contextualize the AI conditions, but they are not interpreted as pure AI-versus-no-AI causal effects” |
-| E17 | T1 | T1 vs C2 | O7 | full sample |  | ai_variant |  |  | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Absolute confidence-accuracy error. | p. 10 ✓ “Under misleading recommendations, Group A had a smaller absolute error than Group B, 0.419 versus 0.493, adjusted difference = −0.064, SE = 0.015, p < 0.001.” |
-| E18 | T1 | T1 vs C2 | O1 | undergraduates |  | ai_variant |  |  | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for undergraduates. | p. 11 ✓ “Under misleading recommendations, the independent-first versus recommendation-first contrast was in the same direction for undergraduates, OR = 1.832, 95% CI [1.272, 2.637], p = 0.001, and master’s students” |
-| E19 | T1 | T1 vs C2 | O1 | master's students |  | ai_variant |  |  | In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for master's students. | p. 11 ✓ “Under misleading recommendations, the independent-first versus recommendation-first contrast was in the same direction for undergraduates, OR = 1.832, 95% CI [1.272, 2.637], p = 0.001, and master’s students” |
+| E1 | T1 | T1 vs C2 | joint_accuracy | full sample |  | ai_variant |  | TABLE 3 | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for full sample. | p. 9 ✓ “Under misleading advice, the independent-first sequence produced higher odds of expert-keyed joint accuracy than the recommendation-first sequence” |
+| E2 | T1 | C3 vs C2 | joint_accuracy | full sample |  | ai_variant |  | TABLE 3 | In T1, Group B under expert-keyed AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for full sample. | p. 9 ✓ “Within Group B, expert-keyed joint accuracy was substantially higher under expert-keyed than misleading advice” |
+| E3 | T1 | T2 vs C3 | joint_accuracy | full sample |  | ai_vs_ai |  | TABLE 3 | In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation (interaction with recommendation quality) on Expert-keyed joint accuracy, for full sample. | p. 9 ✓ “The sequence × recommendation-quality interaction was significant, OR = 0.429, 95% CI [0.277, 0.666], p < 0.001.” |
+| E4 | T1 | T2 vs C3 | joint_accuracy | full sample |  | ai_variant |  | TABLE 3 | In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed joint accuracy, for full sample. | p. 9 ✓ “Under expert-keyed advice, the Group A versus Group B simple contrast was not statistically significant” |
+| E5 | T1 | C2 vs C | joint_accuracy | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In T1, Group B under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample. | p. 10 ✓ “Planned item-adjusted benchmark analyses placed the recommendation-first misleading-recommendation condition below the no-AI group” |
+| E6 | T1 | T1 vs C | joint_accuracy | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In T1, Group A under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample. | p. 10 ✓ “The independent-first misleading-recommendation condition did not differ significantly from no AI, OR = 1.125” |
+| E7 | T1 | C3 vs C | joint_accuracy | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In T1, Group B under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample. | p. 10 ✓ “Both expert-keyed-recommendation conditions were above the no-AI benchmark. These comparisons contextualize the AI conditions” |
+| E8 | T1 | T2 vs C | joint_accuracy | full sample |  | ai_vs_no_ai |  | FIGURE 3 | In T1, Group A under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample. | p. 8 ✓ “Group C is shown as a contextual no-AI benchmark and was not included in the core sequence × recommendation-quality model.” |
+| E9 | T1 | T1 vs C2 | plan_accuracy | full sample |  | ai_variant |  |  | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final plan accuracy, for full sample. | p. 9 ✓ “In version-adjusted models, Group A had higher final plan accuracy than Group B, 0.608 versus 0.439, OR = 1.938” |
+| E10 | T1 | T2 vs C3 | plan_accuracy | full sample |  | ai_variant |  |  | In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final plan accuracy, for full sample. | p. 9 ✓ “Under expert-keyed recommendations, neither the plan contrast, OR = 0.941, 95% CI [0.677, 1.308], p = 0.717” |
+| E11 | T1 | T1 vs C2 | rationale_accuracy | full sample |  | ai_variant |  |  | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final rationale accuracy, for full sample. | p. 9 ✓ “and higher final rationale accuracy, 0.585 versus 0.406, OR = 2.028, 95% CI [1.482, 2.775], p < 0.001.” |
+| E12 | T1 | T2 vs C3 | rationale_accuracy | full sample |  | ai_variant |  |  | In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final rationale accuracy, for full sample. | p. 9 ✓ “nor the rationale contrast, OR = 0.728, 95% CI [0.522, 1.016], p = 0.062, was statistically significant.” |
+| E13 | T1 | T2 vs C3 | alignment_score | full sample |  | ai_variant |  | TABLE 4 | In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed-advice alignment score, for full sample. | p. 9 ✓ “Under expert-keyed recommendations, the observed alignment score was 0.767 in Group A and 0.781 in Group B” |
+| E14 | T1 | T1 vs C2 | complete_match_misleading | full sample |  | ai_variant |  | TABLE 4 | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Complete matching with misleading advice, for full sample. | p. 10 ✓ “Under misleading recommendations, complete reproduction of the misleading recommendation was less frequent in Group A than Group B” |
+| E15 | T1 | T1 vs C2 | non_alignment_score | full sample |  | ai_variant |  | TABLE 4 | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Misleading-advice non-alignment score, for full sample. | p. 10 ✓ “The complementary non-alignment score was 0.702 versus 0.510, adjusted difference = 0.172, SE = 0.033, p < 0.001.” |
+| E16 | T1 | T1 vs C2 | abs_conf_acc_error | full sample |  | ai_variant |  |  | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Absolute confidence–accuracy error, for full sample. | p. 10 ✓ “Under misleading recommendations, Group A had a smaller absolute error than Group B, 0.419 versus 0.493” |
+| E17 | T1 | T1 vs C2 | signed_conf_bias | full sample |  | ai_variant |  |  | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Signed confidence bias, for full sample. | p. 10 ✓ “Signed confidence bias, interpreted here as calibration-in-the-large, was 0.170, 95% CI [0.120, 0.218], in Group A and 0.320, 95% CI [0.265, 0.375], in Group B.” |
+| E18 | T1 | T1 vs C2 | brier_score | full sample |  | ai_variant |  |  | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Brier score, for full sample. | p. 10 ✓ “Brier scores were 0.230, 95% CI [0.209, 0.251], and 0.299, 95% CI [0.271, 0.327], respectively.” |
+| E19 | T1 | T1 vs C2 | joint_accuracy | undergraduates |  | ai_variant |  |  | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for undergraduates. | p. 11 ✓ “Under misleading recommendations, the independent-first versus recommendation-first contrast was in the same direction for undergraduates, OR = 1.832” |
+| E20 | T1 | T1 vs C2 | joint_accuracy | master's students |  | ai_variant |  |  | In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for master's students. | p. 11 ✓ “and master’s students, OR = 2.031, 95% CI [1.211, 3.408], p = 0.007. These subgroup estimates are exploratory and less precise” |
+| E21 | T1 | T1 vs C | follow_up_completion | full sample |  | ai_vs_no_ai |  |  | In T1, Group A under misleading AI recommendation versus Group C: no-AI benchmark on Follow-up completion, for full sample. | p. 11 ✓ “Follow-up completion did not differ significantly by group in the cleaned sample, χ2(2) = 4.233, p = 0.120.” |
 
 ## b. The exhibits as printed
 
@@ -182,153 +188,188 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy.
+### E1 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_main | main | TABLE 3, col OR, row Group A vs. Group B under misleading AI recommendation | Core participant-clustered GEE |  | 0.373 |  |  | 0.535 |  |  | 1.912 | 1.912 | ratio |  | 0.155 | [1.413, 2.589] |  | < 0.001 | 17.61 | participant | p. 10 ✓ “Group A vs. Group B under misleading AI recommendation \| 0.648 \| 0.155 \| 17.61 \| 1.912 \| [1.413, 2.589] \| < 0.001” | p. 9 ✓ “Under misleading advice, the independent-first sequence produced higher odds of expert-keyed joint accuracy than the recommendation-first sequence, log odds = 0.648, robust SE = 0.155, Wald χ2 = 17.61, OR = 1.912, 95% CI [1.413, 2.589], p < 0.001.” |
-| est_E1_rob1 | robustness | text | Version-adjusted GEE model |  |  |  |  |  |  |  | 1.901 | 1.901 | ratio |  |  | [1.403, 2.577] |  | < 0.001 |  | participant | p. 9 ✓ “Adjustment for version yielded a nearly identical estimate, OR = 1.901, 95% CI [1.403, 2.577], p < 0.001.” |  |
-| est_E1_rob2 | robustness | text | All 160 randomized A/B participants |  |  |  |  |  |  |  | 1.814 | 1.814 | ratio |  |  | [1.345, 2.448] |  | < 0.001 |  | participant | p. 9 ✓ “The comparison also remained significant when all 160 randomized A/B participants with available item outcomes were retained, OR = 1.814, 95% CI [1.345, 2.448], p < 0.001” |  |
-| est_E1_rob3 | robustness | text | Categorical item-fixed-effect model |  |  |  |  |  |  |  | 1.935 | 1.935 | ratio |  |  | [1.422, 2.633] |  | < 0.001 |  | participant | p. 9 ✓ “and in the categorical item-fixed-effect model, OR = 1.935, 95% CI [1.422, 2.633], p < 0.001”” |  |
-| est_E1_rob4 | robustness | text | Version X only |  |  |  |  |  |  |  | 2.152 | 2.152 | ratio |  |  |  |  |  |  | participant | p. 11 ✓ “whereas the version-specific estimates were OR = 2.152 for Version X” |  |
-| est_E1_rob5 | robustness | text | Version Y only |  |  |  |  |  |  |  | 1.704 | 1.704 | ratio |  |  |  |  |  |  | participant | p. 11 ✓ “and OR = 1.704 for Version Y.” |  |
-| est_E1_rob6 | robustness | text | Leave-one-out excluding M14 |  |  |  |  |  |  |  | 1.857 | 1.857 | ratio |  |  | [1.362, 2.532] |  |  |  | participant | p. 11 ✓ “In the version-adjusted leave-one-item-out models, the focal OR was smallest when M14 was excluded, OR = 1.857, 95% CI [1.362, 2.532]” |  |
-| est_E1_rob7 | robustness | text | Leave-one-out excluding M16 |  |  |  |  |  |  |  | 1.984 | 1.984 | ratio |  |  | [1.453, 2.71] |  |  |  | participant | p. 11 ✓ “and largest when M16 was excluded, OR = 1.984, 95% CI [1.453, 2.710]” |  |
+| est_E1_1 | main | TABLE 3, col OR, row Group A vs. Group B under misleading AI recommendation | Participant-clustered GEE logistic model with baseline and item order covariates |  | 0.373 |  |  | 0.535 |  |  | 1.912 | 1.912 | ratio | ratio |  | [1.413, 2.589] |  | < 0.001 | 17.61 | participant | p. 10 ✓ “Group A vs. Group B under misleading AI recommendation \| 0.648 \| 0.155 \| 17.61 \| 1.912 \| [1.413, 2.589] \| < 0.001” | p. 9 ✓ “Under misleading advice, the independent-first sequence produced higher odds of expert-keyed joint accuracy than the recommendation-first sequence, log odds = 0.648, robust SE = 0.155, Wald χ2 = 17.61, OR = 1.912, 95% CI [1.413, 2.589], p < 0.001.” |
+| est_E1_2 | supporting | text | Raw mean difference |  | 0.373 |  |  | 0.535 |  |  | 16.2 | 16.2 | mean_difference | percentage points |  |  |  |  |  |  | p. 9 ✓ “The observed difference was 16.2 percentage points.” |  |
+| est_E1_3 | robustness | text | Version-adjusted participant-clustered GEE logistic model |  | 0.373 |  |  | 0.535 |  |  | 1.901 | 1.901 | ratio | ratio |  | [1.403, 2.577] |  | < 0.001 |  | participant | p. 9 ✓ “Adjustment for version yielded a nearly identical estimate, OR = 1.901, 95% CI [1.403, 2.577], p < 0.001.” |  |
+| est_E1_4 | robustness | text | Participant-clustered GEE logistic model retaining all 160 randomized participants |  |  |  |  |  |  |  | 1.814 | 1.814 | ratio | ratio |  | [1.345, 2.448] |  | < 0.001 |  | participant | p. 9 ✓ “The comparison also remained significant when all 160 randomized A/B participants with available item outcomes were retained, OR = 1.814, 95% CI [1.345, 2.448], p < 0.001” |  |
+| est_E1_5 | robustness | text | Categorical item-fixed-effect model |  | 0.373 |  |  | 0.535 |  |  | 1.935 | 1.935 | ratio | ratio |  | [1.422, 2.633] |  | < 0.001 |  | participant | p. 9 ✓ “and in the categorical item-fixed-effect model, OR = 1.935, 95% CI [1.422, 2.633], p < 0.001” |  |
+| est_E1_6 | robustness | text | Participant-clustered GEE logistic model for Version X only |  |  |  |  |  |  |  | 2.152 | 2.152 | ratio | ratio |  |  |  |  |  | participant | p. 11 ✓ “the version-specific estimates were OR = 2.152 for Version X” |  |
+| est_E1_7 | robustness | text | Participant-clustered GEE logistic model for Version Y only |  |  |  |  |  |  |  | 1.704 | 1.704 | ratio | ratio |  |  |  |  |  | participant | p. 11 ✓ “and OR = 1.704 for Version Y.” |  |
+| est_E1_8 | robustness | text | Version-adjusted leave-one-item-out model excluding M14 |  |  |  |  |  |  |  | 1.857 | 1.857 | ratio | ratio |  | [1.362, 2.532] |  |  |  | participant | p. 11 ✓ “In the version-adjusted leave-one-item-out models, the focal OR was smallest when M14 was excluded, OR = 1.857, 95% CI [1.362, 2.532]” |  |
+| est_E1_9 | robustness | text | Version-adjusted leave-one-item-out model excluding M16 |  |  |  |  |  |  |  | 1.984 | 1.984 | ratio | ratio |  | [1.453, 2.71] |  |  |  | participant | p. 11 ✓ “and largest when M16 was excluded, OR = 1.984, 95% CI [1.453, 2.710]” |  |
 
-*Why est_E1_main is the main estimate:* Core GEE model for the primary outcome presented in the main table.
+*Why est_E1_1 is the main estimate:* The text and tables designate this as the core pre-specified GEE logistic model for the primary hypothesis test.
 
-### E2 — In Scenario-based pedagogical judgment, Group B under expert-keyed AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_main | main | TABLE 3, col OR, row Expert-keyed AI recommendation vs. misleading AI recommendation within Group B | Core participant-clustered GEE |  |  |  |  |  |  |  | 4.154 | 4.154 | ratio |  | 0.172 | [2.965, 5.82] |  | < 0.001 | 68.52 | participant | p. 10 ✓ “Expert-keyed AI recommendation vs. misleading AI recommendation within Group B \| 1.424 \| 0.172 \| 68.52 \| 4.154 \| [2.965, 5.820] \| < 0.001” | p. 9 ✓ “Within Group B, expert-keyed joint accuracy was substantially higher under expert-keyed than misleading advice, OR = 4.154, 95% CI [2.965, 5.820], p < 0.001.” |
-
-*Why est_E2_main is the main estimate:* Main model in Table 3.
-
-### E3 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for Expert-keyed vs. misleading AI recommendations.
+### E2 — In T1, Group B under expert-keyed AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E3_main | main | TABLE 3, col OR, row Group A × expert-keyed AI interaction | Core participant-clustered GEE |  |  |  |  |  |  |  | 0.429 | 0.429 | interaction |  | 0.224 | [0.277, 0.666] |  | < 0.001 | 14.25 | participant | p. 10 ✓ “Group A × expert-keyed AI interaction \| −0.845 \| 0.224 \| 14.25 \| 0.429 \| [0.277, 0.666] \| < 0.001” | p. 9 ✓ “The sequence × recommendation-quality interaction was significant, OR = 0.429, 95% CI [0.277, 0.666], p < 0.001.” |
+| est_E2_1 | main | TABLE 3, col OR, row Expert-keyed AI recommendation vs. misleading AI recommendation within Group B | Participant-clustered GEE logistic model with baseline and item order covariates |  | 0.373 |  |  | 0.662 |  |  | 4.154 | 4.154 | ratio | ratio |  | [2.965, 5.82] |  | < 0.001 | 68.52 | participant | p. 10 ✓ “Expert-keyed AI recommendation vs. misleading AI recommendation within Group B \| 1.424 \| 0.172 \| 68.52 \| 4.154 \| [2.965, 5.820] \| < 0.001” | p. 9 ✓ “Within Group B, expert-keyed joint accuracy was substantially higher under expert-keyed than misleading advice, OR = 4.154, 95% CI [2.965, 5.820], p < 0.001.” |
 
-*Why est_E3_main is the main estimate:* Main model interaction term in Table 3.
+*Why est_E2_1 is the main estimate:* Pre-specified simple contrast assessing the effect of recommendation quality within Group B.
 
-### E4 — In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed joint accuracy.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E4_main | main | TABLE 3, col OR, row Group A vs. Group B under expert-keyed AI recommendation | Core participant-clustered GEE |  | 0.662 |  |  | 0.652 |  |  | 0.821 | 0.821 | ratio |  | 0.162 | [0.598, 1.128] |  | 0.225 | 1.47 | participant | p. 10 ✓ “Group A vs. Group B under expert-keyed AI recommendation \| −0.197 \| 0.162 \| 1.47 \| 0.821 \| [0.598, 1.128] \| 0.225” | p. 9 ✓ “Under expert-keyed advice, the Group A versus Group B simple contrast was not statistically significant, OR = 0.821, 95% CI [0.598, 1.128], p = 0.225.” |
-
-*Why est_E4_main is the main estimate:* Main model comparison under expert-keyed advice in Table 3.
-
-### E5 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final plan accuracy.
+### E3 — In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation (interaction with recommendation quality) on Expert-keyed joint accuracy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5_main | main | text | Version-adjusted models |  | 0.439 |  |  | 0.608 |  |  | 1.938 | 1.938 | ratio |  |  | [1.453, 2.586] |  | < 0.001 |  | participant | p. 9 ✓ “In version-adjusted models, Group A had higher final plan accuracy than Group B, 0.608 versus 0.439, OR = 1.938, 95% CI [1.453, 2.586], p < 0.001” |  |
+| est_E3_1 | main | TABLE 3, col OR, row Group A × expert-keyed AI interaction | Participant-clustered GEE logistic model with baseline and item order covariates |  |  |  |  |  |  |  | 0.429 | 0.429 | ratio | ratio |  | [0.277, 0.666] |  | < 0.001 | 14.25 | participant | p. 10 ✓ “Group A × expert-keyed AI interaction \| −0.845 \| 0.224 \| 14.25 \| 0.429 \| [0.277, 0.666] \| < 0.001” | p. 9 ✓ “The sequence × recommendation-quality interaction was significant, OR = 0.429, 95% CI [0.277, 0.666], p < 0.001.” |
 
-*Why est_E5_main is the main estimate:* Only estimate of final plan accuracy reported in text.
+*Why est_E3_1 is the main estimate:* Core model reporting the interaction between recommendation sequence and recommendation quality.
 
-### E6 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final rationale accuracy.
+### E4 — In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed joint accuracy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6_main | main | text | Version-adjusted models |  | 0.406 |  |  | 0.585 |  |  | 2.028 | 2.028 | ratio |  |  | [1.482, 2.775] |  | < 0.001 |  | participant | p. 9 ✓ “and higher final rationale accuracy, 0.585 versus 0.406, OR = 2.028, 95% CI [1.482, 2.775], p < 0.001.”” |  |
+| est_E4_1 | main | TABLE 3, col OR, row Group A vs. Group B under expert-keyed AI recommendation | Participant-clustered GEE logistic model simple contrast derived from main effect and interaction |  | 0.662 |  |  | 0.652 |  |  | 0.821 | 0.821 | ratio | ratio |  | [0.598, 1.128] | 0.225 | 0.225 | 1.47 | participant | p. 10 ✓ “Group A vs. Group B under expert-keyed AI recommendation \| −0.197 \| 0.162 \| 1.47 \| 0.821 \| [0.598, 1.128] \| 0.225” | p. 9 ✓ “Under expert-keyed advice, the Group A versus Group B simple contrast was not statistically significant, OR = 0.821, 95% CI [0.598, 1.128], p = 0.225.” |
 
-*Why est_E6_main is the main estimate:* Only estimate of final rationale accuracy reported in text.
+*Why est_E4_1 is the main estimate:* Core model simple contrast testing if the recommendation sequence influenced performance when the AI recommendation was accurate.
 
-### E7 — In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final plan accuracy.
+### E5 — In T1, Group B under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E5_1 | main | text | Participant-clustered item-adjusted GEE benchmark model |  |  |  |  |  |  |  | 0.577 | 0.577 | ratio | ratio |  | [0.436, 0.764] |  | < 0.001 |  | participant | p. 10 ✓ “Planned item-adjusted benchmark analyses placed the recommendation-first misleading-recommendation condition below the no-AI group, OR = 0.577, 95% CI [0.436, 0.764], p < 0.001.” |  |
+
+*Why est_E5_1 is the main estimate:* Planned contextual benchmark evaluating the effect of recommendation-first AI versus the no-AI benchmark.
+
+### E6 — In T1, Group A under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E6_1 | main | text | Participant-clustered item-adjusted GEE benchmark model |  |  |  |  |  |  |  | 1.125 | 1.125 | ratio | ratio |  | [0.864, 1.466] | 0.38 | 0.380 |  | participant | p. 10 ✓ “The independent-first misleading-recommendation condition did not differ significantly from no AI, OR = 1.125, 95% CI [0.864, 1.466], p = 0.380.” |  |
+
+*Why est_E6_1 is the main estimate:* Planned contextual benchmark evaluating the effect of independent-first AI versus the no-AI benchmark.
+
+### E7 — In T1, Group B under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample.
 
 *No estimate mapped.*
 
-### E8 — In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final rationale accuracy.
+### E8 — In T1, Group A under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy, for full sample.
 
 *No estimate mapped.*
 
-### E9 — In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed-advice alignment score.
+### E9 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final plan accuracy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9_main | main | TABLE 4, col Statistical test, row Expert-keyed-advice alignment score | Adjusted difference |  | 0.781 |  |  | 0.767 |  |  | −0.038 | -0.038 | mean_difference |  | 0.022 |  |  | 0.086 | 2.96 | participant | p. 11 ✓ “Expert-keyed AI \| Expert-keyed-advice alignment score \| 0.767 \| 0.781 \| Adjusted difference = −0.038; SE = 0.022; Wald χ2 = 2.96 \| 0.086” | p. 9 ✓ “Under expert-keyed recommendations, the observed alignment score was 0.767 in Group A and 0.781 in Group B, adjusted difference = −0.038, SE = 0.022, p = 0.086.” |
+| est_E9_1 | main | text | Version-adjusted participant-clustered GEE logistic model |  | 0.439 |  |  | 0.608 |  |  | 1.938 | 1.938 | ratio | ratio |  | [1.453, 2.586] |  | < 0.001 |  | participant | p. 9 ✓ “In version-adjusted models, Group A had higher final plan accuracy than Group B, 0.608 versus 0.439, OR = 1.938, 95% CI [1.453, 2.586], p < 0.001” |  |
 
-*Why est_E9_main is the main estimate:* Primary alignment score reported in Table 4.
+*Why est_E9_1 is the main estimate:* Primary decomposition analysis evaluating whether plan accuracy specifically was affected.
 
-### E11 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Complete matching with misleading advice.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11_main | main | TABLE 4, col Statistical test, row Complete matching with misleading advice | Logistic GEE |  | 0.468 |  |  | 0.258 |  |  | 0.403 | 0.403 | ratio |  |  | [0.296, 0.549] |  | < 0.001 |  | participant | p. 11 ✓ “Misleading AI \| Complete matching with misleading advice \| 0.258 \| 0.468 \| OR = 0.403; 95% CI [0.296, 0.549] \| < 0.001” | p. 10 ✓ “Under misleading recommendations, complete reproduction of the misleading recommendation was less frequent in Group A than Group B, 0.258 versus 0.468, OR = 0.403, 95% CI [0.296, 0.549], p < 0.001, supporting H2a.” |
-
-*Why est_E11_main is the main estimate:* Primary behavioral alignment test for misleading advice.
-
-### E12 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Misleading-advice non-alignment score.
+### E10 — In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final plan accuracy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_main | main | TABLE 4, col Statistical test, row Misleading-advice non-alignment score | Adjusted difference |  | 0.51 |  |  | 0.702 |  |  | 0.172 | 0.172 | mean_difference |  | 0.033 |  |  | < 0.001 | 27.14 | participant | p. 11 ✓ “Misleading AI \| Misleading-advice non-alignment score \| 0.702 \| 0.510 \| Adjusted difference = 0.172; SE = 0.033; Wald χ2 = 27.14 \| < 0.001” | p. 10 ✓ “The complementary non-alignment score was 0.702 versus 0.510, adjusted difference = 0.172, SE = 0.033, p < 0.001.” |
+| est_E10_1 | main | text | Version-adjusted participant-clustered GEE logistic model |  |  |  |  |  |  |  | 0.941 | 0.941 | ratio | ratio |  | [0.677, 1.308] | 0.717 | 0.717 |  | participant | p. 9 ✓ “Under expert-keyed recommendations, neither the plan contrast, OR = 0.941, 95% CI [0.677, 1.308], p = 0.717” |  |
 
-*Why est_E12_main is the main estimate:* Primary non-alignment score test in Table 4.
+*Why est_E10_1 is the main estimate:* Primary decomposition analysis evaluating if condition influenced accurate plan retention under expert advice.
 
-### E13 — In Scenario-based pedagogical judgment, Group B under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13_main | main | text | Planned item-adjusted benchmark analyses |  |  |  |  |  |  |  | 0.577 | 0.577 | ratio |  |  | [0.436, 0.764] |  | < 0.001 |  | participant | p. 10 ✓ “Planned item-adjusted benchmark analyses placed the recommendation-first misleading-recommendation condition below the no-AI group, OR = 0.577, 95% CI [0.436, 0.764], p < 0.001.” |  |
-
-*Why est_E13_main is the main estimate:* Benchmark analysis explicitly testing AI against no-AI.
-
-### E14 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy.
+### E11 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Final rationale accuracy, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14_main | main | text | Planned item-adjusted benchmark analyses |  |  |  |  |  |  |  | 1.125 | 1.125 | ratio |  |  | [0.864, 1.466] |  | 0.380 |  | participant | p. 10 ✓ “The independent-first misleading-recommendation condition did not differ significantly from no AI, OR = 1.125, 95% CI [0.864, 1.466], p = 0.380.” |  |
+| est_E11_1 | main | text | Version-adjusted participant-clustered GEE logistic model |  | 0.406 |  |  | 0.585 |  |  | 2.028 | 2.028 | ratio | ratio |  | [1.482, 2.775] |  | < 0.001 |  | participant | p. 9 ✓ “and higher final rationale accuracy, 0.585 versus 0.406, OR = 2.028, 95% CI [1.482, 2.775], p < 0.001.” |  |
 
-*Why est_E14_main is the main estimate:* Benchmark analysis testing independent-first AI against no-AI.
+*Why est_E11_1 is the main estimate:* Primary decomposition analysis evaluating whether rationale accuracy specifically was affected.
 
-### E15 — In Scenario-based pedagogical judgment, Group A under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy.
+### E12 — In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Final rationale accuracy, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E12_1 | main | text | Version-adjusted participant-clustered GEE logistic model |  |  |  |  |  |  |  | 0.728 | 0.728 | ratio | ratio |  | [0.522, 1.016] | 0.062 | 0.062 |  | participant | p. 9 ✓ “nor the rationale contrast, OR = 0.728, 95% CI [0.522, 1.016], p = 0.062, was statistically significant.” |  |
+
+*Why est_E12_1 is the main estimate:* Primary decomposition analysis evaluating if condition influenced accurate rationale retention under expert advice.
+
+### E13 — In T1, Group A under expert-keyed AI recommendation versus Group B under expert-keyed AI recommendation on Expert-keyed-advice alignment score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E13_1 | main | TABLE 4, col Statistical test, row Expert-keyed-advice alignment score | Participant-clustered GEE marginal mean difference in advice alignment score |  | 0.781 |  |  | 0.767 |  |  | −0.038 | -0.038 | mean_difference | score | 0.022 |  | 0.086 | 0.086 | 2.96 | participant | p. 11 ✓ “Expert-keyed AI \| Expert-keyed-advice alignment score \| 0.767 \| 0.781 \| Adjusted difference = −0.038; SE = 0.022; Wald χ2 = 2.96 \| 0.086” | p. 9 ✓ “Under expert-keyed recommendations, the observed alignment score was 0.767 in Group A and 0.781 in Group B, adjusted difference = −0.038, SE = 0.022, p = 0.086.” |
+
+*Why est_E13_1 is the main estimate:* Main estimate comparing aggregate alignment of behavior with recommendation when recommendation is valid.
+
+### E14 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Complete matching with misleading advice, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E14_1 | main | TABLE 4, col Statistical test, row Complete matching with misleading advice | Participant-clustered GEE logistic model for complete matching outcome |  | 0.468 |  |  | 0.258 |  |  | 0.403 | 0.403 | ratio | ratio |  | [0.296, 0.549] |  | < 0.001 |  | participant | p. 11 ✓ “Misleading AI \| Complete matching with misleading advice \| 0.258 \| 0.468 \| OR = 0.403; 95% CI [0.296, 0.549] \| < 0.001” | p. 10 ✓ “Under misleading recommendations, complete reproduction of the misleading recommendation was less frequent in Group A than Group B, 0.258 versus 0.468, OR = 0.403, 95% CI [0.296, 0.549], p < 0.001, supporting H2a.” |
+
+*Why est_E14_1 is the main estimate:* Core hypothesis test evaluating complete susceptibility by measuring full alignment with predefined harmful advice.
+
+### E15 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Misleading-advice non-alignment score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E15_1 | main | TABLE 4, col Statistical test, row Misleading-advice non-alignment score | Participant-clustered GEE marginal mean difference evaluating non-alignment |  | 0.51 |  |  | 0.702 |  |  | 0.172 | 0.172 | mean_difference | score | 0.033 |  |  | < 0.001 | 27.14 | participant | p. 11 ✓ “Misleading AI \| Misleading-advice non-alignment score \| 0.702 \| 0.510 \| Adjusted difference = 0.172; SE = 0.033; Wald χ2 = 27.14 \| < 0.001” | p. 10 ✓ “The complementary non-alignment score was 0.702 versus 0.510, adjusted difference = 0.172, SE = 0.033, p < 0.001.” |
+
+*Why est_E15_1 is the main estimate:* Main estimate comparing complementary non-alignment scores capturing rejection of the harmful advice.
+
+### E16 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Absolute confidence–accuracy error, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E16_1 | main | text | Participant-clustered GEE marginal mean difference for absolute confidence error |  | 0.493 |  |  | 0.419 |  |  | −0.064 | -0.064 | mean_difference | score | 0.015 |  |  | < 0.001 |  | participant | p. 10 ✓ “Under misleading recommendations, Group A had a smaller absolute error than Group B, 0.419 versus 0.493, adjusted difference = −0.064, SE = 0.015, p < 0.001.” |  |
+
+*Why est_E16_1 is the main estimate:* Only estimate reported for the secondary hypothesis assessing discrepancy between expressed confidence and objective outcome.
+
+### E17 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Signed confidence bias, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E17_1 | main | text | Descriptive signed confidence bias metric by experimental arm |  | 0.32 |  |  | 0.17 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “Signed confidence bias, interpreted here as calibration-in-the-large, was 0.170, 95% CI [0.120, 0.218], in Group A and 0.320, 95% CI [0.265, 0.375], in Group B.” |  |
+
+*Why est_E17_1 is the main estimate:* Only estimate reported describing signed confidence bias metric.
+
+### E18 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Brier score, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E18_1 | main | text | Descriptive Brier score evaluations tracking error magnitude by experimental arm |  | 0.299 |  |  | 0.23 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “Brier scores were 0.230, 95% CI [0.209, 0.251], and 0.299, 95% CI [0.271, 0.327], respectively.” |  |
+
+*Why est_E18_1 is the main estimate:* Only estimate reported for comparative overall precision of predictions (Brier score).
+
+### E19 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for undergraduates.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E19_1 | main | text | Subgroup logistic regression assessing timing effect specific to undergraduate students |  |  |  |  |  |  |  | 1.832 | 1.832 | ratio | ratio |  | [1.272, 2.637] | 0.001 | 0.001 |  | participant | p. 11 ✓ “Under misleading recommendations, the independent-first versus recommendation-first contrast was in the same direction for undergraduates, OR = 1.832, 95% CI [1.272, 2.637], p = 0.001” |  |
+
+*Why est_E19_1 is the main estimate:* Only estimate reported testing condition moderation by early career training stage classification.
+
+### E20 — In T1, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for master's students.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E20_1 | main | text | Subgroup logistic regression assessing timing effect specific to master's students |  |  |  |  |  |  |  | 2.031 | 2.031 | ratio | ratio |  | [1.211, 3.408] | 0.007 | 0.007 |  | participant | p. 11 ✓ “and master’s students, OR = 2.031, 95% CI [1.211, 3.408], p = 0.007.” |  |
+
+*Why est_E20_1 is the main estimate:* Only estimate reported testing condition moderation by later career training stage classification.
+
+### E21 — In T1, Group A under misleading AI recommendation versus Group C: no-AI benchmark on Follow-up completion, for full sample.
 
 *No estimate mapped.*
-
-### E16 — In Scenario-based pedagogical judgment, Group B under expert-keyed AI recommendation versus Group C: no-AI benchmark on Expert-keyed joint accuracy.
-
-*No estimate mapped.*
-
-### E17 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Absolute confidence-accuracy error.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17_main | main | text | Gaussian GEE adjusted difference |  | 0.493 |  |  | 0.419 |  |  | −0.064 | -0.064 | mean_difference |  | 0.015 |  |  | < 0.001 |  | participant | p. 10 ✓ “Under misleading recommendations, Group A had a smaller absolute error than Group B, 0.419 versus 0.493, adjusted difference = −0.064, SE = 0.015, p < 0.001.” |  |
-
-*Why est_E17_main is the main estimate:* Only reported test for absolute confidence-accuracy error.
-
-### E18 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for undergraduates.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_main | main | text | Subgroup analysis |  |  |  |  |  |  |  | 1.832 | 1.832 | ratio |  |  | [1.272, 2.637] |  | 0.001 |  | participant | p. 11 ✓ “Under misleading recommendations, the independent-first versus recommendation-first contrast was in the same direction for undergraduates, OR = 1.832, 95% CI [1.272, 2.637], p = 0.001” |  |
-
-*Why est_E18_main is the main estimate:* Only estimate reported for the undergraduate subgroup.
-
-### E19 — In Scenario-based pedagogical judgment, Group A under misleading AI recommendation versus Group B under misleading AI recommendation on Expert-keyed joint accuracy, for master's students.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19_main | main | text | Subgroup analysis |  |  |  |  |  |  |  | 2.031 | 2.031 | ratio |  |  | [1.211, 3.408] |  | 0.007 |  | participant | p. 11 ✓ “and master’s students, OR = 2.031, 95% CI [1.211, 3.408], p = 0.007.” |  |
-
-*Why est_E19_main is the main estimate:* Only estimate reported for the master's student subgroup.
 
 ### Estimands without a number
 
-- E7: The outcome is Final plan accuracy for expert-keyed advice. The text mentions 'plan contrast, OR = 0.941' but this number is omitted from the Pass B transcription.
-- E8: The outcome is Final rationale accuracy for expert-keyed advice. The text mentions 'rationale contrast, OR = 0.728' but this number is omitted from the Pass B transcription.
-- E15: The text states that expert-keyed-recommendation conditions were above the no-AI benchmark but provides no numerical estimate for this particular comparison.
-- E16: The text states that expert-keyed-recommendation conditions were above the no-AI benchmark but provides no numerical estimate for this particular comparison.
+- E7: The text states the condition was above the no-AI benchmark but provides no numerical effect estimate.
+- E8: The text states the condition was above the no-AI benchmark but provides no numerical effect estimate.
+- E21: The paper only reports an omnibus chi-square test for completion across all three groups and does not estimate the pairwise contrast.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- TABLE 4, Row: Under-reliance (derived complement), Columns: Group A and Group B: under-reliance behavior metrics under expert-keyed recommendations
+- TABLE 4, Row: Harmful answer change (all valid misleading-advice observations), Column: Group A: harmful answer change under misleading recommendations
+- TABLE 4, Row: Beneficial answer change (all valid expert-keyed-advice observations), Column: Group A: beneficial answer change under expert-keyed recommendations
+- TABLE 4, Row: Other/partially aligned misleading response, Columns: Group A and Group B: partially aligned incorrect response descriptive percentages
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 4 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "online_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
@@ -340,23 +381,25 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 | period_end_month | null |
 | sample_size | 218 (p. 9 ✓) |
 | preregistered | "no" (p. 7 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "not_stated" (p. 5 ✓) |
-| focus_topic | "other" [proposed: automation_bias] (p. 2 ✓) |
+| focus_topic | "substitute_complement" (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "Recommendation quality was varied within participants (each encountered 6 expert-keyed and 6 misleading AI advice texts), while the advice-timing sequence (independent-first vs recommendation-first vs no-AI) was manipulated across groups." |
+| study_notes | "Groups A and B compared independent-first vs recommendation-first sequences. Group C is a no-AI benchmark." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Scenario-based pedagogical judgment" |
-| task_label | "problem_solving_reasoning" (p. 6 ✓) |
-| soc_major_group | "25" (p. 4 ✓) |
+| task_name | "Scenario-based pedagogical judgment task" |
+| task_label | "analytical_problem_solving" (p. 3 ✓) |
+| soc_major_group | "25" (p. 2 ✓) |
 | task_structure | "closed" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Preservice teachers were required to pick the most optimal instructional response and matching rationale out of a multiple-choice set." |
+| task_notes | "Participants completed 12 main items representing pedagogical problem situations." |
 
 **Arm C**
 
@@ -367,15 +410,16 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "preservice teachers" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["China"] (p. 4 ✓) |
 | n_arm | 70 (p. 7 ✓) |
-| arm_description | "Participants made a first judgment without AI, received a neutral review prompt, and submitted a final judgment." (p. 6 ✓) |
-| arm_notes | null |
+| arm_description | "Group C procedure: no AI recommendation was provided; participants completed a first judgment, a neutral review prompt without feedback, and a final judgment." (p. 6 ✓) |
+| arm_notes | "Serves as the contextual no-AI benchmark." |
 | ai_model | null |
 | ai_role | "none" (p. 6 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -386,17 +430,18 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 | arm_id | "C2" |
 | arm_label | "Group B under misleading AI recommendation" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 6 ✓) |
+| control_type | "other_ai" (p. 5 ✓) |
 | sample_population | "preservice teachers" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["China"] (p. 4 ✓) |
 | n_arm | 76 (p. 7 ✓) |
-| arm_description | "Participants viewed a misleading AI recommendation before making their first recorded judgment, followed by a neutral review and final judgment." (p. 6 ✓) |
-| arm_notes | null |
+| arm_description | "Group B procedure (recommendation first) on the subset of items where the AI recommendation contained a predefined pedagogical error but retained a professional style." (p. 5 ✓) |
+| arm_notes | "Received subset of items with predefined pedagogical errors." |
 | ai_model | "GPT-4" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 6 ✓) |
+| ai_use_required | "required" (p. 6 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
@@ -409,15 +454,16 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 | is_baseline | true |
 | control_type | "other_ai" (p. 6 ✓) |
 | sample_population | "preservice teachers" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["China"] (p. 4 ✓) |
 | n_arm | 76 (p. 7 ✓) |
-| arm_description | "Participants viewed an expert-keyed AI recommendation before making their first recorded judgment, followed by a neutral review and final judgment." (p. 6 ✓) |
-| arm_notes | null |
+| arm_description | "Group B procedure (recommendation first) on the subset of items where the AI recommendation matched the panel-designated expert teaching plan and rationale." (p. 6 ✓) |
+| arm_notes | "Received subset of items where AI matched expert plan and rationale." |
 | ai_model | "GPT-4" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 6 ✓) |
+| ai_use_required | "required" (p. 6 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
@@ -428,17 +474,18 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 | arm_id | "T1" |
 | arm_label | "Group A under misleading AI recommendation" |
 | is_baseline | false |
-| control_type | null (p. 6 ✓) |
+| control_type | null (p. 5 ✓) |
 | sample_population | "preservice teachers" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["China"] (p. 4 ✓) |
 | n_arm | 72 (p. 7 ✓) |
-| arm_description | "Participants recorded an independent judgment before viewing a misleading AI recommendation, followed by a final judgment." (p. 6 ✓) |
-| arm_notes | null |
+| arm_description | "Group A procedure (independent judgment first) on the subset of items where the AI recommendation contained a predefined pedagogical error." (p. 5 ✓) |
+| arm_notes | "Subset of items where AI contained a predefined pedagogical error." |
 | ai_model | "GPT-4" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 6 ✓) |
+| ai_use_required | "required" (p. 6 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
@@ -451,110 +498,137 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
 | sample_population | "preservice teachers" (p. 4 ✓) |
-| sample_population_type | "students" (p. 4 ✓) |
-| sample_expertise | "intermediate" (p. 4 ✓) |
+| sample_population_type | "students" (p. 5 ✓) |
+| sample_expertise | "intermediate" (p. 2 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 4 ✓) |
 | countries | ["China"] (p. 4 ✓) |
 | n_arm | 72 (p. 7 ✓) |
-| arm_description | "Participants recorded an independent judgment before viewing an expert-keyed AI recommendation, followed by a final judgment." (p. 6 ✓) |
-| arm_notes | null |
+| arm_description | "Group A procedure (independent judgment first) on the subset of items where the AI recommendation matched the panel-designated expert teaching plan and rationale." (p. 6 ✓) |
+| arm_notes | "Subset of items where AI matches expert key." |
 | ai_model | "GPT-4" (p. 6 ✓) |
 | ai_role | "ai_advice" (p. 6 ✓) |
+| ai_use_required | "required" (p. 6 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 5 arm(s), 33 result row(s) (12 reference-arm rows, 26 marked main). Quotes found: 130/130.
+1 task(s), 5 arm(s), 41 result row(s) (15 reference-arm rows, 33 marked main). Quotes found: 147/147.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T1 | C2 |  | Expert-keyed joint accuracy | full sample |  | reference | ✓ |  | 0.373 |  |  |  |  | TABLE 3, col OR, row Group A vs. Group B under misleading AI recommendation |
-| T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | main | ✓ |  | 0.535 |  | 1.912 | 0.155 | < 0.001 | TABLE 3, col OR, row Group A vs. Group B under misleading AI recommendation |
-| T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  |  |  | 1.901 |  | < 0.001 | text |
+| T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | main | ✓ |  | 0.535 |  | 1.912 |  | < 0.001 | TABLE 3, col OR, row Group A vs. Group B under misleading AI recommendation |
+| T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | supporting |  |  | 0.535 |  | 16.2 |  |  | text |
+| T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  | 0.535 |  | 1.901 |  | < 0.001 | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  |  |  | 1.814 |  | < 0.001 | text |
-| T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  |  |  | 1.935 |  | < 0.001 | text |
+| T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  | 0.535 |  | 1.935 |  | < 0.001 | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  |  |  | 2.152 |  |  | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  |  |  | 1.704 |  |  | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  |  |  | 1.857 |  |  | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | full sample |  | robustness |  |  |  |  | 1.984 |  |  | text |
-| T1 | C3 | C2 | Expert-keyed joint accuracy | full sample |  | main | ✓ |  |  |  | 4.154 | 0.172 | < 0.001 | TABLE 3, col OR, row Expert-keyed AI recommendation vs. misleading AI recommendation within Group B |
-| T1 | C2 |  | Expert-keyed joint accuracy | Expert-keyed vs. misleading AI recommendations |  | reference | ✓ |  |  |  |  |  |  | TABLE 3, col OR, row Group A × expert-keyed AI interaction |
-| T1 | T1 | C2 | Expert-keyed joint accuracy | Expert-keyed vs. misleading AI recommendations |  | main | ✓ |  |  |  | 0.429 | 0.224 | < 0.001 | TABLE 3, col OR, row Group A × expert-keyed AI interaction |
-| T1 | C3 |  | Expert-keyed joint accuracy | full sample |  | reference | ✓ |  | 0.662 |  |  |  |  | TABLE 3, col OR, row Group A vs. Group B under expert-keyed AI recommendation |
-| T1 | T2 | C3 | Expert-keyed joint accuracy | full sample |  | main | ✓ |  | 0.652 |  | 0.821 | 0.162 | 0.225 | TABLE 3, col OR, row Group A vs. Group B under expert-keyed AI recommendation |
+| T1 | C3 | C2 | Expert-keyed joint accuracy | full sample |  | main | ✓ |  | 0.662 |  | 4.154 |  | < 0.001 | TABLE 3, col OR, row Expert-keyed AI recommendation vs. misleading AI recommendation within Group B |
+| T1 | C3 |  | Expert-keyed joint accuracy | full sample |  | reference | ✓ |  |  |  |  |  |  | TABLE 3, col OR, row Group A × expert-keyed AI interaction |
+| T1 | T2 | C3 | Expert-keyed joint accuracy | full sample |  | main | ✓ |  |  |  | 0.429 |  | < 0.001 | TABLE 3, col OR, row Group A × expert-keyed AI interaction |
+| T1 | T2 | C3 | Expert-keyed joint accuracy | full sample |  | main | ✓ |  | 0.652 |  | 0.821 |  | 0.225 | TABLE 3, col OR, row Group A vs. Group B under expert-keyed AI recommendation |
+| T1 | C |  | Expert-keyed joint accuracy | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | C2 | C | Expert-keyed joint accuracy | full sample |  | main | ✓ |  |  |  | 0.577 |  | < 0.001 | text |
+| T1 | T1 | C | Expert-keyed joint accuracy | full sample |  | main | ✓ |  |  |  | 1.125 |  | 0.38 | text |
 | T1 | C2 |  | Final plan accuracy | full sample |  | reference | ✓ |  | 0.439 |  |  |  |  | text |
 | T1 | T1 | C2 | Final plan accuracy | full sample |  | main | ✓ |  | 0.608 |  | 1.938 |  | < 0.001 | text |
+| T1 | C3 |  | Final plan accuracy | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C3 | Final plan accuracy | full sample |  | main | ✓ |  |  |  | 0.941 |  | 0.717 | text |
 | T1 | C2 |  | Final rationale accuracy | full sample |  | reference | ✓ |  | 0.406 |  |  |  |  | text |
 | T1 | T1 | C2 | Final rationale accuracy | full sample |  | main | ✓ |  | 0.585 |  | 2.028 |  | < 0.001 | text |
+| T1 | C3 |  | Final rationale accuracy | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C3 | Final rationale accuracy | full sample |  | main | ✓ |  |  |  | 0.728 |  | 0.062 | text |
 | T1 | C3 |  | Expert-keyed-advice alignment score | full sample |  | reference | ✓ |  | 0.781 |  |  |  |  | TABLE 4, col Statistical test, row Expert-keyed-advice alignment score |
 | T1 | T2 | C3 | Expert-keyed-advice alignment score | full sample |  | main | ✓ |  | 0.767 |  | −0.038 | 0.022 | 0.086 | TABLE 4, col Statistical test, row Expert-keyed-advice alignment score |
 | T1 | C2 |  | Complete matching with misleading advice | full sample |  | reference | ✓ |  | 0.468 |  |  |  |  | TABLE 4, col Statistical test, row Complete matching with misleading advice |
 | T1 | T1 | C2 | Complete matching with misleading advice | full sample |  | main | ✓ |  | 0.258 |  | 0.403 |  | < 0.001 | TABLE 4, col Statistical test, row Complete matching with misleading advice |
 | T1 | C2 |  | Misleading-advice non-alignment score | full sample |  | reference | ✓ |  | 0.51 |  |  |  |  | TABLE 4, col Statistical test, row Misleading-advice non-alignment score |
 | T1 | T1 | C2 | Misleading-advice non-alignment score | full sample |  | main | ✓ |  | 0.702 |  | 0.172 | 0.033 | < 0.001 | TABLE 4, col Statistical test, row Misleading-advice non-alignment score |
-| T1 | C |  | Expert-keyed joint accuracy | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | C2 | C | Expert-keyed joint accuracy | full sample |  | main | ✓ |  |  |  | 0.577 |  | < 0.001 | text |
-| T1 | T1 | C | Expert-keyed joint accuracy | full sample |  | main | ✓ |  |  |  | 1.125 |  | 0.380 | text |
-| T1 | C2 |  | Absolute confidence-accuracy error | full sample |  | reference | ✓ |  | 0.493 |  |  |  |  | text |
-| T1 | T1 | C2 | Absolute confidence-accuracy error | full sample |  | main | ✓ |  | 0.419 |  | −0.064 | 0.015 | < 0.001 | text |
+| T1 | C2 |  | Absolute confidence–accuracy error | full sample |  | reference | ✓ |  | 0.493 |  |  |  |  | text |
+| T1 | T1 | C2 | Absolute confidence–accuracy error | full sample |  | main | ✓ |  | 0.419 |  | −0.064 | 0.015 | < 0.001 | text |
+| T1 | C2 |  | Signed confidence bias | full sample |  | reference | ✓ |  | 0.32 |  |  |  |  | text |
+| T1 | T1 | C2 | Signed confidence bias | full sample |  | main | ✓ |  | 0.17 |  |  |  |  | text |
+| T1 | C2 |  | Brier score | full sample |  | reference | ✓ |  | 0.299 |  |  |  |  | text |
+| T1 | T1 | C2 | Brier score | full sample |  | main | ✓ |  | 0.23 |  |  |  |  | text |
 | T1 | C2 |  | Expert-keyed joint accuracy | undergraduates |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | undergraduates |  | main | ✓ |  |  |  | 1.832 |  | 0.001 | text |
 | T1 | C2 |  | Expert-keyed joint accuracy | master's students |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | master's students |  | main | ✓ |  |  |  | 2.031 |  | 0.007 | text |
 
-### Checks: 5 failing, 46 warnings
+### Checks: 8 failing, 67 warnings
 
-- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 0.373 does not appear in its quote
 - **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 0.535 does not appear in its quote
-- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 0.662 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 0.535 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 0.535 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 0.535 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 0.662 does not appear in its quote
 - **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 0.652 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 366 exceeds sample_size 218
-- **warn** `estimates[est_E1_main]` number_not_in_source_row: mean_ref = 0.373 is not in the cited row “Group A vs. Group B under misleading AI recommendation” nor its SE row
-- **warn** `estimates[est_E1_main]` number_not_in_source_row: mean_treat = 0.535 is not in the cited row “Group A vs. Group B under misleading AI recommendation” nor its SE row
-- **warn** `estimates[est_E4_main]` number_not_in_source_row: mean_ref = 0.662 is not in the cited row “Group A vs. Group B under expert-keyed AI recommendation” nor its SE row
-- **warn** `estimates[est_E4_main]` number_not_in_source_row: mean_treat = 0.652 is not in the cited row “Group A vs. Group B under expert-keyed AI recommendation” nor its SE row
-- **warn** `estimates[est_E9_main]` source_row_unresolved: source row unresolved: {'exhibit': 'TABLE 4', 'panel': None, 'column': 'Statistical test', 'row': 'Expert-keyed-advice alignment score', 'page': 11}
-- **warn** `estimates[est_E11_main]` source_row_unresolved: source row unresolved: {'exhibit': 'TABLE 4', 'panel': None, 'column': 'Statistical test', 'row': 'Complete matching with misleading advice', 'page': 11}
-- **warn** `estimates[est_E12_main]` source_row_unresolved: source row unresolved: {'exhibit': 'TABLE 4', 'panel': None, 'column': 'Statistical test', 'row': 'Misleading-advice non-alignment score', 'page': 11}
+- **fail** `tasks[0].results[13]` duplicate_main: a second main row for the same estimand
+- **warn** `tasks[0].results[2].effect_value` effect_vs_means: a raw difference of 16.2 but the means 0.535 vs 0.373 differ by 0.162
+- **warn** `tasks[0].results[26].effect_value` effect_vs_means: a raw difference of -0.038 but the means 0.767 vs 0.781 differ by -0.014
+- **warn** `tasks[0].results[30].effect_value` effect_vs_means: a raw difference of 0.172 but the means 0.702 vs 0.51 differ by 0.192
+- **warn** `tasks[0].results[32].effect_value` effect_vs_means: a raw difference of -0.064 but the means 0.419 vs 0.493 differ by -0.074
+- **warn** `estimates[est_E1_1]` number_not_in_source_row: mean_ref = 0.373 is not in the cited row “Group A vs. Group B under misleading AI recommendation” nor its SE row
+- **warn** `estimates[est_E1_1]` number_not_in_source_row: mean_treat = 0.535 is not in the cited row “Group A vs. Group B under misleading AI recommendation” nor its SE row
+- **warn** `estimates[est_E2_1]` number_not_in_source_row: mean_ref = 0.373 is not in the cited row “Expert-keyed AI recommendation vs. misleading AI recommendation within Group B” nor its SE row
+- **warn** `estimates[est_E2_1]` number_not_in_source_row: mean_treat = 0.662 is not in the cited row “Expert-keyed AI recommendation vs. misleading AI recommendation within Group B” nor its SE row
+- **warn** `estimates[est_E4_1]` number_not_in_source_row: mean_ref = 0.662 is not in the cited row “Group A vs. Group B under expert-keyed AI recommendation” nor its SE row
+- **warn** `estimates[est_E4_1]` number_not_in_source_row: mean_treat = 0.652 is not in the cited row “Group A vs. Group B under expert-keyed AI recommendation” nor its SE row
+- **warn** `estimates[est_E13_1]` source_row_unresolved: source row unresolved: {'exhibit': 'TABLE 4', 'panel': None, 'column': 'Statistical test', 'row': 'Expert-keyed-advice alignment score', 'page': 11}
+- **warn** `estimates[est_E14_1]` source_row_unresolved: source row unresolved: {'exhibit': 'TABLE 4', 'panel': None, 'column': 'Statistical test', 'row': 'Complete matching with misleading advice', 'page': 11}
+- **warn** `estimates[est_E15_1]` source_row_unresolved: source row unresolved: {'exhibit': 'TABLE 4', 'panel': None, 'column': 'Statistical test', 'row': 'Misleading-advice non-alignment score', 'page': 11}
 - **warn** `exhibits[TABLE 3].panels[0].rows[3]` exhibit_row_unreferenced: row “Baseline joint accuracy (per 0.10 increase)” of TABLE 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[TABLE 3].panels[0].rows[4]` exhibit_row_unreferenced: row “Item order” of TABLE 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[TABLE 3].panels[0].header[1]` exhibit_column_unreferenced: column “Log odds” of TABLE 3 is never cited although the panel is in use
 - **warn** `exhibits[TABLE 3].panels[0].header[2]` exhibit_column_unreferenced: column “Robust SE” of TABLE 3 is never cited although the panel is in use
 - **warn** `exhibits[TABLE 3].panels[0].header[3]` exhibit_column_unreferenced: column “Wald chi-square” of TABLE 3 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O7
-- **warn** `estimates[est_E1_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 3.79
-- **warn** `estimates[est_E2_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 8.30
-- **warn** `estimates[est_E3_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 0.87
-- **warn** `estimates[est_E4_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.64
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on rationale_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on abs_conf_acc_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on plan_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on brier_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on non_alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on complete_match_misleading
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on signed_conf_bias
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on follow_up_completion
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on follow_up_completion
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on rationale_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on abs_conf_acc_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on plan_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on joint_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on brier_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on non_alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on complete_match_misleading
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on signed_conf_bias
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on follow_up_completion
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on rationale_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on abs_conf_acc_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on plan_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on brier_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on non_alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on complete_match_misleading
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on signed_conf_bias
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on follow_up_completion
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on rationale_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on abs_conf_acc_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on plan_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on joint_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on brier_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on non_alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on complete_match_misleading
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on alignment_score
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on signed_conf_bias
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on follow_up_completion
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on abs_conf_acc_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on brier_score
+- …

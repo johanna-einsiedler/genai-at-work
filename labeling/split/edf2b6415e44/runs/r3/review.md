@@ -1,6 +1,6 @@
 # Split extraction, a trial — When Advanced AI Isn't Enough: Human Factors as Drivers of Success in Generative AI-Human Collaborations (edf2b6415e44)
 
-Four passes run 2026-11-17 11:49 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 60,381 input and 22,064 output tokens, about $0.39. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:30 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 66,395 input and 56,740 output tokens, about $0.81. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,142 +8,125 @@ Four passes run 2026-11-17 11:49 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Experiment I tasks | Participants completed four professional tasks varying in complexity and creativity requirements, evaluated by human judges. | 130 working professionals from various industries and college students | p. 9 ✗ “These tasks included writing a job search cover letter, creating and rationalizing new product names, formulating resolutions for team conflict scenarios, and designing an AI-integrated college course curriculum.” |
-| T2 | Experiment II tasks | Participants completed two tasks involving realistic business problem-solving scenarios, evaluated by human judges. | diverse group of 326 participants to our behavior lab | p. 14 ✗ “The first task presented participants with a scenario involving a public crisis faced by a chain restaurant. The second task demanded the development of a novel marketing campaign for a product” |
+| T1 | Cover letter (Experiment I) | writing a job search cover letter to evaluate persuasive writing skills | 130 working professionals from various industries and college students | p. 8 ✓ “These tasks included writing a job search cover letter to evaluate persuasive writing skills” |
+| T2 | New product name (Experiment I) | creating and rationalizing new product names to test creative thinking and marketing insight | 130 working professionals from various industries and college students | p. 9 ✓ “creating and rationalizing new product names to test creative thinking and marketing insight” |
+| T3 | Team conflict resolution (Experiment I) | formulating resolutions for team conflict scenarios to assess interpersonal and conflict resolution abilities | 130 working professionals from various industries and college students | p. 9 ✓ “formulating resolutions for team conflict scenarios to assess interpersonal and conflict resolution abilities” |
+| T4 | Course curriculum (Experiment I) | designing an AI-integrated college course curriculum, measuring innovative thinking in education | 130 working professionals from various industries and college students | p. 9 ✓ “designing an AI-integrated college course curriculum, measuring innovative thinking in education” |
+| T5 | Pooled tasks (Experiment I) | pooled over T1, T2, T3, T4 | 130 working professionals from various industries and college students | p. 8 ✓ “observing participants engaged in a series of professional tasks” |
+| T6 | Public crisis management (Experiment II) | a scenario involving a public crisis faced by a chain restaurant where participants devised innovative solutions | a diverse group of 326 participants to our behavior lab | p. 14 ✓ “a scenario involving a public crisis faced by a chain restaurant. They were challenged to devise innovative solutions” |
+| T7 | Marketing campaign (Experiment II) | development of a novel marketing campaign for a product | a diverse group of 326 participants to our behavior lab | p. 14 ✓ “development of a novel marketing campaign for a product” |
+| T8 | Pooled tasks (Experiment II) | pooled over T6, T7 | a diverse group of 326 participants to our behavior lab | p. 14 ✓ “These tasks were chosen to transcend the realm of basic writing exercises” |
+| T9 | Post-experiment survey (Experiment II) | a post-experiment survey to capture perceptions towards AI | a diverse group of 326 participants to our behavior lab | p. 15 ✓ “participants filled out a post-experiment survey to capture their perceptions towards AI” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Human (Experiment I) | completing tasks independently | working professionals and students | 152 | p. 45 ✓ “Human (N=152) Mean (SD)” | p. 10 ✓ “In one of these conditions (HWHW), participants started with independent work... The other condition (WHWH) reversed this order” |
-| T1 | T1 |  |  | ChatGPT (pooled) | collaborating with generative AI (either ChatGPT 3.5 or 4.0) | working professionals and students | 368 | p. 45 ✓ “ChatGPT4.0 (N=191) ... ChatGPT3.5 (N=177)” | p. 21 ✓ “Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.” |
-| C2 | T1 | yes | other_ai | ChatGPT 3.5 | collaborating with a less advanced AI (ChatGPT 3.5) | working professionals and students | 177 | p. 45 ✓ “ChatGPT3.5 (N=177)” | p. 10 ✓ “collaborating with a less advanced AI (ChatGPT 3.5)” |
-| T2 | T1 |  |  | ChatGPT 4.0 | used the advanced AI model, ChatGPT 4.0, to assist them in performing all four tasks | working professionals and students | 191 | p. 45 ✓ “ChatGPT4.0 (N=191)” | p. 10 ✓ “participants used the advanced AI model, ChatGPT 4.0, to assist them in performing all four tasks” |
-| C3 | T2 | yes | no_ai_concurrent | Human (Experiment II) | completed the same tasks independently | participants in behavior lab | 107 | p. 46 ✓ “Human (N=107)” | p. 14 ✓ “The third condition (“Human”) did not include any AI assistance, where participants completed the same tasks independently” |
-| C4 | T2 | yes | other_ai | ChatGPT Only | use AI for task completion without any prior training | participants in behavior lab | 104 | p. 46 ✓ “ChatGPT Only (N=104)” | p. 14 ✓ “The second condition (“ChatGPT Only”) offered a direct comparison by having participants use AI for task completion without any prior training” |
-| T3 | T2 |  |  | ChatGPT+Training | receiving an hour of focused AI training before working with AI to perform two tasks | participants in behavior lab | 115 | p. 46 ✓ “ChatGPT+Training (N=115)” | p. 14 ✓ “The first condition (“ChatGPT+Training”), which we termed “One-Shot Training and Collaboration”, began with participants receiving an hour of focused AI training before working with AI” |
-| C5 | T2 | yes | other_ai | ChatGPT 3.5 (Exp II) | work with the less advanced model (GPT-3.5) | participants in AI conditions |  |  | p. 16 ✓ “For all conditions involving AI, participants were randomly assigned to work with either the advanced model (GPT-4.0) or the less advanced model (GPT-3.5).” |
-| T4 | T2 |  |  | ChatGPT 4.0 (Exp II) | work with the advanced model (GPT-4.0) | participants in AI conditions |  |  | p. 16 ✓ “For all conditions involving AI, participants were randomly assigned to work with either the advanced model (GPT-4.0) or the less advanced model (GPT-3.5).” |
-| C6 | T2 | yes | other_ai | ChatGPT+Training (Ref) | receiving an hour of focused AI training before working with AI to perform two tasks | participants in behavior lab | 115 | p. 46 ✓ “ChatGPT+Training (N=115)” | p. 14 ✓ “The first condition (“ChatGPT+Training”), which we termed “One-Shot Training and Collaboration”, began with participants receiving an hour of focused AI training before working with AI” |
-| T5 | T2 |  |  | Human-first then AI refinement | initially completed tasks independently and then were received AI training and introduced to AI tools to refine their outputs | participants initially in Human condition |  |  | p. 16 ✓ “in one of these additional structures, participants initially completed tasks independently and then were received AI training and introduced to AI tools to refine their outputs.” |
-| T6 | T2 |  |  | AI-first then further AI refinement | first collaborate with AI to complete tasks. Following this, they received training... after which they revisited and improved | participants initially in ChatGPT Only condition |  |  | p. 16 ✓ “The other new structure had participants first collaborate with AI to complete tasks. Following this, they received training... after which they revisited and improved” |
+| C | T1, T2, T3, T4, T5 | yes | no_ai_concurrent | Human (Experiment I) | completing tasks independently without AI | working professionals and college students | 152 | p. 45 ✓ “Human (N=152)” | p. 10 ✓ “completing tasks independently” |
+| C2 | T1, T2, T3, T4, T5 | yes | other_ai | ChatGPT 3.5 (Experiment I) | collaborating with a less advanced AI (ChatGPT 3.5) | working professionals and college students | 177 | p. 45 ✓ “ChatGPT3.5 (N=177)” | p. 10 ✓ “collaborating with a less advanced AI (ChatGPT 3.5)” |
+| T1 | T1, T2, T3, T4, T5 |  |  | ChatGPT 4.0 (Experiment I) | working with a more advanced AI (ChatGPT 4.0) | working professionals and college students | 191 | p. 45 ✓ “ChatGPT4.0 (N=191)” | p. 10 ✓ “working with a more advanced AI (ChatGPT 4.0)” |
+| T2 | T5 |  |  | ChatGPT Pooled (Experiment I) | working with AI (ChatGPT 3.5 or 4.0) to perform tasks | working professionals and college students |  |  | p. 2 ✓ “access to generative AI significantly enhances performance outcomes” |
+| C3 | T6, T7, T8, T9 | yes | no_ai_concurrent | Human (Experiment II) | completing tasks independently without AI assistance | diverse participants in behavior lab | 212 | p. 46 ✓ “Human (N=212)” | p. 14 ✓ “did not include any AI assistance, where participants completed the same tasks independently” |
+| C4 | T6, T7, T8, T9 | yes | other_ai | ChatGPT Only (Experiment II) | using AI for task completion without any prior training | diverse participants in behavior lab | 205 | p. 46 ✓ “ChatGPT Only (N=205)” | p. 14 ✓ “use AI for task completion without any prior training” |
+| T3 | T6, T7, T8, T9 |  |  | ChatGPT+Training (Experiment II) | receiving an hour of focused AI training before working with AI | diverse participants in behavior lab | 221 | p. 46 ✓ “ChatGPT+Training (N=221)” | p. 14 ✓ “receiving an hour of focused AI training before working with AI” |
+| T4 | T8, T9 |  |  | ChatGPT Pooled (Experiment II) | using AI for task completion | diverse participants in behavior lab |  |  | p. 31 ✓ “use of AI, when compared to completing tasks independently” |
+| C5 | T8, T9 | yes | other_ai | ChatGPT 3.5 (Experiment II) | working with the less advanced AI model (GPT-3.5) | diverse participants in behavior lab |  |  | p. 16 ✓ “work with either the advanced model (GPT-4.0) or the less advanced model (GPT-3.5).” |
+| T5 | T8, T9 |  |  | ChatGPT 4.0 (Experiment II) | working with the advanced AI model (GPT-4.0) | diverse participants in behavior lab |  |  | p. 16 ✓ “work with either the advanced model (GPT-4.0)” |
+| C6 | T5 | yes | other | Type 3 (Experiment I) | novice experimentation pattern in human-AI interaction | participants in conditions using AI |  |  | p. 34 ✓ “Type 3, the novice experimenters, exhibiting weaker performance across all indicators” |
+| T6 | T5 |  |  | Type 1 (Experiment I) | interaction pattern with longest prompt length and most rounds | participants in conditions using AI |  |  | p. 33 ✓ “Type 1, marked by the longest total prompt length and most interaction rounds” |
+| T7 | T5 |  |  | Type 2 (Experiment I) | interaction pattern characterized by comprehensive and clarified prompts | participants in conditions using AI |  |  | p. 34 ✓ “Type 2, characterized by comprehensive and clarified prompts in the query” |
+| C7 | T8 | yes | other | Type 3 (Experiment II) | novice experimentation pattern in human-AI interaction | participants in conditions using AI |  |  | p. 34 ✓ “Type 3 again included novice experimenters with the weakest performance” |
+| T8 | T8 |  |  | Type 1 (Experiment II) | interaction pattern excelling in all interaction indicators | participants in conditions using AI |  |  | p. 34 ✓ “Type 1 represented top performers excelling in all interaction indicators” |
+| T9 | T8 |  |  | Type 2 (Experiment II) | interaction pattern with moderate performance | participants in conditions using AI |  |  | p. 34 ✓ “Type 2 consisted of a middle group with moderate performance” |
+| C8 | T5 | yes | no_ai_concurrent | Human-Human (Experiment I) | completing multiple tasks without AI assistance | HWHW and WHWH groups performing tasks independently | 74 | p. 51 ✓ “N 74” | p. 26 ✓ “provided a measure of performance consistency without AI assistance.” |
+| T10 | T5 |  |  | AI-AI (Experiment I) | consistently engaging with AI for all tasks | participants using AI across tasks | 356 | p. 51 ✓ “N 356” | p. 26 ✓ “consistently engaged with AI for all tasks” |
+| T11 | T5 |  |  | Cross-context (Experiment I) | alternating between AI-assisted and independent tasks | participants switching between AI and independent work | 296 | p. 51 ✓ “N 296” | p. 26 ✓ “alternated between AI-assisted and independent tasks.” |
+| C9 | T5 | yes | other | Lower Utilization (Experiment I) | lower proportion of shared words from AI responses integrated into output | participants using AI |  |  | p. 35 ✓ “proportion of these shared words relative to the total word count” |
+| T12 | T5 |  |  | Higher Utilization (Experiment I) | higher proportion of shared words from AI responses integrated into output | participants using AI |  |  | p. 36 ✓ “integrating AI responses is crucial for task success” |
+| C10 | T8 | yes | other | Lower Utilization (Experiment II) | lower proportion of shared words from AI responses integrated into output | participants using AI |  |  | p. 35 ✓ “evaluate the degree to which participants integrate ChatGPT’s responses” |
+| T13 | T8 |  |  | Higher Utilization (Experiment II) | higher proportion of shared words from AI responses integrated into output | participants using AI |  |  | p. 36 ✓ “optimal balance between AI-generated content and individual input” |
+| C11 | T8 | yes | other_ai | One-Shot Collaboration (Experiment II) | one-shot training followed by collaboration with AI | ChatGPT+Training condition |  |  | p. 14 ✓ “One-Shot Training and Collaboration” |
+| T14 | T8 |  |  | Human-first refinement (Experiment II) | independent completion followed by AI training and AI refinement | participants from human condition given subsequent AI access |  |  | p. 15 ✓ “initially completed tasks independently and then were received AI training and introduced to AI tools” |
+| T15 | T8 |  |  | AI-first refinement (Experiment II) | initial AI collaboration followed by AI training and further refinement | participants from ChatGPT Only condition given subsequent training |  |  | p. 16 ✓ “first collaborate with AI to complete tasks. Following this, they received training” |
+| C12 | T5, T8 | yes | other | Lower Interaction Indicators | lower values on human-AI interaction indicators | participants using AI |  |  | p. 33 ✓ “the number of interaction rounds, total prompt length... all significantly and positively predicted task performance” |
+| T16 | T5, T8 |  |  | Higher Interaction Indicators | higher values on human-AI interaction indicators | participants using AI |  |  | p. 34 ✓ “lower performance of novice groups in both experiments emphasizes the need” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| out_overall | Overall quality | 1 to 10 scale | up | performance | rating | productivity_quality | output | Evaluated by independent human raters | p. 12 ✓ “Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), each rated on a scale from one” |
-| out_novelty | Novelty | 1 to 10 scale | up | performance | rating | productivity_quality | output | Evaluated by independent human raters | p. 12 ✓ “Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), each rated on a scale from one” |
-| out_usefulness | Usefulness | 1 to 10 scale | up | performance | rating | productivity_quality | output | Evaluated by independent human raters | p. 12 ✓ “Each task output was evaluated based on three dimensions: overall quality, novelty, and usefulness (Amabile, 1983), each rated on a scale from one” |
-| out_continue | Motivation to continue using AI | scale | up | subjective |  | secondary_outcome | worker | Self-reported survey | p. 12 ✓ “We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market” |
-| out_creative_se | Creative self-efficacy | scale | up | subjective |  | secondary_outcome | worker | Self-reported survey | p. 12 ✓ “We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market” |
-| out_employable | Perceived employability | scale | up | subjective |  | secondary_outcome | worker | Self-reported survey | p. 12 ✓ “We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market” |
-| out_anxiety | Career anxiety | scale | down | subjective |  | secondary_outcome | worker | Self-reported survey | p. 12 ✓ “We measured participants’ motivations to continue using AI, their creative self-efficacy in an AI-assisted environment (Tierney & Farmer, 2011), their perceived employability in a job market” |
-| out_fatigue | Fatigue | scale | down | subjective |  | secondary_outcome | worker | Self-reported survey | p. 18 ✓ “the perceived threat of AI potentially replacing human roles, and the level of fatigue experienced while performing tasks.” |
-| out_rounds | Interactive rounds | count | neutral | behaviour |  | adoption_usage | worker | Extracted from interaction logs | p. 33 ✓ “interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity” |
-| out_tot_prompt | Total prompt length | words or characters | neutral | behaviour |  | adoption_usage | worker | Extracted from interaction logs | p. 33 ✓ “interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity” |
-| out_first_prompt | First prompt length | words or characters | neutral | behaviour |  | adoption_usage | worker | Extracted from interaction logs | p. 33 ✓ “interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity” |
-| out_js_div | JS divergence | index | neutral | behaviour |  | adoption_usage | worker | Text analysis of interaction logs | p. 33 ✓ “interaction, such as the number of interactive rounds, total prompt length, the first prompt length, and question diversity (noted as JS divergence” |
-| out_q_div | Question diversity | score | neutral | behaviour |  | adoption_usage | worker | Scored by GPT4.0 API | p. 33 ✓ “Notably, we utilized the GPT4.0 API to re-assess and score the question diversity (noted as Question Diversity)” |
-| out_q_depth | Question depth | score | neutral | behaviour |  | adoption_usage | worker | Scored by GPT4.0 API | p. 33 ✓ “GPT4.0 API also scored the question depth and question clarity posed by individuals.” |
-| out_q_clarity | Question clarity | score | neutral | behaviour |  | adoption_usage | worker | Scored by GPT4.0 API | p. 33 ✓ “GPT4.0 API also scored the question depth and question clarity posed by individuals.” |
-| out_feedback | Feedback | score or count | neutral | behaviour |  | adoption_usage | worker | Extracted from interaction logs | p. 33 ✓ “Recognizing the importance of feedback in the interaction process, we captured the extent to which individuals sought feedback from AI” |
-| out_consistency | Performance consistency | correlation coefficient | neutral | performance | dispersion | performance_dispersion | worker | Meta-analysis of correlations across tasks | p. 26 ✓ “Our meta-analysis aimed to estimate the consistency of task performance outcomes within HH, Cross, and AA contexts.” |
+| O_Qual | overall quality | 1 to 10 scale | up | performance | rating | productivity_quality | output | rated by human judges | p. 6 ✓ “overall quality... complemented by two specific dimensions” |
+| O_Nov | novelty | 1 to 10 scale | up | performance | rating | productivity_quality | output | rated by human judges | p. 6 ✓ “novelty, focusing on the generation of innovative ideas” |
+| O_Use | usefulness | 1 to 10 scale | up | performance | rating | productivity_quality | output | rated by human judges | p. 6 ✓ “usefulness, assessing the practicality and applicability of the solutions” |
+| O_Motiv | motivation to continue using AI | survey scale | up | subjective |  | secondary_outcome | worker | post-experiment survey | p. 12 ✓ “measured participants’ motivations to continue using AI” |
+| O_SelfEff | creative self-efficacy | survey scale | up | subjective |  | secondary_outcome | worker | post-experiment survey | p. 12 ✓ “creative self-efficacy in an AI-assisted environment” |
+| O_Emp | perceived employability | survey scale | up | subjective |  | secondary_outcome | worker | post-experiment survey | p. 12 ✓ “perceived employability in a job market increasingly influenced by AI technology” |
+| O_Anx | career anxiety | survey scale | down | subjective |  | secondary_outcome | worker | post-experiment survey | p. 12 ✓ “perceived career threat of AI potentially replacing human roles.” |
+| O_Fatigue | fatigue | survey scale | down | subjective |  | secondary_outcome | worker | post-experiment survey | p. 18 ✓ “level of fatigue experienced while performing tasks.” |
+| O_IntRnd | interactive rounds | count | neutral | behaviour |  | adoption_usage | worker | interaction logs | p. 33 ✓ “the number of interactive rounds” |
+| O_TotPrLen | total prompt length | characters or words | neutral | behaviour |  | adoption_usage | worker | interaction logs | p. 33 ✓ “total prompt length” |
+| O_FstPrLen | first prompt length | characters or words | neutral | behaviour |  | adoption_usage | worker | interaction logs | p. 33 ✓ “the first prompt length” |
+| O_JSDiv | JS divergence | divergence index | neutral | behaviour |  | adoption_usage | worker | text analysis of logs | p. 33 ✓ “question diversity (noted as JS divergence)” |
+| O_QDivGPT | Question Diversity | score | up | behaviour |  | adoption_usage | worker | GPT-4.0 API rating | p. 33 ✓ “utilizing the GPT4.0 API to re-assess and score the question diversity” |
+| O_QDep | Question Depth | score | up | behaviour |  | adoption_usage | worker | GPT-4.0 API rating | p. 33 ✓ “GPT4.0 API also scored the question depth” |
+| O_QCla | Question Clarity | score | up | behaviour |  | adoption_usage | worker | GPT-4.0 API rating | p. 33 ✓ “question clarity posed by individuals.” |
+| O_Fdbk | Feedback | score | up | behaviour |  | adoption_usage | worker | interaction log rating | p. 33 ✓ “extent to which individuals sought feedback from AI” |
+| O_Corr | task performance consistency | correlation coefficient | up | performance | dispersion | performance_dispersion | output | correlation across tasks | p. 26 ✓ “consistency of task performance outcomes within HH, Cross, and AA contexts.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_overall | T1 | T1 vs C | out_overall | full sample |  | ai_vs_no_ai |  | Table 2 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for full sample | p. 21 ✓ “Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.” |
-| est_t2_novelty | T1 | T1 vs C | out_novelty | full sample |  | ai_vs_no_ai |  | Table 2 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for full sample | p. 21 ✓ “Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.” |
-| est_t2_usefulness | T1 | T1 vs C | out_usefulness | full sample |  | ai_vs_no_ai |  | Table 2 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for full sample | p. 21 ✓ “Table 2 provides a detailed analysis of the effects of generative AI on task performance in Experiment I.” |
-| est_t3_overall | T1 | T2 vs C2 | out_overall | full sample |  | ai_vs_ai |  | Table 3 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for full sample | p. 21 ✓ “Table 3 provides an in-depth analysis of how different AI models, specifically the strong AI (i.e., ChatGPT4.0) and weak AI (i.e., ChatGPT3.5), influence task performance” |
-| est_t3_novelty | T1 | T2 vs C2 | out_novelty | full sample |  | ai_vs_ai |  | Table 3 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for full sample | p. 21 ✓ “Table 3 provides an in-depth analysis of how different AI models, specifically the strong AI (i.e., ChatGPT4.0) and weak AI (i.e., ChatGPT3.5), influence task performance” |
-| est_t3_usefulness | T1 | T2 vs C2 | out_usefulness | full sample |  | ai_vs_ai |  | Table 3 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for full sample | p. 21 ✓ “Table 3 provides an in-depth analysis of how different AI models, specifically the strong AI (i.e., ChatGPT4.0) and weak AI (i.e., ChatGPT3.5), influence task performance” |
-| est_t4_ai_overall | T2 | C4 vs C3 | out_overall | full sample |  | ai_vs_no_ai |  | Table 4, Figure 4 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Overall quality, for full sample | p. 23 ✓ “In line with the findings of Experiment I, AI demonstrates a positive influence on task performance” |
-| est_t4_ai_novelty | T2 | C4 vs C3 | out_novelty | full sample |  | ai_vs_no_ai |  | Table 4, Figure 4 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Novelty, for full sample | p. 23 ✓ “In line with the findings of Experiment I, AI demonstrates a positive influence on task performance” |
-| est_t4_ai_usefulness | T2 | C4 vs C3 | out_usefulness | full sample |  | ai_vs_no_ai |  | Table 4, Figure 4 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Usefulness, for full sample | p. 23 ✓ “In line with the findings of Experiment I, AI demonstrates a positive influence on task performance” |
-| est_t4_train_overall | T2 | T3 vs C4 | out_overall | full sample |  | ai_vs_ai |  | Table 4, Table 5 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for full sample | p. 23 ✓ “The introduction of Training into the analysis reveals a positive and significant effect on task performance.” |
-| est_t4_train_novelty | T2 | T3 vs C4 | out_novelty | full sample |  | ai_vs_ai |  | Table 4, Table 5 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for full sample | p. 23 ✓ “The introduction of Training into the analysis reveals a positive and significant effect on task performance.” |
-| est_t4_train_usefulness | T2 | T3 vs C4 | out_usefulness | full sample |  | ai_vs_ai |  | Table 4, Table 5 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for full sample | p. 23 ✓ “The introduction of Training into the analysis reveals a positive and significant effect on task performance.” |
-| est_t5_ai40_overall | T2 | T4 vs C5 | out_overall | full sample |  | ai_vs_ai |  | Table 5 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Overall quality, for full sample | p. 24 ✓ “Table 5 offers a comprehensive analysis of how training influences task performance in task samples that used AI” |
-| est_t5_ai40_novelty | T2 | T4 vs C5 | out_novelty | full sample |  | ai_vs_ai |  | Table 5 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Novelty, for full sample | p. 24 ✓ “Table 5 offers a comprehensive analysis of how training influences task performance in task samples that used AI” |
-| est_t5_ai40_usefulness | T2 | T4 vs C5 | out_usefulness | full sample |  | ai_vs_ai |  | Table 5 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Usefulness, for full sample | p. 24 ✓ “Table 5 offers a comprehensive analysis of how training influences task performance in task samples that used AI” |
-| est_t6_consistency | T1 | T1 vs C | out_consistency | full sample |  | ai_vs_no_ai |  | Table 6 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Performance consistency, for full sample | p. 26 ✓ “Our meta-analysis aimed to estimate the consistency of task performance outcomes within HH, Cross, and AA contexts.” |
-| est_t7_overall_edu | T1 | T1 vs C | out_overall | by Education |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by Education | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_novelty_edu | T1 | T1 vs C | out_novelty | by Education |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by Education | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_usefulness_edu | T1 | T1 vs C | out_usefulness | by Education |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by Education | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_overall_we | T1 | T1 vs C | out_overall | by Work Experience |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by Work Experience | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_novelty_we | T1 | T1 vs C | out_novelty | by Work Experience |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by Work Experience | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_usefulness_we | T1 | T1 vs C | out_usefulness | by Work Experience |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by Work Experience | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_overall_iq | T1 | T1 vs C | out_overall | by IQ |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by IQ | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_novelty_iq | T1 | T1 vs C | out_novelty | by IQ |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by IQ | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_usefulness_iq | T1 | T1 vs C | out_usefulness | by IQ |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by IQ | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_overall_aiuse | T1 | T1 vs C | out_overall | by AI Use Frequency |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by AI Use Frequency | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_novelty_aiuse | T1 | T1 vs C | out_novelty | by AI Use Frequency |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by AI Use Frequency | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t7_usefulness_aiuse | T1 | T1 vs C | out_usefulness | by AI Use Frequency |  | interaction |  | Table 7 | In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by AI Use Frequency | p. 28 ✓ “Specifically, as shown in Table 7, we observed limited evidence for significant contingent effects associated with human capital variables” |
-| est_t8_overall_edu | T1 | T2 vs C2 | out_overall | by Education |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by Education | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_novelty_edu | T1 | T2 vs C2 | out_novelty | by Education |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by Education | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_usefulness_edu | T1 | T2 vs C2 | out_usefulness | by Education |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by Education | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_overall_we | T1 | T2 vs C2 | out_overall | by Work Experience |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by Work Experience | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_novelty_we | T1 | T2 vs C2 | out_novelty | by Work Experience |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by Work Experience | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_usefulness_we | T1 | T2 vs C2 | out_usefulness | by Work Experience |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by Work Experience | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_overall_iq | T1 | T2 vs C2 | out_overall | by IQ |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by IQ | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_novelty_iq | T1 | T2 vs C2 | out_novelty | by IQ |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by IQ | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_usefulness_iq | T1 | T2 vs C2 | out_usefulness | by IQ |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by IQ | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_overall_aiuse | T1 | T2 vs C2 | out_overall | by AI Use Frequency |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by AI Use Frequency | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_novelty_aiuse | T1 | T2 vs C2 | out_novelty | by AI Use Frequency |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by AI Use Frequency | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t8_usefulness_aiuse | T1 | T2 vs C2 | out_usefulness | by AI Use Frequency |  | interaction |  | Table 8 | In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by AI Use Frequency | p. 28 ✓ “Further exploring in scenarios where AI is consistently used across tasks, as detailed in Table 8, we noted a particularly interesting pattern” |
-| est_t9_overall_edu | T2 | T3 vs C4 | out_overall | by Education |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by Education | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_novelty_edu | T2 | T3 vs C4 | out_novelty | by Education |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by Education | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_usefulness_edu | T2 | T3 vs C4 | out_usefulness | by Education |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by Education | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_overall_we | T2 | T3 vs C4 | out_overall | by Work Experience |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by Work Experience | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_novelty_we | T2 | T3 vs C4 | out_novelty | by Work Experience |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by Work Experience | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_usefulness_we | T2 | T3 vs C4 | out_usefulness | by Work Experience |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by Work Experience | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_overall_iq | T2 | T3 vs C4 | out_overall | by IQ |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by IQ | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_novelty_iq | T2 | T3 vs C4 | out_novelty | by IQ |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by IQ | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_usefulness_iq | T2 | T3 vs C4 | out_usefulness | by IQ |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by IQ | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_overall_aiuse | T2 | T3 vs C4 | out_overall | by AI Use Frequency |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by AI Use Frequency | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_novelty_aiuse | T2 | T3 vs C4 | out_novelty | by AI Use Frequency |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by AI Use Frequency | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t9_usefulness_aiuse | T2 | T3 vs C4 | out_usefulness | by AI Use Frequency |  | interaction |  | Table 9, Table 10 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by AI Use Frequency | p. 29 ✓ “Our research further investigates how training interacts with various human capital factors... as detailed in Table 9.” |
-| est_t11_ai_continue | T2 | C4 vs C3 | out_continue | full sample |  | ai_vs_no_ai |  | Table 11 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Motivation to continue using AI, for full sample | p. 31 ✓ “Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI” |
-| est_t11_ai_creativese | T2 | C4 vs C3 | out_creative_se | full sample |  | ai_vs_no_ai |  | Table 11 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Creative self-efficacy, for full sample | p. 31 ✓ “Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI” |
-| est_t11_ai_employable | T2 | C4 vs C3 | out_employable | full sample |  | ai_vs_no_ai |  | Table 11 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Perceived employability, for full sample | p. 31 ✓ “Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI” |
-| est_t11_ai_anxiety | T2 | C4 vs C3 | out_anxiety | full sample |  | ai_vs_no_ai |  | Table 11 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Career anxiety, for full sample | p. 31 ✓ “Our findings in Table 11 indicate that the use of AI, when compared to completing tasks independently, did not significantly affect the motivation to continue using AI” |
-| est_t11_ai_fatigue | T2 | C4 vs C3 | out_fatigue | full sample |  | ai_vs_no_ai |  | Table 11 | In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Fatigue, for full sample | p. 31 ✓ “However, employing AI was found to significantly reduce the level of fatigue experienced by participants while performing tasks” |
-| est_t11_train_continue | T2 | T3 vs C4 | out_continue | full sample |  | ai_vs_ai |  | Table 11, Table 12 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Motivation to continue using AI, for full sample | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI” |
-| est_t11_train_creativese | T2 | T3 vs C4 | out_creative_se | full sample |  | ai_vs_ai |  | Table 11, Table 12 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Creative self-efficacy, for full sample | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI” |
-| est_t11_train_employable | T2 | T3 vs C4 | out_employable | full sample |  | ai_vs_ai |  | Table 11, Table 12 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Perceived employability, for full sample | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI” |
-| est_t11_train_anxiety | T2 | T3 vs C4 | out_anxiety | full sample |  | ai_vs_ai |  | Table 11, Table 12 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Career anxiety, for full sample | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI” |
-| est_t11_train_fatigue | T2 | T3 vs C4 | out_fatigue | full sample |  | ai_vs_ai |  | Table 11, Table 12 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Fatigue, for full sample | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI” |
-| est_t12_ai40_continue | T2 | T4 vs C5 | out_continue | full sample |  | ai_vs_ai |  | Table 12 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Motivation to continue using AI, for full sample | p. 32 ✓ “Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0” |
-| est_t12_ai40_creativese | T2 | T4 vs C5 | out_creative_se | full sample |  | ai_vs_ai |  | Table 12 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Creative self-efficacy, for full sample | p. 32 ✓ “Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0” |
-| est_t12_ai40_employable | T2 | T4 vs C5 | out_employable | full sample |  | ai_vs_ai |  | Table 12 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Perceived employability, for full sample | p. 32 ✓ “Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0” |
-| est_t12_ai40_anxiety | T2 | T4 vs C5 | out_anxiety | full sample |  | ai_vs_ai |  | Table 12 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Career anxiety, for full sample | p. 32 ✓ “Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0” |
-| est_t12_ai40_fatigue | T2 | T4 vs C5 | out_fatigue | full sample |  | ai_vs_ai |  | Table 12 | In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Fatigue, for full sample | p. 32 ✓ “Upon examining the perceptions in situations AI is used in Experiment II, we observed a discernible impact when participants engaged with the advanced AI model, ChatGPT4.0” |
-| est_t14_rounds | T2 | T3 vs C4 | out_rounds | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Interactive rounds, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_t14_tot_prompt | T2 | T3 vs C4 | out_tot_prompt | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Total prompt length, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_t14_first_prompt | T2 | T3 vs C4 | out_first_prompt | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on First prompt length, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_t14_js_div | T2 | T3 vs C4 | out_js_div | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on JS divergence, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_t14_q_div | T2 | T3 vs C4 | out_q_div | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question diversity, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_t14_q_depth | T2 | T3 vs C4 | out_q_depth | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question depth, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_t14_q_clarity | T2 | T3 vs C4 | out_q_clarity | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question clarity, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_t14_feedback | T2 | T3 vs C4 | out_feedback | full sample |  | ai_vs_ai |  | Table 14 | In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Feedback, for full sample | p. 34 ✓ “analysis of Experiment II... revealed significant differences in interaction indicators (see Table 14)” |
-| est_fig3_40_overall | T1 | T2 vs C | out_overall | full sample |  | ai_vs_no_ai |  | Figure 3 | In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Overall quality, for full sample | p. 19 ✓ “Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools” |
-| est_fig3_40_novelty | T1 | T2 vs C | out_novelty | full sample |  | ai_vs_no_ai |  | Figure 3 | In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Novelty, for full sample | p. 19 ✓ “Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools” |
-| est_fig3_40_usefulness | T1 | T2 vs C | out_usefulness | full sample |  | ai_vs_no_ai |  | Figure 3 | In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Usefulness, for full sample | p. 19 ✓ “Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools” |
-| est_fig3_35_overall | T1 | C2 vs C | out_overall | full sample |  | ai_vs_no_ai |  | Figure 3 | In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Overall quality, for full sample | p. 19 ✓ “Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools” |
-| est_fig3_35_novelty | T1 | C2 vs C | out_novelty | full sample |  | ai_vs_no_ai |  | Figure 3 | In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Novelty, for full sample | p. 19 ✓ “Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools” |
-| est_fig3_35_usefulness | T1 | C2 vs C | out_usefulness | full sample |  | ai_vs_no_ai |  | Figure 3 | In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Usefulness, for full sample | p. 19 ✓ “Figure 3 reveals the performance disparities between using different levels of AI tools and not using AI tools” |
-| est_fig6_humanfirst_overall | T2 | T5 vs C6 | out_overall | full sample |  | ai_variant |  | Figure 6 | In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Overall quality, for full sample | p. 30 ✓ “As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.” |
-| est_fig6_humanfirst_novelty | T2 | T5 vs C6 | out_novelty | full sample |  | ai_variant |  | Figure 6 | In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Novelty, for full sample | p. 30 ✓ “As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.” |
-| est_fig6_humanfirst_usefulness | T2 | T5 vs C6 | out_usefulness | full sample |  | ai_variant |  | Figure 6 | In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Usefulness, for full sample | p. 30 ✓ “As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.” |
-| est_fig6_aifirst_overall | T2 | T6 vs C6 | out_overall | full sample |  | ai_variant |  | Figure 6 | In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Overall quality, for full sample | p. 30 ✓ “As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.” |
-| est_fig6_aifirst_novelty | T2 | T6 vs C6 | out_novelty | full sample |  | ai_variant |  | Figure 6 | In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Novelty, for full sample | p. 30 ✓ “As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.” |
-| est_fig6_aifirst_usefulness | T2 | T6 vs C6 | out_usefulness | full sample |  | ai_variant |  | Figure 6 | In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Usefulness, for full sample | p. 30 ✓ “As shown in Figure 6, our ANOVA analysis demonstrated that these different task structures, including one-shot human-AI collaboration, did not yield statistically significant disparities in task outcomes.” |
-| est_fig4_train_overall | T2 | T3 vs C3 | out_overall | full sample |  | ai_vs_no_ai |  | Figure 4 | In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Overall quality, for full sample | p. 20 ✓ “Figure 4 - the Performance Distribution chart for Experiment II displays the task performance distributions for the three conditions.” |
-| est_fig4_train_novelty | T2 | T3 vs C3 | out_novelty | full sample |  | ai_vs_no_ai |  | Figure 4 | In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Novelty, for full sample | p. 20 ✓ “Figure 4 - the Performance Distribution chart for Experiment II displays the task performance distributions for the three conditions.” |
-| est_fig4_train_usefulness | T2 | T3 vs C3 | out_usefulness | full sample |  | ai_vs_no_ai |  | Figure 4 | In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Usefulness, for full sample | p. 20 ✓ “Figure 4 - the Performance Distribution chart for Experiment II displays the task performance distributions for the three conditions.” |
+| E1 | T5 | C2 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-1 | In Pooled tasks (Experiment I), ChatGPT 3.5 (Experiment I) versus Human (Experiment I) on overall quality, for full sample. | p. 19 ✓ “The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness compared to those who completed tasks independently.” |
+| E2 | T5 | T1 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-1, Figure 3 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on overall quality, for full sample. | p. 19 ✓ “The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness compared to those who completed tasks independently.” |
+| E3 | T5 | T1 vs C2 | O_Qual | full sample |  | ai_vs_ai |  | Table 1-1, Figure 3 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for full sample. | p. 19 ✓ “While ChatGPT4.0 showed a slight advantage over ChatGPT3.5, the difference in their impact on task performance was not as pronounced as expected” |
+| E4 | T5 | T1 vs C | O_Nov | full sample |  | ai_vs_no_ai |  | Table 1-1, Figure 3 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on novelty, for full sample. | p. 19 ✓ “The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness” |
+| E5 | T5 | T1 vs C | O_Use | full sample |  | ai_vs_no_ai |  | Table 1-1, Figure 3 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on usefulness, for full sample. | p. 19 ✓ “The participants working with ChatGPT4.0 and ChatGPT3.5 demonstrated superior performance in overall quality, novelty, and usefulness” |
+| E6 | T1 | T2 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-1 | In Cover letter (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample. | p. 21 ✓ “The results of these task-specific regressions indicate that AI’s influence on task performance is robust.” |
+| E7 | T2 | T2 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-1 | In New product name (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample. | p. 21 ✓ “The results of these task-specific regressions indicate that AI’s influence on task performance is robust.” |
+| E8 | T3 | T2 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-1 | In Team conflict resolution (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample. | p. 21 ✓ “The results of these task-specific regressions indicate that AI’s influence on task performance is robust.” |
+| E9 | T4 | T2 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-1 | In Course curriculum (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample. | p. 21 ✓ “The results of these task-specific regressions indicate that AI’s influence on task performance is robust.” |
+| E10 | T8 | C4 vs C3 | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-2, Figure 4 | In Pooled tasks (Experiment II), ChatGPT Only (Experiment II) versus Human (Experiment II) on overall quality, for full sample. | p. 20 ✓ “participants in the ChatGPT Only and ChatGPT+Training conditions outperformed those completing tasks independently” |
+| E11 | T8 | T3 vs C3 | O_Qual | full sample |  | ai_vs_no_ai |  | Table 1-2, Figure 4 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus Human (Experiment II) on overall quality, for full sample. | p. 20 ✓ “participants in the ChatGPT Only and ChatGPT+Training conditions outperformed those completing tasks independently” |
+| E12 | T8 | T3 vs C4 | O_Qual | full sample |  | ai_variant |  | Table 1-2, Figure 4 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample. | p. 20 ✓ “Notably, the ChatGPT+Training condition achieved the highest scores among the three conditions.” |
+| E13 | T5 | T2 vs C | O_Qual | 25th percentile |  | ai_vs_no_ai |  |  | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 25th percentile. | p. 19 ✓ “positive influence of AI on individual task performance is more pronounced at the 25th percentile.” |
+| E14 | T5 | T2 vs C | O_Qual | 50th percentile |  | ai_vs_no_ai |  |  | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 50th percentile. | p. 19 ✓ “As we move to higher percentiles, the degree of performance enhancement attributed to AI gradually tend to diminish.” |
+| E15 | T5 | T2 vs C | O_Qual | 75th percentile |  | ai_vs_no_ai |  |  | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 75th percentile. | p. 19 ✓ “As we move to higher percentiles, the degree of performance enhancement attributed to AI gradually tend to diminish.” |
+| E16 | T5 | T2 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 2 | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample. | p. 21 ✓ “Model 2 indicates a significant enhancement in overall quality when AI is utilized” |
+| E17 | T5 | T2 vs C | O_Nov | full sample |  | ai_vs_no_ai |  | Table 2 | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on novelty, for full sample. | p. 21 ✓ “Additionally, AI tools positively influence both the novelty and usefulness aspects of task performance.” |
+| E18 | T5 | T2 vs C | O_Use | full sample |  | ai_vs_no_ai |  | Table 2 | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on usefulness, for full sample. | p. 21 ✓ “Additionally, AI tools positively influence both the novelty and usefulness aspects of task performance.” |
+| E19 | T5 | T1 vs C2 | O_Qual | full sample |  | ai_vs_ai |  | Table 3 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for full sample. | p. 22 ✓ “Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall” |
+| E20 | T5 | T1 vs C2 | O_Nov | full sample |  | ai_vs_ai |  | Table 3 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on novelty, for full sample. | p. 22 ✓ “Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall (β = 0.246, p < .05), Novelty” |
+| E21 | T5 | T1 vs C2 | O_Use | full sample |  | ai_vs_ai |  | Table 3 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on usefulness, for full sample. | p. 22 ✓ “Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall (β = 0.246, p < .05), Novelty (β = 0.355, p < .01), and Usefulness” |
+| E22 | T8 | T4 vs C3 | O_Qual | full sample |  | ai_vs_no_ai |  | Table 4 | In Pooled tasks (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on overall quality, for full sample. | p. 23 ✓ “In line with the findings of Experiment I, AI demonstrates a positive influence on task performance” |
+| E23 | T8 | T3 vs C4 | O_Qual | full sample |  | ai_variant |  | Table 4 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample. | p. 23 ✓ “The introduction of Training into the analysis reveals a positive and significant effect on task performance.” |
+| E24 | T8 | T3 vs C4 | O_Nov | full sample |  | ai_variant |  | Table 4 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on novelty, for full sample. | p. 23 ✓ “Similar patterns of impact are observed in the performance dimensions of Novelty” |
+| E25 | T8 | T3 vs C4 | O_Use | full sample |  | ai_variant |  | Table 4 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on usefulness, for full sample. | p. 23 ✓ “Similar patterns of impact are observed in the performance dimensions of Novelty and Usefulness.” |
+| E26 | T8 | T3 vs C4 | O_Qual | full sample |  | ai_variant |  | Table 5 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample. | p. 24 ✓ “The results reveal a positive impact of training on task performance while using AI.” |
+| E27 | T8 | T5 vs C5 | O_Qual | full sample |  | ai_vs_ai |  | Table 5 | In Pooled tasks (Experiment II), ChatGPT 4.0 (Experiment II) versus ChatGPT 3.5 (Experiment II) on overall quality, for full sample. | p. 24 ✓ “These findings are complemented by other significant predictors such as ChatGPT4.0” |
+| E28 | T5 | T10 vs C8 | O_Corr | full sample |  | ai_vs_no_ai |  | Table 6 | In Pooled tasks (Experiment I), AI-AI (Experiment I) versus Human-Human (Experiment I) on task performance consistency, for full sample. | p. 27 ✓ “The AA condition showed a ρ of 0.299, indicating meaningful consistency shaped by AI” |
+| E29 | T5 | T11 vs C8 | O_Corr | full sample |  | ai_vs_no_ai |  | Table 6 | In Pooled tasks (Experiment I), Cross-context (Experiment I) versus Human-Human (Experiment I) on task performance consistency, for full sample. | p. 27 ✓ “Contrastingly, the Cross condition ρ of 0.073 points to a significant decline in consistency when alternating between AI-assisted and independent tasks” |
+| E30 | T5 | T2 vs C | O_Qual | 1-unit increase in Education scale |  | interaction |  | Table 7 | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in Education scale. | p. 28 ✓ “observed limited evidence for significant contingent effects associated with human capital variables like cognitive ability (IQ), education level, and work experience in their interaction with ChatGPT.” |
+| E31 | T5 | T2 vs C | O_Qual | working professional vs student |  | interaction |  | Table 7 | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for working professional vs student. | p. 28 ✓ “observed limited evidence for significant contingent effects associated with human capital variables like cognitive ability (IQ), education level, and work experience in their interaction with ChatGPT.” |
+| E32 | T5 | T2 vs C | O_Qual | 1-unit increase in IQ score |  | interaction |  | Table 7 | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in IQ score. | p. 28 ✓ “observed limited evidence for significant contingent effects associated with human capital variables like cognitive ability (IQ), education level, and work experience in their interaction with ChatGPT.” |
+| E33 | T5 | T2 vs C | O_Qual | 1-unit increase in AI Use Frequency scale |  | interaction |  | Table 7 | In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in AI Use Frequency scale. | p. 28 ✓ “The interaction between ChatGPT and AI Use Frequency demonstrated a marginally significant impact” |
+| E34 | T5 | T1 vs C2 | O_Qual | 1-unit increase in AI Use Frequency scale |  | interaction |  | Table 8 | In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for 1-unit increase in AI Use Frequency scale. | p. 29 ✓ “The interaction between these two showed negative coefficients across various dimensions” |
+| E35 | T8 | T3 vs C4 | O_Qual | 1-unit increase in Education scale |  | interaction |  | Table 9, Table 10 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for 1-unit increase in Education scale. | p. 29 ✓ “effects of training, when combined with education, work experience, and prior AI exposure, were not statistically significant.” |
+| E36 | T8 | T3 vs C4 | O_Nov | 1-unit increase in IQ score |  | interaction |  | Table 9, Table 10 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on novelty, for 1-unit increase in IQ score. | p. 29 ✓ “A significant interaction emerged with IQ. Specifically, the interaction between Training and IQ significantly affected task performance” |
+| E37 | T9 | T4 vs C3 | O_Motiv | full sample |  | ai_vs_no_ai |  | Table 11 | In Post-experiment survey (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on motivation to continue using AI, for full sample. | p. 31 ✓ “did not significantly affect the motivation to continue using AI, self-efficacy in creative performance, or perceived employability” |
+| E38 | T9 | T4 vs C3 | O_Fatigue | full sample |  | ai_vs_no_ai |  | Table 11 | In Post-experiment survey (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on fatigue, for full sample. | p. 31 ✓ “employing AI was found to significantly reduce the level of fatigue experienced by participants while performing tasks” |
+| E39 | T9 | T3 vs C4 | O_Motiv | full sample |  | ai_variant |  | Table 11, Table 12 | In Post-experiment survey (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on motivation to continue using AI, for full sample. | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI” |
+| E40 | T9 | T5 vs C5 | O_Motiv | full sample |  | ai_vs_ai |  | Table 12 | In Post-experiment survey (Experiment II), ChatGPT 4.0 (Experiment II) versus ChatGPT 3.5 (Experiment II) on motivation to continue using AI, for full sample. | p. 32 ✓ “The results highlighted that the use of a more advanced AI model positively influenced participants’ motivation to continue using AI” |
+| E41 | T5 | T6 vs C6 | O_Qual | full sample |  | association |  | Table 13-1 | In Pooled tasks (Experiment I), Type 1 (Experiment I) versus Type 3 (Experiment I) on overall quality, for full sample. | p. 34 ✓ “regression analysis with Type 3 as the reference group (Tables 13-1 and Table 13-2) showed that Types 1 and 2 significantly outperformed Type 3 in task performance.” |
+| E42 | T5 | T7 vs C6 | O_Qual | full sample |  | association |  | Table 13-1 | In Pooled tasks (Experiment I), Type 2 (Experiment I) versus Type 3 (Experiment I) on overall quality, for full sample. | p. 34 ✓ “regression analysis with Type 3 as the reference group (Tables 13-1 and Table 13-2) showed that Types 1 and 2 significantly outperformed Type 3 in task performance.” |
+| E43 | T8 | T8 vs C7 | O_Qual | full sample |  | association |  | Table 13-2 | In Pooled tasks (Experiment II), Type 1 (Experiment II) versus Type 3 (Experiment II) on overall quality, for full sample. | p. 34 ✓ “regression analysis with Type 3 as the reference group (Tables 13-1 and Table 13-2) showed that Types 1 and 2 significantly outperformed Type 3 in task performance.” |
+| E44 | T8 | T3 vs C4 | O_IntRnd | full sample |  | ai_variant |  | Table 14 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on interactive rounds, for full sample. | p. 35 ✓ “participants in the ChatGPT+Training condition outperformed those in the ChatGPT Only condition across almost all interaction indicators” |
+| E45 | T8 | T3 vs C4 | O_TotPrLen | full sample |  | ai_variant |  | Table 14 | In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on total prompt length, for full sample. | p. 35 ✓ “participants in the ChatGPT+Training condition outperformed those in the ChatGPT Only condition across almost all interaction indicators” |
+| E46 | T5 | T12 vs C9 | O_Qual | full sample |  | dose |  | Table 15-1 | In Pooled tasks (Experiment I), Higher Utilization (Experiment I) versus Lower Utilization (Experiment I) on overall quality, for full sample. | p. 35 ✓ “results suggest that the optimal utilization rate for maximizing task performance lies approximately within the 70-80% range.” |
+| E47 | T8 | T13 vs C10 | O_Qual | full sample |  | dose |  | Table 15-2 | In Pooled tasks (Experiment II), Higher Utilization (Experiment II) versus Lower Utilization (Experiment II) on overall quality, for full sample. | p. 35 ✓ “results suggest that the optimal utilization rate for maximizing task performance lies approximately within the 70-80% range.” |
+| E48 | T8 | T14 vs C11 | O_Qual | full sample |  | ai_variant |  | Figure 6 | In Pooled tasks (Experiment II), Human-first refinement (Experiment II) versus One-Shot Collaboration (Experiment II) on overall quality, for full sample. | p. 30 ✓ “did not yield statistically significant disparities in task outcomes.” |
+| E49 | T8 | T15 vs C11 | O_Qual | full sample |  | ai_variant |  | Figure 6 | In Pooled tasks (Experiment II), AI-first refinement (Experiment II) versus One-Shot Collaboration (Experiment II) on overall quality, for full sample. | p. 30 ✓ “did not yield statistically significant disparities in task outcomes.” |
+| E50 | T8 | T16 vs C12 | O_Qual | full sample |  | association |  | Figure 7 | In Pooled tasks (Experiment II), Higher Interaction Indicators versus Lower Interaction Indicators on overall quality, for full sample. | p. 33 ✓ “all significantly and positively predicted task performance” |
 
 ## b. The exhibits as printed
 
@@ -882,13 +865,13 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 - p. 22 ✓ “Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall (β = 0.246, p < .05), Novelty (β = 0.355, p < .01), and Usefulness (β = 0.265, p < .05).” — Effect size of ChatGPT4.0 on performance dimensions
 - p. 22 ✓ “These changes are 0.012 for overall, 0.016 for novelty, and 0.012 for usefulness, indicating a limited contribution to the explained variance in task performance.” — R-squared changes for advanced AI model
 - p. 24 ✓ “Notably, Training shows statistically significant positive effects on Overall (β = 0.215, p < .01), Novelty (β = 0.280, p < .01), and Usefulness (β = 0.210, p < .05).” — Effect size of training on task performance using AI
-- p. 25 ✓ “Taking the Overall dimension as an example in Figure 5-1, in scenarios comparing tasks with and without AI assistance, technological factors (i.e., use of ChatGPT) contributed 81% to the model’s explanatory power (as detailed in Table 7-1 in Appendix F” — Technological factors' contribution to explanatory power in overall model
-- p. 25 ✓ “In contrast, human factors (e.g., Edu, IQ, Personality, etc) accounted for less than 20% under in these scenarios” — Human factors' contribution to explanatory power
-- p. 25 ✓ “However, when training was considered in Figure 5-3, the contribution of technological factors slightly decreased but remained substantial at 58% (see Table 7-3 in Appendix F” — Technological factors' contribution to explanatory power including training
-- p. 25 ✓ “In scenarios where AI is consistently used across tasks in Figure 5-2, the contribution of technological factors (such as the advancement of AI models) to the model’s explanatory power was only 10.9% (see Table 7-2 in Appendix F” — Technological factors' contribution when AI consistently used
+- p. 25 ✓ “Taking the Overall dimension as an example in Figure 5-1, in scenarios comparing tasks with and without AI assistance, technological factors (i.e., use of ChatGPT) contributed 81% to the model’s explanatory power (as detailed in Table 7-1 in Appendix F).” — Technological factors' contribution to explanatory power in overall model
+- p. 25 ✓ “In contrast, human factors (e.g., Edu, IQ, Personality, etc) accounted for less than 20% under in these scenarios.” — Human factors' contribution to explanatory power
+- p. 25 ✓ “However, when training was considered in Figure 5-3, the contribution of technological factors slightly decreased but remained substantial at 58% (see Table 7-3 in Appendix F).” — Technological factors' contribution to explanatory power including training
+- p. 25 ✓ “In scenarios where AI is consistently used across tasks in Figure 5-2, the contribution of technological factors (such as the advancement of AI models) to the model’s explanatory power was only 10.9% (see Table 7-2 in Appendix F).” — Technological factors' contribution when AI consistently used
 - p. 25 ✓ “Here, human elements like IQ took a central role, with IQ contributing 33% and AI Use Frequency 15.9%.” — Human factors' contribution when AI consistently used
 - p. 25 ✓ “Further, after incorporating training in Figure 5-4, the contribution of technological factors further declined to 8.5%.” — Technological factors' contribution declining with training
-- p. 25 ✓ “Human factors still held a central position, with IQ contributing 20.5% and Training 15.8% (as detailed in Table 7-4 in Appendix F” — Human factors' contribution including training
+- p. 25 ✓ “Human factors still held a central position, with IQ contributing 20.5% and Training 15.8% (as detailed in Table 7-4 in Appendix F).” — Human factors' contribution including training
 - p. 27 ✓ “In the HH condition, the estimated population correlation (ρ) is 0.387, suggesting high task performance consistency, with a narrow 80% CV [0.387, 0.387], reflecting a robust true correlation estimate.” — Correlation representing performance consistency without AI
 - p. 27 ✓ “The AA condition showed a ρ of 0.299, indicating meaningful consistency shaped by AI, with a narrow 80% CV [0.299, 0.299].” — Correlation representing performance consistency with AI
 - p. 27 ✓ “Contrastingly, the Cross condition ρ of 0.073 points to a significant decline in consistency when alternating between AI-assisted and independent tasks, with a wider 80% CV [-0.119, 0.264] including zero, signifying the lack of consistency in the true correlation estimate.” — Correlation representing performance consistency crossing conditions
@@ -904,692 +887,387 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 
 ## c. The estimates mapped to the estimands
 
-### est_t2_overall — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for full sample
+### E1 — In Pooled tasks (Experiment I), ChatGPT 3.5 (Experiment I) versus Human (Experiment I) on overall quality, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_overall_main | main | Table 2, col (2) Overall, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 496 | 1.232*** | 1.232 | regression_coefficient | score | 0.116 |  |  | <0.001 |  |  | p. 47 ✓ “\| ChatGPT \|  \| 1.232*** \|” | p. 21 ✓ “Specifically, Model 2 indicates a significant enhancement in overall quality when AI is utilized (β = 1.232, p < .001).” |
+| est_E1_1 | main | Table 1-1, panel Task Outcomes, col ChatGPT3.5, row Total Overall | Descriptive statistics | 152 | 5.753 | 1.21 | 177 | 6.938 | 1.177 |  |  |  |  |  |  |  |  |  |  |  | p. 45 ✓ “Total Overall \| 7.179 (0.87) \| 6.938 (1.177) \| 5.753 (1.21)” |  |
 
-*Why est_t2_overall_main is the main estimate:* Quoted in text as the main effect of AI on overall quality.
+*Why est_E1_1 is the main estimate:* Primary descriptive results printed in the main table.
 
-### est_t2_novelty — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for full sample
+### E2 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on overall quality, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_novelty_main | main | Table 2, col (4) Novelty, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 496 | 1.206*** | 1.206 | regression_coefficient | score | 0.136 |  |  | <0.001 |  |  | p. 47 ✓ “\| ChatGPT \|  \| 1.232*** \|  \| 1.206*** \|” |  |
+| est_E2_1 | main | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Total Overall | Descriptive statistics | 152 | 5.753 | 1.21 | 191 | 7.179 | 0.87 |  |  |  |  |  |  |  |  |  |  |  | p. 45 ✓ “Total Overall \| 7.179 (0.87) \| 6.938 (1.177) \| 5.753 (1.21)” |  |
 
-*Why est_t2_novelty_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
+*Why est_E2_1 is the main estimate:* Primary descriptive results printed in the main table.
 
-### est_t2_usefulness — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for full sample
+### E3 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_usefulness_main | main | Table 2, col (6) Usefulness, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 496 | 1.251*** | 1.251 | regression_coefficient | score | 0.128 |  |  | <0.001 |  |  | p. 47 ✓ “\| ChatGPT \|  \| 1.232*** \|  \| 1.206*** \|  \| 1.251*** \|” |  |
+| est_E3_1 | main | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Total Overall | Descriptive statistics | 177 | 6.938 | 1.177 | 191 | 7.179 | 0.87 |  |  |  |  |  |  |  |  |  |  |  | p. 45 ✓ “Total Overall \| 7.179 (0.87) \| 6.938 (1.177) \| 5.753 (1.21)” |  |
 
-*Why est_t2_usefulness_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
+*Why est_E3_1 is the main estimate:* Primary descriptive results printed in the main table.
 
-### est_t3_overall — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for full sample
+### E4 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on novelty, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_overall_main | main | Table 3, col (2) Overall, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 352 | 0.246* | 0.246 | regression_coefficient | score | 0.109 |  |  | <0.05 |  |  | p. 48 ✓ “\| ChatGPT4.0 \|  \| 0.246* \|” | p. 22 ✓ “Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall (β = 0.246, p < .05)” |
+| est_E4_1 | main | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Novelty | Descriptive statistics | 152 | 5.128 | 1.459 | 191 | 6.586 | 1.188 |  |  |  |  |  |  |  |  |  |  |  | p. 45 ✓ “Novelty \| 6.586 (1.188) \| 6.247 (1.389) \| 5.128 (1.459)” |  |
 
-*Why est_t3_overall_main is the main estimate:* Quoted in text as the main effect of ChatGPT 4.0 on overall quality.
+*Why est_E4_1 is the main estimate:* Primary descriptive results printed in the main table.
 
-### est_t3_novelty — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for full sample
+### E5 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus Human (Experiment I) on usefulness, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_novelty_main | main | Table 3, col (4) Novelty, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 352 | 0.355** | 0.355 | regression_coefficient | score | 0.136 |  |  | <0.01 |  |  | p. 48 ✓ “\| ChatGPT4.0 \|  \| 0.246* \|  \| 0.355** \|” | p. 22 ✓ “Novelty (β = 0.355, p < .01)” |
+| est_E5_1 | main | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Usefulness | Descriptive statistics | 152 | 5.708 | 1.338 | 191 | 7.164 | 0.904 |  |  |  |  |  |  |  |  |  |  |  | p. 45 ✓ “Usefulness \| 7.164 (0.904) \| 6.896 (1.293) \| 5.708 (1.338)” |  |
 
-*Why est_t3_novelty_main is the main estimate:* Quoted in text as the main effect of ChatGPT 4.0 on novelty.
+*Why est_E5_1 is the main estimate:* Primary descriptive results printed in the main table.
 
-### est_t3_usefulness — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_usefulness_main | main | Table 3, col (6) Usefulness, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 352 | 0.265* | 0.265 | regression_coefficient | score | 0.116 |  |  | <0.05 |  |  | p. 48 ✓ “\| ChatGPT4.0 \|  \| 0.246* \|  \| 0.355** \|  \| 0.265* \|” | p. 22 ✓ “Usefulness (β = 0.265, p < .05)” |
-
-*Why est_t3_usefulness_main is the main estimate:* Quoted in text as the main effect of ChatGPT 4.0 on usefulness.
-
-### est_t4_ai_overall — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Overall quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t4_ai_overall_main | main | Table 4, col (3) Overall, row ChatGPT | OLS regression with controls, including training |  |  |  |  |  |  | 638 | 0.776*** | 0.776 | regression_coefficient | score | 0.081 |  |  | <0.001 |  |  | p. 49 ✓ “\| ChatGPT \|  \| 0.888*** \| 0.776*** \|” |  |
-
-*Why est_t4_ai_overall_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t4_ai_novelty — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Novelty, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t4_ai_novelty_main | main | Table 4, col (6) Novelty, row ChatGPT | OLS regression with controls, including training |  |  |  |  |  |  | 638 | 0.784*** | 0.784 | regression_coefficient | score | 0.091 |  |  | <0.001 |  |  | p. 49 ✓ “\| ChatGPT \|  \| 0.888*** \| 0.776*** \|  \| 0.930*** \| 0.784*** \|” |  |
-
-*Why est_t4_ai_novelty_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t4_ai_usefulness — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Usefulness, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t4_ai_usefulness_main | main | Table 4, col (9) Usefulness, row ChatGPT | OLS regression with controls, including training |  |  |  |  |  |  | 638 | 0.722*** | 0.722 | regression_coefficient | score | 0.083 |  |  | <0.001 |  |  | p. 49 ✓ “\| ChatGPT \|  \| 0.888*** \| 0.776*** \|  \| 0.930*** \| 0.784*** \|  \| 0.831*** \| 0.722*** \|” |  |
-
-*Why est_t4_ai_usefulness_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t4_train_overall — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t4_train_overall_main | main | Table 5, col (3) Overall, row Training | OLS regression with controls |  |  |  |  |  |  | 426 | 0.215** | 0.215 | regression_coefficient | score | 0.082 |  |  | <0.01 |  |  | p. 50 ✓ “\| Training \|  \|  \| 0.215** \|” | p. 24 ✓ “Notably, Training shows statistically significant positive effects on Overall (β = 0.215, p < .01)” |
-
-*Why est_t4_train_overall_main is the main estimate:* Quoted in text as the main effect of Training on overall quality.
-
-### est_t4_train_novelty — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t4_train_novelty_main | main | Table 5, col (6) Novelty, row Training | OLS regression with controls |  |  |  |  |  |  | 426 | 0.280** | 0.28 | regression_coefficient | score | 0.091 |  |  | <0.01 |  |  | p. 50 ✓ “\| Training \|  \|  \| 0.215** \|  \|  \| 0.280** \|” | p. 24 ✓ “Novelty (β = 0.280, p < .01)” |
-
-*Why est_t4_train_novelty_main is the main estimate:* Quoted in text as the main effect of Training on novelty.
-
-### est_t4_train_usefulness — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t4_train_usefulness_main | main | Table 5, col (9) Usefulness, row Training | OLS regression with controls |  |  |  |  |  |  | 426 | 0.210* | 0.21 | regression_coefficient | score | 0.084 |  |  | <0.05 |  |  | p. 50 ✓ “\| Training \|  \|  \| 0.215** \|  \|  \| 0.280** \|  \|  \| 0.210* \|” | p. 24 ✓ “Usefulness (β = 0.210, p < .05)” |
-
-*Why est_t4_train_usefulness_main is the main estimate:* Quoted in text as the main effect of Training on usefulness.
-
-### est_t5_ai40_overall — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Overall quality, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t5_ai40_overall_main | main | Table 5, col (3) Overall, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 426 | 0.174* | 0.174 | regression_coefficient | score | 0.077 |  |  | <0.05 |  |  | p. 50 ✓ “\| ChatGPT4.0 \|  \| 0.185* \| 0.174* \|” |  |
-
-*Why est_t5_ai40_overall_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t5_ai40_novelty — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Novelty, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t5_ai40_novelty_main | main | Table 5, col (6) Novelty, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 426 | 0.213* | 0.213 | regression_coefficient | score | 0.088 |  |  | <0.05 |  |  | p. 50 ✓ “\| ChatGPT4.0 \|  \| 0.185* \| 0.174* \|  \| 0.228* \| 0.213* \|” |  |
-
-*Why est_t5_ai40_novelty_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t5_ai40_usefulness — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Usefulness, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t5_ai40_usefulness_main | main | Table 5, col (9) Usefulness, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 426 | 0.145† | 0.145 | regression_coefficient | score | 0.078 |  |  | <0.1 |  |  | p. 50 ✓ “\| ChatGPT4.0 \|  \| 0.185* \| 0.174* \|  \| 0.228* \| 0.213* \|  \| 0.156† \| 0.145† \|” |  |
-
-*Why est_t5_ai40_usefulness_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t6_consistency — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Performance consistency, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t6_consistency_main | main | Table 6, col ρ, row Cross | Schmidt-Hunter random-effects meta-analysis |  |  |  |  |  |  | 296 | 0.073 | 0.073 | other | correlation |  | [-0.119, 0.264] |  |  |  |  | p. 51 ✓ “\| Cross \| 0.058 \| 0.192 \| 0.073 \|” | p. 27 ✓ “Contrastingly, the Cross condition ρ of 0.073 points to a significant decline in consistency” |
-
-*Why est_t6_consistency_main is the main estimate:* Quoted in text as the main correlation for Cross condition representing consistency.
-
-### est_t7_overall_edu — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_overall_edu_main | main | Table 7, col (1) Overall, row ChatGPT*Education | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.029 | 0.029 | interaction | score | 0.162 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*Education \| 0.029 \|” |  |
-
-*Why est_t7_overall_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_novelty_edu — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_novelty_edu_main | main | Table 7, col (2) Novelty, row ChatGPT*Education | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.108 | 0.108 | interaction | score | 0.168 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*Education \| 0.029 \| 0.108 \|” |  |
-
-*Why est_t7_novelty_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_usefulness_edu — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_usefulness_edu_main | main | Table 7, col (3) Usefulness, row ChatGPT*Education | OLS regression with interaction term |  |  |  |  |  |  | 496 | -0.008 | -0.008 | interaction | score | 0.169 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*Education \| 0.029 \| 0.108 \| -0.008 \|” |  |
-
-*Why est_t7_usefulness_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_overall_we — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_overall_we_main | main | Table 7, col (4) Overall, row ChatGPT*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.150 | 0.15 | interaction | score | 0.237 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*Work Experience \|  \|  \|  \| 0.150 \|” |  |
-
-*Why est_t7_overall_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_novelty_we — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_novelty_we_main | main | Table 7, col (5) Novelty, row ChatGPT*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.098 | 0.098 | interaction | score | 0.275 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*Work Experience \|  \|  \|  \| 0.150 \| 0.098 \|” |  |
-
-*Why est_t7_novelty_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_usefulness_we — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_usefulness_we_main | main | Table 7, col (6) Usefulness, row ChatGPT*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 496 | -0.030 | -0.03 | interaction | score | 0.261 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*Work Experience \|  \|  \|  \| 0.150 \| 0.098 \| -0.030 \|” |  |
-
-*Why est_t7_usefulness_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_overall_iq — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_overall_iq_main | main | Table 7, col (7) Overall, row ChatGPT*IQ | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.073 | 0.073 | interaction | score | 0.046 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*IQ \|  \|  \|  \|  \|  \|  \| 0.073 \|” |  |
-
-*Why est_t7_overall_iq_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_novelty_iq — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_novelty_iq_main | main | Table 7, col (8) Novelty, row ChatGPT*IQ | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.068 | 0.068 | interaction | score | 0.047 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*IQ \|  \|  \|  \|  \|  \|  \| 0.073 \| 0.068 \|” |  |
-
-*Why est_t7_novelty_iq_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_usefulness_iq — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_usefulness_iq_main | main | Table 7, col (9) Usefulness, row ChatGPT*IQ | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.075 | 0.075 | interaction | score | 0.049 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*IQ \|  \|  \|  \|  \|  \|  \| 0.073 \| 0.068 \| 0.075 \|” |  |
-
-*Why est_t7_usefulness_iq_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t7_overall_aiuse — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Overall quality, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_overall_aiuse_main | main | Table 7, col (10) Overall, row ChatGPT*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.120† | 0.12 | interaction | score | 0.071 |  |  | <0.1 |  |  | p. 52 ✓ “\| ChatGPT*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| 0.120† \|” | p. 28 ✓ “The interaction between ChatGPT and AI Use Frequency demonstrated a marginally significant impact... (β = 0.120, p < .10 for Overall” |
-
-*Why est_t7_overall_aiuse_main is the main estimate:* Quoted in text as the main interaction effect of AI Use Frequency on overall quality.
-
-### est_t7_novelty_aiuse — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Novelty, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_novelty_aiuse_main | main | Table 7, col (11) Novelty, row ChatGPT*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.131 | 0.131 | interaction | score | 0.08 |  |  |  |  |  | p. 52 ✓ “\| ChatGPT*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| 0.120† \| 0.131 \|” | p. 28 ✓ “β = 0.131, p < .10 for Novelty” |
-
-*Why est_t7_novelty_aiuse_main is the main estimate:* Quoted in text as the main interaction effect of AI Use Frequency on novelty.
-
-### est_t7_usefulness_aiuse — In Experiment I tasks, ChatGPT (pooled) versus Human (Experiment I) on Usefulness, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t7_usefulness_aiuse_main | main | Table 7, col (12) Usefulness, row ChatGPT*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.140† | 0.14 | interaction | score | 0.078 |  |  | <0.1 |  |  | p. 52 ✓ “\| ChatGPT*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| 0.120† \| 0.131 \| 0.140† \|” | p. 28 ✓ “β = 0.140, p < .10 for Usefulness” |
-
-*Why est_t7_usefulness_aiuse_main is the main estimate:* Quoted in text as the main interaction effect of AI Use Frequency on usefulness.
-
-### est_t8_overall_edu — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_overall_edu_main | main | Table 8, col (1) Overall, row ChatGPT4.0*Education | OLS regression with interaction term |  |  |  |  |  |  | 352 | 0.261† | 0.261 | interaction | score | 0.155 |  |  | <0.1 |  |  | p. 53 ✓ “\| ChatGPT4.0*Education \| 0.261† \|” |  |
-
-*Why est_t8_overall_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_novelty_edu — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_novelty_edu_main | main | Table 8, col (2) Novelty, row ChatGPT4.0*Education | OLS regression with interaction term |  |  |  |  |  |  | 352 | 0.322† | 0.322 | interaction | score | 0.186 |  |  | <0.1 |  |  | p. 53 ✓ “\| ChatGPT4.0*Education \| 0.261† \| 0.322† \|” |  |
-
-*Why est_t8_novelty_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_usefulness_edu — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_usefulness_edu_main | main | Table 8, col (3) Usefulness, row ChatGPT4.0*Education | OLS regression with interaction term |  |  |  |  |  |  | 352 | 0.304† | 0.304 | interaction | score | 0.167 |  |  | <0.1 |  |  | p. 53 ✓ “\| ChatGPT4.0*Education \| 0.261† \| 0.322† \| 0.304† \|” |  |
-
-*Why est_t8_usefulness_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_overall_we — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_overall_we_main | main | Table 8, col (4) Overall, row ChatGPT4.0*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 352 | 0.165 | 0.165 | interaction | score | 0.236 |  |  |  |  |  | p. 53 ✓ “\| ChatGPT4.0*Work Experience \|  \|  \|  \| 0.165 \|” |  |
-
-*Why est_t8_overall_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_novelty_we — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_novelty_we_main | main | Table 8, col (5) Novelty, row ChatGPT4.0*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 352 | 0.048 | 0.048 | interaction | score | 0.305 |  |  |  |  |  | p. 53 ✓ “\| ChatGPT4.0*Work Experience \|  \|  \|  \| 0.165 \| 0.048 \|” |  |
-
-*Why est_t8_novelty_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_usefulness_we — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_usefulness_we_main | main | Table 8, col (6) Usefulness, row ChatGPT4.0*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 352 | 0.146 | 0.146 | interaction | score | 0.258 |  |  |  |  |  | p. 53 ✓ “\| ChatGPT4.0*Work Experience \|  \|  \|  \| 0.165 \| 0.048 \| 0.146 \|” |  |
-
-*Why est_t8_usefulness_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_overall_iq — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_overall_iq_main | main | Table 8, col (7) Overall, row ChatGPT4.0*IQ | OLS regression with interaction term |  |  |  |  |  |  | 352 | -0.051 | -0.051 | interaction | score | 0.05 |  |  |  |  |  | p. 53 ✓ “\| ChatGPT4.0*IQ \|  \|  \|  \|  \|  \|  \| -0.051 \|” |  |
-
-*Why est_t8_overall_iq_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_novelty_iq — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_novelty_iq_main | main | Table 8, col (8) Novelty, row ChatGPT4.0*IQ | OLS regression with interaction term |  |  |  |  |  |  | 352 | -0.067 | -0.067 | interaction | score | 0.055 |  |  |  |  |  | p. 53 ✓ “\| ChatGPT4.0*IQ \|  \|  \|  \|  \|  \|  \| -0.051 \| -0.067 \|” |  |
-
-*Why est_t8_novelty_iq_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_usefulness_iq — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_usefulness_iq_main | main | Table 8, col (9) Usefulness, row ChatGPT4.0*IQ | OLS regression with interaction term |  |  |  |  |  |  | 352 | -0.052 | -0.052 | interaction | score | 0.055 |  |  |  |  |  | p. 53 ✓ “\| ChatGPT4.0*IQ \|  \|  \|  \|  \|  \|  \| -0.051 \| -0.067 \| -0.052 \|” |  |
-
-*Why est_t8_usefulness_iq_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t8_overall_aiuse — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Overall quality, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_overall_aiuse_main | main | Table 8, col (10) Overall, row ChatGPT4.0*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 352 | -0.146† | -0.146 | interaction | score | 0.076 |  |  | <0.1 |  |  | p. 53 ✓ “\| ChatGPT4.0*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| -0.146† \|” | p. 29 ✓ “The interaction between these two showed negative coefficients across various dimensions (β = -0.146, p < .10 for Overall” |
-
-*Why est_t8_overall_aiuse_main is the main estimate:* Quoted in text as the main interaction effect of AI Use Frequency and advanced AI.
-
-### est_t8_novelty_aiuse — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Novelty, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_novelty_aiuse_main | main | Table 8, col (11) Novelty, row ChatGPT4.0*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 352 | -0.173* | -0.173 | interaction | score | 0.088 |  |  | <0.05 |  |  | p. 53 ✓ “\| ChatGPT4.0*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| -0.146† \| -0.173* \|” | p. 29 ✓ “β = -0.173, p < .05 for Novelty” |
-
-*Why est_t8_novelty_aiuse_main is the main estimate:* Quoted in text as the main interaction effect of AI Use Frequency and advanced AI.
-
-### est_t8_usefulness_aiuse — In Experiment I tasks, ChatGPT 4.0 versus ChatGPT 3.5 on Usefulness, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t8_usefulness_aiuse_main | main | Table 8, col (12) Usefulness, row ChatGPT4.0*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 352 | -0.136† | -0.136 | interaction | score | 0.082 |  |  | <0.1 |  |  | p. 53 ✓ “\| ChatGPT4.0*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| -0.146† \| -0.173* \| -0.136† \|” | p. 29 ✓ “β = -0.136, p < .10 for Usefulness” |
-
-*Why est_t8_usefulness_aiuse_main is the main estimate:* Quoted in text as the main interaction effect of AI Use Frequency and advanced AI.
-
-### est_t9_overall_edu — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_overall_edu_main | main | Table 9, col (1) Overall, row Training*Education | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.032 | 0.032 | interaction | score | 0.077 |  |  |  |  |  | p. 54 ✓ “\| Training*Education \| 0.032 \|” |  |
-
-*Why est_t9_overall_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_novelty_edu — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_novelty_edu_main | main | Table 9, col (2) Novelty, row Training*Education | OLS regression with interaction term |  |  |  |  |  |  | 638 | -0.063 | -0.063 | interaction | score | 0.086 |  |  |  |  |  | p. 54 ✓ “\| Training*Education \| 0.032 \| -0.063 \|” |  |
-
-*Why est_t9_novelty_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_usefulness_edu — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by Education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_usefulness_edu_main | main | Table 9, col (3) Usefulness, row Training*Education | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.062 | 0.062 | interaction | score | 0.079 |  |  |  |  |  | p. 54 ✓ “\| Training*Education \| 0.032 \| -0.063 \| 0.062 \|” |  |
-
-*Why est_t9_usefulness_edu_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_overall_we — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_overall_we_main | main | Table 9, col (4) Overall, row Training*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.005 | 0.005 | interaction | score | 0.144 |  |  |  |  |  | p. 54 ✓ “\| Training*Work Experience \|  \|  \|  \| 0.005 \|” |  |
-
-*Why est_t9_overall_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_novelty_we — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_novelty_we_main | main | Table 9, col (5) Novelty, row Training*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 638 | -0.148 | -0.148 | interaction | score | 0.163 |  |  |  |  |  | p. 54 ✓ “\| Training*Work Experience \|  \|  \|  \| 0.005 \| -0.148 \|” |  |
-
-*Why est_t9_novelty_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_usefulness_we — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by Work Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_usefulness_we_main | main | Table 9, col (6) Usefulness, row Training*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.032 | 0.032 | interaction | score | 0.147 |  |  |  |  |  | p. 54 ✓ “\| Training*Work Experience \|  \|  \|  \| 0.005 \| -0.148 \| 0.032 \|” |  |
-
-*Why est_t9_usefulness_we_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_overall_iq — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_overall_iq_main | main | Table 9, col (7) Overall, row Training*IQ | OLS regression with interaction term |  |  |  |  |  |  | 638 | -0.057† | -0.057 | interaction | score | 0.031 |  |  | <0.1 |  |  | p. 54 ✓ “\| Training*IQ \|  \|  \|  \|  \|  \|  \| -0.057† \|” |  |
-
-*Why est_t9_overall_iq_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_novelty_iq — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_novelty_iq_main | main | Table 9, col (8) Novelty, row Training*IQ | OLS regression with interaction term |  |  |  |  |  |  | 638 | -0.039 | -0.039 | interaction | score | 0.034 |  |  |  |  |  | p. 54 ✓ “\| Training*IQ \|  \|  \|  \|  \|  \|  \| -0.057† \| -0.039 \|” | p. 29 ✓ “Novelty (β = -0.057, p < .1)” |
-
-*Why est_t9_novelty_iq_main is the main estimate:* Quoted in text as the main interaction effect of Training and IQ on novelty.
-
-### est_t9_usefulness_iq — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by IQ
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_usefulness_iq_main | main | Table 9, col (9) Usefulness, row Training*IQ | OLS regression with interaction term |  |  |  |  |  |  | 638 | -0.064* | -0.064 | interaction | score | 0.029 |  |  | <0.05 |  |  | p. 54 ✓ “\| Training*IQ \|  \|  \|  \|  \|  \|  \| -0.057† \| -0.039 \| -0.064* \|” | p. 29 ✓ “Usefulness (β = -0.064, p < .05)” |
-
-*Why est_t9_usefulness_iq_main is the main estimate:* Quoted in text as the main interaction effect of Training and IQ on usefulness.
-
-### est_t9_overall_aiuse — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Overall quality, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_overall_aiuse_main | main | Table 9, col (10) Overall, row Training*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.042 | 0.042 | interaction | score | 0.039 |  |  |  |  |  | p. 54 ✓ “\| Training*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| 0.042 \|” |  |
-
-*Why est_t9_overall_aiuse_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_novelty_aiuse — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Novelty, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_novelty_aiuse_main | main | Table 9, col (11) Novelty, row Training*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.008 | 0.008 | interaction | score | 0.045 |  |  |  |  |  | p. 54 ✓ “\| Training*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| 0.042 \| 0.008 \|” |  |
-
-*Why est_t9_novelty_aiuse_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t9_usefulness_aiuse — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Usefulness, for by AI Use Frequency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t9_usefulness_aiuse_main | main | Table 9, col (12) Usefulness, row Training*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.019 | 0.019 | interaction | score | 0.038 |  |  |  |  |  | p. 54 ✓ “\| Training*AI Use Frequency \|  \|  \|  \|  \|  \|  \|  \|  \|  \| 0.042 \| 0.008 \| 0.019 \|” |  |
-
-*Why est_t9_usefulness_aiuse_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t11_ai_continue — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Motivation to continue using AI, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_ai_continue_main | main | Table 11, col (2) Continue Using AI, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 322 | -0.027 | -0.027 | regression_coefficient | score | 0.117 |  |  |  |  |  | p. 56 ✓ “\| ChatGPT \| 0.113 \| -0.027 \|” |  |
-
-*Why est_t11_ai_continue_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t11_ai_creativese — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Creative self-efficacy, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_ai_creativese_main | main | Table 11, col (4) Creative Self-efficacy, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 322 | 0.121 | 0.121 | regression_coefficient | score | 0.126 |  |  |  |  |  | p. 56 ✓ “\| ChatGPT \| 0.113 \| -0.027 \| 0.244* \| 0.121 \|” |  |
-
-*Why est_t11_ai_creativese_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t11_ai_employable — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Perceived employability, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_ai_employable_main | main | Table 11, col (6) Employability, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 322 | -0.086 | -0.086 | regression_coefficient | score | 0.122 |  |  |  |  |  | p. 56 ✓ “\| ChatGPT \| 0.113 \| -0.027 \| 0.244* \| 0.121 \| 0.083 \| -0.086 \|” |  |
-
-*Why est_t11_ai_employable_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t11_ai_anxiety — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Career anxiety, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_ai_anxiety_main | main | Table 11, col (8) Career Anxiety, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 322 | -0.020 | -0.02 | regression_coefficient | score | 0.196 |  |  |  |  |  | p. 56 ✓ “\| ChatGPT \| 0.113 \| -0.027 \| 0.244* \| 0.121 \| 0.083 \| -0.086 \| -0.043 \| -0.020 \|” |  |
-
-*Why est_t11_ai_anxiety_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t11_ai_fatigue — In Experiment II tasks, ChatGPT Only versus Human (Experiment II) on Fatigue, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_ai_fatigue_main | main | Table 11, col (10) Fatigue, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 322 | -0.525*** | -0.525 | regression_coefficient | score | 0.139 |  |  | <0.001 |  |  | p. 56 ✓ “\| ChatGPT \| 0.113 \| -0.027 \| 0.244* \| 0.121 \| 0.083 \| -0.086 \| -0.043 \| -0.020 \| -0.511*** \| -0.525*** \|” | p. 31 ✓ “employing AI was found to significantly reduce the level of fatigue experienced by participants while performing tasks (β = -0.525, p < .001)” |
-
-*Why est_t11_ai_fatigue_main is the main estimate:* Quoted in text as the main effect of AI on fatigue.
-
-### est_t11_train_continue — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Motivation to continue using AI, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_train_continue_main | main | Table 11, col (2) Continue Using AI, row Training | OLS regression with controls |  |  |  |  |  |  | 322 | 0.265* | 0.265 | regression_coefficient | score | 0.111 |  |  | <0.05 |  |  | p. 56 ✓ “\| Training \|  \| 0.265* \|” | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI (β = 0.265, p < .05)” |
-
-*Why est_t11_train_continue_main is the main estimate:* Quoted in text as the main effect of Training on motivation to continue using AI.
-
-### est_t11_train_creativese — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Creative self-efficacy, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_train_creativese_main | main | Table 11, col (4) Creative Self-efficacy, row Training | OLS regression with controls |  |  |  |  |  |  | 322 | 0.234* | 0.234 | regression_coefficient | score | 0.109 |  |  | <0.05 |  |  | p. 56 ✓ “\| Training \|  \| 0.265* \|  \| 0.234* \|” | p. 31 ✓ “their self-efficacy in performing creative tasks (β = 0.234, p < .05)” |
-
-*Why est_t11_train_creativese_main is the main estimate:* Quoted in text as the main effect of Training on creative self-efficacy.
-
-### est_t11_train_employable — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Perceived employability, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_train_employable_main | main | Table 11, col (6) Employability, row Training | OLS regression with controls |  |  |  |  |  |  | 322 | 0.320** | 0.32 | regression_coefficient | score | 0.112 |  |  | <0.01 |  |  | p. 56 ✓ “\| Training \|  \| 0.265* \|  \| 0.234* \|  \| 0.320** \|” | p. 31 ✓ “and their perceived employability (β = 0.320, p < .01).” |
-
-*Why est_t11_train_employable_main is the main estimate:* Quoted in text as the main effect of Training on employability.
-
-### est_t11_train_anxiety — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Career anxiety, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_train_anxiety_main | main | Table 11, col (8) Career Anxiety, row Training | OLS regression with controls |  |  |  |  |  |  | 322 | -0.044 | -0.044 | regression_coefficient | score | 0.194 |  |  |  |  |  | p. 56 ✓ “\| Training \|  \| 0.265* \|  \| 0.234* \|  \| 0.320** \|  \| -0.044 \|” |  |
-
-*Why est_t11_train_anxiety_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t11_train_fatigue — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Fatigue, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t11_train_fatigue_main | main | Table 11, col (10) Fatigue, row Training | OLS regression with controls |  |  |  |  |  |  | 322 | 0.027 | 0.027 | regression_coefficient | score | 0.128 |  |  |  |  |  | p. 56 ✓ “\| Training \|  \| 0.265* \|  \| 0.234* \|  \| 0.320** \|  \| -0.044 \|  \| 0.027 \|” |  |
-
-*Why est_t11_train_fatigue_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t12_ai40_continue — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Motivation to continue using AI, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t12_ai40_continue_main | main | Table 12, col (2) Continue Using AI, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 214 | 0.214† | 0.214 | regression_coefficient | score | 0.112 |  |  | <0.1 |  |  | p. 57 ✓ “\| ChatGPT4.0 \| 0.228* \| 0.214† \|” | p. 32 ✓ “use of a more advanced AI model positively influenced participants’ motivation to continue using AI (β = 0.214, p < .1)” |
-
-*Why est_t12_ai40_continue_main is the main estimate:* Quoted in text as the main effect of advanced AI on motivation to continue using AI.
-
-### est_t12_ai40_creativese — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Creative self-efficacy, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t12_ai40_creativese_main | main | Table 12, col (4) Creative Self-efficacy, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 214 | 0.253* | 0.253 | regression_coefficient | score | 0.108 |  |  | <0.05 |  |  | p. 57 ✓ “\| ChatGPT4.0 \| 0.228* \| 0.214† \| 0.264* \| 0.253* \|” | p. 32 ✓ “their creative self-efficacy (β = 0.253, p < .05)” |
-
-*Why est_t12_ai40_creativese_main is the main estimate:* Quoted in text as the main effect of advanced AI on creative self-efficacy.
-
-### est_t12_ai40_employable — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Perceived employability, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t12_ai40_employable_main | main | Table 12, col (6) Employability, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 214 | 0.345** | 0.345 | regression_coefficient | score | 0.111 |  |  | <0.01 |  |  | p. 57 ✓ “\| ChatGPT4.0 \| 0.228* \| 0.214† \| 0.264* \| 0.253* \| 0.360** \| 0.345** \|” | p. 32 ✓ “and their perceived employability (β = 0.345, p < .01).” |
-
-*Why est_t12_ai40_employable_main is the main estimate:* Quoted in text as the main effect of advanced AI on employability.
-
-### est_t12_ai40_anxiety — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Career anxiety, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t12_ai40_anxiety_main | main | Table 12, col (8) Career Anxiety, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 214 | 0.081 | 0.081 | regression_coefficient | score | 0.2 |  |  |  |  |  | p. 57 ✓ “\| ChatGPT4.0 \| 0.228* \| 0.214† \| 0.264* \| 0.253* \| 0.360** \| 0.345** \| 0.077 \| 0.081 \|” |  |
-
-*Why est_t12_ai40_anxiety_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t12_ai40_fatigue — In Experiment II tasks, ChatGPT 4.0 (Exp II) versus ChatGPT 3.5 (Exp II) on Fatigue, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t12_ai40_fatigue_main | main | Table 12, col (10) Fatigue, row ChatGPT4.0 | OLS regression with controls |  |  |  |  |  |  | 214 | -0.081 | -0.081 | regression_coefficient | score | 0.125 |  |  |  |  |  | p. 57 ✓ “\| ChatGPT4.0 \| 0.228* \| 0.214† \| 0.264* \| 0.253* \| 0.360** \| 0.345** \| 0.077 \| 0.081 \| -0.082 \| -0.081 \|” |  |
-
-*Why est_t12_ai40_fatigue_main is the main estimate:* Full-sample estimate in the main-text table with preferred controls.
-
-### est_t14_rounds — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Interactive rounds, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_rounds_main | main | Table 14, col MeanDiff, row Interactive Round | Two-sample T Test with Equal Variances | 201 | 6.174 |  | 215 | 7.837 |  | 416 | -1.663*** | -1.663 | mean_difference | rounds |  |  |  | <0.001 |  |  | p. 60 ✓ “\| Interactive Round \| 201 \| 6.174 \| 215 \| 7.837 \| -1.663*** \|” |  |
-
-*Why est_t14_rounds_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_t14_tot_prompt — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Total prompt length, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_tot_prompt_main | main | Table 14, col MeanDiff, row Total Prompt Length | Two-sample T Test with Equal Variances | 201 | 347.403 |  | 215 | 451.214 |  | 416 | -103.811*** | -103.811 | mean_difference | length |  |  |  | <0.001 |  |  | p. 60 ✓ “\| Total Prompt Length \| 201 \| 347.403 \| 215 \| 451.214 \| -103.811*** \|” |  |
-
-*Why est_t14_tot_prompt_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_t14_first_prompt — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on First prompt length, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_first_prompt_main | main | Table 14, col MeanDiff, row First Prompt Length | Two-sample T Test with Equal Variances | 201 | 95.209 |  | 215 | 120.912 |  | 416 | -25.703*** | -25.703 | mean_difference | length |  |  |  | <0.001 |  |  | p. 60 ✓ “\| First Prompt Length \| 201 \| 95.209 \| 215 \| 120.912 \| -25.703*** \|” |  |
-
-*Why est_t14_first_prompt_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_t14_js_div — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on JS divergence, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_js_div_main | main | Table 14, col MeanDiff, row JS divergence | Two-sample T Test with Equal Variances | 201 | 0.513 |  | 215 | 0.491 |  | 416 | 0.022*** | 0.022 | mean_difference | score |  |  |  | <0.001 |  |  | p. 60 ✓ “\| JS divergence \| 201 \| 0.513 \| 215 \| 0.491 \| 0.022*** \|” |  |
-
-*Why est_t14_js_div_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_t14_q_div — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question diversity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_q_div_main | main | Table 14, col MeanDiff, row Question Diversity | Two-sample T Test with Equal Variances | 201 | 5.259 |  | 215 | 5.735 |  | 416 | -0.476** | -0.476 | mean_difference | score |  |  |  | <0.01 |  |  | p. 60 ✓ “\| Question Diversity \| 201 \| 5.259 \| 215 \| 5.735 \| -0.476** \|” |  |
-
-*Why est_t14_q_div_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_t14_q_depth — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question depth, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_q_depth_main | main | Table 14, col MeanDiff, row Question Depth | Two-sample T Test with Equal Variances | 201 | 5.861 |  | 215 | 6.474 |  | 416 | -0.614*** | -0.614 | mean_difference | score |  |  |  | <0.001 |  |  | p. 60 ✓ “\| Question Depth \| 201 \| 5.861 \| 215 \| 6.474 \| -0.614*** \|” |  |
-
-*Why est_t14_q_depth_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_t14_q_clarity — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Question clarity, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_q_clarity_main | main | Table 14, col MeanDiff, row Question Clarity | Two-sample T Test with Equal Variances | 201 | 6.592 |  | 215 | 7.126 |  | 416 | -0.534*** | -0.534 | mean_difference | score |  |  |  | <0.001 |  |  | p. 60 ✓ “\| Question Clarity \| 201 \| 6.592 \| 215 \| 7.126 \| -0.534*** \|” |  |
-
-*Why est_t14_q_clarity_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_t14_feedback — In Experiment II tasks, ChatGPT+Training versus ChatGPT Only on Feedback, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t14_feedback_main | main | Table 14, col MeanDiff, row Feedback | Two-sample T Test with Equal Variances | 201 | 3.388 |  | 215 | 4.898 |  | 416 | -1.510*** | -1.51 | mean_difference | score |  |  |  | <0.001 |  |  | p. 60 ✓ “\| Feedback \| 201 \| 3.388 \| 215 \| 4.898 \| -1.510*** \|” |  |
-
-*Why est_t14_feedback_main is the main estimate:* Main table comparing means of behavioral outcomes.
-
-### est_fig3_40_overall — In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Overall quality, for full sample
+### E6 — In Cover letter (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.
 
 *No estimate mapped.*
 
-### est_fig3_40_novelty — In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Novelty, for full sample
+### E7 — In New product name (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.
 
 *No estimate mapped.*
 
-### est_fig3_40_usefulness — In Experiment I tasks, ChatGPT 4.0 versus Human (Experiment I) on Usefulness, for full sample
+### E8 — In Team conflict resolution (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.
 
 *No estimate mapped.*
 
-### est_fig3_35_overall — In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Overall quality, for full sample
+### E9 — In Course curriculum (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.
 
 *No estimate mapped.*
 
-### est_fig3_35_novelty — In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Novelty, for full sample
+### E10 — In Pooled tasks (Experiment II), ChatGPT Only (Experiment II) versus Human (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E10_1 | main | Table 1-2, panel Task Outcomes, col ChatGPT Only, row Total Overall | Descriptive statistics | 212 | 5.273 | 0.877 | 205 | 6.059 | 0.817 |  |  |  |  |  |  |  |  |  |  |  | p. 46 ✓ “Total Overall \| 5.273 (0.877) \| 6.059 (0.817) \| 6.273 (0.844)” |  |
+
+*Why est_E10_1 is the main estimate:* Primary descriptive results printed in the main table.
+
+### E11 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus Human (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E11_1 | main | Table 1-2, panel Task Outcomes, col ChatGPT+Training, row Total Overall | Descriptive statistics | 212 | 5.273 | 0.877 | 221 | 6.273 | 0.844 |  |  |  |  |  |  |  |  |  |  |  | p. 46 ✓ “Total Overall 5.273 (0.877) 6.059 (0.817) 6.273 (0.844” |  |
+
+*Why est_E11_1 is the main estimate:* Primary descriptive results printed in the main table.
+
+### E12 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E12_1 | main | Table 1-2, panel Task Outcomes, col ChatGPT+Training, row Total Overall | Descriptive statistics | 205 | 6.059 | 0.817 | 221 | 6.273 | 0.844 |  |  |  |  |  |  |  |  |  |  |  | p. 46 ✓ “Total Overall \| 5.273 (0.877) \| 6.059 (0.817) \| 6.273 (0.844)” |  |
+
+*Why est_E12_1 is the main estimate:* Primary descriptive results printed in the main table.
+
+### E13 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 25th percentile.
 
 *No estimate mapped.*
 
-### est_fig3_35_usefulness — In Experiment I tasks, ChatGPT 3.5 versus Human (Experiment I) on Usefulness, for full sample
+### E14 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 50th percentile.
 
 *No estimate mapped.*
 
-### est_fig6_humanfirst_overall — In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Overall quality, for full sample
+### E15 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 75th percentile.
 
 *No estimate mapped.*
 
-### est_fig6_humanfirst_novelty — In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Novelty, for full sample
+### E16 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E16_1 | main | Table 2, col (2) Overall, row ChatGPT | OLS regression with controls |  | 5.753 |  |  |  |  | 496 | 1.232*** | 1.232 | regression_coefficient | points | 0.116 |  |  |  |  |  | p. 47 ✓ “ChatGPT \| \| 1.232*** \|” | p. 21 ✓ “Specifically, Model 2 indicates a significant enhancement in overall quality when AI is utilized (β = 1.232, p < .001).” |
+
+*Why est_E16_1 is the main estimate:* Primary finding directly quoted in text for the effect of AI on overall quality.
+
+### E17 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on novelty, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E17_1 | main | Table 2, col (4) Novelty, row ChatGPT | OLS regression with controls |  | 5.128 |  |  |  |  | 496 | 1.206*** | 1.206 | regression_coefficient | points | 0.136 |  |  |  |  |  | p. 47 ✓ “ChatGPT \| \| \| \| 1.206*** \|” |  |
+
+*Why est_E17_1 is the main estimate:* Primary finding presented in the main table for novelty.
+
+### E18 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on usefulness, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E18_1 | main | Table 2, col (6) Usefulness, row ChatGPT | OLS regression with controls |  | 5.708 |  |  |  |  | 496 | 1.251*** | 1.251 | regression_coefficient | points | 0.128 |  |  |  |  |  | p. 47 ✓ “ChatGPT \| \| \| \| \| \| 1.251*** \|” |  |
+
+*Why est_E18_1 is the main estimate:* Primary finding presented in the main table for usefulness.
+
+### E19 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E19_1 | main | Table 3, col (2) Overall, row ChatGPT4.0 | OLS regression with controls among AI users |  | 6.938 |  |  |  |  | 352 | 0.246* | 0.246 | regression_coefficient | points | 0.109 |  |  |  |  |  | p. 48 ✓ “ChatGPT4.0 \| \| 0.246* \|” | p. 22 ✓ “Notably, ChatGPT4.0 exhibits a statistically significant positive effect on Overall (β = 0.246, p < .05)” |
+
+*Why est_E19_1 is the main estimate:* Quoted in the text as the primary finding for comparing different AI models.
+
+### E20 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on novelty, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E20_1 | main | Table 3, col (4) Novelty, row ChatGPT4.0 | OLS regression with controls among AI users |  | 6.247 |  |  |  |  | 352 | 0.355** | 0.355 | regression_coefficient | points | 0.136 |  |  |  |  |  | p. 48 ✓ “ChatGPT4.0 \| \| \| \| 0.355** \|” | p. 22 ✓ “Novelty (β = 0.355, p < .01)” |
+
+*Why est_E20_1 is the main estimate:* Quoted in the text as the primary finding for novelty.
+
+### E21 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on usefulness, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E21_1 | main | Table 3, col (6) Usefulness, row ChatGPT4.0 | OLS regression with controls among AI users |  | 6.896 |  |  |  |  | 352 | 0.265* | 0.265 | regression_coefficient | points | 0.116 |  |  |  |  |  | p. 48 ✓ “ChatGPT4.0 \| \| \| \| \| \| 0.265* \|” | p. 22 ✓ “Usefulness (β = 0.265, p < .05)” |
+
+*Why est_E21_1 is the main estimate:* Quoted in the text as the primary finding for usefulness.
+
+### E22 — In Pooled tasks (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E22_1 | main | Table 4, col (2) Overall, row ChatGPT | OLS regression with controls |  | 5.273 |  |  |  |  | 638 | 0.888*** | 0.888 | regression_coefficient | points | 0.071 |  |  |  |  |  | p. 49 ✓ “ChatGPT \| \| 0.888*** \|” |  |
+
+*Why est_E22_1 is the main estimate:* Primary estimate of the AI effect in Experiment II.
+
+### E23 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E23_1 | main | Table 4, col (3) Overall, row Training | OLS regression with controls |  | 6.059 |  |  |  |  | 638 | 0.216** | 0.216 | regression_coefficient | points | 0.082 |  |  |  |  |  | p. 49 ✓ “Training \| \| \| 0.216** \|” |  |
+
+*Why est_E23_1 is the main estimate:* Presented alongside the main specification in Table 5.
+
+### E24 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on novelty, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E24_1 | main | Table 4, col (6) Novelty, row Training | OLS regression with controls |  | 5.627 |  |  |  |  | 638 | 0.282** | 0.282 | regression_coefficient | points | 0.091 |  |  |  |  |  | p. 49 ✓ “Training \| \| \| \| \| \| 0.282** \|” |  |
+
+*Why est_E24_1 is the main estimate:* Presented alongside the main specification in Table 5.
+
+### E25 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on usefulness, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E25_1 | main | Table 4, col (9) Usefulness, row Training | OLS regression with controls |  | 6.131 |  |  |  |  | 638 | 0.209* | 0.209 | regression_coefficient | points | 0.083 |  |  |  |  |  | p. 49 ✓ “Training \| \| \| \| \| \| \| \| \| 0.209* \|” |  |
+
+*Why est_E25_1 is the main estimate:* Presented alongside the main specification in Table 5.
+
+### E26 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E26_1 | main | Table 5, col (3) Overall, row Training | OLS regression with controls among AI users |  | 6.059 |  |  |  |  | 426 | 0.215** | 0.215 | regression_coefficient | points | 0.082 |  |  |  |  |  | p. 50 ✓ “Training \| \| \| 0.215** \|” | p. 24 ✓ “Notably, Training shows statistically significant positive effects on Overall (β = 0.215, p < .01)” |
+
+*Why est_E26_1 is the main estimate:* Quoted in text as the main effect of Training.
+
+### E27 — In Pooled tasks (Experiment II), ChatGPT 4.0 (Experiment II) versus ChatGPT 3.5 (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E27_1 | main | Table 5, col (2) Overall, row ChatGPT4.0 | OLS regression with controls among AI users |  |  |  |  |  |  | 426 | 0.185* | 0.185 | regression_coefficient | points | 0.079 |  |  |  |  |  | p. 50 ✓ “ChatGPT4.0 \| \| 0.185* \|” |  |
+
+*Why est_E27_1 is the main estimate:* Primary estimate comparing ChatGPT versions in Experiment II among AI users.
+
+### E28 — In Pooled tasks (Experiment I), AI-AI (Experiment I) versus Human-Human (Experiment I) on task performance consistency, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E28_1 | main | Table 6, col ρ, row AI-AI | Meta analysis for correlation (ρ) | 74 | 0.387 |  | 356 | 0.299 |  |  |  |  |  |  |  |  |  |  |  |  | p. 51 ✓ “AI-AI \| 0.214 \| 0.141 \| 0.299 \| 0.194 \| 8 \| 356 \| 105 \| 0.299 \| 0.299 \| 0.199 \| 0.399” | p. 27 ✓ “The AA condition showed a ρ of 0.299...” |
+
+*Why est_E28_1 is the main estimate:* Quoted in text as the main descriptive correlations for both groups.
+
+### E29 — In Pooled tasks (Experiment I), Cross-context (Experiment I) versus Human-Human (Experiment I) on task performance consistency, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E29_1 | main | Table 6, col ρ, row Cross | Meta analysis for correlation (ρ) | 74 | 0.387 |  | 296 | 0.073 |  |  |  |  |  |  |  |  |  |  |  |  | p. 51 ✓ “Cross \| 0.058 \| 0.192 \| 0.073 \| 0.281 \| 8 \| 296 \| 74.9 \| -0.119 \| 0.264 \| -0.082 \| 0.228” | p. 27 ✓ “Contrastingly, the Cross condition ρ of 0.073 points to a significant decline in consistency” |
+
+*Why est_E29_1 is the main estimate:* Quoted in text as the main finding for the cross condition.
+
+### E30 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in Education scale.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E30_1 | main | Table 7, col (1) Overall, row ChatGPT*Education | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.029 | 0.029 | interaction | points | 0.162 |  |  |  |  |  | p. 52 ✓ “ChatGPT*Education \| 0.029 \|” |  |
+
+*Why est_E30_1 is the main estimate:* Primary estimate for the interaction in the main table.
+
+### E31 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for working professional vs student.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E31_1 | main | Table 7, col (4) Overall, row ChatGPT*Work Experience | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.150 | 0.15 | interaction | points | 0.237 |  |  |  |  |  | p. 52 ✓ “ChatGPT*Work Experience \| \| \| \| 0.150 \|” |  |
+
+*Why est_E31_1 is the main estimate:* Primary estimate for the interaction in the main table.
+
+### E32 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in IQ score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E32_1 | main | Table 7, col (7) Overall, row ChatGPT*IQ | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.073 | 0.073 | interaction | points | 0.046 |  |  |  |  |  | p. 52 ✓ “ChatGPT*IQ \| \| \| \| \| \| \| 0.073 \|” |  |
+
+*Why est_E32_1 is the main estimate:* Primary estimate for the interaction in the main table.
+
+### E33 — In Pooled tasks (Experiment I), ChatGPT Pooled (Experiment I) versus Human (Experiment I) on overall quality, for 1-unit increase in AI Use Frequency scale.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E33_1 | main | Table 7, col (10) Overall, row ChatGPT*AI Use Frequency | OLS regression with interaction term |  |  |  |  |  |  | 496 | 0.120† | 0.12 | interaction | points | 0.071 |  |  |  |  |  | p. 52 ✓ “ChatGPT*AI Use Frequency \| \| \| \| \| \| \| \| \| \| 0.120† \|” | p. 28 ✓ “The interaction between ChatGPT and AI Use Frequency demonstrated a marginally significant impact, particularly at the 10% level (β = 0.120, p < .10 for Overall...)” |
+
+*Why est_E33_1 is the main estimate:* Quoted in text as the main interaction effect.
+
+### E34 — In Pooled tasks (Experiment I), ChatGPT 4.0 (Experiment I) versus ChatGPT 3.5 (Experiment I) on overall quality, for 1-unit increase in AI Use Frequency scale.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E34_1 | main | Table 8, col (10) Overall, row ChatGPT4.0*AI Use Frequency | OLS regression with interaction term among AI users |  |  |  |  |  |  | 352 | -0.146† | -0.146 | interaction | points | 0.076 |  |  |  |  |  | p. 53 ✓ “ChatGPT4.0*AI Use Frequency \| \| \| \| \| \| \| \| \| \| -0.146† \|” | p. 29 ✓ “The interaction between these two showed negative coefficients across various dimensions (β = -0.146, p < .10 for Overall...)” |
+
+*Why est_E34_1 is the main estimate:* Quoted in text as the main interaction effect.
+
+### E35 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on overall quality, for 1-unit increase in Education scale.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E35_1 | main | Table 9, col (1) Overall, row Training*Education | OLS regression with interaction term |  |  |  |  |  |  | 638 | 0.032 | 0.032 | interaction | points | 0.077 |  |  |  |  |  | p. 54 ✓ “Training*Education \| 0.032 \|” |  |
+| est_E35_2 | robustness | Table 10, col (1) Overall, row Training*Education | OLS regression with interaction term among AI users |  |  |  |  |  |  | 426 | 0.022 | 0.022 | interaction | points | 0.093 |  |  |  |  |  | p. 55 ✓ “Training*Education \| 0.022 \|” |  |
+
+*Why est_E35_1 is the main estimate:* Primary estimate in the full sample.
+
+### E36 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on novelty, for 1-unit increase in IQ score.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E36_1 | main | Table 9, col (8) Novelty, row Training*IQ | OLS regression with interaction term |  |  |  |  |  |  | 638 | -0.039 | -0.039 | interaction | points | 0.034 |  |  |  |  |  | p. 54 ✓ “Training*IQ \| \| \| \| \| \| \| -0.057† \| -0.039 \|” |  |
+| est_E36_2 | robustness | Table 10, col (8) Novelty, row Training*IQ | OLS regression with interaction term among AI users |  |  |  |  |  |  | 426 | -0.071 | -0.071 | interaction | points | 0.043 |  |  |  |  |  | p. 55 ✓ “Training*IQ \| \| \| \| \| \| \| -0.092* \| -0.071 \|” |  |
+
+*Why est_E36_1 is the main estimate:* Primary estimate in the full sample.
+
+### E37 — In Post-experiment survey (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on motivation to continue using AI, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E37_1 | main | Table 11, col (1) Continue Using AI, row ChatGPT | OLS regression |  |  |  |  |  |  | 322 | 0.113 | 0.113 | regression_coefficient | points | 0.095 |  |  |  |  |  | p. 56 ✓ “ChatGPT \| 0.113 \|” |  |
+
+*Why est_E37_1 is the main estimate:* Primary estimate of the effect of AI on motivation.
+
+### E38 — In Post-experiment survey (Experiment II), ChatGPT Pooled (Experiment II) versus Human (Experiment II) on fatigue, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E38_1 | main | Table 11, col (10) Fatigue, row ChatGPT | OLS regression with controls |  |  |  |  |  |  | 322 | -0.525*** | -0.525 | regression_coefficient | points | 0.139 |  |  |  |  |  | p. 56 ✓ “ChatGPT \| 0.113 \| -0.027 \| 0.244* \| 0.121 \| 0.083 \| -0.086 \| -0.043 \| -0.020 \| -0.511*** \| -0.525*** \|” | p. 31 ✓ “employing AI was found to significantly reduce the level of fatigue experienced by participants while performing tasks (β = -0.525, p < .001)” |
+
+*Why est_E38_1 is the main estimate:* Quoted in text as the main effect of AI on fatigue.
+
+### E39 — In Post-experiment survey (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on motivation to continue using AI, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E39_1 | main | Table 11, col (2) Continue Using AI, row Training | OLS regression with controls |  |  |  |  |  |  | 322 | 0.265* | 0.265 | regression_coefficient | points | 0.111 |  |  |  |  |  | p. 56 ✓ “Training \| \| 0.265* \|” | p. 31 ✓ “Training, on the other hand, exhibited a positive influence on participants’ motivation to continue using AI (β = 0.265, p < .05)” |
+| est_E39_2 | robustness | Table 12, col (2) Continue Using AI, row Training | OLS regression with controls among AI users |  |  |  |  |  |  | 214 | 0.260* | 0.26 | regression_coefficient | points | 0.11 |  |  |  |  |  | p. 57 ✓ “Training \| \| 0.260* \|” |  |
+
+*Why est_E39_1 is the main estimate:* Quoted in text as the main effect of Training.
+
+### E40 — In Post-experiment survey (Experiment II), ChatGPT 4.0 (Experiment II) versus ChatGPT 3.5 (Experiment II) on motivation to continue using AI, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E40_1 | main | Table 12, col (2) Continue Using AI, row ChatGPT4.0 | OLS regression with controls among AI users |  |  |  |  |  |  | 214 | 0.214† | 0.214 | regression_coefficient | points | 0.112 |  |  |  |  |  | p. 57 ✓ “ChatGPT4.0 \| 0.228* \| 0.214† \|” | p. 32 ✓ “use of a more advanced AI model positively influenced participants’ motivation to continue using AI (β = 0.214, p < .1)” |
+
+*Why est_E40_1 is the main estimate:* Quoted in text as the main effect of advanced AI.
+
+### E41 — In Pooled tasks (Experiment I), Type 1 (Experiment I) versus Type 3 (Experiment I) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E41_1 | main | Table 13-1, col (1) Overall, row Type1 | OLS regression comparing clusters |  |  |  |  |  |  | 350 | 0.667** | 0.667 | regression_coefficient | points | 0.205 |  |  |  |  |  | p. 58 ✓ “Type1 \| 0.667** \|” |  |
+
+*Why est_E41_1 is the main estimate:* Primary estimate of the interaction pattern.
+
+### E42 — In Pooled tasks (Experiment I), Type 2 (Experiment I) versus Type 3 (Experiment I) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E42_1 | main | Table 13-1, col (1) Overall, row Type2 | OLS regression comparing clusters |  |  |  |  |  |  | 350 | 0.492* | 0.492 | regression_coefficient | points | 0.198 |  |  |  |  |  | p. 58 ✓ “Type2 \| 0.492* \|” |  |
+
+*Why est_E42_1 is the main estimate:* Primary estimate of the interaction pattern.
+
+### E43 — In Pooled tasks (Experiment II), Type 1 (Experiment II) versus Type 3 (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E43_1 | main | Table 13-2, col (1) Overall, row Type1 | OLS regression comparing clusters |  |  |  |  |  |  | 416 | 1.011*** | 1.011 | regression_coefficient | points | 0.209 |  |  |  |  |  | p. 59 ✓ “Type1 \| 1.011*** \|” |  |
+
+*Why est_E43_1 is the main estimate:* Primary estimate of the interaction pattern.
+
+### E44 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on interactive rounds, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E44_1 | main | Table 14, col MeanDiff, row Interactive Round | Two-sample T Test | 201 | 6.174 |  | 215 | 7.837 |  |  | -1.663*** | -1.663 | mean_difference | rounds |  |  |  |  |  |  | p. 60 ✓ “Interactive Round \| 201 \| 6.174 \| 215 \| 7.837 \| -1.663***” |  |
+
+*Why est_E44_1 is the main estimate:* Primary estimate for the interaction indicators.
+
+### E45 — In Pooled tasks (Experiment II), ChatGPT+Training (Experiment II) versus ChatGPT Only (Experiment II) on total prompt length, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E45_1 | main | Table 14, col MeanDiff, row Total Prompt Length | Two-sample T Test | 201 | 347.403 |  | 215 | 451.214 |  |  | -103.811*** | -103.811 | mean_difference | characters |  |  |  |  |  |  | p. 60 ✓ “Total Prompt Length \| 201 \| 347.403 \| 215 \| 451.214 \| -103.811***” |  |
+
+*Why est_E45_1 is the main estimate:* Primary estimate for the interaction indicators.
+
+### E46 — In Pooled tasks (Experiment I), Higher Utilization (Experiment I) versus Lower Utilization (Experiment I) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E46_1 | main | Table 15-1, col (1) Overall, row Utilization Rate | OLS regression with continuous use intensity |  |  |  |  |  |  | 350 | 1.666*** | 1.666 | regression_coefficient | points | 0.266 |  |  |  |  |  | p. 61 ✓ “Utilization Rate \| 1.666*** \|” |  |
+
+*Why est_E46_1 is the main estimate:* Primary estimate of the effect of utilization rate.
+
+### E47 — In Pooled tasks (Experiment II), Higher Utilization (Experiment II) versus Lower Utilization (Experiment II) on overall quality, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E47_1 | main | Table 15-2, col (1) Overall, row Utilization Rate | OLS regression with continuous use intensity |  |  |  |  |  |  | 416 | 0.635** | 0.635 | regression_coefficient | points | 0.233 |  |  |  |  |  | p. 62 ✓ “Utilization Rate \| 0.635** \|” |  |
+
+*Why est_E47_1 is the main estimate:* Primary estimate of the effect of utilization rate.
+
+### E48 — In Pooled tasks (Experiment II), Human-first refinement (Experiment II) versus One-Shot Collaboration (Experiment II) on overall quality, for full sample.
 
 *No estimate mapped.*
 
-### est_fig6_humanfirst_usefulness — In Experiment II tasks, Human-first then AI refinement versus ChatGPT+Training (Ref) on Usefulness, for full sample
+### E49 — In Pooled tasks (Experiment II), AI-first refinement (Experiment II) versus One-Shot Collaboration (Experiment II) on overall quality, for full sample.
 
 *No estimate mapped.*
 
-### est_fig6_aifirst_overall — In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Overall quality, for full sample
-
-*No estimate mapped.*
-
-### est_fig6_aifirst_novelty — In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Novelty, for full sample
-
-*No estimate mapped.*
-
-### est_fig6_aifirst_usefulness — In Experiment II tasks, AI-first then further AI refinement versus ChatGPT+Training (Ref) on Usefulness, for full sample
-
-*No estimate mapped.*
-
-### est_fig4_train_overall — In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Overall quality, for full sample
-
-*No estimate mapped.*
-
-### est_fig4_train_novelty — In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Novelty, for full sample
-
-*No estimate mapped.*
-
-### est_fig4_train_usefulness — In Experiment II tasks, ChatGPT+Training versus Human (Experiment II) on Usefulness, for full sample
+### E50 — In Pooled tasks (Experiment II), Higher Interaction Indicators versus Lower Interaction Indicators on overall quality, for full sample.
 
 *No estimate mapped.*
 
 ### Estimands without a number
 
-- est_fig3_40_overall: Figure 3 plots performance distributions without explicit numeric effect labels.
-- est_fig3_40_novelty: Figure 3 plots performance distributions without explicit numeric effect labels.
-- est_fig3_40_usefulness: Figure 3 plots performance distributions without explicit numeric effect labels.
-- est_fig3_35_overall: Figure 3 plots performance distributions without explicit numeric effect labels.
-- est_fig3_35_novelty: Figure 3 plots performance distributions without explicit numeric effect labels.
-- est_fig3_35_usefulness: Figure 3 plots performance distributions without explicit numeric effect labels.
-- est_fig6_humanfirst_overall: Figure 6 shows ANOVA without explicitly printed numerical differences.
-- est_fig6_humanfirst_novelty: Figure 6 shows ANOVA without explicitly printed numerical differences.
-- est_fig6_humanfirst_usefulness: Figure 6 shows ANOVA without explicitly printed numerical differences.
-- est_fig6_aifirst_overall: Figure 6 shows ANOVA without explicitly printed numerical differences.
-- est_fig6_aifirst_novelty: Figure 6 shows ANOVA without explicitly printed numerical differences.
-- est_fig6_aifirst_usefulness: Figure 6 shows ANOVA without explicitly printed numerical differences.
-- est_fig4_train_overall: Figure 4 plots distributions with no effect numbers.
-- est_fig4_train_novelty: Figure 4 plots distributions with no effect numbers.
-- est_fig4_train_usefulness: Figure 4 plots distributions with no effect numbers.
+- E6: Table 1-1 contains estimates for ChatGPT 4.0 and ChatGPT 3.5 separately, but does not provide pooled GPT estimates for Task 1, nor does the text.
+- E7: No pooled GPT estimate is provided for Task 2.
+- E8: No pooled GPT estimate is provided for Task 3.
+- E9: No pooled GPT estimate is provided for Task 4.
+- E13: The percentile analyses are stated to be in Appendix F (Table 2-1 and Figure 2).
+- E14: The percentile analyses are stated to be in Appendix F (Table 2-1 and Figure 2).
+- E15: The percentile analyses are stated to be in Appendix F (Table 2-1 and Figure 2).
+- E48: Figure 6 displays the ANOVA analysis across task structures but prints no numeric estimates.
+- E49: Figure 6 displays the ANOVA analysis across task structures but prints no numeric estimates.
+- E50: Figure 7 displays a coefficient plot without printed numbers.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 1-1, All descriptive statistic means: Descriptive statistics per condition, no treatment effects compared
-- Table 1-2, All descriptive statistic means: Descriptive statistics per condition, no treatment effects compared
-- Table 13-1, All coefficients in Type1 and Type2 rows: Differences between interaction patterns (types) and a baseline type 3, not an assigned arm comparison
-- Table 13-2, All coefficients in Type1 and Type2 rows: Differences between interaction patterns (types) and a baseline type 3, not an assigned arm comparison
-- Table 15-1, All coefficients on Utilization Rate: Association of utilization rate behavior with performance, not a causal assignment effect
-- Table 15-2, All coefficients on Utilization Rate: Association of utilization rate behavior with performance, not a causal assignment effect
+- Table 5, Column (6) Novelty, Row Training: Effect of Training on Novelty among AI users
+- Table 5, Column (9) Usefulness, Row Training: Effect of Training on Usefulness among AI users
+- Table 5, Column (5) Novelty, Row ChatGPT4.0: Effect of ChatGPT4.0 on Novelty among AI users
 
 ## d. Study, task and arm variables
 
@@ -1598,32 +1276,34 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 | scale | "micro" (p. 2 ✓) |
 | research_design | "lab_rct" (p. 8 ✓) |
 | identification_strategy | "random_assignment" (p. 10 ✓) |
-| experimental_design | "across_person" (p. 14 ✓) |
+| experimental_design | "across_person" (p. 10 ✓) |
 | unit_of_analysis | "individual" (p. 8 ✓) |
-| data_source | ["experimental_data"] (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 8 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 326 (p. 14 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
+| preregistration_id | "https://doi.org/10.17605/OSF.IO/3BQNP" (p. 5 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 9 ✓) |
 | focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | ["inequality"] (p. 6 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper contains two experiments. Experiment I uses a within-person design for some participants, while Experiment II uses an across-person design. The largest sample is in Experiment II (N=326)." |
+| study_notes | "The paper includes two experiments, Experiment I and II, both conducted in a behavioral lab with randomly assigned conditions. The sample size of 326 refers to the larger qualifying study (Experiment II)." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Experiment I tasks" |
-| task_label | "other" [proposed: various professional tasks] (p. 6 ✓) |
-| soc_major_group | "not_applicable" (p. 5 ✗) |
-| task_structure | "open_ended" (p. 6 ✗) |
-| task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Participants switched between using AI and working independently across four tasks in a within-person design for Experiment I." |
+| task_name | "Cover letter (Experiment I)" |
+| task_label | "writing_editing" (p. 9 ✓) |
+| soc_major_group | "not_applicable" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "Task completed either with AI or without AI." |
 
 **Arm C**
 
@@ -1633,79 +1313,61 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 | arm_label | "Human (Experiment I)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 10 ✓) |
-| sample_population | "working professionals and students" (p. 8 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
 | sample_population_type | "general_population" (p. 8 ✓) |
 | sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 9 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
 | n_arm | 152 (p. 45 ✓) |
-| arm_description | "completing tasks independently" (p. 10 ✓) |
-| arm_notes | null |
+| arm_description | "completing tasks independently without AI" (p. 10 ✓) |
+| arm_notes | "Baseline condition where individuals work without any AI tool." |
 | ai_model | null |
-| ai_role | "none" (p. 10 ✓) |
+| ai_role | "none" (p. 31 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
-
-**Arm T1**
-
-| field | value |
-|---|---|
-| arm_id | "T1" |
-| arm_label | "ChatGPT (pooled)" |
-| is_baseline | false |
-| control_type | null (p. 21 ✓) |
-| sample_population | "working professionals and students" (p. 8 ✓) |
-| sample_population_type | "general_population" (p. 8 ✓) |
-| sample_expertise | "mixed" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 9 ✓) |
-| n_arm | 368 (p. 45 ✓) |
-| arm_description | "collaborating with generative AI (either ChatGPT 3.5 or 4.0)" (p. 21 ✓) |
-| arm_notes | null |
-| ai_model | "ChatGPT 3.5 or 4.0" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 10 ✓) |
-| is_agentic | false (p. 10 ✓) |
-| ai_measure | "experimental_access" (p. 10 ✓) |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "ChatGPT 3.5" |
+| arm_label | "ChatGPT 3.5 (Experiment I)" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 10 ✓) |
-| sample_population | "working professionals and students" (p. 8 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
 | sample_population_type | "general_population" (p. 8 ✓) |
 | sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 9 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
 | n_arm | 177 (p. 45 ✓) |
 | arm_description | "collaborating with a less advanced AI (ChatGPT 3.5)" (p. 10 ✓) |
-| arm_notes | null |
+| arm_notes | "Reference arm for evaluating relative strength of different AI models." |
 | ai_model | "ChatGPT 3.5" (p. 10 ✓) |
 | ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
 | is_agentic | false (p. 10 ✓) |
 | ai_measure | "experimental_access" (p. 10 ✓) |
 
-**Arm T2**
+**Arm T1**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
-| arm_label | "ChatGPT 4.0" |
+| arm_id | "T1" |
+| arm_label | "ChatGPT 4.0 (Experiment I)" |
 | is_baseline | false |
 | control_type | null (p. 10 ✓) |
-| sample_population | "working professionals and students" (p. 8 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
 | sample_population_type | "general_population" (p. 8 ✓) |
 | sample_expertise | "mixed" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["unspecified"] (p. 9 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
 | n_arm | 191 (p. 45 ✓) |
-| arm_description | "used the advanced AI model, ChatGPT 4.0, to assist them in performing all four tasks" (p. 10 ✓) |
-| arm_notes | null |
+| arm_description | "working with a more advanced AI (ChatGPT 4.0)" (p. 10 ✓) |
+| arm_notes | "Treatment arm utilizing the more advanced version of ChatGPT." |
 | ai_model | "ChatGPT 4.0" (p. 10 ✓) |
 | ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
 | is_agentic | false (p. 10 ✓) |
 | ai_measure | "experimental_access" (p. 10 ✓) |
 
@@ -1714,12 +1376,566 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Experiment II tasks" |
-| task_label | "problem_solving_reasoning" (p. 14 ✓) |
-| soc_major_group | "13" (p. 14 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
+| task_name | "New product name (Experiment I)" |
+| task_label | "thinking_creatively" (p. 9 ✓) |
+| soc_major_group | "11" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "Evaluated for novelty and usefulness alongside overall quality." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "Human (Experiment I)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 152 (p. 45 ✓) |
+| arm_description | "completing tasks independently without AI" (p. 10 ✓) |
+| arm_notes | "Baseline condition." |
+| ai_model | null |
+| ai_role | "none" (p. 31 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "ChatGPT 3.5 (Experiment I)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 177 (p. 45 ✓) |
+| arm_description | "collaborating with a less advanced AI (ChatGPT 3.5)" (p. 10 ✓) |
+| arm_notes | "Reference arm for evaluating relative strength of different AI models." |
+| ai_model | "ChatGPT 3.5" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "ChatGPT 4.0 (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 191 (p. 45 ✓) |
+| arm_description | "working with a more advanced AI (ChatGPT 4.0)" (p. 10 ✓) |
+| arm_notes | "Treatment arm." |
+| ai_model | "ChatGPT 4.0" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+### Task T3
+
+| field | value |
+|---|---|
+| task_id | "T3" |
+| task_name | "Team conflict resolution (Experiment I)" |
+| task_label | "analytical_problem_solving" (p. 9 ✓) |
+| soc_major_group | "11" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "Scored on quality, novelty, and usefulness." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "Human (Experiment I)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 152 (p. 45 ✓) |
+| arm_description | "completing tasks independently without AI" (p. 10 ✓) |
+| arm_notes | "Baseline condition." |
+| ai_model | null |
+| ai_role | "none" (p. 31 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "ChatGPT 3.5 (Experiment I)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 177 (p. 45 ✓) |
+| arm_description | "collaborating with a less advanced AI (ChatGPT 3.5)" (p. 10 ✓) |
+| arm_notes | "Reference arm for evaluating relative strength of different AI models." |
+| ai_model | "ChatGPT 3.5" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "ChatGPT 4.0 (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 191 (p. 45 ✓) |
+| arm_description | "working with a more advanced AI (ChatGPT 4.0)" (p. 10 ✓) |
+| arm_notes | "Treatment arm." |
+| ai_model | "ChatGPT 4.0" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+### Task T4
+
+| field | value |
+|---|---|
+| task_id | "T4" |
+| task_name | "Course curriculum (Experiment I)" |
+| task_label | "planning" (p. 9 ✓) |
+| soc_major_group | "25" (p. 9 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "Scored independently along with the other tasks." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "Human (Experiment I)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 152 (p. 45 ✓) |
+| arm_description | "completing tasks independently without AI" (p. 10 ✓) |
+| arm_notes | "Baseline condition." |
+| ai_model | null |
+| ai_role | "none" (p. 31 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "ChatGPT 3.5 (Experiment I)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 177 (p. 45 ✓) |
+| arm_description | "collaborating with a less advanced AI (ChatGPT 3.5)" (p. 10 ✓) |
+| arm_notes | "Reference arm for evaluating relative strength of different AI models." |
+| ai_model | "ChatGPT 3.5" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "ChatGPT 4.0 (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 191 (p. 45 ✓) |
+| arm_description | "working with a more advanced AI (ChatGPT 4.0)" (p. 10 ✓) |
+| arm_notes | "Treatment arm." |
+| ai_model | "ChatGPT 4.0" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+### Task T5
+
+| field | value |
+|---|---|
+| task_id | "T5" |
+| task_name | "Pooled tasks (Experiment I)" |
+| task_label | null |
+| soc_major_group | "not_applicable" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | "Results pooled over tasks 1 through 4." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "Human (Experiment I)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 152 (p. 45 ✓) |
+| arm_description | "completing tasks independently without AI" (p. 10 ✓) |
+| arm_notes | "Baseline condition." |
+| ai_model | null |
+| ai_role | "none" (p. 31 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "ChatGPT 3.5 (Experiment I)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 177 (p. 45 ✓) |
+| arm_description | "collaborating with a less advanced AI (ChatGPT 3.5)" (p. 10 ✓) |
+| arm_notes | "Reference arm for evaluating relative strength of different AI models." |
+| ai_model | "ChatGPT 3.5" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "ChatGPT 4.0 (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 10 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 191 (p. 45 ✓) |
+| arm_description | "working with a more advanced AI (ChatGPT 4.0)" (p. 10 ✓) |
+| arm_notes | "Treatment arm." |
+| ai_model | "ChatGPT 4.0" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "ChatGPT Pooled (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 2 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 2 ✓) |
+| arm_description | "working with AI (ChatGPT 3.5 or 4.0) to perform tasks" (p. 2 ✓) |
+| arm_notes | "A pooled treatment combining the 3.5 and 4.0 usage records against human independent completion." |
+| ai_model | "ChatGPT 3.5 or 4.0" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
+
+**Arm C6**
+
+| field | value |
+|---|---|
+| arm_id | "C6" |
+| arm_label | "Type 3 (Experiment I)" |
+| is_baseline | true |
+| control_type | "other" (p. 34 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 34 ✓) |
+| arm_description | "novice experimentation pattern in human-AI interaction" (p. 34 ✓) |
+| arm_notes | "A subgroup partitioned by their interaction style log, used as a reference group." |
+| ai_model | "ChatGPT" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm T6**
+
+| field | value |
+|---|---|
+| arm_id | "T6" |
+| arm_label | "Type 1 (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 33 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 33 ✓) |
+| arm_description | "interaction pattern with longest prompt length and most rounds" (p. 33 ✓) |
+| arm_notes | "A subset divided post hoc by AI interaction metrics." |
+| ai_model | "ChatGPT" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm T7**
+
+| field | value |
+|---|---|
+| arm_id | "T7" |
+| arm_label | "Type 2 (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 34 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 34 ✓) |
+| arm_description | "interaction pattern characterized by comprehensive and clarified prompts" (p. 34 ✓) |
+| arm_notes | "A subset divided post hoc by AI interaction metrics." |
+| ai_model | "ChatGPT" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm C8**
+
+| field | value |
+|---|---|
+| arm_id | "C8" |
+| arm_label | "Human-Human (Experiment I)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 26 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 74 (p. 51 ✓) |
+| arm_description | "completing multiple tasks without AI assistance" (p. 26 ✓) |
+| arm_notes | "A correlation subset for skill consistency." |
+| ai_model | null |
+| ai_role | "none" (p. 26 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T10**
+
+| field | value |
+|---|---|
+| arm_id | "T10" |
+| arm_label | "AI-AI (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 26 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 356 (p. 51 ✓) |
+| arm_description | "consistently engaging with AI for all tasks" (p. 26 ✓) |
+| arm_notes | "A correlation subset for skill consistency." |
+| ai_model | "ChatGPT" (p. 26 ✓) |
+| ai_role | "open_ended_assistance" (p. 26 ✓) |
+| ai_use_required | "required" (p. 26 ✓) |
+| is_agentic | false (p. 26 ✓) |
+| ai_measure | "experimental_access" (p. 26 ✓) |
+
+**Arm T11**
+
+| field | value |
+|---|---|
+| arm_id | "T11" |
+| arm_label | "Cross-context (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 26 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | 296 (p. 51 ✓) |
+| arm_description | "alternating between AI-assisted and independent tasks" (p. 26 ✓) |
+| arm_notes | "A correlation subset across groups switching contexts." |
+| ai_model | "ChatGPT" (p. 26 ✓) |
+| ai_role | "open_ended_assistance" (p. 26 ✓) |
+| ai_use_required | "required" (p. 26 ✓) |
+| is_agentic | false (p. 26 ✓) |
+| ai_measure | "experimental_access" (p. 26 ✓) |
+
+**Arm C9**
+
+| field | value |
+|---|---|
+| arm_id | "C9" |
+| arm_label | "Lower Utilization (Experiment I)" |
+| is_baseline | true |
+| control_type | "other" (p. 35 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 35 ✓) |
+| arm_description | "lower proportion of shared words from AI responses integrated into output" (p. 35 ✓) |
+| arm_notes | "A dimension on which interaction was modeled (linear term before peak)." |
+| ai_model | "ChatGPT" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 35 ✓) |
+| ai_use_required | "required" (p. 35 ✓) |
+| is_agentic | false (p. 35 ✓) |
+| ai_measure | "experimental_access" (p. 35 ✓) |
+
+**Arm T12**
+
+| field | value |
+|---|---|
+| arm_id | "T12" |
+| arm_label | "Higher Utilization (Experiment I)" |
+| is_baseline | false |
+| control_type | null (p. 36 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 36 ✓) |
+| arm_description | "higher proportion of shared words from AI responses integrated into output" (p. 36 ✓) |
+| arm_notes | "A dimension on which interaction was modeled (linear term before peak)." |
+| ai_model | "ChatGPT" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 35 ✓) |
+| ai_use_required | "required" (p. 35 ✓) |
+| is_agentic | false (p. 35 ✓) |
+| ai_measure | "experimental_access" (p. 35 ✓) |
+
+**Arm C12**
+
+| field | value |
+|---|---|
+| arm_id | "C12" |
+| arm_label | "Lower Interaction Indicators" |
+| is_baseline | true |
+| control_type | "other" (p. 33 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 33 ✓) |
+| arm_description | "lower values on human-AI interaction indicators" (p. 33 ✓) |
+| arm_notes | "A dimension modeled via regressors." |
+| ai_model | "ChatGPT" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm T16**
+
+| field | value |
+|---|---|
+| arm_id | "T16" |
+| arm_label | "Higher Interaction Indicators" |
+| is_baseline | false |
+| control_type | null (p. 34 ✓) |
+| sample_population | "working professionals from various industries... and college students" (p. 8 ✓) |
+| sample_population_type | "general_population" (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["online, unspecified"] (p. 8 ✓) |
+| n_arm | null (p. 34 ✓) |
+| arm_description | "higher values on human-AI interaction indicators" (p. 34 ✓) |
+| arm_notes | "A dimension modeled via regressors." |
+| ai_model | "ChatGPT" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+### Task T6
+
+| field | value |
+|---|---|
+| task_id | "T6" |
+| task_name | "Public crisis management (Experiment II)" |
+| task_label | "analytical_problem_solving" (p. 14 ✓) |
+| soc_major_group | "11" (p. 14 ✓) |
+| task_structure | "open_ended" (p. 17 ✓) |
 | task_embodiment | "remote" (p. 14 ✓) |
-| task_notes | "Participants were assigned to one of three conditions, with complex sequential task flows for some." |
+| task_notes | "First task in Experiment II." |
 
 **Arm C3**
 
@@ -1729,16 +1945,17 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 | arm_label | "Human (Experiment II)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 14 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
 | sample_population_type | "general_population" (p. 14 ✓) |
 | sample_expertise | "mixed" (p. 14 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
-| n_arm | 107 (p. 46 ✓) |
-| arm_description | "completed the same tasks independently" (p. 14 ✓) |
-| arm_notes | null |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 212 (p. 46 ✓) |
+| arm_description | "completing tasks independently without AI assistance" (p. 14 ✓) |
+| arm_notes | "Experiment II baseline without AI or training." |
 | ai_model | null |
 | ai_role | "none" (p. 14 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1747,19 +1964,20 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 | field | value |
 |---|---|
 | arm_id | "C4" |
-| arm_label | "ChatGPT Only" |
+| arm_label | "ChatGPT Only (Experiment II)" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 14 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
 | sample_population_type | "general_population" (p. 14 ✓) |
 | sample_expertise | "mixed" (p. 14 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
-| n_arm | 104 (p. 46 ✓) |
-| arm_description | "use AI for task completion without any prior training" (p. 14 ✓) |
-| arm_notes | null |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 205 (p. 46 ✓) |
+| arm_description | "using AI for task completion without any prior training" (p. 14 ✓) |
+| arm_notes | "Provides a baseline comparison for the effect of training." |
 | ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
 | ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
 | is_agentic | false (p. 14 ✓) |
 | ai_measure | "experimental_access" (p. 14 ✓) |
 
@@ -1768,19 +1986,198 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "ChatGPT+Training" |
+| arm_label | "ChatGPT+Training (Experiment II)" |
 | is_baseline | false |
 | control_type | null (p. 14 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
 | sample_population_type | "general_population" (p. 14 ✓) |
 | sample_expertise | "mixed" (p. 14 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
-| n_arm | 115 (p. 46 ✓) |
-| arm_description | "receiving an hour of focused AI training before working with AI to perform two tasks" (p. 14 ✓) |
-| arm_notes | null |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 221 (p. 46 ✓) |
+| arm_description | "receiving an hour of focused AI training before working with AI" (p. 14 ✓) |
+| arm_notes | "Treatment evaluating the impact of AI interaction training." |
 | ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
 | ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+### Task T7
+
+| field | value |
+|---|---|
+| task_id | "T7" |
+| task_name | "Marketing campaign (Experiment II)" |
+| task_label | "thinking_creatively" (p. 14 ✓) |
+| soc_major_group | "11" (p. 14 ✓) |
+| task_structure | "open_ended" (p. 17 ✓) |
+| task_embodiment | "remote" (p. 14 ✓) |
+| task_notes | "Second task in Experiment II." |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "Human (Experiment II)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 212 (p. 46 ✓) |
+| arm_description | "completing tasks independently without AI assistance" (p. 14 ✓) |
+| arm_notes | "Experiment II baseline without AI or training." |
+| ai_model | null |
+| ai_role | "none" (p. 14 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "ChatGPT Only (Experiment II)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 205 (p. 46 ✓) |
+| arm_description | "using AI for task completion without any prior training" (p. 14 ✓) |
+| arm_notes | "Provides a baseline comparison for the effect of training." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "ChatGPT+Training (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 221 (p. 46 ✓) |
+| arm_description | "receiving an hour of focused AI training before working with AI" (p. 14 ✓) |
+| arm_notes | "Treatment evaluating the impact of AI interaction training." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+### Task T8
+
+| field | value |
+|---|---|
+| task_id | "T8" |
+| task_name | "Pooled tasks (Experiment II)" |
+| task_label | null |
+| soc_major_group | "not_applicable" (p. 14 ✓) |
+| task_structure | "open_ended" (p. 17 ✓) |
+| task_embodiment | "remote" (p. 14 ✓) |
+| task_notes | "Results pooled over tasks 6 and 7." |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "Human (Experiment II)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 212 (p. 46 ✓) |
+| arm_description | "completing tasks independently without AI assistance" (p. 14 ✓) |
+| arm_notes | "Experiment II baseline without AI or training." |
+| ai_model | null |
+| ai_role | "none" (p. 14 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "ChatGPT Only (Experiment II)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 205 (p. 46 ✓) |
+| arm_description | "using AI for task completion without any prior training" (p. 14 ✓) |
+| arm_notes | "Provides a baseline comparison for the effect of training." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "ChatGPT+Training (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 221 (p. 46 ✓) |
+| arm_description | "receiving an hour of focused AI training before working with AI" (p. 14 ✓) |
+| arm_notes | "Treatment evaluating the impact of AI interaction training." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+**Arm T4**
+
+| field | value |
+|---|---|
+| arm_id | "T4" |
+| arm_label | "ChatGPT Pooled (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 31 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 31 ✓) |
+| arm_description | "using AI for task completion" (p. 31 ✓) |
+| arm_notes | "Pooled treatment variable testing the AI use." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
 | is_agentic | false (p. 14 ✓) |
 | ai_measure | "experimental_access" (p. 14 ✓) |
 
@@ -1789,337 +2186,567 @@ Plot of coefficients for standardizing variables without explicitly printed nume
 | field | value |
 |---|---|
 | arm_id | "C5" |
-| arm_label | "ChatGPT 3.5 (Exp II)" |
+| arm_label | "ChatGPT 3.5 (Experiment II)" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 16 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
 | sample_population_type | "general_population" (p. 14 ✓) |
 | sample_expertise | "mixed" (p. 14 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
 | n_arm | null (p. 16 ✓) |
-| arm_description | "work with the less advanced model (GPT-3.5)" (p. 16 ✓) |
-| arm_notes | null |
+| arm_description | "working with the less advanced AI model (GPT-3.5)" (p. 16 ✓) |
+| arm_notes | "A subset comparing specific AI model strengths." |
 | ai_model | "GPT-3.5" (p. 16 ✓) |
 | ai_role | "open_ended_assistance" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
 | is_agentic | false (p. 16 ✓) |
 | ai_measure | "experimental_access" (p. 16 ✓) |
-
-**Arm T4**
-
-| field | value |
-|---|---|
-| arm_id | "T4" |
-| arm_label | "ChatGPT 4.0 (Exp II)" |
-| is_baseline | false |
-| control_type | null (p. 16 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
-| sample_population_type | "general_population" (p. 14 ✓) |
-| sample_expertise | "mixed" (p. 14 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "work with the advanced model (GPT-4.0)" (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4.0" (p. 16 ✓) |
-| ai_role | "open_ended_assistance" (p. 16 ✓) |
-| is_agentic | false (p. 16 ✓) |
-| ai_measure | "experimental_access" (p. 16 ✓) |
-
-**Arm C6**
-
-| field | value |
-|---|---|
-| arm_id | "C6" |
-| arm_label | "ChatGPT+Training (Ref)" |
-| is_baseline | true |
-| control_type | "other_ai" (p. 14 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
-| sample_population_type | "general_population" (p. 14 ✓) |
-| sample_expertise | "mixed" (p. 14 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
-| n_arm | 115 (p. 46 ✓) |
-| arm_description | "receiving an hour of focused AI training before working with AI to perform two tasks" (p. 14 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
-| ai_role | "open_ended_assistance" (p. 14 ✓) |
-| is_agentic | false (p. 14 ✓) |
-| ai_measure | "experimental_access" (p. 14 ✓) |
 
 **Arm T5**
 
 | field | value |
 |---|---|
 | arm_id | "T5" |
-| arm_label | "Human-first then AI refinement" |
+| arm_label | "ChatGPT 4.0 (Experiment II)" |
 | is_baseline | false |
 | control_type | null (p. 16 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
 | sample_population_type | "general_population" (p. 14 ✓) |
 | sample_expertise | "mixed" (p. 14 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
 | n_arm | null (p. 16 ✓) |
-| arm_description | "initially completed tasks independently and then were received AI training and introduced to AI tools to refine their outputs" (p. 16 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| arm_description | "working with the advanced AI model (GPT-4.0)" (p. 16 ✓) |
+| arm_notes | "A subset comparing specific AI model strengths." |
+| ai_model | "GPT-4.0" (p. 16 ✓) |
 | ai_role | "open_ended_assistance" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
 | is_agentic | false (p. 16 ✓) |
 | ai_measure | "experimental_access" (p. 16 ✓) |
 
-**Arm T6**
+**Arm C7**
 
 | field | value |
 |---|---|
-| arm_id | "T6" |
-| arm_label | "AI-first then further AI refinement" |
-| is_baseline | false |
-| control_type | null (p. 16 ✓) |
-| sample_population | "participants in behavior lab" (p. 14 ✓) |
+| arm_id | "C7" |
+| arm_label | "Type 3 (Experiment II)" |
+| is_baseline | true |
+| control_type | "other" (p. 34 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
 | sample_population_type | "general_population" (p. 14 ✓) |
 | sample_expertise | "mixed" (p. 14 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 14 ✓) |
-| countries | ["unspecified"] (p. 14 ✓) |
-| n_arm | null (p. 16 ✓) |
-| arm_description | "first collaborate with AI to complete tasks. Following this, they received training... after which they revisited and improved" (p. 16 ✓) |
-| arm_notes | null |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 34 ✓) |
+| arm_description | "novice experimentation pattern in human-AI interaction" (p. 34 ✓) |
+| arm_notes | "A subgroup partitioned by their interaction style log, used as a reference group." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm T8**
+
+| field | value |
+|---|---|
+| arm_id | "T8" |
+| arm_label | "Type 1 (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 34 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 34 ✓) |
+| arm_description | "interaction pattern excelling in all interaction indicators" (p. 34 ✓) |
+| arm_notes | "Derived from interaction pattern analysis." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm T9**
+
+| field | value |
+|---|---|
+| arm_id | "T9" |
+| arm_label | "Type 2 (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 34 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 34 ✓) |
+| arm_description | "interaction pattern with moderate performance" (p. 34 ✓) |
+| arm_notes | "Derived from interaction pattern analysis." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm C10**
+
+| field | value |
+|---|---|
+| arm_id | "C10" |
+| arm_label | "Lower Utilization (Experiment II)" |
+| is_baseline | true |
+| control_type | "other" (p. 35 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 35 ✓) |
+| arm_description | "lower proportion of shared words from AI responses integrated into output" (p. 35 ✓) |
+| arm_notes | "A dimension modeled via regressors." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 35 ✓) |
+| ai_use_required | "required" (p. 35 ✓) |
+| is_agentic | false (p. 35 ✓) |
+| ai_measure | "experimental_access" (p. 35 ✓) |
+
+**Arm T13**
+
+| field | value |
+|---|---|
+| arm_id | "T13" |
+| arm_label | "Higher Utilization (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 36 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 36 ✓) |
+| arm_description | "higher proportion of shared words from AI responses integrated into output" (p. 36 ✓) |
+| arm_notes | "A dimension modeled via regressors." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 35 ✓) |
+| ai_use_required | "required" (p. 35 ✓) |
+| is_agentic | false (p. 35 ✓) |
+| ai_measure | "experimental_access" (p. 35 ✓) |
+
+**Arm C11**
+
+| field | value |
+|---|---|
+| arm_id | "C11" |
+| arm_label | "One-Shot Collaboration (Experiment II)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 14 ✓) |
+| arm_description | "one-shot training followed by collaboration with AI" (p. 14 ✓) |
+| arm_notes | "A task structure variant comparing one-shot sequence vs refined sequences." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+**Arm T14**
+
+| field | value |
+|---|---|
+| arm_id | "T14" |
+| arm_label | "Human-first refinement (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 15 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 15 ✓) |
+| arm_description | "independent completion followed by AI training and AI refinement" (p. 15 ✓) |
+| arm_notes | "A complex task structure variant." |
 | ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
 | ai_role | "open_ended_assistance" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
+| is_agentic | false (p. 16 ✓) |
+| ai_measure | "experimental_access" (p. 16 ✓) |
+
+**Arm T15**
+
+| field | value |
+|---|---|
+| arm_id | "T15" |
+| arm_label | "AI-first refinement (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 16 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "initial AI collaboration followed by AI training and further refinement" (p. 16 ✓) |
+| arm_notes | "A complex task structure variant." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
+| is_agentic | false (p. 16 ✓) |
+| ai_measure | "experimental_access" (p. 16 ✓) |
+
+**Arm C12**
+
+| field | value |
+|---|---|
+| arm_id | "C12" |
+| arm_label | "Lower Interaction Indicators" |
+| is_baseline | true |
+| control_type | "other" (p. 33 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 33 ✓) |
+| arm_description | "lower values on human-AI interaction indicators" (p. 33 ✓) |
+| arm_notes | "A dimension modeled via regressors." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+**Arm T16**
+
+| field | value |
+|---|---|
+| arm_id | "T16" |
+| arm_label | "Higher Interaction Indicators" |
+| is_baseline | false |
+| control_type | null (p. 34 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 34 ✓) |
+| arm_description | "higher values on human-AI interaction indicators" (p. 34 ✓) |
+| arm_notes | "A dimension modeled via regressors." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 35 ✓) |
+| ai_role | "open_ended_assistance" (p. 32 ✓) |
+| ai_use_required | "required" (p. 32 ✓) |
+| is_agentic | false (p. 32 ✓) |
+| ai_measure | "experimental_access" (p. 32 ✓) |
+
+### Task T9
+
+| field | value |
+|---|---|
+| task_id | "T9" |
+| task_name | "Post-experiment survey (Experiment II)" |
+| task_label | null |
+| soc_major_group | "not_applicable" (p. 14 ✓) |
+| task_structure | null |
+| task_embodiment | "remote" (p. 14 ✓) |
+| task_notes | "A post-experiment survey addressing perceptions and attitudes." |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "Human (Experiment II)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 212 (p. 46 ✓) |
+| arm_description | "completing tasks independently without AI assistance" (p. 14 ✓) |
+| arm_notes | "Experiment II baseline without AI or training." |
+| ai_model | null |
+| ai_role | "none" (p. 14 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C4**
+
+| field | value |
+|---|---|
+| arm_id | "C4" |
+| arm_label | "ChatGPT Only (Experiment II)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 205 (p. 46 ✓) |
+| arm_description | "using AI for task completion without any prior training" (p. 14 ✓) |
+| arm_notes | "Provides a baseline comparison for the effect of training." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "ChatGPT+Training (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 14 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | 221 (p. 46 ✓) |
+| arm_description | "receiving an hour of focused AI training before working with AI" (p. 14 ✓) |
+| arm_notes | "Treatment evaluating the impact of AI interaction training." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+**Arm T4**
+
+| field | value |
+|---|---|
+| arm_id | "T4" |
+| arm_label | "ChatGPT Pooled (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 31 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 31 ✓) |
+| arm_description | "using AI for task completion" (p. 31 ✓) |
+| arm_notes | "Pooled treatment variable testing the AI use." |
+| ai_model | "GPT-3.5 or GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "required" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
+
+**Arm C5**
+
+| field | value |
+|---|---|
+| arm_id | "C5" |
+| arm_label | "ChatGPT 3.5 (Experiment II)" |
+| is_baseline | true |
+| control_type | "other_ai" (p. 16 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "working with the less advanced AI model (GPT-3.5)" (p. 16 ✓) |
+| arm_notes | "A subset comparing specific AI model strengths." |
+| ai_model | "GPT-3.5" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
+| is_agentic | false (p. 16 ✓) |
+| ai_measure | "experimental_access" (p. 16 ✓) |
+
+**Arm T5**
+
+| field | value |
+|---|---|
+| arm_id | "T5" |
+| arm_label | "ChatGPT 4.0 (Experiment II)" |
+| is_baseline | false |
+| control_type | null (p. 16 ✓) |
+| sample_population | "a diverse group of 326 participants to our behavior lab" (p. 14 ✓) |
+| sample_population_type | "general_population" (p. 14 ✓) |
+| sample_expertise | "mixed" (p. 14 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 14 ✓) |
+| countries | ["online, unspecified"] (p. 14 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "working with the advanced AI model (GPT-4.0)" (p. 16 ✓) |
+| arm_notes | "A subset comparing specific AI model strengths." |
+| ai_model | "GPT-4.0" (p. 16 ✓) |
+| ai_role | "open_ended_assistance" (p. 16 ✓) |
+| ai_use_required | "required" (p. 16 ✓) |
 | is_agentic | false (p. 16 ✓) |
 | ai_measure | "experimental_access" (p. 16 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 12 arm(s), 150 result row(s) (75 reference-arm rows, 150 marked main). Quotes found: 389/391.
+9 task(s), 54 arm(s), 72 result row(s) (29 reference-arm rows, 69 marked main). Quotes found: 858/858.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (2) Overall, row ChatGPT |
-| T1 | T1 | C | Overall quality | full sample |  | main | ✓ |  |  |  | 1.232*** | 0.116 | <0.001 | Table 2, col (2) Overall, row ChatGPT |
-| T1 | C |  | Novelty | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (4) Novelty, row ChatGPT |
-| T1 | T1 | C | Novelty | full sample |  | main | ✓ |  |  |  | 1.206*** | 0.136 | <0.001 | Table 2, col (4) Novelty, row ChatGPT |
-| T1 | C |  | Usefulness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (6) Usefulness, row ChatGPT |
-| T1 | T1 | C | Usefulness | full sample |  | main | ✓ |  |  |  | 1.251*** | 0.128 | <0.001 | Table 2, col (6) Usefulness, row ChatGPT |
-| T1 | C2 |  | Overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (2) Overall, row ChatGPT4.0 |
-| T1 | T2 | C2 | Overall quality | full sample |  | main | ✓ |  |  |  | 0.246* | 0.109 | <0.05 | Table 3, col (2) Overall, row ChatGPT4.0 |
-| T1 | C2 |  | Novelty | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (4) Novelty, row ChatGPT4.0 |
-| T1 | T2 | C2 | Novelty | full sample |  | main | ✓ |  |  |  | 0.355** | 0.136 | <0.01 | Table 3, col (4) Novelty, row ChatGPT4.0 |
-| T1 | C2 |  | Usefulness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (6) Usefulness, row ChatGPT4.0 |
-| T1 | T2 | C2 | Usefulness | full sample |  | main | ✓ |  |  |  | 0.265* | 0.116 | <0.05 | Table 3, col (6) Usefulness, row ChatGPT4.0 |
-| T1 | C |  | Performance consistency | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col ρ, row Cross |
-| T1 | T1 | C | Performance consistency | full sample |  | main | ✓ |  |  |  | 0.073 |  |  | Table 6, col ρ, row Cross |
-| T1 | C |  | Overall quality | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Overall, row ChatGPT*Education |
-| T1 | T1 | C | Overall quality | by Education |  | main | ✓ |  |  |  | 0.029 | 0.162 |  | Table 7, col (1) Overall, row ChatGPT*Education |
-| T1 | C |  | Novelty | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2) Novelty, row ChatGPT*Education |
-| T1 | T1 | C | Novelty | by Education |  | main | ✓ |  |  |  | 0.108 | 0.168 |  | Table 7, col (2) Novelty, row ChatGPT*Education |
-| T1 | C |  | Usefulness | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (3) Usefulness, row ChatGPT*Education |
-| T1 | T1 | C | Usefulness | by Education |  | main | ✓ |  |  |  | -0.008 | 0.169 |  | Table 7, col (3) Usefulness, row ChatGPT*Education |
-| T1 | C |  | Overall quality | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (4) Overall, row ChatGPT*Work Experience |
-| T1 | T1 | C | Overall quality | by Work Experience |  | main | ✓ |  |  |  | 0.150 | 0.237 |  | Table 7, col (4) Overall, row ChatGPT*Work Experience |
-| T1 | C |  | Novelty | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (5) Novelty, row ChatGPT*Work Experience |
-| T1 | T1 | C | Novelty | by Work Experience |  | main | ✓ |  |  |  | 0.098 | 0.275 |  | Table 7, col (5) Novelty, row ChatGPT*Work Experience |
-| T1 | C |  | Usefulness | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (6) Usefulness, row ChatGPT*Work Experience |
-| T1 | T1 | C | Usefulness | by Work Experience |  | main | ✓ |  |  |  | -0.030 | 0.261 |  | Table 7, col (6) Usefulness, row ChatGPT*Work Experience |
-| T1 | C |  | Overall quality | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (7) Overall, row ChatGPT*IQ |
-| T1 | T1 | C | Overall quality | by IQ |  | main | ✓ |  |  |  | 0.073 | 0.046 |  | Table 7, col (7) Overall, row ChatGPT*IQ |
-| T1 | C |  | Novelty | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (8) Novelty, row ChatGPT*IQ |
-| T1 | T1 | C | Novelty | by IQ |  | main | ✓ |  |  |  | 0.068 | 0.047 |  | Table 7, col (8) Novelty, row ChatGPT*IQ |
-| T1 | C |  | Usefulness | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (9) Usefulness, row ChatGPT*IQ |
-| T1 | T1 | C | Usefulness | by IQ |  | main | ✓ |  |  |  | 0.075 | 0.049 |  | Table 7, col (9) Usefulness, row ChatGPT*IQ |
-| T1 | C |  | Overall quality | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (10) Overall, row ChatGPT*AI Use Frequency |
-| T1 | T1 | C | Overall quality | by AI Use Frequency |  | main | ✓ |  |  |  | 0.120† | 0.071 | <0.1 | Table 7, col (10) Overall, row ChatGPT*AI Use Frequency |
-| T1 | C |  | Novelty | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (11) Novelty, row ChatGPT*AI Use Frequency |
-| T1 | T1 | C | Novelty | by AI Use Frequency |  | main | ✓ |  |  |  | 0.131 | 0.08 |  | Table 7, col (11) Novelty, row ChatGPT*AI Use Frequency |
-| T1 | C |  | Usefulness | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (12) Usefulness, row ChatGPT*AI Use Frequency |
-| T1 | T1 | C | Usefulness | by AI Use Frequency |  | main | ✓ |  |  |  | 0.140† | 0.078 | <0.1 | Table 7, col (12) Usefulness, row ChatGPT*AI Use Frequency |
-| T1 | C2 |  | Overall quality | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1) Overall, row ChatGPT4.0*Education |
-| T1 | T2 | C2 | Overall quality | by Education |  | main | ✓ |  |  |  | 0.261† | 0.155 | <0.1 | Table 8, col (1) Overall, row ChatGPT4.0*Education |
-| T1 | C2 |  | Novelty | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (2) Novelty, row ChatGPT4.0*Education |
-| T1 | T2 | C2 | Novelty | by Education |  | main | ✓ |  |  |  | 0.322† | 0.186 | <0.1 | Table 8, col (2) Novelty, row ChatGPT4.0*Education |
-| T1 | C2 |  | Usefulness | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (3) Usefulness, row ChatGPT4.0*Education |
-| T1 | T2 | C2 | Usefulness | by Education |  | main | ✓ |  |  |  | 0.304† | 0.167 | <0.1 | Table 8, col (3) Usefulness, row ChatGPT4.0*Education |
-| T1 | C2 |  | Overall quality | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (4) Overall, row ChatGPT4.0*Work Experience |
-| T1 | T2 | C2 | Overall quality | by Work Experience |  | main | ✓ |  |  |  | 0.165 | 0.236 |  | Table 8, col (4) Overall, row ChatGPT4.0*Work Experience |
-| T1 | C2 |  | Novelty | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (5) Novelty, row ChatGPT4.0*Work Experience |
-| T1 | T2 | C2 | Novelty | by Work Experience |  | main | ✓ |  |  |  | 0.048 | 0.305 |  | Table 8, col (5) Novelty, row ChatGPT4.0*Work Experience |
-| T1 | C2 |  | Usefulness | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (6) Usefulness, row ChatGPT4.0*Work Experience |
-| T1 | T2 | C2 | Usefulness | by Work Experience |  | main | ✓ |  |  |  | 0.146 | 0.258 |  | Table 8, col (6) Usefulness, row ChatGPT4.0*Work Experience |
-| T1 | C2 |  | Overall quality | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (7) Overall, row ChatGPT4.0*IQ |
-| T1 | T2 | C2 | Overall quality | by IQ |  | main | ✓ |  |  |  | -0.051 | 0.05 |  | Table 8, col (7) Overall, row ChatGPT4.0*IQ |
-| T1 | C2 |  | Novelty | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (8) Novelty, row ChatGPT4.0*IQ |
-| T1 | T2 | C2 | Novelty | by IQ |  | main | ✓ |  |  |  | -0.067 | 0.055 |  | Table 8, col (8) Novelty, row ChatGPT4.0*IQ |
-| T1 | C2 |  | Usefulness | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (9) Usefulness, row ChatGPT4.0*IQ |
-| T1 | T2 | C2 | Usefulness | by IQ |  | main | ✓ |  |  |  | -0.052 | 0.055 |  | Table 8, col (9) Usefulness, row ChatGPT4.0*IQ |
-| T1 | C2 |  | Overall quality | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (10) Overall, row ChatGPT4.0*AI Use Frequency |
-| T1 | T2 | C2 | Overall quality | by AI Use Frequency |  | main | ✓ |  |  |  | -0.146† | 0.076 | <0.1 | Table 8, col (10) Overall, row ChatGPT4.0*AI Use Frequency |
-| T1 | C2 |  | Novelty | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (11) Novelty, row ChatGPT4.0*AI Use Frequency |
-| T1 | T2 | C2 | Novelty | by AI Use Frequency |  | main | ✓ |  |  |  | -0.173* | 0.088 | <0.05 | Table 8, col (11) Novelty, row ChatGPT4.0*AI Use Frequency |
-| T1 | C2 |  | Usefulness | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (12) Usefulness, row ChatGPT4.0*AI Use Frequency |
-| T1 | T2 | C2 | Usefulness | by AI Use Frequency |  | main | ✓ |  |  |  | -0.136† | 0.082 | <0.1 | Table 8, col (12) Usefulness, row ChatGPT4.0*AI Use Frequency |
-| T2 | C3 |  | Overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (3) Overall, row ChatGPT |
-| T2 | C4 | C3 | Overall quality | full sample |  | main | ✓ |  |  |  | 0.776*** | 0.081 | <0.001 | Table 4, col (3) Overall, row ChatGPT |
-| T2 | C3 |  | Novelty | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (6) Novelty, row ChatGPT |
-| T2 | C4 | C3 | Novelty | full sample |  | main | ✓ |  |  |  | 0.784*** | 0.091 | <0.001 | Table 4, col (6) Novelty, row ChatGPT |
-| T2 | C3 |  | Usefulness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (9) Usefulness, row ChatGPT |
-| T2 | C4 | C3 | Usefulness | full sample |  | main | ✓ |  |  |  | 0.722*** | 0.083 | <0.001 | Table 4, col (9) Usefulness, row ChatGPT |
-| T2 | C4 |  | Overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Overall, row Training |
-| T2 | T3 | C4 | Overall quality | full sample |  | main | ✓ |  |  |  | 0.215** | 0.082 | <0.01 | Table 5, col (3) Overall, row Training |
-| T2 | C4 |  | Novelty | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (6) Novelty, row Training |
-| T2 | T3 | C4 | Novelty | full sample |  | main | ✓ |  |  |  | 0.280** | 0.091 | <0.01 | Table 5, col (6) Novelty, row Training |
-| T2 | C4 |  | Usefulness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (9) Usefulness, row Training |
-| T2 | T3 | C4 | Usefulness | full sample |  | main | ✓ |  |  |  | 0.210* | 0.084 | <0.05 | Table 5, col (9) Usefulness, row Training |
-| T2 | C5 |  | Overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Overall, row ChatGPT4.0 |
-| T2 | T4 | C5 | Overall quality | full sample |  | main | ✓ |  |  |  | 0.174* | 0.077 | <0.05 | Table 5, col (3) Overall, row ChatGPT4.0 |
-| T2 | C5 |  | Novelty | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (6) Novelty, row ChatGPT4.0 |
-| T2 | T4 | C5 | Novelty | full sample |  | main | ✓ |  |  |  | 0.213* | 0.088 | <0.05 | Table 5, col (6) Novelty, row ChatGPT4.0 |
-| T2 | C5 |  | Usefulness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (9) Usefulness, row ChatGPT4.0 |
-| T2 | T4 | C5 | Usefulness | full sample |  | main | ✓ |  |  |  | 0.145† | 0.078 | <0.1 | Table 5, col (9) Usefulness, row ChatGPT4.0 |
-| T2 | C4 |  | Overall quality | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) Overall, row Training*Education |
-| T2 | T3 | C4 | Overall quality | by Education |  | main | ✓ |  |  |  | 0.032 | 0.077 |  | Table 9, col (1) Overall, row Training*Education |
-| T2 | C4 |  | Novelty | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (2) Novelty, row Training*Education |
-| T2 | T3 | C4 | Novelty | by Education |  | main | ✓ |  |  |  | -0.063 | 0.086 |  | Table 9, col (2) Novelty, row Training*Education |
-| T2 | C4 |  | Usefulness | by Education |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (3) Usefulness, row Training*Education |
-| T2 | T3 | C4 | Usefulness | by Education |  | main | ✓ |  |  |  | 0.062 | 0.079 |  | Table 9, col (3) Usefulness, row Training*Education |
-| T2 | C4 |  | Overall quality | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Overall, row Training*Work Experience |
-| T2 | T3 | C4 | Overall quality | by Work Experience |  | main | ✓ |  |  |  | 0.005 | 0.144 |  | Table 9, col (4) Overall, row Training*Work Experience |
-| T2 | C4 |  | Novelty | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (5) Novelty, row Training*Work Experience |
-| T2 | T3 | C4 | Novelty | by Work Experience |  | main | ✓ |  |  |  | -0.148 | 0.163 |  | Table 9, col (5) Novelty, row Training*Work Experience |
-| T2 | C4 |  | Usefulness | by Work Experience |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (6) Usefulness, row Training*Work Experience |
-| T2 | T3 | C4 | Usefulness | by Work Experience |  | main | ✓ |  |  |  | 0.032 | 0.147 |  | Table 9, col (6) Usefulness, row Training*Work Experience |
-| T2 | C4 |  | Overall quality | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (7) Overall, row Training*IQ |
-| T2 | T3 | C4 | Overall quality | by IQ |  | main | ✓ |  |  |  | -0.057† | 0.031 | <0.1 | Table 9, col (7) Overall, row Training*IQ |
-| T2 | C4 |  | Novelty | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (8) Novelty, row Training*IQ |
-| T2 | T3 | C4 | Novelty | by IQ |  | main | ✓ |  |  |  | -0.039 | 0.034 |  | Table 9, col (8) Novelty, row Training*IQ |
-| T2 | C4 |  | Usefulness | by IQ |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (9) Usefulness, row Training*IQ |
-| T2 | T3 | C4 | Usefulness | by IQ |  | main | ✓ |  |  |  | -0.064* | 0.029 | <0.05 | Table 9, col (9) Usefulness, row Training*IQ |
-| T2 | C4 |  | Overall quality | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (10) Overall, row Training*AI Use Frequency |
-| T2 | T3 | C4 | Overall quality | by AI Use Frequency |  | main | ✓ |  |  |  | 0.042 | 0.039 |  | Table 9, col (10) Overall, row Training*AI Use Frequency |
-| T2 | C4 |  | Novelty | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (11) Novelty, row Training*AI Use Frequency |
-| T2 | T3 | C4 | Novelty | by AI Use Frequency |  | main | ✓ |  |  |  | 0.008 | 0.045 |  | Table 9, col (11) Novelty, row Training*AI Use Frequency |
-| T2 | C4 |  | Usefulness | by AI Use Frequency |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (12) Usefulness, row Training*AI Use Frequency |
-| T2 | T3 | C4 | Usefulness | by AI Use Frequency |  | main | ✓ |  |  |  | 0.019 | 0.038 |  | Table 9, col (12) Usefulness, row Training*AI Use Frequency |
-| T2 | C3 |  | Motivation to continue using AI | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (2) Continue Using AI, row ChatGPT |
-| T2 | C4 | C3 | Motivation to continue using AI | full sample |  | main | ✓ |  |  |  | -0.027 | 0.117 |  | Table 11, col (2) Continue Using AI, row ChatGPT |
-| T2 | C3 |  | Creative self-efficacy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (4) Creative Self-efficacy, row ChatGPT |
-| T2 | C4 | C3 | Creative self-efficacy | full sample |  | main | ✓ |  |  |  | 0.121 | 0.126 |  | Table 11, col (4) Creative Self-efficacy, row ChatGPT |
-| T2 | C3 |  | Perceived employability | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (6) Employability, row ChatGPT |
-| T2 | C4 | C3 | Perceived employability | full sample |  | main | ✓ |  |  |  | -0.086 | 0.122 |  | Table 11, col (6) Employability, row ChatGPT |
-| T2 | C3 |  | Career anxiety | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (8) Career Anxiety, row ChatGPT |
-| T2 | C4 | C3 | Career anxiety | full sample |  | main | ✓ |  |  |  | -0.020 | 0.196 |  | Table 11, col (8) Career Anxiety, row ChatGPT |
-| T2 | C3 |  | Fatigue | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (10) Fatigue, row ChatGPT |
-| T2 | C4 | C3 | Fatigue | full sample |  | main | ✓ |  |  |  | -0.525*** | 0.139 | <0.001 | Table 11, col (10) Fatigue, row ChatGPT |
-| T2 | C4 |  | Motivation to continue using AI | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (2) Continue Using AI, row Training |
-| T2 | T3 | C4 | Motivation to continue using AI | full sample |  | main | ✓ |  |  |  | 0.265* | 0.111 | <0.05 | Table 11, col (2) Continue Using AI, row Training |
-| T2 | C4 |  | Creative self-efficacy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (4) Creative Self-efficacy, row Training |
-| T2 | T3 | C4 | Creative self-efficacy | full sample |  | main | ✓ |  |  |  | 0.234* | 0.109 | <0.05 | Table 11, col (4) Creative Self-efficacy, row Training |
-| T2 | C4 |  | Perceived employability | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (6) Employability, row Training |
-| T2 | T3 | C4 | Perceived employability | full sample |  | main | ✓ |  |  |  | 0.320** | 0.112 | <0.01 | Table 11, col (6) Employability, row Training |
-| T2 | C4 |  | Career anxiety | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (8) Career Anxiety, row Training |
-| T2 | T3 | C4 | Career anxiety | full sample |  | main | ✓ |  |  |  | -0.044 | 0.194 |  | Table 11, col (8) Career Anxiety, row Training |
-| T2 | C4 |  | Fatigue | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (10) Fatigue, row Training |
-| T2 | T3 | C4 | Fatigue | full sample |  | main | ✓ |  |  |  | 0.027 | 0.128 |  | Table 11, col (10) Fatigue, row Training |
-| T2 | C5 |  | Motivation to continue using AI | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (2) Continue Using AI, row ChatGPT4.0 |
-| T2 | T4 | C5 | Motivation to continue using AI | full sample |  | main | ✓ |  |  |  | 0.214† | 0.112 | <0.1 | Table 12, col (2) Continue Using AI, row ChatGPT4.0 |
-| T2 | C5 |  | Creative self-efficacy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (4) Creative Self-efficacy, row ChatGPT4.0 |
-| T2 | T4 | C5 | Creative self-efficacy | full sample |  | main | ✓ |  |  |  | 0.253* | 0.108 | <0.05 | Table 12, col (4) Creative Self-efficacy, row ChatGPT4.0 |
-| T2 | C5 |  | Perceived employability | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (6) Employability, row ChatGPT4.0 |
-| T2 | T4 | C5 | Perceived employability | full sample |  | main | ✓ |  |  |  | 0.345** | 0.111 | <0.01 | Table 12, col (6) Employability, row ChatGPT4.0 |
-| T2 | C5 |  | Career anxiety | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (8) Career Anxiety, row ChatGPT4.0 |
-| T2 | T4 | C5 | Career anxiety | full sample |  | main | ✓ |  |  |  | 0.081 | 0.2 |  | Table 12, col (8) Career Anxiety, row ChatGPT4.0 |
-| T2 | C5 |  | Fatigue | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (10) Fatigue, row ChatGPT4.0 |
-| T2 | T4 | C5 | Fatigue | full sample |  | main | ✓ |  |  |  | -0.081 | 0.125 |  | Table 12, col (10) Fatigue, row ChatGPT4.0 |
-| T2 | C4 |  | Interactive rounds | full sample |  | reference | ✓ | 201 | 6.174 |  |  |  |  | Table 14, col MeanDiff, row Interactive Round |
-| T2 | T3 | C4 | Interactive rounds | full sample |  | main | ✓ | 215 | 7.837 |  | -1.663*** |  | <0.001 | Table 14, col MeanDiff, row Interactive Round |
-| T2 | C4 |  | Total prompt length | full sample |  | reference | ✓ | 201 | 347.403 |  |  |  |  | Table 14, col MeanDiff, row Total Prompt Length |
-| T2 | T3 | C4 | Total prompt length | full sample |  | main | ✓ | 215 | 451.214 |  | -103.811*** |  | <0.001 | Table 14, col MeanDiff, row Total Prompt Length |
-| T2 | C4 |  | First prompt length | full sample |  | reference | ✓ | 201 | 95.209 |  |  |  |  | Table 14, col MeanDiff, row First Prompt Length |
-| T2 | T3 | C4 | First prompt length | full sample |  | main | ✓ | 215 | 120.912 |  | -25.703*** |  | <0.001 | Table 14, col MeanDiff, row First Prompt Length |
-| T2 | C4 |  | JS divergence | full sample |  | reference | ✓ | 201 | 0.513 |  |  |  |  | Table 14, col MeanDiff, row JS divergence |
-| T2 | T3 | C4 | JS divergence | full sample |  | main | ✓ | 215 | 0.491 |  | 0.022*** |  | <0.001 | Table 14, col MeanDiff, row JS divergence |
-| T2 | C4 |  | Question diversity | full sample |  | reference | ✓ | 201 | 5.259 |  |  |  |  | Table 14, col MeanDiff, row Question Diversity |
-| T2 | T3 | C4 | Question diversity | full sample |  | main | ✓ | 215 | 5.735 |  | -0.476** |  | <0.01 | Table 14, col MeanDiff, row Question Diversity |
-| T2 | C4 |  | Question depth | full sample |  | reference | ✓ | 201 | 5.861 |  |  |  |  | Table 14, col MeanDiff, row Question Depth |
-| T2 | T3 | C4 | Question depth | full sample |  | main | ✓ | 215 | 6.474 |  | -0.614*** |  | <0.001 | Table 14, col MeanDiff, row Question Depth |
-| T2 | C4 |  | Question clarity | full sample |  | reference | ✓ | 201 | 6.592 |  |  |  |  | Table 14, col MeanDiff, row Question Clarity |
-| T2 | T3 | C4 | Question clarity | full sample |  | main | ✓ | 215 | 7.126 |  | -0.534*** |  | <0.001 | Table 14, col MeanDiff, row Question Clarity |
-| T2 | C4 |  | Feedback | full sample |  | reference | ✓ | 201 | 3.388 |  |  |  |  | Table 14, col MeanDiff, row Feedback |
-| T2 | T3 | C4 | Feedback | full sample |  | main | ✓ | 215 | 4.898 |  | -1.510*** |  | <0.001 | Table 14, col MeanDiff, row Feedback |
+| T5 | C |  | overall quality | full sample |  | reference | ✓ | 152 | 5.753 | 1.21 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT3.5, row Total Overall |
+| T5 | C2 | C | overall quality | full sample |  | main | ✓ | 177 | 6.938 | 1.177 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT3.5, row Total Overall |
+| T5 | T1 | C | overall quality | full sample |  | main | ✓ | 191 | 7.179 | 0.87 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Total Overall |
+| T5 | C2 |  | overall quality | full sample |  | reference | ✓ | 177 | 6.938 | 1.177 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Total Overall |
+| T5 | T1 | C2 | overall quality | full sample |  | main | ✓ | 191 | 7.179 | 0.87 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Total Overall |
+| T5 | C |  | novelty | full sample |  | reference | ✓ | 152 | 5.128 | 1.459 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Novelty |
+| T5 | T1 | C | novelty | full sample |  | main | ✓ | 191 | 6.586 | 1.188 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Novelty |
+| T5 | C |  | usefulness | full sample |  | reference | ✓ | 152 | 5.708 | 1.338 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Usefulness |
+| T5 | T1 | C | usefulness | full sample |  | main | ✓ | 191 | 7.164 | 0.904 |  |  |  | Table 1-1, panel Task Outcomes, col ChatGPT4.0, row Usefulness |
+| T5 | T2 | C | overall quality | full sample |  | main | ✓ |  |  |  | 1.232*** | 0.116 |  | Table 2, col (2) Overall, row ChatGPT |
+| T5 | T2 | C | novelty | full sample |  | main | ✓ |  |  |  | 1.206*** | 0.136 |  | Table 2, col (4) Novelty, row ChatGPT |
+| T5 | T2 | C | usefulness | full sample |  | main | ✓ |  |  |  | 1.251*** | 0.128 |  | Table 2, col (6) Usefulness, row ChatGPT |
+| T5 | T1 | C2 | overall quality | full sample |  | main | ✓ |  |  |  | 0.246* | 0.109 |  | Table 3, col (2) Overall, row ChatGPT4.0 |
+| T5 | C2 |  | novelty | full sample |  | reference | ✓ |  | 6.247 |  |  |  |  | Table 3, col (4) Novelty, row ChatGPT4.0 |
+| T5 | T1 | C2 | novelty | full sample |  | main | ✓ |  |  |  | 0.355** | 0.136 |  | Table 3, col (4) Novelty, row ChatGPT4.0 |
+| T5 | C2 |  | usefulness | full sample |  | reference | ✓ |  | 6.896 |  |  |  |  | Table 3, col (6) Usefulness, row ChatGPT4.0 |
+| T5 | T1 | C2 | usefulness | full sample |  | main | ✓ |  |  |  | 0.265* | 0.116 |  | Table 3, col (6) Usefulness, row ChatGPT4.0 |
+| T5 | C8 |  | task performance consistency | full sample |  | reference | ✓ | 74 | 0.387 |  |  |  |  | Table 6, col ρ, row AI-AI |
+| T5 | T10 | C8 | task performance consistency | full sample |  | main | ✓ | 356 | 0.299 |  |  |  |  | Table 6, col ρ, row AI-AI |
+| T5 | T11 | C8 | task performance consistency | full sample |  | main | ✓ | 296 | 0.073 |  |  |  |  | Table 6, col ρ, row Cross |
+| T5 | C |  | overall quality | 1-unit increase in Education scale |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Overall, row ChatGPT*Education |
+| T5 | T2 | C | overall quality | 1-unit increase in Education scale |  | main | ✓ |  |  |  | 0.029 | 0.162 |  | Table 7, col (1) Overall, row ChatGPT*Education |
+| T5 | C |  | overall quality | working professional vs student |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (4) Overall, row ChatGPT*Work Experience |
+| T5 | T2 | C | overall quality | working professional vs student |  | main | ✓ |  |  |  | 0.150 | 0.237 |  | Table 7, col (4) Overall, row ChatGPT*Work Experience |
+| T5 | C |  | overall quality | 1-unit increase in IQ score |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (7) Overall, row ChatGPT*IQ |
+| T5 | T2 | C | overall quality | 1-unit increase in IQ score |  | main | ✓ |  |  |  | 0.073 | 0.046 |  | Table 7, col (7) Overall, row ChatGPT*IQ |
+| T5 | C |  | overall quality | 1-unit increase in AI Use Frequency scale |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (10) Overall, row ChatGPT*AI Use Frequency |
+| T5 | T2 | C | overall quality | 1-unit increase in AI Use Frequency scale |  | main | ✓ |  |  |  | 0.120† | 0.071 |  | Table 7, col (10) Overall, row ChatGPT*AI Use Frequency |
+| T5 | C2 |  | overall quality | 1-unit increase in AI Use Frequency scale |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (10) Overall, row ChatGPT4.0*AI Use Frequency |
+| T5 | T1 | C2 | overall quality | 1-unit increase in AI Use Frequency scale |  | main | ✓ |  |  |  | -0.146† | 0.076 |  | Table 8, col (10) Overall, row ChatGPT4.0*AI Use Frequency |
+| T5 | C6 |  | overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 13-1, col (1) Overall, row Type1 |
+| T5 | T6 | C6 | overall quality | full sample |  | main | ✓ |  |  |  | 0.667** | 0.205 |  | Table 13-1, col (1) Overall, row Type1 |
+| T5 | T7 | C6 | overall quality | full sample |  | main | ✓ |  |  |  | 0.492* | 0.198 |  | Table 13-1, col (1) Overall, row Type2 |
+| T5 | C9 |  | overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 15-1, col (1) Overall, row Utilization Rate |
+| T5 | T12 | C9 | overall quality | full sample |  | main | ✓ |  |  |  | 1.666*** | 0.266 |  | Table 15-1, col (1) Overall, row Utilization Rate |
+| T8 | C3 |  | overall quality | full sample |  | reference | ✓ | 212 | 5.273 | 0.877 |  |  |  | Table 1-2, panel Task Outcomes, col ChatGPT Only, row Total Overall |
+| T8 | C4 | C3 | overall quality | full sample |  | main | ✓ | 205 | 6.059 | 0.817 |  |  |  | Table 1-2, panel Task Outcomes, col ChatGPT Only, row Total Overall |
+| T8 | T3 | C3 | overall quality | full sample |  | main | ✓ | 221 | 6.273 | 0.844 |  |  |  | Table 1-2, panel Task Outcomes, col ChatGPT+Training, row Total Overall |
+| T8 | C4 |  | overall quality | full sample |  | reference | ✓ | 205 | 6.059 | 0.817 |  |  |  | Table 1-2, panel Task Outcomes, col ChatGPT+Training, row Total Overall |
+| T8 | T3 | C4 | overall quality | full sample |  | main | ✓ | 221 | 6.273 | 0.844 |  |  |  | Table 1-2, panel Task Outcomes, col ChatGPT+Training, row Total Overall |
+| T8 | T4 | C3 | overall quality | full sample |  | main | ✓ |  |  |  | 0.888*** | 0.071 |  | Table 4, col (2) Overall, row ChatGPT |
+| T8 | T3 | C4 | overall quality | full sample |  | main | ✓ |  |  |  | 0.216** | 0.082 |  | Table 4, col (3) Overall, row Training |
+| T8 | C4 |  | novelty | full sample |  | reference | ✓ |  | 5.627 |  |  |  |  | Table 4, col (6) Novelty, row Training |
+| T8 | T3 | C4 | novelty | full sample |  | main | ✓ |  |  |  | 0.282** | 0.091 |  | Table 4, col (6) Novelty, row Training |
+| T8 | C4 |  | usefulness | full sample |  | reference | ✓ |  | 6.131 |  |  |  |  | Table 4, col (9) Usefulness, row Training |
+| T8 | T3 | C4 | usefulness | full sample |  | main | ✓ |  |  |  | 0.209* | 0.083 |  | Table 4, col (9) Usefulness, row Training |
+| T8 | T3 | C4 | overall quality | full sample |  | main | ✓ |  |  |  | 0.215** | 0.082 |  | Table 5, col (3) Overall, row Training |
+| T8 | C5 |  | overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) Overall, row ChatGPT4.0 |
+| T8 | T5 | C5 | overall quality | full sample |  | main | ✓ |  |  |  | 0.185* | 0.079 |  | Table 5, col (2) Overall, row ChatGPT4.0 |
+| T8 | C4 |  | overall quality | 1-unit increase in Education scale |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) Overall, row Training*Education |
+| T8 | T3 | C4 | overall quality | 1-unit increase in Education scale |  | main | ✓ |  |  |  | 0.032 | 0.077 |  | Table 9, col (1) Overall, row Training*Education |
+| T8 | T3 | C4 | overall quality | 1-unit increase in Education scale |  | robustness |  |  |  |  | 0.022 | 0.093 |  | Table 10, col (1) Overall, row Training*Education |
+| T8 | C4 |  | novelty | 1-unit increase in IQ score |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (8) Novelty, row Training*IQ |
+| T8 | T3 | C4 | novelty | 1-unit increase in IQ score |  | main | ✓ |  |  |  | -0.039 | 0.034 |  | Table 9, col (8) Novelty, row Training*IQ |
+| T8 | T3 | C4 | novelty | 1-unit increase in IQ score |  | robustness |  |  |  |  | -0.071 | 0.043 |  | Table 10, col (8) Novelty, row Training*IQ |
+| T8 | C7 |  | overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 13-2, col (1) Overall, row Type1 |
+| T8 | T8 | C7 | overall quality | full sample |  | main | ✓ |  |  |  | 1.011*** | 0.209 |  | Table 13-2, col (1) Overall, row Type1 |
+| T8 | C4 |  | interactive rounds | full sample |  | reference | ✓ | 201 | 6.174 |  |  |  |  | Table 14, col MeanDiff, row Interactive Round |
+| T8 | T3 | C4 | interactive rounds | full sample |  | main | ✓ | 215 | 7.837 |  | -1.663*** |  |  | Table 14, col MeanDiff, row Interactive Round |
+| T8 | C4 |  | total prompt length | full sample |  | reference | ✓ | 201 | 347.403 |  |  |  |  | Table 14, col MeanDiff, row Total Prompt Length |
+| T8 | T3 | C4 | total prompt length | full sample |  | main | ✓ | 215 | 451.214 |  | -103.811*** |  |  | Table 14, col MeanDiff, row Total Prompt Length |
+| T8 | C10 |  | overall quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 15-2, col (1) Overall, row Utilization Rate |
+| T8 | T13 | C10 | overall quality | full sample |  | main | ✓ |  |  |  | 0.635** | 0.233 |  | Table 15-2, col (1) Overall, row Utilization Rate |
+| T9 | C3 |  | motivation to continue using AI | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (1) Continue Using AI, row ChatGPT |
+| T9 | T4 | C3 | motivation to continue using AI | full sample |  | main | ✓ |  |  |  | 0.113 | 0.095 |  | Table 11, col (1) Continue Using AI, row ChatGPT |
+| T9 | C3 |  | fatigue | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (10) Fatigue, row ChatGPT |
+| T9 | T4 | C3 | fatigue | full sample |  | main | ✓ |  |  |  | -0.525*** | 0.139 |  | Table 11, col (10) Fatigue, row ChatGPT |
+| T9 | C4 |  | motivation to continue using AI | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (2) Continue Using AI, row Training |
+| T9 | T3 | C4 | motivation to continue using AI | full sample |  | main | ✓ |  |  |  | 0.265* | 0.111 |  | Table 11, col (2) Continue Using AI, row Training |
+| T9 | T3 | C4 | motivation to continue using AI | full sample |  | robustness |  |  |  |  | 0.260* | 0.11 |  | Table 12, col (2) Continue Using AI, row Training |
+| T9 | C5 |  | motivation to continue using AI | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (2) Continue Using AI, row ChatGPT4.0 |
+| T9 | T5 | C5 | motivation to continue using AI | full sample |  | main | ✓ |  |  |  | 0.214† | 0.112 |  | Table 12, col (2) Continue Using AI, row ChatGPT4.0 |
 
-### Checks: 12 failing, 521 warnings
+### Checks: 17 failing, 906 warnings
 
-- **fail** `tasks[0].soc_major_group` quote_not_found: quote not found in the PDF text (p. 5): "four common professional tasks... ranging from crafting job search cover letters to crisis management and new product de"
-- **fail** `tasks[0].task_structure` quote_not_found: quote not found in the PDF text (p. 6): "evaluate the performance of the tasks... holistic evaluation of each task output, complemented by two specific dimension"
-- **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 368 does not appear in its quote
-- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 888 exceeds sample_size 326
-- **fail** `tasks[1].results[73]` sign_disagrees: effect_value -1.663 has the opposite sign of mean difference 1.663
-- **fail** `tasks[1].results[75]` sign_disagrees: effect_value -103.811 has the opposite sign of mean difference 103.811
-- **fail** `tasks[1].results[77]` sign_disagrees: effect_value -25.703 has the opposite sign of mean difference 25.703
-- **fail** `tasks[1].results[79]` sign_disagrees: effect_value 0.022 has the opposite sign of mean difference -0.022
-- **fail** `tasks[1].results[81]` sign_disagrees: effect_value -0.476 has the opposite sign of mean difference 0.476
-- **fail** `tasks[1].results[83]` sign_disagrees: effect_value -0.614 has the opposite sign of mean difference 0.613
-- **fail** `tasks[1].results[85]` sign_disagrees: effect_value -0.534 has the opposite sign of mean difference 0.534
-- **fail** `tasks[1].results[87]` sign_disagrees: effect_value -1.51 has the opposite sign of mean difference 1.51
-- **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 496 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.116 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.136 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.128 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` n_not_in_quote: n_obs = 352 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.109 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.136 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.116 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` n_not_in_quote: n_obs = 296 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[13].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.119 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.264 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.162 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.168 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.169 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.237 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.275 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.261 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.046 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.047 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.049 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` n_not_in_quote: n_obs = 496 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 0.071 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.078 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.155 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.186 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.167 is on the cited page but not in the quote
-- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.236 is on the cited page but not in the quote
-- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.305 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.258 is on the cited page but not in the quote
-- **warn** `tasks[0].results[51].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[51].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:se` number_on_page_not_in_quote: se = 0.055 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:se` number_on_page_not_in_quote: se = 0.055 is on the cited page but not in the quote
-- **warn** `tasks[0].results[57].effect:n_obs` n_not_in_quote: n_obs = 352 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[57].effect:se` number_on_page_not_in_quote: se = 0.076 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
+- **fail** `tasks[4].results[9].effect:se` number_not_in_quote: se = 0.116 does not appear in its quote
+- **fail** `tasks[4].results[17].stats:mean` number_not_in_quote: mean = 0.387 does not appear in its quote
+- **fail** `tasks[7].results[11].effect:se` number_not_in_quote: se = 0.082 does not appear in its quote
+- **fail** `tasks[8].results[5].effect:se` number_not_in_quote: se = 0.111 does not appear in its quote
+- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 520 exceeds sample_size 326
+- **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 520 exceeds sample_size 326
+- **fail** `tasks[2].arms` n_arm_exceeds_sample: sum of n_arm 520 exceeds sample_size 326
+- **fail** `tasks[3].arms` n_arm_exceeds_sample: sum of n_arm 520 exceeds sample_size 326
+- **fail** `tasks[4].results[12]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[5].arms` n_arm_exceeds_sample: sum of n_arm 638 exceeds sample_size 326
+- **fail** `tasks[6].arms` n_arm_exceeds_sample: sum of n_arm 638 exceeds sample_size 326
+- **fail** `tasks[7].results[6]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[7].results[11]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[7].results[23]` sign_disagrees: effect_value -1.663 has the opposite sign of mean difference 1.663
+- **fail** `tasks[7].results[25]` sign_disagrees: effect_value -103.811 has the opposite sign of mean difference 103.811
+- **fail** `estimates[est_E2_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 1-1, row 0, column 1): est_E2_1, est_E3_1
+- **fail** `estimates[est_E11_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 1-2, row 0, column 3): est_E11_1, est_E12_1
+- **warn** `tasks[4].results[0].stats:n` number_on_page_not_in_quote: n = 152 is on the cited page but not in the quote
+- **warn** `tasks[4].results[1].stats:n` number_on_page_not_in_quote: n = 177 is on the cited page but not in the quote
+- **warn** `tasks[4].results[2].stats:n` number_on_page_not_in_quote: n = 191 is on the cited page but not in the quote
+- **warn** `tasks[4].results[3].stats:n` number_on_page_not_in_quote: n = 177 is on the cited page but not in the quote
+- **warn** `tasks[4].results[4].stats:n` number_on_page_not_in_quote: n = 191 is on the cited page but not in the quote
+- **warn** `tasks[4].results[5].stats:n` number_on_page_not_in_quote: n = 152 is on the cited page but not in the quote
+- **warn** `tasks[4].results[6].stats:n` number_on_page_not_in_quote: n = 191 is on the cited page but not in the quote
+- **warn** `tasks[4].results[7].stats:n` number_on_page_not_in_quote: n = 152 is on the cited page but not in the quote
+- **warn** `tasks[4].results[8].stats:n` number_on_page_not_in_quote: n = 191 is on the cited page but not in the quote
+- **warn** `tasks[4].results[9].effect:n_obs` n_not_in_quote: n_obs = 496 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[4].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
+- **warn** `tasks[4].results[10].effect:se` number_on_page_not_in_quote: se = 0.136 is on the cited page but not in the quote
+- **warn** `tasks[4].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
+- **warn** `tasks[4].results[11].effect:se` number_on_page_not_in_quote: se = 0.128 is on the cited page but not in the quote
+- **warn** `tasks[4].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
+- **warn** `tasks[4].results[12].effect:se` number_on_page_not_in_quote: se = 0.109 is on the cited page but not in the quote
+- **warn** `tasks[4].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
+- **warn** `tasks[4].results[14].effect:se` number_on_page_not_in_quote: se = 0.136 is on the cited page but not in the quote
+- **warn** `tasks[4].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
+- **warn** `tasks[4].results[16].effect:se` number_on_page_not_in_quote: se = 0.116 is on the cited page but not in the quote
+- **warn** `tasks[4].results[17].stats:n` number_on_page_not_in_quote: n = 74 is on the cited page but not in the quote
+- **warn** `tasks[4].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
+- **warn** `tasks[4].results[21].effect:se` number_on_page_not_in_quote: se = 0.162 is on the cited page but not in the quote
+- **warn** `tasks[4].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
+- **warn** `tasks[4].results[23].effect:se` number_on_page_not_in_quote: se = 0.237 is on the cited page but not in the quote
+- **warn** `tasks[4].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
+- **warn** `tasks[4].results[25].effect:se` number_on_page_not_in_quote: se = 0.046 is on the cited page but not in the quote
+- **warn** `tasks[4].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 496 is on the cited page but not in the quote
+- **warn** `tasks[4].results[27].effect:se` number_on_page_not_in_quote: se = 0.071 is on the cited page but not in the quote
+- **warn** `tasks[4].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 352 is on the cited page but not in the quote
+- **warn** `tasks[4].results[29].effect:se` number_on_page_not_in_quote: se = 0.076 is on the cited page but not in the quote
+- **warn** `tasks[4].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 350 is on the cited page but not in the quote
+- **warn** `tasks[4].results[31].effect:se` number_on_page_not_in_quote: se = 0.205 is on the cited page but not in the quote
+- **warn** `tasks[4].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 350 is on the cited page but not in the quote
+- **warn** `tasks[4].results[32].effect:se` number_on_page_not_in_quote: se = 0.198 is on the cited page but not in the quote
+- **warn** `tasks[4].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 350 is on the cited page but not in the quote
+- **warn** `tasks[4].results[34].effect:se` number_on_page_not_in_quote: se = 0.266 is on the cited page but not in the quote
+- **warn** `tasks[7].results[0].stats:n` number_on_page_not_in_quote: n = 212 is on the cited page but not in the quote
+- **warn** `tasks[7].results[1].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
+- **warn** `tasks[7].results[2].stats:n` number_on_page_not_in_quote: n = 221 is on the cited page but not in the quote
+- **warn** `tasks[7].results[3].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
+- **warn** `tasks[7].results[4].stats:n` number_on_page_not_in_quote: n = 221 is on the cited page but not in the quote
+- **warn** `tasks[7].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 638 is on the cited page but not in the quote
+- **warn** `tasks[7].results[5].effect:se` number_on_page_not_in_quote: se = 0.071 is on the cited page but not in the quote
+- **warn** `tasks[7].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 638 is on the cited page but not in the quote
+- **warn** `tasks[7].results[6].effect:se` number_on_page_not_in_quote: se = 0.082 is on the cited page but not in the quote
+- **warn** `tasks[7].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 638 is on the cited page but not in the quote
+- **warn** `tasks[7].results[8].effect:se` number_on_page_not_in_quote: se = 0.091 is on the cited page but not in the quote
+- **warn** `tasks[7].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 638 is on the cited page but not in the quote
+- **warn** `tasks[7].results[10].effect:se` number_on_page_not_in_quote: se = 0.083 is on the cited page but not in the quote
+- **warn** `tasks[7].results[11].effect:n_obs` n_not_in_quote: n_obs = 426 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[7].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 426 is on the cited page but not in the quote
+- **warn** `tasks[7].results[13].effect:se` number_on_page_not_in_quote: se = 0.079 is on the cited page but not in the quote
+- **warn** `tasks[7].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 638 is on the cited page but not in the quote
+- **warn** `tasks[7].results[15].effect:se` number_on_page_not_in_quote: se = 0.077 is on the cited page but not in the quote
+- **warn** `tasks[7].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 426 is on the cited page but not in the quote
+- **warn** `tasks[7].results[16].effect:se` number_on_page_not_in_quote: se = 0.093 is on the cited page but not in the quote
+- **warn** `tasks[7].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 638 is on the cited page but not in the quote
+- **warn** `tasks[7].results[18].effect:se` number_on_page_not_in_quote: se = 0.034 is on the cited page but not in the quote
+- **warn** `tasks[7].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 426 is on the cited page but not in the quote
 - …

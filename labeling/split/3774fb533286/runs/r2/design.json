@@ -2,27 +2,27 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "investigates the following research questions: Does AI assistance influence public sector employees’ job performance?",
-   "page": 3,
-   "_check": "page"
+   "quote": "conducted a field experiment at a public security bureau in a major Southwest China city... with 408 employees.",
+   "page": 4,
+   "_check": "fragments"
   },
   "research_design": {
    "value": "field_rct",
-   "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau",
+   "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau located in a major city in Southwest China.",
    "page": 10,
    "proposed": null,
    "_check": "page"
   },
   "identification_strategy": {
    "value": "random_assignment",
-   "quote": "we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups",
+   "quote": "we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design",
    "page": 12,
    "proposed": null,
    "_check": "page"
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups",
+   "quote": "randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design",
    "page": 12,
    "_check": "page"
   },
@@ -58,9 +58,9 @@
   "period_end_month": 8,
   "sample_size": {
    "value": 408,
-   "quote": "This stratified random assignment yielded a final sample of 408 employees",
+   "quote": "yielding a final sample of 408 employees, with 102 participants per group.",
    "page": 12,
-   "_check": "page"
+   "_check": "near_page"
   },
   "preregistered": {
    "value": "no",
@@ -68,15 +68,24 @@
    "page": 13,
    "_check": "page"
   },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
   "incentivized": {
    "value": "not_stated",
-   "quote": "Performance was rated by a panel of three senior evaluators",
-   "page": 13,
-   "_check": "page"
+   "quote": "",
+   "page": 0
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "Does AI assistance influence public sector employees’ job performance?",
+   "quote": "Does AI assistance influence public sector employees’ job performance? Through what psychological or behavioural mechanisms does this influence operate?",
    "page": 3,
    "proposed": null,
    "_check": "page"
@@ -84,7 +93,7 @@
   "focus_topic_secondary": {
    "value": [],
    "quote": "",
-   "page": 3,
+   "page": 0,
    "proposed": null
   },
   "focus_dimension": {
@@ -95,28 +104,273 @@
    "page": 3,
    "_check": "page"
   },
-  "study_notes": "The study aggregates a simple task and a complex task in a 2x2 factorial design, evaluating both performance and innovative work behavior.",
+  "study_notes": "The study evaluates a 2x2 field RCT of AI assistance and task complexity on police traffic enforcement workers' task performance and innovative work behaviors.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "The paper explicitly states its experimental design, sampling, and assignment."
+    "notes": "Research design, sampling size, and period are clearly described by the authors."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Traffic enforcement tasks",
+   "task_name": "Traffic violation processing (simple tasks)",
    "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "confirming or revising the system’s recommended liability assessment based on contextual evidence and domain knowledge.",
+    "value": "analytical_problem_solving",
+    "quote": "manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties",
     "page": 11,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "33",
-    "quote": "conducted a randomized field experiment in the traffic division of a public security bureau",
+    "quote": "traffic division of a public security bureau",
+    "page": 10,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "a single overall rating from 1 (very poor) to 5 (excellent) was assigned using predefined behavioural anchors.",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties",
+    "page": 11,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Employees are required to manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties within the regulatory range",
+    "quote": "Employees are required to manually review these files for factual accuracy, validate the applicability of legal articles, and make final decisions regarding penalties within the regulatory range",
+    "page": 11,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The traffic violation task was categorized as relatively simple, involving lower skill variety and task identity, moderate significance... limited autonomy... and immediate, clear feedback",
+    "quote": "The traffic violation task was categorized as relatively simple, involving lower skill variety and task identity, moderate significance... limited autonomy... and immediate, clear feedback",
+    "page": 12,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "The traffic violation task was categorized as relatively simple, involving lower skill variety and task identity... limited autonomy",
+    "quote": "The traffic violation task was categorized as relatively simple, involving lower skill variety and task identity... limited autonomy",
+    "page": 12,
+    "_check": "fragments"
+   },
+   "resources_context": {
+    "value": "generates structured case files, including annotated video evidence and an initial legal code match.",
+    "quote": "generates structured case files, including annotated video evidence and an initial legal code match.",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_notes": "Classified as simple task by the authors.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "non-AI-assisted simple task group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "employees in the non-AI (manual) condition",
+      "page": 11,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "employees in the non-AI (manual) condition",
+      "quote": "employees in the non-AI (manual) condition",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "employees in the non-AI (manual) condition",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "employees in the non-AI (manual) condition",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major city in Southwest China",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 102,
+      "quote": "with 102 participants per group.",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "Employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and documentation without AI assistance.",
+      "quote": "employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and documentation without AI assistance.",
+      "page": 11
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm size and baseline conditions are explicitly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "AI-assisted simple task group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AI-assisted participants",
+      "quote": "AI-assisted participants",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "AI-assisted participants",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "AI-assisted participants",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major city in Southwest China",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 102,
+      "quote": "with 102 participants per group.",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "AI-assisted participants received structured decision support-such as automated evidence retrieval, image processing, and preliminary legal suggestions",
+      "quote": "AI-assisted participants received structured decision support-such as automated evidence retrieval, image processing, and preliminary legal suggestions",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "AI-based traffic management system",
+      "quote": "AI-based traffic management system",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "generates structured case files, including annotated video evidence and an initial legal code match. Employees are required to manually review these files... and make final decisions",
+      "page": 11,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Employees are required to manually review these files",
+      "page": 11,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "functioning as a decision-support tool rather than an autonomous agent.",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "randomly assigned them evenly across four experimental groups",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm properly described regarding AI capabilities, role, and usage mandates."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure securely detailed by author."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "All complexity dimensions well described via the distinct comparisons of simple vs complex."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Traffic accident handling (complex tasks)",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "collecting witness testimonies, verifying the accuracy of AI-identified elements... confirming or revising the system’s recommended liability assessment",
+    "page": 11,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "33",
+    "quote": "traffic division of a public security bureau",
     "page": 10,
     "_check": "page"
    },
@@ -133,38 +387,39 @@
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Employees needed domain knowledge in traffic laws, legal manuals, evidence gathering, and liability assessment.",
-    "quote": "confirming or revising the system’s recommended liability assessment based on contextual evidence and domain knowledge.",
+    "value": "requires high skill variety (e.g. integrating verbal testimony, physical evidence, and insights from AI-supported visual analysis)",
+    "quote": "requires high skill variety (e.g. integrating verbal testimony, physical evidence, and insights from AI-supported visual analysis)",
     "page": 11,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "The objective was to determine liability or assess violations and produce a report. The route for simple tasks was clear, while complex tasks required inferring liability from ambiguous evidence.",
-    "quote": "Complex government tasks-such as incident investigation, regulatory enforcement, or high-stakes service allocation-require employees to apply professional discretion",
-    "page": 8,
-    "_check": "page"
+    "value": "substantial autonomy (especially when interpreting ambiguous evidence), and often delayed or ambiguous feedback.",
+    "quote": "substantial autonomy (especially when interpreting ambiguous evidence), and often delayed or PUBLIC MANAGEMENT REVIEW",
+    "page": 11,
+    "model_quote": "substantial autonomy (especially when interpreting ambiguous evidence), and often delayed or ambiguous feedback.",
+    "_check": "snapped"
    },
    "interdependence": {
-    "value": "Officers handled cases from start to finish, integrating visual analysis, testimonies, and physical evidence to reach a conclusion.",
-    "quote": "officers manage cases from start to finish",
+    "value": "strong task identity (officers manage cases from start to finish), high task significance (affecting legal accountability and road safety)",
+    "quote": "strong task identity (officers manage cases from start to finish), high task significance (affecting legal accountability and road safety)",
     "page": 11,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Employees utilized surveillance footage, witness testimonies, physical evidence, printed legal manuals, and standard forms.",
-    "quote": "surveillance footage and uses image recognition to identify key visual indicators such as vehicle positions, debris locations, and collision points.",
+    "value": "manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies, consulting printed legal manuals",
+    "quote": "manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies, consulting printed legal manuals",
     "page": 11,
     "_check": "page"
    },
-   "task_notes": "The paper combines simple tasks (traffic violations) and complex tasks (traffic accidents) in its 2x2 design. They are aggregated here as requested.",
+   "task_notes": "Classified as complex task by the authors.",
    "arms": [
     {
-     "arm_id": "C",
-     "arm_label": "non-AI-assisted group",
+     "arm_id": "C2",
+     "arm_label": "non-AI-assisted complex task group",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "employees in the non-AI (manual) condition must manually gather all relevant data from scratch.",
+      "quote": "employees in the non-AI (manual) condition",
       "page": 11,
       "proposed": null
      },
@@ -176,21 +431,20 @@
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "experiment in the traffic division of a public security bureau",
-      "page": 10,
+      "quote": "employees in the non-AI (manual) condition",
+      "page": 11,
       "proposed": null,
-      "model_quote": "employees in the traffic division of a public security bureau",
-      "_check": "snapped"
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "traffic division of a public security bureau",
-      "page": 10,
+      "quote": "employees in the non-AI (manual) condition",
+      "page": 11,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "a randomized field experiment in the traffic division of a public security bureau located in a major city in Southwest China.",
+      "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau",
       "page": 10,
       "_check": "page"
      },
@@ -198,83 +452,86 @@
       "value": [
        "China"
       ],
-      "quote": "a major city in Southwest China.",
+      "quote": "major city in Southwest China",
       "page": 10,
       "_check": "page"
      },
      "n_arm": {
-      "value": 204,
+      "value": 102,
       "quote": "with 102 participants per group.",
       "page": 12
      },
      "arm_description": {
-      "value": "Employees manually performed all steps of case processing, including gathering evidence, consulting manuals, and writing incident reports.",
-      "quote": "employees in the non-AI (manual) condition must manually gather all relevant data from scratch.",
+      "value": "manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies, consulting printed legal manuals, and writing full-length incident reports without algorithmic support.",
+      "quote": "manually gather all relevant data from scratch. This includes recording physical details of the accident scene, obtaining oral testimonies, consulting printed legal manuals, and writing full-length incident reports without algorithmic support.",
       "page": 11
      },
-     "arm_notes": "Combines simple and complex task baseline groups.",
+     "arm_notes": null,
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 11
+      "page": 0
      },
      "ai_role": {
       "value": "none",
-      "quote": "employees in the non-AI (manual) condition must manually gather all relevant data from scratch.",
-      "page": 11,
-      "proposed": null,
-      "_check": "page"
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
      },
      "is_agentic": {
       "value": null,
       "quote": "",
-      "page": 11
+      "page": 0
      },
      "ai_measure": {
       "value": null,
       "quote": "",
-      "page": 11
+      "page": 0
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Sample characteristics and control assignments are clear."
+       "notes": "Arm correctly populated according to manual accident handling protocols."
       }
      }
     },
     {
-     "arm_id": "T1",
-     "arm_label": "AI-assisted group",
+     "arm_id": "T2",
+     "arm_label": "AI-assisted complex task group",
      "is_baseline": false,
      "control_type": {
       "value": null,
       "quote": "",
-      "page": 12,
+      "page": 0,
       "proposed": null
      },
      "sample_population": {
-      "value": "employees assigned to AI-assisted groups",
-      "quote": "employees assigned to AI-assisted groups",
+      "value": "AI-assisted participants",
+      "quote": "AI-assisted participants",
       "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "experiment in the traffic division of a public security bureau",
-      "page": 10,
+      "quote": "AI-assisted participants",
+      "page": 12,
       "proposed": null,
-      "model_quote": "employees in the traffic division of a public security bureau",
-      "_check": "snapped"
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "traffic division of a public security bureau",
-      "page": 10,
+      "quote": "AI-assisted participants",
+      "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "a randomized field experiment in the traffic division of a public security bureau located in a major city in Southwest China.",
+      "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau",
       "page": 10,
       "_check": "page"
      },
@@ -282,32 +539,38 @@
       "value": [
        "China"
       ],
-      "quote": "a major city in Southwest China.",
+      "quote": "major city in Southwest China",
       "page": 10,
       "_check": "page"
      },
      "n_arm": {
-      "value": 204,
+      "value": 102,
       "quote": "with 102 participants per group.",
       "page": 12
      },
      "arm_description": {
-      "value": "Employees used an AI system that automatically retrieved footage, identified key visual elements, and recommended liability assessments or penalties.",
-      "quote": "AI-assisted participants received structured decision support-such as automated evidence retrieval, image processing, and preliminary legal suggestions",
-      "page": 12
+      "value": "AI system automatically retrieves surrounding surveillance footage and uses image recognition to identify key visual indicators... These AI-supported visual analyses help officers in assessing the accident",
+      "quote": "AI system automatically retrieves surrounding surveillance footage and uses image recognition to identify key visual indicators... These AI-supported visual analyses help officers in assessing the accident",
+      "page": 11
      },
-     "arm_notes": "Combines simple and complex task treatment groups.",
+     "arm_notes": null,
      "ai_model": {
-      "value": "an advanced AI-based traffic management system",
-      "quote": "an advanced AI-based traffic management system",
+      "value": "AI-based traffic management system",
+      "quote": "AI-based traffic management system",
       "page": 11,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "functioning as a decision-support tool rather than an autonomous agent.",
+      "quote": "confirming or revising the system’s recommended liability assessment",
       "page": 11,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "All employees assigned to AI-assisted groups received standardized training",
+      "page": 12,
       "_check": "page"
      },
      "is_agentic": {
@@ -318,14 +581,14 @@
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design",
+      "quote": "randomly assigned them evenly across four experimental groups",
       "page": 12,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment intervention details are transparent."
+       "notes": "Treatment detailed adequately in the text."
       }
      }
     }
@@ -333,11 +596,257 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task descriptions are specific regarding content and structure."
+     "notes": "Task and complexity distinctly covered by authors' complex task explanation."
     },
     "complexity": {
      "level": "high",
-     "notes": "Information about task cognitive demands is well-supported."
+     "notes": "Job characteristics model utilized by authors validates these components."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Pooled over T1 and T2",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 0,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "33",
+    "quote": "traffic division of a public security bureau",
+    "page": 10,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "a single overall rating from 1 (very poor) to 5 (excellent) was assigned using predefined behavioural anchors.",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "knowledge_education": {
+    "value": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "quote": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "page": 11,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "quote": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "page": 11,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "quote": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "page": 11,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "quote": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_notes": "Pooled analysis of both T1 (simple) and T2 (complex) tasks.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "non-AI-assisted overall/pooled group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "employees in the no-AI group",
+      "page": 16,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "employees in the no-AI group",
+      "quote": "employees into two groups",
+      "page": 12,
+      "model_quote": "employees in the no-AI group",
+      "_check": "snapped"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "employees into two groups",
+      "page": 12,
+      "proposed": null,
+      "model_quote": "employees in the no-AI group",
+      "_check": "snapped"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "employees into two groups",
+      "page": 12,
+      "model_quote": "employees in the no-AI group",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major city in Southwest China",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 204,
+      "quote": "we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "In the manual group, employees independently perform the full process",
+      "quote": "In the manual group, employees independently perform the full process",
+      "page": 11
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Pooled baseline is straightforward to deduce."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "AI-assisted overall/pooled group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Employees who received AI assistance",
+      "quote": "Employees who received AI assistance",
+      "page": 16,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Employees who received AI assistance",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Employees who received AI assistance",
+      "page": 16,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We conducted a randomized field experiment in the traffic division of a public security bureau",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major city in Southwest China",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 204,
+      "quote": "we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "AI-assisted participants received structured decision support",
+      "quote": "AI-assisted participants received structured decision support",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "AI-based traffic management system",
+      "quote": "AI-based traffic management system",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "confirming or revising the system’s recommended liability assessment",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "All employees assigned to AI-assisted groups received standardized training",
+      "page": 12,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "functioning as a decision-support tool rather than an autonomous agent.",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "randomly assigned them evenly across four experimental groups",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Pooled treatment accurately reflects total treated conditions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Pooled task details."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "Complexity is pooled, rendering standard descriptive measures composite."
     }
    }
   }

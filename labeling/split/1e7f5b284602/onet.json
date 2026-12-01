@@ -1,27 +1,22 @@
 {
  "record_id": "1e7f5b284602",
  "model": "gemini-3.1-pro-preview",
- "at": "2026-11-01T08:48:30",
+ "at": "2026-11-30T23:26:52",
  "usage": {
-  "input_tokens": 18100,
-  "output_tokens": 1101,
-  "thinking_tokens": 13793
+  "input_tokens": 38326,
+  "output_tokens": 2286,
+  "thinking_tokens": 30520
  },
- "cost": 0.214928,
+ "cost": 0.470324,
  "tasks": [
   {
    "task_id": "T1",
-   "name": "Head-to-head VQA comparison",
+   "name": "VQA head-to-head comparison",
    "gwas": [
     {
      "gwa_id": "4.A.2.b.1",
      "gwa_title": "Making Decisions and Solving Problems",
-     "why": "The ophthalmologists apply medical knowledge to evaluate images and solve clinical problems by answering open-ended questions regarding etiology and treatments."
-    },
-    {
-     "gwa_id": "4.A.1.b.1",
-     "gwa_title": "Identifying Objects, Actions, and Events",
-     "why": "The task requires observing and identifying eye diseases or clinical features directly from the provided medical images."
+     "why": "The ophthalmologists analyze patient cases and clinical records to answer open-ended clinical questions regarding disease definitions, treatments, and prognosis, which constitutes solving complex medical problems."
     }
    ],
    "iwas": [
@@ -29,54 +24,66 @@
      "iwa_id": "4.A.2.b.1.I06",
      "iwa_title": "Diagnose health conditions or disorders.",
      "gwa_id": "4.A.2.b.1",
-     "why": "Ophthalmologists answer clinical questions regarding eye diseases, etiology, and treatments based on images, which involves diagnosing health conditions."
+     "why": "The ophthalmologists use their clinical knowledge to answer questions regarding disease definitions, treatments, and prognosis, which is part of diagnosing health conditions."
     }
    ]
   },
   {
    "task_id": "T2",
-   "name": "Multicountry reader study for common diseases",
+   "name": "Multicountry reader study for vision-threatening eye disease screening",
    "gwas": [
     {
      "gwa_id": "4.A.1.b.1",
      "gwa_title": "Identifying Objects, Actions, and Events",
-     "why": "The ophthalmologists are identifying and categorizing visual information from retinal images to detect the presence or absence of vision-threatening eye diseases."
+     "why": "The ophthalmologists are identifying and categorizing signs of eye diseases in color fundus photographs to provide a diagnosis."
     }
    ],
-   "iwas": [
-    {
-     "iwa_id": "4.A.1.b.1.I01",
-     "iwa_title": "Mark materials or objects for identification.",
-     "gwa_id": "4.A.1.b.1",
-     "why": "The ophthalmologists evaluated the CFP image materials, providing a binary yes/no detection that effectively marks the images for disease identification."
-    }
-   ]
+   "iwas": []
   },
   {
    "task_id": "T3",
-   "name": "Reader study for rare disease",
+   "name": "Multicountry reader study for cross-modality detection of DME",
    "gwas": [
     {
      "gwa_id": "4.A.1.b.1",
      "gwa_title": "Identifying Objects, Actions, and Events",
-     "why": "Diagnosing rare eye diseases involves identifying and categorizing visual information from clinical fundus photographs to recognize specific conditions."
+     "why": "The ophthalmologists are identifying a specific medical condition (DME) by categorizing and recognizing visual features in fundus photographs."
     }
    ],
    "iwas": []
   },
   {
    "task_id": "T4",
+   "name": "Reader study for rare disease diagnosis",
+   "gwas": [
+    {
+     "gwa_id": "4.A.2.b.1",
+     "gwa_title": "Making Decisions and Solving Problems",
+     "why": "The ophthalmologists analyze clinical records and images to solve a diagnostic problem and choose the top two most probable diagnoses."
+    }
+   ],
+   "iwas": [
+    {
+     "iwa_id": "4.A.2.b.1.I06",
+     "iwa_title": "Diagnose health conditions or disorders.",
+     "gwa_id": "4.A.2.b.1",
+     "why": "The ophthalmologists generated the top two probable diagnoses for rare eye diseases based on clinical records and images."
+    }
+   ]
+  },
+  {
+   "task_id": "T5",
    "name": "Reader study for image report writing",
    "gwas": [
     {
-     "gwa_id": "4.A.2.a.4",
-     "gwa_title": "Analyzing Data or Information",
-     "why": "The ophthalmologists must interpret medical images, which requires analyzing the visual data to identify clinical facts and findings."
-    },
-    {
      "gwa_id": "4.A.3.b.6",
      "gwa_title": "Documenting/Recording Information",
-     "why": "The primary goal of the task is drafting professional medical image reports, which involves recording the interpreted information in written form."
+     "why": "The ophthalmologists write clinical FFA reports, which involves entering and recording their medical findings in written form."
+    },
+    {
+     "gwa_id": "4.A.2.a.4",
+     "gwa_title": "Analyzing Data or Information",
+     "why": "The task requires ophthalmologists to interpret clinical images by breaking down the visual information to identify underlying facts and medical conditions before writing the report."
     }
    ],
    "iwas": [
@@ -84,29 +91,29 @@
      "iwa_id": "4.A.3.b.6.I06",
      "iwa_title": "Prepare health or medical documents.",
      "gwa_id": "4.A.3.b.6",
-     "why": "The ophthalmologists drafted professional medical reports based on FFA images."
+     "why": "The ophthalmologists wrote FFA clinical reports based on the images."
     },
     {
      "iwa_id": "4.A.2.a.4.I06",
      "iwa_title": "Analyze health or medical data.",
      "gwa_id": "4.A.2.a.4",
-     "why": "The task involved interpreting retinal images using clinical medical knowledge."
+     "why": "The ophthalmologists interpreted clinical images to gather the information needed for their reports."
     }
    ]
   },
   {
-   "task_id": "T5",
-   "name": "Real-world study in primary care center",
+   "task_id": "T6",
+   "name": "Real-world study at primary care center",
    "gwas": [
-    {
-     "gwa_id": "4.A.1.b.1",
-     "gwa_title": "Identifying Objects, Actions, and Events",
-     "why": "The primary care provider identifies information by categorizing and recognizing specific eye diseases based on patient examinations."
-    },
     {
      "gwa_id": "4.A.4.a.5",
      "gwa_title": "Assisting and Caring for Others",
-     "why": "The task involves providing direct medical attention and evaluation to real-world patients during the clinical study."
+     "why": "The provider offers medical attention to patients by screening them for vision-threatening conditions at a primary care center."
+    },
+    {
+     "gwa_id": "4.A.1.b.1",
+     "gwa_title": "Identifying Objects, Actions, and Events",
+     "why": "The task's explicit goal is to examine and identify retinal diseases, which involves recognizing and categorizing medical symptoms."
     }
    ],
    "iwas": [
@@ -114,50 +121,56 @@
      "iwa_id": "4.A.4.a.5.I03",
      "iwa_title": "Administer basic health care or medical treatments.",
      "gwa_id": "4.A.4.a.5",
-     "why": "The primary care provider evaluates patients and performs medical examinations to detect eye diseases, which falls under administering basic health care."
+     "why": "The junior primary care provider screened patients for eye diseases, which is a form of administering basic health care."
     }
    ]
   },
   {
-   "task_id": "T6",
-   "name": "Real-world study in tertiary care center (CFP)",
-   "gwas": [
-    {
-     "gwa_id": "4.A.1.b.1",
-     "gwa_title": "Identifying Objects, Actions, and Events",
-     "why": "The task's goal is to identify eye diseases based on CFP examinations, which involves categorizing information and recognizing differences to detect medical conditions."
-    }
-   ],
-   "iwas": []
-  },
-  {
    "task_id": "T7",
-   "name": "Real-world study in tertiary care center (CFP + OCT)",
+   "name": "Real-world study at tertiary care center (CFP only)",
    "gwas": [
     {
      "gwa_id": "4.A.1.b.1",
      "gwa_title": "Identifying Objects, Actions, and Events",
-     "why": "The junior ophthalmologists use their diagnostic skills to categorize and detect eye diseases based on CFP and OCT examinations."
+     "why": "The ophthalmologists examine color fundus photographs to identify retinal diseases in patients, which involves categorizing and recognizing specific medical conditions."
     }
    ],
    "iwas": []
   },
   {
    "task_id": "T8",
-   "name": "Double-masked RCT for clinical evidence of EyeFM copilot",
+   "name": "Real-world study at tertiary care center (CFP and OCT)",
+   "gwas": [
+    {
+     "gwa_id": "4.A.1.b.1",
+     "gwa_title": "Identifying Objects, Actions, and Events",
+     "why": "The ophthalmologists identified retinal diseases from CFP and OCT, which involves recognizing differences and categorizing information."
+    }
+   ],
+   "iwas": []
+  },
+  {
+   "task_id": "T9",
+   "name": "Double-masked RCT for fundus disease screening",
    "gwas": [
     {
      "gwa_id": "4.A.4.a.5",
      "gwa_title": "Assisting and Caring for Others",
-     "why": "The ophthalmologists provide medical attention to patients by screening for fundus diseases, diagnosing conditions, and offering referrals and suggestions."
+     "why": "The ophthalmologists provide medical attention to patients by screening for fundus diseases and recommending referral or treatment."
     }
    ],
    "iwas": [
     {
+     "iwa_id": "4.A.4.a.5.I12",
+     "iwa_title": "Treat injuries, illnesses, or diseases.",
+     "gwa_id": "4.A.4.a.5",
+     "why": "Ophthalmologists performed fundus disease management and provided treatment suggestions, which involves treating illnesses or diseases."
+    },
+    {
      "iwa_id": "4.A.4.a.5.I01",
      "iwa_title": "Assist others to access additional services or resources.",
      "gwa_id": "4.A.4.a.5",
-     "why": "Ophthalmologists referred participants to access additional medical services for their fundus diseases."
+     "why": "The ophthalmologists provided referral suggestions to help patients access additional medical services."
     }
    ]
   }

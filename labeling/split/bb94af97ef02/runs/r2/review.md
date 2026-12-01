@@ -1,6 +1,6 @@
 # Split extraction, a trial — Mind and the Machine: How Does Generative Artificial Intelligence Usage Affect the Coding Performance of Developers? (bb94af97ef02)
 
-Four passes run 2026-11-17 11:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 42,619 input and 25,744 output tokens, about $0.39. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:37 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 46,251 input and 27,213 output tokens, about $0.42. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,85 +8,87 @@ Four passes run 2026-11-17 11:40 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Field Study of Coding Performance | Observational field study evaluating the number of user stories completed by developers over 27 weeks in a global IT organization. | 201 developers | p. 8 ✓ “To address our research questions, we collected coding-related data from the organization’s developers between September 1, 2023, and March 1, 2024.” |
-| T2 | Online Experiment on Coding Tasks | An online randomized controlled experiment where participants complete five commonly used coding tasks. | 253 developers | p. 14 ✓ “Study 2 employs a two-by-one between-subjects experimental design by randomly assigning developers to one of two conditions: with or without access to GenAI tools.” |
-| T3 | Workplace Coding Quality Survey | A survey assessing the relationship between regular GenAI usage in the workplace and self-assessed coding quality. | 253 developers | p. 21 ✓ “we gathered data on developers’ regular GenAI usage and their self-assessed coding quality performance during our online experiment.” |
-| T4 | Complementary Online Experiment | An online experiment using five more complex coding tasks from the APPS dataset to evaluate coding performance and cognitive load. | 272 developers | p. 22 ✓ “We also conducted a complementary online experiment, aiming to improve the Study 2 experiment from the following aspects: using more complex coding tasks” |
+| T1 | Workplace coding | Developers completing coding tasks (user stories) at a global mid-sized IT organization. | 201 developers | p. 9 ✓ “we collected coding-related data from the organization’s developers between September 1, 2023, and March 1, 2024. GenAI tool usage was introduced on October 1, 2023.” |
+| T2 | Online coding experiment | Completing up to five coding tasks in an online experiment. | 253 developers from Prolific | p. 15 ✓ “Participants were then asked to complete five commonly used coding tasks... participants were required to complete the first task, while the remaining four tasks were voluntary.” |
+| T3 | Workplace coding (self-reported) | Self-assessed coding quality performance in regular workplace tasks over the last week. | 253 developers from Prolific | p. 21 ✓ “we gathered data on developers’ regular GenAI usage and their self-assessed coding quality performance during our online experiment.” |
+| T4 | Complementary online coding experiment | Replication of the online experiment using five more complex coding tasks from the APPS dataset. | 272 developers | p. 23 ✓ “We also conducted a complementary online experiment... we collected 272 valid developers using the same process as Study 2.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Without GenAI usage | Completed coding tasks without generative AI tools. | Developers who did not report using GenAI tools. |  |  | p. 8 ✓ “we identify developers who reported using a GenAI tool during the observational period as treated users and those who did not as control users.” |
-| T1 | T1 |  |  | With GenAI usage | Used generative AI tools (e.g., GitHub Copilot, ChatGPT, Gemini) to complete user stories. | Developers who opted to use GenAI tools. |  |  | p. 8 ✓ “developers using GenAI tools were classified as the treatment group. Developers were required to disclose whether they used these tools when completing their coding tasks.” |
-| C2 | T2 | yes | no_ai_concurrent | Without GenAI usage | Completed coding tasks without access to GenAI tools. | Developers randomly assigned to not use GenAI. | 133 | p. 16 ✓ “Without GenAI usage” | p. 14 ✓ “In the condition where GenAI usage was not permitted, the interface was not provided, and additional restrictions were implemented to prevent participants from copying and pasting” |
-| T2 | T2 |  |  | With GenAI usage | Provided a ChatGPT interaction interface to assist with coding tasks. | Developers randomly assigned to use GenAI. | 120 | p. 16 ✓ “With GenAI usage” | p. 14 ✓ “For the experimental condition allowing GenAI usage, we developed a ChatGPT interaction interface (shown in Figure 4a) that enables developers to ask questions” |
-| C3 | T2 | yes | other_ai | Did not use direct acceptance | Used ChatGPT but did not directly accept content. | GenAI users who did not adopt direct acceptance. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
-| T3 | T2 |  |  | Direct acceptance | Direct acceptance of content or coding suggestions from generative AI tools. | GenAI users who directly applied code suggestions. |  |  | p. 19 ✓ “developers who directly apply code suggestions from ChatGPT experience an increase in coding quantity” |
-| C4 | T2 | yes | other_ai | Did not use adaptation | Used ChatGPT but did not adapt or modify content. | GenAI users who did not adopt adaptation. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
-| T4 | T2 |  |  | Adaptation | Adaptation or modification of content or coding suggestions from generative AI tools. | GenAI users who adapted or modified suggestions. |  |  | p. 19 ✓ “developers who adapt or modify the code generated by ChatGPT demonstrate improvements in coding accuracy.” |
-| C5 | T2 | yes | other_ai | Did not use improving | Used ChatGPT but not as a tool for improving or correcting code. | GenAI users who did not use the tool for improving. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
-| T5 | T2 |  |  | Improving Codes | Using generative AI as a tool for improving or correcting code. | GenAI users who used the tool for correction or improvement. |  |  | p. 19 ✓ “using generative AI tools for correction or improvement purposes enhanced developers’ coding accuracy but reduced their coding speed.” |
-| C6 | T2 | yes | other_ai | Did not use ideation | Used ChatGPT but not to generate general ideas. | GenAI users who did not use the tool for ideation. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
-| T6 | T2 |  |  | Ideation | Using generative AI to generate general ideas while coding independently. | GenAI users who used the tool for ideation. |  |  | p. 19 ✓ “using generative AI as an ideation tool, where it helps generate ideas for coding tasks, improved coding accuracy without significantly affecting coding speed.” |
-| C7 | T2 | yes | other_ai | Did not use debugging | Used ChatGPT but not to debug code. | GenAI users who did not use the tool for debugging. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
-| T7 | T2 |  |  | Debugging | Using generative AI to debug code. | GenAI users who used the tool for debugging. |  |  | p. 19 ✓ “using generative AI as a debugging tool significantly improved coding accuracy but negatively affected coding speed.” |
-| C8 | T3 | yes | no_ai_concurrent | Without GenAI usage in workplace | Did not regularly use generative AI tools in the workplace. | Developers who reported not using GenAI regularly. |  |  | p. 21 ✓ “We then regressed these quality measures on the self-reported GenAI usage in the workplace.” |
-| T8 | T3 |  |  | With GenAI usage in workplace | Regularly used generative AI tools in the workplace. | Developers who reported using GenAI regularly. |  |  | p. 21 ✓ “We then regressed these quality measures on the self-reported GenAI usage in the workplace.” |
-| C9 | T4 | yes | no_ai_concurrent | Without GenAI usage (Complex tasks) | Completed complex coding tasks without GenAI. | Developers randomly assigned to the control group. |  |  | p. 22 ✓ “To test the robustness of our findings, we also used five more complex coding tasks.” |
-| T9 | T4 |  |  | With GenAI usage (Complex tasks) | Completed complex coding tasks with access to GenAI. | Developers randomly assigned to the GenAI group. |  |  | p. 22 ✓ “To test the robustness of our findings, we also used five more complex coding tasks.” |
+| C | T1 | yes | no_ai_concurrent | Without GenAI usage | Did not use GenAI tools during the week. | Developers at the IT firm. |  |  | p. 9 ✓ “For our study, we identify developers who reported using a GenAI tool during the observational period as treated users and those who did not as control users.” |
+| T1 | T1 |  |  | With GenAI usage | Used GenAI tools (GitHub Copilot, ChatGPT, Gemini). | Developers at the IT firm. |  |  | p. 9 ✓ “developers using GenAI tools were classified as the treatment group. Developers were required to disclose whether they used these tools when completing their coding tasks.” |
+| C2 | T2 | yes | no_ai_concurrent | Without ChatGPT | No access to ChatGPT interface, restricted from copying and pasting to avoid external GenAI use. | Developers from Prolific | 133 | p. 16 ✓ “Without GenAI usage \| 133 \|” | p. 15 ✓ “In the condition where GenAI usage was not permitted, the interface was not provided, and additional restrictions were implemented to prevent participants from copying and pasting content to answer coding questions” |
+| T2 | T2 |  |  | With ChatGPT | Provided with a ChatGPT interaction interface to ask coding-related queries. | Developers from Prolific | 120 | p. 16 ✓ “With GenAI usage \| 120 \|” | p. 15 ✓ “For the experimental condition allowing GenAI usage, we developed a ChatGPT interaction interface (shown in Figure 4a) that enables developers to ask questions during the online experiment.” |
+| C3 | T2 | yes | other | ChatGPT users without direct acceptance | Did not use direct acceptance style. | Developers in the ChatGPT condition. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
+| T3 | T2 |  |  | ChatGPT users with direct acceptance | Direct acceptance of content or coding suggestions. | Developers in the ChatGPT condition. |  |  | p. 19 ✓ “/modification of content or coding suggestions from generative AI tools” |
+| C4 | T2 | yes | other | ChatGPT users without adaptation | Did not use adaptation style. | Developers in the ChatGPT condition. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
+| T4 | T2 |  |  | ChatGPT users with adaptation | Adaptation/modification of content or coding suggestions. | Developers in the ChatGPT condition. |  |  | p. 20 ✓ “Adaptation/modification of content or coding suggestions from generative AI tools” |
+| C5 | T2 | yes | other | ChatGPT users without improving codes | Did not use improving style. | Developers in the ChatGPT condition. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
+| T5 | T2 |  |  | ChatGPT users with improving codes | Using generative AI as a tool for improving or correcting code. | Developers in the ChatGPT condition. |  |  | p. 20 ✓ “Using generative AI as a tool for improving or correcting code” |
+| C6 | T2 | yes | other | ChatGPT users without ideation | Did not use ideation style. | Developers in the ChatGPT condition. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
+| T6 | T2 |  |  | ChatGPT users with ideation | Using generative AI to generate general ideas. | Developers in the ChatGPT condition. |  |  | p. 20 ✓ “Using generative AI to generate general ideas while coding independently” |
+| C7 | T2 | yes | other | ChatGPT users without debugging | Did not use debugging style. | Developers in the ChatGPT condition. |  |  | p. 19 ✓ “We conducted regression analyses comparing the coding performance of developers who used specific generative AI interaction styles with that of developers who did not.” |
+| T7 | T2 |  |  | ChatGPT users with debugging | Using generative AI to debug code. | Developers in the ChatGPT condition. |  |  | p. 20 ✓ “Using generative AI to debug code.” |
+| C8 | T3 | yes | no_ai_concurrent | Without workplace GenAI usage | Did not use GenAI in the workplace. | Developers from Prolific |  |  | p. 21 ✓ “We then regressed these quality measures on the self-reported GenAI usage in the workplace.” |
+| T8 | T3 |  |  | With workplace GenAI usage | Used generative AI tools in the workplace over the last week. | Developers from Prolific |  |  | p. 16 ✓ “Participants were directed to answer questions about their regular interactions with GenAI tools in their workplace” |
+| C9 | T4 | yes | no_ai_concurrent | Without ChatGPT (complex tasks) | No access to ChatGPT for complex tasks. | Developers in the complementary experiment. |  |  | p. 23 ✓ “we collected 272 valid developers using the same process as Study 2.” |
+| T9 | T4 |  |  | With ChatGPT (complex tasks) | Provided with ChatGPT for complex tasks. | Developers in the complementary experiment. |  |  | p. 23 ✓ “generative AI use significantly enhances developers’ coding performance across both simple and complex tasks.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| NumStories | Number of user stories completed | stories per week | up | performance | output_count | productivity_time | worker | Evaluated by the organization based on completed work. | p. 8 ✓ “The organization evaluates developers’ coding performance based on the number of user stories they complete each week.” |
-| LogNumStories | Log transformation of the number of user stories completed | log stories | up | performance | output_count | productivity_time | worker | Calculated as the natural logarithm of the number of user stories completed. | p. 8 ✓ “The average number of user stories completed weekly is 5.971, with a corresponding log-transformed value of 1.924.” |
-| NumCodes | Number of coding tasks completed | tasks | up | performance | output_count | productivity_time | worker | Counted the number of coding tasks finished by the participant. | p. 16 ✓ “We measured coding quantity using the number of coding tasks completed (#codes)” |
-| Accuracy | Percentage of correct answers across the five coding tasks | percentage | up | performance | pass_rate | productivity_quality | output | Evaluated the correctness of the answers submitted for the coding tasks. | p. 16 ✓ “coding quality using the percentage of correct answers across the five coding tasks (accuracy).” |
-| Reliability | Self-assessed code reliability | score | up | subjective |  | productivity_quality | worker | Self-reported on a survey scale. | p. 21 ✓ “Specifically, we asked, 'How do you evaluate the reliability of the code you wrote over the last week?'” |
-| Complexity | Self-assessed code complexity | score | down | subjective |  | productivity_quality | worker | Self-reported on a survey scale. | p. 21 ✓ “'How do you evaluate the complexity of the code you wrote over the last week?'” |
-| Reusability | Self-assessed code reusability | score | up | subjective |  | productivity_quality | worker | Self-reported on a survey scale. | p. 21 ✓ “'How do you evaluate the reusability of the code you wrote over the last week?'” |
-| Testability | Self-assessed code testability | score | up | subjective |  | productivity_quality | worker | Self-reported on a survey scale. | p. 21 ✓ “'How do you evaluate the testability of the code you wrote over the last week?'” |
-| Maintainability | Code maintainability | score | up | subjective |  | productivity_quality | worker | Measured using multi-item scales on a survey. | p. 23 ✓ “we refined the measurement of software quality attributes using multi-item scales adapted from and supported by prior literature. Specifically, we measured coding maintainability” |
-| TechnicalDebt | Technical debt | score | down | subjective |  | productivity_quality | worker | Measured using multi-item scales on a survey. | p. 23 ✓ “Specifically, we measured coding maintainability and technical debt, with the adapted items and corresponding references” |
-| Time_MC | Time spent on multiple-choice questions | time | down | performance | duration | productivity_time | worker | Tracked the duration spent on the multiple-choice tasks. | p. 23 ✓ “we conducted t-tests to compare time differences between groups and found that participants using ChatGPT spent more time on multiple-choice questions” |
-| Time_Coding | Time spent on coding tasks | time | down | performance | duration | productivity_time | worker | Tracked the duration spent on the coding tasks. | p. 23 ✓ “we conducted t-tests to compare time differences between groups and found that participants using ChatGPT spent more time on multiple-choice questions but less time on coding tasks.” |
-| Time_Total | Overall average time spent | time | down | performance | duration | productivity_time | worker | Calculated total duration across all tasks. | p. 23 ✓ “As a result, the overall average time was longer for the ChatGPT group” |
+| NumStories | Number of user stories completed | user stories per week | up | performance | output_count | productivity_time | worker | Counted from organizational data. | p. 9 ✓ “The organization evaluates developers’ coding performance based on the number of user stories they complete each week.” |
+| LogNumStories | Log of number of user stories completed | log user stories | up | performance | output_count | productivity_time | worker | Log transformation of the count of completed user stories. | p. 10 ✓ “LogNumStoriesit Represents the log transformation with natural logarithm of the number of user stories completed by user i on week t.” |
+| codes | Number of coding tasks completed | tasks | up | performance | output_count | productivity_time | worker | Counted during the online experiment. | p. 17 ✓ “We measured coding quantity using the number of coding tasks completed (#codes)” |
+| accuracy | Percentage of correct answers | percentage | up | performance | pass_rate | productivity_quality | output | Percentage of correct answers across the coding tasks. | p. 17 ✓ “coding quality using the percentage of correct answers across the five coding tasks (accuracy).” |
+| Reliability | Self-evaluated reliability of code | scale/score | up | subjective |  | productivity_quality | worker | Self-reported on a scale in the survey. | p. 21 ✓ “How do you evaluate the reliability of the code you wrote over the last week?” |
+| Complexity | Self-evaluated complexity of code | scale/score | neutral | subjective |  | productivity_quality | worker | Self-reported on a scale in the survey. | p. 21 ✓ “How do you evaluate the complexity of the code you wrote over the last week?” |
+| Reusability | Self-evaluated reusability of code | scale/score | up | subjective |  | productivity_quality | worker | Self-reported on a scale in the survey. | p. 21 ✓ “How do you evaluate the reusability of the code you wrote over the last week?” |
+| Testability | Self-evaluated testability of code | scale/score | up | subjective |  | productivity_quality | worker | Self-reported on a scale in the survey. | p. 21 ✓ “How do you evaluate the testability of the code you wrote over the last week?” |
+| Maintainability | Coding maintainability | scale/score | up | subjective |  | productivity_quality | worker | Measured using multi-item scales adapted from prior literature. | p. 24 ✓ “we measured coding maintainability and technical debt, with the adapted items and corresponding references reported” |
+| Technical_debt | Technical debt | scale/score | down | subjective |  | productivity_quality | worker | Measured using multi-item scales adapted from prior literature. | p. 24 ✓ “the use of AI was associated with decreased coding maintainability and increased technical debt” |
+| time_coding | Time spent on coding tasks | time | down | performance | duration | productivity_time | worker | Captured by the online survey platform. | p. 24 ✓ “found that participants using ChatGPT spent more time on multiple-choice questions but less time on coding tasks.” |
+| time_mc | Time spent on multiple-choice questions | time | down | performance | duration | productivity_time | worker | Captured by the online survey platform. | p. 24 ✓ “participants using ChatGPT spent more time on multiple-choice questions” |
+| time_total | Overall average time | time | down | performance | duration | productivity_time | worker | Captured by the online survey platform. | p. 24 ✓ “the overall average time was longer for the ChatGPT group” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Est_Task1_NumStories | T1 | T1 vs C | NumStories | full sample |  | ai_vs_no_ai |  | Table 4, Table 5, Figure 1, Figure 2, Figure 3 | In Task_1, T1_GenAI versus T1_Control on NumStories, for full sample. | p. 10 ✓ “Table 4 reveals that using GenAI tools significantly increases the number of user stories completed by developers.” |
-| Est_Task1_LogNumStories | T1 | T1 vs C | LogNumStories | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Task_1, T1_GenAI versus T1_Control on LogNumStories, for full sample. | p. 11 ✓ “This result is consistent when using the log transformation of the number of user stories completed (see column (2) of Table 4).” |
-| Est_Task2_NumCodes | T2 | T2 vs C2 | NumCodes | full sample |  | ai_vs_no_ai |  | Table 8 | In Task_2, T2_GenAI versus T2_Control on NumCodes, for full sample. | p. 17 ✓ “The regression results, presented in Table 8, indicate that ChatGPT usage significantly enhances coding performance in terms of both quantity and quality.” |
-| Est_Task2_Accuracy | T2 | T2 vs C2 | Accuracy | full sample |  | ai_vs_no_ai |  | Table 8 | In Task_2, T2_GenAI versus T2_Control on Accuracy, for full sample. | p. 17 ✓ “The regression results, presented in Table 8, indicate that ChatGPT usage significantly enhances coding performance in terms of both quantity and quality.” |
-| Est_Task2_NumCodes_Subgroup | T2 | T2 vs C2 | NumCodes | developers with fewer years of experience |  | ai_vs_no_ai |  |  | In Task_2, T2_GenAI versus T2_Control on NumCodes, for developers with fewer years of experience. | p. 17 ✓ “the results indicate that developers with fewer years of experience benefit in terms of faster coding, while coding quality remains unaffected.” |
-| Est_Task2_Accuracy_Subgroup | T2 | T2 vs C2 | Accuracy | developers with fewer years of experience |  | ai_vs_no_ai |  |  | In Task_2, T2_GenAI versus T2_Control on Accuracy, for developers with fewer years of experience. | p. 17 ✓ “the results indicate that developers with fewer years of experience benefit in terms of faster coding, while coding quality remains unaffected.” |
-| Est_Usage_Direct_NumCodes | T2 | T3 vs C3 | NumCodes | full sample |  | association |  | Table 10 | In Task_2, T2_Direct versus T2_NotDirect on NumCodes, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Direct_Accuracy | T2 | T3 vs C3 | Accuracy | full sample |  | association |  | Table 10 | In Task_2, T2_Direct versus T2_NotDirect on Accuracy, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Adapt_NumCodes | T2 | T4 vs C4 | NumCodes | full sample |  | association |  | Table 10 | In Task_2, T2_Adapt versus T2_NotAdapt on NumCodes, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Adapt_Accuracy | T2 | T4 vs C4 | Accuracy | full sample |  | association |  | Table 10 | In Task_2, T2_Adapt versus T2_NotAdapt on Accuracy, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Improve_NumCodes | T2 | T5 vs C5 | NumCodes | full sample |  | association |  | Table 10 | In Task_2, T2_Improve versus T2_NotImprove on NumCodes, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Improve_Accuracy | T2 | T5 vs C5 | Accuracy | full sample |  | association |  | Table 10 | In Task_2, T2_Improve versus T2_NotImprove on Accuracy, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Ideation_NumCodes | T2 | T6 vs C6 | NumCodes | full sample |  | association |  | Table 10 | In Task_2, T2_Ideation versus T2_NotIdeation on NumCodes, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Ideation_Accuracy | T2 | T6 vs C6 | Accuracy | full sample |  | association |  | Table 10 | In Task_2, T2_Ideation versus T2_NotIdeation on Accuracy, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Debug_NumCodes | T2 | T7 vs C7 | NumCodes | full sample |  | association |  | Table 10 | In Task_2, T2_Debug versus T2_NotDebug on NumCodes, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Usage_Debug_Accuracy | T2 | T7 vs C7 | Accuracy | full sample |  | association |  | Table 10 | In Task_2, T2_Debug versus T2_NotDebug on Accuracy, for full sample. | p. 19 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
-| Est_Task3_Reliability | T3 | T8 vs C8 | Reliability | full sample |  | ai_vs_no_ai |  | Table 11 | In Task_3, T3_GenAI versus T3_Control on Reliability, for full sample. | p. 21 ✓ “The results, presented in Table 11, provide insights into the relationship between GenAI usage and developers’ coding quality.” |
-| Est_Task3_Complexity | T3 | T8 vs C8 | Complexity | full sample |  | ai_vs_no_ai |  | Table 11 | In Task_3, T3_GenAI versus T3_Control on Complexity, for full sample. | p. 21 ✓ “The results, presented in Table 11, provide insights into the relationship between GenAI usage and developers’ coding quality.” |
-| Est_Task3_Reusability | T3 | T8 vs C8 | Reusability | full sample |  | ai_vs_no_ai |  | Table 11 | In Task_3, T3_GenAI versus T3_Control on Reusability, for full sample. | p. 21 ✓ “The results, presented in Table 11, provide insights into the relationship between GenAI usage and developers’ coding quality.” |
-| Est_Task3_Testability | T3 | T8 vs C8 | Testability | full sample |  | ai_vs_no_ai |  | Table 11 | In Task_3, T3_GenAI versus T3_Control on Testability, for full sample. | p. 21 ✓ “The results, presented in Table 11, provide insights into the relationship between GenAI usage and developers’ coding quality.” |
-| Est_Task4_NumCodes | T4 | T9 vs C9 | NumCodes | full sample |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on NumCodes, for full sample. | p. 22 ✓ “We also reran our main analyses and found consistent results, as shown in Table 6.3 of Online Supplemental Appendix 6.” |
-| Est_Task4_Accuracy | T4 | T9 vs C9 | Accuracy | full sample |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on Accuracy, for full sample. | p. 22 ✓ “We also reran our main analyses and found consistent results, as shown in Table 6.3 of Online Supplemental Appendix 6.” |
-| Est_Task4_Maintainability | T4 | T9 vs C9 | Maintainability | full sample |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on Maintainability, for full sample. | p. 23 ✓ “We then re-ran the analyses using these quality attributes and found that the main results remained consistent, as shown in Table 6.7” |
-| Est_Task4_TechnicalDebt | T4 | T9 vs C9 | TechnicalDebt | full sample |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on TechnicalDebt, for full sample. | p. 23 ✓ “We then re-ran the analyses using these quality attributes and found that the main results remained consistent, as shown in Table 6.7” |
-| Est_Task4_Maintainability_Subgroup | T4 | T9 vs C9 | Maintainability | respondents with more than zero years of working experience |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on Maintainability, for respondents with more than zero years of working experience. | p. 23 ✓ “We dropped them and re-ran the model and found consistent results presented in Panels C and D in Table 6.7” |
-| Est_Task4_TechnicalDebt_Subgroup | T4 | T9 vs C9 | TechnicalDebt | respondents with more than zero years of working experience |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on TechnicalDebt, for respondents with more than zero years of working experience. | p. 23 ✓ “We dropped them and re-ran the model and found consistent results presented in Panels C and D in Table 6.7” |
-| Est_Task4_Time_MC | T4 | T9 vs C9 | Time_MC | full sample |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on Time_MC, for full sample. | p. 23 ✓ “we conducted t-tests to compare time differences between groups and found that participants using ChatGPT spent more time on multiple-choice questions” |
-| Est_Task4_Time_Coding | T4 | T9 vs C9 | Time_Coding | full sample |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on Time_Coding, for full sample. | p. 23 ✓ “we conducted t-tests to compare time differences between groups and found that participants using ChatGPT spent more time on multiple-choice questions but less time on coding tasks.” |
-| Est_Task4_Time_Total | T4 | T9 vs C9 | Time_Total | full sample |  | ai_vs_no_ai |  |  | In Task_4, T4_GenAI versus T4_Control on Time_Total, for full sample. | p. 23 ✓ “As a result, the overall average time was longer for the ChatGPT group” |
+| Est1 | T1 | T1 vs C | NumStories | full sample |  | ai_vs_no_ai |  | Table 4, Table 5, Figure 1, Figure 2, Figure 3 | In Task1, T1 versus C1 on NumStories, for full sample | p. 11 ✓ “Our results indicate that GenAI tools indeed improve developers’ coding performance, as evidenced by the higher number of user stories completed by developers who use them.” |
+| Est2 | T1 | T1 vs C | LogNumStories | full sample |  | ai_vs_no_ai |  | Table 4, Table 5 | In Task1, T1 versus C1 on LogNumStories, for full sample | p. 11 ✓ “This result is consistent when using the log transformation of the number of user stories completed (see column (2) of Table 4).” |
+| Est3 | T2 | T2 vs C2 | codes | full sample |  | ai_vs_no_ai |  | Table 8 | In Task2, T2 versus C2 on codes, for full sample | p. 17 ✓ “The regression results, presented in Table 8, indicate that ChatGPT usage significantly enhances coding performance in terms of both quantity and quality.” |
+| Est4 | T2 | T2 vs C2 | accuracy | full sample |  | ai_vs_no_ai |  | Table 8 | In Task2, T2 versus C2 on accuracy, for full sample | p. 17 ✓ “The regression results, presented in Table 8, indicate that ChatGPT usage significantly enhances coding performance in terms of both quantity and quality.” |
+| Est5 | T2 | T2 vs C2 | codes | fewer years of experience |  | ai_vs_no_ai |  |  | In Task2, T2 versus C2 on codes, for fewer years of experience | p. 18 ✓ “developers with fewer years of experience benefit in terms of faster coding” |
+| Est6 | T2 | T2 vs C2 | accuracy | fewer years of experience |  | ai_vs_no_ai |  |  | In Task2, T2 versus C2 on accuracy, for fewer years of experience | p. 18 ✓ “developers with fewer years of experience benefit in terms of faster coding, while coding quality remains unaffected.” |
+| Est7 | T2 | T2 vs C2 | codes | more years of experience |  | ai_vs_no_ai |  |  | In Task2, T2 versus C2 on codes, for more years of experience | p. 18 ✓ “we conducted a moderation analysis to examine the impact of generative AI across developers with varying levels of coding experience.” |
+| Est8 | T2 | T2 vs C2 | accuracy | more years of experience |  | ai_vs_no_ai |  |  | In Task2, T2 versus C2 on accuracy, for more years of experience | p. 18 ✓ “we conducted a moderation analysis to examine the impact of generative AI across developers with varying levels of coding experience.” |
+| Est9 | T2 | T2 vs C2 | codes | fewer years of experience vs more years of experience |  | interaction |  |  | In Task2, T2 versus C2 on codes, for fewer years of experience vs more years of experience | p. 18 ✓ “we conducted a moderation analysis to examine the impact of generative AI across developers with varying levels of coding experience.” |
+| Est10 | T2 | T2 vs C2 | accuracy | fewer years of experience vs more years of experience |  | interaction |  |  | In Task2, T2 versus C2 on accuracy, for fewer years of experience vs more years of experience | p. 18 ✓ “we conducted a moderation analysis to examine the impact of generative AI across developers with varying levels of coding experience.” |
+| Est11 | T2 | T3 vs C3 | codes | full sample |  | association |  | Table 10 | In Task2, T2_DA versus C2_DA on codes, for full sample | p. 20 ✓ “developers who directly apply code suggestions from ChatGPT experience an increase in coding quantity” |
+| Est12 | T2 | T3 vs C3 | accuracy | full sample |  | association |  | Table 10 | In Task2, T2_DA versus C2_DA on accuracy, for full sample | p. 20 ✓ “but their coding quality, in terms of accuracy, does not improve.” |
+| Est13 | T2 | T4 vs C4 | codes | full sample |  | association |  | Table 10 | In Task2, T2_Adapt versus C2_Adapt on codes, for full sample | p. 20 ✓ “The results, presented in Table 10, indicate that the effectiveness of generative AI on developers’ coding performance depends on how the tools are used.” |
+| Est14 | T2 | T4 vs C4 | accuracy | full sample |  | association |  | Table 10 | In Task2, T2_Adapt versus C2_Adapt on accuracy, for full sample | p. 20 ✓ “In contrast, developers who adapt or modify the code generated by ChatGPT demonstrate improvements in coding accuracy.” |
+| Est15 | T2 | T5 vs C5 | codes | full sample |  | association |  | Table 10 | In Task2, T2_Improve versus C2_Improve on codes, for full sample | p. 20 ✓ “using generative AI tools for correction or improvement purposes enhanced developers’ coding accuracy but reduced their coding speed.” |
+| Est16 | T2 | T5 vs C5 | accuracy | full sample |  | association |  | Table 10 | In Task2, T2_Improve versus C2_Improve on accuracy, for full sample | p. 20 ✓ “using generative AI tools for correction or improvement purposes enhanced developers’ coding accuracy” |
+| Est17 | T2 | T6 vs C6 | codes | full sample |  | association |  | Table 10 | In Task2, T2_Idea versus C2_Idea on codes, for full sample | p. 20 ✓ “using generative AI as an ideation tool, where it helps generate ideas for coding tasks, improved coding accuracy without significantly affecting coding speed.” |
+| Est18 | T2 | T6 vs C6 | accuracy | full sample |  | association |  | Table 10 | In Task2, T2_Idea versus C2_Idea on accuracy, for full sample | p. 20 ✓ “using generative AI as an ideation tool, where it helps generate ideas for coding tasks, improved coding accuracy” |
+| Est19 | T2 | T7 vs C7 | codes | full sample |  | association |  | Table 10 | In Task2, T2_Debug versus C2_Debug on codes, for full sample | p. 20 ✓ “using generative AI as a debugging tool significantly improved coding accuracy but negatively affected coding speed.” |
+| Est20 | T2 | T7 vs C7 | accuracy | full sample |  | association |  | Table 10 | In Task2, T2_Debug versus C2_Debug on accuracy, for full sample | p. 20 ✓ “using generative AI as a debugging tool significantly improved coding accuracy” |
+| Est21 | T3 | T8 vs C8 | Reliability | full sample |  | association |  | Table 11 | In Task3, T3 versus C3 on Reliability, for full sample | p. 22 ✓ “The results, presented in Table 11, provide insights into the relationship between GenAI usage and developers’ coding quality.” |
+| Est22 | T3 | T8 vs C8 | Complexity | full sample |  | association |  | Table 11 | In Task3, T3 versus C3 on Complexity, for full sample | p. 22 ✓ “while the reliability and complexity of the code remain unaffected.” |
+| Est23 | T3 | T8 vs C8 | Reusability | full sample |  | association |  | Table 11 | In Task3, T3 versus C3 on Reusability, for full sample | p. 22 ✓ “We find that using generative AI tools in the workplace significantly improves coding reusability” |
+| Est24 | T3 | T8 vs C8 | Testability | full sample |  | association |  | Table 11 | In Task3, T3 versus C3 on Testability, for full sample | p. 22 ✓ “We find that using generative AI tools in the workplace significantly improves coding reusability and testability” |
+| Est25 | T4 | T9 vs C9 | codes | full sample |  | ai_vs_no_ai |  |  | In Task4, T4 versus C4 on codes, for full sample | p. 23 ✓ “We reran our main analyses and found consistent results” |
+| Est26 | T4 | T9 vs C9 | accuracy | full sample |  | ai_vs_no_ai |  |  | In Task4, T4 versus C4 on accuracy, for full sample | p. 23 ✓ “generative AI use significantly enhances developers’ coding performance across both simple and complex tasks.” |
+| Est27 | T4 | T9 vs C9 | Maintainability | full sample |  | ai_vs_no_ai |  |  | In Task4, T4 versus C4 on Maintainability, for full sample | p. 24 ✓ “the use of AI was associated with decreased coding maintainability” |
+| Est28 | T4 | T9 vs C9 | Technical_debt | full sample |  | ai_vs_no_ai |  |  | In Task4, T4 versus C4 on Technical_debt, for full sample | p. 24 ✓ “the use of AI was associated with decreased coding maintainability and increased technical debt” |
+| Est29 | T4 | T9 vs C9 | time_coding | full sample |  | ai_vs_no_ai |  |  | In Task4, T4 versus C4 on time_coding, for full sample | p. 24 ✓ “We conducted t-tests to compare time differences between groups and found that participants using ChatGPT spent more time on multiple-choice questions but less time on coding tasks.” |
+| Est30 | T4 | T9 vs C9 | time_mc | full sample |  | ai_vs_no_ai |  |  | In Task4, T4 versus C4 on time_mc, for full sample | p. 24 ✓ “found that participants using ChatGPT spent more time on multiple-choice questions” |
+| Est31 | T4 | T9 vs C9 | time_total | full sample |  | ai_vs_no_ai |  |  | In Task4, T4 versus C4 on time_total, for full sample | p. 24 ✓ “the overall average time was longer for the ChatGPT group” |
 
 ## b. The exhibits as printed
 
@@ -343,7 +345,7 @@ Flowchart outlining the experimental procedure.
 - p. 3 ✓ “For example, Brynjolfsson et al. report a 14 percent productivity increase among customer support agents using GenAI tools [ 13 ].” — Productivity increase
 - p. 3 ✓ “With the software development market projected to exceed USD$800 billion by 2027 [ 80 ], enhancing developer productivity through GenAI has become a strategic priority [ 11 ].” — Market size projection
 - p. 7 ✓ “This company was established as a separate legal entity in 2022 through a spin-off.” — Year of spin-off
-- p. 7 ✓ “It employs over 5,000 people and has experienced growth primarily driven by strategic mergers and acquisitions (M&A” — Number of employees
+- p. 7 ✓ “It employs over 5,000 people and has experienced growth primarily driven by strategic mergers and acquisitions (M&A).” — Number of employees
 - p. 7 ✓ “The company’s expertise spans digital platforms, cloud engineering, data and AI, metaverse integration, and digital talent transformation, generating an annual revenue of $500 million.” — Annual revenue
 - p. 8 ✓ “To address our research questions, we collected coding-related data from the organization’s developers between September 1, 2023, and March 1, 2024.” — Data collection dates
 - p. 8 ✓ “We organized it into a panel format comprising 201 developers observed over 27 weeks, and measured developers’ coding performance using the number of user stories completed.” — Sample size and duration
@@ -370,272 +372,278 @@ Flowchart outlining the experimental procedure.
 
 ## c. The estimates mapped to the estimands
 
-### Est_Task1_NumStories — In Task_1, T1_GenAI versus T1_Control on NumStories, for full sample.
+### Est1 — In Task1, T1 versus C1 on NumStories, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task1_numstories_main | main | Table 4, col (1) NumStories, row Treatment | Baseline DID model with user and week fixed effects |  |  |  |  |  |  | 5427 | 1.082*** | 1.082 | difference_in_differences | user stories | 0.05 |  |  | < 0.01 |  | User | p. 10 ✓ “Treatment \| 1.082*** \| 0.158***” | p. 10 ✓ “Specifically, we find that GenAI usage results in an average increase of 1.082 user stories per week, representing a productivity boost of 18.12 percent (=1.082/5.971).” |
-| est_task1_numstories_rob1 | robustness | Table 5, col (1) NumStories, row Treatment | IFEct estimator with user and week fixed effects |  |  |  |  |  |  | 5427 | 1.852*** | 1.852 | difference_in_differences | user stories | 0.1 |  |  | < 0.01 |  | user | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
-| est_task1_numstories_rob2 | robustness | Table 5, col (3) NumStories, row Treatment | MC estimator with user and week fixed effects |  |  |  |  |  |  | 5427 | 1.421*** | 1.421 | difference_in_differences | user stories | 0.05 |  |  | < 0.01 |  | user | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
+| Est1_1 | main | Table 4, col (1) NumStories, row Treatment | Difference-in-differences with two-way fixed effects (user and week) |  | 5.971 |  |  |  |  | 5427 | 1.082*** | 1.082 | difference_in_differences | user stories per week | 0.05 |  |  | *** |  | User | p. 10 ✓ “Treatment \| 1.082*** \| 0.158***” | p. 10 ✓ “Specifically, we find that GenAI usage results in an average increase of 1.082 user stories per week” |
+| Est1_2 | robustness | Table 5, col (1) NumStories, row Treatment | Interactive fixed effects counterfactual (IFEct) estimator |  | 5.971 |  |  |  |  | 5427 | 1.852*** | 1.852 | regression_coefficient | user stories per week | 0.1 |  |  | *** |  |  | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
+| Est1_3 | robustness | Table 5, col (3) NumStories, row Treatment | Matrix completion (MC) estimator |  | 5.971 |  |  |  |  | 5427 | 1.421*** | 1.421 | regression_coefficient | user stories per week | 0.05 |  |  | *** |  |  | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
 
-*Why est_task1_numstories_main is the main estimate:* Baseline DID model presented in the main text and directly quoted.
+*Why Est1_1 is the main estimate:* Baseline DID model in the main text
 
-### Est_Task1_LogNumStories — In Task_1, T1_GenAI versus T1_Control on LogNumStories, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task1_lognumstories_main | main | Table 4, col (2) LogNumStories, row Treatment | Baseline DID model with user and week fixed effects |  |  |  |  |  |  | 5427 | 0.158*** | 0.158 | difference_in_differences | log points | 0.01 |  |  | < 0.01 |  | User | p. 10 ✓ “Treatment \| 1.082*** \| 0.158***” |  |
-| est_task1_lognumstories_rob1 | robustness | Table 5, col (2) LogNumStories, row Treatment | IFEct estimator with user and week fixed effects |  |  |  |  |  |  | 5427 | 0.251*** | 0.251 | difference_in_differences | log points | 0.01 |  |  | < 0.01 |  | user | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
-| est_task1_lognumstories_rob2 | robustness | Table 5, col (4) LogNumStories, row Treatment | MC estimator with user and week fixed effects |  |  |  |  |  |  | 5427 | 0.194*** | 0.194 | difference_in_differences | log points | 0.01 |  |  | < 0.01 |  | user | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
-
-*Why est_task1_lognumstories_main is the main estimate:* Baseline DID model presented in the main table.
-
-### Est_Task2_NumCodes — In Task_2, T2_GenAI versus T2_Control on NumCodes, for full sample.
+### Est2 — In Task1, T1 versus C1 on LogNumStories, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task2_numcodes_main | main | Table 8, col (1) #codes, row ChatGPT assignment | OLS regression for the randomized experiment |  |  |  |  |  |  | 253 | 0.245*** | 0.245 | regression_coefficient | tasks | 0.0703 |  |  | < 0.01 |  |  | p. 17 ✓ “ChatGPT assignment \| 0.245*** \| 0.264***” | p. 22 ✓ “Comparing with the estimation results in Table 8 and Table 6.3, we also found suggestive evidence that the generative AI usage helps improve the developers’ coding quantity more for the more complex coding tasks (0.283 > 0.245)” |
+| Est2_1 | main | Table 4, col (2) LogNumStories, row Treatment | Difference-in-differences with two-way fixed effects (user and week) |  | 1.924 |  |  |  |  | 5427 | 0.158*** | 0.158 | difference_in_differences | log points | 0.01 |  |  | *** |  | User | p. 10 ✓ “Treatment \| 1.082*** \| 0.158***” |  |
+| Est2_2 | robustness | Table 5, col (2) LogNumStories, row Treatment | Interactive fixed effects counterfactual (IFEct) estimator |  | 1.924 |  |  |  |  | 5427 | 0.251*** | 0.251 | regression_coefficient | log points | 0.01 |  |  | *** |  |  | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
+| Est2_3 | robustness | Table 5, col (4) LogNumStories, row Treatment | Matrix completion (MC) estimator |  | 1.924 |  |  |  |  | 5427 | 0.194*** | 0.194 | regression_coefficient | log points | 0.01 |  |  | *** |  |  | p. 12 ✓ “Treatment \| 1.852*** \| 0.251*** \| 1.421*** \| 0.194***” |  |
 
-*Why est_task2_numcodes_main is the main estimate:* Main specification reporting the treatment effect of ChatGPT assignment on number of codes.
+*Why Est2_1 is the main estimate:* Baseline DID model in the main text
 
-### Est_Task2_Accuracy — In Task_2, T2_GenAI versus T2_Control on Accuracy, for full sample.
+### Est3 — In Task2, T2 versus C2 on codes, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task2_accuracy_main | main | Table 8, col (2) accuracy, row ChatGPT assignment | OLS regression for the randomized experiment |  |  |  |  |  |  | 253 | 0.264*** | 0.264 | regression_coefficient | percentage | 0.0296 |  |  | < 0.01 |  |  | p. 17 ✓ “ChatGPT assignment \| 0.245*** \| 0.264***” | p. 25 ✓ “This results in tangible performance improvements, including an 18.12 percent increase in productivity and a 26.4 percent gain in code accuracy.” |
+| Est3_1 | main | Table 8, col (1) #codes, row ChatGPT assignment | Regression model with ChatGPT assignment | 133 | 4.647 |  | 120 |  |  | 253 | 0.245*** | 0.245 | regression_coefficient | tasks | 0.0703 |  |  | *** |  |  | p. 17 ✓ “ChatGPT assignment \| 0.245***” |  |
 
-*Why est_task2_accuracy_main is the main estimate:* Main specification reporting the treatment effect of ChatGPT assignment on accuracy.
+*Why Est3_1 is the main estimate:* Main table for randomized experiment outcomes
 
-### Est_Task2_NumCodes_Subgroup — In Task_2, T2_GenAI versus T2_Control on NumCodes, for developers with fewer years of experience.
+### Est4 — In Task2, T2 versus C2 on accuracy, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est4_1 | main | Table 8, col (2) accuracy, row ChatGPT assignment | Regression model with ChatGPT assignment | 133 | 0.649 |  | 120 |  |  | 253 | 0.264*** | 0.264 | regression_coefficient | proportion | 0.0296 |  |  | *** |  |  | p. 17 ✓ “ChatGPT assignment \| 0.264***” |  |
+
+*Why Est4_1 is the main estimate:* Main table for randomized experiment outcomes
+
+### Est5 — In Task2, T2 versus C2 on codes, for fewer years of experience
 
 *No estimate mapped.*
 
-### Est_Task2_Accuracy_Subgroup — In Task_2, T2_GenAI versus T2_Control on Accuracy, for developers with fewer years of experience.
+### Est6 — In Task2, T2 versus C2 on accuracy, for fewer years of experience
 
 *No estimate mapped.*
 
-### Est_Usage_Direct_NumCodes — In Task_2, T2_Direct versus T2_NotDirect on NumCodes, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_direct_numcodes_supp | supporting | Table 10, panel Panel A. Direct acceptance, col –1 #codesb, row Direct Acceptance | OLS regression without controls |  |  |  |  |  |  | 120 | 0.265*** | 0.265 | regression_coefficient | tasks | 0.0636 |  |  | < 0.01 |  |  | p. 20 ✓ “Direct Acceptance \| 0.265*** \| -0.0302 \| 0.251*** \| -0.0266” |  |
-| est_usage_direct_numcodes_main | main | Table 10, panel Panel A. Direct acceptance, col –3 #codesc, row Direct Acceptance | OLS regression with controls |  |  |  |  |  |  | 120 | 0.251*** | 0.251 | regression_coefficient | tasks | 0.0623 |  |  | < 0.01 |  |  | p. 20 ✓ “Direct Acceptance \| 0.265*** \| -0.0302 \| 0.251*** \| -0.0266” |  |
-
-*Why est_usage_direct_numcodes_main is the main estimate:* Specification with controls is preferred.
-
-### Est_Usage_Direct_Accuracy — In Task_2, T2_Direct versus T2_NotDirect on Accuracy, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_direct_accuracy_supp | supporting | Table 10, panel Panel A. Direct acceptance, col –2 Accuracyb, row Direct Acceptance | OLS regression without controls |  |  |  |  |  |  | 120 | -0.0302 | -0.0302 | regression_coefficient | percentage | 0.029 |  |  |  |  |  | p. 20 ✓ “Direct Acceptance \| 0.265*** \| -0.0302 \| 0.251*** \| -0.0266” |  |
-| est_usage_direct_accuracy_main | main | Table 10, panel Panel A. Direct acceptance, col –4 Accuracyc, row Direct Acceptance | OLS regression with controls |  |  |  |  |  |  | 120 | -0.0266 | -0.0266 | regression_coefficient | percentage | 0.0278 |  |  |  |  |  | p. 20 ✓ “Direct Acceptance \| 0.265*** \| -0.0302 \| 0.251*** \| -0.0266” |  |
-
-*Why est_usage_direct_accuracy_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Adapt_NumCodes — In Task_2, T2_Adapt versus T2_NotAdapt on NumCodes, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_adapt_numcodes_supp | supporting | Table 10, panel Panel B. Adaptation, col –1 #codes, row Adaptation | OLS regression without controls |  |  |  |  |  |  | 120 | -0.0215 | -0.0215 | regression_coefficient | tasks | 0.057 |  |  |  |  |  | p. 20 ✓ “Adaptation \| -0.0215 \| 0.0514* \| -0.0282 \| 0.0546*” |  |
-| est_usage_adapt_numcodes_main | main | Table 10, panel Panel B. Adaptation, col –3 #codes, row Adaptation | OLS regression with controls |  |  |  |  |  |  | 120 | -0.0282 | -0.0282 | regression_coefficient | tasks | 0.058 |  |  |  |  |  | p. 20 ✓ “Adaptation \| -0.0215 \| 0.0514* \| -0.0282 \| 0.0546*” |  |
-
-*Why est_usage_adapt_numcodes_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Adapt_Accuracy — In Task_2, T2_Adapt versus T2_NotAdapt on Accuracy, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_adapt_accuracy_supp | supporting | Table 10, panel Panel B. Adaptation, col –2 accuracy, row Adaptation | OLS regression without controls |  |  |  |  |  |  | 120 | 0.0514* | 0.0514 | regression_coefficient | percentage | 0.0305 |  |  | < 0.1 |  |  | p. 20 ✓ “Adaptation \| -0.0215 \| 0.0514* \| -0.0282 \| 0.0546*” |  |
-| est_usage_adapt_accuracy_main | main | Table 10, panel Panel B. Adaptation, col –4 accuracy, row Adaptation | OLS regression with controls |  |  |  |  |  |  | 120 | 0.0546* | 0.0546 | regression_coefficient | percentage | 0.0318 |  |  | < 0.1 |  |  | p. 20 ✓ “Adaptation \| -0.0215 \| 0.0514* \| -0.0282 \| 0.0546*” |  |
-
-*Why est_usage_adapt_accuracy_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Improve_NumCodes — In Task_2, T2_Improve versus T2_NotImprove on NumCodes, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_improve_numcodes_supp | supporting | Table 10, panel Panel C. Improving Codes, col -1 #codes, row Improving | OLS regression without controls |  |  |  |  |  |  | 120 | -0.114** | -0.114 | regression_coefficient | tasks | 0.0518 |  |  | < 0.05 |  |  | p. 20 ✓ “Improving \| -0.114** \| 0.101*** \| -0.124** \| 0.0878***” |  |
-| est_usage_improve_numcodes_main | main | Table 10, panel Panel C. Improving Codes, col -3 #codes, row Improving | OLS regression with controls |  |  |  |  |  |  | 120 | -0.124** | -0.124 | regression_coefficient | tasks | 0.0575 |  |  | < 0.05 |  |  | p. 20 ✓ “Improving \| -0.124** \| 0.0878***” |  |
-
-*Why est_usage_improve_numcodes_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Improve_Accuracy — In Task_2, T2_Improve versus T2_NotImprove on Accuracy, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_improve_accuracy_supp | supporting | Table 10, panel Panel C. Improving Codes, col -2 accuracy, row Improving | OLS regression without controls |  |  |  |  |  |  | 120 | 0.101*** | 0.101 | regression_coefficient | percentage | 0.0313 |  |  | < 0.01 |  |  | p. 20 ✓ “Improving \| -0.114** \| 0.101*** \| -0.124** \| 0.0878***” |  |
-| est_usage_improve_accuracy_main | main | Table 10, panel Panel C. Improving Codes, col -4 accuracy, row Improving | OLS regression with controls |  |  |  |  |  |  | 120 | 0.0878*** | 0.0878 | regression_coefficient | percentage | 0.0301 |  |  | < 0.01 |  |  | p. 20 ✓ “Improving \| -0.114** \| 0.101*** \| -0.124** \| 0.0878***” |  |
-
-*Why est_usage_improve_accuracy_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Ideation_NumCodes — In Task_2, T2_Ideation versus T2_NotIdeation on NumCodes, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_ideation_numcodes_supp | supporting | Table 10, panel Panel D. Ideation, col -1 #codes, row Ideation | OLS regression without controls |  |  |  |  |  |  | 120 | -0.0111 | -0.0111 | regression_coefficient | tasks | 0.0646 |  |  |  |  |  | p. 20 ✓ “Ideation \| -0.0111 \| 0.112** \| -0.0165 \| 0.101**” |  |
-| est_usage_ideation_numcodes_main | main | Table 10, panel Panel D. Ideation, col -3 #codes, row Ideation | OLS regression with controls |  |  |  |  |  |  | 120 | -0.0165 | -0.0165 | regression_coefficient | tasks | 0.0596 |  |  |  |  |  | p. 20 ✓ “Ideation \| -0.0111 \| 0.112** \| -0.0165 \| 0.101**” |  |
-
-*Why est_usage_ideation_numcodes_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Ideation_Accuracy — In Task_2, T2_Ideation versus T2_NotIdeation on Accuracy, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_ideation_accuracy_supp | supporting | Table 10, panel Panel D. Ideation, col -2 accuracy, row Ideation | OLS regression without controls |  |  |  |  |  |  | 120 | 0.112** | 0.112 | regression_coefficient | percentage | 0.0433 |  |  | < 0.05 |  |  | p. 20 ✓ “Ideation \| -0.0111 \| 0.112** \| -0.0165 \| 0.101**” |  |
-| est_usage_ideation_accuracy_main | main | Table 10, panel Panel D. Ideation, col -4 accuracy, row Ideation | OLS regression with controls |  |  |  |  |  |  | 120 | 0.101** | 0.101 | regression_coefficient | percentage | 0.0438 |  |  | < 0.05 |  |  | p. 20 ✓ “Ideation \| -0.0111 \| 0.112** \| -0.0165 \| 0.101**” |  |
-
-*Why est_usage_ideation_accuracy_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Debug_NumCodes — In Task_2, T2_Debug versus T2_NotDebug on NumCodes, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_debug_numcodes_supp | supporting | Table 10, panel Panel E. Debugging, col -1 #codes, row Debugging | OLS regression without controls |  |  |  |  |  |  | 120 | -0.278*** | -0.278 | regression_coefficient | tasks | 0.0916 |  |  | < 0.01 |  |  | p. 20 ✓ “Debugging \| -0.278*** \| 0.0752*** \| -0.287*** \| 0.0529**” |  |
-| est_usage_debug_numcodes_main | main | Table 10, panel Panel E. Debugging, col -3 #codes, row Debugging | OLS regression with controls |  |  |  |  |  |  | 120 | -0.287*** | -0.287 | regression_coefficient | tasks | 0.0893 |  |  | < 0.01 |  |  | p. 20 ✓ “Debugging \| -0.278*** \| 0.0752*** \| -0.287*** \| 0.0529**” |  |
-
-*Why est_usage_debug_numcodes_main is the main estimate:* Specification with controls.
-
-### Est_Usage_Debug_Accuracy — In Task_2, T2_Debug versus T2_NotDebug on Accuracy, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_usage_debug_accuracy_supp | supporting | Table 10, panel Panel E. Debugging, col -2 accuracy, row Debugging | OLS regression without controls |  |  |  |  |  |  | 120 | 0.0752*** | 0.0752 | regression_coefficient | percentage | 0.0224 |  |  | < 0.01 |  |  | p. 20 ✓ “Debugging \| -0.278*** \| 0.0752*** \| -0.287*** \| 0.0529**” |  |
-| est_usage_debug_accuracy_main | main | Table 10, panel Panel E. Debugging, col -4 accuracy, row Debugging | OLS regression with controls |  |  |  |  |  |  | 120 | 0.0529** | 0.0529 | regression_coefficient | percentage | 0.0232 |  |  | < 0.05 |  |  | p. 20 ✓ “Debugging \| -0.278*** \| 0.0752*** \| -0.287*** \| 0.0529**” |  |
-
-*Why est_usage_debug_accuracy_main is the main estimate:* Specification with controls.
-
-### Est_Task3_Reliability — In Task_3, T3_GenAI versus T3_Control on Reliability, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task3_reliability_supp | supporting | Table 11, col (1)b Reliability, row GenAI usage | OLS regression without controls |  |  |  |  |  |  | 253 | -0.0125 | -0.0125 | regression_coefficient | score | 0.1081 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-| est_task3_reliability_main | main | Table 11, col (5)c Reliability, row GenAI usage | OLS regression with controls |  |  |  |  |  |  | 253 | -0.0405 | -0.0405 | regression_coefficient | score | 0.1036 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-
-*Why est_task3_reliability_main is the main estimate:* Specification with controls.
-
-### Est_Task3_Complexity — In Task_3, T3_GenAI versus T3_Control on Complexity, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task3_complexity_supp | supporting | Table 11, col (2)b Complexity, row GenAI usage | OLS regression without controls |  |  |  |  |  |  | 253 | -0.0479 | -0.0479 | regression_coefficient | score | 0.1013 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-| est_task3_complexity_main | main | Table 11, col (6)c Complexity, row GenAI usage | OLS regression with controls |  |  |  |  |  |  | 253 | -0.0737 | -0.0737 | regression_coefficient | score | 0.0993 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-
-*Why est_task3_complexity_main is the main estimate:* Specification with controls.
-
-### Est_Task3_Reusability — In Task_3, T3_GenAI versus T3_Control on Reusability, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task3_reusability_supp | supporting | Table 11, col (3)b Reusability, row GenAI usage | OLS regression without controls |  |  |  |  |  |  | 253 | 0.323*** | 0.323 | regression_coefficient | score | 0.1088 |  |  | < 0.01 |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-| est_task3_reusability_main | main | Table 11, col (7)c Reusability, row GenAI usage | OLS regression with controls |  |  |  |  |  |  | 253 | 0.299*** | 0.299 | regression_coefficient | score | 0.1101 |  |  | < 0.01 |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-
-*Why est_task3_reusability_main is the main estimate:* Specification with controls.
-
-### Est_Task3_Testability — In Task_3, T3_GenAI versus T3_Control on Testability, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task3_testability_supp | supporting | Table 11, col (4)b Testability, row GenAI usage | OLS regression without controls |  |  |  |  |  |  | 253 | 0.361*** | 0.361 | regression_coefficient | score | 0.1231 |  |  | < 0.01 |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-| est_task3_testability_main | main | Table 11, col (8)c Testability, row GenAI usage | OLS regression with controls |  |  |  |  |  |  | 253 | 0.342*** | 0.342 | regression_coefficient | score | 0.1204 |  |  | < 0.01 |  |  | p. 21 ✓ “GenAI usage \| -0.0125 \| -0.0479 \| 0.323*** \| 0.361*** \| -0.0405 \| -0.0737 \| 0.299*** \| 0.342***” |  |
-
-*Why est_task3_testability_main is the main estimate:* Specification with controls.
-
-### Est_Task4_NumCodes — In Task_4, T4_GenAI versus T4_Control on NumCodes, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task4_numcodes_main | main | text | OLS regression from the complementary experiment (complex tasks) |  |  |  |  |  |  |  | 0.283 | 0.283 | regression_coefficient | tasks |  |  |  |  |  |  | p. 22 ✓ “Comparing with the estimation results in Table 8 and Table 6.3, we also found suggestive evidence that the generative AI usage helps improve the developers’ coding quantity more for the more complex coding tasks (0.283 > 0.245)” |  |
-
-*Why est_task4_numcodes_main is the main estimate:* Estimate reported only in text.
-
-### Est_Task4_Accuracy — In Task_4, T4_GenAI versus T4_Control on Accuracy, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task4_accuracy_main | main | text | OLS regression from the complementary experiment (complex tasks) |  |  |  |  |  |  |  | 0.124 | 0.124 | regression_coefficient | percentage |  |  |  |  |  |  | p. 22 ✓ “while it helps improve the developers’ coding accuracy more for the simple coding tasks (0.124 < 0.264).” |  |
-
-*Why est_task4_accuracy_main is the main estimate:* Estimate reported only in text.
-
-### Est_Task4_Maintainability — In Task_4, T4_GenAI versus T4_Control on Maintainability, for full sample.
+### Est7 — In Task2, T2 versus C2 on codes, for more years of experience
 
 *No estimate mapped.*
 
-### Est_Task4_TechnicalDebt — In Task_4, T4_GenAI versus T4_Control on TechnicalDebt, for full sample.
+### Est8 — In Task2, T2 versus C2 on accuracy, for more years of experience
 
 *No estimate mapped.*
 
-### Est_Task4_Maintainability_Subgroup — In Task_4, T4_GenAI versus T4_Control on Maintainability, for respondents with more than zero years of working experience.
+### Est9 — In Task2, T2 versus C2 on codes, for fewer years of experience vs more years of experience
 
 *No estimate mapped.*
 
-### Est_Task4_TechnicalDebt_Subgroup — In Task_4, T4_GenAI versus T4_Control on TechnicalDebt, for respondents with more than zero years of working experience.
+### Est10 — In Task2, T2 versus C2 on accuracy, for fewer years of experience vs more years of experience
 
 *No estimate mapped.*
 
-### Est_Task4_Time_MC — In Task_4, T4_GenAI versus T4_Control on Time_MC, for full sample.
+### Est11 — In Task2, T2_DA versus C2_DA on codes, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est11_1 | main | Table 10, panel Panel A. Direct acceptance, col –1 #codesb, row Direct Acceptance | Regression without controls |  | 4.735 |  |  |  |  | 120 | 0.265*** | 0.265 | regression_coefficient | tasks | -0.0636 |  |  | *** |  |  | p. 20 ✓ “Direct Acceptance \| 0.265***” |  |
+| Est11_2 | supporting | Table 10, panel Panel A. Direct acceptance, col –3 #codesc, row Direct Acceptance | Regression with controls |  | 4.845 |  |  |  |  | 120 | 0.251*** | 0.251 | regression_coefficient | tasks | -0.0623 |  |  | *** |  |  | p. 20 ✓ “Direct Acceptance 0.265” |  |
+
+*Why Est11_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est12 — In Task2, T2_DA versus C2_DA on accuracy, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est12_1 | main | Table 10, panel Panel A. Direct acceptance, col –2 Accuracyb, row Direct Acceptance | Regression without controls |  | 0.932 |  |  |  |  | 120 | -0.0302 | -0.0302 | regression_coefficient | proportion | -0.029 |  |  |  |  |  | p. 20 ✓ “Direct Acceptance \| -0.0302” |  |
+| Est12_2 | supporting | Table 10, panel Panel A. Direct acceptance, col –4 Accuracyc, row Direct Acceptance | Regression with controls |  | 1.003 |  |  |  |  | 120 | -0.0266 | -0.0266 | regression_coefficient | proportion | -0.0278 |  |  |  |  |  | p. 20 ✓ “Direct Acceptance 0.265*** -0.0302” |  |
+
+*Why Est12_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est13 — In Task2, T2_Adapt versus C2_Adapt on codes, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est13_1 | main | Table 10, panel Panel B. Adaptation, col –1 #codes, row Adaptation | Regression without controls |  | 4.904 |  |  |  |  | 120 | -0.0215 | -0.0215 | regression_coefficient | tasks | -0.057 |  |  |  |  |  | p. 20 ✓ “Adaptation \| -0.0215” |  |
+| Est13_2 | supporting | Table 10, panel Panel B. Adaptation, col –3 #codes, row Adaptation | Regression with controls |  | 5.049 |  |  |  |  | 120 | -0.0282 | -0.0282 | regression_coefficient | tasks | -0.058 |  |  |  |  |  | p. 20 ✓ “Adaptation \| -0.0282” |  |
+
+*Why Est13_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est14 — In Task2, T2_Adapt versus C2_Adapt on accuracy, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est14_1 | main | Table 10, panel Panel B. Adaptation, col –2 accuracy, row Adaptation | Regression without controls |  | 0.885 |  |  |  |  | 120 | 0.0514* | 0.0514 | regression_coefficient | proportion | -0.0305 |  |  | * |  |  | p. 20 ✓ “Adaptation \| 0.0514*” |  |
+| Est14_2 | supporting | Table 10, panel Panel B. Adaptation, col –4 accuracy, row Adaptation | Regression with controls |  | 0.982 |  |  |  |  | 120 | 0.0546* | 0.0546 | regression_coefficient | proportion | -0.0318 |  |  | * |  |  | p. 20 ✓ “Adaptation \| 0.0546*” |  |
+
+*Why Est14_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est15 — In Task2, T2_Improve versus C2_Improve on codes, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est15_1 | main | Table 10, panel Panel C. Improving Codes, col -1 #codes, row Improving | Regression without controls |  | 4.959 |  |  |  |  | 120 | -0.114** | -0.114 | regression_coefficient | tasks | -0.0518 |  |  | ** |  |  | p. 20 ✓ “Improving \| -0.114**” |  |
+| Est15_2 | supporting | Table 10, panel Panel C. Improving Codes, col -3 #codes, row Improving | Regression with controls |  | 5.157 |  |  |  |  | 120 | -0.124** | -0.124 | regression_coefficient | tasks | -0.0575 |  |  | ** |  |  | p. 20 ✓ “Improving \| -0.124**” |  |
+
+*Why Est15_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est16 — In Task2, T2_Improve versus C2_Improve on accuracy, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est16_1 | main | Table 10, panel Panel C. Improving Codes, col -2 accuracy, row Improving | Regression without controls |  | 0.854 |  |  |  |  | 120 | 0.101*** | 0.101 | regression_coefficient | proportion | -0.0313 |  |  | *** |  |  | p. 20 ✓ “Improving \| 0.101***” |  |
+| Est16_2 | supporting | Table 10, panel Panel C. Improving Codes, col -4 accuracy, row Improving | Regression with controls |  | 0.905 |  |  |  |  | 120 | 0.0878*** | 0.0878 | regression_coefficient | proportion | -0.0301 |  |  | *** |  |  | p. 20 ✓ “Improving \| 0.0878***” |  |
+
+*Why Est16_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est17 — In Task2, T2_Idea versus C2_Idea on codes, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est17_1 | main | Table 10, panel Panel D. Ideation, col -1 #codes, row Ideation | Regression without controls |  | 4.9 |  |  |  |  | 120 | -0.0111 | -0.0111 | regression_coefficient | tasks | -0.0646 |  |  |  |  |  | p. 20 ✓ “Ideation \| -0.0111” |  |
+| Est17_2 | supporting | Table 10, panel Panel D. Ideation, col -3 #codes, row Ideation | Regression with controls |  | 5.057 |  |  |  |  | 120 | -0.0165 | -0.0165 | regression_coefficient | tasks | -0.0596 |  |  |  |  |  | p. 20 ✓ “Ideation \| -0.0165” |  |
+
+*Why Est17_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est18 — In Task2, T2_Idea versus C2_Idea on accuracy, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est18_1 | main | Table 10, panel Panel D. Ideation, col -2 accuracy, row Ideation | Regression without controls |  | 0.83 |  |  |  |  | 120 | 0.112** | 0.112 | regression_coefficient | proportion | -0.0433 |  |  | ** |  |  | p. 20 ✓ “Ideation \| 0.112**” |  |
+| Est18_2 | supporting | Table 10, panel Panel D. Ideation, col -4 accuracy, row Ideation | Regression with controls |  | 0.933 |  |  |  |  | 120 | 0.101** | 0.101 | regression_coefficient | proportion | -0.0438 |  |  | ** |  |  | p. 20 ✓ “Ideation \| 0.101**” |  |
+
+*Why Est18_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est19 — In Task2, T2_Debug versus C2_Debug on codes, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est19_1 | main | Table 10, panel Panel E. Debugging, col -1 #codes, row Debugging | Regression without controls |  | 4.957 |  |  |  |  | 120 | -0.278*** | -0.278 | regression_coefficient | tasks | -0.0916 |  |  | *** |  |  | p. 20 ✓ “Debugging \| -0.278***” |  |
+| Est19_2 | supporting | Table 10, panel Panel E. Debugging, col -3 #codes, row Debugging | Regression with controls |  | 5.146 |  |  |  |  | 120 | -0.287*** | -0.287 | regression_coefficient | tasks | -0.0893 |  |  | *** |  |  | p. 20 ✓ “Debugging \| -0.287***” |  |
+
+*Why Est19_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est20 — In Task2, T2_Debug versus C2_Debug on accuracy, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est20_1 | main | Table 10, panel Panel E. Debugging, col -2 accuracy, row Debugging | Regression without controls |  | 0.896 |  |  |  |  | 120 | 0.0752*** | 0.0752 | regression_coefficient | proportion | -0.0224 |  |  | *** |  |  | p. 20 ✓ “Debugging \| 0.0752***” |  |
+| Est20_2 | supporting | Table 10, panel Panel E. Debugging, col -4 accuracy, row Debugging | Regression with controls |  | 0.964 |  |  |  |  | 120 | 0.0529** | 0.0529 | regression_coefficient | proportion | -0.0232 |  |  | ** |  |  | p. 20 ✓ “Debugging \| 0.0529**” |  |
+
+*Why Est20_1 is the main estimate:* Results section presents this as primary for the given usage style without controls
+
+### Est21 — In Task3, T3 versus C3 on Reliability, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est21_1 | main | Table 11, col (1)b Reliability, row GenAI usage | Regression without controls |  | 4.045 |  |  |  |  | 253 | -0.0125 | -0.0125 | regression_coefficient | scale points | 0.1081 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0125” |  |
+| Est21_2 | supporting | Table 11, col (5)c Reliability, row GenAI usage | Regression with controls |  | 3.604 |  |  |  |  | 253 | -0.0405 | -0.0405 | regression_coefficient | scale points | 0.1036 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0405” |  |
+
+*Why Est21_1 is the main estimate:* First column in the table of the outcome
+
+### Est22 — In Task3, T3 versus C3 on Complexity, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est22_1 | main | Table 11, col (2)b Complexity, row GenAI usage | Regression without controls |  | 3.806 |  |  |  |  | 253 | -0.0479 | -0.0479 | regression_coefficient | scale points | 0.1013 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0479” |  |
+| Est22_2 | supporting | Table 11, col (6)c Complexity, row GenAI usage | Regression with controls |  | 3.784 |  |  |  |  | 253 | -0.0737 | -0.0737 | regression_coefficient | scale points | 0.0993 |  |  |  |  |  | p. 21 ✓ “GenAI usage \| -0.0737” |  |
+
+*Why Est22_1 is the main estimate:* First column in the table of the outcome
+
+### Est23 — In Task3, T3 versus C3 on Reusability, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est23_1 | main | Table 11, col (3)b Reusability, row GenAI usage | Regression without controls |  | 4.0 |  |  |  |  | 253 | 0.323*** | 0.323 | regression_coefficient | scale points | 0.1088 |  |  | *** |  |  | p. 21 ✓ “GenAI usage \| 0.323***” |  |
+| Est23_2 | supporting | Table 11, col (7)c Reusability, row GenAI usage | Regression with controls |  | 3.693 |  |  |  |  | 253 | 0.299*** | 0.299 | regression_coefficient | scale points | 0.1101 |  |  | *** |  |  | p. 21 ✓ “GenAI usage \| 0.299***” |  |
+
+*Why Est23_1 is the main estimate:* First column in the table of the outcome
+
+### Est24 — In Task3, T3 versus C3 on Testability, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Est24_1 | main | Table 11, col (4)b Testability, row GenAI usage | Regression without controls |  | 4.045 |  |  |  |  | 253 | 0.361*** | 0.361 | regression_coefficient | scale points | 0.1231 |  |  | *** |  |  | p. 21 ✓ “GenAI usage \| 0.361***” |  |
+| Est24_2 | supporting | Table 11, col (8)c Testability, row GenAI usage | Regression with controls |  | 3.682 |  |  |  |  | 253 | 0.342*** | 0.342 | regression_coefficient | scale points | 0.1204 |  |  | *** |  |  | p. 21 ✓ “GenAI usage \| 0.342***” |  |
+
+*Why Est24_1 is the main estimate:* First column in the table of the outcome
+
+### Est25 — In Task4, T4 versus C4 on codes, for full sample
 
 *No estimate mapped.*
 
-### Est_Task4_Time_Coding — In Task_4, T4_GenAI versus T4_Control on Time_Coding, for full sample.
+### Est26 — In Task4, T4 versus C4 on accuracy, for full sample
 
 *No estimate mapped.*
 
-### Est_Task4_Time_Total — In Task_4, T4_GenAI versus T4_Control on Time_Total, for full sample.
+### Est27 — In Task4, T4 versus C4 on Maintainability, for full sample
+
+*No estimate mapped.*
+
+### Est28 — In Task4, T4 versus C4 on Technical_debt, for full sample
+
+*No estimate mapped.*
+
+### Est29 — In Task4, T4 versus C4 on time_coding, for full sample
+
+*No estimate mapped.*
+
+### Est30 — In Task4, T4 versus C4 on time_mc, for full sample
+
+*No estimate mapped.*
+
+### Est31 — In Task4, T4 versus C4 on time_total, for full sample
 
 *No estimate mapped.*
 
 ### Estimands without a number
 
-- Est_Task2_NumCodes_Subgroup: The estimate is in Table 5.2 of Online Supplemental Appendix 5.
-- Est_Task2_Accuracy_Subgroup: The estimate is in Table 5.2 of Online Supplemental Appendix 5.
-- Est_Task4_Maintainability: The estimate is reported in Table 6.7 of Online Supplemental Appendix 6.
-- Est_Task4_TechnicalDebt: The estimate is reported in Table 6.7 of Online Supplemental Appendix 6.
-- Est_Task4_Maintainability_Subgroup: The estimate is reported in Table 6.7 of Online Supplemental Appendix 6.
-- Est_Task4_TechnicalDebt_Subgroup: The estimate is reported in Table 6.7 of Online Supplemental Appendix 6.
-- Est_Task4_Time_MC: The estimate is reported in Table 6.12 of Online Supplemental Appendix 6.
-- Est_Task4_Time_Coding: The estimate is reported in Table 6.12 of Online Supplemental Appendix 6.
-- Est_Task4_Time_Total: The estimate is reported in Table 6.12 of Online Supplemental Appendix 6.
+- Est5: Estimation results for the fewer years of experience subgroup are reported in the online appendix (Table 5.2)
+- Est6: Estimation results for the fewer years of experience subgroup are reported in the online appendix (Table 5.2)
+- Est7: Estimation results for the more years of experience subgroup are reported in the online appendix (Table 5.2)
+- Est8: Estimation results for the more years of experience subgroup are reported in the online appendix (Table 5.2)
+- Est9: Estimation results for the interaction are reported in the online appendix (Table 5.2)
+- Est10: Estimation results for the interaction are reported in the online appendix (Table 5.2)
+- Est25: Estimation results for the complementary experiment (Task 4) are reported in the online appendix (Table 6.3)
+- Est26: Estimation results for the complementary experiment (Task 4) are reported in the online appendix (Table 6.3)
+- Est27: Estimation results for the complementary experiment (Task 4) are reported in the online appendix
+- Est28: Estimation results for the complementary experiment (Task 4) are reported in the online appendix
+- Est29: Estimation results for the complementary experiment (Task 4) are reported in the online appendix
+- Est30: Estimation results for the complementary experiment (Task 4) are reported in the online appendix
+- Est31: Estimation results for the complementary experiment (Task 4) are reported in the online appendix
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 9, row Cognitive load, column (1)a #codes: The impact of cognitive load on number of coding tasks completed without controls
-- Table 9, row Cognitive load, column (2)a accuracy: The impact of cognitive load on coding accuracy without controls
-- Table 9, row Cognitive load, column (3)b #codes: The impact of cognitive load on number of coding tasks completed with controls
-- Table 9, row Cognitive load, column (4)b accuracy: The impact of cognitive load on coding accuracy with controls
+- Table 9, column (1)a #codes, row Cognitive load: Effect of cognitive load on the number of coding tasks completed, without controls
+- Table 9, column (2)a accuracy, row Cognitive load: Effect of cognitive load on coding accuracy, without controls
+- Table 9, column (3)b #codes, row Cognitive load: Effect of cognitive load on the number of coding tasks completed, with controls
+- Table 9, column (4)b accuracy, row Cognitive load: Effect of cognitive load on coding accuracy, with controls
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 17 ✓) |
-| research_design | "observational" (p. 10 ✓) |
+| scale | "micro" (p. 3 ✓) |
+| research_design | "quasi_experiment" (p. 8 ✓) |
 | identification_strategy | "difference_in_differences" (p. 9 ✓) |
-| experimental_design | "within_person" (p. 10 ✓) |
-| unit_of_analysis | "individual" (p. 10 ✓) |
-| data_source | ["private_admin_data", "experimental_data"] (p. 9 ✓) |
-| period_start_year | 2023 (p. 9 ✓) |
+| experimental_design | "within_person" (p. 9 ✓) |
+| unit_of_analysis | "individual" (p. 9 ✓) |
+| data_source | ["private_admin_data", "experimental_data"] (p. 4 ✓) |
+| period_start_year | 2023 (p. 8 ✓) |
 | period_start_month | 9 |
-| period_end_year | 2024 (p. 9 ✓) |
+| period_end_year | 2024 (p. 8 ✓) |
 | period_end_month | 3 |
-| sample_size | 272 (p. 23 ✓) |
+| sample_size | 272 (p. 22 ✓) |
 | preregistered | "not_stated" |
-| incentivized | "no" (p. 16 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "no" (p. 15 ✓) |
 | focus_topic | "productivity" (p. 3 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 3 ✓) |
-| study_notes | "The paper includes a field study using observational data with a DID design, and two online randomized controlled experiments." |
+| study_notes | "The paper uses a staggered adoption rollout as a quasi-experimental field study (Study 1), along with multiple online RCTs." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "completing user stories" |
-| task_label | "programming" (p. 9 ✓) |
+| task_name | "Workplace coding" |
+| task_label | "programming" (p. 8 ✓) |
 | soc_major_group | "15" (p. 8 ✓) |
-| task_structure | "open_ended" (p. 9 ✓) |
-| task_embodiment | "remote" (p. 8 ✓) |
-| task_notes | "Study 1 is an observational panel study where some developers opted to use GenAI tools." |
+| task_structure | "open_ended" (p. 8 ✓) |
+| task_embodiment | "remote" (p. 7 ✓) |
+| task_notes | "Field study of developers in a mid-sized IT firm." |
 
 **Arm C**
 
@@ -644,17 +652,18 @@ Flowchart outlining the experimental procedure.
 | arm_id | "C" |
 | arm_label | "Without GenAI usage" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 8 ✓) |
-| sample_population | "those who did not" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✗) |
-| sample_expertise | "expert" (p. 8 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["United States"] (p. 8 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "Completed coding tasks without generative AI tools." (p. 8 ✓) |
+| control_type | "no_ai_concurrent" (p. 9 ✓) |
+| sample_population | "developers" (p. 8 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
+| sample_expertise | "expert" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United States"] (p. 7 ✓) |
+| n_arm | null (p. 9 ✓) |
+| arm_description | "Did not use GenAI tools during the week." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 8 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -665,50 +674,52 @@ Flowchart outlining the experimental procedure.
 | arm_id | "T1" |
 | arm_label | "With GenAI usage" |
 | is_baseline | false |
-| control_type | null (p. 8 ✓) |
-| sample_population | "developers who reported using a GenAI tool" (p. 9 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✗) |
-| sample_expertise | "expert" (p. 8 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["United States"] (p. 8 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "Used generative AI tools (e.g., GitHub Copilot, ChatGPT, Gemini) to complete user stories." (p. 8 ✓) |
+| control_type | null (p. 9 ✓) |
+| sample_population | "developers" (p. 8 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
+| sample_expertise | "expert" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["United States"] (p. 7 ✓) |
+| n_arm | null (p. 9 ✓) |
+| arm_description | "Used GenAI tools (GitHub Copilot, ChatGPT, Gemini)." (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "GitHub Copilot, ChatGPT, and Gemini" (p. 9 ✓) |
-| ai_role | "open_ended_assistance" (p. 8 ✓) |
+| ai_model | "GitHub Copilot, ChatGPT, and Gemini" (p. 8 ✓) |
+| ai_role | "open_ended_assistance" (p. 11 ✓) |
+| ai_use_required | "optional" (p. 8 ✓) |
 | is_agentic | false (p. 8 ✓) |
-| ai_measure | "adoption" (p. 10 ✓) |
+| ai_measure | "observed_usage" (p. 8 ✓) |
 
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "five commonly used coding tasks" |
-| task_label | "programming" (p. 16 ✓) |
-| soc_major_group | "15" (p. 16 ✓) |
-| task_structure | "closed" (p. 17 ✓) |
-| task_embodiment | "remote" (p. 15 ✓) |
-| task_notes | "Study 2 is an online randomized controlled experiment." |
+| task_name | "Online coding experiment" |
+| task_label | "programming" (p. 14 ✓) |
+| soc_major_group | "15" (p. 14 ✓) |
+| task_structure | "closed" (p. 16 ✓) |
+| task_embodiment | "remote" (p. 14 ✓) |
+| task_notes | "Study 2: Online RCT with multiple usage mechanisms evaluated." |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Without GenAI usage" |
+| arm_label | "Without ChatGPT" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 14 ✓) |
-| sample_population | "condition where GenAI usage was not permitted" (p. 15 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| control_type | "no_ai_concurrent" (p. 15 ✓) |
+| sample_population | "developers from Prolific" (p. 15 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 15 ✓) |
+| sample_expertise | "expert" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["online, unspecified"] (p. 15 ✓) |
 | n_arm | 133 (p. 16 ✓) |
-| arm_description | "Completed coding tasks without access to GenAI tools." (p. 14 ✓) |
+| arm_description | "No access to ChatGPT interface, restricted from copying and pasting to avoid external GenAI use." (p. 15 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 14 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -717,41 +728,43 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "With GenAI usage" |
+| arm_label | "With ChatGPT" |
 | is_baseline | false |
-| control_type | null (p. 14 ✓) |
-| sample_population | "experimental condition allowing GenAI usage" (p. 15 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| control_type | null (p. 15 ✓) |
+| sample_population | "developers from Prolific" (p. 15 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 15 ✓) |
+| sample_expertise | "expert" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["online, unspecified"] (p. 15 ✓) |
 | n_arm | 120 (p. 16 ✓) |
-| arm_description | "Provided a ChatGPT interaction interface to assist with coding tasks." (p. 14 ✓) |
+| arm_description | "Provided with a ChatGPT interaction interface to ask coding-related queries." (p. 15 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
-| ai_measure | "experimental_access" (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 14 ✓) |
+| ai_use_required | "optional" (p. 14 ✓) |
+| is_agentic | false (p. 14 ✓) |
+| ai_measure | "experimental_access" (p. 14 ✓) |
 
 **Arm C3**
 
 | field | value |
 |---|---|
 | arm_id | "C3" |
-| arm_label | "Did not use direct acceptance" |
+| arm_label | "ChatGPT users without direct acceptance" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 19 ✓) |
-| sample_population | "developers who did not" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| control_type | "other" (p. 19 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Used ChatGPT but did not directly accept content." (p. 19 ✓) |
+| arm_description | "Did not use direct acceptance style." (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm T3**
@@ -759,20 +772,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "Direct acceptance" |
+| arm_label | "ChatGPT users with direct acceptance" |
 | is_baseline | false |
 | control_type | null (p. 19 ✓) |
-| sample_population | "developers who directly apply code suggestions from ChatGPT" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Direct acceptance of content or coding suggestions from generative AI tools." (p. 19 ✓) |
+| arm_description | "Direct acceptance of content or coding suggestions." (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm C4**
@@ -780,20 +794,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "C4" |
-| arm_label | "Did not use adaptation" |
+| arm_label | "ChatGPT users without adaptation" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 19 ✓) |
-| sample_population | "developers who did not" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| control_type | "other" (p. 19 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Used ChatGPT but did not adapt or modify content." (p. 19 ✓) |
+| arm_description | "Did not use adaptation style." (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm T4**
@@ -801,20 +816,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T4" |
-| arm_label | "Adaptation" |
+| arm_label | "ChatGPT users with adaptation" |
 | is_baseline | false |
-| control_type | null (p. 19 ✓) |
-| sample_population | "developers who adapt or modify the code generated by ChatGPT" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
-| n_arm | null (p. 19 ✓) |
-| arm_description | "Adaptation or modification of content or coding suggestions from generative AI tools." (p. 19 ✓) |
+| control_type | null (p. 20 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
+| n_arm | null (p. 20 ✓) |
+| arm_description | "Adaptation/modification of content or coding suggestions." (p. 20 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm C5**
@@ -822,20 +838,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "C5" |
-| arm_label | "Did not use improving" |
+| arm_label | "ChatGPT users without improving codes" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 19 ✓) |
-| sample_population | "developers who did not" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| control_type | "other" (p. 19 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Used ChatGPT but not as a tool for improving or correcting code." (p. 19 ✓) |
+| arm_description | "Did not use improving style." (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm T5**
@@ -843,20 +860,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T5" |
-| arm_label | "Improving Codes" |
+| arm_label | "ChatGPT users with improving codes" |
 | is_baseline | false |
-| control_type | null (p. 19 ✓) |
-| sample_population | "using generative AI tools for correction or improvement purposes" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
-| n_arm | null (p. 19 ✓) |
-| arm_description | "Using generative AI as a tool for improving or correcting code." (p. 19 ✓) |
+| control_type | null (p. 20 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
+| n_arm | null (p. 20 ✓) |
+| arm_description | "Using generative AI as a tool for improving or correcting code." (p. 20 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm C6**
@@ -864,20 +882,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "C6" |
-| arm_label | "Did not use ideation" |
+| arm_label | "ChatGPT users without ideation" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 19 ✓) |
-| sample_population | "developers who did not" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| control_type | "other" (p. 19 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Used ChatGPT but not to generate general ideas." (p. 19 ✓) |
+| arm_description | "Did not use ideation style." (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm T6**
@@ -885,20 +904,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T6" |
-| arm_label | "Ideation" |
+| arm_label | "ChatGPT users with ideation" |
 | is_baseline | false |
-| control_type | null (p. 19 ✓) |
-| sample_population | "using generative AI as an ideation tool" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
-| n_arm | null (p. 19 ✓) |
-| arm_description | "Using generative AI to generate general ideas while coding independently." (p. 19 ✓) |
+| control_type | null (p. 20 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
+| n_arm | null (p. 20 ✓) |
+| arm_description | "Using generative AI to generate general ideas." (p. 20 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm C7**
@@ -906,20 +926,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "C7" |
-| arm_label | "Did not use debugging" |
+| arm_label | "ChatGPT users without debugging" |
 | is_baseline | true |
-| control_type | "other_ai" (p. 19 ✓) |
-| sample_population | "developers who did not" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
+| control_type | "other" (p. 19 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Used ChatGPT but not to debug code." (p. 19 ✓) |
+| arm_description | "Did not use debugging style." (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm T7**
@@ -927,20 +948,21 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T7" |
-| arm_label | "Debugging" |
+| arm_label | "ChatGPT users with debugging" |
 | is_baseline | false |
-| control_type | null (p. 19 ✓) |
-| sample_population | "using generative AI as a debugging tool" (p. 20 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 16 ✓) |
-| sample_expertise | "expert" (p. 16 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 16 ✓) |
-| countries | ["online, unspecified"] (p. 16 ✓) |
-| n_arm | null (p. 19 ✓) |
-| arm_description | "Using generative AI to debug code." (p. 19 ✓) |
+| control_type | null (p. 20 ✓) |
+| sample_population | "developers from Prolific" (p. 19 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 19 ✓) |
+| sample_expertise | "expert" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
+| n_arm | null (p. 20 ✓) |
+| arm_description | "Using generative AI to debug code." (p. 20 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 15 ✓) |
-| ai_role | "open_ended_assistance" (p. 15 ✓) |
-| is_agentic | false (p. 15 ✓) |
+| ai_model | "GPT-3.5" (p. 14 ✓) |
+| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| ai_use_required | "optional" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "observed_usage" (p. 19 ✓) |
 
 ### Task T3
@@ -948,31 +970,32 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "regular GenAI usage and their self-assessed coding quality performance" |
+| task_name | "Workplace coding (self-reported)" |
 | task_label | "programming" (p. 21 ✓) |
 | soc_major_group | "15" (p. 21 ✓) |
 | task_structure | "open_ended" (p. 21 ✓) |
 | task_embodiment | "remote" (p. 21 ✓) |
-| task_notes | "This is based on self-reported quality of code written in the workplace." |
+| task_notes | "Participants from the online experiment answered questions about their regular workplace tasks." |
 
 **Arm C8**
 
 | field | value |
 |---|---|
 | arm_id | "C8" |
-| arm_label | "Without GenAI usage in workplace" |
+| arm_label | "Without workplace GenAI usage" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 21 ✓) |
-| sample_population | "developers' regular GenAI usage" (p. 21 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 21 ✓) |
-| sample_expertise | "expert" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["online, unspecified"] (p. 21 ✓) |
+| sample_population | "developers from Prolific" (p. 15 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 15 ✓) |
+| sample_expertise | "expert" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["online, unspecified"] (p. 15 ✓) |
 | n_arm | null (p. 21 ✓) |
-| arm_description | "Did not regularly use generative AI tools in the workplace." (p. 21 ✓) |
+| arm_description | "Did not use GenAI in the workplace." (p. 21 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 21 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -981,19 +1004,20 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T8" |
-| arm_label | "With GenAI usage in workplace" |
+| arm_label | "With workplace GenAI usage" |
 | is_baseline | false |
-| control_type | null (p. 21 ✓) |
-| sample_population | "using generative AI tools in the workplace" (p. 21 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 21 ✓) |
-| sample_expertise | "expert" (p. 21 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 21 ✓) |
-| countries | ["online, unspecified"] (p. 21 ✓) |
-| n_arm | null (p. 21 ✓) |
-| arm_description | "Regularly used generative AI tools in the workplace." (p. 21 ✓) |
+| control_type | null (p. 16 ✓) |
+| sample_population | "developers from Prolific" (p. 15 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 15 ✓) |
+| sample_expertise | "expert" (p. 15 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 15 ✓) |
+| countries | ["online, unspecified"] (p. 15 ✓) |
+| n_arm | null (p. 16 ✓) |
+| arm_description | "Used generative AI tools in the workplace over the last week." (p. 16 ✓) |
 | arm_notes | null |
 | ai_model | "generative AI tools" (p. 21 ✓) |
 | ai_role | "open_ended_assistance" (p. 21 ✓) |
+| ai_use_required | "not_stated" (p. 21 ✓) |
 | is_agentic | false (p. 21 ✓) |
 | ai_measure | "observed_usage" (p. 21 ✓) |
 
@@ -1002,31 +1026,32 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "five more complex coding tasks" |
+| task_name | "Complementary online coding experiment" |
 | task_label | "programming" (p. 22 ✓) |
 | soc_major_group | "15" (p. 22 ✓) |
 | task_structure | "closed" (p. 22 ✓) |
 | task_embodiment | "remote" (p. 22 ✓) |
-| task_notes | "Study 4 is a complementary online experiment with more complex tasks." |
+| task_notes | "Complementary online RCT using complex tasks from APPS dataset." |
 
 **Arm C9**
 
 | field | value |
 |---|---|
 | arm_id | "C9" |
-| arm_label | "Without GenAI usage (Complex tasks)" |
+| arm_label | "Without ChatGPT (complex tasks)" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 22 ✓) |
-| sample_population | "control group" (p. 22 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 22 ✓) |
+| control_type | "no_ai_concurrent" (p. 23 ✓) |
+| sample_population | "developers" (p. 22 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 22 ✓) |
 | sample_expertise | "expert" (p. 22 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 22 ✓) |
 | countries | ["online, unspecified"] (p. 22 ✓) |
-| n_arm | null (p. 22 ✓) |
-| arm_description | "Completed complex coding tasks without GenAI." (p. 22 ✓) |
+| n_arm | null (p. 23 ✓) |
+| arm_description | "No access to ChatGPT for complex tasks." (p. 23 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 22 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1035,156 +1060,185 @@ Flowchart outlining the experimental procedure.
 | field | value |
 |---|---|
 | arm_id | "T9" |
-| arm_label | "With GenAI usage (Complex tasks)" |
+| arm_label | "With ChatGPT (complex tasks)" |
 | is_baseline | false |
-| control_type | null (p. 22 ✓) |
-| sample_population | "participants using ChatGPT" (p. 23 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 23 ✓) |
-| sample_expertise | "expert" (p. 23 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 23 ✓) |
-| countries | ["online, unspecified"] (p. 23 ✓) |
-| n_arm | null (p. 22 ✓) |
-| arm_description | "Completed complex coding tasks with access to GenAI." (p. 22 ✓) |
+| control_type | null (p. 23 ✓) |
+| sample_population | "developers" (p. 22 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 22 ✓) |
+| sample_expertise | "expert" (p. 22 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 22 ✓) |
+| countries | ["online, unspecified"] (p. 22 ✓) |
+| n_arm | null (p. 23 ✓) |
+| arm_description | "Provided with ChatGPT for complex tasks." (p. 23 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-3.5" (p. 23 ✓) |
-| ai_role | "open_ended_assistance" (p. 23 ✓) |
-| is_agentic | false (p. 23 ✓) |
-| ai_measure | "experimental_access" (p. 23 ✓) |
+| ai_model | "ChatGPT" (p. 23 ✓) |
+| ai_role | "open_ended_assistance" (p. 22 ✓) |
+| ai_use_required | "optional" (p. 23 ✓) |
+| is_agentic | false (p. 22 ✓) |
+| ai_measure | "experimental_access" (p. 22 ✓) |
 
 ## The assembled record and its checks
 
-4 task(s), 18 arm(s), 58 result row(s) (20 reference-arm rows, 40 marked main). Quotes found: 335/340.
+4 task(s), 18 arm(s), 54 result row(s) (18 reference-arm rows, 36 marked main). Quotes found: 352/352.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T1 | C |  | Number of user stories completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) NumStories, row Treatment |
-| T1 | T1 | C | Number of user stories completed | full sample |  | main | ✓ |  |  |  | 1.082*** | 0.05 | < 0.01 | Table 4, col (1) NumStories, row Treatment |
-| T1 | T1 | C | Number of user stories completed | full sample |  | robustness |  |  |  |  | 1.852*** | 0.1 | < 0.01 | Table 5, col (1) NumStories, row Treatment |
-| T1 | T1 | C | Number of user stories completed | full sample |  | robustness |  |  |  |  | 1.421*** | 0.05 | < 0.01 | Table 5, col (3) NumStories, row Treatment |
-| T1 | C |  | Log transformation of the number of user stories completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2) LogNumStories, row Treatment |
-| T1 | T1 | C | Log transformation of the number of user stories completed | full sample |  | main | ✓ |  |  |  | 0.158*** | 0.01 | < 0.01 | Table 4, col (2) LogNumStories, row Treatment |
-| T1 | T1 | C | Log transformation of the number of user stories completed | full sample |  | robustness |  |  |  |  | 0.251*** | 0.01 | < 0.01 | Table 5, col (2) LogNumStories, row Treatment |
-| T1 | T1 | C | Log transformation of the number of user stories completed | full sample |  | robustness |  |  |  |  | 0.194*** | 0.01 | < 0.01 | Table 5, col (4) LogNumStories, row Treatment |
-| T2 | C2 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1) #codes, row ChatGPT assignment |
-| T2 | T2 | C2 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | 0.245*** | 0.0703 | < 0.01 | Table 8, col (1) #codes, row ChatGPT assignment |
-| T2 | C2 |  | Percentage of correct answers across the five coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (2) accuracy, row ChatGPT assignment |
-| T2 | T2 | C2 | Percentage of correct answers across the five coding tasks | full sample |  | main | ✓ |  |  |  | 0.264*** | 0.0296 | < 0.01 | Table 8, col (2) accuracy, row ChatGPT assignment |
-| T2 | T3 | C3 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | 0.265*** | 0.0636 | < 0.01 | Table 10, panel Panel A. Direct acceptance, col –1 #codesb, row Direct Acceptance |
-| T2 | C3 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel A. Direct acceptance, col –3 #codesc, row Direct Acceptance |
-| T2 | T3 | C3 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | 0.251*** | 0.0623 | < 0.01 | Table 10, panel Panel A. Direct acceptance, col –3 #codesc, row Direct Acceptance |
-| T2 | T3 | C3 | Percentage of correct answers across the five coding tasks | full sample |  | supporting |  |  |  |  | -0.0302 | 0.029 |  | Table 10, panel Panel A. Direct acceptance, col –2 Accuracyb, row Direct Acceptance |
-| T2 | C3 |  | Percentage of correct answers across the five coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel A. Direct acceptance, col –4 Accuracyc, row Direct Acceptance |
-| T2 | T3 | C3 | Percentage of correct answers across the five coding tasks | full sample |  | main | ✓ |  |  |  | -0.0266 | 0.0278 |  | Table 10, panel Panel A. Direct acceptance, col –4 Accuracyc, row Direct Acceptance |
-| T2 | T4 | C4 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.0215 | 0.057 |  | Table 10, panel Panel B. Adaptation, col –1 #codes, row Adaptation |
-| T2 | C4 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel B. Adaptation, col –3 #codes, row Adaptation |
-| T2 | T4 | C4 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.0282 | 0.058 |  | Table 10, panel Panel B. Adaptation, col –3 #codes, row Adaptation |
-| T2 | T4 | C4 | Percentage of correct answers across the five coding tasks | full sample |  | supporting |  |  |  |  | 0.0514* | 0.0305 | < 0.1 | Table 10, panel Panel B. Adaptation, col –2 accuracy, row Adaptation |
-| T2 | C4 |  | Percentage of correct answers across the five coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel B. Adaptation, col –4 accuracy, row Adaptation |
-| T2 | T4 | C4 | Percentage of correct answers across the five coding tasks | full sample |  | main | ✓ |  |  |  | 0.0546* | 0.0318 | < 0.1 | Table 10, panel Panel B. Adaptation, col –4 accuracy, row Adaptation |
-| T2 | T5 | C5 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.114** | 0.0518 | < 0.05 | Table 10, panel Panel C. Improving Codes, col -1 #codes, row Improving |
-| T2 | C5 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel C. Improving Codes, col -3 #codes, row Improving |
-| T2 | T5 | C5 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.124** | 0.0575 | < 0.05 | Table 10, panel Panel C. Improving Codes, col -3 #codes, row Improving |
-| T2 | T5 | C5 | Percentage of correct answers across the five coding tasks | full sample |  | supporting |  |  |  |  | 0.101*** | 0.0313 | < 0.01 | Table 10, panel Panel C. Improving Codes, col -2 accuracy, row Improving |
-| T2 | C5 |  | Percentage of correct answers across the five coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel C. Improving Codes, col -4 accuracy, row Improving |
-| T2 | T5 | C5 | Percentage of correct answers across the five coding tasks | full sample |  | main | ✓ |  |  |  | 0.0878*** | 0.0301 | < 0.01 | Table 10, panel Panel C. Improving Codes, col -4 accuracy, row Improving |
-| T2 | T6 | C6 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.0111 | 0.0646 |  | Table 10, panel Panel D. Ideation, col -1 #codes, row Ideation |
-| T2 | C6 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel D. Ideation, col -3 #codes, row Ideation |
-| T2 | T6 | C6 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.0165 | 0.0596 |  | Table 10, panel Panel D. Ideation, col -3 #codes, row Ideation |
-| T2 | T6 | C6 | Percentage of correct answers across the five coding tasks | full sample |  | supporting |  |  |  |  | 0.112** | 0.0433 | < 0.05 | Table 10, panel Panel D. Ideation, col -2 accuracy, row Ideation |
-| T2 | C6 |  | Percentage of correct answers across the five coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel D. Ideation, col -4 accuracy, row Ideation |
-| T2 | T6 | C6 | Percentage of correct answers across the five coding tasks | full sample |  | main | ✓ |  |  |  | 0.101** | 0.0438 | < 0.05 | Table 10, panel Panel D. Ideation, col -4 accuracy, row Ideation |
-| T2 | T7 | C7 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.278*** | 0.0916 | < 0.01 | Table 10, panel Panel E. Debugging, col -1 #codes, row Debugging |
-| T2 | C7 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel E. Debugging, col -3 #codes, row Debugging |
-| T2 | T7 | C7 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.287*** | 0.0893 | < 0.01 | Table 10, panel Panel E. Debugging, col -3 #codes, row Debugging |
-| T2 | T7 | C7 | Percentage of correct answers across the five coding tasks | full sample |  | supporting |  |  |  |  | 0.0752*** | 0.0224 | < 0.01 | Table 10, panel Panel E. Debugging, col -2 accuracy, row Debugging |
-| T2 | C7 |  | Percentage of correct answers across the five coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, panel Panel E. Debugging, col -4 accuracy, row Debugging |
-| T2 | T7 | C7 | Percentage of correct answers across the five coding tasks | full sample |  | main | ✓ |  |  |  | 0.0529** | 0.0232 | < 0.05 | Table 10, panel Panel E. Debugging, col -4 accuracy, row Debugging |
-| T3 | T8 | C8 | Self-assessed code reliability | full sample |  | supporting |  |  |  |  | -0.0125 | 0.1081 |  | Table 11, col (1)b Reliability, row GenAI usage |
-| T3 | C8 |  | Self-assessed code reliability | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (5)c Reliability, row GenAI usage |
-| T3 | T8 | C8 | Self-assessed code reliability | full sample |  | main | ✓ |  |  |  | -0.0405 | 0.1036 |  | Table 11, col (5)c Reliability, row GenAI usage |
-| T3 | T8 | C8 | Self-assessed code complexity | full sample |  | supporting |  |  |  |  | -0.0479 | 0.1013 |  | Table 11, col (2)b Complexity, row GenAI usage |
-| T3 | C8 |  | Self-assessed code complexity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (6)c Complexity, row GenAI usage |
-| T3 | T8 | C8 | Self-assessed code complexity | full sample |  | main | ✓ |  |  |  | -0.0737 | 0.0993 |  | Table 11, col (6)c Complexity, row GenAI usage |
-| T3 | T8 | C8 | Self-assessed code reusability | full sample |  | supporting |  |  |  |  | 0.323*** | 0.1088 | < 0.01 | Table 11, col (3)b Reusability, row GenAI usage |
-| T3 | C8 |  | Self-assessed code reusability | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (7)c Reusability, row GenAI usage |
-| T3 | T8 | C8 | Self-assessed code reusability | full sample |  | main | ✓ |  |  |  | 0.299*** | 0.1101 | < 0.01 | Table 11, col (7)c Reusability, row GenAI usage |
-| T3 | T8 | C8 | Self-assessed code testability | full sample |  | supporting |  |  |  |  | 0.361*** | 0.1231 | < 0.01 | Table 11, col (4)b Testability, row GenAI usage |
-| T3 | C8 |  | Self-assessed code testability | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (8)c Testability, row GenAI usage |
-| T3 | T8 | C8 | Self-assessed code testability | full sample |  | main | ✓ |  |  |  | 0.342*** | 0.1204 | < 0.01 | Table 11, col (8)c Testability, row GenAI usage |
-| T4 | C9 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T4 | T9 | C9 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | 0.283 |  |  | text |
-| T4 | C9 |  | Percentage of correct answers across the five coding tasks | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T4 | T9 | C9 | Percentage of correct answers across the five coding tasks | full sample |  | main | ✓ |  |  |  | 0.124 |  |  | text |
+| T1 | T1 | C | Number of user stories completed | full sample |  | main | ✓ |  |  |  | 1.082*** | 0.05 | *** | Table 4, col (1) NumStories, row Treatment |
+| T1 | T1 | C | Number of user stories completed | full sample |  | robustness |  |  |  |  | 1.852*** | 0.1 | *** | Table 5, col (1) NumStories, row Treatment |
+| T1 | T1 | C | Number of user stories completed | full sample |  | robustness |  |  |  |  | 1.421*** | 0.05 | *** | Table 5, col (3) NumStories, row Treatment |
+| T1 | C |  | Log of number of user stories completed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2) LogNumStories, row Treatment |
+| T1 | T1 | C | Log of number of user stories completed | full sample |  | main | ✓ |  |  |  | 0.158*** | 0.01 | *** | Table 4, col (2) LogNumStories, row Treatment |
+| T1 | T1 | C | Log of number of user stories completed | full sample |  | robustness |  |  |  |  | 0.251*** | 0.01 | *** | Table 5, col (2) LogNumStories, row Treatment |
+| T1 | T1 | C | Log of number of user stories completed | full sample |  | robustness |  |  |  |  | 0.194*** | 0.01 | *** | Table 5, col (4) LogNumStories, row Treatment |
+| T2 | C2 |  | Number of coding tasks completed | full sample |  | reference | ✓ | 133 | 4.647 |  |  |  |  | Table 8, col (1) #codes, row ChatGPT assignment |
+| T2 | T2 | C2 | Number of coding tasks completed | full sample |  | main | ✓ | 120 |  |  | 0.245*** | 0.0703 | *** | Table 8, col (1) #codes, row ChatGPT assignment |
+| T2 | C2 |  | Percentage of correct answers | full sample |  | reference | ✓ | 133 | 0.649 |  |  |  |  | Table 8, col (2) accuracy, row ChatGPT assignment |
+| T2 | T2 | C2 | Percentage of correct answers | full sample |  | main | ✓ | 120 |  |  | 0.264*** | 0.0296 | *** | Table 8, col (2) accuracy, row ChatGPT assignment |
+| T2 | C3 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  | 4.735 |  |  |  |  | Table 10, panel Panel A. Direct acceptance, col –1 #codesb, row Direct Acceptance |
+| T2 | T3 | C3 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | 0.265*** | -0.0636 | *** | Table 10, panel Panel A. Direct acceptance, col –1 #codesb, row Direct Acceptance |
+| T2 | T3 | C3 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | 0.251*** | -0.0623 | *** | Table 10, panel Panel A. Direct acceptance, col –3 #codesc, row Direct Acceptance |
+| T2 | C3 |  | Percentage of correct answers | full sample |  | reference | ✓ |  | 0.932 |  |  |  |  | Table 10, panel Panel A. Direct acceptance, col –2 Accuracyb, row Direct Acceptance |
+| T2 | T3 | C3 | Percentage of correct answers | full sample |  | main | ✓ |  |  |  | -0.0302 | -0.029 |  | Table 10, panel Panel A. Direct acceptance, col –2 Accuracyb, row Direct Acceptance |
+| T2 | T3 | C3 | Percentage of correct answers | full sample |  | supporting |  |  |  |  | -0.0266 | -0.0278 |  | Table 10, panel Panel A. Direct acceptance, col –4 Accuracyc, row Direct Acceptance |
+| T2 | C4 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  | 4.904 |  |  |  |  | Table 10, panel Panel B. Adaptation, col –1 #codes, row Adaptation |
+| T2 | T4 | C4 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.0215 | -0.057 |  | Table 10, panel Panel B. Adaptation, col –1 #codes, row Adaptation |
+| T2 | T4 | C4 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.0282 | -0.058 |  | Table 10, panel Panel B. Adaptation, col –3 #codes, row Adaptation |
+| T2 | C4 |  | Percentage of correct answers | full sample |  | reference | ✓ |  | 0.885 |  |  |  |  | Table 10, panel Panel B. Adaptation, col –2 accuracy, row Adaptation |
+| T2 | T4 | C4 | Percentage of correct answers | full sample |  | main | ✓ |  |  |  | 0.0514* | -0.0305 | * | Table 10, panel Panel B. Adaptation, col –2 accuracy, row Adaptation |
+| T2 | T4 | C4 | Percentage of correct answers | full sample |  | supporting |  |  |  |  | 0.0546* | -0.0318 | * | Table 10, panel Panel B. Adaptation, col –4 accuracy, row Adaptation |
+| T2 | C5 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  | 4.959 |  |  |  |  | Table 10, panel Panel C. Improving Codes, col -1 #codes, row Improving |
+| T2 | T5 | C5 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.114** | -0.0518 | ** | Table 10, panel Panel C. Improving Codes, col -1 #codes, row Improving |
+| T2 | T5 | C5 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.124** | -0.0575 | ** | Table 10, panel Panel C. Improving Codes, col -3 #codes, row Improving |
+| T2 | C5 |  | Percentage of correct answers | full sample |  | reference | ✓ |  | 0.854 |  |  |  |  | Table 10, panel Panel C. Improving Codes, col -2 accuracy, row Improving |
+| T2 | T5 | C5 | Percentage of correct answers | full sample |  | main | ✓ |  |  |  | 0.101*** | -0.0313 | *** | Table 10, panel Panel C. Improving Codes, col -2 accuracy, row Improving |
+| T2 | T5 | C5 | Percentage of correct answers | full sample |  | supporting |  |  |  |  | 0.0878*** | -0.0301 | *** | Table 10, panel Panel C. Improving Codes, col -4 accuracy, row Improving |
+| T2 | C6 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  | 4.9 |  |  |  |  | Table 10, panel Panel D. Ideation, col -1 #codes, row Ideation |
+| T2 | T6 | C6 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.0111 | -0.0646 |  | Table 10, panel Panel D. Ideation, col -1 #codes, row Ideation |
+| T2 | T6 | C6 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.0165 | -0.0596 |  | Table 10, panel Panel D. Ideation, col -3 #codes, row Ideation |
+| T2 | C6 |  | Percentage of correct answers | full sample |  | reference | ✓ |  | 0.83 |  |  |  |  | Table 10, panel Panel D. Ideation, col -2 accuracy, row Ideation |
+| T2 | T6 | C6 | Percentage of correct answers | full sample |  | main | ✓ |  |  |  | 0.112** | -0.0433 | ** | Table 10, panel Panel D. Ideation, col -2 accuracy, row Ideation |
+| T2 | T6 | C6 | Percentage of correct answers | full sample |  | supporting |  |  |  |  | 0.101** | -0.0438 | ** | Table 10, panel Panel D. Ideation, col -4 accuracy, row Ideation |
+| T2 | C7 |  | Number of coding tasks completed | full sample |  | reference | ✓ |  | 4.957 |  |  |  |  | Table 10, panel Panel E. Debugging, col -1 #codes, row Debugging |
+| T2 | T7 | C7 | Number of coding tasks completed | full sample |  | main | ✓ |  |  |  | -0.278*** | -0.0916 | *** | Table 10, panel Panel E. Debugging, col -1 #codes, row Debugging |
+| T2 | T7 | C7 | Number of coding tasks completed | full sample |  | supporting |  |  |  |  | -0.287*** | -0.0893 | *** | Table 10, panel Panel E. Debugging, col -3 #codes, row Debugging |
+| T2 | C7 |  | Percentage of correct answers | full sample |  | reference | ✓ |  | 0.896 |  |  |  |  | Table 10, panel Panel E. Debugging, col -2 accuracy, row Debugging |
+| T2 | T7 | C7 | Percentage of correct answers | full sample |  | main | ✓ |  |  |  | 0.0752*** | -0.0224 | *** | Table 10, panel Panel E. Debugging, col -2 accuracy, row Debugging |
+| T2 | T7 | C7 | Percentage of correct answers | full sample |  | supporting |  |  |  |  | 0.0529** | -0.0232 | ** | Table 10, panel Panel E. Debugging, col -4 accuracy, row Debugging |
+| T3 | C8 |  | Self-evaluated reliability of code | full sample |  | reference | ✓ |  | 4.045 |  |  |  |  | Table 11, col (1)b Reliability, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated reliability of code | full sample |  | main | ✓ |  |  |  | -0.0125 | 0.1081 |  | Table 11, col (1)b Reliability, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated reliability of code | full sample |  | supporting |  |  |  |  | -0.0405 | 0.1036 |  | Table 11, col (5)c Reliability, row GenAI usage |
+| T3 | C8 |  | Self-evaluated complexity of code | full sample |  | reference | ✓ |  | 3.806 |  |  |  |  | Table 11, col (2)b Complexity, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated complexity of code | full sample |  | main | ✓ |  |  |  | -0.0479 | 0.1013 |  | Table 11, col (2)b Complexity, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated complexity of code | full sample |  | supporting |  |  |  |  | -0.0737 | 0.0993 |  | Table 11, col (6)c Complexity, row GenAI usage |
+| T3 | C8 |  | Self-evaluated reusability of code | full sample |  | reference | ✓ |  | 4.0 |  |  |  |  | Table 11, col (3)b Reusability, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated reusability of code | full sample |  | main | ✓ |  |  |  | 0.323*** | 0.1088 | *** | Table 11, col (3)b Reusability, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated reusability of code | full sample |  | supporting |  |  |  |  | 0.299*** | 0.1101 | *** | Table 11, col (7)c Reusability, row GenAI usage |
+| T3 | C8 |  | Self-evaluated testability of code | full sample |  | reference | ✓ |  | 4.045 |  |  |  |  | Table 11, col (4)b Testability, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated testability of code | full sample |  | main | ✓ |  |  |  | 0.361*** | 0.1231 | *** | Table 11, col (4)b Testability, row GenAI usage |
+| T3 | T8 | C8 | Self-evaluated testability of code | full sample |  | supporting |  |  |  |  | 0.342*** | 0.1204 | *** | Table 11, col (8)c Testability, row GenAI usage |
 
-### Checks: 7 failing, 135 warnings
+### Checks: 39 failing, 190 warnings
 
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 8): "developers in a global IT organization"
-- **fail** `tasks[0].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "developers in a global IT organization"
-- **fail** `tasks[0].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "developers in a global IT organization"
-- **fail** `tasks[0].arms[1].sample_population_type` quote_not_found: quote not found in the PDF text (p. 8): "developers in a global IT organization"
-- **fail** `tasks[0].arms[1].sample_expertise` quote_not_found: quote not found in the PDF text (p. 8): "developers in a global IT organization"
-- **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 133 does not appear in its quote
-- **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 120 does not appear in its quote
+- **fail** `tasks[1].results[0].stats:mean` number_not_in_quote: mean = 4.647 does not appear in its quote
+- **fail** `tasks[1].results[2].stats:mean` number_not_in_quote: mean = 0.649 does not appear in its quote
+- **fail** `tasks[1].results[4].stats:mean` number_not_in_quote: mean = 4.735 does not appear in its quote
+- **fail** `tasks[1].results[6].effect:effect_value` number_not_in_quote: effect_value = 0.251 does not appear in its quote
+- **fail** `tasks[1].results[7].stats:mean` number_not_in_quote: mean = 0.932 does not appear in its quote
+- **fail** `tasks[1].results[9].effect:effect_value` number_not_in_quote: effect_value = -0.0266 does not appear in its quote
+- **fail** `tasks[1].results[10].stats:mean` number_not_in_quote: mean = 4.904 does not appear in its quote
+- **fail** `tasks[1].results[13].stats:mean` number_not_in_quote: mean = 0.885 does not appear in its quote
+- **fail** `tasks[1].results[16].stats:mean` number_not_in_quote: mean = 4.959 does not appear in its quote
+- **fail** `tasks[1].results[19].stats:mean` number_not_in_quote: mean = 0.854 does not appear in its quote
+- **fail** `tasks[1].results[22].stats:mean` number_not_in_quote: mean = 4.9 does not appear in its quote
+- **fail** `tasks[1].results[25].stats:mean` number_not_in_quote: mean = 0.83 does not appear in its quote
+- **fail** `tasks[1].results[28].stats:mean` number_not_in_quote: mean = 4.957 does not appear in its quote
+- **fail** `tasks[1].results[31].stats:mean` number_not_in_quote: mean = 0.896 does not appear in its quote
+- **fail** `tasks[2].results[0].stats:mean` number_not_in_quote: mean = 4.045 does not appear in its quote
+- **fail** `tasks[2].results[3].stats:mean` number_not_in_quote: mean = 3.806 does not appear in its quote
+- **fail** `tasks[2].results[6].stats:mean` number_not_in_quote: mean = 4.0 does not appear in its quote
+- **fail** `tasks[2].results[9].stats:mean` number_not_in_quote: mean = 4.045 does not appear in its quote
+- **fail** `tasks[1].results[5].se` se_nonpositive: se = -0.0636
+- **fail** `tasks[1].results[6].se` se_nonpositive: se = -0.0623
+- **fail** `tasks[1].results[8].se` se_nonpositive: se = -0.029
+- **fail** `tasks[1].results[9].se` se_nonpositive: se = -0.0278
+- **fail** `tasks[1].results[11].se` se_nonpositive: se = -0.057
+- **fail** `tasks[1].results[12].se` se_nonpositive: se = -0.058
+- **fail** `tasks[1].results[14].se` se_nonpositive: se = -0.0305
+- **fail** `tasks[1].results[15].se` se_nonpositive: se = -0.0318
+- **fail** `tasks[1].results[17].se` se_nonpositive: se = -0.0518
+- **fail** `tasks[1].results[18].se` se_nonpositive: se = -0.0575
+- **fail** `tasks[1].results[20].se` se_nonpositive: se = -0.0313
+- **fail** `tasks[1].results[21].se` se_nonpositive: se = -0.0301
+- **fail** `tasks[1].results[23].se` se_nonpositive: se = -0.0646
+- **fail** `tasks[1].results[24].se` se_nonpositive: se = -0.0596
+- **fail** `tasks[1].results[26].se` se_nonpositive: se = -0.0433
+- **fail** `tasks[1].results[27].se` se_nonpositive: se = -0.0438
+- **fail** `tasks[1].results[29].se` se_nonpositive: se = -0.0916
+- **fail** `tasks[1].results[30].se` se_nonpositive: se = -0.0893
+- **fail** `tasks[1].results[32].se` se_nonpositive: se = -0.0224
+- **fail** `tasks[1].results[33].se` se_nonpositive: se = -0.0232
+- **fail** `tasks[2].confidence.complexity` low_confidence: Workplace coding encompasses varied activities.
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 5427 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 5427 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 5427 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.05 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 5427 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.01 is on the cited page but not in the quote
 - **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 5427 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.01 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 5427 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.01 is on the cited page but not in the quote
+- **warn** `tasks[1].results[0].stats:n` number_on_page_not_in_quote: n = 133 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].stats:n` number_on_page_not_in_quote: n = 120 is on the cited page but not in the quote
 - **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 253 is on the cited page but not in the quote
 - **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.0703 is on the cited page but not in the quote
+- **warn** `tasks[1].results[2].stats:n` number_on_page_not_in_quote: n = 133 is on the cited page but not in the quote
+- **warn** `tasks[1].results[3].stats:n` number_on_page_not_in_quote: n = 120 is on the cited page but not in the quote
 - **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 253 is on the cited page but not in the quote
 - **warn** `tasks[1].results[3].effect:se` number_on_page_not_in_quote: se = 0.0296 is on the cited page but not in the quote
-- **warn** `tasks[1].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[4].effect:se` number_on_page_not_in_quote: se = 0.0636 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:se` number_on_page_not_in_quote: se = -0.0636 is on the cited page but not in the quote
 - **warn** `tasks[1].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[6].effect:se` number_on_page_not_in_quote: se = 0.0623 is on the cited page but not in the quote
-- **warn** `tasks[1].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[7].effect:se` number_on_page_not_in_quote: se = 0.029 is on the cited page but not in the quote
+- **warn** `tasks[1].results[6].effect:se` number_on_page_not_in_quote: se = -0.0623 is on the cited page but not in the quote
+- **warn** `tasks[1].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[8].effect:se` number_on_page_not_in_quote: se = -0.029 is on the cited page but not in the quote
 - **warn** `tasks[1].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[9].effect:se` number_on_page_not_in_quote: se = 0.0278 is on the cited page but not in the quote
-- **warn** `tasks[1].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[10].effect:se` number_on_page_not_in_quote: se = 0.057 is on the cited page but not in the quote
+- **warn** `tasks[1].results[9].effect:se` number_on_page_not_in_quote: se = -0.0278 is on the cited page but not in the quote
+- **warn** `tasks[1].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[11].effect:se` number_on_page_not_in_quote: se = -0.057 is on the cited page but not in the quote
 - **warn** `tasks[1].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[12].effect:se` number_on_page_not_in_quote: se = 0.058 is on the cited page but not in the quote
-- **warn** `tasks[1].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[13].effect:se` number_on_page_not_in_quote: se = 0.0305 is on the cited page but not in the quote
+- **warn** `tasks[1].results[12].effect:se` number_on_page_not_in_quote: se = -0.058 is on the cited page but not in the quote
+- **warn** `tasks[1].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[14].effect:se` number_on_page_not_in_quote: se = -0.0305 is on the cited page but not in the quote
 - **warn** `tasks[1].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[15].effect:se` number_on_page_not_in_quote: se = 0.0318 is on the cited page but not in the quote
-- **warn** `tasks[1].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[16].effect:se` number_on_page_not_in_quote: se = 0.0518 is on the cited page but not in the quote
+- **warn** `tasks[1].results[15].effect:se` number_on_page_not_in_quote: se = -0.0318 is on the cited page but not in the quote
+- **warn** `tasks[1].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[17].effect:se` number_on_page_not_in_quote: se = -0.0518 is on the cited page but not in the quote
 - **warn** `tasks[1].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[18].effect:se` number_on_page_not_in_quote: se = 0.0575 is on the cited page but not in the quote
-- **warn** `tasks[1].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[19].effect:se` number_on_page_not_in_quote: se = 0.0313 is on the cited page but not in the quote
+- **warn** `tasks[1].results[18].effect:se` number_on_page_not_in_quote: se = -0.0575 is on the cited page but not in the quote
+- **warn** `tasks[1].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[20].effect:se` number_on_page_not_in_quote: se = -0.0313 is on the cited page but not in the quote
 - **warn** `tasks[1].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[21].effect:se` number_on_page_not_in_quote: se = 0.0301 is on the cited page but not in the quote
-- **warn** `tasks[1].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[22].effect:se` number_on_page_not_in_quote: se = 0.0646 is on the cited page but not in the quote
+- **warn** `tasks[1].results[21].effect:se` number_on_page_not_in_quote: se = -0.0301 is on the cited page but not in the quote
+- **warn** `tasks[1].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[23].effect:se` number_on_page_not_in_quote: se = -0.0646 is on the cited page but not in the quote
 - **warn** `tasks[1].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[24].effect:se` number_on_page_not_in_quote: se = 0.0596 is on the cited page but not in the quote
-- **warn** `tasks[1].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[25].effect:se` number_on_page_not_in_quote: se = 0.0433 is on the cited page but not in the quote
+- **warn** `tasks[1].results[24].effect:se` number_on_page_not_in_quote: se = -0.0596 is on the cited page but not in the quote
+- **warn** `tasks[1].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[26].effect:se` number_on_page_not_in_quote: se = -0.0433 is on the cited page but not in the quote
 - **warn** `tasks[1].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[27].effect:se` number_on_page_not_in_quote: se = 0.0438 is on the cited page but not in the quote
-- **warn** `tasks[1].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[28].effect:se` number_on_page_not_in_quote: se = 0.0916 is on the cited page but not in the quote
+- **warn** `tasks[1].results[27].effect:se` number_on_page_not_in_quote: se = -0.0438 is on the cited page but not in the quote
+- **warn** `tasks[1].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[29].effect:se` number_on_page_not_in_quote: se = -0.0916 is on the cited page but not in the quote
 - **warn** `tasks[1].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[30].effect:se` number_on_page_not_in_quote: se = 0.0893 is on the cited page but not in the quote
-- **warn** `tasks[1].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[31].effect:se` number_on_page_not_in_quote: se = 0.0224 is on the cited page but not in the quote
+- **warn** `tasks[1].results[30].effect:se` number_on_page_not_in_quote: se = -0.0893 is on the cited page but not in the quote
+- **warn** `tasks[1].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
+- **warn** `tasks[1].results[32].effect:se` number_on_page_not_in_quote: se = -0.0224 is on the cited page but not in the quote
 - **warn** `tasks[1].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 120 is on the cited page but not in the quote
-- **warn** `tasks[1].results[33].effect:se` number_on_page_not_in_quote: se = 0.0232 is on the cited page but not in the quote
-- **warn** `tasks[2].results[0].effect:n_obs` number_on_page_not_in_quote: n_obs = 253 is on the cited page but not in the quote
-- **warn** `tasks[2].results[0].effect:se` number_on_page_not_in_quote: se = 0.1081 is on the cited page but not in the quote
-- **warn** `tasks[2].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 253 is on the cited page but not in the quote
-- **warn** `tasks[2].results[2].effect:se` number_on_page_not_in_quote: se = 0.1036 is on the cited page but not in the quote
-- **warn** `tasks[2].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 253 is on the cited page but not in the quote
-- **warn** `tasks[2].results[3].effect:se` number_on_page_not_in_quote: se = 0.1013 is on the cited page but not in the quote
-- **warn** `tasks[2].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 253 is on the cited page but not in the quote
-- **warn** `tasks[2].results[5].effect:se` number_on_page_not_in_quote: se = 0.0993 is on the cited page but not in the quote
+- **warn** `tasks[1].results[33].effect:se` number_on_page_not_in_quote: se = -0.0232 is on the cited page but not in the quote
 - …

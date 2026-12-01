@@ -1,12 +1,12 @@
 {
  "tasks": [
   {
-   "quote": "we utilize an API to acquire data related to user-generated works and discussions from the “show” module of the Hacker News.",
+   "quote": "allows IT entrepreneurs to freely publish and engage in discussions regarding original IT creations.",
    "page": 2,
    "task_id": "T1",
-   "name": "Posting works and interactions on Hacker News",
-   "description": "Users freely publish and engage in discussions regarding original IT creations on the Hacker News platform.",
-   "sample": "Users of Hacker News “show” module",
+   "name": "Publishing and discussing works",
+   "description": "Users publish works (websites, apps, plugins) and engage in discussions about them on the Hacker News open innovation platform.",
+   "sample": "IT entrepreneurs on Hacker News",
    "check": "page"
   }
  ],
@@ -21,16 +21,16 @@
    "label": "Control group",
    "is_reference": true,
    "control_type": "no_ai_prior",
-   "treatment": "No ChatGPT access (historical period)",
-   "sample": "Users who published works during the control period",
+   "treatment": "data from the same period in the previous year (June 1, 2021– May 30, 2022)",
+   "sample": "users who published works during this period",
    "n": 5892,
-   "n_quote": "The control group consists of 5,892 users who published works during this period,",
+   "n_quote": "The control group consists of 5,892 users who published works during this period",
    "n_page": 6,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30",
+   "quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
    "page": 6,
    "arm_id": "T1",
    "task_ids": [
@@ -39,26 +39,24 @@
    "label": "Treatment group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to ChatGPT after its release on November 30, 2022",
-   "sample": "Users who published works during the treatment period",
+   "treatment": "affected by the release of ChatGPT",
+   "sample": "users who published works between June 1, 2022, and May 30, 2023",
    "n": 8143,
-   "n_quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30",
+   "n_quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
    "n_page": 6,
-   "model_quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
-   "check": "snapped",
-   "model_n_quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
-   "n_check": "snapped"
+   "check": "near_page",
+   "n_check": "near_page"
   }
  ],
  "outcomes": [
   {
-   "quote": "we measure the dimension of quantity, reflecting users’ willingness to innovate, by examining the number of works they publish each week.",
+   "quote": "reflecting users’ willingness to innovate, by examining the number of works they publish each week.",
    "page": 7,
-   "outcome_id": "O1",
-   "measure": "Number of works published per week",
-   "unit": "count",
+   "outcome_id": "out_works",
+   "measure": "number of works they publish each week",
+   "unit": "works per week",
    "direction": "up",
-   "how_measured": "Logarithm of 1 + weekly output of published works",
+   "how_measured": "counting works published per user per week",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -68,93 +66,93 @@
    "check": "page"
   },
   {
-   "quote": "We calculate the average SMOG score of all work descriptions for the user per week by taking into account the number of words with multiple syllables.",
+   "quote": "calculate the average SMOG score of all work descriptions for the user per week by taking into account the number of words with multiple syllables.",
    "page": 7,
-   "outcome_id": "O2",
-   "measure": "Average SMOG score (readability)",
-   "unit": "score",
+   "outcome_id": "out_smog",
+   "measure": "average SMOG score of all work descriptions",
+   "unit": "years of education",
    "direction": "up",
-   "how_measured": "Calculated based on word and syntactic complexity",
+   "how_measured": "computation of word and syntactic complexity via SMOG formula",
    "finding_type": "productivity_quality",
-   "measure_kind": "other",
+   "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "readability score",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "we measure innovation quality by calculating the average length of titles and descriptions.",
    "page": 7,
-   "outcome_id": "O3",
-   "measure": "Average length of titles and descriptions",
-   "unit": "words",
+   "outcome_id": "out_length",
+   "measure": "average length of titles and descriptions",
+   "unit": "words or characters",
    "direction": "up",
-   "how_measured": "Average length of text",
+   "how_measured": "calculating length of textual descriptions",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "text length",
+   "measure_kind_proposed": "length",
    "check": "page"
   },
   {
-   "quote": "The former represents the average number of upvotes received by a user each week",
+   "quote": "represents the average number of upvotes received by a user each week",
    "page": 7,
-   "outcome_id": "O4",
-   "measure": "Average number of upvotes received",
-   "unit": "votes",
+   "outcome_id": "out_points",
+   "measure": "average number of upvotes received",
+   "unit": "upvotes",
    "direction": "up",
-   "how_measured": "Upvotes on the platform",
+   "how_measured": "reader upvotes logged by the platform",
    "finding_type": "productivity_quality",
-   "measure_kind": "rating",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
+   "measure_kind_proposed": "upvotes",
    "check": "page"
   },
   {
-   "quote": "When a comment contains more “creative” words, it is labeled as 1. Conversely, if it contains more “lack of creativity” words, it is labeled as -1... aggregated at the user-week level.",
+   "quote": "When a comment contains more “creative” words, it is labeled as 1. Conversely, if it contains more “lack of creativity” words, it is labeled as -1. If the counts are equal, the comment is labeled as 0",
    "page": 8,
-   "outcome_id": "O5",
-   "measure": "Novelty score based on comments",
+   "outcome_id": "out_novelty",
+   "measure": "novelty of works via comment text",
    "unit": "score",
    "direction": "up",
-   "how_measured": "Logarithmic difference between creative and uncreative comments",
+   "how_measured": "NLP dictionary search approach classifying comments into creativity and lack of creativity",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "The former two variables are used to measure the number of types to which users’ weekly created works belong",
+   "quote": "measure the number of types to which users’ weekly created works belong",
    "page": 11,
-   "outcome_id": "O6",
-   "measure": "Number of types to which weekly created works belong",
-   "unit": "count",
+   "outcome_id": "out_diversity",
+   "measure": "number of types to which users' weekly created works belong",
+   "unit": "types of works",
    "direction": "up",
-   "how_measured": "Count of different types/tiers of works",
+   "how_measured": "count of unique themes per user's weekly output",
    "finding_type": "output_diversity",
-   "measure_kind": "other",
+   "measure_kind": null,
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "type count",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "If a user’s published work in a certain week belongs to a tier higher than the most frequently published tier in the past, increaseit is recorded as 1.",
+   "quote": "whether users shift from developing low-tier works to high-tier works in a given week.",
    "page": 11,
-   "outcome_id": "O7",
-   "measure": "Shift from developing low-tier to high-tier works",
+   "outcome_id": "out_increase",
+   "measure": "shift from low-tier to high-tier works",
    "unit": "indicator",
    "direction": "up",
-   "how_measured": "Binary indicator",
+   "how_measured": "binary indicator comparing current tier to previously most frequently published tier",
    "finding_type": "task_shift",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -164,1258 +162,1285 @@
    "check": "page"
   },
   {
-   "quote": "Additionally, the latter one is a binary indicator signifying whether the user is new and posting on the platform for the first time.",
+   "quote": "a binary indicator signifying whether the user is new and posting on the platform for the first time.",
    "page": 11,
-   "outcome_id": "O8",
-   "measure": "First time posting on the platform",
+   "outcome_id": "out_firsttimer",
+   "measure": "whether user is new and posting for the first time",
    "unit": "indicator",
    "direction": "up",
-   "how_measured": "Binary indicator of new user registration",
-   "finding_type": "other",
+   "how_measured": "binary indicator based on registration within one year before analysis period",
+   "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "platform adoption",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "the average number of comments received per week on works can to some extent reveal the quantity of feedback collected by the user.",
+   "quote": "average number of comments received per week on works can to some extent reveal the quantity of feedback collected by the user.",
    "page": 12,
-   "outcome_id": "O9",
-   "measure": "Average number of comments received per week",
-   "unit": "count",
+   "outcome_id": "out_comments",
+   "measure": "average number of comments received per week",
+   "unit": "comments",
    "direction": "up",
-   "how_measured": "Average number of comments",
+   "how_measured": "count of comments logged by the platform on works",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "output",
-   "finding_type_proposed": "interaction performance",
+   "finding_type_proposed": "feedback received",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "These two variables indicate the average number of comments users make on their own works",
+   "quote": "average number of comments users make on their own works",
    "page": 12,
-   "outcome_id": "O10",
-   "measure": "Average number of comments users make on their own works",
-   "unit": "count",
+   "outcome_id": "out_authcomm",
+   "measure": "average number of comments users make on their own works",
+   "unit": "comments",
    "direction": "up",
-   "how_measured": "Average count",
+   "how_measured": "count of author's replies to their own works",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "interaction performance",
+   "finding_type_proposed": "interaction quantity",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "and the average length of these comments respectively.",
    "page": 12,
-   "outcome_id": "O11",
-   "measure": "Average length of comments users make on their own works",
-   "unit": "words",
+   "outcome_id": "out_authcommlen",
+   "measure": "average length of author comments",
+   "unit": "characters or words",
    "direction": "up",
-   "how_measured": "Average text length",
+   "how_measured": "calculating length of author's comment text",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "interaction performance",
+   "finding_type_proposed": "interaction quality",
    "measure_kind_proposed": null,
    "check": "page"
-  },
-  {
-   "quote": "we introduce a new metric Similarityit based on the content itself [11] and quantified the similarity between works",
-   "page": 13,
-   "outcome_id": "O12",
-   "measure": "Similarity between works",
-   "unit": "score",
-   "direction": "down",
-   "how_measured": "Quantified similarity score based on content",
-   "finding_type": "output_diversity",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": "similarity score",
-   "model_quote": "we introduce a new metric Similarityit based on the content itself and quantified the similarity between works.",
-   "check": "snapped"
   }
  ],
  "estimands": [
   {
-   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "quote": "we observe a user’s weekly output of published works increases by 0.8% after the release of ChatGPT",
    "page": 9,
-   "estimand_id": "E1",
+   "estimand_id": "est_main_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_works",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 2",
+    "Fig. 2"
    ],
-   "statement": "In T1, T1 versus C on O1, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works.",
+   "check": "page"
   },
   {
-   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "quote": "Additionally, the readability of the works decreases by around 35%.",
    "page": 9,
-   "estimand_id": "E2",
+   "estimand_id": "est_main_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "out_smog",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 2",
+    "Fig. 2"
    ],
-   "statement": "In T1, T1 versus C on O2, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score.",
+   "check": "page"
   },
   {
-   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "quote": "users who receive the ChatGPT intervention have titles and descriptions of their published works that are approximately 44% longer",
    "page": 9,
-   "estimand_id": "E3",
+   "estimand_id": "est_main_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "outcome_id": "out_length",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 2",
+    "Fig. 2"
    ],
-   "statement": "In T1, T1 versus C on O3, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works.",
+   "check": "page"
   },
   {
-   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "quote": "and the novelty measured through comments is higher.",
    "page": 9,
-   "estimand_id": "E4",
+   "estimand_id": "est_main_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "outcome_id": "out_novelty",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 2",
+    "Fig. 2"
    ],
-   "statement": "In T1, T1 versus C on O4, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score.",
+   "check": "page"
   },
   {
-   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "quote": "users who are affected by ChatGPT receive more points",
    "page": 9,
-   "estimand_id": "E5",
+   "estimand_id": "est_main_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "out_points",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 2",
+    "Fig. 2"
    ],
-   "statement": "In T1, T1 versus C on O5, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes.",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E6",
+   "estimand_id": "est_trend_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_works",
    "subgroup": "full sample",
    "horizon": "Pre (-7)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-7)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, at Pre (-7).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E7",
+   "estimand_id": "est_trend_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "out_works",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, at Pre (-6).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_works",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, at Pre (-5).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_works",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, at Pre (-4).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_works",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, at Pre (-3).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_works",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, at Pre (-2).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_smog",
    "subgroup": "full sample",
    "horizon": "Pre (-7)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-7)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, at Pre (-7).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E8",
+   "estimand_id": "est_trend_8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "outcome_id": "out_smog",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, at Pre (-6).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_smog",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, at Pre (-5).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_smog",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, at Pre (-4).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_smog",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, at Pre (-3).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_smog",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, at Pre (-2).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_length",
    "subgroup": "full sample",
    "horizon": "Pre (-7)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-7)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, at Pre (-7).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E9",
+   "estimand_id": "est_trend_14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "outcome_id": "out_length",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, at Pre (-6).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_length",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, at Pre (-5).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_length",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, at Pre (-4).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_length",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, at Pre (-3).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_length",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, at Pre (-2).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_novelty",
    "subgroup": "full sample",
    "horizon": "Pre (-7)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-7)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, at Pre (-7).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E10",
+   "estimand_id": "est_trend_20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "out_novelty",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, at Pre (-6).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_novelty",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, at Pre (-5).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_novelty",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, at Pre (-4).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_novelty",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, at Pre (-3).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_novelty",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, at Pre (-2).",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "est_trend_25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_points",
    "subgroup": "full sample",
    "horizon": "Pre (-7)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-7)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, at Pre (-7).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E11",
+   "estimand_id": "est_trend_26",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_points",
    "subgroup": "full sample",
    "horizon": "Pre (-6)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-6)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, at Pre (-6).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E12",
+   "estimand_id": "est_trend_27",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Pre (-6)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-6)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E13",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": "Pre (-6)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-6)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E14",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": "Pre (-6)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-6)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E15",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Pre (-6)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-6)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_points",
    "subgroup": "full sample",
    "horizon": "Pre (-5)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-5)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, at Pre (-5).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E17",
+   "estimand_id": "est_trend_28",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Pre (-5)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-5)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": "Pre (-5)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-5)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": "Pre (-5)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-5)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Pre (-5)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-5)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E21",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_points",
    "subgroup": "full sample",
    "horizon": "Pre (-4)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-4)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, at Pre (-4).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E22",
+   "estimand_id": "est_trend_29",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Pre (-4)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-4)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E23",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": "Pre (-4)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-4)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E24",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": "Pre (-4)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-4)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Pre (-4)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-4)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E26",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_points",
    "subgroup": "full sample",
    "horizon": "Pre (-3)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-3)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, at Pre (-3).",
+   "check": "page"
   },
   {
    "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
    "page": 9,
-   "estimand_id": "E27",
+   "estimand_id": "est_trend_30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Pre (-3)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-3)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E28",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": "Pre (-3)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-3)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E29",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": "Pre (-3)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-3)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E30",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Pre (-3)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-3)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E31",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_points",
    "subgroup": "full sample",
    "horizon": "Pre (-2)",
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-2)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E32",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Pre (-2)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-2)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E33",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": "Pre (-2)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-2)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E34",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": "Pre (-2)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-2)",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
-   "page": 9,
-   "estimand_id": "E35",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": "Pre (-2)",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-2)",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, at Pre (-2).",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E36",
+   "estimand_id": "est_het_type_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_works",
    "subgroup": "Basic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O1, for Basic",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, for Basic.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E37",
+   "estimand_id": "est_het_type_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "out_smog",
    "subgroup": "Basic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O2, for Basic",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, for Basic.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E38",
+   "estimand_id": "est_het_type_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "outcome_id": "out_length",
    "subgroup": "Basic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O3, for Basic",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, for Basic.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E39",
+   "estimand_id": "est_het_type_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "outcome_id": "out_novelty",
    "subgroup": "Basic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O4, for Basic",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, for Basic.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E40",
+   "estimand_id": "est_het_type_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "out_points",
    "subgroup": "Basic",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O5, for Basic",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, for Basic.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E41",
+   "estimand_id": "est_het_type_6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_works",
    "subgroup": "Entertainment",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O1, for Entertainment",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, for Entertainment.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E42",
+   "estimand_id": "est_het_type_7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "out_smog",
    "subgroup": "Entertainment",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O2, for Entertainment",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, for Entertainment.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E43",
+   "estimand_id": "est_het_type_8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "outcome_id": "out_length",
    "subgroup": "Entertainment",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O3, for Entertainment",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, for Entertainment.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E44",
+   "estimand_id": "est_het_type_9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "outcome_id": "out_novelty",
    "subgroup": "Entertainment",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O4, for Entertainment",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, for Entertainment.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E45",
+   "estimand_id": "est_het_type_10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "out_points",
    "subgroup": "Entertainment",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O5, for Entertainment",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, for Entertainment.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E46",
+   "estimand_id": "est_het_type_11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_works",
    "subgroup": "Professional",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O1, for Professional",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, for Professional.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E47",
+   "estimand_id": "est_het_type_12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "out_smog",
    "subgroup": "Professional",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O2, for Professional",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, for Professional.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E48",
+   "estimand_id": "est_het_type_13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "outcome_id": "out_length",
    "subgroup": "Professional",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O3, for Professional",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, for Professional.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E49",
+   "estimand_id": "est_het_type_14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
+   "outcome_id": "out_novelty",
    "subgroup": "Professional",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O4, for Professional",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, for Professional.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance for different types of works is presented in Table 4.",
    "page": 10,
-   "estimand_id": "E50",
+   "estimand_id": "est_het_type_15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "out_points",
    "subgroup": "Professional",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O5, for Professional",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, for Professional.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
-   "page": 12,
-   "estimand_id": "E51",
+   "page": 11,
+   "estimand_id": "est_het_exp_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "experienced vs inexperienced users",
+   "outcome_id": "out_works",
+   "subgroup": "experienced users vs inexperienced users",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In T1, T1 versus C on O1, for experienced vs inexperienced users",
-   "check": "other_page"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on number of works, for experienced users vs inexperienced users.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
-   "page": 12,
-   "estimand_id": "E52",
+   "page": 11,
+   "estimand_id": "est_het_exp_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "experienced vs inexperienced users",
+   "outcome_id": "out_smog",
+   "subgroup": "experienced users vs inexperienced users",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In T1, T1 versus C on O2, for experienced vs inexperienced users",
-   "check": "other_page"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on readability score, for experienced users vs inexperienced users.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
-   "page": 12,
-   "estimand_id": "E53",
+   "page": 11,
+   "estimand_id": "est_het_exp_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "experienced vs inexperienced users",
+   "outcome_id": "out_length",
+   "subgroup": "experienced users vs inexperienced users",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In T1, T1 versus C on O3, for experienced vs inexperienced users",
-   "check": "other_page"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of works, for experienced users vs inexperienced users.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
-   "page": 12,
-   "estimand_id": "E54",
+   "page": 11,
+   "estimand_id": "est_het_exp_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "experienced vs inexperienced users",
+   "outcome_id": "out_novelty",
+   "subgroup": "experienced users vs inexperienced users",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In T1, T1 versus C on O4, for experienced vs inexperienced users",
-   "check": "other_page"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on novelty score, for experienced users vs inexperienced users.",
+   "check": "page"
   },
   {
    "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
-   "page": 12,
-   "estimand_id": "E55",
+   "page": 11,
+   "estimand_id": "est_het_exp_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "experienced vs inexperienced users",
+   "outcome_id": "out_points",
+   "subgroup": "experienced users vs inexperienced users",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "In T1, T1 versus C on O5, for experienced vs inexperienced users",
-   "check": "other_page"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on upvotes, for experienced users vs inexperienced users.",
+   "check": "page"
   },
   {
    "quote": "We observe an increase in the number of users engaging in cross-tier innovation after the release of ChatGPT from Table 6.",
-   "page": 12,
-   "estimand_id": "E56",
+   "page": 11,
+   "estimand_id": "est_mech_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
+   "outcome_id": "out_diversity",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In T1, T1 versus C on O6, for full sample",
-   "check": "other_page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on diversity of works.",
+   "check": "page"
   },
   {
-   "quote": "We observe an increase in the number of users engaging in cross-tier innovation after the release of ChatGPT from Table 6.",
-   "page": 12,
-   "estimand_id": "E57",
+   "quote": "Additionally, there is a notable increase in the number of users moving from not developing or primarily developing low-tier works to developing high-tier works.",
+   "page": 11,
+   "estimand_id": "est_mech_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
+   "outcome_id": "out_increase",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In T1, T1 versus C on O7, for full sample",
-   "check": "other_page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on shift to high-tier works.",
+   "check": "page"
   },
   {
-   "quote": "We observe an increase in the number of users engaging in cross-tier innovation after the release of ChatGPT from Table 6.",
+   "quote": "Furthermore, as evidenced in Table 6, the introduction of ChatGPT has led to a substantial surge in the volume of new users",
    "page": 12,
-   "estimand_id": "E58",
+   "estimand_id": "est_mech_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
+   "outcome_id": "out_firsttimer",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "In T1, T1 versus C on O8, for full sample",
-   "check": "other_page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on new user posting.",
+   "check": "page"
   },
   {
-   "quote": "From both the authors’ and readers’ perspectives, the release of ChatGPT has a facilitating effect on user interaction performance within OIPs, as shown in Table 7.",
-   "page": 13,
-   "estimand_id": "E59",
+   "quote": "From the readers’ standpoint, works influenced by ChatGPT receive significantly higher numbers of comments from other users",
+   "page": 12,
+   "estimand_id": "est_inter_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
+   "outcome_id": "out_comments",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on O9, for full sample",
-   "check": "other_page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on comments received.",
+   "check": "page"
   },
   {
-   "quote": "From both the authors’ and readers’ perspectives, the release of ChatGPT has a facilitating effect on user interaction performance within OIPs, as shown in Table 7.",
-   "page": 13,
-   "estimand_id": "E60",
+   "quote": "Furthermore, there is a significant increase in the number and length of comments posted by users under the works.",
+   "page": 12,
+   "estimand_id": "est_inter_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
+   "outcome_id": "out_authcomm",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on O10, for full sample",
-   "check": "other_page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on author comments made.",
+   "check": "not_found"
   },
   {
-   "quote": "From both the authors’ and readers’ perspectives, the release of ChatGPT has a facilitating effect on user interaction performance within OIPs, as shown in Table 7.",
-   "page": 13,
-   "estimand_id": "E61",
+   "quote": "This is sufficient to illustrate that as users receive more feedback, they are also more willing to interact with other users",
+   "page": 12,
+   "estimand_id": "est_inter_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
+   "outcome_id": "out_authcommlen",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 7"
    ],
-   "statement": "In T1, T1 versus C on O11, for full sample",
-   "check": "other_page",
-   "contrast_type_model": "other"
+   "statement": "In publishing and discussing works, Treatment group versus Control group on length of author comments.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We categorize works into three themes—Basic, Entertainment, and Professional.",
+   "page": 10,
+   "label": "Basic",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "Works categorized into the Basic theme",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
   },
   {
-   "quote": "The results are consistent with the main analysis: following the release of ChatGPT, the similarity of user-generated content decreases",
-   "page": 14,
-   "estimand_id": "E62",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": "difference-in-differences",
-   "exhibits": [],
-   "statement": "In T1, T1 versus C on O12, for full sample",
-   "check": "other_page",
-   "contrast_type_model": "other"
+   "quote": "Similarly, the improvement in innovation quality is more pronounced for Entertainment and Professional.",
+   "page": 10,
+   "label": "Entertainment",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "Works categorized into the Entertainment theme",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "label": "Professional",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "Works categorized into the Professional theme",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "we categorize users into two groups, high experience and low experience, based on their total number of published works in one year",
+   "page": 10,
+   "label": "experienced users vs inexperienced users",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "categorized users based on total number of published works in one year, experienced vs inexperienced",
+   "ordered_by": "experience",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "dummy variable P reit (−7) to represent all pretreatment periods that are greater than or equal to 7 weeks prior to treatment.",
+   "page": 9,
+   "label": "Pre (-7)",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "pretreatment periods that are greater than or equal to 7 weeks prior to treatment",
+   "check": "page"
+  },
+  {
+   "quote": "To test this assumption, we utilize a relative time model with the leads and lags periods",
+   "page": 9,
+   "label": "Pre (-6)",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "6 weeks prior to treatment",
+   "check": "page"
+  },
+  {
+   "quote": "we add a series of time dummies that indicate the relative chronological distance between observation time and November 30.",
+   "page": 9,
+   "label": "Pre (-5)",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "5 weeks prior to treatment",
+   "check": "page"
+  },
+  {
+   "quote": "The newly added term P reit (j) is an indicator function that equals one if month t is |j| month(s) prior to the treatment.",
+   "page": 9,
+   "label": "Pre (-4)",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "4 weeks prior to treatment",
+   "check": "page"
+  },
+  {
+   "quote": "To prevent collinearity, the coefficient of P reit (−1) is normalized to zero.",
+   "page": 9,
+   "label": "Pre (-3)",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "3 weeks prior to treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 Parallel trend test for innovation performance",
+   "page": 10,
+   "label": "Pre (-2)",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "2 weeks prior to treatment",
+   "check": "page"
   }
  ]
 }

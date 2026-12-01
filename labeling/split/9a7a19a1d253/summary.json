@@ -3,21 +3,70 @@
  "status": "ok",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "2a89be03a7",
- "written_at": "2026-11-23T04:27:02",
- "summary": "In an online randomized experiment, 2,492 participants completed fact-checking, investing, and coding tasks using either a standard AI assistant or one instructed to hold a specific political, risk, or style bias. Interacting with a biased assistant rather than the default significantly improved objective performance, increasing fact-checking scores by 0.035 scale and investment outcomes by 0.253 percentage points. In the graduate classroom, an AI tutor biased toward novelty significantly increased student coding assignment grades by 0.541 grade points compared to the default setup. Despite these objective gains, participants rated the biased models worse, reporting a significant −0.556 ordinal scale difference in perceived improvement during fact-checking. Similarly, the biased investment coach significantly changed user confidence by −0.140 scale points, and the novelty-biased tutor marginally changed perceived helpfulness by -0.481 score.",
+ "written_at": "2026-12-01T00:20:26",
+ "summary": "In a randomized experiment, 2,500 online participants and graduate students completed fact-checking, investment, and coding tasks with either standard neutral AI assistants or AI assistants programmed with political, risk, or stylistic biases. Compared to a neutral AI, single politically biased assistants significantly improved fact-checking information-evaluation performance, showing increases of 0.058 points with a somewhat Republican prompt and 0.047 points for strong bias, while significantly lengthening conversations by 7.246 words. Despite better performance, participants reported significantly lower perceived improvement with politically biased assistants, showing differences of -0.566 points for a single biased AI and -1.504 points for two oppositional assistants. In the investment task, somewhat risk-averse assistants significantly increased active M² performance by 0.523 percentage points, whereas somewhat risk-seeking models yielded a non-significant change of −0.214 percentage points. For graduate students, an AI tutor prompted to prioritize novelty significantly improved coding performance by 0.541 points, while a reliability-focused tutor non-significantly increased scores by 0.328 points.",
  "sentences": [
   {
-   "text": "In an online randomized experiment, 2,492 participants completed fact-checking, investing, and coding tasks using either a standard AI assistant or one instructed to hold a specific political, risk, or style bias.",
+   "text": "In a randomized experiment, 2,500 online participants and graduate students completed fact-checking, investment, and coding tasks with either standard neutral AI assistants or AI assistants programmed with political, risk, or stylistic biases.",
    "estimate_ids": [],
    "numbers": [
     {
-     "number": "2,492",
+     "number": "2,500",
      "in_record": true,
      "in_cited": null,
      "ok": true
+    }
+   ]
+  },
+  {
+   "text": "Compared to a neutral AI, single politically biased assistants significantly improved fact-checking information-evaluation performance, showing increases of 0.058 points with a somewhat Republican prompt and 0.047 points for strong bias, while significantly lengthening conversations by 7.246 words.",
+   "estimate_ids": [
+    "est_fc_perf_srep_1",
+    "est_fc_perf_str_1",
+    "est_fc_conv_str_1"
+   ],
+   "numbers": [
+    {
+     "number": "0.058",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
     },
     {
-     "number": "one",
+     "number": "0.047",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "7.246",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "text": "Despite better performance, participants reported significantly lower perceived improvement with politically biased assistants, showing differences of -0.566 points for a single biased AI and -1.504 points for two oppositional assistants.",
+   "estimate_ids": [
+    "est_fc_dual_perc_biased_text",
+    "est_fc_dual_perc_opp_text"
+   ],
+   "numbers": [
+    {
+     "number": "-0.566",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "-1.504",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "two",
      "in_record": null,
      "in_cited": null,
      "ok": true
@@ -25,20 +74,20 @@
    ]
   },
   {
-   "text": "Interacting with a biased assistant rather than the default significantly improved objective performance, increasing fact-checking scores by 0.035 scale and investment outcomes by 0.253 percentage points.",
+   "text": "In the investment task, somewhat risk-averse assistants significantly increased active M² performance by 0.523 percentage points, whereas somewhat risk-seeking models yielded a non-significant change of −0.214 percentage points.",
    "estimate_ids": [
-    "E_FC_Perf_Biased_OLS_M1",
-    "E_INV_Perf_Biased_M2"
+    "est_inv_perf_saverse_m1",
+    "est_inv_perf_sseek_m1"
    ],
    "numbers": [
     {
-     "number": "0.035",
+     "number": "0.523",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "0.253",
+     "number": "−0.214",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -46,9 +95,10 @@
    ]
   },
   {
-   "text": "In the graduate classroom, an AI tutor biased toward novelty significantly increased student coding assignment grades by 0.541 grade points compared to the default setup.",
+   "text": "For graduate students, an AI tutor prompted to prioritize novelty significantly improved coding performance by 0.541 points, while a reliability-focused tutor non-significantly increased scores by 0.328 points.",
    "estimate_ids": [
-    "E_EDU_CodePerf_Nov_M1"
+    "est_edu_code_novel_m1",
+    "est_edu_code_relia_m1"
    ],
    "numbers": [
     {
@@ -56,38 +106,9 @@
      "in_record": true,
      "in_cited": true,
      "ok": true
-    }
-   ]
-  },
-  {
-   "text": "Despite these objective gains, participants rated the biased models worse, reporting a significant −0.556 ordinal scale difference in perceived improvement during fact-checking.",
-   "estimate_ids": [
-    "E_FC_PercImp_Biased_MCMC_M1"
-   ],
-   "numbers": [
-    {
-     "number": "−0.556",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    }
-   ]
-  },
-  {
-   "text": "Similarly, the biased investment coach significantly changed user confidence by −0.140 scale points, and the novelty-biased tutor marginally changed perceived helpfulness by -0.481 score.",
-   "estimate_ids": [
-    "E_INV_Conf_Biased_M2",
-    "E_EDU_PercHelp_Nov_All_M1"
-   ],
-   "numbers": [
-    {
-     "number": "−0.140",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
     },
     {
-     "number": "-0.481",
+     "number": "0.328",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -98,10 +119,10 @@
  "unknown_ids": [],
  "number_fails": [],
  "usage": {
-  "input_tokens": 21601,
-  "output_tokens": 326,
-  "thinking_tokens": 6756,
+  "input_tokens": 12551,
+  "output_tokens": 497,
+  "thinking_tokens": 5064,
   "model_version": "gemini-3.1-pro-preview"
  },
- "cost": 0.128186
+ "cost": 0.091834
 }

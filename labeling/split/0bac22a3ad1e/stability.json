@@ -1,9 +1,9 @@
 {
  "run": "r2",
  "metrics": {
-  "tasks_primary": 2,
-  "tasks_run": 2,
-  "tasks_matched": 2,
+  "tasks_primary": 3,
+  "tasks_run": 3,
+  "tasks_matched": 3,
   "arms_primary": 3,
   "arms_matched": 3,
   "outcomes_primary": 4,
@@ -11,298 +11,486 @@
   "estimands_both": 53,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
-  "estimates_primary": 32,
-  "estimates_stable": 32,
+  "estimates_primary": 63,
+  "estimates_stable": 63,
   "estimates_differ": 0,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    14,
+    13,
     14
    ],
    "tasks": [
-    8,
-    8
+    11,
+    12
    ],
    "arms": [
-    40,
-    40
+    56,
+    56
    ]
   },
   "share_unstable_estimates": 0.0,
   "estimands_model_paired": 0,
   "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 62
+   "agree": 80,
+   "settled": 2
   }
  },
  "alignment": {
   "tid_map": {
    "T1": "T1",
-   "T2": "T2"
+   "T2": "T2",
+   "T3": "T3"
   },
   "aid_map": {
    "C": "C",
-   "T1": "T1",
-   "T2": "T2"
+   "C2": "C2",
+   "T1": "T1"
   },
   "oid_map": {
-   "O1": "O1",
-   "O2": "O2",
-   "O3": "O3",
-   "O4": "O4"
+   "O_Time": "O_Time",
+   "O_Qual_Hybrid": "O_Qual_Hybrid",
+   "O_Qual_Human": "O_Qual_Human",
+   "O_Qual_AI": "O_Qual_AI"
   },
   "estimands": {
-   "E43": "E43",
-   "E46": "E46",
-   "E49": "E49",
-   "E52": "E52",
-   "E10": "E10",
-   "E13": "E13",
-   "E16": "E16",
-   "E19": "E19",
-   "E22": "E22",
-   "E25": "E25",
-   "E28": "E28",
-   "E31": "E31",
-   "E34": "E34",
-   "E37": "E37",
-   "E40": "E40",
-   "E5": "E5",
-   "E7": "E7",
-   "E3": "E3",
-   "E1": "E1",
-   "E6": "E6",
-   "E42": "E42",
-   "E45": "E45",
-   "E48": "E48",
-   "E51": "E51",
-   "E9": "E9",
-   "E12": "E12",
-   "E15": "E15",
-   "E18": "E18",
-   "E21": "E21",
-   "E24": "E24",
-   "E27": "E27",
-   "E30": "E30",
-   "E33": "E33",
-   "E36": "E36",
-   "E39": "E39",
-   "E8": "E8",
-   "E4": "E4",
-   "E44": "E44",
-   "E47": "E47",
-   "E50": "E50",
-   "E53": "E53",
-   "E2": "E2",
-   "E11": "E11",
-   "E14": "E14",
-   "E17": "E17",
-   "E20": "E20",
-   "E23": "E23",
-   "E26": "E26",
-   "E29": "E29",
-   "E32": "E32",
-   "E35": "E35",
-   "E38": "E38",
-   "E41": "E41"
+   "E_T2_Act_AI": "E_T2_Act_AI",
+   "E_T2_Coop_AI": "E_T2_Coop_AI",
+   "E_T2_Learn_AI": "E_T2_Learn_AI",
+   "E_T2_Trust_AI": "E_T2_Trust_AI",
+   "E_T1_Act_AI": "E_T1_Act_AI",
+   "E_T1_Lead_AI": "E_T1_Lead_AI",
+   "E_T1_Und_AI": "E_T1_Und_AI",
+   "E_T1_Pers_AI": "E_T1_Pers_AI",
+   "E_T1_Hum_AI": "E_T1_Hum_AI",
+   "E_T1_Soc_AI": "E_T1_Soc_AI",
+   "E_T1_Int_AI": "E_T1_Int_AI",
+   "E_T1_LingC_AI": "E_T1_LingC_AI",
+   "E_T1_LingR_AI": "E_T1_LingR_AI",
+   "E_T1_Data_AI": "E_T1_Data_AI",
+   "E_T1_Math_AI": "E_T1_Math_AI",
+   "E_T2_Act_Human": "E_T2_Act_Human",
+   "E_T2_Coop_Human": "E_T2_Coop_Human",
+   "E_T2_Learn_Human": "E_T2_Learn_Human",
+   "E_T2_Trust_Human": "E_T2_Trust_Human",
+   "E_T1_Act_Human": "E_T1_Act_Human",
+   "E_T1_Lead_Human": "E_T1_Lead_Human",
+   "E_T1_Und_Human": "E_T1_Und_Human",
+   "E_T1_Pers_Human": "E_T1_Pers_Human",
+   "E_T1_Hum_Human": "E_T1_Hum_Human",
+   "E_T1_Soc_Human": "E_T1_Soc_Human",
+   "E_T1_Int_Human": "E_T1_Int_Human",
+   "E_T1_LingC_Human": "E_T1_LingC_Human",
+   "E_T1_LingR_Human": "E_T1_LingR_Human",
+   "E_T1_Data_Human": "E_T1_Data_Human",
+   "E_T1_Math_Human": "E_T1_Math_Human",
+   "E_T3_Time_vs_NoAI": "E_T3_Time_vs_NoAI",
+   "E_T1_Qual": "E_T1_Qual",
+   "E_T1_Act_Hybrid": "E_T1_Act_Hybrid",
+   "E_T1_Lead_Hybrid": "E_T1_Lead_Hybrid",
+   "E_T1_Und_Hybrid": "E_T1_Und_Hybrid",
+   "E_T1_Pers_Hybrid": "E_T1_Pers_Hybrid",
+   "E_T1_Hum_Hybrid": "E_T1_Hum_Hybrid",
+   "E_T1_Soc_Hybrid": "E_T1_Soc_Hybrid",
+   "E_T1_Int_Hybrid": "E_T1_Int_Hybrid",
+   "E_T1_LingC_Hybrid": "E_T1_LingC_Hybrid",
+   "E_T1_LingR_Hybrid": "E_T1_LingR_Hybrid",
+   "E_T1_Data_Hybrid": "E_T1_Data_Hybrid",
+   "E_T1_Math_Hybrid": "E_T1_Math_Hybrid",
+   "E_T3_Time_vs_AI": "E_T3_Time_vs_AI",
+   "E_T2_Qual": "E_T2_Qual",
+   "E_T2_Act_Hybrid": "E_T2_Act_Hybrid",
+   "E_T2_Coop_Hybrid": "E_T2_Coop_Hybrid",
+   "E_T2_Learn_Hybrid": "E_T2_Learn_Hybrid",
+   "E_T2_Trust_Hybrid": "E_T2_Trust_Hybrid",
+   "E_T3_Qual_vs_AI": "E_T3_Qual_vs_AI",
+   "E_T3_Qual_vs_NoAI": "E_T3_Qual_vs_NoAI",
+   "E_T2_Time": "E_T2_Time",
+   "E_T1_Time": "E_T1_Time"
   },
   "estimands_only_primary": [],
   "estimands_only_run": []
  },
  "estimates": {
-  "E1_main": {
+  "est_T1_Time_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E1_main",
+   "run_estimate": "est_T1_Time_raw",
    "other_estimand": false
   },
-  "E1_supp": {
+  "est_T1_Time_pct": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E1_supp",
+   "run_estimate": "est_T1_Time_pct",
    "other_estimand": false
   },
-  "E2_main": {
+  "est_T1_Qual_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E2_main",
+   "run_estimate": "est_T1_Qual_raw",
    "other_estimand": false
   },
-  "E2_supp": {
+  "est_T1_Qual_pct": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E2_supp",
+   "run_estimate": "est_T1_Qual_pct",
    "other_estimand": false
   },
-  "E3_main": {
+  "est_T2_Time_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E3_main",
+   "run_estimate": "est_T2_Time_raw",
    "other_estimand": false
   },
-  "E3_supp": {
+  "est_T2_Time_pct": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E3_supp",
+   "run_estimate": "est_T2_Time_pct",
    "other_estimand": false
   },
-  "E4_main": {
+  "est_T2_Qual_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E4_main",
+   "run_estimate": "est_T2_Qual_raw",
    "other_estimand": false
   },
-  "E4_supp": {
+  "est_T2_Qual_pct": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E4_supp",
+   "run_estimate": "est_T2_Qual_pct",
    "other_estimand": false
   },
-  "E5_main": {
+  "est_T3_Time_NoAI_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E5_main",
+   "run_estimate": "est_T3_Time_NoAI_raw",
    "other_estimand": false
   },
-  "E6_main": {
+  "est_T3_Qual_NoAI_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E6_main",
+   "run_estimate": "est_T3_Qual_NoAI_raw",
    "other_estimand": false
   },
-  "E7_main": {
+  "est_T3_Time_AI_raw_p12": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E7_main",
+   "run_estimate": "est_T3_Time_AI_raw_p12",
    "other_estimand": false
   },
-  "E7_supp": {
+  "est_T3_Time_AI_pct_p12": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E7_supp",
+   "run_estimate": "est_T3_Time_AI_pct_p12",
    "other_estimand": false
   },
-  "E8_main": {
+  "est_T3_Time_AI_raw_p11": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E8_main",
+   "run_estimate": "est_T3_Time_AI_raw_p11",
    "other_estimand": false
   },
-  "E8_supp": {
+  "est_T3_Time_AI_pct_p11": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E8_supp",
+   "run_estimate": "est_T3_Time_AI_pct_p11",
    "other_estimand": false
   },
-  "E27_main": {
+  "est_T3_Qual_AI_raw_p12": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E27_main",
+   "run_estimate": "est_T3_Qual_AI_raw_p12",
    "other_estimand": false
   },
-  "E28_main": {
+  "est_T3_Qual_AI_pct_p12": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E28_main",
+   "run_estimate": "est_T3_Qual_AI_pct_p12",
    "other_estimand": false
   },
-  "E29_main": {
+  "est_T3_Qual_AI_raw_p11": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E29_main",
+   "run_estimate": "est_T3_Qual_AI_raw_p11",
    "other_estimand": false
   },
-  "E30_main": {
+  "est_T3_Qual_AI_pct_p11": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E30_main",
+   "run_estimate": "est_T3_Qual_AI_pct_p11",
    "other_estimand": false
   },
-  "E31_main": {
+  "est_T1_Act_Human": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E31_main",
+   "run_estimate": "est_T1_Act_Human",
    "other_estimand": false
   },
-  "E32_main": {
+  "est_T1_Act_AI": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E32_main",
+   "run_estimate": "est_T1_Act_AI",
    "other_estimand": false
   },
-  "E33_main": {
+  "est_T1_Act_Hybrid": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E33_main",
+   "run_estimate": "est_T1_Act_Hybrid",
    "other_estimand": false
   },
-  "E34_main": {
+  "est_T1_Lead_Human": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E34_main",
+   "run_estimate": "est_T1_Lead_Human",
    "other_estimand": false
   },
-  "E35_main": {
+  "est_T1_Lead_AI": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E35_main",
+   "run_estimate": "est_T1_Lead_AI",
    "other_estimand": false
   },
-  "E36_main": {
+  "est_T1_Lead_Hybrid": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E36_main",
+   "run_estimate": "est_T1_Lead_Hybrid",
    "other_estimand": false
   },
-  "E37_main": {
+  "est_T1_Und_Human": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E37_main",
+   "run_estimate": "est_T1_Und_Human",
    "other_estimand": false
   },
-  "E38_main": {
+  "est_T1_Und_AI": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E38_main",
+   "run_estimate": "est_T1_Und_AI",
    "other_estimand": false
   },
-  "E39_main": {
+  "est_T1_Und_Hybrid": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E39_main",
+   "run_estimate": "est_T1_Und_Hybrid",
    "other_estimand": false
   },
-  "E40_main": {
+  "est_T1_Pers_Human": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E40_main",
+   "run_estimate": "est_T1_Pers_Human",
    "other_estimand": false
   },
-  "E41_main": {
+  "est_T1_Pers_AI": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E41_main",
+   "run_estimate": "est_T1_Pers_AI",
    "other_estimand": false
   },
-  "E51_main": {
+  "est_T1_Pers_Hybrid": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E51_main",
+   "run_estimate": "est_T1_Pers_Hybrid",
    "other_estimand": false
   },
-  "E52_main": {
+  "est_T1_Hum_Human": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E52_main",
+   "run_estimate": "est_T1_Hum_Human",
    "other_estimand": false
   },
-  "E53_main": {
+  "est_T1_Hum_AI": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E53_main",
+   "run_estimate": "est_T1_Hum_AI",
+   "other_estimand": false
+  },
+  "est_T1_Hum_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Hum_Hybrid",
+   "other_estimand": false
+  },
+  "est_T1_Soc_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Soc_Human",
+   "other_estimand": false
+  },
+  "est_T1_Soc_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Soc_AI",
+   "other_estimand": false
+  },
+  "est_T1_Soc_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Soc_Hybrid",
+   "other_estimand": false
+  },
+  "est_T1_Int_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Int_Human",
+   "other_estimand": false
+  },
+  "est_T1_Int_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Int_AI",
+   "other_estimand": false
+  },
+  "est_T1_Int_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Int_Hybrid",
+   "other_estimand": false
+  },
+  "est_T1_LingC_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_LingC_Human",
+   "other_estimand": false
+  },
+  "est_T1_LingC_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_LingC_AI",
+   "other_estimand": false
+  },
+  "est_T1_LingC_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_LingC_Hybrid",
+   "other_estimand": false
+  },
+  "est_T1_LingR_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_LingR_Human",
+   "other_estimand": false
+  },
+  "est_T1_LingR_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_LingR_AI",
+   "other_estimand": false
+  },
+  "est_T1_LingR_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_LingR_Hybrid",
+   "other_estimand": false
+  },
+  "est_T1_Data_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Data_Human",
+   "other_estimand": false
+  },
+  "est_T1_Data_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Data_AI",
+   "other_estimand": false
+  },
+  "est_T1_Data_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Data_Hybrid",
+   "other_estimand": false
+  },
+  "est_T1_Math_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Math_Human",
+   "other_estimand": false
+  },
+  "est_T1_Math_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Math_AI",
+   "other_estimand": false
+  },
+  "est_T1_Math_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_Math_Hybrid",
+   "other_estimand": false
+  },
+  "est_T2_Act_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Act_Human",
+   "other_estimand": false
+  },
+  "est_T2_Act_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Act_AI",
+   "other_estimand": false
+  },
+  "est_T2_Act_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Act_Hybrid",
+   "other_estimand": false
+  },
+  "est_T2_Coop_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Coop_Human",
+   "other_estimand": false
+  },
+  "est_T2_Coop_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Coop_AI",
+   "other_estimand": false
+  },
+  "est_T2_Coop_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Coop_Hybrid",
+   "other_estimand": false
+  },
+  "est_T2_Learn_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Learn_Human",
+   "other_estimand": false
+  },
+  "est_T2_Learn_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Learn_AI",
+   "other_estimand": false
+  },
+  "est_T2_Learn_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Learn_Hybrid",
+   "other_estimand": false
+  },
+  "est_T2_Trust_Human": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Trust_Human",
+   "other_estimand": false
+  },
+  "est_T2_Trust_AI": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Trust_AI",
+   "other_estimand": false
+  },
+  "est_T2_Trust_Hybrid": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Trust_Hybrid",
    "other_estimand": false
   }
  },
@@ -313,8 +501,8 @@
     "micro"
    ],
    "research_design": [
-    "other",
-    "other"
+    "quasi_experiment",
+    "quasi_experiment"
    ],
    "identification_strategy": [
     "pre_post",
@@ -361,7 +549,9 @@
     "productivity"
    ],
    "focus_topic_secondary": [
-    [],
+    [
+     "substitute_complement"
+    ],
     []
    ],
    "focus_dimension": [
@@ -376,8 +566,8 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "problem_solving_reasoning",
-     "problem_solving_reasoning"
+     "analytical_problem_solving",
+     "analytical_problem_solving"
     ],
     "soc_major_group": [
      "13",
@@ -394,12 +584,30 @@
    },
    "T2": {
     "task_label": [
-     "ideation",
-     "ideation"
+     "thinking_creatively",
+     "thinking_creatively"
     ],
     "soc_major_group": [
      "27",
      "27"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T3": {
+    "task_label": [
+     "analytical_problem_solving",
+     "analytical_problem_solving"
+    ],
+    "soc_major_group": [
+     "13",
+     "not_applicable"
     ],
     "task_structure": [
      "open_ended",
@@ -446,44 +654,10 @@
      null
     ]
    },
-   "T1/T1": {
+   "T1/C2": {
     "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "students",
-     "students"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "ChatGPT",
-     "ChatGPT"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T1/T2": {
-    "control_type": [
-     null,
-     null
+     "other",
+     "other"
     ],
     "sample_population_type": [
      "students",
@@ -548,7 +722,109 @@
      null
     ]
    },
-   "T2/T1": {
+   "T2/C2": {
+    "control_type": [
+     "other",
+     "other"
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "ChatGPT",
+     "ChatGPT"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T3/C": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T3/C2": {
+    "control_type": [
+     "other",
+     "other"
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "ChatGPT",
+     "ChatGPT"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T3/T1": {
     "control_type": [
      null,
      null
@@ -589,6 +865,7 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 62
+  "agree": 80,
+  "settled": 2
  }
 }

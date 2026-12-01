@@ -2,15 +2,15 @@
  "record_id": "a57bcd6a998d",
  "title": "Can AI help teachers? Experimental evidence on the effects of generative AI use and AI training on teachers’ lesson preparation",
  "status": "done",
- "at": "2026-11-17 13:02",
+ "at": "2026-11-30 23:29",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 10726,
-  "output_tokens": 747,
-  "thinking_tokens": 6885
+  "input_tokens": 17716,
+  "output_tokens": 827,
+  "thinking_tokens": 7681
  },
- "cost": 0.113036,
+ "cost": 0.137528,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -161,25 +161,30 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_qual_avg_T1_C_main",
-    "est_time_total_T1_C_main"
+    "E1_T3",
+    "E1_A1_Biv",
+    "E1_A1_Las",
+    "E4_T4",
+    "E4_A2_Biv",
+    "E4_A2_Las",
+    "E4_text"
    ],
-   "coverage": "partial",
-   "why": "the record reports a reduction of about 34 minutes, not 34 percent",
+   "coverage": "exact",
+   "why": "34% matched in E4_text (percent change in time on tasks for ChatGPT versus Control)",
    "number_checks": [
     {
      "number": "34",
      "value": 34.0,
      "from": "abstract",
      "found": "rounded",
-     "in": "est_time_total_T1_C_main",
-     "field": "effect_reported"
+     "in": "E4_T4",
+     "field": "sd_treat"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
    "numbers_found": "1/1",
-   "flag": "every stated number printed, but not called exact"
+   "flag": null
   },
   {
    "id": "A9",
@@ -195,11 +200,16 @@
    "intro_has_number": false,
    "note": "The number 2 appears to be a typo in the original text for 'lesson preparation'.",
    "estimate_ids": [
-    "est_qual_avg_T2_T1_main",
-    "est_time_total_T2_T1_main"
+    "E3_T3",
+    "E3_A1_Biv",
+    "E3_A1_Las",
+    "E6_T4",
+    "E6_A2_Biv",
+    "E6_A2_Las",
+    "E6_text"
    ],
    "coverage": "partial",
-   "why": "the record reports the additional time reduction in minutes (-13.1), not as a percentage, and does not print the number 21",
+   "why": "21% matched in E6_text (percent change in time for ChatGPT + Training versus ChatGPT); the number 2 is a spurious text extraction artifact not present in the record",
    "number_checks": [
     {
      "number": "2",
@@ -213,14 +223,14 @@
      "number": "21",
      "value": 21.0,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "E6_text",
+     "field": "effect_reported"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/2",
+   "numbers_found": "1/2",
    "flag": null
   },
   {
@@ -234,9 +244,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_prompt_words_T2_T1_main",
-    "est_prompt_sim_desc_T2_T1_main",
-    "est_prompt_count_T2_T1_main"
+    "E7_main",
+    "E8_main",
+    "E10_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -257,8 +267,8 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_prompt_words_T2_T1_main",
-    "est_prompt_count_T2_T1_main"
+    "E7_main",
+    "E8_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -279,8 +289,13 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_time_total_T2_T1_main",
-    "est_qual_avg_T2_T1_main"
+    "E3_T3",
+    "E3_A1_Biv",
+    "E3_A1_Las",
+    "E6_T4",
+    "E6_A2_Biv",
+    "E6_A2_Las",
+    "E6_text"
    ],
    "coverage": "consistent",
    "why": null,
@@ -614,61 +629,99 @@
   }
  ],
  "estimates_claimed": {
-  "est_qual_avg_T1_C_main": [
+  "E1_T3": [
    "A8"
   ],
-  "est_time_total_T1_C_main": [
+  "E1_A1_Biv": [
    "A8"
   ],
-  "est_qual_avg_T2_T1_main": [
+  "E1_A1_Las": [
+   "A8"
+  ],
+  "E4_T4": [
+   "A8"
+  ],
+  "E4_A2_Biv": [
+   "A8"
+  ],
+  "E4_A2_Las": [
+   "A8"
+  ],
+  "E4_text": [
+   "A8"
+  ],
+  "E3_T3": [
    "A9",
    "A12"
   ],
-  "est_time_total_T2_T1_main": [
+  "E3_A1_Biv": [
    "A9",
    "A12"
   ],
-  "est_prompt_words_T2_T1_main": [
+  "E3_A1_Las": [
+   "A9",
+   "A12"
+  ],
+  "E6_T4": [
+   "A9",
+   "A12"
+  ],
+  "E6_A2_Biv": [
+   "A9",
+   "A12"
+  ],
+  "E6_A2_Las": [
+   "A9",
+   "A12"
+  ],
+  "E6_text": [
+   "A9",
+   "A12"
+  ],
+  "E7_main": [
    "A10",
    "A11"
   ],
-  "est_prompt_sim_desc_T2_T1_main": [
+  "E8_main": [
+   "A10",
+   "A11"
+  ],
+  "E10_main": [
    "A10"
-  ],
-  "est_prompt_count_T2_T1_main": [
-   "A10",
-   "A11"
   ]
  },
  "main_unclaimed": [
-  "est_qual_avg_T2_C_main",
-  "est_time_total_T2_C_main",
-  "est_qual_1_T1_C_main",
-  "est_qual_1_T2_C_main",
-  "est_qual_1_T2_T1_main",
-  "est_qual_2_T1_C_main",
-  "est_qual_2_T2_C_main",
-  "est_qual_2_T2_T1_main",
-  "est_qual_3_T1_C_main",
-  "est_qual_3_T2_C_main",
-  "est_qual_3_T2_T1_main",
-  "est_qual_4_T1_C_main",
-  "est_qual_4_T2_C_main",
-  "est_qual_4_T2_T1_main",
-  "est_time_1_T1_C_main",
-  "est_time_1_T2_C_main",
-  "est_time_1_T2_T1_main",
-  "est_time_2_T1_C_main",
-  "est_time_2_T2_C_main",
-  "est_time_2_T2_T1_main",
-  "est_time_3_T1_C_main",
-  "est_time_3_T2_C_main",
-  "est_time_3_T2_T1_main",
-  "est_time_4_T1_C_main",
-  "est_time_4_T2_C_main",
-  "est_time_4_T2_T1_main",
-  "est_prompt_chats_T2_T1_main",
-  "est_prompt_sim_out_T2_T1_main"
+  "E2_A1_Las",
+  "E5_A2_Las",
+  "E9_main",
+  "E11_main",
+  "E12_A3_Las",
+  "E13_A3_Las",
+  "E14_A3_Las",
+  "E15_A7_Las",
+  "E16_A7_Las",
+  "E17_A7_Las",
+  "E18_A4_Las",
+  "E19_A4_Las",
+  "E20_1",
+  "E21_1",
+  "E22_1",
+  "E23_1",
+  "E24_1",
+  "E25_1",
+  "E26_1",
+  "E27_1",
+  "E28_1",
+  "E29_1",
+  "E30_1",
+  "E31_1",
+  "E32_1",
+  "E33_1",
+  "E34_1",
+  "E35_1",
+  "E36_1",
+  "E37_1",
+  "E38_1"
  ],
  "counts": {
   "sentences": 12,
@@ -677,11 +730,11 @@
   "without_number": 3,
   "intro_gives_number": 0,
   "restated": 0,
-  "exact": 0,
+  "exact": 1,
   "consistent": 3,
-  "partial": 2,
+  "partial": 1,
   "none": 0,
   "numbers_stated": 3,
-  "numbers_found": 1
+  "numbers_found": 2
  }
 }

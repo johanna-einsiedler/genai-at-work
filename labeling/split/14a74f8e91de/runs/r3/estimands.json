@@ -1,18 +1,18 @@
 {
  "tasks": [
   {
-   "quote": "we conduct a randomized field experiment on Upwork.com, a leading global online freelancing platform.",
+   "quote": "we compile a dataset on job applications (including prices bid) and contracted projects from Upwork’s telemetry database.",
    "page": 2,
    "task_id": "T1",
-   "name": "Upwork freelance work",
-   "description": "Freelancers apply for hourly and fixed-price jobs on the Upwork platform and complete contracted projects.",
-   "sample": "Freelancers on Upwork in administrative support, writing, and sales and marketing who use Microsoft Word",
+   "name": "Upwork freelancing",
+   "description": "Freelancers applying for and completing jobs on Upwork.com over a 6-month post-treatment period.",
+   "sample": "Freelancers on Upwork in administrative support, writing, and sales and marketing",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "we randomly assigned 301 of the 647 freelancers to the treatment group and the remaining 346 to the control group.",
+   "quote": "We did not restrict the sampled freelancers’ access to other generative AI tools; however, we collected information on their usage of other AI tools",
    "page": 8,
    "arm_id": "C",
    "task_ids": [
@@ -21,26 +21,26 @@
    "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Standard platform access without assigned Microsoft 365 Copilot.",
-   "sample": "Freelancers on Upwork in selected categories.",
+   "treatment": "No access to Microsoft 365 Copilot provided by the researchers.",
+   "sample": "Freelancers in the control group",
    "n": 346,
    "n_quote": "we randomly assigned 301 of the 647 freelancers to the treatment group and the remaining 346 to the control group.",
    "n_page": 8,
-   "check": "page",
+   "check": "not_found",
    "n_check": "page"
   },
   {
-   "quote": "The treatment group received access to Microsoft 365 Copilot in October 2023",
+   "quote": "The treatment group received access to Microsoft 365 Copilot in October 2023, which they were told would remain active for at least 6 months.",
    "page": 8,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Microsoft 365 Copilot",
+   "label": "M365 Copilot",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Granted access to Microsoft 365 Copilot.",
-   "sample": "Freelancers on Upwork in selected categories.",
+   "treatment": "Access to Microsoft 365 Copilot licenses valid for 6 months.",
+   "sample": "Freelancers in the treatment group",
    "n": 301,
    "n_quote": "we randomly assigned 301 of the 647 freelancers to the treatment group and the remaining 346 to the control group.",
    "n_page": 8,
@@ -50,141 +50,143 @@
  ],
  "outcomes": [
   {
-   "quote": "number of applications a freelancer submits",
+   "quote": "we do not find an effect, either overall or by pre-experiment earnings, on the total number of applications a freelancer submits",
    "page": 13,
-   "outcome_id": "O_Nbr_Bids",
+   "outcome_id": "O1",
    "measure": "Number of bids submitted",
    "unit": "count",
-   "direction": "neutral",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
+   "direction": "up",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "application_volume",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "the share of applications that result in a hire",
+   "quote": "The effect on the success rate of their applications is unclear.",
    "page": 13,
-   "outcome_id": "O_Win_Prob",
-   "measure": "Share of applications that result in a hire",
+   "outcome_id": "O2",
+   "measure": "Share of applications resulting in a hire",
    "unit": "share",
    "direction": "up",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "the share of applications that are for fixed-price jobs",
+   "quote": "treated freelancers who were previously in the top 25% of earners increased the share of their bids on 11 Results using log-transformed",
    "page": 13,
-   "outcome_id": "O_Fixed_Percent",
-   "measure": "Share of applications that are for fixed-price jobs",
+   "outcome_id": "O3",
+   "measure": "Share of applications for fixed-price jobs",
    "unit": "share",
    "direction": "neutral",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "task_shift",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "model_quote": "treated freelancers who were previously in the top 25% of earners increased the share of their bids on fixed-price contracts",
+   "check": "snapped"
   },
   {
-   "quote": "analysis of the bid price and proposed completion time that freelancers submit",
+   "quote": "For applications to fixed jobs, Table 2 shows the analysis of the bid price and proposed completion time that freelancers submit.",
    "page": 14,
-   "outcome_id": "O_Bid_Price",
-   "measure": "Bid price for fixed-price applications",
-   "unit": "dollars",
+   "outcome_id": "O4",
+   "measure": "Bid price for fixed-price jobs",
+   "unit": "USD",
    "direction": "neutral",
-   "how_measured": "Platform data",
-   "finding_type": "other",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "bidding price",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "analysis of the bid price and proposed completion time that freelancers submit",
+   "quote": "-earning freelancers (Column 5) with Copilot access submitted bids with expected durations that are 0.598 months shorter on average",
    "page": 14,
-   "outcome_id": "O_Completion_Time",
-   "measure": "Proposed completion time for fixed-price applications",
+   "outcome_id": "O5",
+   "measure": "Proposed completion time for fixed-price jobs",
    "unit": "months",
    "direction": "down",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "proposed completion time",
+   "finding_type_proposed": "proposed_duration",
    "measure_kind_proposed": null,
-   "check": "page"
+   "model_quote": "top-earning freelancers with Copilot access submitted bids with expected durations that are 0.598 months shorter on average",
+   "check": "snapped"
   },
   {
-   "quote": "the median price bid submitted by other freelancers as a proxy for the general value of the project",
-   "page": 10,
-   "outcome_id": "O_Median_Bid",
-   "measure": "Median price bid by other freelancers on the hourly job",
-   "unit": "dollars/hour",
+   "quote": "Column (1) shows no change overall in the median of hourly rate by other freelancers applying to a job.",
+   "page": 15,
+   "outcome_id": "O6",
+   "measure": "Median hourly rate bid by other freelancers on the same job",
+   "unit": "USD",
    "direction": "neutral",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "job value preference",
+   "finding_type_proposed": "job_value_applied",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "measure of ‘relative bid’, calculated as the difference between the freelancer’s price bid and the median bid price",
+   "quote": "calculated as the difference between the freelancer’s price bid and the median bid price by all freelancers on the job, normalized by the median bid.",
    "page": 10,
-   "outcome_id": "O_Relative_Bid",
-   "measure": "Relative bid compared to median bid",
+   "outcome_id": "O7",
+   "measure": "Normalized difference between own bid and median bid",
    "unit": "ratio",
    "direction": "neutral",
-   "how_measured": "Platform data",
-   "finding_type": "other",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "relative bid",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "For hourly jobs, we observe the bid hourly wage.",
+   "quote": "For hourly jobs, we observe the bid hourly wage. For all jobs, we also observe the median price bid",
    "page": 10,
-   "outcome_id": "O_Hourly_Rate",
-   "measure": "Hourly rate bid",
-   "unit": "dollars/hour",
+   "outcome_id": "O8",
+   "measure": "Hourly rate bid on hourly jobs",
+   "unit": "USD",
    "direction": "neutral",
-   "how_measured": "Platform data",
-   "finding_type": "other",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "hourly rate bid",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "instead of taking logs, we use the inverse hyperbolic sine",
+   "quote": "we use the inverse hyperbolic sine (asinh) transformation that’s defined at zero and negative values and behaves like a log",
    "page": 11,
-   "outcome_id": "O_Norm_Monthly_Earnings",
+   "outcome_id": "O9",
    "measure": "Normalized monthly earnings",
-   "unit": "asinh(dollars)",
+   "unit": "asinh(USD)",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "labour_market",
@@ -194,413 +196,398 @@
    "check": "page"
   },
   {
-   "quote": "share of completed jobs that received a client rating",
+   "quote": "we look at both the average client rating a freelancer receives and the share of completed jobs that received a client rating.",
    "page": 11,
-   "outcome_id": "O_Overall_Rating_Share",
-   "measure": "Share of completed jobs that received a client rating",
+   "outcome_id": "O10",
+   "measure": "Share of completed jobs with a client rating",
    "unit": "share",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "share of contracts that received public ratings especially on hourly contracts",
+   "quote": "Treated high-earners receive significantly more ratings on hourly jobs, as shown in Column (8), supporting our hypothesis",
    "page": 17,
-   "outcome_id": "O_Hourly_Rating_Share",
-   "measure": "Share of hourly jobs that received a client rating",
+   "outcome_id": "O11",
+   "measure": "Share of hourly jobs with a client rating",
    "unit": "share",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "table_cells"
   },
   {
-   "quote": "Number of fixed-price proposals",
+   "quote": "Table A5 Null results ... Number of fixed-price proposals; Number of fixed-price proposals (SE); Observations",
    "page": 31,
-   "outcome_id": "O_Num_Fixed_Proposals",
+   "outcome_id": "O12",
    "measure": "Number of fixed-price proposals",
    "unit": "count",
-   "direction": "neutral",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
+   "direction": "up",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "application_volume",
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "table_cells"
   },
   {
-   "quote": "Fixed-price-job hiring success rate",
+   "quote": "Fixed-price-job hiring success rate; Fixed-price-job hiring success rate (SE); Observations; R-squared; Hourly-job hiring success rate",
    "page": 31,
-   "outcome_id": "O_Fixed_Hiring_Success",
+   "outcome_id": "O13",
    "measure": "Fixed-price-job hiring success rate",
    "unit": "share",
    "direction": "up",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Hourly-job hiring success rate",
+   "quote": "Hourly-job hiring success rate; Hourly-job hiring success rate (SE); Observations; R-squared; Number of new jobs",
    "page": 31,
-   "outcome_id": "O_Hourly_Hiring_Success",
+   "outcome_id": "O14",
    "measure": "Hourly-job hiring success rate",
    "unit": "share",
    "direction": "up",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Number of new jobs",
+   "quote": "Number of new jobs; Number of new jobs (SE); Observations; R-squared; Number of new fixed-price jobs",
    "page": 31,
-   "outcome_id": "O_Num_New_Jobs",
-   "measure": "Number of new jobs",
+   "outcome_id": "O15",
+   "measure": "Number of new contracts",
    "unit": "count",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Number of new fixed-price jobs",
+   "quote": "Number of new fixed-price jobs; Number of new fixed-price jobs (SE); Observations; R-squared; Number of new hourly jobs",
    "page": 31,
-   "outcome_id": "O_Num_New_Fixed_Jobs",
+   "outcome_id": "O16",
    "measure": "Number of new fixed-price jobs",
    "unit": "count",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Number of new hourly jobs",
+   "quote": "Number of new hourly jobs; Number of new hourly jobs (SE); Observations; R-squared; Monthly earnings",
    "page": 31,
-   "outcome_id": "O_Num_New_Hourly_Jobs",
+   "outcome_id": "O17",
    "measure": "Number of new hourly jobs",
    "unit": "count",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Monthly earnings",
+   "quote": "Monthly earnings; Monthly earnings (SE); Observations; R-squared; Fixed-price job earnings; Fixed-price job earnings (SE);",
    "page": 31,
-   "outcome_id": "O_Monthly_Earnings",
+   "outcome_id": "O18",
    "measure": "Monthly earnings",
-   "unit": "dollars",
+   "unit": "USD",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "labour_market",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Fixed-price job earnings",
+   "quote": "Fixed-price job earnings; Fixed-price job earnings (SE); Observations; R-squared; Normalized monthly earnings",
    "page": 31,
-   "outcome_id": "O_Fixed_Job_Earnings",
-   "measure": "Fixed-price job earnings",
-   "unit": "dollars",
+   "outcome_id": "O19",
+   "measure": "Earnings from fixed-price jobs",
+   "unit": "USD",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "labour_market",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Normalized fixed-price job earnings",
+   "quote": "Normalized fixed-price job earnings; Normalized fixed-price job earnings (SE); Observations; R-squared",
    "page": 31,
-   "outcome_id": "O_Norm_Fixed_Job_Earnings",
-   "measure": "Normalized fixed-price job earnings",
-   "unit": "asinh(dollars)",
+   "outcome_id": "O20",
+   "measure": "Normalized earnings from fixed-price jobs",
+   "unit": "asinh(USD)",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "labour_market",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Normalized hourly-job earnings",
+   "quote": "Normalized hourly-job earnings; Normalized hourly-job earnings (SE); Observations; R-squared; Median completion time",
    "page": 31,
-   "outcome_id": "O_Norm_Hourly_Job_Earnings",
-   "measure": "Normalized hourly-job earnings",
-   "unit": "asinh(dollars)",
+   "outcome_id": "O21",
+   "measure": "Normalized earnings from hourly jobs",
+   "unit": "asinh(USD)",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "labour_market",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Median completion time for fixed-price jobs",
+   "quote": "Median completion time for fixed-price jobs; Median completion time for fixed-price jobs (SE); Observations",
    "page": 31,
-   "outcome_id": "O_Median_Completion_Time_Fixed",
+   "outcome_id": "O22",
    "measure": "Median completion time for fixed-price jobs",
    "unit": "months",
    "direction": "down",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_time",
-   "measure_kind": "duration",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Relative fixed-price job completion time bid",
-   "page": 31,
-   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
-   "measure": "Relative fixed-price job completion time bid",
-   "unit": "ratio",
-   "direction": "neutral",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "relative completion time bid",
+   "finding_type_proposed": "proposed_duration",
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Overall ratings",
+   "quote": "Relative fixed-price job completion time bid; Relative fixed-price job completion time bid (SE); Observations",
+   "page": 31,
+   "outcome_id": "O23",
+   "measure": "Relative proposed completion time for fixed-price jobs",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "proposed_duration",
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings ... Overall ratings; Overall ratings (SE); Observations; R-squared",
    "page": 32,
-   "outcome_id": "O_Overall_Ratings",
-   "measure": "Overall ratings",
+   "outcome_id": "O24",
+   "measure": "Average client rating score",
    "unit": "score",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "table_cells"
   },
   {
-   "quote": "Fixed-price job ratings",
+   "quote": "Fixed-price job ratings; Fixed-price job ratings (SE); Observations; R-squared; Share of fixed-price ratings",
    "page": 32,
-   "outcome_id": "O_Fixed_Job_Ratings",
-   "measure": "Fixed-price job ratings",
+   "outcome_id": "O25",
+   "measure": "Client ratings on fixed-price jobs",
    "unit": "score",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Share of fixed-price ratings",
+   "quote": "Share of fixed-price ratings; Share of fixed-price ratings (SE); Observations; R-squared; Hourly-job rating",
    "page": 32,
-   "outcome_id": "O_Share_Fixed_Price_Ratings",
-   "measure": "Share of fixed-price ratings",
+   "outcome_id": "O26",
+   "measure": "Share of fixed-price contracts rated",
    "unit": "share",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "Hourly-job rating",
+   "quote": "Share of fixed-price ratings (SE); Observations; R-squared; Hourly-job rating; Hourly-job rating (SE); Observations;",
    "page": 32,
-   "outcome_id": "O_Hourly_Job_Rating",
-   "measure": "Hourly-job rating",
+   "outcome_id": "O27",
+   "measure": "Client ratings on hourly jobs",
    "unit": "score",
    "direction": "up",
-   "how_measured": "Platform data",
+   "how_measured": "Platform telemetry database",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "not_found"
   },
   {
-   "quote": "log Nbr Bids",
+   "quote": "Table A7 Effects on Logged Measures Dependent Variable: log Nbr Bids log",
    "page": 32,
-   "outcome_id": "O_Log_Nbr_Bids",
-   "measure": "log Nbr Bids",
-   "unit": "log count",
-   "direction": "neutral",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "log Fixed Bid Price",
-   "page": 32,
-   "outcome_id": "O_Log_Fixed_Bid_Price",
-   "measure": "log Fixed Bid Price",
-   "unit": "log dollars",
-   "direction": "neutral",
-   "how_measured": "Platform data",
+   "outcome_id": "O28",
+   "measure": "Log of number of bids",
+   "unit": "log(count)",
+   "direction": "up",
+   "how_measured": "Platform telemetry database",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "bidding price",
+   "finding_type_proposed": "application_volume",
    "measure_kind_proposed": null,
-   "check": "page"
+   "model_quote": "Table A7 Effects on Logged Measures ... Dependent Variable: | log Nbr Bids All",
+   "check": "snapped"
   },
   {
-   "quote": "log Hourly Bid Price",
+   "quote": "log Fixed Bid Price All (4) | log Fixed Bid Price Top 25% (5)",
    "page": 32,
-   "outcome_id": "O_Log_Hourly_Bid_Price",
-   "measure": "log Hourly Bid Price",
-   "unit": "log dollars/hour",
+   "outcome_id": "O29",
+   "measure": "Log of bid price for fixed-price jobs",
+   "unit": "log(USD)",
    "direction": "neutral",
-   "how_measured": "Platform data",
-   "finding_type": "other",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "wages_earnings",
    "measure_kind": null,
    "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "hourly rate bid",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The dependent variable measure the average likelihood of having a feedback in a month.",
-   "page": 32,
-   "outcome_id": "O_If_Rating",
-   "measure": "Likelihood of having a feedback in a month",
-   "unit": "probability",
-   "direction": "up",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "If Hourly Rating All (4) | If Hourly Rating Top 25% (5)",
-   "page": 32,
-   "outcome_id": "O_If_Hourly_Rating",
-   "measure": "Likelihood of having an hourly feedback in a month",
-   "unit": "probability",
-   "direction": "up",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "table_cells"
   },
   {
-   "quote": "If Fixed Rating All (7) | If Fixed Rating Top 25% (8)",
+   "quote": "log Hourly Bid Price All (7) | log Hourly Bid Price Top 25% (8)",
    "page": 32,
-   "outcome_id": "O_If_Fixed_Rating",
-   "measure": "Likelihood of having a fixed feedback in a month",
-   "unit": "probability",
-   "direction": "up",
-   "how_measured": "Platform data",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
+   "outcome_id": "O30",
+   "measure": "Log of bid hourly rate",
+   "unit": "log(USD)",
+   "direction": "neutral",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "table_cells"
   },
   {
-   "quote": "comparison on usage between the treated and control groups",
-   "page": 12,
-   "outcome_id": "O_Copilot_Usage",
-   "measure": "Copilot usage",
-   "unit": "indicator",
-   "direction": "neutral",
-   "how_measured": "Survey",
-   "finding_type": "adoption_usage",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
+   "quote": "Table A8 Effects on Earnings and Ratings ... If Rating All (1) | If Rating Top",
+   "page": 32,
+   "outcome_id": "O31",
+   "measure": "Average likelihood of having any feedback in a month",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "table_cells"
   },
   {
-   "quote": "treated freelancers reported using other generative AI tools less frequently than those in the control group",
+   "quote": "If Hourly Rating All (4) | If Hourly Rating Top 25% (5) | If Hourly Rating Bottom 75%",
+   "page": 32,
+   "outcome_id": "O32",
+   "measure": "Average likelihood of having feedback on an hourly job in a month",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "If Fixed Rating All (7) | If Fixed Rating Top 25% (8) | If Fixed Rating Bottom 75%",
+   "page": 32,
+   "outcome_id": "O33",
+   "measure": "Average likelihood of having feedback on a fixed-price job in a month",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "Platform telemetry database",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "treated freelancers reported using other generative AI tools less frequently than those in the control group as shown in Appendix Figure A3",
    "page": 12,
-   "outcome_id": "O_Other_AI_Usage",
+   "outcome_id": "O34",
    "measure": "Usage frequency of other generative AI tools",
-   "unit": "scale",
+   "unit": "frequency",
    "direction": "neutral",
-   "how_measured": "Survey",
+   "how_measured": "Post-experiment survey",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -608,35 +595,53 @@
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
+  },
+  {
+   "quote": "a Randomized Field Experiment of Copilot usage frequency within the treated group as well as a comparison on usage between the treated and control groups",
+   "page": 12,
+   "outcome_id": "O35",
+   "measure": "Copilot usage",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Post-experiment survey",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Appendix Figure A2 depicts the distribution of Copilot usage frequency within the treated group as well as a comparison on usage between the treated and control groups.",
+   "check": "snapped"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 1 Effects on Applications",
+   "quote": "Table 1 Effects on Applications Dependent Variable: Nbr Bids",
    "page": 14,
-   "estimand_id": "E_Nbr_Bids_All",
+   "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Nbr_Bids",
-   "subgroup": "All",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Nbr_Bids, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of bids submitted",
+   "model_quote": "Table 1 Effects on Applications columns: Dependent Variable: | Nbr Bids All (1)",
+   "check": "snapped"
   },
   {
-   "quote": "Table 1 Effects on Applications",
+   "quote": "Table 1 Effects on Applications Dependent Variable: Nbr Bids Win Prob Fixed Percent",
    "page": 14,
-   "estimand_id": "E_Nbr_Bids_Top25",
+   "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Nbr_Bids",
+   "outcome_id": "O1",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -644,17 +649,18 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Nbr_Bids, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of bids submitted, for Top 25% Earners",
+   "model_quote": "Table 1 Effects on Applications columns: Dependent Variable: | Nbr Bids Top 25% (2)",
+   "check": "snapped"
   },
   {
-   "quote": "Table 1 Effects on Applications",
+   "quote": "Table 1 Effects on Applications columns: Dependent Variable: | Nbr Bids Bottom 75% (3)",
    "page": 14,
-   "estimand_id": "E_Nbr_Bids_Bot75",
+   "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Nbr_Bids",
+   "outcome_id": "O1",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -662,35 +668,36 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Nbr_Bids, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of bids submitted, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table 1 Effects on Applications",
+   "quote": "Table 1 Effects on Applications Dependent Variable: Nbr Bids Win Prob",
    "page": 14,
-   "estimand_id": "E_Win_Prob_All",
+   "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Win_Prob",
-   "subgroup": "All",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Win_Prob, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of applications resulting in a hire",
+   "model_quote": "Table 1 Effects on Applications columns: Dependent Variable: | Win Prob All (4)",
+   "check": "snapped"
   },
   {
-   "quote": "Table 1 Effects on Applications",
+   "quote": "Table 1 Effects on Applications Dependent Variable: Nbr Bids Win Prob Fixed Percent",
    "page": 14,
-   "estimand_id": "E_Win_Prob_Top25",
+   "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Win_Prob",
+   "outcome_id": "O2",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -698,17 +705,18 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Win_Prob, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of applications resulting in a hire, for Top 25% Earners",
+   "model_quote": "Table 1 Effects on Applications columns: Dependent Variable: | Win Prob Top 25% (5)",
+   "check": "snapped"
   },
   {
-   "quote": "Table 1 Effects on Applications",
+   "quote": "Table 1 Effects on Applications columns: Dependent Variable: | Win Prob Bottom 75% (6)",
    "page": 14,
-   "estimand_id": "E_Win_Prob_Bot75",
+   "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Win_Prob",
+   "outcome_id": "O2",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -716,18 +724,18 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Win_Prob, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of applications resulting in a hire, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Fixed_Percent_All",
+   "quote": "Table 1 Effects on Applications Dependent Variable: Nbr Bids Win Prob Fixed Percent All",
+   "page": 14,
+   "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Percent",
-   "subgroup": "All",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -735,17 +743,18 @@
     "Table 1",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Percent, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of applications for fixed-price jobs",
+   "model_quote": "Table 1 Effects on Applications columns: Dependent Variable: | Fixed Percent All (7)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Fixed_Percent_Top25",
+   "quote": "Table 1 Effects on Applications columns: Dependent Variable: | Fixed Percent Top 25% (8)",
+   "page": 14,
+   "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Percent",
+   "outcome_id": "O3",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -754,17 +763,17 @@
     "Table 1",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Percent, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of applications for fixed-price jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Fixed_Percent_Bot75",
+   "quote": "Table 1 Effects on Applications columns: Dependent Variable: | Fixed Percent Bottom 75% (9)",
+   "page": 14,
+   "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Percent",
+   "outcome_id": "O3",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -773,35 +782,36 @@
     "Table 1",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Percent, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of applications for fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table 2 Effects on Fixed-Price Applications",
+   "quote": "Table 2 Effects on Fixed-Price Applications Dependent Variable: Bid Price Completion Time All",
    "page": 15,
-   "estimand_id": "E_Bid_Price_All",
+   "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Bid_Price",
-   "subgroup": "All",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In T1, T1 versus C on O_Bid_Price, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Bid price for fixed-price jobs",
+   "model_quote": "Table 2 Effects on Fixed-Price Applications columns: Dependent Variable: | Bid Price All (1)",
+   "check": "snapped"
   },
   {
-   "quote": "Table 2 Effects on Fixed-Price Applications",
+   "quote": "Table 2 Effects on Fixed-Price Applications Dependent Variable: Bid Price Completion",
    "page": 15,
-   "estimand_id": "E_Bid_Price_Top25",
+   "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Bid_Price",
+   "outcome_id": "O4",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -809,17 +819,18 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In T1, T1 versus C on O_Bid_Price, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Bid price for fixed-price jobs, for Top 25% Earners",
+   "model_quote": "Table 2 Effects on Fixed-Price Applications columns: Dependent Variable: | Bid Price Top 25% (2)",
+   "check": "snapped"
   },
   {
-   "quote": "Table 2 Effects on Fixed-Price Applications",
+   "quote": "Table 2 Effects on Fixed-Price Applications Dependent Variable: Bid Price Completion Time All Top",
    "page": 15,
-   "estimand_id": "E_Bid_Price_Bot75",
+   "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Bid_Price",
+   "outcome_id": "O4",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -827,18 +838,19 @@
    "exhibits": [
     "Table 2"
    ],
-   "statement": "In T1, T1 versus C on O_Bid_Price, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Bid price for fixed-price jobs, for Bottom 75% Earners",
+   "model_quote": "Table 2 Effects on Fixed-Price Applications columns: Dependent Variable: | Bid Price Bottom 75% (3)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Completion_Time_All",
+   "quote": "Table 2 Effects on Fixed-Price Applications Dependent Variable: Bid Price Completion Time All",
+   "page": 15,
+   "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Completion_Time",
-   "subgroup": "All",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -846,17 +858,18 @@
     "Table 2",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Completion_Time, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Proposed completion time for fixed-price jobs",
+   "model_quote": "Table 2 Effects on Fixed-Price Applications columns: Dependent Variable: | Completion Time All (4)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Completion_Time_Top25",
+   "quote": "Table 2 Effects on Fixed-Price Applications Dependent Variable: Bid Price Completion Time All Top 25",
+   "page": 15,
+   "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Completion_Time",
+   "outcome_id": "O5",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -865,17 +878,18 @@
     "Table 2",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Completion_Time, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Proposed completion time for fixed-price jobs, for Top 25% Earners",
+   "model_quote": "Table 2 Effects on Fixed-Price Applications columns: Dependent Variable: | Completion Time Top 25% (5)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Completion_Time_Bot75",
+   "quote": "Table 2 Effects on Fixed-Price Applications Dependent Variable: Bid Price Completion Time All Top 25% Bottom",
+   "page": 15,
+   "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Completion_Time",
+   "outcome_id": "O5",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -884,18 +898,19 @@
     "Table 2",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Completion_Time, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Proposed completion time for fixed-price jobs, for Bottom 75% Earners",
+   "model_quote": "Table 2 Effects on Fixed-Price Applications columns: Dependent Variable: | Completion Time Bottom 75% (6)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Median_Bid_All",
+   "quote": "Table 3 Effects on Hourly-Job Applications Dependent Variable: Median Bid Relative Bid Hourly",
+   "page": 15,
+   "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Median_Bid",
-   "subgroup": "All",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -903,17 +918,18 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Median_Bid, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Median hourly rate bid by other freelancers on the same job",
+   "model_quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Median Bid All (1)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Median_Bid_Top25",
+   "quote": "Table 3 Effects on Hourly-Job Applications Dependent Variable: Median Bid Relative Bid Hourly",
+   "page": 15,
+   "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Median_Bid",
+   "outcome_id": "O6",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -922,17 +938,18 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Median_Bid, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Median hourly rate bid by other freelancers on the same job, for Top 25% Earners",
+   "model_quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Median Bid Top 25% (2)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Median_Bid_Bot75",
+   "quote": "Table 3 Effects on Hourly-Job Applications Dependent Variable: Median Bid Relative Bid Hourly Rate",
+   "page": 15,
+   "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Median_Bid",
+   "outcome_id": "O6",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -941,18 +958,19 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Median_Bid, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Median hourly rate bid by other freelancers on the same job, for Bottom 75% Earners",
+   "model_quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Median Bid Bottom 75% (3)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Relative_Bid_All",
+   "quote": "Table 3 Effects on Hourly-Job Applications Dependent Variable: Median Bid Relative Bid Hourly",
+   "page": 15,
+   "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "All",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -960,17 +978,18 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized difference between own bid and median bid",
+   "model_quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Relative Bid All (4)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Relative_Bid_Top25",
+   "quote": "Table 3 Effects on Hourly-Job Applications Dependent Variable: Median Bid Relative Bid Hourly Rate",
+   "page": 15,
+   "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
+   "outcome_id": "O7",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -979,17 +998,18 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized difference between own bid and median bid, for Top 25% Earners",
+   "model_quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Relative Bid Top 25% (5)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Relative_Bid_Bot75",
+   "quote": "Table 3 Effects on Hourly-Job Applications Dependent Variable: Median Bid Relative Bid Hourly Rate",
+   "page": 15,
+   "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
+   "outcome_id": "O7",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -998,18 +1018,19 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized difference between own bid and median bid, for Bottom 75% Earners",
+   "model_quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Relative Bid Bottom 75% (6)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Hourly_Rate_All",
+   "quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Hourly Rate All (7)",
+   "page": 15,
+   "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "All",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -1017,17 +1038,17 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Hourly rate bid on hourly jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Hourly_Rate_Top25",
+   "quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Hourly Rate Top 25% (8)",
+   "page": 15,
+   "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
+   "outcome_id": "O8",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1036,17 +1057,17 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Hourly rate bid on hourly jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Hourly_Rate_Bot75",
+   "quote": "Table 3 Effects on Hourly-Job Applications columns: Dependent Variable: | Hourly Rate Bottom 75% (9)",
+   "page": 15,
+   "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
+   "outcome_id": "O8",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1055,149 +1076,153 @@
     "Table 3",
     "Table A4"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Hourly rate bid on hourly jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
-   "page": 31,
-   "estimand_id": "E_Norm_Monthly_Earnings_All",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Monthly_Earnings",
-   "subgroup": "All",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table A5"
-   ],
-   "statement": "In T1, T1 versus C on O_Norm_Monthly_Earnings, for All",
-   "check": "page"
-  },
-  {
-   "quote": "Table A5 Null results",
-   "page": 31,
-   "estimand_id": "E_Norm_Monthly_Earnings_Top25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Monthly_Earnings",
-   "subgroup": "Top 25% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table A5"
-   ],
-   "statement": "In T1, T1 versus C on O_Norm_Monthly_Earnings, for Top 25% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table A5 Null results",
-   "page": 31,
-   "estimand_id": "E_Norm_Monthly_Earnings_Bot75",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Monthly_Earnings",
-   "subgroup": "Bottom 75% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table A5"
-   ],
-   "statement": "In T1, T1 versus C on O_Norm_Monthly_Earnings, for Bottom 75% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Overall_Rating_Share_All",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "All",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table A4"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for All",
-   "check": "page"
-  },
-  {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Overall_Rating_Share_Top25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "Top 25% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table A4"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for Top 25% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table A4 Difference-in-Difference Model on Panel",
-   "page": 30,
-   "estimand_id": "E_Overall_Rating_Share_Bot75",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "Bottom 75% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table A4"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for Bottom 75% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table 4 Effects on Earnings and Ratings",
+   "quote": "Table 4 Effects on Earnings and Ratings Dependent Variable: Norm Monthly Earnings Overall",
    "page": 18,
-   "estimand_id": "E_Hourly_Rating_Share_All",
+   "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rating_Share",
-   "subgroup": "All",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A5"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized monthly earnings",
+   "model_quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Norm Monthly Earnings All (1)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings Dependent Variable: Norm Monthly Earnings Overall Rating",
+   "page": 18,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A5"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized monthly earnings, for Top 25% Earners",
+   "model_quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Norm Monthly Earnings Top 25% (2)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings Dependent Variable: Norm Monthly Earnings Overall Rating",
+   "page": 18,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A5"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized monthly earnings, for Bottom 75% Earners",
+   "model_quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Norm Monthly Earnings Bottom 75% (3)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Overall Rating Share All (4)",
+   "page": 18,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of completed jobs with a client rating",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings Dependent Variable: Norm Monthly Earnings Overall Rating Share",
+   "page": 18,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of completed jobs with a client rating, for Top 25% Earners",
+   "model_quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Overall Rating Share Top 25% (5)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Overall Rating Share Bottom 75% (6)",
+   "page": 18,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of completed jobs with a client rating, for Bottom 75% Earners",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Hourly Rating Share All (7)",
+   "page": 18,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rating_Share, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of hourly jobs with a client rating",
+   "check": "table_cells"
   },
   {
-   "quote": "Table 4 Effects on Earnings and Ratings",
+   "quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Hourly Rating Share Top 25% (8)",
    "page": 18,
-   "estimand_id": "E_Hourly_Rating_Share_Top25",
+   "estimand_id": "E32",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rating_Share",
+   "outcome_id": "O11",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1205,17 +1230,17 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rating_Share, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of hourly jobs with a client rating, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table 4 Effects on Earnings and Ratings",
+   "quote": "Table 4 Effects on Earnings and Ratings columns: Dependent Variable: | Hourly Rating Share Bottom 75% (9)",
    "page": 18,
-   "estimand_id": "E_Hourly_Rating_Share_Bot75",
+   "estimand_id": "E33",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rating_Share",
+   "outcome_id": "O11",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1223,35 +1248,35 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rating_Share, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of hourly jobs with a client rating, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of fixed-price proposals All",
    "page": 31,
-   "estimand_id": "E_Num_Fixed_Proposals_All",
+   "estimand_id": "E34",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_Fixed_Proposals",
-   "subgroup": "All",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_Fixed_Proposals, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of fixed-price proposals",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of fixed-price proposals Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Num_Fixed_Proposals_Top25",
+   "estimand_id": "E35",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_Fixed_Proposals",
+   "outcome_id": "O12",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1259,17 +1284,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_Fixed_Proposals, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of fixed-price proposals, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of fixed-price proposals Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Num_Fixed_Proposals_Bot75",
+   "estimand_id": "E36",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_Fixed_Proposals",
+   "outcome_id": "O12",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1277,35 +1302,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_Fixed_Proposals, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of fixed-price proposals, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Fixed-price-job hiring success rate All",
    "page": 31,
-   "estimand_id": "E_Fixed_Hiring_Success_All",
+   "estimand_id": "E37",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Hiring_Success",
-   "subgroup": "All",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Hiring_Success, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Fixed-price-job hiring success rate",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Fixed-price-job hiring success rate Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Fixed_Hiring_Success_Top25",
+   "estimand_id": "E38",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Hiring_Success",
+   "outcome_id": "O13",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1313,17 +1338,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Hiring_Success, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Fixed-price-job hiring success rate, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Fixed-price-job hiring success rate Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Fixed_Hiring_Success_Bot75",
+   "estimand_id": "E39",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Hiring_Success",
+   "outcome_id": "O13",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1331,35 +1356,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Hiring_Success, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Fixed-price-job hiring success rate, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Hourly-job hiring success rate All",
    "page": 31,
-   "estimand_id": "E_Hourly_Hiring_Success_All",
+   "estimand_id": "E40",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Hiring_Success",
-   "subgroup": "All",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Hiring_Success, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Hourly-job hiring success rate",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Hourly-job hiring success rate Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Hourly_Hiring_Success_Top25",
+   "estimand_id": "E41",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Hiring_Success",
+   "outcome_id": "O14",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1367,17 +1392,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Hiring_Success, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Hourly-job hiring success rate, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Hourly-job hiring success rate Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Hourly_Hiring_Success_Bot75",
+   "estimand_id": "E42",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Hiring_Success",
+   "outcome_id": "O14",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1385,35 +1410,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Hiring_Success, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Hourly-job hiring success rate, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new jobs All",
    "page": 31,
-   "estimand_id": "E_Num_New_Jobs_All",
+   "estimand_id": "E43",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Jobs",
-   "subgroup": "All",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Jobs, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new contracts",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new jobs Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Num_New_Jobs_Top25",
+   "estimand_id": "E44",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Jobs",
+   "outcome_id": "O15",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1421,17 +1446,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Jobs, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new contracts, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new jobs Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Num_New_Jobs_Bot75",
+   "estimand_id": "E45",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Jobs",
+   "outcome_id": "O15",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1439,35 +1464,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Jobs, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new contracts, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new fixed-price jobs All",
    "page": 31,
-   "estimand_id": "E_Num_New_Fixed_Jobs_All",
+   "estimand_id": "E46",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Fixed_Jobs",
-   "subgroup": "All",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Fixed_Jobs, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new fixed-price jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new fixed-price jobs Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Num_New_Fixed_Jobs_Top25",
+   "estimand_id": "E47",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Fixed_Jobs",
+   "outcome_id": "O16",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1475,17 +1500,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Fixed_Jobs, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new fixed-price jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new fixed-price jobs Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Num_New_Fixed_Jobs_Bot75",
+   "estimand_id": "E48",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Fixed_Jobs",
+   "outcome_id": "O16",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1493,35 +1518,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Fixed_Jobs, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new hourly jobs All",
    "page": 31,
-   "estimand_id": "E_Num_New_Hourly_Jobs_All",
+   "estimand_id": "E49",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Hourly_Jobs",
-   "subgroup": "All",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Hourly_Jobs, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new hourly jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new hourly jobs Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Num_New_Hourly_Jobs_Top25",
+   "estimand_id": "E50",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Hourly_Jobs",
+   "outcome_id": "O17",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1529,17 +1554,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Hourly_Jobs, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new hourly jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Number of new hourly jobs Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Num_New_Hourly_Jobs_Bot75",
+   "estimand_id": "E51",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Num_New_Hourly_Jobs",
+   "outcome_id": "O17",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1547,35 +1572,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Num_New_Hourly_Jobs, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Number of new hourly jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Monthly earnings All",
    "page": 31,
-   "estimand_id": "E_Monthly_Earnings_All",
+   "estimand_id": "E52",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Monthly_Earnings",
-   "subgroup": "All",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Monthly_Earnings, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Monthly earnings",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Monthly earnings Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Monthly_Earnings_Top25",
+   "estimand_id": "E53",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Monthly_Earnings",
+   "outcome_id": "O18",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1583,17 +1608,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Monthly_Earnings, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Monthly earnings, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Monthly earnings Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Monthly_Earnings_Bot75",
+   "estimand_id": "E54",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Monthly_Earnings",
+   "outcome_id": "O18",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1601,35 +1626,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Monthly_Earnings, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Monthly earnings, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Fixed-price job earnings All",
    "page": 31,
-   "estimand_id": "E_Fixed_Job_Earnings_All",
+   "estimand_id": "E55",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Job_Earnings",
-   "subgroup": "All",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Job_Earnings, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Earnings from fixed-price jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Fixed-price job earnings Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Fixed_Job_Earnings_Top25",
+   "estimand_id": "E56",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Job_Earnings",
+   "outcome_id": "O19",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1637,17 +1662,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Job_Earnings, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Earnings from fixed-price jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Fixed-price job earnings Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Fixed_Job_Earnings_Bot75",
+   "estimand_id": "E57",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Job_Earnings",
+   "outcome_id": "O19",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1655,35 +1680,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Job_Earnings, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Earnings from fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Normalized fixed-price job earnings All",
    "page": 31,
-   "estimand_id": "E_Norm_Fixed_Job_Earnings_All",
+   "estimand_id": "E58",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Fixed_Job_Earnings",
-   "subgroup": "All",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Norm_Fixed_Job_Earnings, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized earnings from fixed-price jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Normalized fixed-price job earnings Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Norm_Fixed_Job_Earnings_Top25",
+   "estimand_id": "E59",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Fixed_Job_Earnings",
+   "outcome_id": "O20",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1691,17 +1716,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Norm_Fixed_Job_Earnings, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized earnings from fixed-price jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Normalized fixed-price job earnings Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Norm_Fixed_Job_Earnings_Bot75",
+   "estimand_id": "E60",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Fixed_Job_Earnings",
+   "outcome_id": "O20",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1709,35 +1734,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Norm_Fixed_Job_Earnings, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized earnings from fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Normalized hourly-job earnings All",
    "page": 31,
-   "estimand_id": "E_Norm_Hourly_Job_Earnings_All",
+   "estimand_id": "E61",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Hourly_Job_Earnings",
-   "subgroup": "All",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Norm_Hourly_Job_Earnings, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized earnings from hourly jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Normalized hourly-job earnings Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Norm_Hourly_Job_Earnings_Top25",
+   "estimand_id": "E62",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Hourly_Job_Earnings",
+   "outcome_id": "O21",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1745,17 +1770,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Norm_Hourly_Job_Earnings, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized earnings from hourly jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Normalized hourly-job earnings Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Norm_Hourly_Job_Earnings_Bot75",
+   "estimand_id": "E63",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Norm_Hourly_Job_Earnings",
+   "outcome_id": "O21",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1763,35 +1788,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Norm_Hourly_Job_Earnings, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Normalized earnings from hourly jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Median completion time for fixed-price jobs All",
    "page": 31,
-   "estimand_id": "E_Median_Completion_Time_Fixed_All",
+   "estimand_id": "E64",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Median_Completion_Time_Fixed",
-   "subgroup": "All",
+   "outcome_id": "O22",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Median_Completion_Time_Fixed, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Median completion time for fixed-price jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Median completion time for fixed-price jobs Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Median_Completion_Time_Fixed_Top25",
+   "estimand_id": "E65",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Median_Completion_Time_Fixed",
+   "outcome_id": "O22",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1799,17 +1824,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Median_Completion_Time_Fixed, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Median completion time for fixed-price jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Median completion time for fixed-price jobs Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Median_Completion_Time_Fixed_Bot75",
+   "estimand_id": "E66",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Median_Completion_Time_Fixed",
+   "outcome_id": "O22",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1817,35 +1842,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Median_Completion_Time_Fixed, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Median completion time for fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Relative fixed-price job completion time bid All",
    "page": 31,
-   "estimand_id": "E_Relative_Fixed_Completion_Time_Bid_All",
+   "estimand_id": "E67",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
-   "subgroup": "All",
+   "outcome_id": "O23",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Relative_Fixed_Completion_Time_Bid, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Relative proposed completion time for fixed-price jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Relative fixed-price job completion time bid Top 25% Earners",
    "page": 31,
-   "estimand_id": "E_Relative_Fixed_Completion_Time_Bid_Top25",
+   "estimand_id": "E68",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
+   "outcome_id": "O23",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1853,17 +1878,17 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Relative_Fixed_Completion_Time_Bid, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Relative proposed completion time for fixed-price jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A5 Null results",
+   "quote": "Table A5 Null results ... Relative fixed-price job completion time bid Bottom 75% Earners",
    "page": 31,
-   "estimand_id": "E_Relative_Fixed_Completion_Time_Bid_Bot75",
+   "estimand_id": "E69",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
+   "outcome_id": "O23",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1871,89 +1896,35 @@
    "exhibits": [
     "Table A5"
    ],
-   "statement": "In T1, T1 versus C on O_Relative_Fixed_Completion_Time_Bid, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Relative proposed completion time for fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Overall ratings All",
    "page": 32,
-   "estimand_id": "E_Overall_Ratings_All",
+   "estimand_id": "E70",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Ratings",
-   "subgroup": "All",
+   "outcome_id": "O24",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Overall_Ratings, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average client rating score",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Overall ratings Top 25% Earners",
    "page": 32,
-   "estimand_id": "E_Overall_Ratings_Top25",
+   "estimand_id": "E71",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Ratings",
-   "subgroup": "Top 25% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A6"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Ratings, for Top 25% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table A6 Null Results on Ratings",
-   "page": 32,
-   "estimand_id": "E_Overall_Ratings_Bot75",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Ratings",
-   "subgroup": "Bottom 75% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A6"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Ratings, for Bottom 75% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table A6 Null Results on Ratings",
-   "page": 32,
-   "estimand_id": "E_Fixed_Job_Ratings_All",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Job_Ratings",
-   "subgroup": "All",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A6"
-   ],
-   "statement": "In T1, T1 versus C on O_Fixed_Job_Ratings, for All",
-   "check": "page"
-  },
-  {
-   "quote": "Table A6 Null Results on Ratings",
-   "page": 32,
-   "estimand_id": "E_Fixed_Job_Ratings_Top25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Job_Ratings",
+   "outcome_id": "O24",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1961,17 +1932,17 @@
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Job_Ratings, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average client rating score, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Overall ratings Bottom 75% Earners",
    "page": 32,
-   "estimand_id": "E_Fixed_Job_Ratings_Bot75",
+   "estimand_id": "E72",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Fixed_Job_Ratings",
+   "outcome_id": "O24",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1979,35 +1950,35 @@
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Fixed_Job_Ratings, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average client rating score, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Fixed-price job ratings All",
    "page": 32,
-   "estimand_id": "E_Share_Fixed_Price_Ratings_All",
+   "estimand_id": "E73",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Share_Fixed_Price_Ratings",
-   "subgroup": "All",
+   "outcome_id": "O25",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Share_Fixed_Price_Ratings, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Client ratings on fixed-price jobs",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Fixed-price job ratings Top 25% Earners",
    "page": 32,
-   "estimand_id": "E_Share_Fixed_Price_Ratings_Top25",
+   "estimand_id": "E74",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Share_Fixed_Price_Ratings",
+   "outcome_id": "O25",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2015,17 +1986,17 @@
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Share_Fixed_Price_Ratings, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Client ratings on fixed-price jobs, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Fixed-price job ratings Bottom 75% Earners",
    "page": 32,
-   "estimand_id": "E_Share_Fixed_Price_Ratings_Bot75",
+   "estimand_id": "E75",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Share_Fixed_Price_Ratings",
+   "outcome_id": "O25",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2033,35 +2004,35 @@
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Share_Fixed_Price_Ratings, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Client ratings on fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Share of fixed-price ratings All",
    "page": 32,
-   "estimand_id": "E_Hourly_Job_Rating_All",
+   "estimand_id": "E76",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Job_Rating",
-   "subgroup": "All",
+   "outcome_id": "O26",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Job_Rating, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of fixed-price contracts rated",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Share of fixed-price ratings Top 25% Earners",
    "page": 32,
-   "estimand_id": "E_Hourly_Job_Rating_Top25",
+   "estimand_id": "E77",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Job_Rating",
+   "outcome_id": "O26",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2069,17 +2040,17 @@
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Job_Rating, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of fixed-price contracts rated, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A6 Null Results on Ratings",
+   "quote": "Table A6 Null Results on Ratings ... Share of fixed-price ratings Bottom 75% Earners",
    "page": 32,
-   "estimand_id": "E_Hourly_Job_Rating_Bot75",
+   "estimand_id": "E78",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Job_Rating",
+   "outcome_id": "O26",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2087,89 +2058,90 @@
    "exhibits": [
     "Table A6"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Job_Rating, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Share of fixed-price contracts rated, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A7 Effects on Logged Measures",
+   "quote": "Table A6 Null Results on Ratings ... Hourly-job rating All",
    "page": 32,
-   "estimand_id": "E_Log_Nbr_Bids_All",
+   "estimand_id": "E79",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Log_Nbr_Bids",
-   "subgroup": "All",
+   "outcome_id": "O27",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Client ratings on hourly jobs",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings ... Hourly-job rating Top 25% Earners",
+   "page": 32,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O27",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Client ratings on hourly jobs, for Top 25% Earners",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings ... Hourly-job rating Bottom 75% Earners",
+   "page": 32,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O27",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Client ratings on hourly jobs, for Bottom 75% Earners",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures Dependent Variable: log Nbr Bids log",
+   "page": 32,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O28",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A7"
    ],
-   "statement": "In T1, T1 versus C on O_Log_Nbr_Bids, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of number of bids",
+   "model_quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Nbr Bids All (1)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A7 Effects on Logged Measures",
+   "quote": "Table A7 Effects on Logged Measures Dependent Variable: log Nbr Bids log Fixed Bid Price",
    "page": 32,
-   "estimand_id": "E_Log_Nbr_Bids_Top25",
+   "estimand_id": "E83",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Log_Nbr_Bids",
-   "subgroup": "Top 25% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A7"
-   ],
-   "statement": "In T1, T1 versus C on O_Log_Nbr_Bids, for Top 25% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table A7 Effects on Logged Measures",
-   "page": 32,
-   "estimand_id": "E_Log_Nbr_Bids_Bot75",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Log_Nbr_Bids",
-   "subgroup": "Bottom 75% Earners",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A7"
-   ],
-   "statement": "In T1, T1 versus C on O_Log_Nbr_Bids, for Bottom 75% Earners",
-   "check": "page"
-  },
-  {
-   "quote": "Table A7 Effects on Logged Measures",
-   "page": 32,
-   "estimand_id": "E_Log_Fixed_Bid_Price_All",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Log_Fixed_Bid_Price",
-   "subgroup": "All",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A7"
-   ],
-   "statement": "In T1, T1 versus C on O_Log_Fixed_Bid_Price, for All",
-   "check": "page"
-  },
-  {
-   "quote": "Table A7 Effects on Logged Measures",
-   "page": 32,
-   "estimand_id": "E_Log_Fixed_Bid_Price_Top25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Log_Fixed_Bid_Price",
+   "outcome_id": "O28",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2177,17 +2149,18 @@
    "exhibits": [
     "Table A7"
    ],
-   "statement": "In T1, T1 versus C on O_Log_Fixed_Bid_Price, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of number of bids, for Top 25% Earners",
+   "model_quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Nbr Bids Top 25% (2)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A7 Effects on Logged Measures",
+   "quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Nbr Bids Bottom 75% (3)",
    "page": 32,
-   "estimand_id": "E_Log_Fixed_Bid_Price_Bot75",
+   "estimand_id": "E84",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Log_Fixed_Bid_Price",
+   "outcome_id": "O28",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2195,35 +2168,36 @@
    "exhibits": [
     "Table A7"
    ],
-   "statement": "In T1, T1 versus C on O_Log_Fixed_Bid_Price, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of number of bids, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A7 Effects on Logged Measures",
+   "quote": "Table A7 Effects on Logged Measures Dependent Variable: log Nbr Bids log Fixed Bid Price log",
    "page": 32,
-   "estimand_id": "E_Log_Hourly_Bid_Price_All",
+   "estimand_id": "E85",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Log_Hourly_Bid_Price",
-   "subgroup": "All",
+   "outcome_id": "O29",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A7"
    ],
-   "statement": "In T1, T1 versus C on O_Log_Hourly_Bid_Price, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of bid price for fixed-price jobs",
+   "model_quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Fixed Bid Price All (4)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A7 Effects on Logged Measures",
+   "quote": "Table A7 Effects on Logged Measures Dependent Variable: log Nbr Bids log Fixed Bid Price log",
    "page": 32,
-   "estimand_id": "E_Log_Hourly_Bid_Price_Top25",
+   "estimand_id": "E86",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Log_Hourly_Bid_Price",
+   "outcome_id": "O29",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2231,17 +2205,18 @@
    "exhibits": [
     "Table A7"
    ],
-   "statement": "In T1, T1 versus C on O_Log_Hourly_Bid_Price, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of bid price for fixed-price jobs, for Top 25% Earners",
+   "model_quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Fixed Bid Price Top 25% (5)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A7 Effects on Logged Measures",
+   "quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Fixed Bid Price Bottom 75% (6)",
    "page": 32,
-   "estimand_id": "E_Log_Hourly_Bid_Price_Bot75",
+   "estimand_id": "E87",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Log_Hourly_Bid_Price",
+   "outcome_id": "O29",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2249,35 +2224,91 @@
    "exhibits": [
     "Table A7"
    ],
-   "statement": "In T1, T1 versus C on O_Log_Hourly_Bid_Price, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of bid price for fixed-price jobs, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A7 Effects on Logged Measures Dependent Variable: log Nbr Bids log Fixed Bid Price log",
    "page": 32,
-   "estimand_id": "E_If_Rating_All",
+   "estimand_id": "E88",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Rating",
-   "subgroup": "All",
+   "outcome_id": "O30",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of bid hourly rate",
+   "model_quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Hourly Bid Price All (7)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Hourly Bid Price Top 25% (8)",
+   "page": 32,
+   "estimand_id": "E89",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O30",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of bid hourly rate, for Top 25% Earners",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures columns: Dependent Variable: | log Hourly Bid Price Bottom 75% (9)",
+   "page": 32,
+   "estimand_id": "E90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O30",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Log of bid hourly rate, for Bottom 75% Earners",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings Dependent Variable: If Rating If Hourly Rating",
+   "page": 32,
+   "estimand_id": "E91",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O31",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Rating, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having any feedback in a month",
+   "model_quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Rating All (1)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings Dependent Variable: If Rating If Hourly Rating",
    "page": 32,
-   "estimand_id": "E_If_Rating_Top25",
+   "estimand_id": "E92",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Rating",
+   "outcome_id": "O31",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2285,17 +2316,18 @@
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Rating, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having any feedback in a month, for Top 25% Earners",
+   "model_quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Rating Top 25% (2)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings Dependent Variable: If Rating If Hourly Rating",
    "page": 32,
-   "estimand_id": "E_If_Rating_Bot75",
+   "estimand_id": "E93",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Rating",
+   "outcome_id": "O31",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2303,35 +2335,37 @@
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Rating, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having any feedback in a month, for Bottom 75% Earners",
+   "model_quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Rating Bottom 75% (3)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings Dependent Variable: If Rating If Hourly Rating",
    "page": 32,
-   "estimand_id": "E_If_Hourly_Rating_All",
+   "estimand_id": "E94",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Hourly_Rating",
-   "subgroup": "All",
+   "outcome_id": "O32",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Hourly_Rating, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having feedback on an hourly job in a month",
+   "model_quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Hourly Rating All (4)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings Dependent Variable: If Rating If Hourly Rating If Fixed Rating",
    "page": 32,
-   "estimand_id": "E_If_Hourly_Rating_Top25",
+   "estimand_id": "E95",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Hourly_Rating",
+   "outcome_id": "O32",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2339,17 +2373,18 @@
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Hourly_Rating, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having feedback on an hourly job in a month, for Top 25% Earners",
+   "model_quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Hourly Rating Top 25% (5)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings Dependent Variable: If Rating If Hourly Rating If Fixed Rating",
    "page": 32,
-   "estimand_id": "E_If_Hourly_Rating_Bot75",
+   "estimand_id": "E96",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Hourly_Rating",
+   "outcome_id": "O32",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2357,35 +2392,37 @@
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Hourly_Rating, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having feedback on an hourly job in a month, for Bottom 75% Earners",
+   "model_quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Hourly Rating Bottom 75% (6)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings Dependent Variable: If Rating If Hourly Rating",
    "page": 32,
-   "estimand_id": "E_If_Fixed_Rating_All",
+   "estimand_id": "E97",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Fixed_Rating",
-   "subgroup": "All",
+   "outcome_id": "O33",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Fixed_Rating, for All",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having feedback on a fixed-price job in a month",
+   "model_quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Fixed Rating All (7)",
+   "check": "snapped"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Fixed Rating Top 25% (8)",
    "page": 32,
-   "estimand_id": "E_If_Fixed_Rating_Top25",
+   "estimand_id": "E98",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Fixed_Rating",
+   "outcome_id": "O33",
    "subgroup": "Top 25% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2393,17 +2430,17 @@
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Fixed_Rating, for Top 25% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having feedback on a fixed-price job in a month, for Top 25% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "Table A8 Effects on Earnings and Ratings",
+   "quote": "Table A8 Effects on Earnings and Ratings columns: Dependent Variable: | If Fixed Rating Bottom 75% (9)",
    "page": 32,
-   "estimand_id": "E_If_Fixed_Rating_Bot75",
+   "estimand_id": "E99",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_If_Fixed_Rating",
+   "outcome_id": "O33",
    "subgroup": "Bottom 75% Earners",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2411,692 +2448,71 @@
    "exhibits": [
     "Table A8"
    ],
-   "statement": "In T1, T1 versus C on O_If_Fixed_Rating, for Bottom 75% Earners",
-   "check": "page"
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Average likelihood of having feedback on a fixed-price job in a month, for Bottom 75% Earners",
+   "check": "table_cells"
   },
   {
-   "quote": "comparison on usage between the treated and control groups",
-   "page": 12,
-   "estimand_id": "E_Copilot_Usage_All",
+   "quote": "Figure A3 Usage Frequency of Other generative AI Tools after the Experiment",
+   "page": 29,
+   "estimand_id": "E100",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Copilot_Usage",
-   "subgroup": "All",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A2"
-   ],
-   "statement": "In T1, T1 versus C on O_Copilot_Usage, for All",
-   "check": "page"
-  },
-  {
-   "quote": "treated freelancers reported using other generative AI tools less frequently than those in the control group",
-   "page": 12,
-   "estimand_id": "E_Other_AI_Usage_All",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Other_AI_Usage",
-   "subgroup": "All",
+   "outcome_id": "O34",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure A3"
    ],
-   "statement": "In T1, T1 versus C on O_Other_AI_Usage, for All",
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Usage frequency of other generative AI tools",
    "check": "page"
   },
   {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "quote": "Figure A2 MS365 Copilot Usage — Describes the usage frequency of the generative AI tool and Copilot usage.",
    "page": 28,
-   "estimand_id": "E_A3_Hourly_PreEarnings",
+   "estimand_id": "E101",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Earnings",
+   "outcome_id": "O35",
+   "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table A3"
+    "Figure A2"
    ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Earnings",
+   "statement": "In Upwork freelancing, M365 Copilot versus Control on Copilot usage",
+   "check": "table_cells"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "whether a freelancer was in the top quartile of pre-experiment earnings.",
+   "page": 13,
+   "label": "Top 25% Earners",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "whether a freelancer was in the top quartile of pre-experiment earnings",
+   "ordered_by": "pre-experiment earnings",
+   "position": "high",
    "check": "page"
   },
   {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreEarnings",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Earnings",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
+   "quote": "no meaningful change in contract type preference among the bottom 75% of earners",
+   "page": 14,
+   "label": "Bottom 75% Earners",
+   "task_ids": [
+    "T1"
    ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Earnings",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreEarnings",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Earnings",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Earnings",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreExpertise",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Expertise Level",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Expertise Level",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreExpertise",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Expertise Level",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Expertise Level",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreExpertise",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Expertise Level",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Expertise Level",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreFixedJobPct",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Fixed Job Percent",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Fixed Job Percent",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreFixedJobPct",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Fixed Job Percent",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Fixed Job Percent",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreFixedJobPct",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Fixed Job Percent",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Fixed Job Percent",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreWordFreq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Word Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Word Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreWordFreq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Word Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Word Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreWordFreq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Word Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Word Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreAIProf",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre AI Proficiency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre AI Proficiency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreAIProf",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre AI Proficiency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre AI Proficiency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreAIProf",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre AI Proficiency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre AI Proficiency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreAIFreq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre AI Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre AI Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreAIFreq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre AI Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre AI Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreAIFreq",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre AI Frequency",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre AI Frequency",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreUpworkMembership",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Upwork Membership",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Upwork Membership",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreUpworkMembership",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Upwork Membership",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Upwork Membership",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreUpworkMembership",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Upwork Membership",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Upwork Membership",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreProfileHourlyRate",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Profile Hourly Rate",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Profile Hourly Rate",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreProfileHourlyRate",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Profile Hourly Rate",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Profile Hourly Rate",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreProfileHourlyRate",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Profile Hourly Rate",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Profile Hourly Rate",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreTenure",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Tenure",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Tenure",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreTenure",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Tenure",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Tenure",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreTenure",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Tenure",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Tenure",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreNbrJobs",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Nbr Jobs",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Nbr Jobs",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreNbrJobs",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Nbr Jobs",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Nbr Jobs",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreNbrJobs",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Nbr Jobs",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Nbr Jobs",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreHourlyAvgDuration",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Hourly Average Duration",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Hourly Average Duration",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreHourlyAvgDuration",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Hourly Average Duration",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Hourly Average Duration",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreHourlyAvgDuration",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Hourly Average Duration",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Hourly Average Duration",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Hourly_PreWinProb",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Hourly_Rate",
-   "subgroup": "interaction with Pre Win Prob",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Win Prob",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_Relative_PreWinProb",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Relative_Bid",
-   "subgroup": "interaction with Pre Win Prob",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Win Prob",
-   "check": "page"
-  },
-  {
-   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
-   "page": 28,
-   "estimand_id": "E_A3_RatingShare_PreWinProb",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Overall_Rating_Share",
-   "subgroup": "interaction with Pre Win Prob",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A3"
-   ],
-   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Win Prob",
+   "definition": "bottom 75% of earners",
+   "ordered_by": "pre-experiment earnings",
+   "position": "low",
    "check": "page"
   }
- ]
+ ],
+ "horizons": []
 }

@@ -212,6 +212,21 @@ def printed_tests(folder):
     return out
 
 
+def printed_scales(folder):
+    """{(title, estimate id): pass 3's code for what the effect is measured in} from labeling/split/<rid>/estimates.json. The release
+    row carries the scale only as its units, and "percent" there is both a relative change (the code `percent`) and an outcome
+    that is itself a percentage (the code `outcome_units`), so the code is read where it was written."""
+    out = {}
+    for rid, st in read(folder, "studies.json").get("studies", {}).items():
+        f = SPLIT / rid / "estimates.json"
+        if not f.exists():
+            continue
+        for e in json.loads(f.read_text(encoding="utf-8")).get("estimates") or []:
+            if e.get("effect_scale"):
+                out[(st.get("title"), str(e.get("estimate_id")))] = e["effect_scale"]
+    return out
+
+
 def task_types(folder):
     """{(title, task id): (entry type, task label)} from task_types.json, and the titles of the papers the analysis leaves out
     (exclusions.json: other reports of an included study, papers excluded on review, the automatic filter's)."""
@@ -331,10 +346,15 @@ def difference_scale(eff_units, unit):
     return "units"
 
 
-def derive(g, ref, side, test, sib_mean=None):
+def derive(g, ref, side, test, sib_mean=None, scale_code=None):
     """Everything derived from one contrast row. g: the row's getter; ref: the record's reference row (or None); side: the
     targeted pass's reference mean for this row (or None); test: the printed |t| or |z| (or None); sib_mean: the treated arm's
-    mean from another row of the same comparison, where this row has none (for the checks against the means only).
+    mean from another row of the same comparison, where this row has none (for the checks against the means only);
+    scale_code: pass 3's code for what the effect is measured in (or None, for a record made before the code existed).
+
+    A coefficient or a difference whose scale is `percent` is a relative change in percent of the reference level (a paper
+    that prints its estimates as percent of the control mean): it is read as a percent change, never divided by a mean again
+    (1 Dec 2026: 208 estimates of 9 papers under the current prompt).
 
     Since 30 Nov 2026 (the review of this file) an effect is held against the two arms' means where the record has both:
     its sign (a difference printed as a magnitude takes the sign of the means; a coefficient or a ratio that contradicts them
@@ -365,6 +385,9 @@ def derive(g, ref, side, test, sib_mean=None):
     unsigned = bool(UNSIGNED.search(et))
     # a coefficient per unit of use, or an interaction term, is not the contrast of the two arms: no percent change
     scale = difference_scale(eff_units, unit) if et in DIFFERENCE and not re.search(r"regressor: (use intensity|interaction|other)", notes) else None
+    if scale is not None and scale_code == "percent":                    # in percent of the reference level, not in the outcome's units
+        scale = "percent"
+    relative = et == "percent_change" or scale == "percent"
     log_how = "on the log of the outcome: exp(b) − 1"
     if scale == "units":                                                # what the model says where the units do not
         where = " ".join((unit, measure, eff_units, spec))
@@ -405,8 +428,8 @@ def derive(g, ref, side, test, sib_mean=None):
         if (ev - zero) * gap < 0:
             # the size the means imply on the effect's scale; an adjusted estimate of that very size is the same number printed
             # the other way round (a coefficient on the no-AI indicator, a reduction given as a magnitude)
-            implied = (gap / rm * 100 if rm else None) if et == "percent_change" else gap
-            same = implied not in (None, 0) and any(0.85 <= abs(ev) * k / abs(implied) <= 1.18 for k in ((1,) if et == "percent_change" else (1, 100, 0.01)))
+            implied = (gap / rm * 100 if rm else None) if relative else gap
+            same = implied not in (None, 0) and any(0.85 <= abs(ev) * k / abs(implied) <= 1.18 for k in ((1,) if relative else (1, 100, 0.01)))
             if is_ratio or (et in ADJUSTED and not same):
                 sign_ok, out["sign_conflict"] = False, True               # set aside until a coder has looked
             else:                                                       # a difference or a standardised difference printed as a magnitude
@@ -439,12 +462,12 @@ def derive(g, ref, side, test, sib_mean=None):
     passed = " (read from the paper's text by the targeted pass)" if ref_from == "pass" else " (the outcome before the treatment)" if ref_from == "baseline" else ""
     cols, ref_cols = ["effect_value", "ci_low", "ci_high"], None
     at = lambda f, x: None if x is None else f(x)
-    as_percent = et == "percent_change"
+    as_percent = relative
     if PROPORTIONAL.match(et) and ev is not None:                       # a relative change printed as a proportion: −0.10 is ten percent less
         ev, se, lo, hi = (None if x is None else x * 100 for x in (ev, se, lo, hi))
         as_percent = True
     if as_percent and ev is not None and sign_ok and ev >= -100:
-        via, how, rr = "percent", "reported as a percent change", 1 + ev / 100
+        via, how, rr = "percent", (f"{DIFFERENCE[et]} printed in percent of the reference level" if scale == "percent" else "reported as a percent change"), 1 + ev / 100
         pct = (ev, lo, hi)
         b, var_of = ev, (lambda s_: (s_ / 100) ** 2 / rr ** 2)
     elif scale == "log" and ev is not None and sign_ok and countable:
@@ -460,9 +483,12 @@ def derive(g, ref, side, test, sib_mean=None):
         via, how, rr = "ratio", "ratio − 1", ev
         pct = tuple(at(lambda x: (x - 1) * 100, x) for x in (ev, lo, hi))
         b, var_of = (math.log(ev) if ev > 0 else None), (lambda s_: s_ ** 2)        # a ratio's test is on its log
-    elif mean is not None and ratio_scale and (et not in ADJUSTED or scale == "odds") and not interaction and scale in (None, "units", "sd", "odds"):
+    elif mean is not None and ratio_scale and (et not in ADJUSTED or scale == "odds") and not interaction and scale in (None, "units", "sd", "odds") \
+            and not (ref_from == "baseline" and contrast != "pre_vs_post"):
         # the two arms' means: where the row gives no effect, a mean difference, or an effect the ladder cannot use (a
-        # standardised difference, a change in the median, η², an odds ratio or a logit coefficient beside the two shares)
+        # standardised difference, a change in the median, η², an odds ratio or a logit coefficient beside the two shares).
+        # Not where the record's reference mean is the outcome before the treatment: the treated arm's level against a
+        # level from before is the contrast of the two arms only in a before-and-after design (1 Dec 2026).
         via, rr = "means", mean / rm
         how = "the two arms' means (the reference mean read from the paper's text by the targeted pass)" if ref_from == "pass" else "the two arms' means"
         pct = ((mean - rm) / rm * 100, None, None)
@@ -526,7 +552,7 @@ def rows(folder):
     folder = Path(folder)
     _, results = table(folder, "results")
     alone, no_ai, without = ai_alone_keys(folder), no_ai_arms(folder), no_role_arms(folder)
-    heads, side, tests = headline_sidecar(folder), ref_means_sidecar(folder), printed_tests(folder)
+    heads, side, tests, scales = headline_sidecar(folder), ref_means_sidecar(folder), printed_tests(folder), printed_scales(folder)
     tasks, types, gone = task_types(folder)
     # one trial reported twice (exclusions.json same_trial): the member report counts under the primary's title, as on the page
     trial = {v.get("title"): v.get("primary_title") for v in (read(folder, "exclusions.json").get("same_trial") or {}).values() if v.get("title") and v.get("primary_title")}
@@ -555,7 +581,7 @@ def rows(folder):
         title, est = str(g("_title") or ""), str(g("estimate") or "")
         s = side.get("|".join([title, str(g("task_id") or ""), str(g("vs_arm") or ""), norm_s(g("measure")), norm_s(g("subgroup") or "full sample"), norm_s(g("horizon"))]))
         ms = sib.get(key(r, g("arm")) + (g("vs_arm"),), ())
-        d = derive(g, refs.get(key(r, g("vs_arm"))), s, tests.get((title, est)), sib_mean=next(iter(ms)) if len(ms) == 1 else None)
+        d = derive(g, refs.get(key(r, g("vs_arm"))), s, tests.get((title, est)), sib_mean=next(iter(ms)) if len(ms) == 1 else None, scale_code=scales.get((title, est)))
         hl = heads.get(title)
         t = tasks.get((title, str(g("task_id") or "")))
         d.update({

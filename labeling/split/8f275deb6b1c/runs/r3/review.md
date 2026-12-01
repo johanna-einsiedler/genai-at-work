@@ -1,6 +1,6 @@
 # Split extraction, a trial — Beyond Performance: Replacing a Human Coworker with AI Enhances Motivation (8f275deb6b1c)
 
-Four passes run 2026-11-17 11:31 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 47,104 input and 7,429 output tokens, about $0.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:38 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 50,813 input and 7,868 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,112 +8,112 @@ Four passes run 2026-11-17 11:31 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Collaborative book cover creation | Participants worked in pairs (either Human-Human or Human-AI) via a chat interface to propose a book title, a genre description, and a background image description for a book cover based on a summary. | Online workers based in the U.S. from Prolific | p. 9 ✓ “The cooperative task consisted of proposing a book title, a genre description, and a background image description based on a short book summary.” |
+| T1 | Book cover task | Participants developed a book title, genre description, and background image description based on a short book summary. | U.S.-based Prolific workers | p. 9 ✓ “The cooperative task consisted of proposing a book title, a genre description, and a background image description based on a short book summary.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Human-Human team | Participants collaborated with another human participant via a real-time chat interface. | Online workers based in the U.S. from Prolific | 698 | p. 3 ✓ “In the Human–Human treatment ( n = 698), participants collaborated with another participant via a real-time chat interface” | p. 3 ✓ “In the Human–Human treatment ( n = 698), participants collaborated with another participant via a real-time chat interface” |
-| T1 | T1 |  |  | Human-AI team | Participants collaborated with a prompted GenAI system (ChatGPT-5.2) using a real-time chat interface. | Online workers based in the U.S. from Prolific | 393 | p. 3 ✓ “and in the Human–AI treatment (n = 393), they collaborated with a prompted GenAI system using the same interface.” | p. 3 ✓ “and in the Human–AI treatment (n = 393), they collaborated with a prompted GenAI system using the same interface.” |
+| C | T1 | yes | no_ai_concurrent | Human-Human team | Collaborating with another human participant via a real-time chat interface | U.S.-based Prolific workers | 698 | p. 3 ✓ “In the Human–Human treatment ( n = 698)” | p. 3 ✓ “In the Human–Human treatment ( n = 698), participants collaborated with another participant via a real-time chat interface” |
+| T1 | T1 |  |  | Human-AI team | Collaborating with a prompted GenAI system (ChatGPT-5.2) via a real-time chat interface | U.S.-based Prolific workers | 393 | p. 3 ✓ “in the Human–AI treatment (n = 393)” | p. 3 ✓ “in the Human–AI treatment (n = 393), they collaborated with a prompted GenAI system using the same interface.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| job_satisfaction | Job Satisfaction | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 10 ✓ “After completing the cooperative task, participants completed validated psychological scales assessing core psychological needs, job satisfaction, and job interest” |
-| job_interest | Job Interest | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 10 ✓ “After completing the cooperative task, participants completed validated psychological scales assessing core psychological needs, job satisfaction, and job interest” |
-| relatedness | Relatedness | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “We measured the conjectured mechanisms underlying workers’ motivation using validated psychological scales capturing both core needs (relatedness, competence, and autonomy)” |
-| task_orientation | Task Orientation | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “and team climate (task orientation and psychological safety)” |
-| autonomy | Autonomy | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “We measured the conjectured mechanisms underlying workers’ motivation using validated psychological scales capturing both core needs (relatedness, competence, and autonomy)” |
-| competence | Competence | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “We measured the conjectured mechanisms underlying workers’ motivation using validated psychological scales capturing both core needs (relatedness, competence, and autonomy)” |
-| psych_safety | Psychological Safety | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “and team climate (task orientation and psychological safety)” |
-| core_needs | Core Psychological Needs | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 14 ✓ “We define core psychological needs as the average of relatedness, autonomy, and competence scores” |
-| team_climate | Team Climate | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 14 ✓ “whereas team climate is defined as the average of task orientation and psychological safety scores” |
-| team_climate_bin | Team Climate above neutral | Percentage | up | subjective |  | secondary_outcome | worker | Self-reported scale (binarized) | p. 16 ✓ “about 73 .5% of the workers rated team climate as above neutral” |
-| willingness_to_repeat | Willingness to repeat task | Switching point (1-10) | up | behaviour |  | secondary_outcome | worker | Multiple price list choice task | p. 11 ✓ “The switching point identifies the minimum duration of the clicking task at which a participant prefers the book task.” |
-| job_interest_chat | Job Interest (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| job_satisfaction_chat | Job Satisfaction (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| relatedness_chat | Relatedness (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| task_orientation_chat | Task Orientation (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| autonomy_chat | Autonomy (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| competence_chat | Competence (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| psych_safety_chat | Psychological Safety (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| core_needs_chat | Core Psychological Needs (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| team_climate_chat | Team Climate (Chat) | Scale (1-7) | up | subjective |  | secondary_outcome | worker | Inferred from team chats using a language model | p. 12 ✓ “In particular, we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task” |
-| quality_overall | Quality (overall) | Rating (1-10) | up | performance | rating | productivity_quality | output | Averaged ratings from independent raters | p. 21 ✓ “overall output quality, computed as the average rating across the three dimensions (title, genre, and background), was 5.80” |
-| quality_title | Title quality | Rating (1-10) | up | performance | rating | productivity_quality | output | Evaluated by independent raters | p. 11 ✓ “Raters scored each component across five dimensions (relevance, clarity, creativity, effort, and appeal) on a 1–10 scale.” |
-| quality_genre | Genre quality | Rating (1-10) | up | performance | rating | productivity_quality | output | Evaluated by independent raters | p. 11 ✓ “Raters scored each component across five dimensions (relevance, clarity, creativity, effort, and appeal) on a 1–10 scale.” |
-| quality_background | Background quality | Rating (1-10) | up | performance | rating | productivity_quality | output | Evaluated by independent raters | p. 11 ✓ “Raters scored each component across five dimensions (relevance, clarity, creativity, effort, and appeal) on a 1–10 scale.” |
-| chat_task_share | Share of work-related chats | Percentage | up | behaviour |  | other | worker | Estimated from team chats using a language model | p. 13 ✓ “Using the same approach, we estimated the share of content that related to the work task” |
-| messages_sent | Messages sent | Count | neutral | behaviour |  | other | worker | System logs | p. 15 ✓ “Participants sent more messages in the Human-Human treatment ( mean = 8.0, SD = 6.0) than in the Human–AI treatment” |
-| words_per_message | Words per message | Count | neutral | behaviour |  | other | worker | System logs | p. 15 ✓ “However, messages were substantially longer in the Human–AI treatment ( mean words per message = 19 .6 vs. 10 .0” |
-| total_words | Total words | Count | neutral | behaviour |  | other | worker | System logs | p. 15 ✓ “As a result, participants in the Human–AI treatment sent, on average, 36.6% more words” |
-| job_interest_iqr | Interquartile spread of Job Interest | Scale points | neutral | subjective |  | other | worker | Interquartile range | p. 21 ✓ “the interquartile spread is significantly reduced in the Human–AI treatment for job interest (z = −2.11, p = 0.035), but not for job satisfaction” |
-| job_satisfaction_iqr | Interquartile spread of Job Satisfaction | Scale points | neutral | subjective |  | other | worker | Interquartile range | p. 21 ✓ “the interquartile spread is significantly reduced in the Human–AI treatment for job interest (z = −2.11, p = 0.035), but not for job satisfaction” |
+| O1 | Job Interest | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 10 ✓ “participants completed validated psychological scales assessing core psychological needs, job satisfaction, and job interest” |
+| O2 | Job Satisfaction | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “The positive impact of GenAI on both core psychological needs and team climate led to higher levels of job satisfaction” |
+| O3 | Perceived Relatedness | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “We measured the conjectured mechanisms underlying workers’ motivation using validated psychological scales capturing both core needs (relatedness, competence, and autonomy)” |
+| O4 | Task Orientation | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 3 ✓ “and team climate (task orientation and psychological safety)” |
+| O5 | Perceived Competence | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 2 ✓ “It may reduce perceived competence, the need to feel capable of performing tasks effectively” |
+| O6 | Perceived Autonomy | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 2 ✓ “undermine autonomy, the need to experience one’s actions as self-directed and volitional” |
+| O7 | Psychological Safety | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 7 ✓ “Psychological safety, defined as the extent to which team members feel able to share ideas and express themselves without fear of negative judgment” |
+| O8 | Core Psychological Needs | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Average of relatedness, autonomy, and competence scores | p. 14 ✓ “We define core psychological needs as the average of relatedness, autonomy, and competence scores” |
+| O9 | Team Climate | 1 to 7 scale | up | subjective |  | secondary_outcome | worker | Average of task orientation and psychological safety scores | p. 14 ✓ “team climate is defined as the average of task orientation and psychological safety scores” |
+| O10 | Willingness to repeat task | 1 to 10 scale | up | behaviour |  | secondary_outcome | worker | Switching point in a multiple price list of choices between tasks | p. 11 ✓ “The switching point identifies the minimum duration of the clicking task at which a participant prefers the book task.” |
+| O11 | Overall Quality | 1-10 scale | up | performance | rating | productivity_quality | output | Average rating by independent raters | p. 21 ✓ “overall output quality, computed as the average rating across the three dimensions (title, genre, and background)” |
+| O12 | Title Quality | 1-10 scale | up | performance | rating | productivity_quality | output | Rating by independent raters | p. 11 ✓ “Each rater evaluated up to 20 randomly assigned responses per component (title, genre description, and background image description).” |
+| O13 | Genre Quality | 1-10 scale | up | performance | rating | productivity_quality | output | Rating by independent raters | p. 11 ✓ “Raters scored each component across five dimensions (relevance, clarity, creativity, effort, and appeal) on a 1–10 scale.” |
+| O14 | Background Quality | 1-10 scale | up | performance | rating | productivity_quality | output | Rating by independent raters | p. 11 ✓ “The quality of the collaborative task output was evaluated by independent raters.” |
+| O15 | Job Interest (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Inferred from team chats by a large language model | p. 12 ✓ “we prompted a large language model to infer each participant’s most likely responses on the psychological scales administered at the end of the main task, using only the team conversation as input.” |
+| O16 | Job Satisfaction (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Inferred from team chats by a large language model | p. 13 ✓ “The chat-extracted measures showed high internal validity (Average Cronbach’s α = 0.94), in line with the original metrics” |
+| O17 | Relatedness (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Inferred from team chats by a large language model | p. 13 ✓ “Overall, the correlation between measures for core psychological needs, team climate, job interest, and satisfaction was 0.19, 0.33, 0.12, and 0.23” |
+| O18 | Task Orientation (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Inferred from team chats by a large language model | p. 13 ✓ “they suggest that the chat-extracted measures capture meaningful variation in our variables of interest beyond what is reflected in self-reports.” |
+| O19 | Autonomy (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Inferred from team chats by a large language model | p. 13 ✓ “Results were robust to setting the temperature to its minimum value (0.01), yielding Cronbach’s α = 0.92” |
+| O20 | Competence (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Inferred from team chats by a large language model | p. 13 ✓ “At this temperature, 88.9% of model answers were identical across five iterations” |
+| O21 | Psychological Safety (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Inferred from team chats by a large language model | p. 13 ✓ “so our estimates were based on a single request per chat” |
+| O22 | Core Psychological Needs (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Average of chat-extracted relatedness, autonomy, and competence scores | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
+| O23 | Team Climate (Chat) | 1 to 7 scale | up | behaviour |  | secondary_outcome | worker | Average of chat-extracted task orientation and psychological safety scores | p. 18 ✓ “effect sizes of Human-AI teams on core psychological needs, team climate, job satisfaction, and job interest were larger than those based on self-reported measures” |
+| O24 | Share of task-related content in chats | percentage | up | behaviour |  | other | worker | Inferred from team chats by a large language model | p. 13 ✓ “we estimated the share of content that related to the work task, finding that, on average, 86 .6% of the chat content was task-related.” |
+| O25 | Number of messages sent | count | neutral | behaviour |  | other | worker | Logged by chat interface | p. 15 ✓ “Participants sent more messages in the Human-Human treatment ( mean = 8.0, SD = 6.0) than in the Human–AI treatment” |
+| O26 | Words per message | words | neutral | behaviour |  | other | worker | Logged by chat interface | p. 15 ✓ “messages were substantially longer in the Human–AI treatment” |
+| O27 | Total words sent | count | neutral | behaviour |  | other | worker | Logged by chat interface | p. 15 ✓ “participants in the Human–AI treatment sent, on average, 36.6% more words” |
+| O28 | Proportion rating team climate above neutral | share | up | subjective |  | secondary_outcome | worker | Share of participants scoring above 4 on the team climate scale | p. 16 ✓ “about 73 .5% of the workers rated team climate as above neutral” |
+| O29 | Interquartile spread of Job Interest | 1 to 7 scale | neutral | subjective |  | other | worker | Difference between 75th and 25th percentiles of Job Interest | p. 21 ✓ “the interquartile spread is significantly reduced in the Human–AI treatment for job interest” |
+| O30 | Interquartile spread of Job Satisfaction | 1 to 7 scale | neutral | subjective |  | other | worker | Difference between 75th and 25th percentiles of Job Satisfaction | p. 21 ✓ “but not for job satisfaction” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| est_job_interest_full | T1 | T1 vs C | job_interest | Full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Table B.7, Figure 2, Figure 3, Figure B.5, Figure B.9 | In T1, T1 versus C on Job Interest, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_job_satisfaction_full | T1 | T1 vs C | job_satisfaction | Full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Table B.7, Figure 2, Figure 3, Figure B.5, Figure B.9 | In T1, T1 versus C on Job Satisfaction, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_relatedness_full | T1 | T1 vs C | relatedness | Full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Figure 2, Figure 3, Figure B.5, Figure B.8 | In T1, T1 versus C on Relatedness, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_task_orientation_full | T1 | T1 vs C | task_orientation | Full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Figure 2, Figure 3, Figure B.5, Figure B.8 | In T1, T1 versus C on Task Orientation, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_autonomy_full | T1 | T1 vs C | autonomy | Full sample |  | ai_vs_no_ai |  | Table B.5, Figure 2, Figure B.8 | In T1, T1 versus C on Autonomy, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_competence_full | T1 | T1 vs C | competence | Full sample |  | ai_vs_no_ai |  | Table B.5, Figure 2, Figure B.8 | In T1, T1 versus C on Competence, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_psych_safety_full | T1 | T1 vs C | psych_safety | Full sample |  | ai_vs_no_ai |  | Table B.5, Figure 2, Figure B.8 | In T1, T1 versus C on Psychological Safety, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_core_needs_full | T1 | T1 vs C | core_needs | Full sample |  | ai_vs_no_ai |  | Table B.3, Table B.7, Figure 2, Figure 3, Figure B.5 | In T1, T1 versus C on Core Psychological Needs, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_team_climate_full | T1 | T1 vs C | team_climate | Full sample |  | ai_vs_no_ai |  | Table B.3, Table B.7, Figure 2, Figure 3, Figure B.5 | In T1, T1 versus C on Team Climate, for Full sample | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
-| est_willingness_to_repeat_full | T1 | T1 vs C | willingness_to_repeat | Full sample |  | ai_vs_no_ai |  | Table B.3, Table B.6, Table B.7, Figure 2, Figure 3, Figure B.5, Figure B.6, Figure B.7 | In T1, T1 versus C on Willingness to repeat task, for Full sample | p. 14 ✓ “The difference in the willingness to repeat the book task is negligible.” |
-| est_team_climate_bin | T1 | T1 vs C | team_climate_bin | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Team Climate above neutral, for Full sample | p. 16 ✓ “This positive pattern was more pronounced in Human-AI (83 .5%) than in Human-Human (67 .9%) (Proportion Test, z = 9 .644, p < 0.001).” |
-| est_job_interest_chat_full | T1 | T1 vs C | job_interest_chat | Full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In T1, T1 versus C on Job Interest (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_job_satisfaction_chat_full | T1 | T1 vs C | job_satisfaction_chat | Full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In T1, T1 versus C on Job Satisfaction (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_relatedness_chat_full | T1 | T1 vs C | relatedness_chat | Full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In T1, T1 versus C on Relatedness (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_task_orientation_chat_full | T1 | T1 vs C | task_orientation_chat | Full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In T1, T1 versus C on Task Orientation (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_autonomy_chat_full | T1 | T1 vs C | autonomy_chat | Full sample |  | ai_vs_no_ai |  | Table B.5 | In T1, T1 versus C on Autonomy (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_competence_chat_full | T1 | T1 vs C | competence_chat | Full sample |  | ai_vs_no_ai |  | Table B.5 | In T1, T1 versus C on Competence (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_psych_safety_chat_full | T1 | T1 vs C | psych_safety_chat | Full sample |  | ai_vs_no_ai |  | Table B.5 | In T1, T1 versus C on Psychological Safety (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_core_needs_chat_full | T1 | T1 vs C | core_needs_chat | Full sample |  | ai_vs_no_ai |  | Figure B.6, Figure B.7 | In T1, T1 versus C on Core Psychological Needs (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_team_climate_chat_full | T1 | T1 vs C | team_climate_chat | Full sample |  | ai_vs_no_ai |  | Figure B.6, Figure B.7 | In T1, T1 versus C on Team Climate (Chat), for Full sample | p. 18 ✓ “The same pattern of results was replicated using the chat-extracted measures in both the preregistered and comprehensive models” |
-| est_quality_overall | T1 | T1 vs C | quality_overall | Full sample |  | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Quality (overall), for Full sample | p. 21 ✓ “Table 2 reports OLS estimates of the effect of Human–AI assignment on output quality.” |
-| est_quality_title | T1 | T1 vs C | quality_title | Full sample |  | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Title quality, for Full sample | p. 21 ✓ “Table 2 reports OLS estimates of the effect of Human–AI assignment on output quality.” |
-| est_quality_genre | T1 | T1 vs C | quality_genre | Full sample |  | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Genre quality, for Full sample | p. 21 ✓ “Table 2 reports OLS estimates of the effect of Human–AI assignment on output quality.” |
-| est_quality_background | T1 | T1 vs C | quality_background | Full sample |  | ai_vs_no_ai |  | Table 2 | In T1, T1 versus C on Background quality, for Full sample | p. 21 ✓ “Table 2 reports OLS estimates of the effect of Human–AI assignment on output quality.” |
-| est_chat_task_share | T1 | T1 vs C | chat_task_share | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Share of work-related chats, for Full sample | p. 13 ✓ “This share of work-related chats was significantly higher in the Human-AI treatment (96 .1%) than in the Human-Human treatment (81 .1%)” |
-| est_messages_sent | T1 | T1 vs C | messages_sent | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Messages sent, for Full sample | p. 15 ✓ “Participants sent more messages in the Human-Human treatment ( mean = 8.0, SD = 6.0) than in the Human–AI treatment” |
-| est_words_per_message | T1 | T1 vs C | words_per_message | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Words per message, for Full sample | p. 15 ✓ “However, messages were substantially longer in the Human–AI treatment ( mean words per message = 19 .6 vs. 10 .0” |
-| est_total_words | T1 | T1 vs C | total_words | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Total words, for Full sample | p. 15 ✓ “As a result, participants in the Human–AI treatment sent, on average, 36.6% more words” |
-| est_job_interest_q25 | T1 | T1 vs C | job_interest | Q25 |  | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C on Job Interest, for Q25 | p. 20 ✓ “We examine this possibility using quantile regressions, focusing on the first, second, and third quartiles.” |
-| est_job_interest_q50 | T1 | T1 vs C | job_interest | Q50 |  | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C on Job Interest, for Q50 | p. 20 ✓ “We examine this possibility using quantile regressions, focusing on the first, second, and third quartiles.” |
-| est_job_interest_q75 | T1 | T1 vs C | job_interest | Q75 |  | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C on Job Interest, for Q75 | p. 20 ✓ “We examine this possibility using quantile regressions, focusing on the first, second, and third quartiles.” |
-| est_job_satisfaction_q25 | T1 | T1 vs C | job_satisfaction | Q25 |  | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C on Job Satisfaction, for Q25 | p. 20 ✓ “We examine this possibility using quantile regressions, focusing on the first, second, and third quartiles.” |
-| est_job_satisfaction_q50 | T1 | T1 vs C | job_satisfaction | Q50 |  | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C on Job Satisfaction, for Q50 | p. 20 ✓ “We examine this possibility using quantile regressions, focusing on the first, second, and third quartiles.” |
-| est_job_satisfaction_q75 | T1 | T1 vs C | job_satisfaction | Q75 |  | ai_vs_no_ai |  | Table 1 | In T1, T1 versus C on Job Satisfaction, for Q75 | p. 20 ✓ “We examine this possibility using quantile regressions, focusing on the first, second, and third quartiles.” |
-| est_ji_team_exp | T1 | T1 vs C | job_interest | by Team Experience |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Team Experience | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_english | T1 | T1 vs C | job_interest | by English Proficiency |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by English Proficiency | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_agree | T1 | T1 vs C | job_interest | by Agreeableness |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Agreeableness | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_extra | T1 | T1 vs C | job_interest | by Extraversion |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Extraversion | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_neuro | T1 | T1 vs C | job_interest | by Neuroticism |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Neuroticism | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_open | T1 | T1 vs C | job_interest | by Openness |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Openness | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_age | T1 | T1 vs C | job_interest | by Age |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Age | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_team_work | T1 | T1 vs C | job_interest | by Team Working |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Team Working | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_ai_use | T1 | T1 vs C | job_interest | by AI Use |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by AI Use | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_woman | T1 | T1 vs C | job_interest | by Woman |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Interest, for by Woman | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_ji_consc | T1 | T1 vs C | job_interest | by Conscientiousness |  | interaction |  | Table B.9 | In T1, T1 versus C on Job Interest, for by Conscientiousness | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_team_exp | T1 | T1 vs C | job_satisfaction | by Team Experience |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Team Experience | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_english | T1 | T1 vs C | job_satisfaction | by English Proficiency |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by English Proficiency | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_agree | T1 | T1 vs C | job_satisfaction | by Agreeableness |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Agreeableness | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_extra | T1 | T1 vs C | job_satisfaction | by Extraversion |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Extraversion | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_neuro | T1 | T1 vs C | job_satisfaction | by Neuroticism |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Neuroticism | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_open | T1 | T1 vs C | job_satisfaction | by Openness |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Openness | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_age | T1 | T1 vs C | job_satisfaction | by Age |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Age | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_team_work | T1 | T1 vs C | job_satisfaction | by Team Working |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Team Working | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_ai_use | T1 | T1 vs C | job_satisfaction | by AI Use |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by AI Use | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_woman | T1 | T1 vs C | job_satisfaction | by Woman |  | interaction |  | Table B.9, Figure 5 | In T1, T1 versus C on Job Satisfaction, for by Woman | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_js_consc | T1 | T1 vs C | job_satisfaction | by Conscientiousness |  | interaction |  | Table B.9 | In T1, T1 versus C on Job Satisfaction, for by Conscientiousness | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment, along with our full set of individual characteristics and their interactions with the treatment.” |
-| est_job_interest_iqr_full | T1 | T1 vs C | job_interest_iqr | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Interquartile spread of Job Interest, for Full sample | p. 21 ✓ “the interquartile spread is significantly reduced in the Human–AI treatment for job interest (z = −2.11, p = 0.035), but not for job satisfaction” |
-| est_job_satisfaction_iqr_full | T1 | T1 vs C | job_satisfaction_iqr | Full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C on Interquartile spread of Job Satisfaction, for Full sample | p. 21 ✓ “the interquartile spread is significantly reduced in the Human–AI treatment for job interest (z = −2.11, p = 0.035), but not for job satisfaction (z = −0.79, p = 0.429).” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Table B.7, Figure 2, Figure 3, Figure B.5, Figure B.9 | In Book cover task, Human-AI team versus Human-Human team on Job Interest | p. 14 ✓ “Figure 2 shows that mean values are consistently and significantly higher in the Human–AI treatment across all self-reported variables.” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Table B.7, Figure 2, Figure 3, Figure 4, Figure B.5, Figure B.8, Figure B.9 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction | p. 17 ✓ “The direct effect of the treatment on job satisfaction (β3 = 0.06) is similar in magnitude” |
+| E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Figure 2, Figure 3, Figure B.5, Figure B.8 | In Book cover task, Human-AI team versus Human-Human team on Perceived Relatedness | p. 17 ✓ “where Human–AI teams increased rather than decreased perceived relatedness.” |
+| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table B.3, Table B.5, Table B.6, Figure 2, Figure 3, Figure B.5, Figure B.8 | In Book cover task, Human-AI team versus Human-Human team on Task Orientation | p. 3 ✓ “GenAI has a positive effect on team climate, especially by increasing task orientation.” |
+| E5 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table B.5, Figure 2, Figure B.8 | In Book cover task, Human-AI team versus Human-Human team on Perceived Competence | p. 59 ✗ “Competence; Psychological Safety; Job Interest (Chat); Job Satisfaction (Chat)” |
+| E6 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table B.5, Figure 2, Figure B.8 | In Book cover task, Human-AI team versus Human-Human team on Perceived Autonomy | p. 59 ✗ “Autonomy; Competence; Psychological Safety; Job Interest (Chat); Job Satisfaction (Chat); Relatedness (Chat)” |
+| E7 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Table B.5, Figure 2, Figure B.8 | In Book cover task, Human-AI team versus Human-Human team on Psychological Safety | p. 59 ✗ “Psychological Safety; Job Interest (Chat); Job Satisfaction (Chat); Relatedness (Chat); Task Orientation (Chat)” |
+| E8 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  | Table B.3, Table B.7, Figure 2, Figure 3, Figure B.5 | In Book cover task, Human-AI team versus Human-Human team on Core Psychological Needs | p. 18 ✓ “The indirect effect of Human-AI teams on job satisfaction via team climate ( β2 × δ3 = 0.10, p < 0.001) was slightly larger” |
+| E9 | T1 | T1 vs C | O9 | full sample |  | ai_vs_no_ai |  | Table B.3, Table B.7, Figure 2, Figure 3, Figure B.5 | In Book cover task, Human-AI team versus Human-Human team on Team Climate | p. 18 ✓ “than the indirect effect via core psychological needs (β1 × γ3 = 0.07, p = 0.001).” |
+| E10 | T1 | T1 vs C | O10 | full sample |  | ai_vs_no_ai |  | Table B.3, Table B.6, Table B.7, Figure 2, Figure 3, Figure B.5, Figure B.6, Figure B.7 | In Book cover task, Human-AI team versus Human-Human team on Willingness to repeat task | p. 14 ✓ “The difference in the willingness to repeat the book task is negligible.” |
+| E11 | T1 | T1 vs C | O11 | full sample |  | ai_vs_no_ai |  | Table 2 | In Book cover task, Human-AI team versus Human-Human team on Overall Quality | p. 22 ✓ “The results show that Human-AI teams outperform Human-Human teams regardless of the metric used” |
+| E12 | T1 | T1 vs C | O12 | full sample |  | ai_vs_no_ai |  | Table 2 | In Book cover task, Human-AI team versus Human-Human team on Title Quality | p. 22 ✓ “with an average effect size for overall quality (Cohen’s d = 0.33)” |
+| E13 | T1 | T1 vs C | O13 | full sample |  | ai_vs_no_ai |  | Table 2 | In Book cover task, Human-AI team versus Human-Human team on Genre Quality | p. 22 ✓ “similar to previous results obtained in the context of individual tasks” |
+| E14 | T1 | T1 vs C | O14 | full sample |  | ai_vs_no_ai |  | Table 2 | In Book cover task, Human-AI team versus Human-Human team on Background Quality | p. 22 ✓ “and comparable in magnitude to the effects on intrinsic motivation.” |
+| E15 | T1 | T1 vs C | O15 | full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In Book cover task, Human-AI team versus Human-Human team on Job Interest (Chat) | p. 59 ✓ “Table B.5: Effect size estimates (Cohen’s d and Hedges’ g) comparing Human-AI and Human-Human treatments” |
+| E16 | T1 | T1 vs C | O16 | full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction (Chat) | p. 59 ✗ “Job Interest (Chat); Job Satisfaction (Chat); Relatedness (Chat); Task Orientation (Chat); Autonomy (Chat); Competence (Chat); Psychological Safety (Chat)” |
+| E17 | T1 | T1 vs C | O17 | full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In Book cover task, Human-AI team versus Human-Human team on Relatedness (Chat) | p. 59 ✗ “Relatedness (Chat); Task Orientation (Chat); Autonomy (Chat); Competence (Chat); Psychological Safety (Chat)” |
+| E18 | T1 | T1 vs C | O18 | full sample |  | ai_vs_no_ai |  | Table B.5, Figure B.6, Figure B.7 | In Book cover task, Human-AI team versus Human-Human team on Task Orientation (Chat) | p. 59 ✗ “Task Orientation (Chat); Autonomy (Chat); Competence (Chat); Psychological Safety (Chat)” |
+| E19 | T1 | T1 vs C | O19 | full sample |  | ai_vs_no_ai |  | Table B.5 | In Book cover task, Human-AI team versus Human-Human team on Autonomy (Chat) | p. 59 ✗ “Autonomy (Chat); Competence (Chat); Psychological Safety (Chat)” |
+| E20 | T1 | T1 vs C | O20 | full sample |  | ai_vs_no_ai |  | Table B.5 | In Book cover task, Human-AI team versus Human-Human team on Competence (Chat) | p. 58 ✓ “(Chat) 7 .84 Psychological Safety (Chat” |
+| E21 | T1 | T1 vs C | O21 | full sample |  | ai_vs_no_ai |  | Table B.5 | In Book cover task, Human-AI team versus Human-Human team on Psychological Safety (Chat) | p. 59 ✓ “Psychological Safety (Chat)” |
+| E22 | T1 | T1 vs C | O22 | full sample |  | ai_vs_no_ai |  | Figure B.6, Figure B.7 | In Book cover task, Human-AI team versus Human-Human team on Core Psychological Needs (Chat) | p. 64 ✓ “ML estimation of the comprehensive structural equation model in Figure 1 using the chat-extracted measures” |
+| E23 | T1 | T1 vs C | O23 | full sample |  | ai_vs_no_ai |  | Figure B.6, Figure B.7 | In Book cover task, Human-AI team versus Human-Human team on Team Climate (Chat) | p. 64 ✓ “including all core psychological needs and team climate variables.” |
+| E24 | T1 | T1 vs C | O24 | full sample |  | ai_vs_no_ai |  |  | In Book cover task, Human-AI team versus Human-Human team on Share of task-related content in chats | p. 13 ✓ “This share of work-related chats was significantly higher in the Human-AI treatment (96 .1%) than in the Human-Human treatment (81 .1%)” |
+| E25 | T1 | T1 vs C | O25 | full sample |  | ai_vs_no_ai |  |  | In Book cover task, Human-AI team versus Human-Human team on Number of messages sent | p. 15 ✓ “Participants sent more messages in the Human-Human treatment ( mean = 8.0, SD = 6.0) than in the Human–AI treatment” |
+| E26 | T1 | T1 vs C | O26 | full sample |  | ai_vs_no_ai |  |  | In Book cover task, Human-AI team versus Human-Human team on Words per message | p. 15 ✓ “messages were substantially longer in the Human–AI treatment” |
+| E27 | T1 | T1 vs C | O27 | full sample |  | ai_vs_no_ai |  |  | In Book cover task, Human-AI team versus Human-Human team on Total words sent | p. 15 ✓ “participants in the Human–AI treatment sent, on average, 36.6% more words” |
+| E28 | T1 | T1 vs C | O28 | full sample |  | ai_vs_no_ai |  |  | In Book cover task, Human-AI team versus Human-Human team on Proportion rating team climate above neutral | p. 16 ✓ “This positive pattern was more pronounced in Human-AI (83 .5%) than in Human-Human (67 .9%)” |
+| E29 | T1 | T1 vs C | O29 | full sample |  | ai_vs_no_ai |  |  | In Book cover task, Human-AI team versus Human-Human team on Interquartile spread of Job Interest | p. 21 ✓ “the interquartile spread is significantly reduced in the Human–AI treatment for job interest” |
+| E30 | T1 | T1 vs C | O30 | full sample |  | ai_vs_no_ai |  |  | In Book cover task, Human-AI team versus Human-Human team on Interquartile spread of Job Satisfaction | p. 21 ✓ “but not for job satisfaction” |
+| E31 | T1 | T1 vs C | O2 | higher Team Experience vs lower Team Experience |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Team Experience vs lower Team Experience | p. 19 ✓ “To study these moderation effects, we regress job satisfaction and job interest on the treatment” |
+| E32 | T1 | T1 vs C | O2 | higher English Proficiency vs lower English Proficiency |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher English Proficiency vs lower English Proficiency | p. 19 ✓ “along with our full set of individual characteristics and their interactions with the treatment.” |
+| E33 | T1 | T1 vs C | O2 | higher Agreeableness vs lower Agreeableness |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Agreeableness vs lower Agreeableness | p. 62 ✗ “Agreeableness; Agreeableness (SE); Human-AI × Agreeableness; Human-AI × Agreeableness (SE);” |
+| E34 | T1 | T1 vs C | O2 | higher Extraversion vs lower Extraversion |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Extraversion vs lower Extraversion | p. 62 ✗ “Extraversion; Extraversion (SE); Human-AI × Extraversion; Human-AI × Extraversion (SE);” |
+| E35 | T1 | T1 vs C | O2 | higher Neuroticism vs lower Neuroticism |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Neuroticism vs lower Neuroticism | p. 62 ✗ “Neuroticism; Neuroticism (SE); Human-AI × Neuroticism; Human-AI × Neuroticism (SE);” |
+| E36 | T1 | T1 vs C | O2 | higher Openness vs lower Openness |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Openness vs lower Openness | p. 62 ✗ “Openness; Openness (SE); Human-AI × Openness; Human-AI × Openness (SE);” |
+| E37 | T1 | T1 vs C | O2 | older vs younger |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for older vs younger | p. 62 ✗ “Age; Age (SE); Human-AI × Age; Human-AI × Age (SE);” |
+| E38 | T1 | T1 vs C | O2 | higher Team Working vs lower Team Working |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Team Working vs lower Team Working | p. 62 ✗ “Team Working; Team Working (SE); Human-AI × Team Working; Human-AI × Team Working (SE);” |
+| E39 | T1 | T1 vs C | O2 | higher AI Use vs lower AI Use |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher AI Use vs lower AI Use | p. 62 ✗ “AI Use; AI Use (SE); Human-AI × AI Use; Human-AI × AI Use (SE);” |
+| E40 | T1 | T1 vs C | O2 | Woman vs Man |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for Woman vs Man | p. 62 ✓ “Table B.9: Regression results: individual characteristics and treatment effect Job Satisfaction Job” |
+| E41 | T1 | T1 vs C | O2 | higher Conscientiousness vs lower Conscientiousness |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Conscientiousness vs lower Conscientiousness | p. 11 ✓ “the short version of the Big Five personality trait questionnaire” |
+| E42 | T1 | T1 vs C | O1 | higher Team Experience vs lower Team Experience |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Team Experience vs lower Team Experience | p. 20 ✓ “None of the remaining interaction effects are significant, whether we use job satisfaction or job interest” |
+| E43 | T1 | T1 vs C | O1 | higher English Proficiency vs lower English Proficiency |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher English Proficiency vs lower English Proficiency | p. 20 ✓ “as the dependent variable.” |
+| E44 | T1 | T1 vs C | O1 | higher Agreeableness vs lower Agreeableness |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Agreeableness vs lower Agreeableness | p. 62 ✓ “Human-AI × Agreeableness (SE)” |
+| E45 | T1 | T1 vs C | O1 | higher Extraversion vs lower Extraversion |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Extraversion vs lower Extraversion | p. 62 ✓ “Human-AI × Extraversion (SE)” |
+| E46 | T1 | T1 vs C | O1 | higher Neuroticism vs lower Neuroticism |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Neuroticism vs lower Neuroticism | p. 62 ✓ “Human-AI × Neuroticism (SE)” |
+| E47 | T1 | T1 vs C | O1 | higher Openness vs lower Openness |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Openness vs lower Openness | p. 62 ✗ “Human-AI × Openness (SE)” |
+| E48 | T1 | T1 vs C | O1 | older vs younger |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for older vs younger | p. 62 ✗ “Human-AI × Age (SE)” |
+| E49 | T1 | T1 vs C | O1 | higher Team Working vs lower Team Working |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Team Working vs lower Team Working | p. 62 ✓ “Human-AI × Team Working (SE)” |
+| E50 | T1 | T1 vs C | O1 | higher AI Use vs lower AI Use |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher AI Use vs lower AI Use | p. 62 ✗ “Human-AI × AI Use (SE)” |
+| E51 | T1 | T1 vs C | O1 | Woman vs Man |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for Woman vs Man | p. 4 ✓ “including personality, gender, age, and preference for teamwork.” |
+| E52 | T1 | T1 vs C | O1 | higher Conscientiousness vs lower Conscientiousness |  | interaction |  | Table B.9, Figure 5 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Conscientiousness vs lower Conscientiousness | p. 4 ✓ “The positive effect of GenAI on job interest appeared to be robust across many workers’ individual characteristics” |
+| E53 | T1 | T1 vs C | O1 | bottom quartile of outcome distribution |  | ai_vs_no_ai |  | Table 1 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for bottom quartile of outcome distribution | p. 20 ✓ “We examine this possibility using quantile regressions, focusing on the first, second, and third quartiles.” |
+| E54 | T1 | T1 vs C | O1 | median of outcome distribution |  | ai_vs_no_ai |  | Table 1 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for median of outcome distribution | p. 21 ✓ “Table 1: Quartile regressions predicting job interest and job satisfaction” |
+| E55 | T1 | T1 vs C | O1 | top quartile of outcome distribution |  | ai_vs_no_ai |  | Table 1 | In Book cover task, Human-AI team versus Human-Human team on Job Interest, for top quartile of outcome distribution | p. 20 ✓ “Results in Table 1 show that the effect of the treatment is not quartile-specific.” |
+| E56 | T1 | T1 vs C | O2 | bottom quartile of outcome distribution |  | ai_vs_no_ai |  | Table 1 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for bottom quartile of outcome distribution | p. 20 ✓ “Despite the Human-AI coefficient being larger for the bottom quartile than for the top quartile, this difference is not statistically significant” |
+| E57 | T1 | T1 vs C | O2 | median of outcome distribution |  | ai_vs_no_ai |  | Table 1 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for median of outcome distribution | p. 20 ✓ “whether we consider job interest (F (1, 1089) = 0.64, p = 0.426) or job satisfaction” |
+| E58 | T1 | T1 vs C | O2 | top quartile of outcome distribution |  | ai_vs_no_ai |  | Table 1 | In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for top quartile of outcome distribution | p. 21 ✓ “Although we observe a significant effect of the Human–AI treatment on job interest and job satisfaction across quartiles” |
 
 ## b. The exhibits as printed
 
@@ -567,482 +567,495 @@ Numbers found on the page: 11/11.
 
 ## c. The estimates mapped to the estimands
 
-### est_job_interest_full — In T1, T1 versus C on Job Interest, for Full sample
+### E1 — In Book cover task, Human-AI team versus Human-Human team on Job Interest
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_interest_full_main | main | Table B.5, col Cohen’s d [95% CI], row Job Interest | Cohen's d |  |  |  |  |  |  |  | 0.182 | 0.182 | standardized_difference | standard deviations |  | [0.058, 0.306] |  |  |  |  | p. 59 ✓ “Job Interest 0.182 [0.058, 0.306] 0.182 [0.058, 0.306]” |  |
+| est_1 | main | Table B.3, col (3) Difference, row Interest | Raw difference in means | 698 | 5.3 | 1.43 | 393 | 5.55 | 1.38 | 1091 | -0.26*** | -0.26 | mean_difference | points | 0.09 |  |  | *** |  |  | p. 57 ✓ “Interest \| 5.30 \| 5.55 \| -0.26***” |  |
+| est_2 | robustness | Table B.5, col Cohen’s d [95% CI], row Job Interest | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.182 [0.058, 0.306] | 0.182 | standardized_difference | SDs |  | [0.058, 0.306] |  |  |  |  | p. 59 ✓ “Job Interest \| 0.182 [0.058, 0.306]” |  |
+| est_3 | robustness | Table B.6, panel Top Panel, col Coeff., row (4) HAI → Job Interest | Structural equation model controlling for mediators |  |  |  |  |  |  | 1091 | -0.033 | -0.033 | regression_coefficient | SDs | 0.023 | [-0.079, 0.013] | 0.156 |  | -1.42 | team level | p. 60 ✓ “(4) HAI → Job Interest \| -0.033 \| 0.023 \| -1.42 \| .156 \| [-0.079, 0.013]” |  |
+| est_4 | robustness | Table B.9, col Job Interest, row Human-AI | OLS regression with standardized interactions |  | -0.068 |  |  |  |  | 1091 | 0.189*** | 0.189 | regression_coefficient | SDs | 0.058 |  |  | *** |  | team level | p. 62 ✓ “Human-AI \| 0.189***” |  |
 
-*Why est_job_interest_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
+*Why est_1 is the main estimate:* Raw difference between treatment and control groups reported in the main results section.
 
-### est_job_satisfaction_full — In T1, T1 versus C on Job Satisfaction, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_satisfaction_full_main | main | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction | Cohen's d |  |  |  |  |  |  |  | 0.323 | 0.323 | standardized_difference | standard deviations |  | [0.199, 0.448] |  |  |  |  | p. 59 ✓ “Job Satisfaction 0.323 [0.199, 0.448] 0.323 [0.199, 0.447]” | p. 22 ✓ “The motivational effects of AI are substantial and comparable in magnitude to its effects on team performance (Cohen’s d = 0.3).” |
-
-*Why est_job_satisfaction_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
-
-### est_relatedness_full — In T1, T1 versus C on Relatedness, for Full sample
+### E2 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_relatedness_full_main | main | Table B.5, col Cohen’s d [95% CI], row Relatedness | Cohen's d |  |  |  |  |  |  |  | 0.189 | 0.189 | standardized_difference | standard deviations |  | [0.066, 0.313] |  |  |  |  | p. 59 ✓ “Relatedness 0.189 [0.066, 0.313] 0.189 [0.066, 0.313]” |  |
+| est_5 | main | Table B.3, col (3) Difference, row Job Satisfaction | Raw difference in means | 698 | 4.39 | 1.22 | 393 | 4.77 | 1.16 | 1091 | -0.39*** | -0.39 | mean_difference | points | 0.08 |  |  | *** |  |  | p. 57 ✓ “Job Satisfaction \| 4.39 \| 4.77 \| -0.39***” |  |
+| est_6 | robustness | Table B.6, panel Top Panel, col Coeff., row (3) HAI → Job Satisfaction | Structural equation model controlling for mediators |  |  |  |  |  |  | 1091 | 0.063 | 0.063 | regression_coefficient | SDs | 0.014 | [0.036, 0.091] |  | <.001 | 4.53 | team level | p. 60 ✓ “(3) HAI → Job Satisfaction \| 0.063 \| 0.014 \| 4.53 \| <.001 \| [0.036, 0.091]” |  |
 
-*Why est_relatedness_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
+*Why est_5 is the main estimate:* Raw difference between treatment and control groups reported in the main results section.
 
-### est_task_orientation_full — In T1, T1 versus C on Task Orientation, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task_orientation_full_main | main | Table B.5, col Cohen’s d [95% CI], row Task Orientation | Cohen's d |  |  |  |  |  |  |  | 0.498 | 0.498 | standardized_difference | standard deviations |  | [0.372, 0.623] |  |  |  |  | p. 59 ✓ “Task Orientation 0.498 [0.372, 0.623] 0.497 [0.372, 0.622]” |  |
-
-*Why est_task_orientation_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
-
-### est_autonomy_full — In T1, T1 versus C on Autonomy, for Full sample
+### E3 — In Book cover task, Human-AI team versus Human-Human team on Perceived Relatedness
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_autonomy_full_main | main | Table B.5, col Cohen’s d [95% CI], row Autonomy | Cohen's d |  |  |  |  |  |  |  | 0.480 | 0.48 | standardized_difference | standard deviations |  | [0.354, 0.605] |  |  |  |  | p. 59 ✓ “Autonomy 0.480 [0.354, 0.605] 0.479 [0.354, 0.604]” |  |
+| est_7 | main | Table B.3, col (3) Difference, row Relatedness | Raw difference in means | 698 | 4.13 | 1.52 | 393 | 4.42 | 1.59 | 1091 | -0.29*** | -0.29 | mean_difference | points | 0.1 |  |  | *** |  |  | p. 57 ✓ “Relatedness \| 4.13 \| 4.42 \| -0.29***” |  |
 
-*Why est_autonomy_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
+*Why est_7 is the main estimate:* Raw difference between treatment and control groups reported in the main results section.
 
-### est_competence_full — In T1, T1 versus C on Competence, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_competence_full_main | main | Table B.5, col Cohen’s d [95% CI], row Competence | Cohen's d |  |  |  |  |  |  |  | 0.138 | 0.138 | standardized_difference | standard deviations |  | [0.014, 0.262] |  |  |  |  | p. 59 ✓ “Competence 0.138 [0.014, 0.262] 0.138 [0.014, 0.262]” |  |
-
-*Why est_competence_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
-
-### est_psych_safety_full — In T1, T1 versus C on Psychological Safety, for Full sample
+### E4 — In Book cover task, Human-AI team versus Human-Human team on Task Orientation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_psych_safety_full_main | main | Table B.5, col Cohen’s d [95% CI], row Psychological Safety | Cohen's d |  |  |  |  |  |  |  | 0.249 | 0.249 | standardized_difference | standard deviations |  | [0.124, 0.373] |  |  |  |  | p. 59 ✓ “Psychological Safety 0.249 [0.124, 0.373] 0.248 [0.124, 0.373]” |  |
+| est_8 | main | Table B.3, col (3) Difference, row Task Orientation | Raw difference in means | 698 | 4.42 | 1.83 | 393 | 5.26 | 1.41 | 1091 | -0.84*** | -0.84 | mean_difference | points | 0.11 |  |  | *** |  |  | p. 57 ✓ “Task Orientation \| 4.42 \| 5.26 \| -0.84***” |  |
 
-*Why est_psych_safety_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
+*Why est_8 is the main estimate:* Raw difference between treatment and control groups reported in the main results section.
 
-### est_core_needs_full — In T1, T1 versus C on Core Psychological Needs, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_core_needs_full_main | main | Table B.3, col (3) Difference, row Core Psychological Needs | Difference of means | 698 | 4.34 |  | 393 | 4.74 |  | 1091 | -0.39*** | -0.39 | mean_difference | scale points | 0.07 |  |  |  |  |  | p. 57 ✓ “Core Psychological Needs 4.34 4.74 -0.39***” | p. 3 ✓ “Quantitatively, the overall effect sizes of GenAI on core psychological needs and team climate (Cohen’s d ranging from 0.1 to 0.5) were at least as large as those observed for work performance” |
-
-*Why est_core_needs_full_main is the main estimate:* The table reports the averages of the main variables of interest, by treatment.
-
-### est_team_climate_full — In T1, T1 versus C on Team Climate, for Full sample
+### E5 — In Book cover task, Human-AI team versus Human-Human team on Perceived Competence
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_team_climate_full_main | main | Table B.3, col (3) Difference, row Team Climate | Difference of means | 698 | 4.69 |  | 393 | 5.31 |  | 1091 | -0.62*** | -0.62 | mean_difference | scale points | 0.1 |  |  |  |  |  | p. 57 ✓ “Team Climate 4.69 5.31 -0.62***” | p. 3 ✓ “Quantitatively, the overall effect sizes of GenAI on core psychological needs and team climate (Cohen’s d ranging from 0.1 to 0.5) were at least as large as those observed for work performance” |
+| est_9 | main | Table B.5, col Cohen’s d [95% CI], row Competence | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.138 [0.014, 0.262] | 0.138 | standardized_difference | SDs |  | [0.014, 0.262] |  |  |  |  | p. 59 ✓ “Competence \| 0.138 [0.014, 0.262]” |  |
 
-*Why est_team_climate_full_main is the main estimate:* The table reports the averages of the main variables of interest, by treatment.
+*Why est_9 is the main estimate:* The only standalone treatment effect estimate for perceived competence in the main tables.
 
-### est_willingness_to_repeat_full — In T1, T1 versus C on Willingness to repeat task, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_willingness_to_repeat_full_main | main | Table B.3, col (3) Difference, row Preference for book task | Difference of means | 698 | 4.63 |  | 393 | 4.66 |  | 1091 | -0.03 | -0.03 | mean_difference | scale points | 0.22 |  |  |  |  |  | p. 57 ✓ “Preference for book task 4.63 4.66 -0.03” |  |
-
-*Why est_willingness_to_repeat_full_main is the main estimate:* The table reports the averages of the main variables of interest, by treatment.
-
-### est_team_climate_bin — In T1, T1 versus C on Team Climate above neutral, for Full sample
+### E6 — In Book cover task, Human-AI team versus Human-Human team on Perceived Autonomy
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_team_climate_bin_main | main | text | Difference of proportions |  | 67.9 |  |  | 83.5 |  |  |  |  | mean_difference | percentage points |  |  |  | < 0.001 | z = 9 .644 |  | p. 16 ✓ “This positive pattern was more pronounced in Human-AI (83 .5%) than in Human-Human (67 .9%) (Proportion Test, z = 9 .644, p < 0.001).” |  |
+| est_10 | main | Table B.5, col Cohen’s d [95% CI], row Autonomy | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.480 [0.354, 0.605] | 0.48 | standardized_difference | SDs |  | [0.354, 0.605] |  |  |  |  | p. 59 ✓ “Autonomy \| 0.480 [0.354, 0.605]” |  |
 
-*Why est_team_climate_bin_main is the main estimate:* This estimate is reported only in the text.
+*Why est_10 is the main estimate:* The only standalone treatment effect estimate for perceived autonomy in the main tables.
 
-### est_job_interest_chat_full — In T1, T1 versus C on Job Interest (Chat), for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_interest_chat_full_main | main | Table B.5, col Cohen’s d [95% CI], row Job Interest (Chat) | Cohen's d |  |  |  |  |  |  |  | 0.528 | 0.528 | standardized_difference | standard deviations |  | [0.399, 0.657] |  |  |  |  | p. 59 ✓ “Job Interest (Chat) 0.528 [0.399, 0.657] 0.528 [0.399, 0.656]” |  |
-
-*Why est_job_interest_chat_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
-
-### est_job_satisfaction_chat_full — In T1, T1 versus C on Job Satisfaction (Chat), for Full sample
+### E7 — In Book cover task, Human-AI team versus Human-Human team on Psychological Safety
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_satisfaction_chat_full_main | main | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction (Chat) | Cohen's d |  |  |  |  |  |  |  | 0.669 | 0.669 | standardized_difference | standard deviations |  | [0.539, 0.799] |  |  |  |  | p. 59 ✓ “Job Satisfaction (Chat) 0.669 [0.539, 0.799] 0.669 [0.538, 0.798]” |  |
+| est_11 | main | Table B.5, col Cohen’s d [95% CI], row Psychological Safety | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.249 [0.124, 0.373] | 0.249 | standardized_difference | SDs |  | [0.124, 0.373] |  |  |  |  | p. 59 ✓ “Psychological Safety \| 0.249 [0.124, 0.373]” |  |
 
-*Why est_job_satisfaction_chat_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
+*Why est_11 is the main estimate:* The only standalone treatment effect estimate for psychological safety in the main tables.
 
-### est_relatedness_chat_full — In T1, T1 versus C on Relatedness (Chat), for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_relatedness_chat_full_main | main | Table B.5, col Cohen’s d [95% CI], row Relatedness (Chat) | Cohen's d |  |  |  |  |  |  |  | 0.378 | 0.378 | standardized_difference | standard deviations |  | [0.25, 0.506] |  |  |  |  | p. 59 ✓ “Relatedness (Chat) 0.378 [0.250, 0.506] 0.378 [0.250, 0.505]” |  |
-
-*Why est_relatedness_chat_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
-
-### est_task_orientation_chat_full — In T1, T1 versus C on Task Orientation (Chat), for Full sample
+### E8 — In Book cover task, Human-AI team versus Human-Human team on Core Psychological Needs
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_task_orientation_chat_full_main | main | Table B.5, col Cohen’s d [95% CI], row Task Orientation (Chat) | Cohen's d |  |  |  |  |  |  |  | 0.600 | 0.6 | standardized_difference | standard deviations |  | [0.47, 0.729] |  |  |  |  | p. 59 ✓ “Task Orientation (Chat) 0.600 [0.470, 0.729] 0.599 [0.470, 0.728]” |  |
+| est_12 | main | Table B.3, col (3) Difference, row Core Psychological Needs | Raw difference in means | 698 | 4.34 | 1.03 | 393 | 4.74 | 1.13 | 1091 | -0.39*** | -0.39 | mean_difference | points | 0.07 |  |  | *** |  |  | p. 57 ✓ “Core Psychological Needs \| 4.34 \| 4.74 \| -0.39***” |  |
 
-*Why est_task_orientation_chat_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
+*Why est_12 is the main estimate:* Raw difference between treatment and control groups reported in the main results section.
 
-### est_autonomy_chat_full — In T1, T1 versus C on Autonomy (Chat), for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_autonomy_chat_full_main | main | Table B.5, col Cohen’s d [95% CI], row Autonomy (Chat) | Cohen's d |  |  |  |  |  |  |  | 0.275 | 0.275 | standardized_difference | standard deviations |  | [0.148, 0.403] |  |  |  |  | p. 59 ✓ “Autonomy (Chat) 0.275 [0.148, 0.403] 0.275 [0.148, 0.402]” |  |
-
-*Why est_autonomy_chat_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
-
-### est_competence_chat_full — In T1, T1 versus C on Competence (Chat), for Full sample
+### E9 — In Book cover task, Human-AI team versus Human-Human team on Team Climate
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_competence_chat_full_main | main | Table B.5, col Cohen’s d [95% CI], row Competence (Chat) | Cohen's d |  |  |  |  |  |  |  | 0.353 | 0.353 | standardized_difference | standard deviations |  | [0.225, 0.48] |  |  |  |  | p. 59 ✓ “Competence (Chat) 0.353 [0.225, 0.480] 0.352 [0.225, 0.480]” |  |
+| est_13 | main | Table B.3, col (3) Difference, row Team Climate | Raw difference in means | 698 | 4.69 | 1.72 | 393 | 5.31 | 1.35 | 1091 | -0.62*** | -0.62 | mean_difference | points | 0.1 |  |  | *** |  |  | p. 57 ✓ “Team Climate \| 4.69 \| 5.31 \| -0.62***” |  |
 
-*Why est_competence_chat_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
+*Why est_13 is the main estimate:* Raw difference between treatment and control groups reported in the main results section.
 
-### est_psych_safety_chat_full — In T1, T1 versus C on Psychological Safety (Chat), for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_psych_safety_chat_full_main | main | Table B.5, col Cohen’s d [95% CI], row Psychological Safety (Chat) | Cohen's d |  |  |  |  |  |  |  | 0.713 | 0.713 | standardized_difference | standard deviations |  | [0.583, 0.844] |  |  |  |  | p. 59 ✓ “Psychological Safety (Chat) 0.713 [0.583, 0.844] 0.713 [0.582, 0.843]” |  |
-
-*Why est_psych_safety_chat_full_main is the main estimate:* The table reports the effect sizes comparing Human-AI and Human-Human treatments.
-
-### est_core_needs_chat_full — In T1, T1 versus C on Core Psychological Needs (Chat), for Full sample
-
-*No estimate mapped.*
-
-### est_team_climate_chat_full — In T1, T1 versus C on Team Climate (Chat), for Full sample
-
-*No estimate mapped.*
-
-### est_quality_overall — In T1, T1 versus C on Quality (overall), for Full sample
+### E10 — In Book cover task, Human-AI team versus Human-Human team on Willingness to repeat task
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_quality_overall_main | main | Table 2, col (1) Quality (overall), row Human-AI | OLS |  |  |  |  |  |  | 983 | 0.413*** | 0.413 | regression_coefficient | rating points | 0.081 |  |  |  |  | team level | p. 22 ✓ “Human-AI 0.413*** 0.377*** 0.546*** 0.251**” |  |
+| est_14 | main | Table B.3, col (3) Difference, row Preference for book task | Raw difference in means | 698 | 4.63 | 3.54 | 393 | 4.66 | 3.5 | 1091 | -0.03 | -0.03 | mean_difference | points | 0.22 |  |  |  |  |  | p. 57 ✓ “Preference for book task \| 4.63 \| 4.66 \| -0.03” |  |
 
-*Why est_quality_overall_main is the main estimate:* The table reports the main effects on performance.
+*Why est_14 is the main estimate:* Raw difference between treatment and control groups reported in the main results section.
 
-### est_quality_title — In T1, T1 versus C on Title quality, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_quality_title_main | main | Table 2, col (2) Title, row Human-AI | OLS |  |  |  |  |  |  | 1058 | 0.377*** | 0.377 | regression_coefficient | rating points | 0.113 |  |  |  |  | team level | p. 22 ✓ “Human-AI 0.413*** 0.377*** 0.546*** 0.251**” |  |
-
-*Why est_quality_title_main is the main estimate:* The table reports the main effects on performance.
-
-### est_quality_genre — In T1, T1 versus C on Genre quality, for Full sample
+### E11 — In Book cover task, Human-AI team versus Human-Human team on Overall Quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_quality_genre_main | main | Table 2, col (3) Genre, row Human-AI | OLS |  |  |  |  |  |  | 1047 | 0.546*** | 0.546 | regression_coefficient | rating points | 0.124 |  |  |  |  | team level | p. 22 ✓ “Human-AI 0.413*** 0.377*** 0.546*** 0.251**” |  |
+| est_15 | main | Table 2, col (1) Quality (overall), row Human-AI | OLS regression |  | 5.67 |  |  |  |  | 983 | 0.413*** | 0.413 | regression_coefficient | points | 0.081 |  |  | *** |  | team level | p. 22 ✓ “Human-AI \| 0.413***” | p. 21 ✓ “working with AI increased performance, with an average overall output quality of 6.08 ( SD = 1.23) in Human-AI teams compared to 5.67 ( SD = 1.20) in Human-Human teams.” |
 
-*Why est_quality_genre_main is the main estimate:* The table reports the main effects on performance.
+*Why est_15 is the main estimate:* Main table for task performance outcomes.
 
-### est_quality_background — In T1, T1 versus C on Background quality, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_quality_background_main | main | Table 2, col (4) Background, row Human-AI | OLS |  |  |  |  |  |  | 1051 | 0.251** | 0.251 | regression_coefficient | rating points | 0.111 |  |  |  |  | team level | p. 22 ✓ “Human-AI 0.413*** 0.377*** 0.546*** 0.251**” |  |
-
-*Why est_quality_background_main is the main estimate:* The table reports the main effects on performance.
-
-### est_chat_task_share — In T1, T1 versus C on Share of work-related chats, for Full sample
+### E12 — In Book cover task, Human-AI team versus Human-Human team on Title Quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_chat_task_share_main | main | text | Difference of proportions |  | 81.1 |  |  | 96.1 |  |  |  |  | mean_difference | percentage points |  |  |  | < 0.001 | z = 6 .828 |  | p. 13 ✓ “This share of work-related chats was significantly higher in the Human-AI treatment (96 .1%) than in the Human-Human treatment (81 .1%) (Proportion Test, z = 6 .828, p < 0.001).” |  |
+| est_16 | main | Table 2, col (2) Title, row Human-AI | OLS regression |  | 5.696 |  |  |  |  | 1058 | 0.377*** | 0.377 | regression_coefficient | points | 0.113 |  |  | *** |  | team level | p. 22 ✓ “Human-AI \| 0.377***” |  |
 
-*Why est_chat_task_share_main is the main estimate:* This estimate is reported only in the text.
+*Why est_16 is the main estimate:* Main table for task performance outcomes.
 
-### est_messages_sent — In T1, T1 versus C on Messages sent, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_messages_sent_main | main | text | Difference of means |  | 8.0 | 6.0 |  | 6.3 | 4.2 |  |  |  | mean_difference | messages |  |  |  | < 0.001 | t = 5 .05 |  | p. 15 ✓ “Participants sent more messages in the Human-Human treatment ( mean = 8.0, SD = 6.0) than in the Human–AI treatment ( mean = 6 .3, SD = 4 .2; t = 5 .05, p < 0.001).” |  |
-
-*Why est_messages_sent_main is the main estimate:* This estimate is reported only in the text.
-
-### est_words_per_message — In T1, T1 versus C on Words per message, for Full sample
+### E13 — In Book cover task, Human-AI team versus Human-Human team on Genre Quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_words_per_message_main | main | text | Difference of means |  | 10.0 |  |  | 19.6 |  |  |  |  | mean_difference | words |  |  |  | < 0.001 | t = 8 .93 |  | p. 15 ✓ “However, messages were substantially longer in the Human–AI treatment ( mean words per message = 19 .6 vs. 10 .0; t = 8 .93, p < 0.001).” |  |
+| est_17 | main | Table 2, col (3) Genre, row Human-AI | OLS regression |  | 5.331 |  |  |  |  | 1047 | 0.546*** | 0.546 | regression_coefficient | points | 0.124 |  |  | *** |  | team level | p. 22 ✓ “Human-AI \| 0.546***” |  |
 
-*Why est_words_per_message_main is the main estimate:* This estimate is reported only in the text.
+*Why est_17 is the main estimate:* Main table for task performance outcomes.
 
-### est_total_words — In T1, T1 versus C on Total words, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_total_words_main | main | text | Difference of means |  | 82.7 | 77.0 |  | 113.0 | 113.1 |  |  |  | percent_change | percent |  |  |  | < 0.001 | t = 4.94 |  | p. 15 ✓ “As a result, participants in the Human–AI treatment sent, on average, 36.6% more words ( mean = 113.0, SD = 113.1 vs. mean = 82.7, SD = 77.0; t = 4.94, p < 0.001).” |  |
-
-*Why est_total_words_main is the main estimate:* This estimate is reported only in the text.
-
-### est_job_interest_q25 — In T1, T1 versus C on Job Interest, for Q25
+### E14 — In Book cover task, Human-AI team versus Human-Human team on Background Quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_interest_q25_main | main | Table 1, panel Job Interest, col Q25, row Human-AI | Quantile regression |  |  |  |  |  |  | 1091 | 0.429** | 0.429 | regression_coefficient | scale points | 0.149 |  |  |  |  | team level | p. 21 ✓ “Human-AI 0.429** 0.286* 0.286** 0.429** 0.429*** 0.286***” |  |
+| est_18 | main | Table 2, col (4) Background, row Human-AI | OLS regression |  | 5.989 |  |  |  |  | 1051 | 0.251** | 0.251 | regression_coefficient | points | 0.111 |  |  | ** |  | team level | p. 22 ✓ “Human-AI \| 0.251**” |  |
 
-*Why est_job_interest_q25_main is the main estimate:* The table reports the quantile regressions for Job Interest.
+*Why est_18 is the main estimate:* Main table for task performance outcomes.
 
-### est_job_interest_q50 — In T1, T1 versus C on Job Interest, for Q50
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_interest_q50_main | main | Table 1, panel Job Interest, col Q50, row Human-AI | Quantile regression |  |  |  |  |  |  | 1091 | 0.286* | 0.286 | regression_coefficient | scale points | 0.111 |  |  |  |  | team level | p. 21 ✓ “Human-AI 0.429** 0.286* 0.286** 0.429** 0.429*** 0.286***” |  |
-
-*Why est_job_interest_q50_main is the main estimate:* The table reports the quantile regressions for Job Interest.
-
-### est_job_interest_q75 — In T1, T1 versus C on Job Interest, for Q75
+### E15 — In Book cover task, Human-AI team versus Human-Human team on Job Interest (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_interest_q75_main | main | Table 1, panel Job Interest, col Q75, row Human-AI | Quantile regression |  |  |  |  |  |  | 1091 | 0.286** | 0.286 | regression_coefficient | scale points | 0.109 |  |  |  |  | team level | p. 21 ✓ “Human-AI 0.429** 0.286* 0.286** 0.429** 0.429*** 0.286***” |  |
+| est_19 | main | Table B.5, col Cohen’s d [95% CI], row Job Interest (Chat) | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.528 [0.399, 0.657] | 0.528 | standardized_difference | SDs |  | [0.399, 0.657] |  |  |  |  | p. 59 ✓ “Job Interest (Chat) \| 0.528 [0.399, 0.657]” |  |
 
-*Why est_job_interest_q75_main is the main estimate:* The table reports the quantile regressions for Job Interest.
+*Why est_19 is the main estimate:* The standalone treatment effect estimate for the chat-extracted measure.
 
-### est_job_satisfaction_q25 — In T1, T1 versus C on Job Satisfaction, for Q25
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_satisfaction_q25_main | main | Table 1, panel Job Satisfaction, col Q25, row Human-AI | Quantile regression |  |  |  |  |  |  | 1091 | 0.429** | 0.429 | regression_coefficient | scale points | 0.149 |  |  |  |  | team level | p. 21 ✓ “Human-AI 0.429** 0.286* 0.286** 0.429** 0.429*** 0.286***” |  |
-
-*Why est_job_satisfaction_q25_main is the main estimate:* The table reports the quantile regressions for Job Satisfaction.
-
-### est_job_satisfaction_q50 — In T1, T1 versus C on Job Satisfaction, for Q50
+### E16 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_satisfaction_q50_main | main | Table 1, panel Job Satisfaction, col Q50, row Human-AI | Quantile regression |  |  |  |  |  |  | 1091 | 0.429*** | 0.429 | regression_coefficient | scale points | 0.119 |  |  |  |  | team level | p. 21 ✓ “Human-AI 0.429** 0.286* 0.286** 0.429** 0.429*** 0.286***” |  |
+| est_20 | main | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction (Chat) | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.669 [0.539, 0.799] | 0.669 | standardized_difference | SDs |  | [0.539, 0.799] |  |  |  |  | p. 59 ✓ “Job Satisfaction (Chat) \| 0.669 [0.539, 0.799]” |  |
 
-*Why est_job_satisfaction_q50_main is the main estimate:* The table reports the quantile regressions for Job Satisfaction.
+*Why est_20 is the main estimate:* The standalone treatment effect estimate for the chat-extracted measure.
 
-### est_job_satisfaction_q75 — In T1, T1 versus C on Job Satisfaction, for Q75
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_satisfaction_q75_main | main | Table 1, panel Job Satisfaction, col Q75, row Human-AI | Quantile regression |  |  |  |  |  |  | 1091 | 0.286*** | 0.286 | regression_coefficient | scale points | 0.079 |  |  |  |  | team level | p. 21 ✓ “Human-AI 0.429** 0.286* 0.286** 0.429** 0.429*** 0.286***” |  |
-
-*Why est_job_satisfaction_q75_main is the main estimate:* The table reports the quantile regressions for Job Satisfaction.
-
-### est_ji_team_exp — In T1, T1 versus C on Job Interest, for by Team Experience
+### E17 — In Book cover task, Human-AI team versus Human-Human team on Relatedness (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_team_exp_robustness | main | Table B.9, col Job Interest, row Human-AI × Team Experience | OLS with interactions |  |  |  |  |  |  | 1091 | -0.107 | -0.107 | interaction | scale points | 0.077 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Team Experience -0.226*** -0.107” |  |
+| E17_1 | main | Table B.5, col Cohen’s d [95% CI], row Relatedness (Chat) | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.378 | 0.378 | standardized_difference | SDs |  | [0.25, 0.506] |  |  |  |  | p. 59 ✓ “0.378 [0.250, 0.506]” |  |
+| E17_2 | robustness | Table B.5, col Hedges’ g [95% CI], row Relatedness (Chat) | Standardized mean difference (Hedges' g) |  |  |  |  |  |  |  | 0.378 | 0.378 | standardized_difference | SDs |  | [0.25, 0.505] |  |  |  |  | p. 59 ✓ “0.378 [0.250, 0.505]” |  |
+| E17_3 | robustness | Figure B.6, row β1 | Structural equation model (SEM) path coefficient using chat-extracted measures |  |  |  |  |  |  |  | 0.018 | 0.018 | regression_coefficient | SDs |  |  |  | *** |  |  | p. 64 ✓ “β1: 0.018***” |  |
+| E17_4 | robustness | Figure B.7, row β1 | SEM path coefficient using chat-extracted measures with a low-temperature model |  |  |  |  |  |  |  | 0.013 | 0.013 | regression_coefficient | SDs |  |  |  | *** |  |  | p. 65 ✓ “β1: 0.013***” |  |
 
-*Why est_ji_team_exp_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why E17_1 is the main estimate:* The main text emphasizes these standardized effect sizes.
 
-### est_ji_english — In T1, T1 versus C on Job Interest, for by English Proficiency
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_english_robustness | main | Table B.9, col Job Interest, row Human-AI × English Proficiency | OLS with interactions |  |  |  |  |  |  | 1091 | -0.073 | -0.073 | interaction | scale points | 0.058 |  |  |  |  | team level | p. 62 ✓ “Human-AI × English Proficiency -0.092* -0.073” |  |
-
-*Why est_ji_english_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_ji_agree — In T1, T1 versus C on Job Interest, for by Agreeableness
+### E18 — In Book cover task, Human-AI team versus Human-Human team on Task Orientation (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_agree_robustness | main | Table B.9, col Job Interest, row Human-AI × Agreeableness | OLS with interactions |  |  |  |  |  |  | 1091 | -0.118* | -0.118 | interaction | scale points | 0.071 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Agreeableness -0.084 -0.118*” |  |
+| E18_1 | main | Table B.5, col Cohen’s d [95% CI], row Task Orientation (Chat) | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.600 | 0.6 | standardized_difference | SDs |  | [0.47, 0.729] |  |  |  |  | p. 59 ✓ “0.600 [0.470, 0.729]” |  |
+| E18_2 | robustness | Table B.5, col Hedges’ g [95% CI], row Task Orientation (Chat) | Standardized mean difference (Hedges' g) |  |  |  |  |  |  |  | 0.599 | 0.599 | standardized_difference | SDs |  | [0.47, 0.728] |  |  |  |  | p. 59 ✓ “0.599 [0.470, 0.728]” |  |
+| E18_3 | robustness | Figure B.6, row β2 | SEM path coefficient using chat-extracted measures |  |  |  |  |  |  |  | 0.28 | 0.28 | regression_coefficient | SDs |  |  |  | *** |  |  | p. 64 ✓ “β2: 0.28***” |  |
+| E18_4 | robustness | Figure B.7, row β2 | SEM path coefficient using chat-extracted measures with a low-temperature model |  |  |  |  |  |  |  | 0.27 | 0.27 | regression_coefficient | SDs |  |  |  | *** |  |  | p. 65 ✓ “β2: 0.27***” |  |
 
-*Why est_ji_agree_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why E18_1 is the main estimate:* The main text emphasizes these standardized effect sizes.
 
-### est_ji_extra — In T1, T1 versus C on Job Interest, for by Extraversion
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_extra_robustness | main | Table B.9, col Job Interest, row Human-AI × Extraversion | OLS with interactions |  |  |  |  |  |  | 1091 | -0.008 | -0.008 | interaction | scale points | 0.075 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Extraversion -0.036 -0.008” |  |
-
-*Why est_ji_extra_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_ji_neuro — In T1, T1 versus C on Job Interest, for by Neuroticism
+### E19 — In Book cover task, Human-AI team versus Human-Human team on Autonomy (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_neuro_robustness | main | Table B.9, col Job Interest, row Human-AI × Neuroticism | OLS with interactions |  |  |  |  |  |  | 1091 | -0.007 | -0.007 | interaction | scale points | 0.079 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Neuroticism -0.026 -0.007” |  |
+| E19_1 | main | Table B.5, col Cohen’s d [95% CI], row Autonomy (Chat) | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.275 | 0.275 | standardized_difference | SDs |  | [0.148, 0.403] |  |  |  |  | p. 59 ✓ “0.275 [0.148, 0.403]” |  |
+| E19_2 | robustness | Table B.5, col Hedges’ g [95% CI], row Autonomy (Chat) | Standardized mean difference (Hedges' g) |  |  |  |  |  |  |  | 0.275 | 0.275 | standardized_difference | SDs |  | [0.148, 0.402] |  |  |  |  | p. 59 ✓ “0.275 [0.148, 0.402]” |  |
 
-*Why est_ji_neuro_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why E19_1 is the main estimate:* The main text emphasizes these standardized effect sizes.
 
-### est_ji_open — In T1, T1 versus C on Job Interest, for by Openness
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_open_robustness | main | Table B.9, col Job Interest, row Human-AI × Openness | OLS with interactions |  |  |  |  |  |  | 1091 | 0.009 | 0.009 | interaction | scale points | 0.067 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Openness -0.000 0.009” |  |
-
-*Why est_ji_open_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_ji_age — In T1, T1 versus C on Job Interest, for by Age
+### E20 — In Book cover task, Human-AI team versus Human-Human team on Competence (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_age_robustness | main | Table B.9, col Job Interest, row Human-AI × Age | OLS with interactions |  |  |  |  |  |  | 1091 | 0.007 | 0.007 | interaction | scale points | 0.064 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Age 0.042 0.007” |  |
+| E20_1 | main | Table B.5, col Cohen’s d [95% CI], row Competence (Chat) | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.353 | 0.353 | standardized_difference | SDs |  | [0.225, 0.48] |  |  |  |  | p. 59 ✓ “0.353 [0.225, 0.480]” |  |
+| E20_2 | robustness | Table B.5, col Hedges’ g [95% CI], row Competence (Chat) | Standardized mean difference (Hedges' g) |  |  |  |  |  |  |  | 0.352 | 0.352 | standardized_difference | SDs |  | [0.225, 0.48] |  |  |  |  | p. 59 ✓ “0.352 [0.225, 0.480]” |  |
 
-*Why est_ji_age_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why E20_1 is the main estimate:* The main text emphasizes these standardized effect sizes.
 
-### est_ji_team_work — In T1, T1 versus C on Job Interest, for by Team Working
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_team_work_robustness | main | Table B.9, col Job Interest, row Human-AI × Team Working | OLS with interactions |  |  |  |  |  |  | 1091 | -0.000 | 0.0 | interaction | scale points | 0.082 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Team Working 0.023 -0.000” |  |
-
-*Why est_ji_team_work_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_ji_ai_use — In T1, T1 versus C on Job Interest, for by AI Use
+### E21 — In Book cover task, Human-AI team versus Human-Human team on Psychological Safety (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_ai_use_robustness | main | Table B.9, col Job Interest, row Human-AI × AI Use | OLS with interactions |  |  |  |  |  |  | 1091 | 0.039 | 0.039 | interaction | scale points | 0.066 |  |  |  |  | team level | p. 62 ✓ “Human-AI × AI Use 0.347*** 0.039” |  |
+| E21_1 | main | Table B.5, col Cohen’s d [95% CI], row Psychological Safety (Chat) | Standardized mean difference (Cohen's d) |  |  |  |  |  |  |  | 0.713 | 0.713 | standardized_difference | SDs |  | [0.583, 0.844] |  |  |  |  | p. 59 ✓ “0.713 [0.583, 0.844]” |  |
+| E21_2 | robustness | Table B.5, col Hedges’ g [95% CI], row Psychological Safety (Chat) | Standardized mean difference (Hedges' g) |  |  |  |  |  |  |  | 0.713 | 0.713 | standardized_difference | SDs |  | [0.582, 0.843] |  |  |  |  | p. 59 ✓ “0.713 [0.582, 0.843]” |  |
 
-*Why est_ji_ai_use_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why E21_1 is the main estimate:* The main text emphasizes these standardized effect sizes.
 
-### est_ji_woman — In T1, T1 versus C on Job Interest, for by Woman
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_woman_robustness | main | Table B.9, col Job Interest, row Human-AI × Woman | OLS with interactions |  |  |  |  |  |  | 1091 | -0.083 | -0.083 | interaction | scale points | 0.06 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Woman 0.014 -0.083” |  |
-
-*Why est_ji_woman_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_ji_consc — In T1, T1 versus C on Job Interest, for by Conscientiousness
+### E22 — In Book cover task, Human-AI team versus Human-Human team on Core Psychological Needs (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_ji_consc_robustness | main | Table B.9, col Job Interest, row Human-AI × Conscientiousness | OLS with interactions |  |  |  |  |  |  | 1091 | 0.102 | 0.102 | interaction | scale points | 0.069 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Conscientiousness 0.054 0.102” |  |
+| est_21 | main | Figure B.6, panel Bottom Panel, row beta1 | Structural equation model using chat-extracted measures |  |  |  |  |  |  | 1029 | 0.17** | 0.17 | regression_coefficient | SDs |  |  |  | ** |  |  | p. 64 ✓ “- β1: 0.17**” |  |
 
-*Why est_ji_consc_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why est_21 is the main estimate:* Structural equation model estimates based on chat data.
 
-### est_js_team_exp — In T1, T1 versus C on Job Satisfaction, for by Team Experience
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_team_exp_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Team Experience | OLS with interactions |  |  |  |  |  |  | 1091 | -0.226*** | -0.226 | interaction | scale points | 0.068 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Team Experience -0.226*** -0.107” |  |
-
-*Why est_js_team_exp_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_js_english — In T1, T1 versus C on Job Satisfaction, for by English Proficiency
+### E23 — In Book cover task, Human-AI team versus Human-Human team on Team Climate (Chat)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_english_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × English Proficiency | OLS with interactions |  |  |  |  |  |  | 1091 | -0.092* | -0.092 | interaction | scale points | 0.053 |  |  |  |  | team level | p. 62 ✓ “Human-AI × English Proficiency -0.092* -0.073” |  |
+| est_22 | main | Figure B.6, panel Bottom Panel, row beta2 | Structural equation model using chat-extracted measures |  |  |  |  |  |  | 1029 | 0.30*** | 0.3 | regression_coefficient | SDs |  |  |  | *** |  |  | p. 64 ✓ “- β2: 0.30***” |  |
 
-*Why est_js_english_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why est_22 is the main estimate:* Structural equation model estimates based on chat data.
 
-### est_js_agree — In T1, T1 versus C on Job Satisfaction, for by Agreeableness
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_agree_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Agreeableness | OLS with interactions |  |  |  |  |  |  | 1091 | -0.084 | -0.084 | interaction | scale points | 0.065 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Agreeableness -0.084 -0.118*” |  |
-
-*Why est_js_agree_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_js_extra — In T1, T1 versus C on Job Satisfaction, for by Extraversion
+### E24 — In Book cover task, Human-AI team versus Human-Human team on Share of task-related content in chats
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_extra_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Extraversion | OLS with interactions |  |  |  |  |  |  | 1091 | -0.036 | -0.036 | interaction | scale points | 0.067 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Extraversion -0.036 -0.008” |  |
+| est_23 | main | text | Proportion test comparing groups on chat content |  | 81.1 |  |  | 96.1 |  |  |  |  |  |  |  |  |  | <0.001 | z = 6.828 |  | p. 13 ✓ “This share of work-related chats was significantly higher in the Human-AI treatment (96 .1%) than in the Human-Human treatment (81 .1%) (Proportion Test, z = 6 .828, p < 0.001).” |  |
 
-*Why est_js_extra_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why est_23 is the main estimate:* The only estimate for this behavioral measure.
 
-### est_js_neuro — In T1, T1 versus C on Job Satisfaction, for by Neuroticism
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_neuro_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Neuroticism | OLS with interactions |  |  |  |  |  |  | 1091 | -0.026 | -0.026 | interaction | scale points | 0.075 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Neuroticism -0.026 -0.007” |  |
-
-*Why est_js_neuro_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_js_open — In T1, T1 versus C on Job Satisfaction, for by Openness
+### E25 — In Book cover task, Human-AI team versus Human-Human team on Number of messages sent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_open_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Openness | OLS with interactions |  |  |  |  |  |  | 1091 | -0.000 | 0.0 | interaction | scale points | 0.058 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Openness -0.000 0.009” |  |
+| E25_1 | main | text | Descriptive comparison of means reported in the text |  | 8.0 | 6.0 |  | 6.3 | 4.2 |  |  |  |  | messages |  |  |  | < 0.001 | t = 5 .05 |  | p. 15 ✓ “Participants sent more messages in the Human-Human treatment ( mean = 8.0, SD = 6.0) than in the Human–AI treatment ( mean = 6 .3, SD = 4 .2; t = 5 .05, p < 0.001).” |  |
 
-*Why est_js_open_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why E25_1 is the main estimate:* The only estimate reported for this outcome.
 
-### est_js_age — In T1, T1 versus C on Job Satisfaction, for by Age
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_age_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Age | OLS with interactions |  |  |  |  |  |  | 1091 | 0.042 | 0.042 | interaction | scale points | 0.057 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Age 0.042 0.007” |  |
-
-*Why est_js_age_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_js_team_work — In T1, T1 versus C on Job Satisfaction, for by Team Working
+### E26 — In Book cover task, Human-AI team versus Human-Human team on Words per message
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_team_work_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Team Working | OLS with interactions |  |  |  |  |  |  | 1091 | 0.023 | 0.023 | interaction | scale points | 0.07 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Team Working 0.023 -0.000” |  |
+| E26_1 | main | text | Descriptive comparison of means reported in the text |  | 10.0 |  |  | 19.6 |  |  |  |  |  | words |  |  |  | < 0.001 | t = 8 .93 |  | p. 15 ✓ “However, messages were substantially longer in the Human–AI treatment ( mean words per message = 19 .6 vs. 10 .0; t = 8 .93, p < 0.001).” |  |
 
-*Why est_js_team_work_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why E26_1 is the main estimate:* The only estimate reported for this outcome.
 
-### est_js_ai_use — In T1, T1 versus C on Job Satisfaction, for by AI Use
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_ai_use_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × AI Use | OLS with interactions |  |  |  |  |  |  | 1091 | 0.347*** | 0.347 | interaction | scale points | 0.061 |  |  |  |  | team level | p. 62 ✓ “Human-AI × AI Use 0.347*** 0.039” |  |
-
-*Why est_js_ai_use_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_js_woman — In T1, T1 versus C on Job Satisfaction, for by Woman
+### E27 — In Book cover task, Human-AI team versus Human-Human team on Total words sent
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_woman_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Woman | OLS with interactions |  |  |  |  |  |  | 1091 | 0.014 | 0.014 | interaction | scale points | 0.056 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Woman 0.014 -0.083” |  |
+| est_24 | main | text | Comparison of means (t-test) |  | 82.7 | 77.0 |  | 113.0 | 113.1 |  | 36.6% | 36.6 | percent_change | percent |  |  |  | <0.001 | t = 4.94 |  | p. 15 ✓ “As a result, participants in the Human–AI treatment sent, on average, 36.6% more words ( mean = 113.0, SD = 113.1 vs. mean = 82.7, SD = 77.0; t = 4.94, p < 0.001).” |  |
 
-*Why est_js_woman_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
+*Why est_24 is the main estimate:* The only estimate for total words sent.
 
-### est_js_consc — In T1, T1 versus C on Job Satisfaction, for by Conscientiousness
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_js_consc_robustness | main | Table B.9, col Job Satisfaction, row Human-AI × Conscientiousness | OLS with interactions |  |  |  |  |  |  | 1091 | 0.054 | 0.054 | interaction | scale points | 0.064 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Conscientiousness 0.054 0.102” |  |
-
-*Why est_js_consc_robustness is the main estimate:* This is a secondary moderation analysis presented in the appendix.
-
-### est_job_interest_iqr_full — In T1, T1 versus C on Interquartile spread of Job Interest, for Full sample
+### E28 — In Book cover task, Human-AI team versus Human-Human team on Proportion rating team climate above neutral
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_interest_iqr_full_main | main | text | Difference of interquartile ranges |  |  |  |  |  |  |  |  |  | mean_difference | scale points |  |  | 0.035 |  | z = −2.11 |  | p. 21 ✓ “Although we observe a significant effect of the Human–AI treatment on job interest and job satisfaction across quartiles, the interquartile spread is significantly reduced in the Human–AI treatment for job interest ( z = −2.11, p = 0.035)” |  |
+| E28_1 | main | text | Proportion test reported in the text |  | 67.9 |  |  | 83.5 |  |  |  |  |  | percent |  |  |  | < 0.001 | z = 9 .644 |  | p. 16 ✓ “This positive pattern was more pronounced in Human-AI (83 .5%) than in Human-Human (67 .9%) (Proportion Test, z = 9 .644, p < 0.001).” |  |
 
-*Why est_job_interest_iqr_full_main is the main estimate:* This estimate is reported only in the text.
+*Why E28_1 is the main estimate:* The only estimate reported for this outcome.
 
-### est_job_satisfaction_iqr_full — In T1, T1 versus C on Interquartile spread of Job Satisfaction, for Full sample
+### E29 — In Book cover task, Human-AI team versus Human-Human team on Interquartile spread of Job Interest
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_job_satisfaction_iqr_full_main | main | text | Difference of interquartile ranges |  |  |  |  |  |  |  |  |  | mean_difference | scale points |  |  | 0.429 |  | z = −0.79 |  | p. 21 ✓ “but not for job satisfaction (z = −0.79, p = 0.429).” |  |
+| est_25 | main | text | Test of interquartile spread differences |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.035 |  | z = -2.11 |  | p. 21 ✓ “Although we observe a significant effect of the Human–AI treatment on job interest and job satisfaction across quartiles, the interquartile spread is significantly reduced in the Human–AI treatment for job interest ( z = −2.11, p = 0.035)...” |  |
 
-*Why est_job_satisfaction_iqr_full_main is the main estimate:* This estimate is reported only in the text.
+*Why est_25 is the main estimate:* The only estimate for the interquartile spread.
+
+### E30 — In Book cover task, Human-AI team versus Human-Human team on Interquartile spread of Job Satisfaction
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E30_1 | main | text | Test for difference in interquartile spread reported in the text |  |  |  |  |  |  |  |  |  |  | points |  |  | 0.429 |  | z = −0.79 |  | p. 21 ✓ “Although we observe a significant effect of the Human–AI treatment on job interest and job satisfaction across quartiles, the interquartile spread is significantly reduced in the Human–AI treatment for job interest ( z = −2.11, p = 0.035), but not for job satisfaction (z = −0.79, p = 0.429).” |  |
+
+*Why E30_1 is the main estimate:* The only estimate reported for this outcome.
+
+### E31 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Team Experience vs lower Team Experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_26 | main | Table B.9, col Job Satisfaction, row Human-AI × Team Experience | OLS regression with standardized interactions |  |  |  |  |  |  | 1091 | -0.226*** | -0.226 | regression_coefficient | SDs | 0.068 |  |  | *** |  | team level | p. 62 ✓ “Human-AI × Team Experience \| -0.226***” |  |
+
+*Why est_26 is the main estimate:* Main table for heterogeneous treatment effects.
+
+### E32 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher English Proficiency vs lower English Proficiency
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E32_1 | main | Table B.9, col Job Satisfaction, row Human-AI × English Proficiency | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | -0.092* | -0.092 | interaction | SDs | 0.053 |  |  |  |  | team level | p. 62 ✓ “Human-AI × English Proficiency \| -0.092* \| -0.073” |  |
+
+*Why E32_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E33 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Agreeableness vs lower Agreeableness
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E33_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Agreeableness | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | -0.084 | -0.084 | interaction | SDs | 0.065 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Agreeableness \| -0.084 \| -0.118*” |  |
+
+*Why E33_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E34 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Extraversion vs lower Extraversion
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E34_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Extraversion | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | -0.036 | -0.036 | interaction | SDs | 0.067 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Extraversion \| -0.036 \| -0.008” |  |
+
+*Why E34_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E35 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Neuroticism vs lower Neuroticism
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E35_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Neuroticism | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | -0.026 | -0.026 | interaction | SDs | 0.075 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Neuroticism \| -0.026 \| -0.007” |  |
+
+*Why E35_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E36 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Openness vs lower Openness
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E36_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Openness | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | -0.000 | 0.0 | interaction | SDs | 0.058 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Openness \| -0.000 \| 0.009” |  |
+
+*Why E36_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E37 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for older vs younger
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E37_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Age | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | 0.042 | 0.042 | interaction | SDs | 0.057 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Age \| 0.042 \| 0.007” |  |
+
+*Why E37_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E38 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Team Working vs lower Team Working
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E38_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Team Working | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | 0.023 | 0.023 | interaction | SDs | 0.07 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Team Working \| 0.023 \| -0.000” |  |
+
+*Why E38_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E39 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher AI Use vs lower AI Use
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E39_1 | main | Table B.9, col Job Satisfaction, row Human-AI × AI Use | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | 0.347*** | 0.347 | interaction | SDs | 0.061 |  |  |  |  | team level | p. 62 ✓ “Human-AI × AI Use \| 0.347*** \| 0.039” |  |
+
+*Why E39_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E40 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for Woman vs Man
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E40_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Woman | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | 0.014 | 0.014 | interaction | SDs | 0.056 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Woman \| 0.014 \| -0.083” |  |
+
+*Why E40_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E41 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for higher Conscientiousness vs lower Conscientiousness
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E41_1 | main | Table B.9, col Job Satisfaction, row Human-AI × Conscientiousness | OLS regression with interaction term and covariates, team clustered SEs |  | -0.153 |  |  |  |  | 1091 | 0.054 | 0.054 | interaction | SDs | 0.064 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Conscientiousness \| 0.054 \| 0.102” |  |
+
+*Why E41_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E42 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Team Experience vs lower Team Experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E42_1 | main | Table B.9, col Job Interest, row Human-AI × Team Experience | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | -0.107 | -0.107 | interaction | SDs | 0.077 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Team Experience \| -0.226*** \| -0.107” |  |
+
+*Why E42_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E43 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher English Proficiency vs lower English Proficiency
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E43_1 | main | Table B.9, col Job Interest, row Human-AI × English Proficiency | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | -0.073 | -0.073 | interaction | SDs | 0.058 |  |  |  |  | team level | p. 62 ✓ “Human-AI × English Proficiency \| -0.092* \| -0.073” |  |
+
+*Why E43_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E44 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Agreeableness vs lower Agreeableness
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E44_1 | main | Table B.9, col Job Interest, row Human-AI × Agreeableness | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | -0.118* | -0.118 | interaction | SDs | 0.071 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Agreeableness \| -0.084 \| -0.118*” |  |
+
+*Why E44_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E45 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Extraversion vs lower Extraversion
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E45_1 | main | Table B.9, col Job Interest, row Human-AI × Extraversion | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | -0.008 | -0.008 | interaction | SDs | 0.075 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Extraversion \| -0.036 \| -0.008” |  |
+
+*Why E45_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E46 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Neuroticism vs lower Neuroticism
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E46_1 | main | Table B.9, col Job Interest, row Human-AI × Neuroticism | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | -0.007 | -0.007 | interaction | SDs | 0.079 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Neuroticism \| -0.026 \| -0.007” |  |
+
+*Why E46_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E47 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Openness vs lower Openness
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E47_1 | main | Table B.9, col Job Interest, row Human-AI × Openness | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | 0.009 | 0.009 | interaction | SDs | 0.067 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Openness \| -0.000 \| 0.009” |  |
+
+*Why E47_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E48 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for older vs younger
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E48_1 | main | Table B.9, col Job Interest, row Human-AI × Age | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | 0.007 | 0.007 | interaction | SDs | 0.064 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Age \| 0.042 \| 0.007” |  |
+
+*Why E48_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E49 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Team Working vs lower Team Working
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E49_1 | main | Table B.9, col Job Interest, row Human-AI × Team Working | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | -0.000 | 0.0 | interaction | SDs | 0.082 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Team Working \| 0.023 \| -0.000” |  |
+
+*Why E49_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E50 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher AI Use vs lower AI Use
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E50_1 | main | Table B.9, col Job Interest, row Human-AI × AI Use | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | 0.039 | 0.039 | interaction | SDs | 0.066 |  |  |  |  | team level | p. 62 ✓ “Human-AI × AI Use \| 0.347*** \| 0.039” |  |
+
+*Why E50_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E51 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for Woman vs Man
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E51_1 | main | Table B.9, col Job Interest, row Human-AI × Woman | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | -0.083 | -0.083 | interaction | SDs | 0.06 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Woman \| 0.014 \| -0.083” |  |
+
+*Why E51_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E52 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for higher Conscientiousness vs lower Conscientiousness
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E52_1 | main | Table B.9, col Job Interest, row Human-AI × Conscientiousness | OLS regression with interaction term and covariates, team clustered SEs |  | -0.068 |  |  |  |  | 1091 | 0.102 | 0.102 | interaction | SDs | 0.069 |  |  |  |  | team level | p. 62 ✓ “Human-AI × Conscientiousness \| 0.054 \| 0.102” |  |
+
+*Why E52_1 is the main estimate:* The only estimate reported for this interaction.
+
+### E53 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for bottom quartile of outcome distribution
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_27 | main | Table 1, col Q25, row Human-AI | Quartile regressions |  | 4.571 |  |  |  |  | 1091 | 0.429** | 0.429 | regression_coefficient | points | 0.149 |  |  | ** |  | team level | p. 21 ✓ “Human-AI \| 0.429**” |  |
+
+*Why est_27 is the main estimate:* Main table for distributional effects.
+
+### E54 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for median of outcome distribution
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E54_1 | main | Table 1, col Q50, row Human-AI | Quantile regression, team clustered SEs |  | 5.571 |  |  |  |  | 1091 | 0.286* | 0.286 | regression_coefficient | points | 0.111 |  |  |  |  | team level | p. 21 ✓ “Human-AI \| 0.429** \| 0.286* \| 0.286**” |  |
+
+*Why E54_1 is the main estimate:* The only estimate reported for this subgroup.
+
+### E55 — In Book cover task, Human-AI team versus Human-Human team on Job Interest, for top quartile of outcome distribution
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E55_1 | main | Table 1, col Q75, row Human-AI | Quantile regression, team clustered SEs |  | 6.429 |  |  |  |  | 1091 | 0.286** | 0.286 | regression_coefficient | points | 0.109 |  |  |  |  | team level | p. 21 ✓ “Human-AI \| 0.429** \| 0.286* \| 0.286**” |  |
+
+*Why E55_1 is the main estimate:* The only estimate reported for this subgroup.
+
+### E56 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for bottom quartile of outcome distribution
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E56_1 | main | Table 1, col Q25, row Human-AI | Quantile regression, team clustered SEs |  | 3.571 |  |  |  |  | 1091 | 0.429** | 0.429 | regression_coefficient | points | 0.149 |  |  |  |  | team level | p. 21 ✓ “Human-AI \| 0.429** \| 0.429*** \| 0.286***” |  |
+
+*Why E56_1 is the main estimate:* The only estimate reported for this subgroup.
+
+### E57 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for median of outcome distribution
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E57_1 | main | Table 1, col Q50, row Human-AI | Quantile regression, team clustered SEs |  | 4.571 |  |  |  |  | 1091 | 0.429*** | 0.429 | regression_coefficient | points | 0.119 |  |  |  |  | team level | p. 21 ✓ “Human-AI \| 0.429** \| 0.429*** \| 0.286***” |  |
+
+*Why E57_1 is the main estimate:* The only estimate reported for this subgroup.
+
+### E58 — In Book cover task, Human-AI team versus Human-Human team on Job Satisfaction, for top quartile of outcome distribution
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E58_1 | main | Table 1, col Q75, row Human-AI | Quantile regression, team clustered SEs |  | 5.429 |  |  |  |  | 1091 | 0.286*** | 0.286 | regression_coefficient | points | 0.079 |  |  |  |  | team level | p. 21 ✓ “Human-AI \| 0.429** \| 0.429*** \| 0.286***” |  |
+
+*Why E58_1 is the main estimate:* The only estimate reported for this subgroup.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table B.1, Balance tests: Baseline balance tests for various covariates.
-- Table B.2, Correlations Among Study Variables: Correlations between various study variables.
-- Table B.3, Rows Job Satisfaction, Interest: Mean differences between Human-AI and Human-Human for Job Satisfaction and Interest.
-- Table B.4, Internal reliability: Cronbach's alpha coefficients for internal consistency.
-- Table B.6, Structural equation model estimates: Path coefficients in a structural equation model.
-- Table B.7, Structural equation model estimates: Path coefficients in a comprehensive structural equation model.
-- Table B.8, Internal reliability for Chat-extracted measures: Cronbach's alpha coefficients for chat-extracted measures.
-- Table B.9, Main effects of Human-AI: Main effects of Human-AI on Job Satisfaction and Job Interest from regressions with controls.
-- Figure 3, Structural estimates: Path coefficients in structural equation models.
-- Figure B.6, Structural estimates using Chat-extracted measures: Path coefficients in structural equation models using chat-extracted measures.
-- Figure B.7, Structural estimates using Chat-extracted measures with low temperature: Path coefficients in structural equation models using chat-extracted measures with a specific model parameter.
-- Figure B.8, Structural equation model estimates for all 5 mediator paths: Path coefficients in a structural equation model including all five mediators.
+- Table B.6, (3) Relatedness → Job Satisfaction: Observational association between relatedness and job satisfaction
+- Table B.9, Team Experience: Main effect of team experience covariate
+
+*Pass c was asked in 2 request(s) of 58, 35 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 8 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "online_rct" (p. 8 ✓) |
 | identification_strategy | "random_assignment" (p. 8 ✓) |
 | experimental_design | "across_person" (p. 8 ✓) |
@@ -1054,23 +1067,25 @@ Numbers found on the page: 11/11.
 | period_end_month | 1 |
 | sample_size | 1091 (p. 8 ✓) |
 | preregistered | "yes" (p. 9 ✓) |
+| preregistration_id | "AEARCTR-0016059" (p. 9 ✓) |
+| also_reported_in | null |
 | incentivized | "no" (p. 3 ✓) |
-| focus_topic | "other" [proposed: intrinsic motivation] (p. 2 ✓) |
-| focus_topic_secondary | ["substitute_complement"] (p. 2 ✓) |
+| focus_topic | "other" [proposed: motivation] (p. 2 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The study measures workers' motivation using both self-reported scales and measures extracted from chat interactions." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Collaborative book cover creation" |
-| task_label | "ideation" (p. 9 ✓) |
+| task_name | "Book cover task" |
+| task_label | "thinking_creatively" (p. 9 ✓) |
 | soc_major_group | "27" (p. 9 ✓) |
 | task_structure | "open_ended" (p. 11 ✓) |
-| task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "Quality was rated externally by independent raters." |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -1080,16 +1095,17 @@ Numbers found on the page: 11/11.
 | arm_label | "Human-Human team" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "U.S.-based participants" (p. 8 ✓) |
+| sample_population | "online workers" (p. 3 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 8 ✓) |
 | sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["United States"] (p. 8 ✓) |
 | n_arm | 698 (p. 3 ✓) |
-| arm_description | "Participants collaborated with another human participant via a real-time chat interface." (p. 3 ✓) |
+| arm_description | "Collaborating with another human participant via a real-time chat interface" (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1101,216 +1117,282 @@ Numbers found on the page: 11/11.
 | arm_label | "Human-AI team" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "U.S.-based participants" (p. 8 ✓) |
+| sample_population | "online workers" (p. 3 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 8 ✓) |
 | sample_expertise | "novice" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["United States"] (p. 8 ✓) |
 | n_arm | 393 (p. 3 ✓) |
-| arm_description | "Participants collaborated with a prompted GenAI system (ChatGPT-5.2) using a real-time chat interface." (p. 3 ✓) |
+| arm_description | "Collaborating with a prompted GenAI system (ChatGPT-5.2) via a real-time chat interface" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "ChatGPT-5.2" (p. 3 ✓) |
-| ai_role | "open_ended_assistance" (p. 3 ✓) |
-| is_agentic | false (p. 3 ✓) |
-| ai_measure | "experimental_access" (p. 8 ✓) |
+| ai_model | "ChatGPT-5.2" (p. 10 ✓) |
+| ai_role | "ai_as_counterpart" (p. 37 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 66 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 112 result row(s) (56 reference-arm rows, 112 marked main). Quotes found: 211/211.
+1 task(s), 2 arm(s), 129 result row(s) (58 reference-arm rows, 116 marked main). Quotes found: 245/245.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Job Interest | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Job Interest |
-| T1 | T1 | C | Job Interest | Full sample |  | main | ✓ |  |  |  | 0.182 |  |  | Table B.5, col Cohen’s d [95% CI], row Job Interest |
-| T1 | C |  | Job Satisfaction | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction |
-| T1 | T1 | C | Job Satisfaction | Full sample |  | main | ✓ |  |  |  | 0.323 |  |  | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction |
-| T1 | C |  | Relatedness | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Relatedness |
-| T1 | T1 | C | Relatedness | Full sample |  | main | ✓ |  |  |  | 0.189 |  |  | Table B.5, col Cohen’s d [95% CI], row Relatedness |
-| T1 | C |  | Task Orientation | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Task Orientation |
-| T1 | T1 | C | Task Orientation | Full sample |  | main | ✓ |  |  |  | 0.498 |  |  | Table B.5, col Cohen’s d [95% CI], row Task Orientation |
-| T1 | C |  | Autonomy | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy |
-| T1 | T1 | C | Autonomy | Full sample |  | main | ✓ |  |  |  | 0.480 |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy |
-| T1 | C |  | Competence | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Competence |
-| T1 | T1 | C | Competence | Full sample |  | main | ✓ |  |  |  | 0.138 |  |  | Table B.5, col Cohen’s d [95% CI], row Competence |
-| T1 | C |  | Psychological Safety | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety |
-| T1 | T1 | C | Psychological Safety | Full sample |  | main | ✓ |  |  |  | 0.249 |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety |
-| T1 | C |  | Core Psychological Needs | Full sample |  | reference | ✓ | 698 | 4.34 |  |  |  |  | Table B.3, col (3) Difference, row Core Psychological Needs |
-| T1 | T1 | C | Core Psychological Needs | Full sample |  | main | ✓ | 393 | 4.74 |  | -0.39*** | 0.07 |  | Table B.3, col (3) Difference, row Core Psychological Needs |
-| T1 | C |  | Team Climate | Full sample |  | reference | ✓ | 698 | 4.69 |  |  |  |  | Table B.3, col (3) Difference, row Team Climate |
-| T1 | T1 | C | Team Climate | Full sample |  | main | ✓ | 393 | 5.31 |  | -0.62*** | 0.1 |  | Table B.3, col (3) Difference, row Team Climate |
-| T1 | C |  | Willingness to repeat task | Full sample |  | reference | ✓ | 698 | 4.63 |  |  |  |  | Table B.3, col (3) Difference, row Preference for book task |
-| T1 | T1 | C | Willingness to repeat task | Full sample |  | main | ✓ | 393 | 4.66 |  | -0.03 | 0.22 |  | Table B.3, col (3) Difference, row Preference for book task |
-| T1 | C |  | Team Climate above neutral | Full sample |  | reference | ✓ |  | 67.9 |  |  |  |  | text |
-| T1 | T1 | C | Team Climate above neutral | Full sample |  | main | ✓ |  | 83.5 |  |  |  | < 0.001 | text |
-| T1 | C |  | Job Interest (Chat) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Job Interest (Chat) |
-| T1 | T1 | C | Job Interest (Chat) | Full sample |  | main | ✓ |  |  |  | 0.528 |  |  | Table B.5, col Cohen’s d [95% CI], row Job Interest (Chat) |
-| T1 | C |  | Job Satisfaction (Chat) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction (Chat) |
-| T1 | T1 | C | Job Satisfaction (Chat) | Full sample |  | main | ✓ |  |  |  | 0.669 |  |  | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction (Chat) |
-| T1 | C |  | Relatedness (Chat) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Relatedness (Chat) |
-| T1 | T1 | C | Relatedness (Chat) | Full sample |  | main | ✓ |  |  |  | 0.378 |  |  | Table B.5, col Cohen’s d [95% CI], row Relatedness (Chat) |
-| T1 | C |  | Task Orientation (Chat) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Task Orientation (Chat) |
-| T1 | T1 | C | Task Orientation (Chat) | Full sample |  | main | ✓ |  |  |  | 0.600 |  |  | Table B.5, col Cohen’s d [95% CI], row Task Orientation (Chat) |
-| T1 | C |  | Autonomy (Chat) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy (Chat) |
-| T1 | T1 | C | Autonomy (Chat) | Full sample |  | main | ✓ |  |  |  | 0.275 |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy (Chat) |
-| T1 | C |  | Competence (Chat) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Competence (Chat) |
-| T1 | T1 | C | Competence (Chat) | Full sample |  | main | ✓ |  |  |  | 0.353 |  |  | Table B.5, col Cohen’s d [95% CI], row Competence (Chat) |
-| T1 | C |  | Psychological Safety (Chat) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety (Chat) |
-| T1 | T1 | C | Psychological Safety (Chat) | Full sample |  | main | ✓ |  |  |  | 0.713 |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety (Chat) |
-| T1 | C |  | Quality (overall) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1) Quality (overall), row Human-AI |
-| T1 | T1 | C | Quality (overall) | Full sample |  | main | ✓ |  |  |  | 0.413*** | 0.081 |  | Table 2, col (1) Quality (overall), row Human-AI |
-| T1 | C |  | Title quality | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (2) Title, row Human-AI |
-| T1 | T1 | C | Title quality | Full sample |  | main | ✓ |  |  |  | 0.377*** | 0.113 |  | Table 2, col (2) Title, row Human-AI |
-| T1 | C |  | Genre quality | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (3) Genre, row Human-AI |
-| T1 | T1 | C | Genre quality | Full sample |  | main | ✓ |  |  |  | 0.546*** | 0.124 |  | Table 2, col (3) Genre, row Human-AI |
-| T1 | C |  | Background quality | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (4) Background, row Human-AI |
-| T1 | T1 | C | Background quality | Full sample |  | main | ✓ |  |  |  | 0.251** | 0.111 |  | Table 2, col (4) Background, row Human-AI |
-| T1 | C |  | Share of work-related chats | Full sample |  | reference | ✓ |  | 81.1 |  |  |  |  | text |
-| T1 | T1 | C | Share of work-related chats | Full sample |  | main | ✓ |  | 96.1 |  |  |  | < 0.001 | text |
-| T1 | C |  | Messages sent | Full sample |  | reference | ✓ |  | 8.0 | 6.0 |  |  |  | text |
-| T1 | T1 | C | Messages sent | Full sample |  | main | ✓ |  | 6.3 | 4.2 |  |  | < 0.001 | text |
-| T1 | C |  | Words per message | Full sample |  | reference | ✓ |  | 10.0 |  |  |  |  | text |
-| T1 | T1 | C | Words per message | Full sample |  | main | ✓ |  | 19.6 |  |  |  | < 0.001 | text |
-| T1 | C |  | Total words | Full sample |  | reference | ✓ |  | 82.7 | 77.0 |  |  |  | text |
-| T1 | T1 | C | Total words | Full sample |  | main | ✓ |  | 113.0 | 113.1 |  |  | < 0.001 | text |
-| T1 | C |  | Job Interest | Q25 |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel Job Interest, col Q25, row Human-AI |
-| T1 | T1 | C | Job Interest | Q25 |  | main | ✓ |  |  |  | 0.429** | 0.149 |  | Table 1, panel Job Interest, col Q25, row Human-AI |
-| T1 | C |  | Job Interest | Q50 |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel Job Interest, col Q50, row Human-AI |
-| T1 | T1 | C | Job Interest | Q50 |  | main | ✓ |  |  |  | 0.286* | 0.111 |  | Table 1, panel Job Interest, col Q50, row Human-AI |
-| T1 | C |  | Job Interest | Q75 |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel Job Interest, col Q75, row Human-AI |
-| T1 | T1 | C | Job Interest | Q75 |  | main | ✓ |  |  |  | 0.286** | 0.109 |  | Table 1, panel Job Interest, col Q75, row Human-AI |
-| T1 | C |  | Job Satisfaction | Q25 |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel Job Satisfaction, col Q25, row Human-AI |
-| T1 | T1 | C | Job Satisfaction | Q25 |  | main | ✓ |  |  |  | 0.429** | 0.149 |  | Table 1, panel Job Satisfaction, col Q25, row Human-AI |
-| T1 | C |  | Job Satisfaction | Q50 |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel Job Satisfaction, col Q50, row Human-AI |
-| T1 | T1 | C | Job Satisfaction | Q50 |  | main | ✓ |  |  |  | 0.429*** | 0.119 |  | Table 1, panel Job Satisfaction, col Q50, row Human-AI |
-| T1 | C |  | Job Satisfaction | Q75 |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel Job Satisfaction, col Q75, row Human-AI |
-| T1 | T1 | C | Job Satisfaction | Q75 |  | main | ✓ |  |  |  | 0.286*** | 0.079 |  | Table 1, panel Job Satisfaction, col Q75, row Human-AI |
-| T1 | C |  | Job Interest | by Team Experience |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Team Experience |
-| T1 | T1 | C | Job Interest | by Team Experience |  | main | ✓ |  |  |  | -0.107 | 0.077 |  | Table B.9, col Job Interest, row Human-AI × Team Experience |
-| T1 | C |  | Job Interest | by English Proficiency |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × English Proficiency |
-| T1 | T1 | C | Job Interest | by English Proficiency |  | main | ✓ |  |  |  | -0.073 | 0.058 |  | Table B.9, col Job Interest, row Human-AI × English Proficiency |
-| T1 | C |  | Job Interest | by Agreeableness |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Agreeableness |
-| T1 | T1 | C | Job Interest | by Agreeableness |  | main | ✓ |  |  |  | -0.118* | 0.071 |  | Table B.9, col Job Interest, row Human-AI × Agreeableness |
-| T1 | C |  | Job Interest | by Extraversion |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Extraversion |
-| T1 | T1 | C | Job Interest | by Extraversion |  | main | ✓ |  |  |  | -0.008 | 0.075 |  | Table B.9, col Job Interest, row Human-AI × Extraversion |
-| T1 | C |  | Job Interest | by Neuroticism |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Neuroticism |
-| T1 | T1 | C | Job Interest | by Neuroticism |  | main | ✓ |  |  |  | -0.007 | 0.079 |  | Table B.9, col Job Interest, row Human-AI × Neuroticism |
-| T1 | C |  | Job Interest | by Openness |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Openness |
-| T1 | T1 | C | Job Interest | by Openness |  | main | ✓ |  |  |  | 0.009 | 0.067 |  | Table B.9, col Job Interest, row Human-AI × Openness |
-| T1 | C |  | Job Interest | by Age |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Age |
-| T1 | T1 | C | Job Interest | by Age |  | main | ✓ |  |  |  | 0.007 | 0.064 |  | Table B.9, col Job Interest, row Human-AI × Age |
-| T1 | C |  | Job Interest | by Team Working |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Team Working |
-| T1 | T1 | C | Job Interest | by Team Working |  | main | ✓ |  |  |  | -0.000 | 0.082 |  | Table B.9, col Job Interest, row Human-AI × Team Working |
-| T1 | C |  | Job Interest | by AI Use |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × AI Use |
-| T1 | T1 | C | Job Interest | by AI Use |  | main | ✓ |  |  |  | 0.039 | 0.066 |  | Table B.9, col Job Interest, row Human-AI × AI Use |
-| T1 | C |  | Job Interest | by Woman |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Woman |
-| T1 | T1 | C | Job Interest | by Woman |  | main | ✓ |  |  |  | -0.083 | 0.06 |  | Table B.9, col Job Interest, row Human-AI × Woman |
-| T1 | C |  | Job Interest | by Conscientiousness |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Conscientiousness |
-| T1 | T1 | C | Job Interest | by Conscientiousness |  | main | ✓ |  |  |  | 0.102 | 0.069 |  | Table B.9, col Job Interest, row Human-AI × Conscientiousness |
-| T1 | C |  | Job Satisfaction | by Team Experience |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Team Experience |
-| T1 | T1 | C | Job Satisfaction | by Team Experience |  | main | ✓ |  |  |  | -0.226*** | 0.068 |  | Table B.9, col Job Satisfaction, row Human-AI × Team Experience |
-| T1 | C |  | Job Satisfaction | by English Proficiency |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × English Proficiency |
-| T1 | T1 | C | Job Satisfaction | by English Proficiency |  | main | ✓ |  |  |  | -0.092* | 0.053 |  | Table B.9, col Job Satisfaction, row Human-AI × English Proficiency |
-| T1 | C |  | Job Satisfaction | by Agreeableness |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Agreeableness |
-| T1 | T1 | C | Job Satisfaction | by Agreeableness |  | main | ✓ |  |  |  | -0.084 | 0.065 |  | Table B.9, col Job Satisfaction, row Human-AI × Agreeableness |
-| T1 | C |  | Job Satisfaction | by Extraversion |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Extraversion |
-| T1 | T1 | C | Job Satisfaction | by Extraversion |  | main | ✓ |  |  |  | -0.036 | 0.067 |  | Table B.9, col Job Satisfaction, row Human-AI × Extraversion |
-| T1 | C |  | Job Satisfaction | by Neuroticism |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Neuroticism |
-| T1 | T1 | C | Job Satisfaction | by Neuroticism |  | main | ✓ |  |  |  | -0.026 | 0.075 |  | Table B.9, col Job Satisfaction, row Human-AI × Neuroticism |
-| T1 | C |  | Job Satisfaction | by Openness |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Openness |
-| T1 | T1 | C | Job Satisfaction | by Openness |  | main | ✓ |  |  |  | -0.000 | 0.058 |  | Table B.9, col Job Satisfaction, row Human-AI × Openness |
-| T1 | C |  | Job Satisfaction | by Age |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Age |
-| T1 | T1 | C | Job Satisfaction | by Age |  | main | ✓ |  |  |  | 0.042 | 0.057 |  | Table B.9, col Job Satisfaction, row Human-AI × Age |
-| T1 | C |  | Job Satisfaction | by Team Working |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Team Working |
-| T1 | T1 | C | Job Satisfaction | by Team Working |  | main | ✓ |  |  |  | 0.023 | 0.07 |  | Table B.9, col Job Satisfaction, row Human-AI × Team Working |
-| T1 | C |  | Job Satisfaction | by AI Use |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × AI Use |
-| T1 | T1 | C | Job Satisfaction | by AI Use |  | main | ✓ |  |  |  | 0.347*** | 0.061 |  | Table B.9, col Job Satisfaction, row Human-AI × AI Use |
-| T1 | C |  | Job Satisfaction | by Woman |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Woman |
-| T1 | T1 | C | Job Satisfaction | by Woman |  | main | ✓ |  |  |  | 0.014 | 0.056 |  | Table B.9, col Job Satisfaction, row Human-AI × Woman |
-| T1 | C |  | Job Satisfaction | by Conscientiousness |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Conscientiousness |
-| T1 | T1 | C | Job Satisfaction | by Conscientiousness |  | main | ✓ |  |  |  | 0.054 | 0.064 |  | Table B.9, col Job Satisfaction, row Human-AI × Conscientiousness |
-| T1 | C |  | Interquartile spread of Job Interest | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Interquartile spread of Job Interest | Full sample |  | main | ✓ |  |  |  |  |  | 0.035 | text |
-| T1 | C |  | Interquartile spread of Job Satisfaction | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Interquartile spread of Job Satisfaction | Full sample |  | main | ✓ |  |  |  |  |  | 0.429 | text |
+| T1 | C |  | Job Interest | full sample |  | reference | ✓ | 698 | 5.3 | 1.43 |  |  |  | Table B.3, col (3) Difference, row Interest |
+| T1 | T1 | C | Job Interest | full sample |  | main | ✓ | 393 | 5.55 | 1.38 | -0.26*** | 0.09 | *** | Table B.3, col (3) Difference, row Interest |
+| T1 | T1 | C | Job Interest | full sample |  | robustness |  |  |  |  | 0.182 [0.058, 0.306] |  |  | Table B.5, col Cohen’s d [95% CI], row Job Interest |
+| T1 | T1 | C | Job Interest | full sample |  | robustness |  |  |  |  | -0.033 | 0.023 | 0.156 | Table B.6, panel Top Panel, col Coeff., row (4) HAI → Job Interest |
+| T1 | T1 | C | Job Interest | full sample |  | robustness |  |  |  |  | 0.189*** | 0.058 | *** | Table B.9, col Job Interest, row Human-AI |
+| T1 | C |  | Job Satisfaction | full sample |  | reference | ✓ | 698 | 4.39 | 1.22 |  |  |  | Table B.3, col (3) Difference, row Job Satisfaction |
+| T1 | T1 | C | Job Satisfaction | full sample |  | main | ✓ | 393 | 4.77 | 1.16 | -0.39*** | 0.08 | *** | Table B.3, col (3) Difference, row Job Satisfaction |
+| T1 | T1 | C | Job Satisfaction | full sample |  | robustness |  |  |  |  | 0.063 | 0.014 | <.001 | Table B.6, panel Top Panel, col Coeff., row (3) HAI → Job Satisfaction |
+| T1 | C |  | Perceived Relatedness | full sample |  | reference | ✓ | 698 | 4.13 | 1.52 |  |  |  | Table B.3, col (3) Difference, row Relatedness |
+| T1 | T1 | C | Perceived Relatedness | full sample |  | main | ✓ | 393 | 4.42 | 1.59 | -0.29*** | 0.1 | *** | Table B.3, col (3) Difference, row Relatedness |
+| T1 | C |  | Task Orientation | full sample |  | reference | ✓ | 698 | 4.42 | 1.83 |  |  |  | Table B.3, col (3) Difference, row Task Orientation |
+| T1 | T1 | C | Task Orientation | full sample |  | main | ✓ | 393 | 5.26 | 1.41 | -0.84*** | 0.11 | *** | Table B.3, col (3) Difference, row Task Orientation |
+| T1 | C |  | Perceived Competence | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Competence |
+| T1 | T1 | C | Perceived Competence | full sample |  | main | ✓ |  |  |  | 0.138 [0.014, 0.262] |  |  | Table B.5, col Cohen’s d [95% CI], row Competence |
+| T1 | C |  | Perceived Autonomy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy |
+| T1 | T1 | C | Perceived Autonomy | full sample |  | main | ✓ |  |  |  | 0.480 [0.354, 0.605] |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy |
+| T1 | C |  | Psychological Safety | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety |
+| T1 | T1 | C | Psychological Safety | full sample |  | main | ✓ |  |  |  | 0.249 [0.124, 0.373] |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety |
+| T1 | C |  | Core Psychological Needs | full sample |  | reference | ✓ | 698 | 4.34 | 1.03 |  |  |  | Table B.3, col (3) Difference, row Core Psychological Needs |
+| T1 | T1 | C | Core Psychological Needs | full sample |  | main | ✓ | 393 | 4.74 | 1.13 | -0.39*** | 0.07 | *** | Table B.3, col (3) Difference, row Core Psychological Needs |
+| T1 | C |  | Team Climate | full sample |  | reference | ✓ | 698 | 4.69 | 1.72 |  |  |  | Table B.3, col (3) Difference, row Team Climate |
+| T1 | T1 | C | Team Climate | full sample |  | main | ✓ | 393 | 5.31 | 1.35 | -0.62*** | 0.1 | *** | Table B.3, col (3) Difference, row Team Climate |
+| T1 | C |  | Willingness to repeat task | full sample |  | reference | ✓ | 698 | 4.63 | 3.54 |  |  |  | Table B.3, col (3) Difference, row Preference for book task |
+| T1 | T1 | C | Willingness to repeat task | full sample |  | main | ✓ | 393 | 4.66 | 3.5 | -0.03 | 0.22 |  | Table B.3, col (3) Difference, row Preference for book task |
+| T1 | C |  | Overall Quality | full sample |  | reference | ✓ |  | 5.67 |  |  |  |  | Table 2, col (1) Quality (overall), row Human-AI |
+| T1 | T1 | C | Overall Quality | full sample |  | main | ✓ |  |  |  | 0.413*** | 0.081 | *** | Table 2, col (1) Quality (overall), row Human-AI |
+| T1 | C |  | Title Quality | full sample |  | reference | ✓ |  | 5.696 |  |  |  |  | Table 2, col (2) Title, row Human-AI |
+| T1 | T1 | C | Title Quality | full sample |  | main | ✓ |  |  |  | 0.377*** | 0.113 | *** | Table 2, col (2) Title, row Human-AI |
+| T1 | C |  | Genre Quality | full sample |  | reference | ✓ |  | 5.331 |  |  |  |  | Table 2, col (3) Genre, row Human-AI |
+| T1 | T1 | C | Genre Quality | full sample |  | main | ✓ |  |  |  | 0.546*** | 0.124 | *** | Table 2, col (3) Genre, row Human-AI |
+| T1 | C |  | Background Quality | full sample |  | reference | ✓ |  | 5.989 |  |  |  |  | Table 2, col (4) Background, row Human-AI |
+| T1 | T1 | C | Background Quality | full sample |  | main | ✓ |  |  |  | 0.251** | 0.111 | ** | Table 2, col (4) Background, row Human-AI |
+| T1 | C |  | Job Interest (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Job Interest (Chat) |
+| T1 | T1 | C | Job Interest (Chat) | full sample |  | main | ✓ |  |  |  | 0.528 [0.399, 0.657] |  |  | Table B.5, col Cohen’s d [95% CI], row Job Interest (Chat) |
+| T1 | C |  | Job Satisfaction (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction (Chat) |
+| T1 | T1 | C | Job Satisfaction (Chat) | full sample |  | main | ✓ |  |  |  | 0.669 [0.539, 0.799] |  |  | Table B.5, col Cohen’s d [95% CI], row Job Satisfaction (Chat) |
+| T1 | C |  | Core Psychological Needs (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure B.6, panel Bottom Panel, row beta1 |
+| T1 | T1 | C | Core Psychological Needs (Chat) | full sample |  | main | ✓ |  |  |  | 0.17** |  | ** | Figure B.6, panel Bottom Panel, row beta1 |
+| T1 | C |  | Team Climate (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Figure B.6, panel Bottom Panel, row beta2 |
+| T1 | T1 | C | Team Climate (Chat) | full sample |  | main | ✓ |  |  |  | 0.30*** |  | *** | Figure B.6, panel Bottom Panel, row beta2 |
+| T1 | C |  | Share of task-related content in chats | full sample |  | reference | ✓ |  | 81.1 |  |  |  |  | text |
+| T1 | T1 | C | Share of task-related content in chats | full sample |  | main | ✓ |  | 96.1 |  |  |  | <0.001 | text |
+| T1 | C |  | Total words sent | full sample |  | reference | ✓ |  | 82.7 | 77.0 |  |  |  | text |
+| T1 | T1 | C | Total words sent | full sample |  | main | ✓ |  | 113.0 | 113.1 | 36.6% |  | <0.001 | text |
+| T1 | C |  | Interquartile spread of Job Interest | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Interquartile spread of Job Interest | full sample |  | main | ✓ |  |  |  |  |  | 0.035 | text |
+| T1 | C |  | Job Satisfaction | higher Team Experience vs lower Team Experience |  | reference | ✓ |  |  |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Team Experience |
+| T1 | T1 | C | Job Satisfaction | higher Team Experience vs lower Team Experience |  | main | ✓ |  |  |  | -0.226*** | 0.068 | *** | Table B.9, col Job Satisfaction, row Human-AI × Team Experience |
+| T1 | C |  | Job Interest | bottom quartile of outcome distribution |  | reference | ✓ |  | 4.571 |  |  |  |  | Table 1, col Q25, row Human-AI |
+| T1 | T1 | C | Job Interest | bottom quartile of outcome distribution |  | main | ✓ |  |  |  | 0.429** | 0.149 | ** | Table 1, col Q25, row Human-AI |
+| T1 | C |  | Relatedness (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Relatedness (Chat) |
+| T1 | T1 | C | Relatedness (Chat) | full sample |  | main | ✓ |  |  |  | 0.378 |  |  | Table B.5, col Cohen’s d [95% CI], row Relatedness (Chat) |
+| T1 | T1 | C | Relatedness (Chat) | full sample |  | robustness |  |  |  |  | 0.378 |  |  | Table B.5, col Hedges’ g [95% CI], row Relatedness (Chat) |
+| T1 | T1 | C | Relatedness (Chat) | full sample |  | robustness |  |  |  |  | 0.018 |  | *** | Figure B.6, row β1 |
+| T1 | T1 | C | Relatedness (Chat) | full sample |  | robustness |  |  |  |  | 0.013 |  | *** | Figure B.7, row β1 |
+| T1 | C |  | Task Orientation (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Task Orientation (Chat) |
+| T1 | T1 | C | Task Orientation (Chat) | full sample |  | main | ✓ |  |  |  | 0.600 |  |  | Table B.5, col Cohen’s d [95% CI], row Task Orientation (Chat) |
+| T1 | T1 | C | Task Orientation (Chat) | full sample |  | robustness |  |  |  |  | 0.599 |  |  | Table B.5, col Hedges’ g [95% CI], row Task Orientation (Chat) |
+| T1 | T1 | C | Task Orientation (Chat) | full sample |  | robustness |  |  |  |  | 0.28 |  | *** | Figure B.6, row β2 |
+| T1 | T1 | C | Task Orientation (Chat) | full sample |  | robustness |  |  |  |  | 0.27 |  | *** | Figure B.7, row β2 |
+| T1 | C |  | Autonomy (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy (Chat) |
+| T1 | T1 | C | Autonomy (Chat) | full sample |  | main | ✓ |  |  |  | 0.275 |  |  | Table B.5, col Cohen’s d [95% CI], row Autonomy (Chat) |
+| T1 | T1 | C | Autonomy (Chat) | full sample |  | robustness |  |  |  |  | 0.275 |  |  | Table B.5, col Hedges’ g [95% CI], row Autonomy (Chat) |
+| T1 | C |  | Competence (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Competence (Chat) |
+| T1 | T1 | C | Competence (Chat) | full sample |  | main | ✓ |  |  |  | 0.353 |  |  | Table B.5, col Cohen’s d [95% CI], row Competence (Chat) |
+| T1 | T1 | C | Competence (Chat) | full sample |  | robustness |  |  |  |  | 0.352 |  |  | Table B.5, col Hedges’ g [95% CI], row Competence (Chat) |
+| T1 | C |  | Psychological Safety (Chat) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety (Chat) |
+| T1 | T1 | C | Psychological Safety (Chat) | full sample |  | main | ✓ |  |  |  | 0.713 |  |  | Table B.5, col Cohen’s d [95% CI], row Psychological Safety (Chat) |
+| T1 | T1 | C | Psychological Safety (Chat) | full sample |  | robustness |  |  |  |  | 0.713 |  |  | Table B.5, col Hedges’ g [95% CI], row Psychological Safety (Chat) |
+| T1 | C |  | Number of messages sent | full sample |  | reference | ✓ |  | 8.0 | 6.0 |  |  |  | text |
+| T1 | T1 | C | Number of messages sent | full sample |  | main | ✓ |  | 6.3 | 4.2 |  |  | < 0.001 | text |
+| T1 | C |  | Words per message | full sample |  | reference | ✓ |  | 10.0 |  |  |  |  | text |
+| T1 | T1 | C | Words per message | full sample |  | main | ✓ |  | 19.6 |  |  |  | < 0.001 | text |
+| T1 | C |  | Proportion rating team climate above neutral | full sample |  | reference | ✓ |  | 67.9 |  |  |  |  | text |
+| T1 | T1 | C | Proportion rating team climate above neutral | full sample |  | main | ✓ |  | 83.5 |  |  |  | < 0.001 | text |
+| T1 | C |  | Interquartile spread of Job Satisfaction | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Interquartile spread of Job Satisfaction | full sample |  | main | ✓ |  |  |  |  |  | 0.429 | text |
+| T1 | C |  | Job Satisfaction | higher English Proficiency vs lower English Proficiency |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × English Proficiency |
+| T1 | T1 | C | Job Satisfaction | higher English Proficiency vs lower English Proficiency |  | main | ✓ |  |  |  | -0.092* | 0.053 |  | Table B.9, col Job Satisfaction, row Human-AI × English Proficiency |
+| T1 | C |  | Job Satisfaction | higher Agreeableness vs lower Agreeableness |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Agreeableness |
+| T1 | T1 | C | Job Satisfaction | higher Agreeableness vs lower Agreeableness |  | main | ✓ |  |  |  | -0.084 | 0.065 |  | Table B.9, col Job Satisfaction, row Human-AI × Agreeableness |
+| T1 | C |  | Job Satisfaction | higher Extraversion vs lower Extraversion |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Extraversion |
+| T1 | T1 | C | Job Satisfaction | higher Extraversion vs lower Extraversion |  | main | ✓ |  |  |  | -0.036 | 0.067 |  | Table B.9, col Job Satisfaction, row Human-AI × Extraversion |
+| T1 | C |  | Job Satisfaction | higher Neuroticism vs lower Neuroticism |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Neuroticism |
+| T1 | T1 | C | Job Satisfaction | higher Neuroticism vs lower Neuroticism |  | main | ✓ |  |  |  | -0.026 | 0.075 |  | Table B.9, col Job Satisfaction, row Human-AI × Neuroticism |
+| T1 | C |  | Job Satisfaction | higher Openness vs lower Openness |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Openness |
+| T1 | T1 | C | Job Satisfaction | higher Openness vs lower Openness |  | main | ✓ |  |  |  | -0.000 | 0.058 |  | Table B.9, col Job Satisfaction, row Human-AI × Openness |
+| T1 | C |  | Job Satisfaction | older vs younger |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Age |
+| T1 | T1 | C | Job Satisfaction | older vs younger |  | main | ✓ |  |  |  | 0.042 | 0.057 |  | Table B.9, col Job Satisfaction, row Human-AI × Age |
+| T1 | C |  | Job Satisfaction | higher Team Working vs lower Team Working |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Team Working |
+| T1 | T1 | C | Job Satisfaction | higher Team Working vs lower Team Working |  | main | ✓ |  |  |  | 0.023 | 0.07 |  | Table B.9, col Job Satisfaction, row Human-AI × Team Working |
+| T1 | C |  | Job Satisfaction | higher AI Use vs lower AI Use |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × AI Use |
+| T1 | T1 | C | Job Satisfaction | higher AI Use vs lower AI Use |  | main | ✓ |  |  |  | 0.347*** | 0.061 |  | Table B.9, col Job Satisfaction, row Human-AI × AI Use |
+| T1 | C |  | Job Satisfaction | Woman vs Man |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Woman |
+| T1 | T1 | C | Job Satisfaction | Woman vs Man |  | main | ✓ |  |  |  | 0.014 | 0.056 |  | Table B.9, col Job Satisfaction, row Human-AI × Woman |
+| T1 | C |  | Job Satisfaction | higher Conscientiousness vs lower Conscientiousness |  | reference | ✓ |  | -0.153 |  |  |  |  | Table B.9, col Job Satisfaction, row Human-AI × Conscientiousness |
+| T1 | T1 | C | Job Satisfaction | higher Conscientiousness vs lower Conscientiousness |  | main | ✓ |  |  |  | 0.054 | 0.064 |  | Table B.9, col Job Satisfaction, row Human-AI × Conscientiousness |
+| T1 | C |  | Job Interest | higher Team Experience vs lower Team Experience |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Team Experience |
+| T1 | T1 | C | Job Interest | higher Team Experience vs lower Team Experience |  | main | ✓ |  |  |  | -0.107 | 0.077 |  | Table B.9, col Job Interest, row Human-AI × Team Experience |
+| T1 | C |  | Job Interest | higher English Proficiency vs lower English Proficiency |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × English Proficiency |
+| T1 | T1 | C | Job Interest | higher English Proficiency vs lower English Proficiency |  | main | ✓ |  |  |  | -0.073 | 0.058 |  | Table B.9, col Job Interest, row Human-AI × English Proficiency |
+| T1 | C |  | Job Interest | higher Agreeableness vs lower Agreeableness |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Agreeableness |
+| T1 | T1 | C | Job Interest | higher Agreeableness vs lower Agreeableness |  | main | ✓ |  |  |  | -0.118* | 0.071 |  | Table B.9, col Job Interest, row Human-AI × Agreeableness |
+| T1 | C |  | Job Interest | higher Extraversion vs lower Extraversion |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Extraversion |
+| T1 | T1 | C | Job Interest | higher Extraversion vs lower Extraversion |  | main | ✓ |  |  |  | -0.008 | 0.075 |  | Table B.9, col Job Interest, row Human-AI × Extraversion |
+| T1 | C |  | Job Interest | higher Neuroticism vs lower Neuroticism |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Neuroticism |
+| T1 | T1 | C | Job Interest | higher Neuroticism vs lower Neuroticism |  | main | ✓ |  |  |  | -0.007 | 0.079 |  | Table B.9, col Job Interest, row Human-AI × Neuroticism |
+| T1 | C |  | Job Interest | higher Openness vs lower Openness |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Openness |
+| T1 | T1 | C | Job Interest | higher Openness vs lower Openness |  | main | ✓ |  |  |  | 0.009 | 0.067 |  | Table B.9, col Job Interest, row Human-AI × Openness |
+| T1 | C |  | Job Interest | older vs younger |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Age |
+| T1 | T1 | C | Job Interest | older vs younger |  | main | ✓ |  |  |  | 0.007 | 0.064 |  | Table B.9, col Job Interest, row Human-AI × Age |
+| T1 | C |  | Job Interest | higher Team Working vs lower Team Working |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Team Working |
+| T1 | T1 | C | Job Interest | higher Team Working vs lower Team Working |  | main | ✓ |  |  |  | -0.000 | 0.082 |  | Table B.9, col Job Interest, row Human-AI × Team Working |
+| T1 | C |  | Job Interest | higher AI Use vs lower AI Use |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × AI Use |
+| T1 | T1 | C | Job Interest | higher AI Use vs lower AI Use |  | main | ✓ |  |  |  | 0.039 | 0.066 |  | Table B.9, col Job Interest, row Human-AI × AI Use |
+| T1 | C |  | Job Interest | Woman vs Man |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Woman |
+| T1 | T1 | C | Job Interest | Woman vs Man |  | main | ✓ |  |  |  | -0.083 | 0.06 |  | Table B.9, col Job Interest, row Human-AI × Woman |
+| T1 | C |  | Job Interest | higher Conscientiousness vs lower Conscientiousness |  | reference | ✓ |  | -0.068 |  |  |  |  | Table B.9, col Job Interest, row Human-AI × Conscientiousness |
+| T1 | T1 | C | Job Interest | higher Conscientiousness vs lower Conscientiousness |  | main | ✓ |  |  |  | 0.102 | 0.069 |  | Table B.9, col Job Interest, row Human-AI × Conscientiousness |
+| T1 | C |  | Job Interest | median of outcome distribution |  | reference | ✓ |  | 5.571 |  |  |  |  | Table 1, col Q50, row Human-AI |
+| T1 | T1 | C | Job Interest | median of outcome distribution |  | main | ✓ |  |  |  | 0.286* | 0.111 |  | Table 1, col Q50, row Human-AI |
+| T1 | C |  | Job Interest | top quartile of outcome distribution |  | reference | ✓ |  | 6.429 |  |  |  |  | Table 1, col Q75, row Human-AI |
+| T1 | T1 | C | Job Interest | top quartile of outcome distribution |  | main | ✓ |  |  |  | 0.286** | 0.109 |  | Table 1, col Q75, row Human-AI |
+| T1 | C |  | Job Satisfaction | bottom quartile of outcome distribution |  | reference | ✓ |  | 3.571 |  |  |  |  | Table 1, col Q25, row Human-AI |
+| T1 | T1 | C | Job Satisfaction | bottom quartile of outcome distribution |  | main | ✓ |  |  |  | 0.429** | 0.149 |  | Table 1, col Q25, row Human-AI |
+| T1 | C |  | Job Satisfaction | median of outcome distribution |  | reference | ✓ |  | 4.571 |  |  |  |  | Table 1, col Q50, row Human-AI |
+| T1 | T1 | C | Job Satisfaction | median of outcome distribution |  | main | ✓ |  |  |  | 0.429*** | 0.119 |  | Table 1, col Q50, row Human-AI |
+| T1 | C |  | Job Satisfaction | top quartile of outcome distribution |  | reference | ✓ |  | 5.429 |  |  |  |  | Table 1, col Q75, row Human-AI |
+| T1 | T1 | C | Job Satisfaction | top quartile of outcome distribution |  | main | ✓ |  |  |  | 0.286*** | 0.079 |  | Table 1, col Q75, row Human-AI |
 
-### Checks: 16 failing, 102 warnings
+### Checks: 64 failing, 181 warnings
 
-- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 67.9 does not appear in its quote
-- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 83.5 does not appear in its quote
-- **fail** `tasks[0].results[44].stats:mean` number_not_in_quote: mean = 81.1 does not appear in its quote
-- **fail** `tasks[0].results[45].stats:mean` number_not_in_quote: mean = 96.1 does not appear in its quote
-- **fail** `tasks[0].results[47].stats:mean` number_not_in_quote: mean = 6.3 does not appear in its quote
-- **fail** `tasks[0].results[47].stats:sd` number_not_in_quote: sd = 4.2 does not appear in its quote
-- **fail** `tasks[0].results[49].stats:mean` number_not_in_quote: mean = 19.6 does not appear in its quote
-- **fail** `tasks[0].results[15]` sign_disagrees: effect_value -0.39 has the opposite sign of mean difference 0.4
-- **fail** `tasks[0].results[17]` sign_disagrees: effect_value -0.62 has the opposite sign of mean difference 0.62
-- **fail** `tasks[0].results[19]` sign_disagrees: effect_value -0.03 has the opposite sign of mean difference 0.03
-- **fail** `estimates[est_job_satisfaction_q50_main]` source_cell_mismatch: effect 0.429 is not printed in the cited cell “0.286*” (Table 1, row “Human-AI”, column “Q50”)
-- **fail** `estimates[est_job_interest_q25_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 1): est_job_interest_q25_main, est_job_satisfaction_q25_main
-- **fail** `estimates[est_job_interest_q50_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 2): est_job_interest_q50_main, est_job_satisfaction_q50_main
-- **fail** `estimates[est_job_interest_q75_main]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 3): est_job_interest_q75_main, est_job_satisfaction_q75_main
-- **fail** `estimates[est_job_satisfaction_q50_main]` se_differs_from_table: se 0.119 but the table prints “(0.111)”
-- **fail** `estimates[est_job_satisfaction_q75_main]` se_differs_from_table: se 0.079 but the table prints “(0.109)”
-- **warn** `tasks[0].results[14].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 1.43 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 1.38 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:sd` number_not_in_quote: sd = 1.22 does not appear in its quote
+- **fail** `tasks[0].results[6].stats:sd` number_not_in_quote: sd = 1.16 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:sd` number_not_in_quote: sd = 1.52 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:sd` number_not_in_quote: sd = 1.59 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:sd` number_not_in_quote: sd = 1.83 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:sd` number_not_in_quote: sd = 1.41 does not appear in its quote
+- **fail** `tasks[0].results[18].stats:sd` number_not_in_quote: sd = 1.03 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:sd` number_not_in_quote: sd = 1.13 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:sd` number_not_in_quote: sd = 1.72 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:sd` number_not_in_quote: sd = 1.35 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:sd` number_not_in_quote: sd = 3.54 does not appear in its quote
+- **fail** `tasks[0].results[23].stats:sd` number_not_in_quote: sd = 3.5 does not appear in its quote
+- **fail** `tasks[0].results[26].stats:mean` number_not_in_quote: mean = 5.696 does not appear in its quote
+- **fail** `tasks[0].results[28].stats:mean` number_not_in_quote: mean = 5.331 does not appear in its quote
+- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 5.989 does not appear in its quote
+- **fail** `tasks[0].results[40].stats:mean` number_not_in_quote: mean = 81.1 does not appear in its quote
+- **fail** `tasks[0].results[41].stats:mean` number_not_in_quote: mean = 96.1 does not appear in its quote
+- **fail** `tasks[0].results[48].stats:mean` number_not_in_quote: mean = 4.571 does not appear in its quote
+- **fail** `tasks[0].results[70].stats:mean` number_not_in_quote: mean = 6.3 does not appear in its quote
+- **fail** `tasks[0].results[70].stats:sd` number_not_in_quote: sd = 4.2 does not appear in its quote
+- **fail** `tasks[0].results[72].stats:mean` number_not_in_quote: mean = 19.6 does not appear in its quote
+- **fail** `tasks[0].results[73].stats:mean` number_not_in_quote: mean = 67.9 does not appear in its quote
+- **fail** `tasks[0].results[74].stats:mean` number_not_in_quote: mean = 83.5 does not appear in its quote
+- **fail** `tasks[0].results[77].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[79].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[81].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[83].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[85].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[87].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[89].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[91].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[93].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[95].stats:mean` number_not_in_quote: mean = -0.153 does not appear in its quote
+- **fail** `tasks[0].results[97].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[99].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[101].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[103].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[105].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[107].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[109].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[111].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[113].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[115].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[117].stats:mean` number_not_in_quote: mean = -0.068 does not appear in its quote
+- **fail** `tasks[0].results[119].stats:mean` number_not_in_quote: mean = 5.571 does not appear in its quote
+- **fail** `tasks[0].results[121].stats:mean` number_not_in_quote: mean = 6.429 does not appear in its quote
+- **fail** `tasks[0].results[123].stats:mean` number_not_in_quote: mean = 3.571 does not appear in its quote
+- **fail** `tasks[0].results[125].stats:mean` number_not_in_quote: mean = 4.571 does not appear in its quote
+- **fail** `tasks[0].results[127].stats:mean` number_not_in_quote: mean = 5.429 does not appear in its quote
+- **fail** `tasks[0].results[1]` sign_disagrees: effect_value -0.26 has the opposite sign of mean difference 0.25
+- **fail** `tasks[0].results[6]` sign_disagrees: effect_value -0.39 has the opposite sign of mean difference 0.38
+- **fail** `tasks[0].results[9]` sign_disagrees: effect_value -0.29 has the opposite sign of mean difference 0.29
+- **fail** `tasks[0].results[11]` sign_disagrees: effect_value -0.84 has the opposite sign of mean difference 0.84
+- **fail** `tasks[0].results[19]` sign_disagrees: effect_value -0.39 has the opposite sign of mean difference 0.4
+- **fail** `tasks[0].results[21]` sign_disagrees: effect_value -0.62 has the opposite sign of mean difference 0.62
+- **fail** `tasks[0].results[23]` sign_disagrees: effect_value -0.03 has the opposite sign of mean difference 0.03
+- **fail** `estimates[E57_1]` source_cell_mismatch: effect 0.429 is not printed in the cited cell “0.286*” (Table 1, row “Human-AI”, column “Q50”)
+- **fail** `estimates[est_27]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 1): est_27, E56_1
+- **fail** `estimates[E54_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 2): E54_1, E57_1
+- **fail** `estimates[E55_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 3): E55_1, E58_1
+- **fail** `estimates[E57_1]` se_differs_from_table: se 0.119 but the table prints “(0.111)”
+- **fail** `estimates[E58_1]` se_differs_from_table: se 0.079 but the table prints “(0.109)”
+- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.09 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.058 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.08 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.11 is on the cited page but not in the quote
 - **warn** `tasks[0].results[18].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
 - **warn** `tasks[0].results[19].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
 - **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.22 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 983 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 0.081 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 1058 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 0.113 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 1047 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.124 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 1051 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:se` number_on_page_not_in_quote: se = 0.111 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:se` number_on_page_not_in_quote: se = 0.149 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:se` number_on_page_not_in_quote: se = 0.111 is on the cited page but not in the quote
-- **warn** `tasks[0].results[57].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[57].effect:se` number_on_page_not_in_quote: se = 0.109 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[59].effect:se` number_on_page_not_in_quote: se = 0.149 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].effect:se` number_on_page_not_in_quote: se = 0.119 is on the cited page but not in the quote
-- **warn** `tasks[0].results[63].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[63].effect:se` number_on_page_not_in_quote: se = 0.079 is on the cited page but not in the quote
-- **warn** `tasks[0].results[65].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[65].effect:se` number_on_page_not_in_quote: se = 0.077 is on the cited page but not in the quote
-- **warn** `tasks[0].results[67].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[67].effect:se` number_on_page_not_in_quote: se = 0.058 is on the cited page but not in the quote
-- **warn** `tasks[0].results[69].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[69].effect:se` number_on_page_not_in_quote: se = 0.071 is on the cited page but not in the quote
-- **warn** `tasks[0].results[71].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[71].effect:se` number_on_page_not_in_quote: se = 0.075 is on the cited page but not in the quote
-- **warn** `tasks[0].results[73].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[73].effect:se` number_on_page_not_in_quote: se = 0.079 is on the cited page but not in the quote
-- **warn** `tasks[0].results[75].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[75].effect:se` number_on_page_not_in_quote: se = 0.067 is on the cited page but not in the quote
-- **warn** `tasks[0].results[77].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[77].effect:se` number_on_page_not_in_quote: se = 0.064 is on the cited page but not in the quote
-- **warn** `tasks[0].results[79].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[79].effect:se` number_on_page_not_in_quote: se = 0.082 is on the cited page but not in the quote
-- **warn** `tasks[0].results[81].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[81].effect:se` number_on_page_not_in_quote: se = 0.066 is on the cited page but not in the quote
-- **warn** `tasks[0].results[83].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[83].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
-- **warn** `tasks[0].results[85].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[85].effect:se` number_on_page_not_in_quote: se = 0.069 is on the cited page but not in the quote
-- **warn** `tasks[0].results[87].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[87].effect:se` number_on_page_not_in_quote: se = 0.068 is on the cited page but not in the quote
-- **warn** `tasks[0].results[89].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[89].effect:se` number_on_page_not_in_quote: se = 0.053 is on the cited page but not in the quote
-- **warn** `tasks[0].results[91].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[91].effect:se` number_on_page_not_in_quote: se = 0.065 is on the cited page but not in the quote
-- **warn** `tasks[0].results[93].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
-- **warn** `tasks[0].results[93].effect:se` number_on_page_not_in_quote: se = 0.067 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.1 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].stats:n` number_on_page_not_in_quote: n = 698 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].stats:n` number_on_page_not_in_quote: n = 393 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.22 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 983 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.081 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 1058 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.113 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 1047 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.124 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 1051 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.111 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 1029 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 1029 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.068 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:se` number_on_page_not_in_quote: se = 0.149 is on the cited page but not in the quote
+- **warn** `tasks[0].results[78].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[78].effect:se` number_on_page_not_in_quote: se = 0.053 is on the cited page but not in the quote
+- **warn** `tasks[0].results[80].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[80].effect:se` number_on_page_not_in_quote: se = 0.065 is on the cited page but not in the quote
+- **warn** `tasks[0].results[82].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[82].effect:se` number_on_page_not_in_quote: se = 0.067 is on the cited page but not in the quote
+- **warn** `tasks[0].results[84].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[84].effect:se` number_on_page_not_in_quote: se = 0.075 is on the cited page but not in the quote
+- **warn** `tasks[0].results[86].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[86].effect:se` number_on_page_not_in_quote: se = 0.058 is on the cited page but not in the quote
+- **warn** `tasks[0].results[88].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[88].effect:se` number_on_page_not_in_quote: se = 0.057 is on the cited page but not in the quote
+- **warn** `tasks[0].results[90].effect:n_obs` number_on_page_not_in_quote: n_obs = 1091 is on the cited page but not in the quote
+- **warn** `tasks[0].results[90].effect:se` number_on_page_not_in_quote: se = 0.07 is on the cited page but not in the quote
 - …

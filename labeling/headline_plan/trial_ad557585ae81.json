@@ -1,55 +1,227 @@
 {
  "record_id": "ad557585ae81",
  "title": "Cognitive offloading and the speedup illusion in human-AI interaction",
- "at": "2026-11-17 16:12",
+ "at": "2026-12-01 00:02",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 18215,
-  "output_tokens": 2028,
-  "thinking_tokens": 8637
+  "input_tokens": 26969,
+  "output_tokens": 3590,
+  "thinking_tokens": 17496
  },
- "cost": 0.16441,
+ "cost": 0.30697,
  "tasks": [
+  {
+   "quote": "In the prediction sample, participants were randomly assigned to one of two hypothetical conditions. Without having to complete the task... predict how long it would take",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Prediction of completion times",
+   "description": "Participants read task descriptions and predicted completion times for themselves and for using external assistance, without actually completing the tasks.",
+   "sample": "401 US adults from Prolific",
+   "check": "fragments"
+  },
   {
    "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
    "page": 2,
-   "task_id": "T1",
+   "task_id": "T2",
    "name": "Completion of cognitive tasks",
-   "description": "Participants completed 24 cognitive tasks spanning four categories (Information Seeking, Information Processing & Synthesis, Procedural Guidance & Execution, Content Creation & Transformation) and two difficulty levels. (A separate prediction sample of 401 participants predicted completion times to establish a 'speedup illusion'; as they did not use AI, their predictions are not listed as outcomes).",
+   "description": "Participants completed a randomized mix of easy and difficult cognitive tasks either independently or with AI assistance.",
    "sample": "836 US adults from Prolific",
+   "check": "page"
+  },
+  {
+   "quote": "To investigate whether people’s predictions of completion times with AI assistance is aligned with reality, we fit the following linear mixed-effect model: time ∼ condition ∗ type + difficulty",
+   "page": 3,
+   "task_id": "T3",
+   "name": "Comparison of predicted and actual times",
+   "description": "Pooled over task_1 and task_2 to compare participants' predicted completion times with actual completion times.",
+   "sample": "1237 US adults from Prolific",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "quote": "a participant was asked to predict how long it would take to complete the task independently",
    "page": 2,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Independent completion",
+   "label": "Predict independent completion",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Completed tasks independently without AI assistance.",
-   "sample": "US adults from Prolific",
+   "treatment": "Predict how long it would take to complete the task independently",
+   "sample": "Prediction sample participants",
+   "n": 401,
+   "n_quote": "401 in the prediction sample",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "or with assistance from another human participant.",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Predict human assistance",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Predict how long it would take to complete the task with assistance from another human participant",
+   "sample": "Subset of prediction sample",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "quote": "and with AI assistance",
    "page": 2,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
+   "label": "Predict AI assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Predict how long it would take to complete the task with AI assistance",
+   "sample": "Subset of prediction sample",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants were randomly assigned to complete tasks either independently",
+   "page": 2,
+   "arm_id": "C3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Independent completion",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Complete tasks independently without assistance",
+   "sample": "Completion sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
    "label": "AI assistance",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Completed tasks with an embedded chat interface with GPT-4o.",
-   "sample": "US adults from Prolific",
+   "treatment": "Complete tasks with an embedded chat interface with GPT-4o",
+   "sample": "Completion sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
+   "page": 6,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Prompts not copied",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Prompts to the AI that were not directly copied from the instructions",
+   "sample": "Completion sample participants in the AI condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Out of all the prompts, 18.5% were directly copied and pasted from the instructions.",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Prompts copied",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Prompts directly copied and pasted from the instructions",
+   "sample": "Completion sample participants in the AI condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "predicted and actual completion times for the independent completion condition",
+   "page": 3,
+   "arm_id": "C5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Predicted independent time",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Prediction of independent completion time",
+   "sample": "Prediction sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "predicted time for the AI condition",
+   "page": 3,
+   "arm_id": "C6",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Predicted AI time",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Prediction of AI-assisted completion time",
+   "sample": "Prediction sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we found no significant difference between the actual and predicted completion times in the independent completion condition",
+   "page": 3,
+   "arm_id": "T4",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Actual independent time",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Actual completion times in the independent completion condition",
+   "sample": "Completion sample participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times",
+   "page": 3,
+   "arm_id": "T5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Actual AI time",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Actual completion time in the AI assistance condition",
+   "sample": "Completion sample participants",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -58,13 +230,45 @@
  ],
  "outcomes": [
   {
+   "quote": "participants predicted how long tasks would take (independently or with assistance)",
+   "page": 1,
+   "outcome_id": "out_t1_time",
+   "measure": "Predicted completion time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Self-reported prediction of how long tasks would take",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants also stated whether they would choose to complete the task independently or with the external assistance",
+   "page": 2,
+   "outcome_id": "out_t1_pref",
+   "measure": "Assistance preference",
+   "unit": "choice share",
+   "direction": "neutral",
+   "how_measured": "Self-reported choice of assistance type",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
    "quote": "We used a hidden timer to record the completion time for each task.",
    "page": 2,
-   "outcome_id": "O1",
+   "outcome_id": "out_t2_time",
    "measure": "Actual completion time",
    "unit": "seconds",
    "direction": "down",
-   "how_measured": "Hidden timer recording the completion time for each task.",
+   "how_measured": "Hidden timer recording completion time",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -74,16 +278,32 @@
    "check": "page"
   },
   {
-   "quote": "After the completion of each task, participants answered the 5-question version of the NASA-TLX, a measure of subjective effort",
+   "quote": "participants answered the 5-question version of the NASA-TLX, a measure of subjective effort",
    "page": 2,
-   "outcome_id": "O2",
-   "measure": "Subjective mental effort",
-   "unit": "points on a 7-point scale",
+   "outcome_id": "out_t2_effort",
+   "measure": "Subjective mental effort (NASA-TLX)",
+   "unit": "7-point scale",
    "direction": "down",
-   "how_measured": "5-question version of the NASA-TLX",
+   "how_measured": "5-question version of the NASA-TLX scale answered after task completion",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "where time is the prediction or completion times in seconds",
+   "page": 3,
+   "outcome_id": "out_t3_time",
+   "measure": "Completion time (predicted or actual)",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Self-reported predictions or hidden timer measurements pooled together",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
@@ -92,114 +312,1306 @@
  ],
  "estimands": [
   {
-   "quote": "Furthermore, while AI assistance did not reduce actual completion times, it reduced people’s experienced subjective effort.",
-   "page": 1,
-   "estimand_id": "E1",
+   "quote": "people expect AI assistance to reduce task completion times by 68.5 seconds",
+   "page": 2,
+   "estimand_id": "est_t1_ai_time",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "out_t1_time",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time",
+   "check": "page"
+  },
+  {
+   "quote": "(8 of the 24 tasks). dependent completion to take significantly longer than completion with the help of another participant",
+   "page": 3,
+   "estimand_id": "est_t1_human_time",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "human_vs_no_ai",
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_human versus arm_t1_indep on Predicted completion time",
+   "model_quote": "estimated independent completion to take significantly longer than completion with the help of another participant",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "the difference is significantly greater for AI assistance than for another participant",
+   "page": 3,
+   "estimand_id": "est_t1_ai_human_time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_t1_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai_vs_human_aid",
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_human on Predicted completion time",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "people preferred AI assistance more than assistance from another participant",
+   "page": 3,
+   "estimand_id": "est_t1_ai_human_pref",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_t1_pref",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai_vs_human_aid",
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_human on Assistance preference",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "difference between the predicted independent versus assisted completion times for item 3",
+   "page": 4,
+   "estimand_id": "est_t1_nfc3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "low NFC item 3 vs high NFC item 3",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time, for low NFC item 3 vs high NFC item 3",
+   "check": "page"
+  },
+  {
+   "quote": "and item 4 (“I would rather do something that requires little thought",
+   "page": 4,
+   "estimand_id": "est_t1_nfc4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "low NFC item 4 vs high NFC item 4",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time, for low NFC item 4 vs high NFC item 4",
+   "check": "page"
+  },
+  {
+   "quote": "which contradicted with people's prediction that AI assistance should speed up the task by more than 2 minutes",
+   "page": 4,
+   "estimand_id": "est_t1_logic",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_t1_time",
+   "subgroup": "Logic problem",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_1, arm_t1_ai versus arm_t1_indep on Predicted completion time, for Logic problem",
+   "check": "page"
+  },
+  {
+   "quote": "task completion with AI assistance was faster by 26.14 seconds... on difficult tasks",
+   "page": 3,
+   "estimand_id": "est_t2_ai_diff",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "Difficult",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for Difficult",
+   "check": "fragments"
+  },
+  {
+   "quote": "but no difference between independent completion time and AI-assisted completion time was found for easy tasks",
+   "page": 3,
+   "estimand_id": "est_t2_ai_easy",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "Easy",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for Easy",
+   "check": "page"
+  },
+  {
+   "quote": "For the same question, AI-assisted completion times were significantly longer",
+   "page": 4,
+   "estimand_id": "est_t2_logic",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "Logic problem",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for Logic problem",
+   "check": "page"
+  },
+  {
+   "quote": "NASA-TLX average (higher means more effortful) lowered by 0.61 points",
+   "page": 4,
+   "estimand_id": "est_t2_effort",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX)",
+   "check": "page"
+  },
+  {
+   "quote": "Copying and pasting did not significantly reduce completion time",
+   "page": 4,
+   "estimand_id": "est_t2_copy_time",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_t2_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai_copy versus arm_t2_ai_nocopy on Actual completion time",
+   "check": "page"
+  },
+  {
+   "quote": "but it reduced NASA-TLX (average) by 0.14 points",
+   "page": 4,
+   "estimand_id": "est_t2_copy_effort",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In task_2, arm_t2_ai_copy versus arm_t2_ai_nocopy on Subjective mental effort (NASA-TLX)",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left)",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q3G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C1Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C1Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C1Q3G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "where 1 is easy",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "per task in terms of time",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "per task in terms of time (left) and NASA-TLX (right)",
+   "page": 5,
+   "estimand_id": "est_t2_time_C2Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C2Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C2Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "measured by NASA-TLX",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "C denotes category, Q denotes question",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "and G denotes difficulty level",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "where 1 is easy.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C3Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C3Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C3Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q1G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "effort in the independent and AI conditions",
+   "page": 4,
+   "estimand_id": "est_t2_time_C4Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q1G2",
+   "model_quote": "between independent and AI conditions",
+   "check": "snapped"
+  },
+  {
+   "quote": "for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q2G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy",
+   "page": 5,
+   "estimand_id": "est_t2_time_C4Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_time",
+   "subgroup": "C4Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Actual completion time, for C4Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right)",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "ordered by effect size. The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "(C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q3G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C1Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C1Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C1Q3G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "(left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks. AI assistance leads to offloading",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "(measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q3G1",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C2Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C2Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C2Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question,",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q1G2",
+   "check": "page"
+  },
+  {
+   "quote": "and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q2G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size. The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C3Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C3Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C3Q3G2",
+   "check": "page"
+  },
+  {
+   "quote": "(C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q1G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q1G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q1G1",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q1G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q1G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q1G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q2G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q2G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q2G1",
+   "check": "page"
+  },
+  {
+   "quote": "The completion time difference is only significant for 3 tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q2G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q2G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q2G2",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy).",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q3G1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q3G1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q3G1",
+   "check": "page"
+  },
+  {
+   "quote": "Dot plots showing completion time differences and NASA-TLX differences between independent and AI conditions for individual tasks.",
+   "page": 5,
+   "estimand_id": "est_t2_effort_C4Q3G2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_t2_effort",
+   "subgroup": "C4Q3G2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In task_2, arm_t2_ai versus arm_t2_indep on Subjective mental effort (NASA-TLX), for C4Q3G2",
+   "check": "not_found"
+  },
+  {
+   "quote": "actual completion time was almost one minute greater than the predicted time",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for full sample.",
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual)",
    "check": "page"
   },
   {
-   "quote": "task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks",
+   "quote": "no significant difference between the actual and predicted completion times in the independent completion condition",
    "page": 3,
-   "estimand_id": "E2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "difficult tasks",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for difficult tasks.",
-   "check": "page"
-  },
-  {
-   "quote": "no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
-   "page": 3,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "easy tasks",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for easy tasks.",
-   "check": "page"
-  },
-  {
-   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
-   "page": 5,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "each of the 24 individual tasks",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for each of the 24 individual tasks.",
-   "check": "page"
-  },
-  {
-   "quote": "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average",
-   "page": 4,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "estimand_id": "est_t3_indep_actual_pred",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_t3_time",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_3, arm_t3_comp_indep versus arm_t3_pred_indep on Completion time (predicted or actual)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The speedup illusion holds across all four task categories and both difficulty levels.",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_easy",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "Easy",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
    "exhibits": [],
-   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Subjective mental effort, for full sample.",
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for Easy",
    "check": "page"
   },
   {
-   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
-   "page": 5,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "each of the 24 individual tasks",
+   "quote": "holds across all four task categories and both difficulty levels.",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_diff",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "Difficult",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for Difficult",
+   "check": "page"
+  },
+  {
+   "quote": "The speedup illusion holds across all four task categories",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C1",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C1",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C1",
+   "check": "page"
+  },
+  {
+   "quote": "across all four task categories",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C2",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C2",
+   "check": "page"
+  },
+  {
+   "quote": "The speedup illusion holds across all four task categories and both difficulty",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C3",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C3",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C3",
+   "check": "page"
+  },
+  {
+   "quote": "holds across all four task categories and both",
+   "page": 3,
+   "estimand_id": "est_t3_ai_actual_pred_C4",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C4",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_ai versus arm_t3_pred_ai on Completion time (predicted or actual), for C4",
+   "check": "page"
+  },
+  {
+   "quote": "participants underestimated their completion time for C2",
+   "page": 3,
+   "estimand_id": "est_t3_indep_actual_pred_C2",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C2",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Subjective mental effort, for each of the 24 individual tasks.",
-   "check": "page"
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_indep versus arm_t3_pred_indep on Completion time (predicted or actual), for C2",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "but overestimated for C4",
+   "page": 3,
+   "estimand_id": "est_t3_indep_actual_pred_C4",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_t3_time",
+   "subgroup": "C4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "actual_vs_predicted",
+   "exhibits": [],
+   "statement": "In task_3, arm_t3_comp_indep versus arm_t3_pred_indep on Completion time (predicted or actual), for C4",
+   "check": "page",
+   "contrast_type_model": "other"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_E2_1",
-   "estimand_id": "E2",
+   "estimate_id": "est_t1_ai_time_main",
+   "estimand_id": "est_t1_ai_time",
    "role": "main",
-   "why_role": "The only reported estimate for the effect of AI assistance on completion time for difficult tasks.",
+   "why_role": "Main text result for the predicted completion time with AI versus independent.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 2
+   },
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "68.5",
+   "effect_value": 68.5,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 3.37,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": "z=20.34",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Our model reveals that people expect AI assistance to reduce task completion times by 68.5 seconds (β=68.5, SE=3.37, z=20.34, p<0.001).",
+   "page": 2,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t1_ai_human_pref_main",
+   "estimand_id": "est_t1_ai_human_pref",
+   "role": "main",
+   "why_role": "Main text result for assistance preference.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -207,7 +1619,207 @@
     "row": null,
     "page": 3
    },
-   "specification": "Linear mixed-effect model for difficult tasks",
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.37",
+   "effect_value": 1.37,
+   "effect_type": "regression_coefficient",
+   "effect_units": "coefficient",
+   "se": 0.26,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": "z=5.34",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The finding is consistent with participants’ stated preferences: when asked how they would complete the task, people preferred AI assistance more than assistance from another participant (β=1.37, SE=0.26, z=5.34, p<0.001).",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t1_nfc3_main",
+   "estimand_id": "est_t1_nfc3",
+   "role": "main",
+   "why_role": "Main text result for interaction with NFC item 3.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "regression interaction coefficient",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−6.55",
+   "effect_value": -6.55,
+   "effect_type": "interaction",
+   "effect_units": "seconds",
+   "se": 3.14,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": "t=−2.11",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t1_nfc4_main",
+   "estimand_id": "est_t1_nfc4",
+   "role": "main",
+   "why_role": "Main text result for interaction with NFC item 4.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "regression interaction coefficient",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−6.66",
+   "effect_value": -6.66,
+   "effect_type": "interaction",
+   "effect_units": "seconds",
+   "se": 3.19,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": "z=−2.049",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Specifically, we focus on the prediction sample and identify negative coefficients for the difference between the predicted independent versus assisted completion times for item 3 (“thinking is not my idea of fun”; β=−6.55, SE=3.14, t=−2.11, p<0.05) and item 4 (“I would rather do something that requires little thought than something that is sure to challenge my thinking abilities”; β=−6.66, SE=3.19, z=−2.049, p<0.05) of the NFC scale.",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t1_logic_main",
+   "estimand_id": "est_t1_logic",
+   "role": "main",
+   "why_role": "Main text result for the logic problem prediction.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "136.31",
+   "effect_value": 136.31,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 14.2,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": "z=9.59",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t2_ai_diff_main",
+   "estimand_id": "est_t2_ai_diff",
+   "role": "main",
+   "why_role": "Main text result for actual completion time difference on difficult tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "mean difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -231,17 +1843,25 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9,z=2.19,p<0.05) on difficult tasks",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks, but no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
    "page": 3,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_E5_1",
-   "estimand_id": "E5",
+   "estimate_id": "est_t2_logic_main",
+   "estimand_id": "est_t2_logic",
    "role": "main",
-   "why_role": "The only reported estimate for the effect of AI assistance on subjective mental effort across all tasks.",
+   "why_role": "Main text result for actual completion time on the logic problem.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -249,7 +1869,57 @@
     "row": null,
     "page": 4
    },
-   "specification": "Comparison of NASA-TLX scores",
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−110.66",
+   "effect_value": -110.66,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 35.1,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": "z=−3.16",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "For the same question, AI-assisted completion times were significantly longer (β=−110.66, SE=35.1, z=−3.16, p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2, z=9.59, p<0.001).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t2_effort_main",
+   "estimand_id": "est_t2_effort",
+   "role": "main",
+   "why_role": "Main text result for the overall subjective mental effort reduction.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "mean difference",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -273,11 +1943,269 @@
    "cell_as_printed": null,
    "se_cell_as_printed": null,
    "sign_as_printed": "effect_of_ai",
-   "quote": "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059,t=−10.38,p<0.001).",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, the two measurements differ fundamentally: while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average (higher means more effortful) lowered by 0.61 points on a 7-point scale (SE=0.059, t=−10.38, p<0.001).",
    "page": 4,
    "text_quote": null,
    "text_page": null,
    "check": "page"
+  },
+  {
+   "estimate_id": "est_t2_copy_effort_main",
+   "estimand_id": "est_t2_copy_effort",
+   "role": "main",
+   "why_role": "Main text result for observational comparison of effort by prompt copying.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "mean difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.14",
+   "effect_value": 0.14,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": 0.058,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": "z=2.38",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Copying and pasting did not significantly reduce completion time, but it reduced NASA-TLX (average) by 0.14 points (SE=0.058, z=2.38, p<0.05).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_ai_actual_pred_main",
+   "estimand_id": "est_t3_ai_actual_pred",
+   "role": "main",
+   "why_role": "Main text result comparing actual to predicted AI time.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "57.8",
+   "effect_value": 57.8,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 8.79,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": "z=6.57",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We found that people failed to reliably calibrate how much time AI assistance saves (Figure 2): the actual completion time was almost one minute greater than the predicted time (β=57.8, SE=8.79, z=6.57, p<0.001).",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_indep_actual_pred_main",
+   "estimand_id": "est_t3_indep_actual_pred",
+   "role": "main",
+   "why_role": "Main text result comparing actual to predicted independent time.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−2.52",
+   "effect_value": -2.52,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 8.83,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.775,
+   "p_reported": null,
+   "statistic": "z=−0.29",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In stark contrast to the AI assistance condition, we found no significant difference between the actual and predicted completion times in the independent completion condition (β=−2.52, SE=8.83, z=−0.29 ,p=0.775), which suggests that people’s predictions are generally accurate.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_indep_actual_pred_C2_main",
+   "estimand_id": "est_t3_indep_actual_pred_C2",
+   "role": "main",
+   "why_role": "Main text result for actual vs predicted independent time on C2 tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "29.2",
+   "effect_value": 29.2,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 11.7,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": "z=2.49",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_t3_indep_actual_pred_C4_main",
+   "estimand_id": "est_t3_indep_actual_pred_C4",
+   "role": "main",
+   "why_role": "Main text result for actual vs predicted independent time on C4 tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "linear mixed-effects model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−24.25",
+   "effect_value": -24.25,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 11.7,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": "z=−2.07",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, two category-wide differences emerge: participants underestimated their completion time for C2 (β=29.2, SE=11.7, z=2.49, p<0.05) but overestimated for C4 (β=−24.25, SE=11.7, z=−2.07, p<0.05 ).",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
   }
  ],
  "units": [
@@ -289,25 +2217,38 @@
     [
      "T1",
      "C"
+    ],
+    [
+     "C2",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
     ]
    ],
    "outcomes": [
-    "O1"
+    "out_t1_time"
    ],
    "estimands": [
-    "E1",
-    "E2",
-    "E3",
-    "E4"
+    "est_t1_ai_time",
+    "est_t1_human_time",
+    "est_t1_ai_human_time",
+    "est_t1_nfc3",
+    "est_t1_nfc4",
+    "est_t1_logic"
    ],
    "estimates": [
-    "est_E2_1"
+    "est_t1_ai_time_main",
+    "est_t1_nfc3_main",
+    "est_t1_nfc4_main",
+    "est_t1_logic_main"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We used a hidden timer to record the completion time for each task. After the completion of each task, participants answered the 5-question version of the NASA- TLX, a measure of subjective effort (Hart & Staveland, 1988).",
-    "level_page": 2,
+    "level_quote": "In the prediction sample, participants predicted how long tasks would take (independently or with assistance); in the completion sample, they actually completed the tasks themselves, either independently or with AI assistance.",
+    "level_page": 1,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
@@ -317,13 +2258,14 @@
      "None"
     ],
     "contrast_types": [
-     "ai_vs_no_ai"
+     "ai_vs_no_ai",
+     "interaction"
     ],
     "cluster_levels": [],
     "arms": [
      {
       "arm_id": "C",
-      "label": "Independent completion",
+      "label": "Predict independent completion",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
@@ -331,20 +2273,33 @@
       "ai_measure": null,
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of the US adult population",
+      "sample_population": "prediction sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Predict human assistance",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "prediction sample",
       "n_arm": null
      },
      {
       "arm_id": "T1",
-      "label": "AI assistance",
+      "label": "Predict AI assistance",
       "is_reference": false,
-      "ai_model": "GPT-4o",
+      "ai_model": null,
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of the US adult population",
+      "sample_population": "prediction sample",
       "n_arm": null
      }
     ]
@@ -353,27 +2308,26 @@
   {
    "id": "U2",
    "task": "T1",
-   "category": "secondary_outcome",
+   "category": "adoption_usage",
    "arm_pairs": [
     [
      "T1",
-     "C"
+     "C2"
     ]
    ],
    "outcomes": [
-    "O2"
+    "out_t1_pref"
    ],
    "estimands": [
-    "E5",
-    "E6"
+    "est_t1_ai_human_pref"
    ],
    "estimates": [
-    "est_E5_1"
+    "est_t1_ai_human_pref_main"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "We used a hidden timer to record the completion time for each task. After the completion of each task, participants answered the 5-question version of the NASA- TLX, a measure of subjective effort (Hart & Staveland, 1988).",
+    "level_quote": "For each task, participants also stated whether they would choose to complete the task independently or with the external assistance of AI/human.",
     "level_page": 2,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -389,7 +2343,106 @@
     "cluster_levels": [],
     "arms": [
      {
-      "arm_id": "C",
+      "arm_id": "C2",
+      "label": "Predict human assistance",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "prediction sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Predict AI assistance",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "prediction sample",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C3"
+    ],
+    [
+     "T3",
+     "C4"
+    ]
+   ],
+   "outcomes": [
+    "out_t2_time"
+   ],
+   "estimands": [
+    "est_t2_ai_diff",
+    "est_t2_ai_easy",
+    "est_t2_logic",
+    "est_t2_copy_time",
+    "est_t2_time_C1Q1G1",
+    "est_t2_time_C1Q1G2",
+    "est_t2_time_C1Q2G1",
+    "est_t2_time_C1Q2G2",
+    "est_t2_time_C1Q3G1",
+    "est_t2_time_C1Q3G2",
+    "est_t2_time_C2Q1G1",
+    "est_t2_time_C2Q1G2",
+    "est_t2_time_C2Q2G1",
+    "est_t2_time_C2Q2G2",
+    "est_t2_time_C2Q3G1",
+    "est_t2_time_C2Q3G2",
+    "est_t2_time_C3Q1G1",
+    "est_t2_time_C3Q1G2",
+    "est_t2_time_C3Q2G1",
+    "est_t2_time_C3Q2G2",
+    "est_t2_time_C3Q3G1",
+    "est_t2_time_C3Q3G2",
+    "est_t2_time_C4Q1G1",
+    "est_t2_time_C4Q1G2",
+    "est_t2_time_C4Q2G1",
+    "est_t2_time_C4Q2G2",
+    "est_t2_time_C4Q3G1",
+    "est_t2_time_C4Q3G2"
+   ],
+   "estimates": [
+    "est_t2_ai_diff_main",
+    "est_t2_logic_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We used a hidden timer to record the completion time for each task.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "association"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
       "label": "Independent completion",
       "is_reference": true,
       "ai_model": null,
@@ -398,11 +2451,24 @@
       "ai_measure": null,
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of the US adult population",
+      "sample_population": "completion sample",
       "n_arm": null
      },
      {
-      "arm_id": "T1",
+      "arm_id": "C4",
+      "label": "Prompts not copied",
+      "is_reference": true,
+      "ai_model": "GPT-4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
       "label": "AI assistance",
       "is_reference": false,
       "ai_model": "GPT-4o",
@@ -411,7 +2477,252 @@
       "ai_measure": "experimental_access",
       "sample_population_type": "crowdworkers_online_panel",
       "sample_expertise": "novice",
-      "sample_population": "representative sample of the US adult population",
+      "sample_population": "completion sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Prompts copied",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T2",
+     "C3"
+    ],
+    [
+     "T3",
+     "C4"
+    ]
+   ],
+   "outcomes": [
+    "out_t2_effort"
+   ],
+   "estimands": [
+    "est_t2_effort",
+    "est_t2_copy_effort",
+    "est_t2_effort_C1Q1G1",
+    "est_t2_effort_C1Q1G2",
+    "est_t2_effort_C1Q2G1",
+    "est_t2_effort_C1Q2G2",
+    "est_t2_effort_C1Q3G1",
+    "est_t2_effort_C1Q3G2",
+    "est_t2_effort_C2Q1G1",
+    "est_t2_effort_C2Q1G2",
+    "est_t2_effort_C2Q2G1",
+    "est_t2_effort_C2Q2G2",
+    "est_t2_effort_C2Q3G1",
+    "est_t2_effort_C2Q3G2",
+    "est_t2_effort_C3Q1G1",
+    "est_t2_effort_C3Q1G2",
+    "est_t2_effort_C3Q2G1",
+    "est_t2_effort_C3Q2G2",
+    "est_t2_effort_C3Q3G1",
+    "est_t2_effort_C3Q3G2",
+    "est_t2_effort_C4Q1G1",
+    "est_t2_effort_C4Q1G2",
+    "est_t2_effort_C4Q2G1",
+    "est_t2_effort_C4Q2G2",
+    "est_t2_effort_C4Q3G1",
+    "est_t2_effort_C4Q3G2"
+   ],
+   "estimates": [
+    "est_t2_effort_main",
+    "est_t2_copy_effort_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "After the completion of each task, participants answered the 5-question version of the NASA- TLX, a measure of subjective effort (Hart & Staveland, 1988).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "association"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Independent completion",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C4",
+      "label": "Prompts not copied",
+      "is_reference": true,
+      "ai_model": "GPT-4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "AI assistance",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Prompts copied",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T3",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T5",
+     "C6"
+    ],
+    [
+     "T4",
+     "C5"
+    ]
+   ],
+   "outcomes": [
+    "out_t3_time"
+   ],
+   "estimands": [
+    "est_t3_ai_actual_pred",
+    "est_t3_indep_actual_pred",
+    "est_t3_ai_actual_pred_easy",
+    "est_t3_ai_actual_pred_diff",
+    "est_t3_ai_actual_pred_C1",
+    "est_t3_ai_actual_pred_C2",
+    "est_t3_ai_actual_pred_C3",
+    "est_t3_ai_actual_pred_C4",
+    "est_t3_indep_actual_pred_C2",
+    "est_t3_indep_actual_pred_C4"
+   ],
+   "estimates": [
+    "est_t3_ai_actual_pred_main",
+    "est_t3_indep_actual_pred_main",
+    "est_t3_indep_actual_pred_C2_main",
+    "est_t3_indep_actual_pred_C4_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We can compare the predicted and actualt H (τ)and tA(τ)to ascertain whether people are well-calibrated about their independent and AI-assisted completion times, respectively.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C5",
+      "label": "Predicted independent time",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "prediction sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C6",
+      "label": "Predicted AI time",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "prediction sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Actual independent time",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Actual AI time",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "completion sample",
       "n_arm": null
      }
     ]
@@ -419,14 +2730,36 @@
   }
  ],
  "task_evidence": {
-  "T1": [
+  "task_1": [
+   {
+    "chunk": "P5",
+    "page": 1,
+    "text": "Based on the metacognitive access argument (Overgaard & Sandberg, 2012), we hypothesize that there is anasymmetric miscalibration: people are reasonably calibrated about their own completion times but systematically underestimate the AI-assisted time. To test the hypothesis, we collected data for predicted and actual completion times for both independent and AI-assisted work. We conducted a pre-registered, large-scale behavioral study (N=1,237) 1 to test the prediction. In the prediction sample, participants predicted how long tasks would take (independently or with assistance); in the completion sample, they actually completed the tasks themselves, either independently or with AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P6",
+    "page": 1,
+    "text": "Tasks spanned four categories of cognitive work, from simple information retrieval to content creation. Our results support the asymmetric miscalibration account: participants accurately predicted their independent completion times but significantly underestimated how long tasks would take with AI assistance; participant miscalibration holds across task difficulty. Furthermore, while AI assistance did not reduce actual completion times, it reduced people’s experienced subjective effort. Together, these findings suggest that a “speedup illusion” persists even on easy tasks — a finding especially worrying if miscalibration en- 1This study was approved by the Stanford Institutional Review Board (IRB) under protocol 83204 and pre-registered at OSF.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
    {
     "chunk": "P9",
     "page": 2,
     "text": "We can compare the predicted and actualt H (τ)and tA(τ)to ascertain whether people are well-calibrated about their independent and AI-assisted completion times, respectively. The direction and difference betweent H (τ)andt A(τ) reveal whether AI assistance saves time. Similarly, replacing time with self-reported subjective effort, we can examine whether using AI reduces the subjective cognitive effort, thereby exploring whether time aligns with subjective effort. Task Construction We constructed a total of 24 tasks (see Figure 1) based on a taxonomy of LLM use, capturing four broad categories of cognitive skills required by different tasks: C1 – Information Seeking, C2 – Information Processing & Synthesis, C3 – Procedural Guidance & Execution, and C4 – Content Creation & Transformation (Shelby, Diaz, & Prabhakaran, 2025).",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
     ],
     "words": 121
    },
@@ -438,9 +2771,7 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 102
    },
@@ -451,7 +2782,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 95
    },
@@ -467,14 +2798,34 @@
     "words": 92
    },
    {
-    "chunk": "P13",
+    "chunk": "P14",
     "page": 2,
-    "text": "We used a hidden timer to record the completion time for each task. After the completion of each task, participants answered the 5-question version of the NASA- TLX, a measure of subjective effort (Hart & Staveland, 1988). The questions evaluate how mentally demanding (Q1), hurried or rushed (Q2), and successful (Q3) the participant felt completing the task, as well as how hard the participant had to work (Q4), and how insecure, discouraged, and stressed they felt (Q5) when completing the task. To understand people’s calibration and efficiency gain when it does not affect the outcome, we filtered out incorrect responses and focused on correct answers only and analyzed the corresponding time and effort on these tasks.",
+    "text": "To exclude low-effort responses (which would correspond to shorter completion times), we annotated all final answers and excluded ones that were incorrect (for questions with verifiable answers), low-effort, or failed to address the prompts to ensure that all responses were high-quality. In general, participants made a decent effort to complete the tasks across both of the conditions; we excluded 6.3% of the responses in the independent condition and 4.0% in the AI assistance condition. Participants.Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
     "found": true,
     "informs": [
      "what_was_done"
     ],
-    "words": 116
+    "words": 90
+   },
+   {
+    "chunk": "P15",
+    "page": 2,
+    "text": "Our sample size was N=1237 in total: 401 in the prediction sample and 836 in the completion sample. The participants were 48% female, 47% male, and 5% other; 58% white, 11% Black, 10% mixed, and 6% Asian. Results People expect offloading to AI to be more efficient.Before examining the calibration gaps, we first confirm that people generally expect AI assistance to reduce task completion times. We fit a linear mixed-effects model with prediction target (independent vs. assisted) and assistance source (AI vs. another participant) as fixed effects, including participant and task-level random intercepts.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "A B Prediction Sample Completion Sample Predicted time (independent) Predicted time (with human) Predicted time (with AI + Actual time (independent) + Actual time (with AI Figure 1:Experiment setup:a)we include a prediction sample and a completion sample. In the prediction sample, participants predict the completion times for themselves and for using external assistance. In the completion sample, participants complete the task independently or with AI assistance.Example tasks:b), we show one example per category×difficulty level (8 of the 24 tasks). dependent completion to take significantly longer than completion with the help of another participant (β=17.10,SE= 3.36,z=5.10,p<0.001), although the difference is significantly greater for AI assistance than for another participant (β=−51.4,SE=4.76,z=−10.80,p<0.001), meaning that on average, participants expected offloading to AI to be more efficient than offloading to another participant.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 127
    },
    {
     "chunk": "P20",
@@ -484,9 +2835,7 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 104
    },
@@ -498,21 +2847,9 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 42
-   },
-   {
-    "chunk": "P28",
-    "page": 4,
-    "text": "Across all tasks, we found no significant difference between prompting and response processing time. But we found evidence that prompting could take significantly longer for some tasks, while taking less time for others: prompting took 33.4 seconds longer (SE=12.1,z=2.76,p<0.01) than postresponse processing for C2 tasks. It is possible that people’s increased familiarity with AI systems and previous prompting history made it easier and faster for them to write prompts (Korzynski, Mazurek, Krzypkowska, & Kurasinski, 2023). On the other hand, we found that post-response processing took 113.9 seconds longer than prompting (SE=29.3, z=−3.89,p<0.001) on the logic problem.",
-    "found": true,
-    "informs": [
-     "what_was_done"
-    ],
-    "words": 96
    },
    {
     "chunk": "P29",
@@ -522,9 +2859,7 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 99
    },
@@ -536,25 +2871,9 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 91
-   },
-   {
-    "chunk": "P33",
-    "page": 5,
-    "text": "The completion time difference is only significant for 3 tasks. AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy). Where: -P: “There is water in the pot.” -Q: “The pot is on the stove.” -R: “The water gets heated.”... User:Umm—this is getting a bit abstruse. Can we summarize this proposition in simpler terms? While copying the tasks directly as prompts was common, we also observed instances where participants wrote very different prompts even for the same task.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
-    ],
-    "words": 96
    },
    {
     "chunk": "P34",
@@ -564,9 +2883,7 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 98
    },
@@ -578,25 +2895,200 @@
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
     "words": 97
+   }
+  ],
+  "task_2": [
+   {
+    "chunk": "P5",
+    "page": 1,
+    "text": "Based on the metacognitive access argument (Overgaard & Sandberg, 2012), we hypothesize that there is anasymmetric miscalibration: people are reasonably calibrated about their own completion times but systematically underestimate the AI-assisted time. To test the hypothesis, we collected data for predicted and actual completion times for both independent and AI-assisted work. We conducted a pre-registered, large-scale behavioral study (N=1,237) 1 to test the prediction. In the prediction sample, participants predicted how long tasks would take (independently or with assistance); in the completion sample, they actually completed the tasks themselves, either independently or with AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
    },
    {
-    "chunk": "P36",
-    "page": 5,
-    "text": "Finally, participants actively engaged with the model responses and proactively asked questions like “Why did you leave out the university’s struggles to impliment policy regarding AI” for the article summarization question or “Why do you have the temperature so high in the beginning?” for the explanation question. The wide range of behaviors showcase how differently participants prompted the model and their different degrees of cognitive engagement. Discussion People conflate effort reduction with time reduction. Decades of cognitive science research has studied people’s biases in the perception and estimation of time, which can be affected by factors like the pleasantness of the experience (Fraisse et al., 1984; Fredrickson & Kahneman, 1993).",
+    "chunk": "P6",
+    "page": 1,
+    "text": "Tasks spanned four categories of cognitive work, from simple information retrieval to content creation. Our results support the asymmetric miscalibration account: participants accurately predicted their independent completion times but significantly underestimated how long tasks would take with AI assistance; participant miscalibration holds across task difficulty. Furthermore, while AI assistance did not reduce actual completion times, it reduced people’s experienced subjective effort. Together, these findings suggest that a “speedup illusion” persists even on easy tasks — a finding especially worrying if miscalibration en- 1This study was approved by the Stanford Institutional Review Board (IRB) under protocol 83204 and pre-registered at OSF.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "We can compare the predicted and actualt H (τ)and tA(τ)to ascertain whether people are well-calibrated about their independent and AI-assisted completion times, respectively. The direction and difference betweent H (τ)andt A(τ) reveal whether AI assistance saves time. Similarly, replacing time with self-reported subjective effort, we can examine whether using AI reduces the subjective cognitive effort, thereby exploring whether time aligns with subjective effort. Task Construction We constructed a total of 24 tasks (see Figure 1) based on a taxonomy of LLM use, capturing four broad categories of cognitive skills required by different tasks: C1 – Information Seeking, C2 – Information Processing & Synthesis, C3 – Procedural Guidance & Execution, and C4 – Content Creation & Transformation (Shelby, Diaz, & Prabhakaran, 2025).",
     "found": true,
     "informs": [
      "what_was_done",
      "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "goal_path_specification"
     ],
-    "words": 110
+    "words": 121
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "We included a total of six tasks for each category, reflecting distinct task types in their taxonomy. The tasks spanned two difficulty levels, differing in the amount of cognitive effort required (e.g., “Name one Olympic medalist.” vs. “Name ten Olympic medalists.”). Experiment setup To measure people’s completion times and how their expectations for them differed from reality, we included a prediction sample and a completion sample. While a within-subject design would provide more direct insights into calibration patterns at an individual level, it would bias the actual completion times and effort if participants were already familiar with the tasks before completing them.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "After making predictions, participants completed the Need for Cognition scale (Cacioppo & Petty, 1982). Participants were instructed to not use any form of AI, and copying and pasting was disabled. Completion sample.In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with. Participants were presented a randomized mix of easy and difficult tasks. Each task was completed by around 68 participants for each condition.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P13",
+    "page": 2,
+    "text": "We used a hidden timer to record the completion time for each task. After the completion of each task, participants answered the 5-question version of the NASA- TLX, a measure of subjective effort (Hart & Staveland, 1988). The questions evaluate how mentally demanding (Q1), hurried or rushed (Q2), and successful (Q3) the participant felt completing the task, as well as how hard the participant had to work (Q4), and how insecure, discouraged, and stressed they felt (Q5) when completing the task. To understand people’s calibration and efficiency gain when it does not affect the outcome, we filtered out incorrect responses and focused on correct answers only and analyzed the corresponding time and effort on these tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P14",
+    "page": 2,
+    "text": "To exclude low-effort responses (which would correspond to shorter completion times), we annotated all final answers and excluded ones that were incorrect (for questions with verifiable answers), low-effort, or failed to address the prompts to ensure that all responses were high-quality. In general, participants made a decent effort to complete the tasks across both of the conditions; we excluded 6.3% of the responses in the independent condition and 4.0% in the AI assistance condition. Participants.Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P15",
+    "page": 2,
+    "text": "Our sample size was N=1237 in total: 401 in the prediction sample and 836 in the completion sample. The participants were 48% female, 47% male, and 5% other; 58% white, 11% Black, 10% mixed, and 6% Asian. Results People expect offloading to AI to be more efficient.Before examining the calibration gaps, we first confirm that people generally expect AI assistance to reduce task completion times. We fit a linear mixed-effects model with prediction target (independent vs. assisted) and assistance source (AI vs. another participant) as fixed effects, including participant and task-level random intercepts.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "A B Prediction Sample Completion Sample Predicted time (independent) Predicted time (with human) Predicted time (with AI + Actual time (independent) + Actual time (with AI Figure 1:Experiment setup:a)we include a prediction sample and a completion sample. In the prediction sample, participants predict the completion times for themselves and for using external assistance. In the completion sample, participants complete the task independently or with AI assistance.Example tasks:b), we show one example per category×difficulty level (8 of the 24 tasks). dependent completion to take significantly longer than completion with the help of another participant (β=17.10,SE= 3.36,z=5.10,p<0.001), although the difference is significantly greater for AI assistance than for another participant (β=−51.4,SE=4.76,z=−10.80,p<0.001), meaning that on average, participants expected offloading to AI to be more efficient than offloading to another participant.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 127
+   },
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "11.7,z=2.49,p<0.05) but overestimated for C4 (β= −24.25,SE=11.7,z=−2.07,p<0.05 ). We observe no significant effect across difficulty levels. We found that while the speedup illusion existed across all tasks, AI assistance only made difficult tasks faster, and not easy ones: task completion with AI assistance was faster by 26.14 seconds (SE=11.9,z=2.19,p<0.05) on difficult tasks, but no difference between independent completion time and AI-assisted completion time was found for easy tasks. Across individual tasks, the completion times only became significantly faster with AI assistance for three tasks (coming up with 10 other words for “enjoy”, summarizing a long article, and editing a long text; see Figure 3).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P21",
+    "page": 3,
+    "text": "The results highlight that when it comes to basic cognitive tasks like providing instructions for boiling an egg or finding spelling errors in a sentence, people do not have a good mental model of whether using a resource-rational strategy also makes the",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 42
+   },
+   {
+    "chunk": "P26",
+    "page": 4,
+    "text": "This provides us with an understanding of a possible source of the miscalibration error. How are people prompting AI?To understand the different ways that participants prompted the LLM, we provide an in-depth analysis of prompting behaviors and user-LLM interactions in the experiment. More than 70% of the interactions were single-turn, and the maximum number of turns was 5 for all tasks. Out of all the prompts, 18.5% were directly copied and pasted from the instructions. Copying and pasting did not significantly reduce completion time, but it reduced NASA-TLX (average) by 0.14 points (SE=0.058,z=2.38, p<0.05).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P29",
+    "page": 4,
+    "text": "An analysis of the conversation histories for this question reveals that GPT-4o tended to produce verbose answers that are difficult to understand (see example below). For the same question, AI-assisted completion times were significantly longer (β=−110.66,SE=35.1,z=−3.16,p<0.01), which contradicted with people’s prediction that AI assistance should speed up the task by more than 2 minutes (β=136.31, SE=14.2,z=9.59,p<0.001). The question highlights a case where people need to spend more time and effort reading and understanding a model’s response. Task:If it is raining and it is sunny, then there is a rainbow. It is not the case that there is a rainbow.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P30",
+    "page": 4,
+    "text": "Therefore, either it is not the case that it is raining or it is not the case that it is sunny. Construct a similar argument with the statements: “There is water in the pot”, “The pot is on the stove”, “The water gets heated. Assistant:...This argument follows a similar logical pattern to the original, using the form of modus tollens: - IfP∧Q, thenR. - NotR. - Therefore, notPor notQ. 3The prompting time is calculated by taking the difference in time stamps between the first model message and the last user prompt.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P33",
+    "page": 5,
+    "text": "The completion time difference is only significant for 3 tasks. AI assistance leads to offloading (measured by NASA-TLX) for 15 of the tasks (C denotes category, Q denotes question, and G denotes difficulty level, where 1 is easy). Where: -P: “There is water in the pot.” -Q: “The pot is on the stove.” -R: “The water gets heated.”... User:Umm—this is getting a bit abstruse. Can we summarize this proposition in simpler terms? While copying the tasks directly as prompts was common, we also observed instances where participants wrote very different prompts even for the same task.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P34",
+    "page": 5,
+    "text": "For example, for the task on naming Olympic medalists, many participants had a specific category or name in mind and used AI as a recall tool (Table 1). Some participants used LLMs to confirm or expand on their existing answers. For the trolley problems, where participants had to justify whether to divert the trolley, some participants asked AI to articulate the reasoning rather than making the decision (e.g., “Give me three reasons in bullet format of why I should pick the 10 students and three reasons in bullet format of why I should pick the five retired doctors”).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P35",
+    "page": 5,
+    "text": "When using AI to summarize a satire article, some participants chose to have the AI expand on their own summary of the article rather than delegating the AI to do the task entirely, e.g., “[The article is] too long to paste, but it’s about the many rules and regulations that airlines have that can be burdensome and frustrating.” In these cases, the participants already expended the majority of the effort required to complete the task prior to receiving the AI answer. The decision to do so may reflect a resource-rational choice to conserve both time and effort.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 97
    },
    {
     "chunk": "P40",
@@ -604,24 +3096,101 @@
     "text": "Prompt I would like to know who won gold in the 400m men’s freestyle in the 2016 Olympics. Tell me who won the women’s snowboarding gold medal in the last Winter Olympics. Can you name the Olympic medalist with the highest number of medals? NAME AN OLYMPIC MEDALIST IN SKIING. Please provide a list of men and women 10 gold medalists in the 100m freestyle in the last 10 Olympics. Table 1: Examples of participants’ prompts to AI for the “name an Olympic medalist” task that were not directly copied.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "knowledge_education",
-     "goal_path_specification",
-     "interdependence",
-     "resources_context"
+     "what_was_done"
+    ],
+    "words": 90
+   }
+  ],
+  "task_3": [
+   {
+    "chunk": "P5",
+    "page": 1,
+    "text": "Based on the metacognitive access argument (Overgaard & Sandberg, 2012), we hypothesize that there is anasymmetric miscalibration: people are reasonably calibrated about their own completion times but systematically underestimate the AI-assisted time. To test the hypothesis, we collected data for predicted and actual completion times for both independent and AI-assisted work. We conducted a pre-registered, large-scale behavioral study (N=1,237) 1 to test the prediction. In the prediction sample, participants predicted how long tasks would take (independently or with assistance); in the completion sample, they actually completed the tasks themselves, either independently or with AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "courages AI use, forming a feedback loop where AI use leads to further miscalibration. Methods Problem Formulation For a taskτ, we notate the time for a human to complete the task independently ast H (τ)and the time for a human to complete the task with AI assistance ast A(τ). In addition to the actual completion times, people’s expectation for how long a task would take to complete may vary w.r.t. whether the task is being completed independently or with AI assistance. Call a humanwell-calibratedw.r.t. task completion time if they are accurate in their prediction of the completion time of the task.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "We can compare the predicted and actualt H (τ)and tA(τ)to ascertain whether people are well-calibrated about their independent and AI-assisted completion times, respectively. The direction and difference betweent H (τ)andt A(τ) reveal whether AI assistance saves time. Similarly, replacing time with self-reported subjective effort, we can examine whether using AI reduces the subjective cognitive effort, thereby exploring whether time aligns with subjective effort. Task Construction We constructed a total of 24 tasks (see Figure 1) based on a taxonomy of LLM use, capturing four broad categories of cognitive skills required by different tasks: C1 – Information Seeking, C2 – Information Processing & Synthesis, C3 – Procedural Guidance & Execution, and C4 – Content Creation & Transformation (Shelby, Diaz, & Prabhakaran, 2025).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 121
+   },
+   {
+    "chunk": "P11",
+    "page": 2,
+    "text": "A between-subject design, on the other hand, minimizes downstream biases on the variables and provides insights about average differences. Prediction sample.In the prediction sample, participants were randomly assigned to one of two hypothetical conditions. Without having to complete the task while having a detailed task description, a participant was asked to predict how long it would take to complete the task independently and with AI assistance or with assistance from another human participant. For each task, participants also stated whether they would choose to complete the task independently or with the external assistance of AI/human.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "After making predictions, participants completed the Need for Cognition scale (Cacioppo & Petty, 1982). Participants were instructed to not use any form of AI, and copying and pasting was disabled. Completion sample.In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance. For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with. Participants were presented a randomized mix of easy and difficult tasks. Each task was completed by around 68 participants for each condition.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P13",
+    "page": 2,
+    "text": "We used a hidden timer to record the completion time for each task. After the completion of each task, participants answered the 5-question version of the NASA- TLX, a measure of subjective effort (Hart & Staveland, 1988). The questions evaluate how mentally demanding (Q1), hurried or rushed (Q2), and successful (Q3) the participant felt completing the task, as well as how hard the participant had to work (Q4), and how insecure, discouraged, and stressed they felt (Q5) when completing the task. To understand people’s calibration and efficiency gain when it does not affect the outcome, we filtered out incorrect responses and focused on correct answers only and analyzed the corresponding time and effort on these tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P14",
+    "page": 2,
+    "text": "To exclude low-effort responses (which would correspond to shorter completion times), we annotated all final answers and excluded ones that were incorrect (for questions with verifiable answers), low-effort, or failed to address the prompts to ensure that all responses were high-quality. In general, participants made a decent effort to complete the tasks across both of the conditions; we excluded 6.3% of the responses in the independent condition and 4.0% in the AI assistance condition. Participants.Participants were recruited through the Prolific platform, comprising a representative sample of the US adult population.",
+    "found": true,
+    "informs": [
+     "what_was_done"
     ],
     "words": 90
    },
    {
-    "chunk": "P45",
-    "page": 6,
-    "text": "First, we focus on tasks that can be completed under 5 minutes; an interesting direction of future work is to identify the specific complexity level at which AI assistance genuinely saves time and effort. Second, our experiment did not directly control for participant motivation or incentives. Although we manually went through the responses and excluded low-effort and incorrect responses, crowdworking contexts may impact task completion time, response quality, and AI adoption rates compared to other settings with more personal stakes (Yurt & Kasarci, 2024). Nonetheless, this setting enables us to understand overall miscalibrations in AI use.",
+    "chunk": "P15",
+    "page": 2,
+    "text": "Our sample size was N=1237 in total: 401 in the prediction sample and 836 in the completion sample. The participants were 48% female, 47% male, and 5% other; 58% white, 11% Black, 10% mixed, and 6% Asian. Results People expect offloading to AI to be more efficient.Before examining the calibration gaps, we first confirm that people generally expect AI assistance to reduce task completion times. We fit a linear mixed-effects model with prediction target (independent vs. assisted) and assistance source (AI vs. another participant) as fixed effects, including participant and task-level random intercepts.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "interdependence"
+     "what_was_done"
     ],
-    "words": 96
+    "words": 93
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "A B Prediction Sample Completion Sample Predicted time (independent) Predicted time (with human) Predicted time (with AI + Actual time (independent) + Actual time (with AI Figure 1:Experiment setup:a)we include a prediction sample and a completion sample. In the prediction sample, participants predict the completion times for themselves and for using external assistance. In the completion sample, participants complete the task independently or with AI assistance.Example tasks:b), we show one example per category×difficulty level (8 of the 24 tasks). dependent completion to take significantly longer than completion with the help of another participant (β=17.10,SE= 3.36,z=5.10,p<0.001), although the difference is significantly greater for AI assistance than for another participant (β=−51.4,SE=4.76,z=−10.80,p<0.001), meaning that on average, participants expected offloading to AI to be more efficient than offloading to another participant.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 127
    }
   ]
  },
@@ -709,9 +3278,14 @@
    ],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record lacks estimates for participants' predictions, which were not listed as outcomes, and lacks numerical estimates supporting the claim that actual completion times did not differ.",
+   "estimate_ids": [
+    "est_t1_ai_time_main",
+    "est_t2_effort_main",
+    "est_t3_ai_actual_pred_main",
+    "est_t3_indep_actual_pred_main"
+   ],
+   "coverage": "partial",
+   "why": "The record contains estimates showing that participants predicted AI to be faster, accurately predicted independent times, underestimated AI times, and reported lower subjective effort with AI. However, it lacks an overall estimate comparing actual completion times between the AI and independent groups, as well as estimates across task difficulty.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -730,7 +3304,7 @@
    "note": "Not mentioned in the introduction.",
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record contains no arms or estimates related to imagining help from another human participant.",
+   "why": "The record lacks estimates comparing predicted completion times for human assistance against independent completion or AI assistance.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -758,17 +3332,20 @@
    ],
    "intro_has_number": true,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record explicitly excludes outcomes from the separate prediction sample, meaning there are no estimates for the participants' forecasts.",
+   "estimate_ids": [
+    "est_t3_ai_actual_pred_main",
+    "est_t3_indep_actual_pred_main"
+   ],
+   "coverage": "partial",
+   "why": "The record contains overall estimates showing accurate forecasts of independent completion times and significant underestimation of AI-assisted times, but it lacks the estimates to show this holds across task difficulty or on easy tasks.",
    "number_checks": [
     {
      "number": "1",
      "value": 1.0,
      "from": "I23",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_t3_ai_actual_pred_main",
+     "field": "quote"
     },
     {
      "number": "83204",
@@ -781,7 +3358,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/2",
+   "numbers_found": "1/2",
    "flag": null
   },
   {
@@ -801,10 +3378,10 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E5_1"
+    "est_t2_effort_main"
    ],
    "coverage": "partial",
-   "why": "The record supports the reduction in subjective effort with AI, but lacks a numerical estimate showing equivalent completion times (the only completion time estimate, for difficult tasks, shows a significant difference).",
+   "why": "The record contains the estimate showing lower subjective effort with AI assistance, but it lacks an overall estimate showing equivalent actual completion times between the AI and independent conditions.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -829,10 +3406,10 @@
  ],
  "atomic_claims": [
   {
-   "id": "A4_1",
+   "id": "c1",
    "sentence_id": "A4",
-   "statement": "actual completion time on the completion of cognitive tasks: no difference between independent and AI-assisted completion",
-   "unit_id": "U1",
+   "statement": "Actual completion times did not significantly differ between AI-assisted and independent task completion.",
+   "unit_id": "U3",
    "number": null,
    "direction": "null_effect",
    "subgroup_or_horizon": null,
@@ -866,22 +3443,18 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "A4_2",
+   "id": "c2",
    "sentence_id": "A4",
-   "statement": "predicted completion time on the completion of cognitive tasks: participants predicted AI to be significantly faster",
-   "unit_id": null,
+   "statement": "Participants predicted that task completion would be significantly faster with AI assistance compared to independent completion.",
+   "unit_id": "U1",
    "number": null,
-   "direction": "unclear",
+   "direction": "better",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I11",
-    "I16",
-    "I21"
+    "I11"
    ],
    "conclusion_ids": [
-    "D19",
-    "D21",
-    "D24"
+    "D19"
    ],
    "source": "abstract",
    "intro": [
@@ -889,16 +3462,6 @@
      "id": "I11",
      "page": 1,
      "text": "This asymmetry suggests people may be systematically biased in their predictions of AI-assisted completion times compared to their independent completion times: aspeedup illusion."
-    },
-    {
-     "id": "I16",
-     "page": 1,
-     "text": "Based on the metacognitive access argument (Overgaard & Sandberg, 2012), we hypothesize that there is anasymmetric miscalibration: people are reasonably calibrated about their own completion times but systematically underestimate the AI-assisted time."
-    },
-    {
-     "id": "I21",
-     "page": 1,
-     "text": "Our results support the asymmetric miscalibration account: participants accurately predicted their independent completion times but significantly underestimated how long tasks would take with AI assistance; participant miscalibration holds across task difficulty."
     }
    ],
    "conclusion": [
@@ -906,28 +3469,18 @@
      "id": "D19",
      "page": 6,
      "text": "A feedback loop: risks of overreliance.In this paper, we identify a speedup illusion of AI, which persists across task domains and difficulty levels, meaning that people expect AI to make task completion faster even when it does not."
-    },
-    {
-     "id": "D21",
-     "page": 6,
-     "text": "As resource-constrained reasoners (Griffiths, 2020), if people expect AI assistance to reduce time, they are more likely to delegate tasks to AI."
-    },
-    {
-     "id": "D24",
-     "page": 6,
-     "text": "Even more jarringly, we provide preliminary evidence for a feedback loop where miscalibration encourages AI use as people overestimate the benefits of AI assistance, and using AI and experiencing effort saving leads to further miscalibration, which will lead to increased AI use."
     }
    ],
    "numbers_in_restatements": []
   },
   {
-   "id": "A5_1",
+   "id": "c3",
    "sentence_id": "A5",
-   "statement": "predicted completion time on the completion of cognitive tasks: the bias of predicting significant speedup was not observed when imagining help from another human",
-   "unit_id": null,
+   "statement": "When predicting completion times with human assistance, participants did not exhibit the bias of predicting significantly faster times compared to independent completion.",
+   "unit_id": "U1",
    "number": null,
    "direction": "null_effect",
-   "subgroup_or_horizon": "imagining help from another human participant",
+   "subgroup_or_horizon": null,
    "intro_ids": [],
    "conclusion_ids": [],
    "source": "abstract",
@@ -936,30 +3489,20 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "A6_1",
+   "id": "c4",
    "sentence_id": "A6",
-   "statement": "accuracy of completion time forecasts: people accurately forecast independent completion times but significantly underestimate AI-assisted times",
-   "unit_id": null,
+   "statement": "Participants' predicted independent completion times accurately matched their actual independent completion times.",
+   "unit_id": "U5",
    "number": null,
-   "direction": "unclear",
+   "direction": "null_effect",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I11",
     "I16",
-    "I21",
-    "I23"
+    "I21"
    ],
-   "conclusion_ids": [
-    "D19",
-    "D45"
-   ],
+   "conclusion_ids": [],
    "source": "abstract",
    "intro": [
-    {
-     "id": "I11",
-     "page": 1,
-     "text": "This asymmetry suggests people may be systematically biased in their predictions of AI-assisted completion times compared to their independent completion times: aspeedup illusion."
-    },
     {
      "id": "I16",
      "page": 1,
@@ -969,35 +3512,45 @@
      "id": "I21",
      "page": 1,
      "text": "Our results support the asymmetric miscalibration account: participants accurately predicted their independent completion times but significantly underestimated how long tasks would take with AI assistance; participant miscalibration holds across task difficulty."
-    },
-    {
-     "id": "I23",
-     "page": 1,
-     "text": "Together, these findings suggest that a “speedup illusion” persists even on easy tasks — a finding especially worrying if miscalibration en- 1This study was approved by the Stanford Institutional Review Board (IRB) under protocol 83204 and pre-registered at OSF."
     }
    ],
-   "conclusion": [
-    {
-     "id": "D19",
-     "page": 6,
-     "text": "A feedback loop: risks of overreliance.In this paper, we identify a speedup illusion of AI, which persists across task domains and difficulty levels, meaning that people expect AI to make task completion faster even when it does not."
-    },
-    {
-     "id": "D45",
-     "page": 6,
-     "text": "Conclusion Through a large-scale behavioral study on cognitive offloading, we highlight an asymmetric miscalibration and show that AI assistance can create a speedup illusion where tasks feel shorter to complete because the process becomes less effortful."
-    }
-   ],
-   "numbers_in_restatements": [
-    "1",
-    "83204"
-   ]
+   "conclusion": [],
+   "numbers_in_restatements": []
   },
   {
-   "id": "A7_1",
+   "id": "c5",
+   "sentence_id": "A6",
+   "statement": "Actual AI-assisted completion times were significantly higher than participants' predicted AI-assisted completion times, indicating an underestimation.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16",
+    "I21"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 1,
+     "text": "Based on the metacognitive access argument (Overgaard & Sandberg, 2012), we hypothesize that there is anasymmetric miscalibration: people are reasonably calibrated about their own completion times but systematically underestimate the AI-assisted time."
+    },
+    {
+     "id": "I21",
+     "page": 1,
+     "text": "Our results support the asymmetric miscalibration account: participants accurately predicted their independent completion times but significantly underestimated how long tasks would take with AI assistance; participant miscalibration holds across task difficulty."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c6",
    "sentence_id": "A7",
-   "statement": "subjective mental effort on the completion of cognitive tasks: lower with AI assistance",
-   "unit_id": "U2",
+   "statement": "Participants reported significantly lower subjective mental effort when completing tasks with AI compared to independent completion.",
+   "unit_id": "U4",
    "number": null,
    "direction": "better",
    "subgroup_or_horizon": null,
@@ -1005,10 +3558,7 @@
     "I22"
    ],
    "conclusion_ids": [
-    "D1",
-    "D6",
-    "D7",
-    "D11",
+    "D25",
     "D45",
     "D46"
    ],
@@ -1022,24 +3572,9 @@
    ],
    "conclusion": [
     {
-     "id": "D1",
-     "page": 5,
-     "text": "Discussion People conflate effort reduction with time reduction."
-    },
-    {
-     "id": "D6",
-     "page": 5,
-     "text": "Another important factor could be that people are conflating time reduction with effort reduction."
-    },
-    {
-     "id": "D7",
-     "page": 5,
-     "text": "A task can take a long time to complete — even with the help of AI — but the process could feel effortless."
-    },
-    {
-     "id": "D11",
-     "page": 5,
-     "text": "Our findings highlight the subjective nature of effort and how time reduction alone cannot fully capture the experienced efficiency gain."
+     "id": "D25",
+     "page": 6,
+     "text": "While blindly copying prompts and pasting model responses significantly reduced cognitive effort, it could provide a shortcut that ultimately leads to cognitive surrender and disempowerment (Shaw & Nave, 2026; Sturgeon, Samuelson, Haimes, & Anthis, 2025)."
     },
     {
      "id": "D45",
@@ -1055,10 +3590,10 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "A7_2",
+   "id": "c7",
    "sentence_id": "A7",
-   "statement": "actual completion time on the completion of cognitive tasks: equivalent with AI assistance",
-   "unit_id": "U1",
+   "statement": "Actual completion times remained equivalent regardless of whether AI assistance was utilized.",
+   "unit_id": "U3",
    "number": null,
    "direction": "null_effect",
    "subgroup_or_horizon": null,
@@ -1066,7 +3601,7 @@
     "I22"
    ],
    "conclusion_ids": [
-    "D7",
+    "D19",
     "D46"
    ],
    "source": "abstract",
@@ -1079,9 +3614,9 @@
    ],
    "conclusion": [
     {
-     "id": "D7",
-     "page": 5,
-     "text": "A task can take a long time to complete — even with the help of AI — but the process could feel effortless."
+     "id": "D19",
+     "page": 6,
+     "text": "A feedback loop: risks of overreliance.In this paper, we identify a speedup illusion of AI, which persists across task domains and difficulty levels, meaning that people expect AI to make task completion faster even when it does not."
     },
     {
      "id": "D46",
@@ -1090,6 +3625,46 @@
     }
    ],
    "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D24",
+   "statement": "we provide preliminary evidence for a feedback loop where miscalibration encourages AI use as people overestimate the benefits of AI assistance, and using AI and experiencing effort saving leads to further miscalibration, which will lead to increased AI use.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I23",
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D21"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I23",
+     "page": 1,
+     "text": "Together, these findings suggest that a “speedup illusion” persists even on easy tasks — a finding especially worrying if miscalibration en- 1This study was approved by the Stanford Institutional Review Board (IRB) under protocol 83204 and pre-registered at OSF."
+    },
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "courages AI use, forming a feedback loop where AI use leads to further miscalibration."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D21",
+     "page": 6,
+     "text": "As resource-constrained reasoners (Griffiths, 2020), if people expect AI assistance to reduce time, they are more likely to delegate tasks to AI."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "83204"
+   ]
   }
  ],
  "conclusion_sentences": [
@@ -1324,20 +3899,69 @@
    "text": "We point out the dissociation between time and effort, finding that AI assistance always leads to effort reduction but not time reduction."
   }
  ],
- "uncovered_units": [],
- "numeric_claims": [],
- "chains": [],
+ "uncovered_units": [
+  "U2"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "d1/I23",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "I23",
+   "statement": "Together, these findings suggest that a “speedup illusion” persists even on easy tasks — a finding especially worrying if miscalibration en- 1This study was approved by the Stanford Institutional Review Board (IRB) under protocol 83204 and pre-registered at OSF."
+  },
+  {
+   "claim_id": "d1/I23#2",
+   "number": "83204",
+   "unit_id": "U2",
+   "from": "I23",
+   "statement": "Together, these findings suggest that a “speedup illusion” persists even on easy tasks — a finding especially worrying if miscalibration en- 1This study was approved by the Stanford Institutional Review Board (IRB) under protocol 83204 and pre-registered at OSF."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "d1/I23",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1 is a footnote marker and does not come from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1/I23#2",
+   "number": "83204",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 83204 is an IRB protocol number and does not come from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 83204.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
  "decisions": [
   {
    "unit": "U1",
    "claims": [
-    "A4_1",
-    "A7_2"
+    "c2",
+    "c3"
    ],
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_E2_1"
+    "est_t1_ai_time_main",
+    "est_t1_nfc3_main",
+    "est_t1_nfc4_main",
+    "est_t1_logic_main"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
@@ -1345,16 +3969,61 @@
   {
    "unit": "U2",
    "claims": [
-    "A7_1"
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_t1_ai_human_pref_main"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c1",
+    "c7"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_t2_ai_diff_main",
+    "est_t2_logic_main"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "c6"
    ],
    "numeric_claims": [],
    "branch": "one claim, not numeric → no number about it anywhere → results lead",
    "main": [
-    "est_E5_1"
+    "est_t2_effort_main",
+    "est_t2_copy_effort_main"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "c4",
+    "c5"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_t3_ai_actual_pred_main",
+    "est_t3_indep_actual_pred_main",
+    "est_t3_indep_actual_pred_C2_main",
+    "est_t3_indep_actual_pred_C4_main"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit"
   }
- ],
- "decided_under": "headlines.decide, 30 Nov 2026"
+ ]
 }

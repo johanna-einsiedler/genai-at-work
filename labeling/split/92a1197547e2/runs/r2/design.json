@@ -2,15 +2,15 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "assess the impact of AI on their productivity.",
+   "quote": "To study the impact of Gen AI on productivity, in this paper we leverage data from Ant Group, a major Chinese big tech.",
    "page": 2,
    "_check": "page"
   },
   "research_design": {
-   "value": "natural_experiment",
-   "quote": "Prior to its widespread release, for an initial six-week trial period this LLM was accessible only to a select group of programmers. Leveraging this event, we conduct a quasi experiment",
+   "value": "quasi_experiment",
+   "quote": "Leveraging this event, we conduct a quasi experiment on these two groups of programmers.",
    "page": 2,
-   "proposed": "quasi experiment",
+   "proposed": null,
    "_check": "page"
   },
   "identification_strategy": {
@@ -22,49 +22,58 @@
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "comparing a treatment group of programmers with access to CodeFuse to a matched control group",
-   "page": 8,
+   "quote": "identified employees who used CodeFuse as the treatment group and paired them with comparable employees in the control group",
+   "page": 2,
    "_check": "page"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "We identified employees who used CodeFuse as the treatment group and paired them with comparable employees",
-   "page": 2,
+   "quote": "each programmer in the treated group",
+   "page": 3,
    "proposed": null,
    "_check": "page"
   },
   "data_source": {
    "value": [
-    "private_admin_data",
-    "worker_household_survey"
+    "private_admin_data"
    ],
-   "quote": "leverage data from Ant Group, a major Chinese big tech",
+   "quote": "leverage data from Ant Group, a major Chinese big tech.",
    "page": 2,
    "proposed": null,
    "_check": "page"
   },
   "period_start_year": {
    "value": 2023,
-   "quote": "September 4th, 2023",
+   "quote": "began on Monday September 4th, 2023",
    "page": 2,
    "_check": "page"
   },
   "period_start_month": 9,
   "period_end_year": {
    "value": 2023,
-   "quote": "November 24th 2023",
+   "quote": "ended on Friday November 24th 2023",
    "page": 2,
    "_check": "page"
   },
   "period_end_month": 11,
   "sample_size": {
    "value": 1219,
-   "quote": "random sample of 1219 programmers",
+   "quote": "we considered a random sample of 1219 programmers.",
    "page": 2,
    "_check": "page"
   },
   "preregistered": {
    "value": "not_stated",
+   "quote": "",
+   "page": 2
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 2
+  },
+  "also_reported_in": {
+   "value": null,
    "quote": "",
    "page": 2
   },
@@ -90,68 +99,68 @@
    "value": [
     "supply"
    ],
-   "quote": "assess the impact of AI on their productivity.",
+   "quote": "To study the impact of Gen AI on productivity",
    "page": 2,
    "_check": "page"
   },
-  "study_notes": "The quasi-experiment occurred as part of a staggered firm rollout, combined with a survey of programmers.",
+  "study_notes": null,
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "The research design, sample sizes, methodology, and focus are clearly described in the text."
+    "notes": "The study design variables are explicitly stated in the methodology section."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "software development",
+   "task_name": "Programmers' regular work",
    "task_label": {
     "value": "programming",
-    "quote": "assist teams of software programmers with coding",
+    "quote": "assist teams of software programmers with coding.",
     "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "assist teams of software programmers with coding",
+    "quote": "assist teams of software programmers with coding.",
     "page": 2,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "require several lines of prompt commands and necessitate more creativity",
-    "page": 4,
+    "quote": "assist teams of software programmers with coding.",
+    "page": 2,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "assist teams of software programmers with coding",
+    "quote": "assist teams of software programmers with coding.",
     "page": 2,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Professional programming knowledge and experience",
-    "quote": "programmers with a similar level of ex-ante experience",
+    "value": "Professional software programming knowledge and experience with backend, frontend, or algorithm engineering.",
+    "quote": "assist teams of software programmers with coding.",
     "page": 2,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "A task is an executable unit of work with clear criteria and effort estimates.",
-    "quote": "a single owner, an effort estimate, and explicit acceptance criteria",
+    "value": "Tasks are defined as the smallest executable unit of work from a user story or bug with explicit acceptance criteria.",
+    "quote": "defined as the smallest executable, deliverable, and verifiable unit of work derived from a user story or bug",
     "page": 7,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Programming work involves multiple pull requests connected across tasks.",
-    "quote": "a single PR may contribute to one or more tasks",
+    "value": "Tasks may span multiple pull requests or require integrating external code from collaborators into the local environment.",
+    "quote": "integrate more code from others.",
     "page": 7,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Access to local and remote code repositories and the development environment.",
-    "quote": "external code pulled from remote repositories (e.g., GitHub, GitLab) into the local environment",
+    "value": "Access to remote repositories (e.g., GitHub, GitLab) and the local development environment.",
+    "quote": "pulled from remote repositories (e.g., GitHub, GitLab) into the local environment.",
     "page": 7,
     "_check": "page"
    },
@@ -163,13 +172,13 @@
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "a control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse",
+      "quote": "control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.",
       "page": 2,
       "proposed": null
      },
      "sample_population": {
       "value": "programmers working in other departments",
-      "quote": "a control group of 884 programmers working in other departments",
+      "quote": "programmers working in other departments who were not informed about the introduction of CodeFuse.",
       "page": 2,
       "_check": "page"
      },
@@ -188,7 +197,7 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "a control group of 884 programmers",
+      "quote": "programmers working in other departments",
       "page": 2,
       "_check": "page"
      },
@@ -196,18 +205,18 @@
       "value": [
        "China"
       ],
-      "quote": "data from Ant Group, a major Chinese big tech",
+      "quote": "major Chinese big tech.",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 884,
-      "quote": "a control group of 884 programmers",
+      "quote": "control group of 884 programmers",
       "page": 2
      },
      "arm_description": {
-      "value": "worked without access to CodeFuse",
-      "quote": "were not informed about the introduction of CodeFuse.",
+      "value": "Did not receive information about or access to CodeFuse.",
+      "quote": "control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.",
       "page": 2
      },
      "arm_notes": null,
@@ -223,6 +232,11 @@
       "proposed": null,
       "_check": "page"
      },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
      "is_agentic": {
       "value": null,
       "quote": "",
@@ -236,7 +250,7 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as a separate department control group without access to AI."
+       "notes": "Clearly described as a concurrent control group without AI access."
       }
      }
     },
@@ -252,26 +266,26 @@
      },
      "sample_population": {
       "value": "programmers, belonging to two specific departments",
-      "quote": "A treatment group of 335 programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
       "page": 2,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers",
       "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers",
       "page": 2,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "A treatment group of 335 programmers",
+      "quote": "treatment group of 335 programmers",
       "page": 2,
       "_check": "page"
      },
@@ -279,351 +293,191 @@
       "value": [
        "China"
       ],
-      "quote": "data from Ant Group, a major Chinese big tech",
+      "quote": "major Chinese big tech.",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 335,
-      "quote": "A treatment group of 335 programmers",
+      "quote": "treatment group of 335 programmers",
       "page": 2
      },
      "arm_description": {
-      "value": "received access and precise instructions to use CodeFuse LLM",
-      "quote": "received precise instructions about the new LLM from September 4th, 2023 to October 14th and started to use the CodeFuse",
+      "value": "Received precise instructions about the new LLM and started to use the CodeFuse.",
+      "quote": "was informed and received precise instructions about the new LLM from September 4th, 2023 to October 14th and started to use the CodeFuse",
       "page": 2
      },
      "arm_notes": null,
      "ai_model": {
       "value": "CodeFuse",
-      "quote": "CodeFuse, a large language model (LLM)",
+      "quote": "started to use the CodeFuse",
       "page": 2,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
       "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "accessible only to a select group of programmers",
+      "quote": "accessible only to a select group of programmers.",
       "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment group configuration, model details, and usage are clearly stated."
+       "notes": "The treatment arm details and model are clear."
       }
      }
     },
     {
      "arm_id": "C2",
-     "arm_label": "Model version 1",
+     "arm_label": "Treated group reference",
      "is_baseline": true,
      "control_type": {
-      "value": "other_ai",
-      "quote": "The model underwent three iterations (Model Version 1, 2, and 3)",
-      "page": 6,
+      "value": "none",
+      "quote": "employees who used CodeFuse as the treatment group",
+      "page": 2,
       "proposed": null
      },
      "sample_population": {
-      "value": "programmers",
-      "quote": "individual code suggestions... Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "not_found"
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "countries": {
       "value": [
        "China"
       ],
-      "quote": "data from Ant Group, a major Chinese big tech",
+      "quote": "major Chinese big tech.",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 6
+      "value": 335,
+      "quote": "treatment group of 335 programmers",
+      "page": 2
      },
      "arm_description": {
-      "value": "Used Model Version 1 of CodeFuse",
-      "quote": "The model underwent three iterations (Model Version 1, 2, and 3)",
-      "page": 6
+      "value": "Access to CodeFuse without comparison condition.",
+      "quote": "employees who used CodeFuse as the treatment group",
+      "page": 2
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "Model Version 1 of CodeFuse",
-      "quote": "Model Version 1",
-      "page": 6,
+      "value": "CodeFuse",
+      "quote": "started to use the CodeFuse",
+      "page": 2,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
       "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Model version upgrades explicitly tested in the analysis."
-      }
-     }
-    },
-    {
-     "arm_id": "T2",
-     "arm_label": "Model version 2",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 6,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "programmers",
-      "quote": "individual code suggestions... Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "not_found"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "programmers",
-      "page": 6,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "programmers",
-      "page": 6,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "programmers",
-      "page": 6,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "data from Ant Group, a major Chinese big tech",
-      "page": 2,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 6
-     },
-     "arm_description": {
-      "value": "Used Model Version 2 of CodeFuse",
-      "quote": "The model underwent three iterations (Model Version 1, 2, and 3)",
-      "page": 6
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "Model Version 2 of CodeFuse",
-      "quote": "Model Version 2",
-      "page": 6,
-      "_check": "other_page"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Model version upgrades explicitly tested in the analysis."
-      }
-     }
-    },
-    {
-     "arm_id": "T3",
-     "arm_label": "Model version 3",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 6,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "programmers",
-      "quote": "individual code suggestions... Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "not_found"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "programmers",
-      "page": 6,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "programmers",
-      "page": 6,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "programmers",
-      "page": 6,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "data from Ant Group, a major Chinese big tech",
-      "page": 2,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "",
-      "page": 6
-     },
-     "arm_description": {
-      "value": "Used Model Version 3 of CodeFuse",
-      "quote": "The model underwent three iterations (Model Version 1, 2, and 3)",
-      "page": 6
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "Model Version 3 of CodeFuse",
-      "quote": "Model Version 3",
-      "page": 6,
-      "_check": "other_page"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Model version upgrades explicitly tested in the analysis."
+       "notes": "Clear reference arm."
       }
      }
     },
     {
      "arm_id": "C3",
-     "arm_label": "User interface version 1",
+     "arm_label": "Model Version 1",
      "is_baseline": true,
      "control_type": {
       "value": "other_ai",
-      "quote": "the user interface evolved through four versions (UI Version 1 – 4)",
+      "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
       "page": 6,
       "proposed": null
      },
      "sample_population": {
-      "value": "programmers",
-      "quote": "individual code suggestions... Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "not_found"
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "countries": {
       "value": [
        "China"
       ],
-      "quote": "data from Ant Group, a major Chinese big tech",
+      "quote": "major Chinese big tech.",
       "page": 2,
       "_check": "page"
      },
@@ -633,46 +487,328 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Used User Interface Version 1 of CodeFuse",
-      "quote": "the user interface evolved through four versions (UI Version 1 – 4)",
+      "value": "CodeFuse Model Version 1",
+      "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "CodeFuse",
-      "quote": "CodeFuse model",
+      "value": "CodeFuse Model Version 1",
+      "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
       "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "User interface versions explicitly compared."
+       "notes": "Clear model variant reference arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Model Version 2",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "CodeFuse Model Version 2",
+      "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse Model Version 2",
+      "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Model Version 3",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "CodeFuse Model Version 3",
+      "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse Model Version 3",
+      "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "UI Version 1",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "CodeFuse User Interface Version 1",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse User Interface Version 1",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear reference for interface iteration."
       }
      }
     },
     {
      "arm_id": "T4",
-     "arm_label": "User interface version 2",
+     "arm_label": "UI Version 2",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -681,35 +817,35 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "programmers",
-      "quote": "individual code suggestions... Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "not_found"
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "countries": {
       "value": [
        "China"
       ],
-      "quote": "data from Ant Group, a major Chinese big tech",
+      "quote": "major Chinese big tech.",
       "page": 2,
       "_check": "page"
      },
@@ -719,46 +855,52 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Used User Interface Version 2 of CodeFuse",
-      "quote": "the user interface evolved through four versions (UI Version 1 – 4)",
+      "value": "CodeFuse User Interface Version 2",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "CodeFuse",
-      "quote": "CodeFuse model",
+      "value": "CodeFuse User Interface Version 2",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
       "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "User interface versions explicitly compared."
+       "notes": "Clear variant arm."
       }
      }
     },
     {
      "arm_id": "T5",
-     "arm_label": "User interface version 3",
+     "arm_label": "UI Version 3",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -767,35 +909,35 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "programmers",
-      "quote": "individual code suggestions... Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "not_found"
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "countries": {
       "value": [
        "China"
       ],
-      "quote": "data from Ant Group, a major Chinese big tech",
+      "quote": "major Chinese big tech.",
       "page": 2,
       "_check": "page"
      },
@@ -805,46 +947,52 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Used User Interface Version 3 of CodeFuse",
-      "quote": "the user interface evolved through four versions (UI Version 1 – 4)",
+      "value": "CodeFuse User Interface Version 3",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "CodeFuse",
-      "quote": "CodeFuse model",
+      "value": "CodeFuse User Interface Version 3",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
       "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "User interface versions explicitly compared."
+       "notes": "Clear variant arm."
       }
      }
     },
     {
      "arm_id": "T6",
-     "arm_label": "User interface version 4",
+     "arm_label": "UI Version 4",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -853,35 +1001,35 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "programmers",
-      "quote": "individual code suggestions... Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
-      "_check": "not_found"
+      "value": "programmers, belonging to two specific departments",
+      "quote": "treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "programmers",
-      "page": 6,
+      "quote": "treatment group of 335 programmers",
+      "page": 2,
       "_check": "page"
      },
      "countries": {
       "value": [
        "China"
       ],
-      "quote": "data from Ant Group, a major Chinese big tech",
+      "quote": "major Chinese big tech.",
       "page": 2,
       "_check": "page"
      },
@@ -891,40 +1039,46 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Used User Interface Version 4 of CodeFuse",
-      "quote": "the user interface evolved through four versions (UI Version 1 – 4)",
+      "value": "CodeFuse User Interface Version 4",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "CodeFuse",
-      "quote": "CodeFuse model",
+      "value": "CodeFuse User Interface Version 4",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
       "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "assist teams of software programmers with coding",
-      "page": 2,
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
+      "page": 3,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "the generative AI application proposes lines of code that a programmer can either accept or decline",
+      "quote": "proposes lines of code that a programmer can either accept or decline.",
       "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Both the CodeFuse model and its user interface evolved over time.",
-      "page": 6,
+      "quote": "accessible only to a select group of programmers.",
+      "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "User interface versions explicitly compared."
+       "notes": "Clear variant arm."
       }
      }
     }
@@ -932,11 +1086,250 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "The programming task and outcomes are clearly described."
+     "notes": "Clear definitions of the programming task."
     },
     "complexity": {
      "level": "high",
-     "notes": "Description of the tasks completed, programming context, and interdependence is reliable based on the paper's details."
+     "notes": "Descriptions are derived directly from the code task structure section."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Ex-post survey of programmers",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 6,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "conducted a survey among programmers who had used CodeFuse.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "",
+    "page": 6
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "",
+    "page": 6
+   },
+   "knowledge_education": {
+    "value": "None beyond personal experience with CodeFuse.",
+    "quote": "conducted a survey among programmers who had used CodeFuse.",
+    "page": 6,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Answer questions about satisfaction and perceived usefulness.",
+    "quote": "The survey focused on user satisfaction and the tool ’ s contribution to programming tasks.",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "None.",
+    "quote": "The survey focused on user satisfaction",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "None.",
+    "quote": "The survey focused on user satisfaction",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C5",
+     "arm_label": "Survey reference",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "conducted a survey among programmers who had used CodeFuse.",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers who had used CodeFuse",
+      "quote": "conducted a survey among programmers who had used CodeFuse.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "programmers who had used CodeFuse.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers who had used CodeFuse.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "programmers who had used CodeFuse.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 459,
+      "quote": "We received responses from 459 programmers",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "A survey among programmers who had used CodeFuse",
+      "quote": "conducted a survey among programmers who had used CodeFuse.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "conducted a survey among programmers who had used CodeFuse.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description of survey respondents."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Survey participants",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers who had used CodeFuse",
+      "quote": "conducted a survey among programmers who had used CodeFuse.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "programmers who had used CodeFuse.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers who had used CodeFuse.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "programmers who had used CodeFuse.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 459,
+      "quote": "We received responses from 459 programmers",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "A survey among programmers who had used CodeFuse",
+      "quote": "conducted a survey among programmers who had used CodeFuse.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "conducted a survey among programmers who had used CodeFuse.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Survey task characteristics are clearly derived."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "No complexity for a survey."
     }
    }
   }

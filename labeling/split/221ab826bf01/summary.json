@@ -3,11 +3,11 @@
  "status": "ok",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "2a89be03a7",
- "written_at": "2026-11-23T04:27:02",
- "summary": "In a laboratory experiment, 360 economics students completed a short creative writing task either with access to a generative AI assistant or without any AI help. Participants who had AI access produced better work, scoring a statistically significant 0.299* points higher on average creativity than those without. This quality improvement was driven by active users who scored a statistically significant 0.411** points higher than the control group, while inactive users saw a non-significant drop of -0.082 points. Having AI access also led to longer texts, significantly increasing writing length by 84.268** characters compared to the group without AI. Baseline creativity significantly predicted writing scores for participants without AI with an estimate of 0.805***, but this relationship was a non-significant -0.067 for those with AI access.",
+ "written_at": "2026-12-01T00:17:13",
+ "summary": "A randomized lab experiment with 360 students tested whether having access to a generative AI assistant, compared to working without AI, affected performance on an open-ended creative writing task under various financial incentives. Overall AI access yielded a non-significant positive effect of 0.074 on a 1 to 10 scale for the average creativity score, but a statistically significant increase in Similarity of 0.134*** on a 0 to 1 scale. When examining only active AI users, the average creativity score saw a statistically significant increase of 0.411** on a 1 to 10 scale, compared to a non-significant negative change (-0.082 on a 1 to 10 scale) for AI non-users. Compared to a lottery payment, tournament and piece-rate incentives both yielded non-significant increases in text length (13.106 characters and 18.290 characters) and non-significant decreases in secondary DAT scores (-0.133 and -0.600 on a 0 to 100 scale). Tournament and piece-rate incentives produced non-significant positive and negative changes in the average creativity score (0.103 and -0.045 on a 1 to 10 scale) and AI use (0.028 dummy and -0.113 dummy).",
  "sentences": [
   {
-   "text": "In a laboratory experiment, 360 economics students completed a short creative writing task either with access to a generative AI assistant or without any AI help.",
+   "text": "A randomized lab experiment with 360 students tested whether having access to a generative AI assistant, compared to working without AI, affected performance on an open-ended creative writing task under various financial incentives.",
    "estimate_ids": [],
    "numbers": [
     {
@@ -19,13 +19,44 @@
    ]
   },
   {
-   "text": "Participants who had AI access produced better work, scoring a statistically significant 0.299* points higher on average creativity than those without.",
+   "text": "Overall AI access yielded a non-significant positive effect of 0.074 on a 1 to 10 scale for the average creativity score, but a statistically significant increase in Similarity of 0.134*** on a 0 to 1 scale.",
    "estimate_ids": [
-    "est_E1_1"
+    "est_ai_first_score_4",
+    "est_ai_first_similarity_2"
    ],
    "numbers": [
     {
-     "number": "0.299",
+     "number": "0.074",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "1",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "10",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "0.134",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "0",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "1",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -33,10 +64,10 @@
    ]
   },
   {
-   "text": "This quality improvement was driven by active users who scored a statistically significant 0.411** points higher than the control group, while inactive users saw a non-significant drop of -0.082 points.",
+   "text": "When examining only active AI users, the average creativity score saw a statistically significant increase of 0.411** on a 1 to 10 scale, compared to a non-significant negative change (-0.082 on a 1 to 10 scale) for AI non-users.",
    "estimate_ids": [
-    "est_E2_1",
-    "est_E3_1"
+    "est_ai_use_vs_noai_score_main",
+    "est_ai_nouse_vs_noai_score_main"
    ],
    "numbers": [
     {
@@ -46,42 +77,125 @@
      "ok": true
     },
     {
-     "number": "-0.082",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    }
-   ]
-  },
-  {
-   "text": "Having AI access also led to longer texts, significantly increasing writing length by 84.268** characters compared to the group without AI.",
-   "estimate_ids": [
-    "est_E22_1"
-   ],
-   "numbers": [
-    {
-     "number": "84.268",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    }
-   ]
-  },
-  {
-   "text": "Baseline creativity significantly predicted writing scores for participants without AI with an estimate of 0.805***, but this relationship was a non-significant -0.067 for those with AI access.",
-   "estimate_ids": [
-    "E39_dat",
-    "E40_dat"
-   ],
-   "numbers": [
-    {
-     "number": "0.805",
+     "number": "1",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "-0.067",
+     "number": "10",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "-0.082",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "1",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "10",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "text": "Compared to a lottery payment, tournament and piece-rate incentives both yielded non-significant increases in text length (13.106 characters and 18.290 characters) and non-significant decreases in secondary DAT scores (-0.133 and -0.600 on a 0 to 100 scale).",
+   "estimate_ids": [
+    "est_tourn_vs_lottery_length_main",
+    "est_piece_vs_lottery_length_main",
+    "est_tourn_vs_lottery_dat_main",
+    "est_piece_vs_lottery_dat_main"
+   ],
+   "numbers": [
+    {
+     "number": "13.106",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "18.290",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "-0.133",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "-0.600",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "0",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "100",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "text": "Tournament and piece-rate incentives produced non-significant positive and negative changes in the average creativity score (0.103 and -0.045 on a 1 to 10 scale) and AI use (0.028 dummy and -0.113 dummy).",
+   "estimate_ids": [
+    "est_tourn_vs_lottery_score_main",
+    "est_piece_vs_lottery_score_main",
+    "est_tourn_vs_lottery_ai_use_main",
+    "est_piece_vs_lottery_ai_use_main"
+   ],
+   "numbers": [
+    {
+     "number": "0.103",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "-0.045",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "1",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "10",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "0.028",
+     "in_record": true,
+     "in_cited": true,
+     "ok": true
+    },
+    {
+     "number": "-0.113",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -92,10 +206,10 @@
  "unknown_ids": [],
  "number_fails": [],
  "usage": {
-  "input_tokens": 6531,
-  "output_tokens": 275,
-  "thinking_tokens": 3219,
+  "input_tokens": 3026,
+  "output_tokens": 619,
+  "thinking_tokens": 8738,
   "model_version": "gemini-3.1-pro-preview"
  },
- "cost": 0.05499
+ "cost": 0.118336
 }

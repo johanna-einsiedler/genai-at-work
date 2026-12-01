@@ -3,38 +3,13 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "adoption_usage",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 2,
-   "headline": "E1_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 0,
-    "in_record": 0,
-    "in_tier": 0
-   },
-   "outcome": "O1",
-   "measure": "Cumulative adoption of Copilot",
-   "horizon": null
-  },
-  {
    "kind": "productivity_time",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 3,
-   "headline": "E2_1",
-   "rule": "order",
+   "candidates": 4,
+   "headline": "est_ms_pr_dur_1",
+   "rule": "claim",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -43,34 +18,14 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "several claims, one numeric → prefer it → derived",
-    "named": 2,
-    "in_record": 0,
-    "in_tier": 0
+    "branch": "several claims, one numeric → prefer it → printed",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O2",
+   "outcome": "o_pr",
    "measure": "Total number of pull requests",
-   "horizon": null
-  },
-  {
-   "kind": "adoption_usage",
-   "task": "T2",
-   "arm": "T2",
-   "vs_arm": "C2",
-   "candidates": 1,
-   "headline": "E5_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O1",
-   "measure": "Cumulative adoption of Copilot",
-   "horizon": null
+   "horizon": "over the course of the experiment"
   },
   {
    "kind": "productivity_time",
@@ -78,8 +33,8 @@
    "arm": "T2",
    "vs_arm": "C2",
    "candidates": 6,
-   "headline": "E6_1",
-   "rule": "order",
+   "headline": "est_acc_pr_dur_2",
+   "rule": "claim",
    "tier": {
     "composite": false,
     "full_sample": true,
@@ -87,17 +42,20 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O2",
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → printed",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "o_pr",
    "measure": "Total number of pull requests",
-   "horizon": null
+   "horizon": "over the course of the experiment"
   }
  ],
  "headlines": [
-  "E1_1",
-  "E2_1",
-  "E5_1",
-  "E6_1"
+  "est_ms_pr_dur_1",
+  "est_acc_pr_dur_2"
  ],
  "excluded": [],
  "ai_alone_units": []

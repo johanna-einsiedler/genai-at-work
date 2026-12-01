@@ -1,6 +1,6 @@
 # Split extraction, a trial — Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality (43d60f4bf29e)
 
-Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 167,708 input and 83,893 output tokens, about $1.34. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 190,850 input and 124,060 output tokens, about $1.87. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,73 +8,76 @@ Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Inside the frontier experiment (creative product innovation) | A series of tasks conceptualizing and developing new products, focusing on creativity, analytical skills, persuasiveness, and writing. Includes an initial baseline assessment (beverage concepts) and 18 experimental subtasks (footwear ideas). | BCG consultants | p. 6 ✓ “Approximately half of the participants (385 subjects) tackled a series of tasks that prompted them to conceptualize and develop new products, focusing on aspects such as creativity, analytical skills, persuasiveness, and writing.” |
-| T2 | Outside the frontier experiment (business problem-solving) | Business problem-solving tasks using quantitative data, customer and company interviews, and a persuasive writing component. Includes an initial baseline assessment (distribution channel) and a main experimental task (brand analysis). | BCG consultants | p. 6 ✓ “The other half (373 subjects) engaged in business problem-solving tasks using quantitative data, customer and company interviews, and a persuasive writing component.” |
+| T1 | Inside the frontier | Participants conceptualized a footwear idea for niche markets and delineated every step involved, spanning creativity, analytical thinking, writing proficiency, and persuasiveness tasks. | 385 BCG consultants | p. 8 ✓ “participants were tasked with conceptualizing a footwear idea for niche markets and delineating every step involved” |
+| T2 | Outside the frontier | Participants analyzed a company's brand performance using insights from interviews and financial data to provide strategic recommendations. | 373 BCG consultants | p. 13 ✓ “analyze the company’s brand performance. Similarly to the assessment task, participants used insights from interviews and financial data to provide recommendations” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1, T2 | yes | no_ai_concurrent | Control | Proceeded with the tasks without the assistance of any AI support. | BCG consultants |  |  | p. 7 ✓ “The first group (a control condition) proceeded without AI support.” |
-| C2 | T1 | yes | no_ai_prior | Assessment task | Initial assessment task undertaken without the aid of AI to establish a baseline. | BCG consultants in the AI conditions |  |  | p. 6 ✗ “Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling within-subject analyses.” |
-| T1 | T1, T2 |  |  | GPT only | Had the assistance of an AI tool based on GPT-4, mirroring the dynamics of ChatGPT. | BCG consultants |  |  | p. 7 ✓ “The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.” |
-| T2 | T1, T2 |  |  | GPT + overview | Utilized the same GPT-4 AI tool but also received a supplementary prompt engineering overview including instructional videos and documents. | BCG consultants |  |  | p. 7 ✓ “The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.” |
-| T3 | T1 |  |  | AI-treated subjects | Pooled group of subjects who received either the GPT only or GPT + overview treatments. | BCG consultants exposed to an AI condition |  |  | p. 10 ✓ “This figure shows the performance of AI-treated subjects, comparing those in the bottom half with those in the top half of the assessment task performance.” |
+| C | T1 | yes | no_ai_prior | Baseline Assessment (Inside) | Baseline task without AI | BCG consultants | 385 | p. 10 ✓ “Observations \| 385” | p. 6 ✗ “Initially, participants undertook a task without the aid of AI, establishing a baseline for performance” |
+| C2 | T1 | yes | no_ai_concurrent | Control (Inside) | Proceeded without AI support | BCG consultants | 130 | p. 6 ✓ “Control N \| 130” | p. 7 ✓ “The first group (a control condition) proceeded without AI support.” |
+| T1 | T1 |  |  | GPT only (Inside) | Assistance of an AI tool based on GPT-4 | BCG consultants | 129 | p. 6 ✓ “GPT only N \| 129” | p. 7 ✓ “The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.” |
+| T2 | T1 |  |  | GPT + overview (Inside) | Same AI tool but also received a supplementary prompt engineering overview | BCG consultants | 126 | p. 6 ✓ “GPT + overview N \| 126” | p. 7 ✓ “The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview” |
+| T3 | T1 |  |  | AI-treated pooled (Inside) | Either GPT only or GPT + overview | BCG consultants assigned to AI conditions |  |  | p. 11 ✓ “segmenting subjects exposed to one of the two AI conditions into two distinct categories” |
+| C3 | T2 | yes | no_ai_concurrent | Control (Outside) | Proceeded without AI support | BCG consultants | 129 | p. 6 ✓ “Control N \| 129” | p. 7 ✓ “The first group (a control condition) proceeded without AI support.” |
+| T4 | T2 |  |  | GPT only (Outside) | Assistance of an AI tool based on GPT-4 | BCG consultants | 119 | p. 6 ✓ “GPT only N \| 119” | p. 7 ✓ “The second group (“GPT only”) had the assistance of an AI tool based on GPT-4.” |
+| T5 | T2 |  |  | GPT + overview (Outside) | Same AI tool but also received a supplementary prompt engineering overview | BCG consultants | 125 | p. 6 ✓ “GPT + overview N \| 125” | p. 7 ✓ “The third group (“GPT + overview”) utilized the same AI tool but also received a supplementary prompt engineering overview” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_Qual | Composite quality score | 1-10 scale | up | performance | rating | productivity_quality | output | Independently evaluated by three human graders across 18 subtasks and averaged. | p. 8 ✓ “We subsequently averaged these scores across all questions to derive a composite “quality” score for use in our main analyses.” |
-| O_Qual_GPT | Composite quality score generated by GPT-4 | 1-10 scale | up | performance | rating | productivity_quality | output | Evaluated independently by GPT-4 and averaged across the 18 questions. | p. 8 ✓ “As an additional assessment, we utilized GPT-4 to independently score subjects’ responses.” |
-| O_Comp | Percentage Completion | percentage | up | performance | completion_share | productivity_time | worker | Percentage of the 18 experimental subtasks successfully completed within the allotted time. | p. 10 ✓ “Table 5 presents the results related to the percentage of tasks completed by subjects, this analysis’s dependent variable.” |
-| O_Time_in | Timing | seconds | down | performance | duration | productivity_time | worker | Amount of time taken by the participant to reach the 18th and final question after completing the first 17. | p. 12 ✓ “The dependent variable represents the total number of seconds that subjects took to reach the final question (question 18).” |
-| O_Corr | Correctness | binary | up | performance | pass_rate | productivity_quality | output | Binary variable indicating if the subject provided an accurate strategic recommendation based on interviews and data. | p. 13 ✓ “For this task outside the frontier, our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation and zero signifies otherwise.” |
-| O_Time_out | Timing | seconds | down | performance | duration | productivity_time | worker | How long subjects spent on the task before submission, calculated in seconds. | p. 13 ✓ “The dependent variable here is Timing, which represents how long subjects spent on the task calculated in seconds.” |
-| O_Subj_Coh | Subjective Coherence Quality | 1-10 scale | up | performance | rating | productivity_quality | output | Assessed by two independent sets of human graders evaluating how well arguments were structured and supported, independent of solution correctness. | p. 14 ✓ “The dependent variable, Subjective coherence quality, captures how well arguments were structured and supported as assessed on a 1–10 scale.” |
-| O_Qual_Ind | Creativity score of individual shoe design ideas | 1-10 scale | up | performance | rating | productivity_quality | output | Evaluated by independent artist/design student graders focusing purely on the creativity of disaggregated individual ideas. | p. 15 ✓ “Graders were instructed to rate the creativity of each idea on a scale from 1 to 10, disregarding grammatical and spelling issues.” |
-| O_Qual_Des | Composite quality score (Design Experts) | 1-10 scale | up | performance | rating | productivity_quality | output | All 18 questions graded by independent shoe design experts, averaged for each participant. | p. 16 ✓ “We worked with three independent shoe design experts among those who evaluated ideas in Section 5.1 to evaluate responses for all 18 questions.” |
+| O1 | Quality (Human Graded) | 1-10 scale | up | performance | rating | productivity_quality | output | Rated by MBA graders on creativity, analytical thinking, writing proficiency, or persuasiveness | p. 9 ✓ “Each subject’s responses were rated by MBA graders on creativity, analytical thinking, writing proficiency, or persuasiveness depending on the specific question.” |
+| O2 | Quality (GPT Graded) | Score | up | performance | rating | productivity_quality | output | Independently scored by GPT-4 | p. 8 ✓ “As an additional assessment, we utilized GPT-4 to independently score subjects’ responses.” |
+| O3 | Percentage Completion | Percentage | up | performance | completion_share | productivity_time | worker | Percentage of 18 subtasks successfully completed | p. 11 ✓ “The dependent variable across all columns is the percentage of subtasks (of 18) that subjects successfully completed.” |
+| O4 | Timing (Inside the frontier) | Seconds | down | performance | duration | productivity_time | worker | Total number of seconds taken to reach the final question | p. 12 ✓ “The dependent variable represents the total number of seconds that subjects took to reach the final question” |
+| O5 | Correctness | Binary indicator (0/1) | up | performance | pass_rate | productivity_quality | output | Whether the subject provided an accurate recommendation | p. 13 ✓ “our primary evaluation metric is “correctness,” which is represented as a binary variable, where a value of one indicates that subjects provided an accurate recommendation” |
+| O6 | Timing (Outside the frontier) | Seconds | down | performance | duration | productivity_time | worker | How long subjects spent on the task before submission | p. 13 ✓ “Timing, which represents how long subjects spent on the task calculated in seconds.” |
+| O7 | Subjective Coherence Quality | 1-10 scale | up | performance | rating | productivity_quality | output | Evaluated by graders based on how well arguments were structured and supported | p. 14 ✓ “Subjective coherence quality, captures how well arguments were structured and supported as assessed on a 1–10 scale.” |
+| O8 | Quality (Individual Ideas) | 1-10 scale | up | performance | rating | productivity_quality | output | Creativity of each individual shoe design idea rated by student evaluators | p. 15 ✓ “Graders were instructed to rate the creativity of each idea on a scale from 1 to 10” |
+| O9 | Quality (Design Experts) | 1-10 scale | up | performance | rating | productivity_quality | output | Each question graded by two of three independent shoe design experts | p. 16 ✓ “each question for every participant was graded by two of the three experts.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T2 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 4, Figure 3, Figure 7, Table 10 | In T1, T_GPT_OV versus C on O_Qual, for full sample | p. 8 ✓ “Table 4 presents the results of the analyses using response quality as the dependent variable and highlights the performance implications of using AI.” |
-| E2 | T1 | T1 vs C | O_Qual | full sample |  | ai_vs_no_ai |  | Table 4, Figure 3, Figure 7, Table 10 | In T1, T_GPT versus C on O_Qual, for full sample | p. 8 ✓ “Table 4 presents the results of the analyses using response quality as the dependent variable and highlights the performance implications of using AI.” |
-| E3 | T1 | T2 vs T1 | O_Qual | full sample |  | ai_vs_ai |  | Table 4 | In T1, T_GPT_OV versus T_GPT on O_Qual, for full sample | p. 10 ✓ “The bottom of Table 4 displays a p-value that tests whether the effects of receiving GPT + overview were equivalent to those of being assigned to GPT only” |
-| E4 | T1 | T2 vs C | O_Qual_GPT | full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T_GPT_OV versus C on O_Qual_GPT, for full sample | p. 10 ✓ “Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment” |
-| E5 | T1 | T1 vs C | O_Qual_GPT | full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T_GPT versus C on O_Qual_GPT, for full sample | p. 10 ✓ “Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment” |
-| E6 | T1 | T2 vs T1 | O_Qual_GPT | full sample |  | ai_vs_ai |  | Table 4 | In T1, T_GPT_OV versus T_GPT on O_Qual_GPT, for full sample | p. 10 ✓ “The bottom of Table 4 displays a p-value that tests whether the effects of receiving GPT + overview were equivalent to those of being assigned to GPT only” |
-| E7 | T1 | T2 vs C | O_Comp | full sample |  | ai_vs_no_ai |  | Table 5, Figure 7, Table 10 | In T1, T_GPT_OV versus C on O_Comp, for full sample | p. 10 ✓ “Across columns (1), (2), and (3) in Table 5 , the two treatment conditions (GPT + overview and GPT) only demonstrate a positive effect on task completion.” |
-| E8 | T1 | T1 vs C | O_Comp | full sample |  | ai_vs_no_ai |  | Table 5, Figure 7, Table 10 | In T1, T_GPT versus C on O_Comp, for full sample | p. 10 ✓ “Across columns (1), (2), and (3) in Table 5 , the two treatment conditions (GPT + overview and GPT) only demonstrate a positive effect on task completion.” |
-| E9 | T1 | T2 vs T1 | O_Comp | full sample |  | ai_vs_ai |  | Table 5 | In T1, T_GPT_OV versus T_GPT on O_Comp, for full sample | p. 10 ✓ “Notably, directly comparing the two AI treatments reveals that the difference in their impacts is not statistically significant.” |
-| E10 | T1 | T2 vs C | O_Time_in | full sample |  | ai_vs_no_ai |  | Table 6, Figure 7, Table 10 | In T1, T_GPT_OV versus C on O_Time_in, for full sample | p. 12 ✓ “Table 6 uses this Timing variable as the dependent variable.” |
-| E11 | T1 | T1 vs C | O_Time_in | full sample |  | ai_vs_no_ai |  | Table 6, Figure 7, Table 10 | In T1, T_GPT versus C on O_Time_in, for full sample | p. 12 ✓ “Table 6 uses this Timing variable as the dependent variable.” |
-| E12 | T1 | T2 vs T1 | O_Time_in | full sample |  | ai_vs_ai |  | Table 6 | In T1, T_GPT_OV versus T_GPT on O_Time_in, for full sample | p. 12 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
-| E13 | T2 | T2 vs C | O_Corr | full sample |  | ai_vs_no_ai |  | Table 7, Figure 5, Figure 7, Table 10 | In T2, T_GPT_OV versus C on O_Corr, for full sample | p. 13 ✓ “Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.” |
-| E14 | T2 | T1 vs C | O_Corr | full sample |  | ai_vs_no_ai |  | Table 7, Figure 5, Figure 7, Table 10 | In T2, T_GPT versus C on O_Corr, for full sample | p. 13 ✓ “Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.” |
-| E15 | T2 | T2 vs T1 | O_Corr | full sample |  | ai_vs_ai |  | Table 7 | In T2, T_GPT_OV versus T_GPT on O_Corr, for full sample | p. 13 ✓ “When directly comparing the two treatments, the difference in their impacts is statistically significant at the 10% level across specifications.” |
-| E16 | T2 | T2 vs C | O_Time_out | full sample |  | ai_vs_no_ai |  | Table 8, Figure 7, Table 10 | In T2, T_GPT_OV versus C on O_Time_out, for full sample | p. 13 ✓ “Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.” |
-| E17 | T2 | T1 vs C | O_Time_out | full sample |  | ai_vs_no_ai |  | Table 8, Figure 7, Table 10 | In T2, T_GPT versus C on O_Time_out, for full sample | p. 13 ✓ “Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.” |
-| E18 | T2 | T2 vs T1 | O_Time_out | full sample |  | ai_vs_ai |  | Table 8 | In T2, T_GPT_OV versus T_GPT on O_Time_out, for full sample | p. 13 ✓ “coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time spent compared with the GPT-only group” |
-| E19 | T2 | T2 vs C | O_Subj_Coh | full sample |  | ai_vs_no_ai |  | Table 9, Figure 7, Table 10 | In T2, T_GPT_OV versus C on O_Subj_Coh, for full sample | p. 14 ✓ “Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.” |
-| E20 | T2 | T1 vs C | O_Subj_Coh | full sample |  | ai_vs_no_ai |  | Table 9, Figure 7, Table 10 | In T2, T_GPT versus C on O_Subj_Coh, for full sample | p. 14 ✓ “Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.” |
-| E21 | T2 | T2 vs T1 | O_Subj_Coh | full sample |  | ai_vs_ai |  | Table 9 | In T2, T_GPT_OV versus T_GPT on O_Subj_Coh, for full sample | p. 15 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
-| E22 | T2 | T2 vs C | O_Subj_Coh | incorrect answers |  | ai_vs_no_ai |  | Table 9, Figure 6 | In T2, T_GPT_OV versus C on O_Subj_Coh, for incorrect answers | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers, and column (4) in Table 9 does the same for those with correct answers.” |
-| E23 | T2 | T1 vs C | O_Subj_Coh | incorrect answers |  | ai_vs_no_ai |  | Table 9, Figure 6 | In T2, T_GPT versus C on O_Subj_Coh, for incorrect answers | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers, and column (4) in Table 9 does the same for those with correct answers.” |
-| E24 | T2 | T2 vs T1 | O_Subj_Coh | incorrect answers |  | ai_vs_ai |  | Table 9 | In T2, T_GPT_OV versus T_GPT on O_Subj_Coh, for incorrect answers | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers, and column (4) in Table 9 does the same for those with correct answers.” |
-| E25 | T2 | T2 vs C | O_Subj_Coh | correct answers |  | ai_vs_no_ai |  | Table 9, Figure 6 | In T2, T_GPT_OV versus C on O_Subj_Coh, for correct answers | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers, and column (4) in Table 9 does the same for those with correct answers.” |
-| E26 | T2 | T1 vs C | O_Subj_Coh | correct answers |  | ai_vs_no_ai |  | Table 9, Figure 6 | In T2, T_GPT versus C on O_Subj_Coh, for correct answers | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers, and column (4) in Table 9 does the same for those with correct answers.” |
-| E27 | T2 | T2 vs T1 | O_Subj_Coh | correct answers |  | ai_vs_ai |  | Table 9 | In T2, T_GPT_OV versus T_GPT on O_Subj_Coh, for correct answers | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers, and column (4) in Table 9 does the same for those with correct answers.” |
-| E28 | T1 | T3 vs C2 | O_Qual | bottom-half-skill performers | experimental task | pre_vs_post |  | Figure 4 | In T1, T_AI_comb versus C_prior on O_Qual, for bottom-half-skill performers, at experimental task | p. 10 ✓ “This figure shows the performance of AI-treated subjects, comparing those in the bottom half with those in the top half of the assessment task performance.” |
-| E29 | T1 | T3 vs C2 | O_Qual | top-half-skill performers | experimental task | pre_vs_post |  | Figure 4 | In T1, T_AI_comb versus C_prior on O_Qual, for top-half-skill performers, at experimental task | p. 10 ✓ “This figure shows the performance of AI-treated subjects, comparing those in the bottom half with those in the top half of the assessment task performance.” |
-| E29b | T1 | T3 vs C2 | O_Qual | bottom-half-skill performers vs top-half-skill performers | experimental task | interaction |  | Figure 4 | In T1, T_AI_comb versus C_prior on O_Qual, for bottom-half-skill performers vs top-half-skill performers, at experimental task | p. 10 ✓ “Note that the top-half-skill performers also received a significant boost, although not as much as the bottom-half-skill performers.” |
-| E30 | T1 | T2 vs C | O_Qual_Ind | full sample |  | ai_vs_no_ai |  | Table 11 | In T1, T_GPT_OV versus C on O_Qual_Ind, for full sample | p. 16 ✓ “As expected, both treatments—GPT + overview and GPT only—demonstrate positive effects across all specifications.” |
-| E31 | T1 | T1 vs C | O_Qual_Ind | full sample |  | ai_vs_no_ai |  | Table 11 | In T1, T_GPT versus C on O_Qual_Ind, for full sample | p. 16 ✓ “As expected, both treatments—GPT + overview and GPT only—demonstrate positive effects across all specifications.” |
-| E32 | T1 | T2 vs T1 | O_Qual_Ind | full sample |  | ai_vs_ai |  | Table 11 | In T1, T_GPT_OV versus T_GPT on O_Qual_Ind, for full sample | p. 16 ✓ “As with the original analysis, the GPT + overview treatment exhibits a more pronounced positive effect than GPT only, although this difference is not statistically significant” |
-| E33 | T1 | T2 vs C | O_Qual_Des | full sample |  | ai_vs_no_ai |  | Table 12 | In T1, T_GPT_OV versus C on O_Qual_Des, for full sample | p. 16 ✓ “The results from this expanded expert evaluation are presented in Table 12 .” |
-| E34 | T1 | T1 vs C | O_Qual_Des | full sample |  | ai_vs_no_ai |  | Table 12 | In T1, T_GPT versus C on O_Qual_Des, for full sample | p. 16 ✓ “The results from this expanded expert evaluation are presented in Table 12 .” |
-| E35 | T1 | T2 vs T1 | O_Qual_Des | full sample |  | ai_vs_ai |  | Table 12 | In T1, T_GPT_OV versus T_GPT on O_Qual_Des, for full sample | p. 17 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
+| E1 | T1 | T1 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 4, Table 10, Figure 3, Figure 7 | In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Human Graded). | p. 9 ✓ “with GPT only producing a 1.31 (or 29.9%) increase.” |
+| E2 | T1 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Table 2, Table 4, Table 10, Figure 3, Figure 7 | In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Human Graded). | p. 9 ✓ “GPT + overview leads to a 1.48 increase in scores over the control mean” |
+| E3 | T1 | T2 vs T1 | O1 | full sample |  | ai_vs_ai |  | Table 2, Table 4 | In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Human Graded). | p. 10 ✓ “The bottom of Table 4 displays a p-value that tests whether the effects of receiving GPT + overview were equivalent to those of being assigned to GPT only” |
+| E4 | T1 | T3 vs C | O1 | Bottom-half skills |  | pre_vs_post |  | Figure 4 | In Inside the frontier, AI-treated pooled (Inside) versus Baseline Assessment (Inside) on Quality (Human Graded), for Bottom-half skills. | p. 11 ✓ “we observed performance enhancements in the experimental task for both groups when leveraging GPT-4.” |
+| E5 | T1 | T3 vs C | O1 | Top-half skills |  | pre_vs_post |  | Figure 4 | In Inside the frontier, AI-treated pooled (Inside) versus Baseline Assessment (Inside) on Quality (Human Graded), for Top-half skills. | p. 11 ✓ “Note that the top-half-skill performers also received a significant boost” |
+| E6 | T1 | T3 vs C | O1 | Bottom-half skills vs Top-half skills |  | interaction |  | Figure 4 | In Inside the frontier, AI-treated pooled (Inside) versus Baseline Assessment (Inside) on Quality (Human Graded), for Bottom-half skills vs Top-half skills. | p. 11 ✓ “although not as much as the bottom-half-skill performers.” |
+| E7 | T1 | T1 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Table 4 | In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (GPT Graded). | p. 9 ✓ “1.22 above the control group for the GPT-only treatment” |
+| E8 | T1 | T2 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Table 4 | In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (GPT Graded). | p. 9 ✓ “coefficients of 1.35 above the control group for the GPT + overview treatment” |
+| E9 | T1 | T2 vs T1 | O2 | full sample |  | ai_vs_ai |  | Table 4 | In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (GPT Graded). | p. 10 ✓ “column (4) utilizes the GPT-evaluated metric. ... The bottom of the table displays p-values from an F-test” |
+| E10 | T1 | T1 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 5, Table 10, Figure 7 | In Inside the frontier, GPT only (Inside) versus Control (Inside) on Percentage Completion. | p. 11 ✓ “those in the GPT-only group completed about 91%.” |
+| E11 | T1 | T2 vs C2 | O3 | full sample |  | ai_vs_no_ai |  | Table 2, Table 5, Table 10, Figure 7 | In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Percentage Completion. | p. 11 ✓ “those in the GPT + overview group completed about 93%” |
+| E12 | T1 | T2 vs T1 | O3 | full sample |  | ai_vs_ai |  | Table 2, Table 5 | In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Percentage Completion. | p. 11 ✓ “directly comparing the two AI treatments reveals that the difference in their impacts is not statistically significant.” |
+| E13 | T1 | T1 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 6, Table 10, Figure 7 | In Inside the frontier, GPT only (Inside) versus Control (Inside) on Timing (Inside the frontier). | p. 12 ✓ “the GPT-only treatment reduces time spent on the first 17 questions by 1,388 seconds” |
+| E14 | T1 | T2 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Table 2, Table 6, Table 10, Figure 7 | In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Timing (Inside the frontier). | p. 12 ✓ “The GPT + overview treatment reduces time spent on the first 17 questions by 1,129 seconds” |
+| E15 | T1 | T2 vs T1 | O4 | full sample |  | ai_vs_ai |  | Table 2, Table 6 | In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Timing (Inside the frontier). | p. 12 ✓ “Table 6 uses this Timing variable as the dependent variable. ... The bottom of the table displays p-values from an F-test comparing” |
+| E16 | T2 | T4 vs C3 | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 7, Table 10, Figure 5, Figure 7 | In Outside the frontier, GPT only (Outside) versus Control (Outside) on Correctness. | p. 13 ✓ “GPT only—show a significant negative impact” |
+| E17 | T2 | T5 vs C3 | O5 | full sample |  | ai_vs_no_ai |  | Table 2, Table 7, Table 10, Figure 5, Figure 7 | In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Correctness. | p. 13 ✓ “with the GPT + overview group recording a more pronounced decrease” |
+| E18 | T2 | T5 vs T4 | O5 | full sample |  | ai_vs_ai |  | Table 2, Table 7 | In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Correctness. | p. 13 ✓ “When directly comparing the two treatments, the difference in their impacts is statistically significant at the 10% level” |
+| E19 | T2 | T4 vs C3 | O6 | full sample |  | ai_vs_no_ai |  | Table 2, Table 8, Table 10, Figure 7 | In Outside the frontier, GPT only (Outside) versus Control (Outside) on Timing (Outside the frontier). | p. 13 ✓ “and more than 6 minutes less for GPT only” |
+| E20 | T2 | T5 vs C3 | O6 | full sample |  | ai_vs_no_ai |  | Table 2, Table 8, Table 10, Figure 7 | In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Timing (Outside the frontier). | p. 13 ✓ “more than 11 minutes less for GPT + overview” |
+| E21 | T2 | T5 vs T4 | O6 | full sample |  | ai_vs_ai |  | Table 2, Table 8 | In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Timing (Outside the frontier). | p. 13 ✓ “Comparing the two coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time” |
+| E22 | T2 | T4 vs C3 | O7 | full sample |  | ai_vs_no_ai |  | Table 2, Table 9, Table 10, Figure 7 | In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality. | p. 14 ✓ “with GPT only increasing the score by 1.05 points” |
+| E23 | T2 | T5 vs C3 | O7 | full sample |  | ai_vs_no_ai |  | Table 2, Table 9, Table 10, Figure 7 | In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality. | p. 14 ✓ “the treatment GPT + overview leads to a 1.47-point-greater score” |
+| E24 | T2 | T5 vs T4 | O7 | full sample |  | ai_vs_ai |  | Table 2, Table 9 | In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality. | p. 15 ✓ “This table examines the effects of introducing GPT-4 on the subjective coherence quality of the recommendations provided in the experimental task outside the frontier.” |
+| E25 | T2 | T4 vs C3 | O7 | Incorrect |  | ai_vs_no_ai |  | Table 9, Figure 6 | In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality, for Incorrect. | p. 14 ✓ “Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers” |
+| E26 | T2 | T5 vs C3 | O7 | Incorrect |  | ai_vs_no_ai |  | Table 9, Figure 6 | In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality, for Incorrect. | p. 14 ✓ “In both instances, the effects of using AI are positive.” |
+| E27 | T2 | T5 vs T4 | O7 | Incorrect |  | ai_vs_ai |  | Table 9 | In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality, for Incorrect. | p. 15 ✓ “Column (3) takes into account only subjects who provided an incorrect response to the experimental task.” |
+| E28 | T2 | T4 vs C3 | O7 | Correct |  | ai_vs_no_ai |  | Table 9, Figure 6 | In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality, for Correct. | p. 14 ✓ “and column (4) in Table 9 does the same for those with correct answers.” |
+| E29 | T2 | T5 vs C3 | O7 | Correct |  | ai_vs_no_ai |  | Table 9, Figure 6 | In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality, for Correct. | p. 15 ✓ “Column (4) takes into account only those who provided a correct response.” |
+| E30 | T2 | T5 vs T4 | O7 | Correct |  | ai_vs_ai |  | Table 9 | In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality, for Correct. | p. 14 ✓ “Figure 6 illustrates subjective coherence quality conditional on whether participants ultimately solved the problem correctly.” |
+| E31 | T1 | T1 vs C2 | O8 | full sample |  | ai_vs_no_ai |  | Table 11 | In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Individual Ideas). | p. 17 ✓ “In column (1) in Table 11 , the GPT + overview and GPT-only treatment groups had creativity scores that were 14% and 11.7% higher than the control group, respectively” |
+| E32 | T1 | T2 vs C2 | O8 | full sample |  | ai_vs_no_ai |  | Table 11 | In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Individual Ideas). | p. 17 ✓ “As expected, both treatments—GPT + overview and GPT only—demonstrate positive effects across all specifications.” |
+| E33 | T1 | T2 vs T1 | O8 | full sample |  | ai_vs_ai |  | Table 11 | In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Individual Ideas). | p. 17 ✓ “although this difference is not statistically significant in any of the specifications.” |
+| E34 | T1 | T1 vs C2 | O9 | full sample |  | ai_vs_no_ai |  | Table 12 | In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Design Experts). | p. 18 ✓ “both the GPT + overview and GPT-only treatments show a significant and substantial improvement in the quality of work produced” |
+| E35 | T1 | T2 vs C2 | O9 | full sample |  | ai_vs_no_ai |  | Table 12 | In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Design Experts). | p. 18 ✓ “The effect sizes are larger than those observed in the main analysis, reinforcing our conclusion that AI assistance enhances the quality” |
+| E36 | T1 | T2 vs T1 | O9 | full sample |  | ai_vs_ai |  | Table 12 | In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Design Experts). | p. 15 ✓ “The findings are entirely consistent with the results reported in the main paper and in fact, demonstrate even stronger positive Table 10. Test Statistics and Effect” |
 
 ## b. The exhibits as printed
 
@@ -494,352 +497,385 @@ The figure displays the treatment effect size (in percentage change) for several
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T_GPT_OV versus C on O_Qual, for full sample
+### E1 — In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Human Graded).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | Table 4, col (1) Quality, row GPT + overview | Linear regression, no controls |  | 4.375 |  |  |  |  | 385 | 1.482*** | 1.482 | regression_coefficient | points | 0.061 |  |  | *** |  | robust | p. 9 ✓ “GPT + overview \| 1.482*** \| 1.490*** \| 1.506*** \| 1.349***” | p. 8 ✓ “In column (1) in Table 4, GPT + overview leads to a 1.48 increase in scores over the control mean” |
+| E1_T2 | supporting | Table 2, panel Inside the frontier: Performance, row Quality | Raw means. | 130 | 4.38 | 0.45 | 129 | 5.68 | 0.61 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✗ “Quality” |  |
+| E1_T4_c1 | main | Table 4, col (1) Quality, row GPT only | Linear regression without covariates. |  | 4.375 |  |  |  |  | 385 | 1.307*** | 1.307 | regression_coefficient | points | 0.067 |  |  |  |  | robust | p. 9 ✓ “GPT only \| 1.307*** \| 1.329*** \| 1.337*** \| 1.216*** \|” | p. 8 ✓ “In column (1) in Table 4 , GPT + overview leads to a 1.48 increase in scores over the control mean of 4.37, representing a 33.9% increase, with GPT only producing a 1.31 (or 29.9%) increase.” |
+| E1_T4_c3 | supporting | Table 4, col (3) Quality, row GPT only | Linear regression with full AI-exposure controls. |  | 4.375 |  |  |  |  | 385 | 1.337*** | 1.337 | regression_coefficient | points | 0.065 |  |  |  |  | robust | p. 9 ✓ “GPT only \| 1.307*** \| 1.329*** \| 1.337*** \| 1.216*** \|” |  |
+| E1_T10_raw | supporting | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Quality | Mann-Whitney U test. |  | 4.38 |  |  |  |  |  | 1.307 | 1.307 | mean_difference | points |  |  |  | <0.000 | 15,674 |  | p. 15 ✓ “Quality \| 1.307 \| MWU \| 15,674 \| <0.000 \| Rank biserial \| 0.869 \|” |  |
+| E1_T10_std | supporting | Table 10, panel Panel A: GPT only vs. control group, col Effect size Value, row Quality | Rank biserial correlation. |  | 4.38 |  |  |  |  |  | 0.869 | 0.869 | standardized_difference | Rank biserial |  |  |  |  |  |  | p. 15 ✓ “Quality \| 1.307 \| MWU \| 15,674 \| <0.000 \| Rank biserial \| 0.869 \|” |  |
+| E1_text_29 | supporting | text | Percentage change. |  | 4.37 |  |  |  |  |  | 29.9% | 29.9 | percent_change | percent |  |  |  |  |  |  | p. 8 ✓ “with GPT only producing a 1.31 (or 29.9%) increase.” |  |
 
-*Why E1_main is the main estimate:* First column of the main table without controls, highlighted in the text.
+*Why E1_T4_c1 is the main estimate:* The text quotes the first column as the main result for this table.
 
-### E2 — In T1, T_GPT versus C on O_Qual, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | Table 4, col (1) Quality, row GPT only | Linear regression, no controls |  | 4.375 |  |  |  |  | 385 | 1.307*** | 1.307 | regression_coefficient | points | 0.067 |  |  | *** |  | robust | p. 9 ✓ “GPT only \| 1.307*** \| 1.329*** \| 1.337*** \| 1.216***” | p. 8 ✓ “with GPT only producing a 1.31 (or 29.9%) increase.” |
-
-*Why E2_main is the main estimate:* First column of the main table without controls, highlighted in the text.
-
-### E3 — In T1, T_GPT_OV versus T_GPT on O_Qual, for full sample
+### E2 — In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Human Graded).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_main | main | Table 4, col (1) Quality, row GPT GPT + overview | F-test comparing treatments, no controls |  |  |  |  |  |  | 385 |  |  | other |  |  |  | 0.014 | 0.014 |  | robust | p. 9 ✓ “GPT GPT + overview \| 0.014 \| 0.025 \| 0.021 \| 0.049” |  |
+| E2_T4_c1 | main | Table 4, col (1) Quality, row GPT + overview | Linear regression without covariates. |  | 4.375 |  |  |  |  | 385 | 1.482*** | 1.482 | regression_coefficient | points | 0.061 |  |  |  |  | robust | p. 9 ✓ “GPT + overview \| 1.482*** \| 1.490*** \| 1.506*** \| 1.349*** \|” | p. 8 ✓ “In column (1) in Table 4 , GPT + overview leads to a 1.48 increase in scores over the control mean of 4.37, representing a 33.9% increase” |
 
-*Why E3_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
+*Why E2_T4_c1 is the main estimate:* The text quotes the first column as the main result.
 
-### E4 — In T1, T_GPT_OV versus C on O_Qual_GPT, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | Table 4, col (4) Quality (GPT), row GPT + overview | Linear regression, AI-exposure controls |  | 7.098 |  |  |  |  | 385 | 1.349*** | 1.349 | regression_coefficient | points | 0.058 |  |  | *** |  | robust | p. 9 ✓ “GPT + overview \| 1.482*** \| 1.490*** \| 1.506*** \| 1.349***” | p. 8 ✓ “Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group” |
-
-*Why E4_main is the main estimate:* Column specifically estimating the GPT-graded quality outcome.
-
-### E5 — In T1, T_GPT versus C on O_Qual_GPT, for full sample
+### E3 — In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Human Graded).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | Table 4, col (4) Quality (GPT), row GPT only | Linear regression, AI-exposure controls |  | 7.098 |  |  |  |  | 385 | 1.216*** | 1.216 | regression_coefficient | points | 0.059 |  |  | *** |  | robust | p. 9 ✓ “GPT only \| 1.307*** \| 1.329*** \| 1.337*** \| 1.216***” | p. 8 ✓ “and 1.22 above the control group for the GPT-only treatment” |
+| E3_T4_c1 | main | Table 4, col (1) Quality, row GPT GPT + overview | F-test comparing GPT-only and GPT+overview in model without covariates. |  |  |  |  |  |  | 385 |  |  |  |  |  |  | 0.014 | 0.014 |  | robust | p. 9 ✓ “GPT  GPT + overview \| 0.014 \| 0.025 \| 0.021 \| 0.049 \|” |  |
 
-*Why E5_main is the main estimate:* Column specifically estimating the GPT-graded quality outcome.
+*Why E3_T4_c1 is the main estimate:* F-test between treatments matching the main specification.
 
-### E6 — In T1, T_GPT_OV versus T_GPT on O_Qual_GPT, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | Table 4, col (4) Quality (GPT), row GPT GPT + overview | F-test comparing treatments, AI-exposure controls |  |  |  |  |  |  | 385 |  |  | other |  |  |  | 0.049 | 0.049 |  | robust | p. 9 ✓ “GPT GPT + overview \| 0.014 \| 0.025 \| 0.021 \| 0.049” |  |
-
-*Why E6_main is the main estimate:* Reported F-test p-value comparing the two AI treatments.
-
-### E7 — In T1, T_GPT_OV versus C on O_Comp, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | Table 5, col (1) Percentage Completion, row GPT + overview | Linear regression, no controls |  | 0.824 |  |  |  |  | 385 | 0.111*** | 0.111 | regression_coefficient | percentage points | 0.02 |  |  | *** |  | robust | p. 10 ✓ “GPT + overview \| 0.111*** \| 0.109*** \| 0.105***” |  |
-
-*Why E7_main is the main estimate:* First column of the main table without controls.
-
-### E8 — In T1, T_GPT versus C on O_Comp, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_main | main | Table 5, col (1) Percentage Completion, row GPT only | Linear regression, no controls |  | 0.824 |  |  |  |  | 385 | 0.090*** | 0.09 | regression_coefficient | percentage points | 0.021 |  |  | *** |  | robust | p. 10 ✓ “GPT only \| 0.090*** \| 0.088*** \| 0.082***” |  |
-
-*Why E8_main is the main estimate:* First column of the main table without controls.
-
-### E9 — In T1, T_GPT_OV versus T_GPT on O_Comp, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_main | main | Table 5, col (1) Percentage Completion, row GPT GPT + overview | F-test comparing treatments, no controls |  |  |  |  |  |  | 385 |  |  | other |  |  |  | 0.282 | 0.282 |  | robust | p. 10 ✓ “GPT GPT + overview \| 0.282 \| 0.265 \| 0.216” |  |
-
-*Why E9_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
-
-### E10 — In T1, T_GPT_OV versus C on O_Time_in, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_main | main | Table 6, col (1) Timing, row GPT + overview | Linear regression, no controls |  | 5023 |  |  |  |  | 385 | −1,129.143*** | -1129.143 | regression_coefficient | seconds | 135.181 |  |  | *** |  | robust | p. 11 ✓ “GPT + overview \| −1,129.143*** \| −1,105.622*** \| −1,094.640***” | p. 11 ✓ “The GPT + overview treatment reduces time spent on the first 17 questions by 1,129 seconds” |
-
-*Why E10_main is the main estimate:* First column of the main table without controls, highlighted in the text.
-
-### E11 — In T1, T_GPT versus C on O_Time_in, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_main | main | Table 6, col (1) Timing, row GPT only | Linear regression, no controls |  | 5023 |  |  |  |  | 385 | −1,388.415*** | -1388.415 | regression_coefficient | seconds | 150.204 |  |  | *** |  | robust | p. 11 ✓ “GPT only \| −1,388.415*** \| −1,356.364*** \| −1,351.998***” | p. 11 ✓ “and the GPT-only treatment reduces time spent on the first 17 questions by 1,388 seconds” |
-
-*Why E11_main is the main estimate:* First column of the main table without controls, highlighted in the text.
-
-### E12 — In T1, T_GPT_OV versus T_GPT on O_Time_in, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_main | main | Table 6, col (1) Timing, row GPT GPT + overview | F-test comparing treatments, no controls |  |  |  |  |  |  | 385 |  |  | other |  |  |  | 0.137 | 0.137 |  | robust | p. 11 ✓ “GPT GPT + overview \| 0.137 \| 0.155 \| 0.124” |  |
-
-*Why E12_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
-
-### E13 — In T2, T_GPT_OV versus C on O_Corr, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | Table 7, col (1) Correctness, row GPT + overview | Linear regression, no controls |  | 0.844 |  |  |  |  | 373 | −0.245*** | -0.245 | regression_coefficient | percentage points | 0.054 |  |  | *** |  | robust | p. 12 ✓ “GPT + overview \| −0.245*** \| −0.245*** \| −0.248***” |  |
-
-*Why E13_main is the main estimate:* First column of the main table without controls.
-
-### E14 — In T2, T_GPT versus C on O_Corr, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | Table 7, col (1) Correctness, row GPT only | Linear regression, no controls |  | 0.844 |  |  |  |  | 373 | −0.139*** | -0.139 | regression_coefficient | percentage points | 0.053 |  |  | *** |  | robust | p. 12 ✓ “GPT only \| −0.139*** \| −0.145*** \| −0.145***” |  |
-
-*Why E14_main is the main estimate:* First column of the main table without controls.
-
-### E15 — In T2, T_GPT_OV versus T_GPT on O_Corr, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | Table 7, col (1) Correctness, row GPT GPT + overview | F-test comparing treatments, no controls |  |  |  |  |  |  | 373 |  |  | other |  |  |  | 0.082 | 0.082 |  | robust | p. 12 ✓ “GPT GPT + overview \| 0.082 \| 0.095 \| 0.088” |  |
-
-*Why E15_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
-
-### E16 — In T2, T_GPT_OV versus C on O_Time_out, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_main | main | Table 8, col (1) Timing, row GPT + overview | Linear regression, no controls |  | 2260 |  |  |  |  | 373 | −689.191*** | -689.191 | regression_coefficient | seconds | 115.266 |  |  | *** |  | robust | p. 13 ✓ “GPT + overview \| −689.191*** \| −671.526*** \| −677.139***” |  |
-
-*Why E16_main is the main estimate:* First column of the main table without controls.
-
-### E17 — In T2, T_GPT versus C on O_Time_out, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | Table 8, col (1) Timing, row GPT only | Linear regression, no controls |  | 2260 |  |  |  |  | 373 | −407.329*** | -407.329 | regression_coefficient | seconds | 121.833 |  |  | *** |  | robust | p. 13 ✓ “GPT only \| −407.329*** \| −279.837*** \| −287.775***” |  |
-
-*Why E17_main is the main estimate:* First column of the main table without controls.
-
-### E18 — In T2, T_GPT_OV versus T_GPT on O_Time_out, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | Table 8, col (1) Timing, row GPT GPT + overview | F-test comparing treatments, no controls |  |  |  |  |  |  | 373 |  |  | other |  |  |  | 0.022 | 0.022 |  | robust | p. 13 ✓ “GPT GPT + overview \| 0.022 \| 0.000 \| 0.000” |  |
-
-*Why E18_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
-
-### E19 — In T2, T_GPT_OV versus C on O_Subj_Coh, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | Table 9, col (1) Subjective Coherence Quality, row GPT + overview | Linear regression, no controls |  | 5.856 |  |  |  |  | 372 | 1.475*** | 1.475 | regression_coefficient | points | 0.242 |  |  | *** |  | robust | p. 14 ✓ “GPT + overview \| 1.475*** \| 1.330*** \| 1.448** \| 1.493***” | p. 13 ✓ “Column (1) in Table 9 shows that the treatment GPT + overview leads to a 1.47-point-greater score” |
-
-*Why E19_main is the main estimate:* First column of the main table without controls, highlighted in the text.
-
-### E20 — In T2, T_GPT versus C on O_Subj_Coh, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | Table 9, col (1) Subjective Coherence Quality, row GPT only | Linear regression, no controls |  | 5.856 |  |  |  |  | 372 | 1.046*** | 1.046 | regression_coefficient | points | 0.289 |  |  | *** |  | robust | p. 14 ✓ “GPT only \| 1.046*** \| 0.926*** \| 1.777** \| 0.724**” | p. 13 ✓ “with GPT only increasing the score by 1.05 points” |
-
-*Why E20_main is the main estimate:* First column of the main table without controls, highlighted in the text.
-
-### E21 — In T2, T_GPT_OV versus T_GPT on O_Subj_Coh, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | Table 9, col (1) Subjective Coherence Quality, row GPT GPT + overview | F-test comparing treatments, no controls |  |  |  |  |  |  | 372 |  |  | other |  |  |  | 0.098 | 0.098 |  | robust | p. 14 ✓ “GPT GPT + overview \| 0.098 \| 0.103 \| 0.531 \| 0.007” |  |
-
-*Why E21_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
-
-### E22 — In T2, T_GPT_OV versus C on O_Subj_Coh, for incorrect answers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | Table 9, col (3) Subjective Coherence Quality, row GPT + overview | Linear regression, AI-exposure controls, incorrect sample |  | 5.325 |  |  |  |  | 105 | 1.448** | 1.448 | regression_coefficient | points | 0.718 |  |  | ** |  | robust | p. 14 ✓ “GPT + overview \| 1.475*** \| 1.330*** \| 1.448** \| 1.493***” |  |
-
-*Why E22_main is the main estimate:* Only column reporting the subgroup result for incorrect answers.
-
-### E23 — In T2, T_GPT versus C on O_Subj_Coh, for incorrect answers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | Table 9, col (3) Subjective Coherence Quality, row GPT only | Linear regression, AI-exposure controls, incorrect sample |  | 5.325 |  |  |  |  | 105 | 1.777** | 1.777 | regression_coefficient | points | 0.805 |  |  | ** |  | robust | p. 14 ✓ “GPT only \| 1.046*** \| 0.926*** \| 1.777** \| 0.724**” |  |
-
-*Why E23_main is the main estimate:* Only column reporting the subgroup result for incorrect answers.
-
-### E24 — In T2, T_GPT_OV versus T_GPT on O_Subj_Coh, for incorrect answers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | Table 9, col (3) Subjective Coherence Quality, row GPT GPT + overview | F-test comparing treatments, AI-exposure controls, incorrect sample |  |  |  |  |  |  | 105 |  |  | other |  |  |  | 0.531 | 0.531 |  | robust | p. 14 ✓ “GPT GPT + overview \| 0.098 \| 0.103 \| 0.531 \| 0.007” |  |
-
-*Why E24_main is the main estimate:* Reported F-test p-value comparing the two AI treatments for the incorrect answers subgroup.
-
-### E25 — In T2, T_GPT_OV versus C on O_Subj_Coh, for correct answers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_main | main | Table 9, col (4) Subjective Coherence Quality, row GPT + overview | Linear regression, AI-exposure controls, correct sample |  | 5.954 |  |  |  |  | 267 | 1.493*** | 1.493 | regression_coefficient | points | 0.248 |  |  | *** |  | robust | p. 14 ✓ “GPT + overview \| 1.475*** \| 1.330*** \| 1.448** \| 1.493***” |  |
-
-*Why E25_main is the main estimate:* Only column reporting the subgroup result for correct answers.
-
-### E26 — In T2, T_GPT versus C on O_Subj_Coh, for correct answers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_main | main | Table 9, col (4) Subjective Coherence Quality, row GPT only | Linear regression, AI-exposure controls, correct sample |  | 5.954 |  |  |  |  | 267 | 0.724** | 0.724 | regression_coefficient | points | 0.285 |  |  | ** |  | robust | p. 14 ✓ “GPT only \| 1.046*** \| 0.926*** \| 1.777** \| 0.724**” |  |
-
-*Why E26_main is the main estimate:* Only column reporting the subgroup result for correct answers.
-
-### E27 — In T2, T_GPT_OV versus T_GPT on O_Subj_Coh, for correct answers
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_main | main | Table 9, col (4) Subjective Coherence Quality, row GPT GPT + overview | F-test comparing treatments, AI-exposure controls, correct sample |  |  |  |  |  |  | 267 |  |  | other |  |  |  | 0.007 | 0.007 |  | robust | p. 14 ✓ “GPT GPT + overview \| 0.098 \| 0.103 \| 0.531 \| 0.007” |  |
-
-*Why E27_main is the main estimate:* Reported F-test p-value comparing the two AI treatments for the correct answers subgroup.
-
-### E28 — In T1, T_AI_comb versus C_prior on O_Qual, for bottom-half-skill performers, at experimental task
+### E4 — In Inside the frontier, AI-treated pooled (Inside) versus Baseline Assessment (Inside) on Quality (Human Graded), for Bottom-half skills.
 
 *No estimate mapped.*
 
-### E29 — In T1, T_AI_comb versus C_prior on O_Qual, for top-half-skill performers, at experimental task
+### E5 — In Inside the frontier, AI-treated pooled (Inside) versus Baseline Assessment (Inside) on Quality (Human Graded), for Top-half skills.
 
 *No estimate mapped.*
 
-### E29b — In T1, T_AI_comb versus C_prior on O_Qual, for bottom-half-skill performers vs top-half-skill performers, at experimental task
+### E6 — In Inside the frontier, AI-treated pooled (Inside) versus Baseline Assessment (Inside) on Quality (Human Graded), for Bottom-half skills vs Top-half skills.
 
 *No estimate mapped.*
 
-### E30 — In T1, T_GPT_OV versus C on O_Qual_Ind, for full sample
+### E7 — In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (GPT Graded).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | Table 11, col (1) Quality, row GPT + overview | Linear regression, no controls, individual idea data |  | 4.043 |  |  |  |  | 15404 | 0.566*** | 0.566 | regression_coefficient | points | 0.143 |  |  | *** |  | robust | p. 16 ✓ “GPT + overview \| 0.566*** \| 0.584*** \| 0.581***” |  |
+| E7_T4_c4 | main | Table 4, col (4) Quality (GPT), row GPT only | Linear regression with AI-exposure controls for GPT graded scores. |  | 7.098 |  |  |  |  | 385 | 1.216*** | 1.216 | regression_coefficient | points | 0.059 |  |  |  |  | robust | p. 9 ✓ “GPT only \| 1.307*** \| 1.329*** \| 1.337*** \| 1.216*** \|” | p. 8 ✓ “Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment and 1.22 above the control group for the GPT-only treatment, corresponding to 19% and 17.1% improvements in performance, respectively.” |
 
-*Why E30_main is the main estimate:* First column of the robustness check table without controls.
+*Why E7_T4_c4 is the main estimate:* Only specification for this outcome.
 
-### E31 — In T1, T_GPT versus C on O_Qual_Ind, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31_main | main | Table 11, col (1) Quality, row GPT only | Linear regression, no controls, individual idea data |  | 4.043 |  |  |  |  | 15404 | 0.471*** | 0.471 | regression_coefficient | points | 0.077 |  |  | *** |  | robust | p. 16 ✓ “GPT only \| 0.471*** \| 0.491*** \| 0.483***” |  |
-
-*Why E31_main is the main estimate:* First column of the robustness check table without controls.
-
-### E32 — In T1, T_GPT_OV versus T_GPT on O_Qual_Ind, for full sample
+### E8 — In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (GPT Graded).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E32_main | main | Table 11, col (1) Quality, row GPT GPT + overview | F-test comparing treatments, no controls, individual idea data |  |  |  |  |  |  | 15404 |  |  | other |  |  |  | 0.29 | 0.290 |  | robust | p. 16 ✓ “GPT GPT + overview \| 0.290 \| 0.302 \| 0.216” |  |
+| E8_1 | main | Table 4, col (4) Quality (GPT), row GPT + overview | Regression without extra controls |  | 7.098 |  |  |  |  | 385 | 1.349*** | 1.349 | regression_coefficient | points | 0.058 |  |  |  |  | robust | p. 9 ✓ “GPT + overview \| 1.482*** \| 1.490*** \| 1.506*** \| 1.349***” | p. 8 ✓ “Column (4) in Table 4 uses GPT scores as the dependent variable and shows coefficients of 1.35 above the control group for the GPT + overview treatment...” |
 
-*Why E32_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
+*Why E8_1 is the main estimate:* Main specification in the text and table.
 
-### E33 — In T1, T_GPT_OV versus C on O_Qual_Des, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E33_main | main | Table 12, col (1) Quality, row GPT + overview | Linear regression, no controls, design experts data |  | 4.498 |  |  |  |  | 385 | 1.748*** | 1.748 | regression_coefficient | points | 0.067 |  |  | *** |  | robust | p. 16 ✓ “GPT + overview \| 1.748*** \| 1.753*** \| 1.775***” |  |
-
-*Why E33_main is the main estimate:* First column of the robustness check table without controls.
-
-### E34 — In T1, T_GPT versus C on O_Qual_Des, for full sample
+### E9 — In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (GPT Graded).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34_main | main | Table 12, col (1) Quality, row GPT only | Linear regression, no controls, design experts data |  | 4.498 |  |  |  |  | 385 | 1.613*** | 1.613 | regression_coefficient | points | 0.072 |  |  | *** |  | robust | p. 16 ✓ “GPT only \| 1.613*** \| 1.616*** \| 1.629***” |  |
+| E9_1 | main | Table 4, col (4) Quality (GPT), row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 385 |  |  |  |  |  |  | 0.049 | 0.049 |  | robust | p. 9 ✓ “GPT  GPT + overview \| 0.014 \| 0.025 \| 0.021 \| 0.049” |  |
 
-*Why E34_main is the main estimate:* First column of the robustness check table without controls.
+*Why E9_1 is the main estimate:* The table reports the F-test p-value for the equality of the two treatments.
 
-### E35 — In T1, T_GPT_OV versus T_GPT on O_Qual_Des, for full sample
+### E10 — In Inside the frontier, GPT only (Inside) versus Control (Inside) on Percentage Completion.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_main | main | Table 12, col (1) Quality, row GPT GPT + overview | F-test comparing treatments, no controls, design experts data |  |  |  |  |  |  | 385 |  |  | other |  |  |  | 0.07 | 0.070 |  | robust | p. 16 ✓ “GPT GPT + overview \| 0.070 \| 0.060 \| 0.049” |  |
+| E10_T5_c1 | main | Table 5, col (1) Percentage Completion, row GPT only | Linear regression without covariates. |  | 0.824 |  |  |  |  | 385 | 0.090*** | 0.09 | regression_coefficient | proportion | 0.021 |  |  |  |  | robust | p. 10 ✓ “GPT only \| 0.090*** \| 0.088*** \| 0.082*** \|” |  |
+| E10_T2 | supporting | Table 2, panel Inside the frontier: Performance, row Completion | Raw means. | 130 | 0.82 | 0.17 | 129 | 0.91 | 0.16 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Completion” | p. 10 ✓ “The control group completed on average 82% of their tasks; those in the GPT + overview group completed about 93%; and those in the GPT-only group completed about 91%.” |
 
-*Why E35_main is the main estimate:* Reported F-test p-value comparing the two AI treatments in the first column.
+*Why E10_T5_c1 is the main estimate:* First column of the main table.
+
+### E11 — In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Percentage Completion.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E11_1 | main | Table 5, col (1) Percentage Completion, row GPT + overview | Regression without extra controls |  | 0.824 |  |  |  |  | 385 | 0.111*** | 0.111 | regression_coefficient | proportion | 0.02 |  |  |  |  | robust | p. 10 ✓ “GPT + overview \| 0.111*** \| 0.109*** \| 0.105***” | p. 10 ✓ “On average, these coefficients indicate a 12.2% increase in completion rates.” |
+| E11_2 | supporting | Table 5, col (2) Percentage Completion, row GPT + overview | Regression with basic controls |  | 0.824 |  |  |  |  | 385 | 0.109*** | 0.109 | regression_coefficient | proportion | 0.02 |  |  |  |  | robust | p. 10 ✓ “GPT + overview \| 0.111*** \| 0.109*** \| 0.105***” |  |
+| E11_3 | robustness | Table 5, col (3) Percentage Completion, row GPT + overview | Regression with full controls |  | 0.824 |  |  |  |  | 385 | 0.105*** | 0.105 | regression_coefficient | proportion | 0.02 |  |  |  |  | robust | p. 10 ✓ “GPT + overview \| 0.111*** \| 0.109*** \| 0.105***” |  |
+| E11_4 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Completion | Difference in means |  |  |  |  |  |  |  | 0.111 | 0.111 | mean_difference | proportion |  |  |  | <0.000 | 5.583 |  | p. 15 ✓ “Completion \| 0.111 \| t-test \| 5.583 \| <0.000 \| Cohen d \| 0.651” |  |
+| E11_5 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Completion | Standardized mean difference |  |  |  |  |  |  |  | 0.651 | 0.651 | standardized_difference | SDs |  |  |  |  |  |  | p. 15 ✓ “Completion \| 0.111 \| t-test \| 5.583 \| <0.000 \| Cohen d \| 0.651” |  |
+
+*Why E11_1 is the main estimate:* First column of the main-text table.
+
+### E12 — In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Percentage Completion.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E12_1 | main | Table 5, col (1) Percentage Completion, row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 385 |  |  |  |  |  |  | 0.282 | 0.282 |  | robust | p. 10 ✓ “GPT  GPT + overview \| 0.282 \| 0.265 \| 0.216” |  |
+| E12_2 | supporting | Table 2, panel Inside the frontier: Performance, col GPT + overview Mean, row Completion | Descriptive statistics | 129 | 0.91 | 0.16 | 126 | 0.93 | 0.15 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Completion \| 126 \| 0.93 \| 0.15 \| 129 \| 0.91 \| 0.16 \| 130 \| 0.82 \| 0.17” |  |
+
+*Why E12_1 is the main estimate:* F-test for equality of AI treatments in the main table.
+
+### E13 — In Inside the frontier, GPT only (Inside) versus Control (Inside) on Timing (Inside the frontier).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E13_T6_c1 | main | Table 6, col (1) Timing, row GPT only | Linear regression without covariates. |  | 5023.0 |  |  |  |  | 385 | 1,388.415*** | 1388.415 | regression_coefficient | seconds | 150.204 |  |  |  |  | robust | p. 11 ✓ “GPT only \|  1,388.415*** \|  1,356.364*** \|  1,351.998*** \|” |  |
+
+*Why E13_T6_c1 is the main estimate:* First column of the main table.
+
+### E14 — In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Timing (Inside the frontier).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E14_1 | main | Table 6, col (1) Timing, row GPT + overview | Regression without extra controls |  | 5023 |  |  |  |  | 385 | −1,129.143*** | -1129.143 | regression_coefficient | seconds | 135.181 |  |  |  |  | robust | p. 11 ✓ “GPT + overview \| −1,129.143*** \| −1,105.622*** \| −1,094.640***” | p. 10 ✓ “The GPT + overview treatment reduces time spent on the first 17 questions by 1,129 seconds (18.8 minutes or 22.5% faster than the control)...” |
+| E14_2 | supporting | Table 6, col (2) Timing, row GPT + overview | Regression with basic controls |  | 5023 |  |  |  |  | 385 | −1,105.622*** | -1105.622 | regression_coefficient | seconds | 136.614 |  |  |  |  | robust | p. 11 ✓ “GPT + overview \| −1,129.143*** \| −1,105.622*** \| −1,094.640***” |  |
+| E14_3 | robustness | Table 6, col (3) Timing, row GPT + overview | Regression with full controls |  | 5023 |  |  |  |  | 385 | −1,094.640*** | -1094.64 | regression_coefficient | seconds | 129.681 |  |  |  |  | robust | p. 11 ✓ “GPT + overview \| −1,129.143*** \| −1,105.622*** \| −1,094.640***” |  |
+| E14_4 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Timing | Difference in means |  |  |  |  |  |  |  | 1,129.143 | 1129.143 | mean_difference | seconds |  |  |  | <0.000 | 8.352 |  | p. 15 ✓ “Timing \| 1,129.143 \| t-test \| 8.352 \| <0.000 \| Cohen d \| 1.365” |  |
+| E14_5 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Timing | Standardized mean difference |  |  |  |  |  |  |  | 1.365 | 1.365 | standardized_difference | SDs |  |  |  |  |  |  | p. 15 ✓ “Timing \| 1,129.143 \| t-test \| 8.352 \| <0.000 \| Cohen d \| 1.365” |  |
+
+*Why E14_1 is the main estimate:* First column of the main-text table.
+
+### E15 — In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Timing (Inside the frontier).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_1 | main | Table 6, col (1) Timing, row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 385 |  |  |  |  |  |  | 0.137 | 0.137 |  | robust | p. 11 ✓ “GPT  GPT + overview \| 0.137 \| 0.155 \| 0.124” |  |
+| E15_2 | supporting | Table 2, panel Inside the frontier: Performance, col GPT + overview Mean, row Timing | Descriptive statistics | 129 | 3635 | 1494 | 126 | 3894 | 1281 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Timing \| 126 \| 3,894 \| 1,281 \| 129 \| 3,635 \| 1,494 \| 130 \| 5,023 \| 827” |  |
+
+*Why E15_1 is the main estimate:* F-test for equality of AI treatments in the main table.
+
+### E16 — In Outside the frontier, GPT only (Outside) versus Control (Outside) on Correctness.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_T7_c1 | main | Table 7, col (1) Correctness, row GPT only | Linear regression without covariates. |  | 0.844 |  |  |  |  | 373 | 0.139*** | 0.139 | regression_coefficient | indicator | 0.053 |  |  |  |  | robust | p. 12 ✓ “GPT only \|  0.139*** \|  0.145*** \|  0.145*** \|” |  |
+
+*Why E16_T7_c1 is the main estimate:* First column of the main table.
+
+### E17 — In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Correctness.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_1 | main | Table 7, col (1) Correctness, row GPT + overview | Regression without extra controls |  | 0.844 |  |  |  |  | 373 | −0.245*** | -0.245 | regression_coefficient | proportion | 0.054 |  |  |  |  | robust | p. 12 ✓ “GPT + overview \| −0.245*** \| −0.245*** \| −0.248***” | p. 11 ✓ “...with the GPT + overview group recording a more pronounced decrease (24.5% versus 13.9%).” |
+| E17_2 | supporting | Table 7, col (2) Correctness, row GPT + overview | Regression with basic controls |  | 0.844 |  |  |  |  | 373 | −0.245*** | -0.245 | regression_coefficient | proportion | 0.054 |  |  |  |  | robust | p. 12 ✓ “GPT + overview \| −0.245*** \| −0.245*** \| −0.248***” |  |
+| E17_3 | robustness | Table 7, col (3) Correctness, row GPT + overview | Regression with full controls |  | 0.844 |  |  |  |  | 373 | −0.248*** | -0.248 | regression_coefficient | proportion | 0.054 |  |  |  |  | robust | p. 12 ✓ “GPT + overview \| −0.245*** \| −0.245*** \| −0.248***” |  |
+| E17_4 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Correctness | Difference in means |  |  |  |  |  |  |  | −0.245 | -0.245 | mean_difference | proportion |  |  |  | <0.000 | 17.874 |  | p. 15 ✓ “Correctness \| 0.245 \| Chi squared \| 17.874 \| <0.000 \| Cohen h \| 0.560” |  |
+| E17_5 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Correctness | Standardized mean difference |  |  |  |  |  |  |  | 0.560 | 0.56 | standardized_difference | SDs |  |  |  |  |  |  | p. 15 ✓ “Correctness \| 0.245 \| Chi squared \| 17.874 \| <0.000 \| Cohen h \| 0.560” |  |
+
+*Why E17_1 is the main estimate:* First column of the main-text table.
+
+### E18 — In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Correctness.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_1 | main | Table 7, col (1) Correctness, row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 373 |  |  |  |  |  |  | 0.082 | 0.082 |  | robust | p. 12 ✓ “GPT  GPT + overview \| 0.082 \| 0.095 \| 0.088” |  |
+| E18_2 | supporting | Table 2, panel Outside the frontier: Performance, col GPT + overview Mean, row Correctness | Descriptive statistics | 119 | 0.71 | 0.46 | 125 | 0.6 | 0.49 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Correctness \| 125 \| 0.60 \| 0.49 \| 119 \| 0.71 \| 0.46 \| 129 \| 0.84 \| 0.36” |  |
+
+*Why E18_1 is the main estimate:* F-test for equality of AI treatments in the main table.
+
+### E19 — In Outside the frontier, GPT only (Outside) versus Control (Outside) on Timing (Outside the frontier).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_T8_c1 | main | Table 8, col (1) Timing, row GPT only | Linear regression without covariates. |  | 2260.0 |  |  |  |  | 373 | 407.329*** | 407.329 | regression_coefficient | seconds | 121.833 |  |  |  |  | robust | p. 13 ✓ “GPT only \|  407.329*** \|  279.837*** \|  287.775*** \|” |  |
+
+*Why E19_T8_c1 is the main estimate:* First column of the main table.
+
+### E20 — In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Timing (Outside the frontier).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E20_1 | main | Table 8, col (1) Timing, row GPT + overview | Regression without extra controls |  | 2260 |  |  |  |  | 373 | −689.191*** | -689.191 | regression_coefficient | seconds | 115.266 |  |  |  |  | robust | p. 13 ✓ “GPT + overview \| −689.191*** \| −671.526*** \| −677.139***” |  |
+| E20_2 | supporting | Table 8, col (2) Timing, row GPT + overview | Regression with basic controls |  | 2260 |  |  |  |  | 373 | −671.526*** | -671.526 | regression_coefficient | seconds | 94.987 |  |  |  |  | robust | p. 13 ✓ “GPT + overview \| −689.191*** \| −671.526*** \| −677.139***” |  |
+| E20_3 | robustness | Table 8, col (3) Timing, row GPT + overview | Regression with full controls |  | 2260 |  |  |  |  | 373 | −677.139*** | -677.139 | regression_coefficient | seconds | 96.131 |  |  |  |  | robust | p. 13 ✓ “GPT + overview \| −689.191*** \| −671.526*** \| −677.139***” |  |
+| E20_4 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Timing | Difference in means |  |  |  |  |  |  |  | −689.191 | -689.191 | mean_difference | seconds |  |  |  | <0.000 | 5.980 |  | p. 15 ✓ “Timing \| 689.191 \| t-test \| 5.980 \| <0.000 \| Cohen d \| 0.752” |  |
+| E20_5 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Timing | Standardized mean difference |  |  |  |  |  |  |  | 0.752 | 0.752 | standardized_difference | SDs |  |  |  |  |  |  | p. 15 ✓ “Timing \| 689.191 \| t-test \| 5.980 \| <0.000 \| Cohen d \| 0.752” |  |
+
+*Why E20_1 is the main estimate:* First column of the main-text table.
+
+### E21 — In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Timing (Outside the frontier).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E21_1 | main | Table 8, col (1) Timing, row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 373 |  |  |  |  |  |  | 0.022 | 0.022 |  | robust | p. 13 ✓ “GPT  GPT + overview \| 0.022 \| 0.000 \| 0.000” |  |
+| E21_2 | supporting | Table 2, panel Outside the frontier: Performance, col GPT + overview Mean, row Timing | Descriptive statistics | 119 | 1853 | 995 | 125 | 1571 | 920 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Timing \| 125 \| 1,571 \| 920 \| 119 \| 1,853 \| 995 \| 129 \| 2,260 \| 917” |  |
+
+*Why E21_1 is the main estimate:* F-test for equality of AI treatments in the main table.
+
+### E22 — In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E22_T9_c1 | main | Table 9, col (1) Subjective Coherence Quality, row GPT only | Linear regression without covariates. |  | 5.856 |  |  |  |  | 372 | 1.046*** | 1.046 | regression_coefficient | points | 0.289 |  |  |  |  | robust | p. 14 ✓ “GPT only \| 1.046*** \| 0.926*** \| 1.777** \| 0.724** \|” | p. 13 ✓ “Column (1) in Table 9 shows that the treatment GPT + overview leads to a 1.47-point-greater score (a 25.1% increase over the control mean), with GPT only increasing the score by 1.05 points (a 17.9% increase over the control mean).” |
+
+*Why E22_T9_c1 is the main estimate:* The text quotes the first column as the main result.
+
+### E23 — In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_1 | main | Table 9, col (1) Subjective Coherence Quality, row GPT + overview | Regression without extra controls |  | 5.856 |  |  |  |  | 372 | 1.475*** | 1.475 | regression_coefficient | points | 0.242 |  |  |  |  | robust | p. 14 ✓ “GPT + overview \| 1.475*** \| 1.330*** \| 1.448** \| 1.493***” | p. 13 ✓ “Column (1) in Table 9 shows that the treatment GPT + overview leads to a 1.47-point-greater score...” |
+| E23_2 | supporting | Table 9, col (2) Subjective Coherence Quality, row GPT + overview | Regression with controls |  | 5.856 |  |  |  |  | 372 | 1.330*** | 1.33 | regression_coefficient | points | 0.229 |  |  |  |  | robust | p. 14 ✓ “GPT + overview \| 1.475*** \| 1.330*** \| 1.448** \| 1.493***” |  |
+| E23_3 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Subjective Coherence Quality | Difference in means |  |  |  |  |  |  |  | 1.475 | 1.475 | mean_difference | points |  |  |  | <0.000 | 11,400 |  | p. 15 ✓ “Subjective Coherence Quality \| 1.475 \| MWU \| 11,400 \| <0.000 \| Rank biserial \| 0.414” |  |
+| E23_4 | supporting | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Subjective Coherence Quality | Standardized mean difference |  |  |  |  |  |  |  | 0.414 | 0.414 | standardized_difference | SDs |  |  |  |  |  |  | p. 15 ✓ “Subjective Coherence Quality \| 1.475 \| MWU \| 11,400 \| <0.000 \| Rank biserial \| 0.414” |  |
+
+*Why E23_1 is the main estimate:* First column of the main-text table.
+
+### E24 — In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_1 | main | Table 9, col (1) Subjective Coherence Quality, row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 372 |  |  |  |  |  |  | 0.098 | 0.098 |  | robust | p. 14 ✓ “GPT  GPT + overview \| 0.098 \| 0.103 \| 0.531 \| 0.007” |  |
+| E24_2 | supporting | Table 2, panel Outside the frontier: Performance, col GPT + overview Mean, row Subjective coherence quality | Descriptive statistics | 118 | 6.9 | 2.34 | 125 | 7.33 | 1.62 |  |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Subjective coherence quality \| 125 \| 7.33 \| 1.62 \| 118 \| 6.90 \| 2.34 \| 129 \| 5.86 \| 2.20” |  |
+
+*Why E24_1 is the main estimate:* F-test for equality of AI treatments in the main table.
+
+### E25 — In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality, for Incorrect.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_T9_c3 | main | Table 9, col (3) Subjective Coherence Quality, row GPT only | Linear regression for the incorrect subgroup with full controls. |  | 5.325 |  |  |  |  | 105 | 1.777** | 1.777 | regression_coefficient | points | 0.805 |  |  |  |  | robust | p. 14 ✓ “GPT only \| 1.046*** \| 0.926*** \| 1.777** \| 0.724** \|” |  |
+
+*Why E25_T9_c3 is the main estimate:* First available column for this subgroup.
+
+### E26 — In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality, for Incorrect.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E26_1 | main | Table 9, col (3) Subjective Coherence Quality, row GPT + overview | Regression on subsample with incorrect responses |  | 5.325 |  |  |  |  | 105 | 1.448** | 1.448 | regression_coefficient | points | 0.718 |  |  |  |  | robust | p. 14 ✓ “GPT + overview \| 1.475*** \| 1.330*** \| 1.448** \| 1.493***” |  |
+
+*Why E26_1 is the main estimate:* Only column estimating this subgroup.
+
+### E27 — In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality, for Incorrect.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E27_1 | main | Table 9, col (3) Subjective Coherence Quality, row GPT  GPT + overview | F-test of coefficient equality on subsample |  |  |  |  |  |  | 105 |  |  |  |  |  |  | 0.531 | 0.531 |  | robust | p. 14 ✓ “GPT  GPT + overview \| 0.098 \| 0.103 \| 0.531 \| 0.007” |  |
+
+*Why E27_1 is the main estimate:* F-test for equality of AI treatments in the subgroup table.
+
+### E28 — In Outside the frontier, GPT only (Outside) versus Control (Outside) on Subjective Coherence Quality, for Correct.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E28_T9_c4 | main | Table 9, col (4) Subjective Coherence Quality, row GPT only | Linear regression for the correct subgroup with full controls. |  | 5.954 |  |  |  |  | 267 | 0.724** | 0.724 | regression_coefficient | points | 0.285 |  |  |  |  | robust | p. 14 ✓ “GPT only \| 1.046*** \| 0.926*** \| 1.777** \| 0.724** \|” |  |
+
+*Why E28_T9_c4 is the main estimate:* First available column for this subgroup.
+
+### E29 — In Outside the frontier, GPT + overview (Outside) versus Control (Outside) on Subjective Coherence Quality, for Correct.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E29_1 | main | Table 9, col (4) Subjective Coherence Quality, row GPT + overview | Regression on subsample with correct responses |  | 5.954 |  |  |  |  | 267 | 1.493*** | 1.493 | regression_coefficient | points | 0.248 |  |  |  |  | robust | p. 14 ✓ “GPT + overview \| 1.475*** \| 1.330*** \| 1.448** \| 1.493***” |  |
+
+*Why E29_1 is the main estimate:* Only column estimating this subgroup.
+
+### E30 — In Outside the frontier, GPT + overview (Outside) versus GPT only (Outside) on Subjective Coherence Quality, for Correct.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E30_1 | main | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview | F-test of coefficient equality on subsample |  |  |  |  |  |  | 267 |  |  |  |  |  |  | 0.007 | 0.007 |  | robust | p. 14 ✓ “GPT  GPT + overview \| 0.098 \| 0.103 \| 0.531 \| 0.007” |  |
+
+*Why E30_1 is the main estimate:* F-test for equality of AI treatments in the subgroup table.
+
+### E31 — In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Individual Ideas).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E31_T11_c1 | main | Table 11, col (1) Quality, row GPT only | Linear regression without covariates. |  | 4.043 |  |  |  |  | 15404 | 0.471*** | 0.471 | regression_coefficient | points | 0.077 |  |  |  |  | grader identification and participant identification | p. 16 ✓ “GPT only \| 0.471*** \| 0.491*** \| 0.483*** \|” | p. 15 ✓ “In column (1) in Table 11 , the GPT + overview and GPT-only treatment groups had creativity scores that were 14% and 11.7% higher than the control group, respectively” |
+
+*Why E31_T11_c1 is the main estimate:* The text quotes the first column as the main result.
+
+### E32 — In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Individual Ideas).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E32_1 | main | Table 11, col (1) Quality, row GPT + overview | Regression without extra controls |  | 4.043 |  |  |  |  | 15404 | 0.566*** | 0.566 | regression_coefficient | points | 0.143 |  |  |  |  | robust | p. 16 ✓ “GPT + overview \| 0.566*** \| 0.584*** \| 0.581***” | p. 14 ✓ “...the GPT + overview and GPT-only treatment groups had creativity scores that were 14% and 11.7% higher than the control group, respectively...” |
+| E32_2 | supporting | Table 11, col (2) Quality, row GPT + overview | Regression with basic controls |  | 4.043 |  |  |  |  | 15404 | 0.584*** | 0.584 | regression_coefficient | points | 0.138 |  |  |  |  | robust | p. 16 ✓ “GPT + overview \| 0.566*** \| 0.584*** \| 0.581***” |  |
+| E32_3 | robustness | Table 11, col (3) Quality, row GPT + overview | Regression with full controls |  | 4.043 |  |  |  |  | 15404 | 0.581*** | 0.581 | regression_coefficient | points | 0.131 |  |  |  |  | robust | p. 16 ✓ “GPT + overview \| 0.566*** \| 0.584*** \| 0.581***” |  |
+
+*Why E32_1 is the main estimate:* First column of the robustness table and text quotes it.
+
+### E33 — In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Individual Ideas).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E33_1 | main | Table 11, col (1) Quality, row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 15404 |  |  |  |  |  |  | 0.29 | 0.290 |  | robust | p. 16 ✓ “GPT  GPT + overview \| 0.290 \| 0.302 \| 0.216” |  |
+
+*Why E33_1 is the main estimate:* F-test for equality of AI treatments in the table.
+
+### E34 — In Inside the frontier, GPT only (Inside) versus Control (Inside) on Quality (Design Experts).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E34_T12_c1 | main | Table 12, col (1) Quality, row GPT only | Linear regression without covariates. |  | 4.498 |  |  |  |  | 385 | 1.613*** | 1.613 | regression_coefficient | points | 0.072 |  |  |  |  | robust | p. 16 ✓ “GPT only \| 1.613*** \| 1.616*** \| 1.629*** \|” |  |
+
+*Why E34_T12_c1 is the main estimate:* First column of the main table.
+
+### E35 — In Inside the frontier, GPT + overview (Inside) versus Control (Inside) on Quality (Design Experts).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E35_1 | main | Table 12, col (1) Quality, row GPT + overview | Regression without extra controls |  | 4.498 |  |  |  |  | 385 | 1.748*** | 1.748 | regression_coefficient | points | 0.067 |  |  |  |  | robust | p. 16 ✓ “GPT + overview \| 1.748*** \| 1.753*** \| 1.775***” |  |
+| E35_2 | supporting | Table 12, col (2) Quality, row GPT + overview | Regression with basic controls |  | 4.498 |  |  |  |  | 385 | 1.753*** | 1.753 | regression_coefficient | points | 0.063 |  |  |  |  | robust | p. 16 ✓ “GPT + overview \| 1.748*** \| 1.753*** \| 1.775***” |  |
+| E35_3 | robustness | Table 12, col (3) Quality, row GPT + overview | Regression with full controls |  | 4.498 |  |  |  |  | 385 | 1.775*** | 1.775 | regression_coefficient | points | 0.066 |  |  |  |  | robust | p. 16 ✓ “GPT + overview \| 1.748*** \| 1.753*** \| 1.775***” |  |
+
+*Why E35_1 is the main estimate:* First column of the robustness table.
+
+### E36 — In Inside the frontier, GPT + overview (Inside) versus GPT only (Inside) on Quality (Design Experts).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E36_1 | main | Table 12, col (1) Quality, row GPT  GPT + overview | F-test of coefficient equality |  |  |  |  |  |  | 385 |  |  |  |  |  |  | 0.07 | 0.070 |  | robust | p. 16 ✓ “GPT  GPT + overview \| 0.070 \| 0.060 \| 0.049” |  |
+
+*Why E36_1 is the main estimate:* F-test for equality of AI treatments in the table.
 
 ### Estimands without a number
 
-- E28: Figure 4 plots the performance distributions and averages but does not print exact numerical estimates.
-- E29: Figure 4 plots the performance distributions and averages but does not print exact numerical estimates.
-- E29b: Figure 4 plots the performance distributions and averages but does not print exact numerical estimates.
+- E4: Figure 4 shows the performance by Bottom-half skills subgroup, but prints no numbers.
+- E5: Figure 4 shows the performance by Top-half skills subgroup, but prints no numbers.
+- E6: Figure 4 shows the interaction visually, but prints no numbers.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 4, Other columns and covariates: Supporting and robustness estimates with alternative controls.
-- Table 5, Other columns and covariates: Supporting and robustness estimates with alternative controls.
-- Table 6, Other columns and covariates: Supporting and robustness estimates with alternative controls.
-- Table 7, Other columns and covariates: Supporting and robustness estimates with alternative controls.
-- Table 8, Other columns and covariates: Supporting and robustness estimates with alternative controls.
-- Table 9, Other columns and covariates: Supporting and robustness estimates with alternative controls.
-- Table 10, Test statistics and effect sizes for the treatment conditions: Alternative effect sizes and test statistics for the main estimands.
-- Table 11, Other columns and covariates: Supporting and robustness estimates with alternative controls.
-- Table 12, Other columns and covariates: Supporting and robustness estimates with alternative controls.
+- text, On average, these coefficients indicate a 12.2% increase in completion rates.: Pooled effect of AI on task completion rate
+- text, increasing speed by more than 25%, performance by more than 30%, and task completion by more than 12%.: Pooled summary effects for inside the frontier tasks
+- text, AI conditions scored at 60% and 70.6% (an average decrease of 19 percentage points when combining the AI treatment conditions and comparing them with the control condition).: Pooled effect of AI on Correctness outside the frontier
+
+*Pass c was asked in 2 request(s) of 36, 20 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 5 ✓) |
+| scale | "micro" (p. 3 ✓) |
 | research_design | "field_rct" (p. 3 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
 | experimental_design | "across_person" (p. 6 ✓) |
 | unit_of_analysis | "individual" (p. 5 ✓) |
 | data_source | ["experimental_data"] (p. 5 ✓) |
-| period_start_year | 2023 (p. 5 ✓) |
-| period_start_month | 6 |
-| period_end_year | 2023 (p. 5 ✓) |
-| period_end_month | 6 |
+| period_start_year | 2023 (p. 6 ✓) |
+| period_start_month | 4 |
+| period_end_year | 2023 (p. 6 ✓) |
+| period_end_month | null |
 | sample_size | 758 (p. 5 ✓) |
 | preregistered | "yes" (p. 5 ✓) |
+| preregistration_id | null (p. 19 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 7 ✓) |
-| focus_topic | "productivity" (p. 5 ✓) |
-| focus_topic_secondary | ["substitute_complement"] (p. 3 ✓) |
-| focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "Main comparison is across arms (treated vs control) in the field experiment context with elite professionals." |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | [] |
+| focus_dimension | ["supply"] (p. 3 ✓) |
+| study_notes | "The experiment splits the sample into two tasks (inside and outside the frontier). Baseline assessments were done prior to assigning the conditions." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "conceptualizing a footwear idea for niche markets and delineating every step involved" |
-| task_label | "ideation" (p. 5 ✓) |
-| soc_major_group | "13" (p. 4 ✓) |
+| task_name | "Inside the frontier" |
+| task_label | null (p. 7 ✓) |
+| soc_major_group | "13" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Sourced from the 'Inside the frontier' experiment involving 18 subtasks evaluated holistically." |
+| task_notes | "A bundle of 18 sub-tasks combined to conceptualize a product." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control" |
+| arm_label | "Baseline Assessment (Inside)" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 7 ✓) |
+| control_type | "no_ai_prior" (p. 6 ✗) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Proceeded with the tasks without the assistance of any AI support." (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | 385 (p. 10 ✓) |
+| arm_description | "Baseline task without AI" (p. 6 ✗) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 6 ✓) |
+| ai_role | "none" (p. 5 ✗) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -848,19 +884,20 @@ The figure displays the treatment effect size (in percentage change) for several
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Assessment task" |
+| arm_label | "Control (Inside)" |
 | is_baseline | true |
-| control_type | "no_ai_prior" (p. 6 ✗) |
+| control_type | "no_ai_concurrent" (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 6 ✗) |
-| arm_description | "Initial assessment task undertaken without the aid of AI to establish a baseline." (p. 6 ✗) |
-| arm_notes | "All subjects across the three sub-groups completed this prior baseline." |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | 130 (p. 6 ✓) |
+| arm_description | "Proceeded without AI support" (p. 7 ✓) |
+| arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 5 ✗) |
+| ai_role | "none" (p. 6 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -869,19 +906,20 @@ The figure displays the treatment effect size (in percentage change) for several
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "GPT only" |
+| arm_label | "GPT only (Inside)" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Had the assistance of an AI tool based on GPT-4, mirroring the dynamics of ChatGPT." (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | 129 (p. 6 ✓) |
+| arm_description | "Assistance of an AI tool based on GPT-4" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | "GPT-4" (p. 6 ✗) |
-| ai_role | "open_ended_assistance" (p. 6 ✗) |
+| ai_model | "GPT-4" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 20 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 6 ✓) |
 
@@ -890,19 +928,20 @@ The figure displays the treatment effect size (in percentage change) for several
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "GPT + overview" |
+| arm_label | "GPT + overview (Inside)" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Utilized the same GPT-4 AI tool but also received a supplementary prompt engineering overview including instructional videos and documents." (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | 126 (p. 6 ✓) |
+| arm_description | "Same AI tool but also received a supplementary prompt engineering overview" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 20 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 6 ✓) |
 
@@ -911,19 +950,20 @@ The figure displays the treatment effect size (in percentage change) for several
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "AI-treated subjects" |
+| arm_label | "AI-treated pooled (Inside)" |
 | is_baseline | false |
-| control_type | null (p. 10 ✓) |
+| control_type | null (p. 11 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 10 ✓) |
-| arm_description | "Pooled group of subjects who received either the GPT only or GPT + overview treatments." (p. 10 ✓) |
-| arm_notes | "This arm is a combined pool of T_GPT and T_GPT_OV used in some regression splits." |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | null (p. 11 ✓) |
+| arm_description | "Either GPT only or GPT + overview" (p. 11 ✓) |
+| arm_notes | null |
 | ai_model | "GPT-4" (p. 10 ✓) |
-| ai_role | "open_ended_assistance" (p. 10 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 20 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 6 ✓) |
 
@@ -932,237 +972,275 @@ The figure displays the treatment effect size (in percentage change) for several
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "business problem-solving tasks using quantitative data, customer and company interviews" |
-| task_label | "problem_solving_reasoning" (p. 5 ✓) |
-| soc_major_group | "13" (p. 4 ✓) |
+| task_name | "Outside the frontier" |
+| task_label | "analytical_problem_solving" (p. 12 ✓) |
+| soc_major_group | "13" (p. 12 ✓) |
 | task_structure | "closed" (p. 12 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Sourced from the 'Outside the frontier' experiment where AI inherently struggles to interpret the subtle qualitative details correctly without human intervention." |
+| task_notes | null |
 
-**Arm C**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "C" |
-| arm_label | "Control" |
+| arm_id | "C3" |
+| arm_label | "Control (Outside)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Proceeded with the tasks without the assistance of any AI support." (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | 129 (p. 6 ✓) |
+| arm_description | "Proceeded without AI support" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 6 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T1**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "T1" |
-| arm_label | "GPT only" |
+| arm_id | "T4" |
+| arm_label | "GPT only (Outside)" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
 | sample_population | "BCG consultants" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 3 ✓) |
 | sample_expertise | "expert" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Had the assistance of an AI tool based on GPT-4, mirroring the dynamics of ChatGPT." (p. 7 ✓) |
-| arm_notes | null |
-| ai_model | "GPT-4" (p. 6 ✗) |
-| ai_role | "open_ended_assistance" (p. 6 ✗) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 6 ✓) |
-
-**Arm T2**
-
-| field | value |
-|---|---|
-| arm_id | "T2" |
-| arm_label | "GPT + overview" |
-| is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "BCG consultants" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
-| sample_expertise | "expert" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 4 ✓) |
-| n_arm | null (p. 7 ✓) |
-| arm_description | "Utilized the same GPT-4 AI tool but also received a supplementary prompt engineering overview including instructional videos and documents." (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | 119 (p. 6 ✓) |
+| arm_description | "Assistance of an AI tool based on GPT-4" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4" (p. 6 ✓) |
 | ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 20 ✓) |
+| is_agentic | false (p. 6 ✓) |
+| ai_measure | "experimental_access" (p. 6 ✓) |
+
+**Arm T5**
+
+| field | value |
+|---|---|
+| arm_id | "T5" |
+| arm_label | "GPT + overview (Outside)" |
+| is_baseline | false |
+| control_type | null (p. 7 ✓) |
+| sample_population | "BCG consultants" (p. 5 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["online, unspecified"] (p. 20 ✓) |
+| n_arm | 125 (p. 6 ✓) |
+| arm_description | "Same AI tool but also received a supplementary prompt engineering overview" (p. 7 ✓) |
+| arm_notes | null |
+| ai_model | "GPT-4" (p. 6 ✓) |
+| ai_role | "open_ended_assistance" (p. 6 ✓) |
+| ai_use_required | "optional" (p. 20 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 6 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 8 arm(s), 55 result row(s) (22 reference-arm rows, 55 marked main). Quotes found: 196/205.
+2 task(s), 8 arm(s), 89 result row(s) (22 reference-arm rows, 54 marked main). Quotes found: 272/278.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Composite quality score | full sample |  | reference | ✓ |  | 4.375 |  |  |  |  | Table 4, col (1) Quality, row GPT + overview |
-| T1 | T2 | C | Composite quality score | full sample |  | main | ✓ |  |  |  | 1.482*** | 0.061 | *** | Table 4, col (1) Quality, row GPT + overview |
-| T1 | T1 | C | Composite quality score | full sample |  | main | ✓ |  |  |  | 1.307*** | 0.067 | *** | Table 4, col (1) Quality, row GPT only |
-| T1 | T1 |  | Composite quality score | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) Quality, row GPT GPT + overview |
-| T1 | T2 | T1 | Composite quality score | full sample |  | main | ✓ |  |  |  |  |  | 0.014 | Table 4, col (1) Quality, row GPT GPT + overview |
-| T1 | C |  | Composite quality score generated by GPT-4 | full sample |  | reference | ✓ |  | 7.098 |  |  |  |  | Table 4, col (4) Quality (GPT), row GPT + overview |
-| T1 | T2 | C | Composite quality score generated by GPT-4 | full sample |  | main | ✓ |  |  |  | 1.349*** | 0.058 | *** | Table 4, col (4) Quality (GPT), row GPT + overview |
-| T1 | T1 | C | Composite quality score generated by GPT-4 | full sample |  | main | ✓ |  |  |  | 1.216*** | 0.059 | *** | Table 4, col (4) Quality (GPT), row GPT only |
-| T1 | T1 |  | Composite quality score generated by GPT-4 | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (4) Quality (GPT), row GPT GPT + overview |
-| T1 | T2 | T1 | Composite quality score generated by GPT-4 | full sample |  | main | ✓ |  |  |  |  |  | 0.049 | Table 4, col (4) Quality (GPT), row GPT GPT + overview |
-| T1 | C |  | Percentage Completion | full sample |  | reference | ✓ |  | 0.824 |  |  |  |  | Table 5, col (1) Percentage Completion, row GPT + overview |
-| T1 | T2 | C | Percentage Completion | full sample |  | main | ✓ |  |  |  | 0.111*** | 0.02 | *** | Table 5, col (1) Percentage Completion, row GPT + overview |
-| T1 | T1 | C | Percentage Completion | full sample |  | main | ✓ |  |  |  | 0.090*** | 0.021 | *** | Table 5, col (1) Percentage Completion, row GPT only |
-| T1 | T1 |  | Percentage Completion | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Percentage Completion, row GPT GPT + overview |
-| T1 | T2 | T1 | Percentage Completion | full sample |  | main | ✓ |  |  |  |  |  | 0.282 | Table 5, col (1) Percentage Completion, row GPT GPT + overview |
-| T1 | C |  | Timing | full sample |  | reference | ✓ |  | 5023 |  |  |  |  | Table 6, col (1) Timing, row GPT + overview |
-| T1 | T2 | C | Timing | full sample |  | main | ✓ |  |  |  | −1,129.143*** | 135.181 | *** | Table 6, col (1) Timing, row GPT + overview |
-| T1 | T1 | C | Timing | full sample |  | main | ✓ |  |  |  | −1,388.415*** | 150.204 | *** | Table 6, col (1) Timing, row GPT only |
-| T1 | T1 |  | Timing | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) Timing, row GPT GPT + overview |
-| T1 | T2 | T1 | Timing | full sample |  | main | ✓ |  |  |  |  |  | 0.137 | Table 6, col (1) Timing, row GPT GPT + overview |
-| T1 | C |  | Creativity score of individual shoe design ideas | full sample |  | reference | ✓ |  | 4.043 |  |  |  |  | Table 11, col (1) Quality, row GPT + overview |
-| T1 | T2 | C | Creativity score of individual shoe design ideas | full sample |  | main | ✓ |  |  |  | 0.566*** | 0.143 | *** | Table 11, col (1) Quality, row GPT + overview |
-| T1 | T1 | C | Creativity score of individual shoe design ideas | full sample |  | main | ✓ |  |  |  | 0.471*** | 0.077 | *** | Table 11, col (1) Quality, row GPT only |
-| T1 | T1 |  | Creativity score of individual shoe design ideas | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (1) Quality, row GPT GPT + overview |
-| T1 | T2 | T1 | Creativity score of individual shoe design ideas | full sample |  | main | ✓ |  |  |  |  |  | 0.29 | Table 11, col (1) Quality, row GPT GPT + overview |
-| T1 | C |  | Composite quality score (Design Experts) | full sample |  | reference | ✓ |  | 4.498 |  |  |  |  | Table 12, col (1) Quality, row GPT + overview |
-| T1 | T2 | C | Composite quality score (Design Experts) | full sample |  | main | ✓ |  |  |  | 1.748*** | 0.067 | *** | Table 12, col (1) Quality, row GPT + overview |
-| T1 | T1 | C | Composite quality score (Design Experts) | full sample |  | main | ✓ |  |  |  | 1.613*** | 0.072 | *** | Table 12, col (1) Quality, row GPT only |
-| T1 | T1 |  | Composite quality score (Design Experts) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (1) Quality, row GPT GPT + overview |
-| T1 | T2 | T1 | Composite quality score (Design Experts) | full sample |  | main | ✓ |  |  |  |  |  | 0.07 | Table 12, col (1) Quality, row GPT GPT + overview |
-| T2 | C |  | Correctness | full sample |  | reference | ✓ |  | 0.844 |  |  |  |  | Table 7, col (1) Correctness, row GPT + overview |
-| T2 | T2 | C | Correctness | full sample |  | main | ✓ |  |  |  | −0.245*** | 0.054 | *** | Table 7, col (1) Correctness, row GPT + overview |
-| T2 | T1 | C | Correctness | full sample |  | main | ✓ |  |  |  | −0.139*** | 0.053 | *** | Table 7, col (1) Correctness, row GPT only |
-| T2 | T1 |  | Correctness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Correctness, row GPT GPT + overview |
-| T2 | T2 | T1 | Correctness | full sample |  | main | ✓ |  |  |  |  |  | 0.082 | Table 7, col (1) Correctness, row GPT GPT + overview |
-| T2 | C |  | Timing | full sample |  | reference | ✓ |  | 2260 |  |  |  |  | Table 8, col (1) Timing, row GPT + overview |
-| T2 | T2 | C | Timing | full sample |  | main | ✓ |  |  |  | −689.191*** | 115.266 | *** | Table 8, col (1) Timing, row GPT + overview |
-| T2 | T1 | C | Timing | full sample |  | main | ✓ |  |  |  | −407.329*** | 121.833 | *** | Table 8, col (1) Timing, row GPT only |
-| T2 | T1 |  | Timing | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1) Timing, row GPT GPT + overview |
-| T2 | T2 | T1 | Timing | full sample |  | main | ✓ |  |  |  |  |  | 0.022 | Table 8, col (1) Timing, row GPT GPT + overview |
-| T2 | C |  | Subjective Coherence Quality | full sample |  | reference | ✓ |  | 5.856 |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT + overview |
-| T2 | T2 | C | Subjective Coherence Quality | full sample |  | main | ✓ |  |  |  | 1.475*** | 0.242 | *** | Table 9, col (1) Subjective Coherence Quality, row GPT + overview |
-| T2 | T1 | C | Subjective Coherence Quality | full sample |  | main | ✓ |  |  |  | 1.046*** | 0.289 | *** | Table 9, col (1) Subjective Coherence Quality, row GPT only |
-| T2 | T1 |  | Subjective Coherence Quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT GPT + overview |
-| T2 | T2 | T1 | Subjective Coherence Quality | full sample |  | main | ✓ |  |  |  |  |  | 0.098 | Table 9, col (1) Subjective Coherence Quality, row GPT GPT + overview |
-| T2 | C |  | Subjective Coherence Quality | incorrect answers |  | reference | ✓ |  | 5.325 |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT + overview |
-| T2 | T2 | C | Subjective Coherence Quality | incorrect answers |  | main | ✓ |  |  |  | 1.448** | 0.718 | ** | Table 9, col (3) Subjective Coherence Quality, row GPT + overview |
-| T2 | T1 | C | Subjective Coherence Quality | incorrect answers |  | main | ✓ |  |  |  | 1.777** | 0.805 | ** | Table 9, col (3) Subjective Coherence Quality, row GPT only |
-| T2 | T1 |  | Subjective Coherence Quality | incorrect answers |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT GPT + overview |
-| T2 | T2 | T1 | Subjective Coherence Quality | incorrect answers |  | main | ✓ |  |  |  |  |  | 0.531 | Table 9, col (3) Subjective Coherence Quality, row GPT GPT + overview |
-| T2 | C |  | Subjective Coherence Quality | correct answers |  | reference | ✓ |  | 5.954 |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT + overview |
-| T2 | T2 | C | Subjective Coherence Quality | correct answers |  | main | ✓ |  |  |  | 1.493*** | 0.248 | *** | Table 9, col (4) Subjective Coherence Quality, row GPT + overview |
-| T2 | T1 | C | Subjective Coherence Quality | correct answers |  | main | ✓ |  |  |  | 0.724** | 0.285 | ** | Table 9, col (4) Subjective Coherence Quality, row GPT only |
-| T2 | T1 |  | Subjective Coherence Quality | correct answers |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT GPT + overview |
-| T2 | T2 | T1 | Subjective Coherence Quality | correct answers |  | main | ✓ |  |  |  |  |  | 0.007 | Table 9, col (4) Subjective Coherence Quality, row GPT GPT + overview |
+| T1 | C2 |  | Quality (Human Graded) | full sample |  | reference |  | 130 | 4.38 | 0.45 |  |  |  | Table 2, panel Inside the frontier: Performance, row Quality |
+| T1 | T1 | C2 | Quality (Human Graded) | full sample |  | supporting |  | 129 | 5.68 | 0.61 |  |  |  | Table 2, panel Inside the frontier: Performance, row Quality |
+| T1 | T1 | C2 | Quality (Human Graded) | full sample |  | main | ✓ |  |  |  | 1.307*** | 0.067 |  | Table 4, col (1) Quality, row GPT only |
+| T1 | T1 | C2 | Quality (Human Graded) | full sample |  | supporting |  |  |  |  | 1.337*** | 0.065 |  | Table 4, col (3) Quality, row GPT only |
+| T1 | T1 | C2 | Quality (Human Graded) | full sample |  | supporting |  |  |  |  | 1.307 |  | <0.000 | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Quality |
+| T1 | T1 | C2 | Quality (Human Graded) | full sample |  | supporting |  |  |  |  | 0.869 |  |  | Table 10, panel Panel A: GPT only vs. control group, col Effect size Value, row Quality |
+| T1 | T1 | C2 | Quality (Human Graded) | full sample |  | supporting |  |  |  |  | 29.9% |  |  | text |
+| T1 | T2 | C2 | Quality (Human Graded) | full sample |  | main | ✓ |  |  |  | 1.482*** | 0.061 |  | Table 4, col (1) Quality, row GPT + overview |
+| T1 | T1 |  | Quality (Human Graded) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) Quality, row GPT GPT + overview |
+| T1 | T2 | T1 | Quality (Human Graded) | full sample |  | main | ✓ |  |  |  |  |  | 0.014 | Table 4, col (1) Quality, row GPT GPT + overview |
+| T1 | C2 |  | Quality (GPT Graded) | full sample |  | reference | ✓ |  | 7.098 |  |  |  |  | Table 4, col (4) Quality (GPT), row GPT only |
+| T1 | T1 | C2 | Quality (GPT Graded) | full sample |  | main | ✓ |  |  |  | 1.216*** | 0.059 |  | Table 4, col (4) Quality (GPT), row GPT only |
+| T1 | C2 |  | Percentage Completion | full sample |  | reference | ✓ |  | 0.824 |  |  |  |  | Table 5, col (1) Percentage Completion, row GPT only |
+| T1 | T1 | C2 | Percentage Completion | full sample |  | main | ✓ |  |  |  | 0.090*** | 0.021 |  | Table 5, col (1) Percentage Completion, row GPT only |
+| T1 | T1 | C2 | Percentage Completion | full sample |  | supporting |  | 129 | 0.91 | 0.16 |  |  |  | Table 2, panel Inside the frontier: Performance, row Completion |
+| T1 | C2 |  | Timing (Inside the frontier) | full sample |  | reference | ✓ |  | 5023.0 |  |  |  |  | Table 6, col (1) Timing, row GPT only |
+| T1 | T1 | C2 | Timing (Inside the frontier) | full sample |  | main | ✓ |  |  |  | 1,388.415*** | 150.204 |  | Table 6, col (1) Timing, row GPT only |
+| T1 | C2 |  | Quality (Individual Ideas) | full sample |  | reference | ✓ |  | 4.043 |  |  |  |  | Table 11, col (1) Quality, row GPT only |
+| T1 | T1 | C2 | Quality (Individual Ideas) | full sample |  | main | ✓ |  |  |  | 0.471*** | 0.077 |  | Table 11, col (1) Quality, row GPT only |
+| T1 | C2 |  | Quality (Design Experts) | full sample |  | reference | ✓ |  | 4.498 |  |  |  |  | Table 12, col (1) Quality, row GPT only |
+| T1 | T1 | C2 | Quality (Design Experts) | full sample |  | main | ✓ |  |  |  | 1.613*** | 0.072 |  | Table 12, col (1) Quality, row GPT only |
+| T1 | T2 | C2 | Quality (GPT Graded) | full sample |  | main | ✓ |  |  |  | 1.349*** | 0.058 |  | Table 4, col (4) Quality (GPT), row GPT + overview |
+| T1 | T1 |  | Quality (GPT Graded) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (4) Quality (GPT), row GPT  GPT + overview |
+| T1 | T2 | T1 | Quality (GPT Graded) | full sample |  | main | ✓ |  |  |  |  |  | 0.049 | Table 4, col (4) Quality (GPT), row GPT  GPT + overview |
+| T1 | T2 | C2 | Percentage Completion | full sample |  | main | ✓ |  |  |  | 0.111*** | 0.02 |  | Table 5, col (1) Percentage Completion, row GPT + overview |
+| T1 | T2 | C2 | Percentage Completion | full sample |  | supporting |  |  |  |  | 0.109*** | 0.02 |  | Table 5, col (2) Percentage Completion, row GPT + overview |
+| T1 | T2 | C2 | Percentage Completion | full sample |  | robustness |  |  |  |  | 0.105*** | 0.02 |  | Table 5, col (3) Percentage Completion, row GPT + overview |
+| T1 | T2 | C2 | Percentage Completion | full sample |  | supporting |  |  |  |  | 0.111 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Completion |
+| T1 | T2 | C2 | Percentage Completion | full sample |  | supporting |  |  |  |  | 0.651 |  |  | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Completion |
+| T1 | T1 |  | Percentage Completion | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) Percentage Completion, row GPT  GPT + overview |
+| T1 | T2 | T1 | Percentage Completion | full sample |  | main | ✓ |  |  |  |  |  | 0.282 | Table 5, col (1) Percentage Completion, row GPT  GPT + overview |
+| T1 | T2 | T1 | Percentage Completion | full sample |  | supporting |  | 126 | 0.93 | 0.15 |  |  |  | Table 2, panel Inside the frontier: Performance, col GPT + overview Mean, row Completion |
+| T1 | T2 | C2 | Timing (Inside the frontier) | full sample |  | main | ✓ |  |  |  | −1,129.143*** | 135.181 |  | Table 6, col (1) Timing, row GPT + overview |
+| T1 | T2 | C2 | Timing (Inside the frontier) | full sample |  | supporting |  |  |  |  | −1,105.622*** | 136.614 |  | Table 6, col (2) Timing, row GPT + overview |
+| T1 | T2 | C2 | Timing (Inside the frontier) | full sample |  | robustness |  |  |  |  | −1,094.640*** | 129.681 |  | Table 6, col (3) Timing, row GPT + overview |
+| T1 | T2 | C2 | Timing (Inside the frontier) | full sample |  | supporting |  |  |  |  | 1,129.143 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Timing |
+| T1 | T2 | C2 | Timing (Inside the frontier) | full sample |  | supporting |  |  |  |  | 1.365 |  |  | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Timing |
+| T1 | T1 |  | Timing (Inside the frontier) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) Timing, row GPT  GPT + overview |
+| T1 | T2 | T1 | Timing (Inside the frontier) | full sample |  | main | ✓ |  |  |  |  |  | 0.137 | Table 6, col (1) Timing, row GPT  GPT + overview |
+| T1 | T2 | T1 | Timing (Inside the frontier) | full sample |  | supporting |  | 126 | 3894 | 1281 |  |  |  | Table 2, panel Inside the frontier: Performance, col GPT + overview Mean, row Timing |
+| T1 | T2 | C2 | Quality (Individual Ideas) | full sample |  | main | ✓ |  |  |  | 0.566*** | 0.143 |  | Table 11, col (1) Quality, row GPT + overview |
+| T1 | T2 | C2 | Quality (Individual Ideas) | full sample |  | supporting |  |  |  |  | 0.584*** | 0.138 |  | Table 11, col (2) Quality, row GPT + overview |
+| T1 | T2 | C2 | Quality (Individual Ideas) | full sample |  | robustness |  |  |  |  | 0.581*** | 0.131 |  | Table 11, col (3) Quality, row GPT + overview |
+| T1 | T1 |  | Quality (Individual Ideas) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (1) Quality, row GPT  GPT + overview |
+| T1 | T2 | T1 | Quality (Individual Ideas) | full sample |  | main | ✓ |  |  |  |  |  | 0.29 | Table 11, col (1) Quality, row GPT  GPT + overview |
+| T1 | T2 | C2 | Quality (Design Experts) | full sample |  | main | ✓ |  |  |  | 1.748*** | 0.067 |  | Table 12, col (1) Quality, row GPT + overview |
+| T1 | T2 | C2 | Quality (Design Experts) | full sample |  | supporting |  |  |  |  | 1.753*** | 0.063 |  | Table 12, col (2) Quality, row GPT + overview |
+| T1 | T2 | C2 | Quality (Design Experts) | full sample |  | robustness |  |  |  |  | 1.775*** | 0.066 |  | Table 12, col (3) Quality, row GPT + overview |
+| T1 | T1 |  | Quality (Design Experts) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 12, col (1) Quality, row GPT  GPT + overview |
+| T1 | T2 | T1 | Quality (Design Experts) | full sample |  | main | ✓ |  |  |  |  |  | 0.07 | Table 12, col (1) Quality, row GPT  GPT + overview |
+| T2 | C3 |  | Correctness | full sample |  | reference | ✓ |  | 0.844 |  |  |  |  | Table 7, col (1) Correctness, row GPT only |
+| T2 | T4 | C3 | Correctness | full sample |  | main | ✓ |  |  |  | 0.139*** | 0.053 |  | Table 7, col (1) Correctness, row GPT only |
+| T2 | C3 |  | Timing (Outside the frontier) | full sample |  | reference | ✓ |  | 2260.0 |  |  |  |  | Table 8, col (1) Timing, row GPT only |
+| T2 | T4 | C3 | Timing (Outside the frontier) | full sample |  | main | ✓ |  |  |  | 407.329*** | 121.833 |  | Table 8, col (1) Timing, row GPT only |
+| T2 | C3 |  | Subjective Coherence Quality | full sample |  | reference | ✓ |  | 5.856 |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT only |
+| T2 | T4 | C3 | Subjective Coherence Quality | full sample |  | main | ✓ |  |  |  | 1.046*** | 0.289 |  | Table 9, col (1) Subjective Coherence Quality, row GPT only |
+| T2 | C3 |  | Subjective Coherence Quality | Incorrect |  | reference | ✓ |  | 5.325 |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT only |
+| T2 | T4 | C3 | Subjective Coherence Quality | Incorrect |  | main | ✓ |  |  |  | 1.777** | 0.805 |  | Table 9, col (3) Subjective Coherence Quality, row GPT only |
+| T2 | C3 |  | Subjective Coherence Quality | Correct |  | reference | ✓ |  | 5.954 |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT only |
+| T2 | T4 | C3 | Subjective Coherence Quality | Correct |  | main | ✓ |  |  |  | 0.724** | 0.285 |  | Table 9, col (4) Subjective Coherence Quality, row GPT only |
+| T2 | T5 | C3 | Correctness | full sample |  | main | ✓ |  |  |  | −0.245*** | 0.054 |  | Table 7, col (1) Correctness, row GPT + overview |
+| T2 | T5 | C3 | Correctness | full sample |  | supporting |  |  |  |  | −0.245*** | 0.054 |  | Table 7, col (2) Correctness, row GPT + overview |
+| T2 | T5 | C3 | Correctness | full sample |  | robustness |  |  |  |  | −0.248*** | 0.054 |  | Table 7, col (3) Correctness, row GPT + overview |
+| T2 | T5 | C3 | Correctness | full sample |  | supporting |  |  |  |  | −0.245 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Correctness |
+| T2 | T5 | C3 | Correctness | full sample |  | supporting |  |  |  |  | 0.560 |  |  | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Correctness |
+| T2 | T4 |  | Correctness | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Correctness, row GPT  GPT + overview |
+| T2 | T5 | T4 | Correctness | full sample |  | main | ✓ |  |  |  |  |  | 0.082 | Table 7, col (1) Correctness, row GPT  GPT + overview |
+| T2 | T5 | T4 | Correctness | full sample |  | supporting |  | 125 | 0.6 | 0.49 |  |  |  | Table 2, panel Outside the frontier: Performance, col GPT + overview Mean, row Correctness |
+| T2 | T5 | C3 | Timing (Outside the frontier) | full sample |  | main | ✓ |  |  |  | −689.191*** | 115.266 |  | Table 8, col (1) Timing, row GPT + overview |
+| T2 | T5 | C3 | Timing (Outside the frontier) | full sample |  | supporting |  |  |  |  | −671.526*** | 94.987 |  | Table 8, col (2) Timing, row GPT + overview |
+| T2 | T5 | C3 | Timing (Outside the frontier) | full sample |  | robustness |  |  |  |  | −677.139*** | 96.131 |  | Table 8, col (3) Timing, row GPT + overview |
+| T2 | T5 | C3 | Timing (Outside the frontier) | full sample |  | supporting |  |  |  |  | −689.191 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Timing |
+| T2 | T5 | C3 | Timing (Outside the frontier) | full sample |  | supporting |  |  |  |  | 0.752 |  |  | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Timing |
+| T2 | T4 |  | Timing (Outside the frontier) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1) Timing, row GPT  GPT + overview |
+| T2 | T5 | T4 | Timing (Outside the frontier) | full sample |  | main | ✓ |  |  |  |  |  | 0.022 | Table 8, col (1) Timing, row GPT  GPT + overview |
+| T2 | T5 | T4 | Timing (Outside the frontier) | full sample |  | supporting |  | 125 | 1571 | 920 |  |  |  | Table 2, panel Outside the frontier: Performance, col GPT + overview Mean, row Timing |
+| T2 | T5 | C3 | Subjective Coherence Quality | full sample |  | main | ✓ |  |  |  | 1.475*** | 0.242 |  | Table 9, col (1) Subjective Coherence Quality, row GPT + overview |
+| T2 | T5 | C3 | Subjective Coherence Quality | full sample |  | supporting |  |  |  |  | 1.330*** | 0.229 |  | Table 9, col (2) Subjective Coherence Quality, row GPT + overview |
+| T2 | T5 | C3 | Subjective Coherence Quality | full sample |  | supporting |  |  |  |  | 1.475 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Subjective Coherence Quality |
+| T2 | T5 | C3 | Subjective Coherence Quality | full sample |  | supporting |  |  |  |  | 0.414 |  |  | Table 10, panel Panel B: GPT + overview vs. control group, col Effect size Value, row Subjective Coherence Quality |
+| T2 | T4 |  | Subjective Coherence Quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T5 | T4 | Subjective Coherence Quality | full sample |  | main | ✓ |  |  |  |  |  | 0.098 | Table 9, col (1) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T5 | T4 | Subjective Coherence Quality | full sample |  | supporting |  | 125 | 7.33 | 1.62 |  |  |  | Table 2, panel Outside the frontier: Performance, col GPT + overview Mean, row Subjective coherence quality |
+| T2 | T5 | C3 | Subjective Coherence Quality | Incorrect |  | main | ✓ |  |  |  | 1.448** | 0.718 |  | Table 9, col (3) Subjective Coherence Quality, row GPT + overview |
+| T2 | T4 |  | Subjective Coherence Quality | Incorrect |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T5 | T4 | Subjective Coherence Quality | Incorrect |  | main | ✓ |  |  |  |  |  | 0.531 | Table 9, col (3) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T5 | C3 | Subjective Coherence Quality | Correct |  | main | ✓ |  |  |  | 1.493*** | 0.248 |  | Table 9, col (4) Subjective Coherence Quality, row GPT + overview |
+| T2 | T4 |  | Subjective Coherence Quality | Correct |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T5 | T4 | Subjective Coherence Quality | Correct |  | main | ✓ |  |  |  |  |  | 0.007 | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
 
-### Checks: 20 failing, 173 warnings
+### Checks: 25 failing, 236 warnings
 
-- **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 7): "Participants had to draw on deep business and management consulting knowledge, including market segmentation, product la"
-- **fail** `tasks[0].arms[1].control_type` quote_not_found: quote not found in the PDF text (p. 6): "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling wit"
-- **fail** `tasks[0].arms[1].n_arm` quote_not_found: quote not found in the PDF text (p. 6): "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling wit"
-- **fail** `tasks[0].arms[1].arm_description` quote_not_found: quote not found in the PDF text (p. 6): "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling wit"
-- **fail** `tasks[0].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 5): "undertook a task without the aid of AI"
-- **fail** `tasks[0].arms[2].ai_model` quote_not_found: quote not found in the PDF text (p. 6): "an AI tool based on GPT-4, mirroring the dynamics of ChatGPT."
-- **fail** `tasks[0].arms[2].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "an AI tool based on GPT-4, mirroring the dynamics of ChatGPT."
-- **fail** `tasks[1].arms[1].ai_model` quote_not_found: quote not found in the PDF text (p. 6): "an AI tool based on GPT-4, mirroring the dynamics of ChatGPT."
-- **fail** `tasks[1].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "an AI tool based on GPT-4, mirroring the dynamics of ChatGPT."
-- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 4.375 does not appear in its quote
-- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 7.098 does not appear in its quote
-- **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 0.824 does not appear in its quote
-- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 5023 does not appear in its quote
-- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 4.043 does not appear in its quote
-- **fail** `tasks[0].results[25].stats:mean` number_not_in_quote: mean = 4.498 does not appear in its quote
+- **fail** `tasks[0].arms[0].control_type` quote_not_found: quote not found in the PDF text (p. 6): "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance"
+- **fail** `tasks[0].arms[0].arm_description` quote_not_found: quote not found in the PDF text (p. 6): "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance"
+- **fail** `tasks[0].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 5): "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling wit"
+- **fail** `tasks[0].results[0].stats` quote_not_found: quote not found in the PDF text (p. 7): "Quality"
+- **fail** `tasks[0].results[1].stats` quote_not_found: quote not found in the PDF text (p. 7): "Quality"
+- **fail** `tasks[0].results[1].effect` quote_not_found: quote not found in the PDF text (p. 7): "Quality"
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 4.38 does not appear in its quote
+- **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 0.45 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 5.68 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 0.61 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 7.098 does not appear in its quote
+- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 0.824 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:sd` number_not_in_quote: sd = 0.16 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 5023.0 does not appear in its quote
+- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 4.043 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:mean` number_not_in_quote: mean = 4.498 does not appear in its quote
 - **fail** `tasks[1].results[0].stats:mean` number_not_in_quote: mean = 0.844 does not appear in its quote
-- **fail** `tasks[1].results[5].stats:mean` number_not_in_quote: mean = 2260 does not appear in its quote
-- **fail** `tasks[1].results[10].stats:mean` number_not_in_quote: mean = 5.856 does not appear in its quote
-- **fail** `tasks[1].results[15].stats:mean` number_not_in_quote: mean = 5.325 does not appear in its quote
-- **fail** `tasks[1].results[20].stats:mean` number_not_in_quote: mean = 5.954 does not appear in its quote
-- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.061 is on the cited page but not in the quote
+- **fail** `tasks[1].results[2].stats:mean` number_not_in_quote: mean = 2260.0 does not appear in its quote
+- **fail** `tasks[1].results[4].stats:mean` number_not_in_quote: mean = 5.856 does not appear in its quote
+- **fail** `tasks[1].results[6].stats:mean` number_not_in_quote: mean = 5.325 does not appear in its quote
+- **fail** `tasks[1].results[8].stats:mean` number_not_in_quote: mean = 5.954 does not appear in its quote
+- **fail** `estimates[E20_4]` source_cell_mismatch: effect -689.191 is not printed in the cited cell “ 1,129.143” (Table 10, row “Timing”, column “Treatment effect”)
+- **fail** `estimates[E20_5]` source_cell_mismatch: effect 0.752 is not printed in the cited cell “ 1.365” (Table 10, row “Timing”, column “Effect size Value”)
+- **fail** `estimates[E14_4]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 3, column 1): E14_4, E20_4
+- **fail** `estimates[E14_5]` duplicate_source_cell: 2 estimates cite the same cell (Table 10, row 3, column 6): E14_5, E20_5
+- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 130 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 129 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.067 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 0.058 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.065 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.059 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.061 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
 - **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.059 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].stats:n` number_on_page_not_in_quote: n = 129 is on the cited page but not in the quote
 - **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 135.181 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 150.204 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.143 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.077 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 150.204 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.077 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.072 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.058 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
 - **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.067 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.072 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 135.181 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 136.614 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 129.681 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 0.143 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:se` number_on_page_not_in_quote: se = 0.138 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.131 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 15404 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:se` number_on_page_not_in_quote: se = 0.067 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:se` number_on_page_not_in_quote: se = 0.063 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:se` number_on_page_not_in_quote: se = 0.066 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 385 is on the cited page but not in the quote
 - **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 373 is on the cited page but not in the quote
-- **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.054 is on the cited page but not in the quote
-- **warn** `tasks[1].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 373 is on the cited page but not in the quote
-- **warn** `tasks[1].results[2].effect:se` number_on_page_not_in_quote: se = 0.053 is on the cited page but not in the quote
-- **warn** `tasks[1].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 373 is on the cited page but not in the quote
-- **warn** `tasks[1].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 373 is on the cited page but not in the quote
-- **warn** `tasks[1].results[6].effect:se` number_on_page_not_in_quote: se = 115.266 is on the cited page but not in the quote
-- **warn** `tasks[1].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 373 is on the cited page but not in the quote
-- **warn** `tasks[1].results[7].effect:se` number_on_page_not_in_quote: se = 121.833 is on the cited page but not in the quote
-- **warn** `tasks[1].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 373 is on the cited page but not in the quote
-- **warn** `tasks[1].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 372 is on the cited page but not in the quote
-- **warn** `tasks[1].results[11].effect:se` number_on_page_not_in_quote: se = 0.242 is on the cited page but not in the quote
-- **warn** `tasks[1].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 372 is on the cited page but not in the quote
-- **warn** `tasks[1].results[12].effect:se` number_on_page_not_in_quote: se = 0.289 is on the cited page but not in the quote
-- **warn** `tasks[1].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 372 is on the cited page but not in the quote
-- **warn** `tasks[1].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 105 is on the cited page but not in the quote
-- **warn** `tasks[1].results[16].effect:se` number_on_page_not_in_quote: se = 0.718 is on the cited page but not in the quote
-- **warn** `tasks[1].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 105 is on the cited page but not in the quote
-- **warn** `tasks[1].results[17].effect:se` number_on_page_not_in_quote: se = 0.805 is on the cited page but not in the quote
-- **warn** `tasks[1].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 105 is on the cited page but not in the quote
-- **warn** `tasks[1].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 267 is on the cited page but not in the quote
-- **warn** `tasks[1].results[21].effect:se` number_on_page_not_in_quote: se = 0.248 is on the cited page but not in the quote
-- **warn** `tasks[1].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 267 is on the cited page but not in the quote
-- **warn** `tasks[1].results[22].effect:se` number_on_page_not_in_quote: se = 0.285 is on the cited page but not in the quote
-- **warn** `tasks[1].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 267 is on the cited page but not in the quote
-- **warn** `tasks[0].arms` several_baselines: 2 reference arms and rows compared with a non-reference arm: ['T1']
-- **warn** `estimates[E1_main]` number_not_in_source_row: mean_ref = 4.375 is not in the cited row “GPT + overview” nor its SE row
-- **warn** `estimates[E2_main]` number_not_in_source_row: mean_ref = 4.375 is not in the cited row “GPT only” nor its SE row
-- **warn** `estimates[E4_main]` number_not_in_source_row: mean_ref = 7.098 is not in the cited row “GPT + overview” nor its SE row
-- **warn** `estimates[E5_main]` number_not_in_source_row: mean_ref = 7.098 is not in the cited row “GPT only” nor its SE row
+- **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.053 is on the cited page but not in the quote
+- **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 373 is on the cited page but not in the quote
+- **warn** `tasks[1].results[3].effect:se` number_on_page_not_in_quote: se = 121.833 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 372 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:se` number_on_page_not_in_quote: se = 0.289 is on the cited page but not in the quote
+- **warn** `tasks[1].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 105 is on the cited page but not in the quote
+- **warn** `tasks[1].results[7].effect:se` number_on_page_not_in_quote: se = 0.805 is on the cited page but not in the quote
+- **warn** `tasks[1].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 267 is on the cited page but not in the quote
 - …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 2 of 2 aligned (2 in r2); arms 5 of 5; outcomes 9 of 9
-- estimands: 36 in both runs, 0 only here, 16 only in r2
-- estimates: 27 stable, 5 with a differing field, 1 without a counterpart in r2, 9 extra in r2
-- design cells equal: study 13/14, tasks 8/8, arms 40/40
-- design cells over 0 runs and the primary: 85 agree, 0 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
+- tasks: 2 of 2 aligned (2 in r2); arms 8 of 8; outcomes 9 of 9
+- estimands: 36 in both runs, 0 only here, 0 only in r2
+- estimates: 67 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 12/14, tasks 8/8, arms 64/64
+- design cells over 0 runs and the primary: 84 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate E1_main: run r2 gives mean_ref=7.098, effect_value=1.349, se=0.058
-- `tasks[0].results[2]`: estimate E2_main: run r2 gives mean_ref=7.098, effect_value=1.216, se=0.059
-- `tasks[0].results[4]`: estimate E3_main: run r2 gives p_value=0.049
-- `tasks[0].results[7]`: estimate E5_main: run r2 gives mean_ref=4.375, effect_value=1.307, se=0.067
-- `tasks[0].results[9]`: estimate E6_main: run r2 gives p_value=0.014
-- `study.focus_topic_secondary`: 3 readings, no majority: ('substitute_complement',) (1), ('inequality',) (1), () (1)
+- `study.research_design`: 'field_rct' by 2 of 3 readings; also other (1)
+- `study.focus_topic_secondary`: ('substitute_complement',) by 2 of 3 readings; also () (1)

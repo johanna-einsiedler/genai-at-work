@@ -1,6 +1,6 @@
 # Split extraction, a trial — Use of Generative Artificial Intelligence (75479789327d)
 
-Four passes run 2026-11-17 11:49 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 38,638 input and 9,211 output tokens, about $0.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:30 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 42,419 input and 10,650 output tokens, about $0.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,76 +8,157 @@ Four passes run 2026-11-17 11:49 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Customer support chat | Agents assist U.S.-based small business owners with technical support inquiries via chat. The study also investigates skill retention during periods when the AI tool is disabled due to software outages. | 5,172 customer support agents for a Fortune 500 software firm | p. 6 ✓ “Our dataset includes approximately 3 million customer interactions from 5,172 agents.” |
+| T1 | Customer Support Chat Handling | Customer support agents handle technical support chats for U.S.-based small business owners. The study measures their performance, conversation quality, and behavior with and without the assistance of a generative AI tool that provides real-time response suggestions and technical documentation. The study also tests retention of skills during AI software outages (measured without AI). | 5,172 customer support agents from a Fortune 500 business process software firm | p. 1 ✓ “We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm that provides business process software.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_prior | Without AI assistance | Normal workflow without generative AI suggestions. | Never-treated agents and eventually-treated agents prior to access | 5172 | p. 6 ✓ “Our dataset includes approximately 3 million customer interactions from 5,172 agents.” | p. 6 ✓ “observations before AI access for agents who eventually adopted it (“treated, pre”), and observations after AI access (“treated, post”).” |
-| T1 | T1 |  |  | AI assistance | Access to a generative AI conversational assistant providing real-time response suggestions and technical documentation links. | Agents with access to the AI tool | 1636 | p. 6 ✓ “Of these, 1.2 million chats were handled by 1,636 agents during the post-AI adoption period.” | p. 5 ✓ “The AI provides agents with suggested replies based on the context of the conversation.” |
+| C | T1 | yes | no_ai_prior | Without AI assistance | Agents resolve customer issues without access to the generative AI tool (includes pre-adoption periods and never-treated agents). | Customer support agents |  |  | p. 6 ✓ “those who never received access to the AI tool during the study period (“never treated”), observations before AI access for agents who eventually adopted it (“treated, pre”)” |
+| T1 | T1 |  |  | With AI assistance | Access to an AI system that monitors chats and provides real-time response suggestions and links to technical documentation. | Treated customer support agents | 1636 | p. 6 ✓ “Of these, 1.2 million chats were handled by 1,636 agents during the post-AI adoption period.” | p. 1 ✓ “It monitors customer chats and provides agents with realtime suggestions for how to respond.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Resolutions per hour | chats per hour | up | performance | throughput | productivity_time | worker | Count of successfully resolved customer issues per hour. | p. 6 ✓ “resolutions per hour (RPH), which represents the number of chats an agent successfully resolves per hour.” |
-| O2 | Average Handle Time (AHT) | minutes | down | performance | duration | productivity_time | worker | The average duration required for an agent to complete a customer chat. | p. 5 ✓ “Average Handle Time (AHT): The average duration required for an agent to complete a customer chat.” |
-| O3 | Chats Per Hour (CPH) | chats per hour | up | performance | throughput | productivity_time | worker | The number of chats an agent manages per hour. | p. 6 ✓ “Chats Per Hour (CPH): The number of chats an agent manages per hour, accounting for multitasking.” |
-| O4 | Resolution Rate (RR) | percentage | up | performance | pass_rate | productivity_quality | worker | The proportion of chats successfully resolved by the agent. | p. 5 ✓ “Resolution Rate: The percentage of conversations where the agent successfully resolves the customer's issue.” |
-| O5 | Net Promoter Score (NPS) | score | up | performance | rating | productivity_quality | recipient | Percentage of customers who would recommend the agent minus those who would not. | p. 5 ✓ “Net Promoter Score (NPS): A customer satisfaction metric derived from post-chat surveys” |
-| O6 | Escalation requests | frequency | down | performance | error_count | productivity_quality | worker | Frequency of customers requesting to escalate their concerns to a supervisor. | p. 11 ✓ “frequency of customers requesting to speak to a manager.” |
-| O7 | Chat duration | minutes | down | performance | duration | productivity_time | worker | Duration of an individual chat. | p. 16 ✓ “yitc is the duration of chat c assigned to agent i in year-month t.” |
-| O8 | Attrition | indicator | down | labour_market |  | employment_hiring | worker | Indicator equal to 1 if an agent leaves their position in a given year-month. | p. 17 ✓ “attritit is equal to 1 if agent i leaves in year-month t.” |
-| O9 | Comprehensibility score | 1 to 5 scale | up | performance | rating | productivity_quality | output | Rated by an LLM on whether the text is cogent and easy to understand. | p. 9 ✓ “The comprehensibility score assesses whether the agent produces text that is cogent and easy to understand” |
-| O10 | Native fluency score | 1 to 5 scale | up | performance | rating | productivity_quality | output | Rated by an LLM based on functionally native proficiency standard. | p. 9 ✓ “Our native fluency focuses on whether the text was likely to have been produced by a native speaker of American English.” |
-| O11 | Customer sentiment | -1 to 1 score | up | performance | rating | productivity_quality | output | Sentiment scores calculated using the SiEBERT language model on customer responses. | p. 10 ✓ “calculate separate sentiment scores for customer and agent responses in each conversation” |
-| O12 | Agent sentiment | -1 to 1 score | up | subjective |  | secondary_outcome | worker | Sentiment scores calculated using the SiEBERT language model on agent responses. | p. 10 ✓ “calculate separate sentiment scores for customer and agent responses in each conversation” |
-| O13 | Textual convergence | similarity | neutral | performance | dispersion | performance_dispersion | output | Analyzing changes in text patterns and stylistic structure before and after AI adoption. | p. 9 ✓ “By analyzing changes in text patterns before and after AI adoption, we can understand how AI shapes communication styles over time.” |
+| O_RPH | Resolutions Per Hour | chats per hour | up | performance | throughput | productivity_time | worker | The number of customer issues an agent successfully resolves per hour, aggregated at the agent-month level. | p. 6 ✓ “resolutions per hour (RPH), which represents the number of chats an agent successfully resolves per hour.” |
+| O_AHT | Average Handle Time | minutes | down | performance | duration | productivity_time | worker | The average duration required for an agent to complete a customer chat. | p. 5 ✓ “Average Handle Time (AHT): The average duration required for an agent to complete a customer chat.” |
+| O_CPH | Chats Per Hour | chats per hour | up | performance | throughput | productivity_time | worker | The number of chats an agent manages per hour, accounting for multitasking. | p. 6 ✓ “Chats Per Hour (CPH): The number of chats an agent manages per hour, accounting for multitasking.” |
+| O_RR | Resolution Rate | percentage | up | performance | pass_rate | productivity_quality | worker | The proportion of conversations where the agent successfully resolves the customer's issue. | p. 6 ✓ “Resolution Rate (RR): The proportion of chats successfully resolved.” |
+| O_NPS | Net Promoter Score | score | up | performance | rating | productivity_quality | recipient | A customer satisfaction metric derived from post-chat surveys, representing the percentage of customers who would recommend the agent minus those who would not. | p. 6 ✓ “Net Promoter Score (NPS): A customer satisfaction metric derived from post-chat surveys” |
+| O_Cust_Sent | Customer Sentiment | index (-1 to 1) | up | behaviour |  | secondary_outcome | recipient | Sentiment analysis using the SiEBERT language model on customer responses in each conversation, aggregated at a monthly level. | p. 10 ✓ “We calculate separate sentiment scores for customer and agent responses in each conversation, then aggregate these scores at a monthly level” |
+| O_Agent_Sent | Agent Sentiment | index (-1 to 1) | neutral | behaviour |  | secondary_outcome | worker | Sentiment analysis using the SiEBERT language model on agent responses in each conversation, aggregated at a monthly level. | p. 10 ✓ “agent sentiment remains consistently high, as agents are trained to be courteous” |
+| O_Escalation | Managerial Escalation | frequency | down | behaviour |  | productivity_quality | recipient | The frequency of customers requesting to speak to a manager during the chat. | p. 11 ✓ “the frequency of customers requesting to speak to a manager.” |
+| O_Attrition | Attrition | indicator | down | labour_market |  | employment_hiring | worker | An indicator variable equal to 1 if the agent leaves the job in a given year-month. | p. 17 ✓ “attritit is equal to 1 if agent i leaves in year-month t.” |
+| O_Comprehensibility | Comprehensibility | score (1 to 5) | up | performance | rating | productivity_quality | output | Assessed by an LLM on whether the agent produces text that is cogent and easy to understand. | p. 9 ✓ “The comprehensibility score assesses whether the agent produces text that is cogent and easy to understand” |
+| O_Native_Fluency | Native Fluency | score (1 to 5) | up | performance | rating | productivity_quality | output | Assessed by an LLM on whether the text was likely to have been produced by a native speaker of American English. | p. 9 ✓ “native fluency focuses on whether the text was likely to have been produced by a native speaker” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Full sample | p. 6 ✓ “Our outcome variables, yit, is performance measures for agent i in year-month t, with resolutions per hour as our main measure of productivity.” |
-| E2 | T1 | T1 vs C | O1 | Full sample | Event study (months relative to adoption) | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Full sample, at Event study (months relative to adoption) | p. 6 ✓ “We study the dynamics of treatment effects using the interaction weighted (IW) estimator proposed in Sun and Abraham (2021).” |
-| E3 | T1 | T1 vs C | O1 | Adoption cohorts |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Adoption cohorts | p. 7 ✓ “shows similar treatment effects across adoption cohorts (e.g. those that received AI access earlier or later” |
-| E4 | T1 | T1 vs C | O1 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Skill quintiles | p. 14 ✓ “Our worker skill specification allows us to estimate how the impact of assistance varies by agent skill when they receive access to AI assistance.” |
-| E5 | T1 | T1 vs C | O1 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Experience categories | p. 15 ✓ “Our tenure specification allows us to estimate how the impact of assistance varies by agent experience when they receive access to AI assistance.” |
-| E6 | T1 | T1 vs C | O1 | Adherence quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Adherence quintiles | p. 16 ✓ “This specification allows us to estimate how the impact of AI assistance varies by treated agents’ adherence in their first month of AI access.” |
-| E7 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Full sample | p. 6 ✓ “Our outcome variables, yit, is performance measures for agent i in year-month t” |
-| E8 | T1 | T1 vs C | O2 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Skill quintiles | p. 15 ✓ “which include our main measure of productivity... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, calls handled per hour” |
-| E9 | T1 | T1 vs C | O2 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Experience categories | p. 15 ✓ “estimate how the impact of assistance varies by agent experience... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
-| E10 | T1 | T1 vs C | O2 | Adherence quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Adherence quintiles | p. 7 ✓ “The strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH)” |
-| E11 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Full sample | p. 6 ✓ “Our outcome variables, yit, is performance measures for agent i in year-month t” |
-| E12 | T1 | T1 vs C | O3 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Skill quintiles | p. 15 ✓ “which include our main measure of productivity... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, calls handled per hour” |
-| E13 | T1 | T1 vs C | O3 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Experience categories | p. 15 ✓ “estimate how the impact of assistance varies by agent experience... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
-| E14 | T1 | T1 vs C | O3 | Adherence quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Adherence quintiles | p. 7 ✓ “The strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH)” |
-| E15 | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Full sample | p. 6 ✓ “Our outcome variables, yit, is performance measures for agent i in year-month t” |
-| E16 | T1 | T1 vs C | O4 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Skill quintiles | p. 15 ✓ “which include our main measure of productivity... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, calls handled per hour” |
-| E17 | T1 | T1 vs C | O4 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Experience categories | p. 15 ✓ “estimate how the impact of assistance varies by agent experience... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
-| E18 | T1 | T1 vs C | O4 | Adherence quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Adherence quintiles | p. 7 ✓ “while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
-| E19 | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Full sample | p. 6 ✓ “Our outcome variables, yit, is performance measures for agent i in year-month t” |
-| E20 | T1 | T1 vs C | O5 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Skill quintiles | p. 15 ✓ “which include our main measure of productivity... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, calls handled per hour” |
-| E21 | T1 | T1 vs C | O5 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Experience categories | p. 15 ✓ “estimate how the impact of assistance varies by agent experience... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
-| E22 | T1 | T1 vs C | O5 | Adherence quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Adherence quintiles | p. 7 ✓ “while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
-| E23 | T1 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Escalation requests, for Full sample | p. 11 ✓ “The introduction of AI assistance has a notable impact on the frequency of customers requesting to speak to a manager.” |
-| E24 | T1 | T1 vs C | O6 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Escalation requests, for Skill quintiles | p. 15 ✓ “which include our main measure of productivity... resolutions per hour, as well as call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
-| E25 | T1 | T1 vs C | O6 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Escalation requests, for Experience categories | p. 11 ✓ “AI’s impact on escalation requests is particularly pronounced among less-experienced and lower-skilled agents.” |
-| E26 | T1 | T1 vs C | O7 | Topic frequency category |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Chat duration, for Topic frequency category | p. 16 ✓ “This topic-based specification allows us to estimate how the impact of AI assistance varies by the routine nature of customers’ problems.” |
-| E27 | T1 | T1 vs C | O7 | Agent-specific topic frequency |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Chat duration, for Agent-specific topic frequency | p. 16 ✓ “We also estimate a separate specification on the agent-specific frequency of the technical support issue.” |
-| E28 | T1 | T1 vs C | O8 | Full sample |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Attrition, for Full sample | p. 17 ✓ “This specification allows us to look at how AI assistance impacts agent attrition.” |
-| E29 | T1 | T1 vs C | O8 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Attrition, for Skill quintiles | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment” |
-| E30 | T1 | T1 vs C | O8 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Attrition, for Experience categories | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment” |
-| E31 | T1 | T1 vs C | O9 | Full sample |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Comprehensibility score, for Full sample | p. 9 ✓ “We measure the proficiency of text in two ways: its comprehensibl ity and its native fluency” |
-| E32 | T1 | T1 vs C | O9 | Initial fluency level |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Comprehensibility score, for Initial fluency level | p. 9 ✓ “greatest improvements observed among those with lower initial fluency.” |
-| E33 | T1 | T1 vs C | O10 | Full sample |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Native fluency score, for Full sample | p. 9 ✓ “We measure the proficiency of text in two ways: its comprehensibl ity and its native fluency” |
-| E34 | T1 | T1 vs C | O11 | Full sample |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Customer sentiment, for Full sample | p. 11 ✓ “The introduction of AI assistance brings a noticeable and lasting improvement in customer sentiment.” |
-| E35 | T1 | T1 vs C | O11 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Customer sentiment, for Skill quintiles | p. 11 ✓ “While AI improves customer sentiment across the board, the greatest benefits are seen among agents with lower skill levels or less experience.” |
-| E36 | T1 | T1 vs C | O11 | Experience categories |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Customer sentiment, for Experience categories | p. 11 ✓ “While AI improves customer sentiment across the board, the greatest benefits are seen among agents with lower skill levels or less experience.” |
-| E37 | T1 | T1 vs C | O12 | Full sample |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Agent sentiment, for Full sample | p. 11 ✓ “Interestingly, while customer sentiment improves, agent sentiment remains largely unchanged.” |
-| E38 | T1 | T1 vs C | O13 | Full sample |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Textual convergence, for Full sample | p. 9 ✓ “By analyzing changes in text patterns before and after AI adoption, we can understand how AI shapes communication styles over time.” |
-| E39 | T1 | T1 vs C | O13 | Skill quintiles |  | ai_vs_no_ai |  |  | In Customer support chat, AI assistance versus Without AI assistance on Textual convergence, for Skill quintiles | p. 10 ✓ “The transformation is particularly pronounced among lower-skill agents, who modify their communication patterns more than their higher-skilled counterparts.” |
+| E1 | T1 | T1 vs C | O_RPH | full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for full sample | p. 1 ✓ “access to AI assistance increases the productivity of agents by 15%, as measured by the number of customer issues they are able to resolve per hour.” |
+| E2 | T1 | T1 vs C | O_AHT | full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for full sample | p. 2 ✓ “decline in the time it takes an agent to handle an individual chat” |
+| E3 | T1 | T1 vs C | O_CPH | full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for full sample | p. 2 ✓ “increase in the number of chats that an agent handles per hour” |
+| E4 | T1 | T1 vs C | O_RR | full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for full sample | p. 2 ✓ “small increase in the share of chats that are successfully resolved.” |
+| E5 | T1 | T1 vs C | O_NPS | full sample |  | ai_vs_no_ai |  | Figure 1 | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for full sample | p. 6 ✓ “Panel E indicates no significant differences in customer satisfaction (NPS) between AI-enabled and non-AI agents.” |
+| E6 | T1 | T1 vs C | O_Cust_Sent | full sample |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for full sample | p. 11 ✓ “The introduction of AI assistance brings a noticeable and lasting improvement in customer sentiment.” |
+| E7 | T1 | T1 vs C | O_Agent_Sent | full sample |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Agent Sentiment, for full sample | p. 11 ✓ “while customer sentiment improves, agent sentiment remains largely unchanged.” |
+| E8 | T1 | T1 vs C | O_Escalation | full sample |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for full sample | p. 11 ✓ “customers are less likely to feel the need to escalate their concerns, leading to a measurable decline in such requests.” |
+| E9 | T1 | T1 vs C | O_Attrition | full sample |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for full sample | p. 12 ✓ “AI assistance is associated with a significant reduction in attrition” |
+| E10 | T1 | T1 vs C | O_Comprehensibility | full sample |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Comprehensibility, for full sample | p. 9 ✓ “AI assistance improves overall language fluency.” |
+| E11 | T1 | T1 vs C | O_Native_Fluency | full sample |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Native Fluency, for full sample | p. 7 ✓ “AI support helps enhance agents’ English language proficiency” |
+| E12 | T1 | T1 vs C | O_RPH | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 1 (lowest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E13 | T1 | T1 vs C | O_RR | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 1 (lowest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E14 | T1 | T1 vs C | O_NPS | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 1 (lowest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E15 | T1 | T1 vs C | O_AHT | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 1 (lowest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E16 | T1 | T1 vs C | O_CPH | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 1 (lowest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E17 | T1 | T1 vs C | O_Escalation | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 1 (lowest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E18 | T1 | T1 vs C | O_Cust_Sent | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 1 (lowest) | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E19 | T1 | T1 vs C | O_Attrition | skill quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 1 (lowest) | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E20 | T1 | T1 vs C | O_RPH | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 2 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E21 | T1 | T1 vs C | O_RR | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 2 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E22 | T1 | T1 vs C | O_NPS | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 2 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E23 | T1 | T1 vs C | O_AHT | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 2 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E24 | T1 | T1 vs C | O_CPH | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 2 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E25 | T1 | T1 vs C | O_Escalation | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 2 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E26 | T1 | T1 vs C | O_Cust_Sent | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 2 | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E27 | T1 | T1 vs C | O_Attrition | skill quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 2 | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E28 | T1 | T1 vs C | O_RPH | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 3 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E29 | T1 | T1 vs C | O_RR | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 3 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E30 | T1 | T1 vs C | O_NPS | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 3 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E31 | T1 | T1 vs C | O_AHT | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 3 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E32 | T1 | T1 vs C | O_CPH | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 3 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E33 | T1 | T1 vs C | O_Escalation | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 3 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E34 | T1 | T1 vs C | O_Cust_Sent | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 3 | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E35 | T1 | T1 vs C | O_Attrition | skill quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 3 | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E36 | T1 | T1 vs C | O_RPH | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 4 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E37 | T1 | T1 vs C | O_RR | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 4 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E38 | T1 | T1 vs C | O_NPS | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 4 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E39 | T1 | T1 vs C | O_AHT | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 4 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E40 | T1 | T1 vs C | O_CPH | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 4 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E41 | T1 | T1 vs C | O_Escalation | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 4 | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E42 | T1 | T1 vs C | O_Cust_Sent | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 4 | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E43 | T1 | T1 vs C | O_Attrition | skill quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 4 | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E44 | T1 | T1 vs C | O_RPH | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 5 (highest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E45 | T1 | T1 vs C | O_RR | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 5 (highest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E46 | T1 | T1 vs C | O_NPS | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 5 (highest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E47 | T1 | T1 vs C | O_AHT | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 5 (highest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E48 | T1 | T1 vs C | O_CPH | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 5 (highest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E49 | T1 | T1 vs C | O_Escalation | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 5 (highest) | p. 15 ✓ “We estimate this equation separately for each of our outcome variables... resolutions per hour... call resolution rate, customer satisfaction score, average call duration, calls handled per hour and requests to speak to the manager.” |
+| E50 | T1 | T1 vs C | O_Cust_Sent | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 5 (highest) | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E51 | T1 | T1 vs C | O_Attrition | skill quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 5 (highest) | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E52 | T1 | T1 vs C | O_RPH | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 0 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E53 | T1 | T1 vs C | O_RR | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 0 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E54 | T1 | T1 vs C | O_NPS | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 0 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E55 | T1 | T1 vs C | O_AHT | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 0 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E56 | T1 | T1 vs C | O_CPH | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 0 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E57 | T1 | T1 vs C | O_Escalation | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 0 months tenure | p. 11 ✗ “decline in escalation requests is more significant for these agents [less-experienced and lower-skilled agents].” |
+| E58 | T1 | T1 vs C | O_Cust_Sent | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 0 months tenure | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E59 | T1 | T1 vs C | O_Attrition | 0 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 0 months tenure | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E60 | T1 | T1 vs C | O_RPH | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 1-2 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E61 | T1 | T1 vs C | O_RR | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 1-2 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E62 | T1 | T1 vs C | O_NPS | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 1-2 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E63 | T1 | T1 vs C | O_AHT | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 1-2 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E64 | T1 | T1 vs C | O_CPH | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 1-2 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E65 | T1 | T1 vs C | O_Escalation | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 1-2 months tenure | p. 11 ✗ “decline in escalation requests is more significant for these agents [less-experienced and lower-skilled agents].” |
+| E66 | T1 | T1 vs C | O_Cust_Sent | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 1-2 months tenure | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E67 | T1 | T1 vs C | O_Attrition | 1-2 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 1-2 months tenure | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E68 | T1 | T1 vs C | O_RPH | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 3-6 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E69 | T1 | T1 vs C | O_RR | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 3-6 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E70 | T1 | T1 vs C | O_NPS | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 3-6 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E71 | T1 | T1 vs C | O_AHT | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 3-6 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E72 | T1 | T1 vs C | O_CPH | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 3-6 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E73 | T1 | T1 vs C | O_Escalation | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 3-6 months tenure | p. 11 ✗ “decline in escalation requests is more significant for these agents [less-experienced and lower-skilled agents].” |
+| E74 | T1 | T1 vs C | O_Cust_Sent | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 3-6 months tenure | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E75 | T1 | T1 vs C | O_Attrition | 3-6 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 3-6 months tenure | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E76 | T1 | T1 vs C | O_RPH | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 7-12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E77 | T1 | T1 vs C | O_RR | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 7-12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E78 | T1 | T1 vs C | O_NPS | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 7-12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E79 | T1 | T1 vs C | O_AHT | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 7-12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E80 | T1 | T1 vs C | O_CPH | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 7-12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E81 | T1 | T1 vs C | O_Escalation | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 7-12 months tenure | p. 11 ✗ “decline in escalation requests is more significant for these agents [less-experienced and lower-skilled agents].” |
+| E82 | T1 | T1 vs C | O_Cust_Sent | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 7-12 months tenure | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E83 | T1 | T1 vs C | O_Attrition | 7-12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 7-12 months tenure | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E84 | T1 | T1 vs C | O_RPH | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for >12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E85 | T1 | T1 vs C | O_RR | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for >12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E86 | T1 | T1 vs C | O_NPS | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for >12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E87 | T1 | T1 vs C | O_AHT | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for >12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E88 | T1 | T1 vs C | O_CPH | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for >12 months tenure | p. 15 ✓ “include our main measure of productivity for agent i in year-month t (resolutions per hour), as well as call resolution rate, customer satisfaction score, average call duration, and calls handled per hour.” |
+| E89 | T1 | T1 vs C | O_Escalation | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for >12 months tenure | p. 11 ✗ “decline in escalation requests is more significant for these agents [less-experienced and lower-skilled agents].” |
+| E90 | T1 | T1 vs C | O_Cust_Sent | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for >12 months tenure | p. 11 ✓ “greatest benefits are seen among agents with lower skill levels or less experience.” |
+| E91 | T1 | T1 vs C | O_Attrition | >12 months tenure |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for >12 months tenure | p. 17 ✓ “We also estimate specifications where we estimate the attrition effects by agent tenure and skill at AI deployment.” |
+| E92 | T1 | T1 vs C | O_RPH | adherence quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 1 (lowest) | p. 16 ✓ “This specification allows us to estimate how the impact of AI assistance varies by treated agents’ adherence... yit is the resolutions per hour” |
+| E93 | T1 | T1 vs C | O_AHT | adherence quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 1 (lowest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E94 | T1 | T1 vs C | O_CPH | adherence quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 1 (lowest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E95 | T1 | T1 vs C | O_RR | adherence quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 1 (lowest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E96 | T1 | T1 vs C | O_NPS | adherence quintile 1 (lowest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 1 (lowest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E97 | T1 | T1 vs C | O_RPH | adherence quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 2 | p. 16 ✓ “This specification allows us to estimate how the impact of AI assistance varies by treated agents’ adherence... yit is the resolutions per hour” |
+| E98 | T1 | T1 vs C | O_AHT | adherence quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 2 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E99 | T1 | T1 vs C | O_CPH | adherence quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 2 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E100 | T1 | T1 vs C | O_RR | adherence quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 2 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E101 | T1 | T1 vs C | O_NPS | adherence quintile 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 2 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E102 | T1 | T1 vs C | O_RPH | adherence quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 3 | p. 16 ✓ “This specification allows us to estimate how the impact of AI assistance varies by treated agents’ adherence... yit is the resolutions per hour” |
+| E103 | T1 | T1 vs C | O_AHT | adherence quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 3 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E104 | T1 | T1 vs C | O_CPH | adherence quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 3 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E105 | T1 | T1 vs C | O_RR | adherence quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 3 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E106 | T1 | T1 vs C | O_NPS | adherence quintile 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 3 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E107 | T1 | T1 vs C | O_RPH | adherence quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 4 | p. 16 ✓ “This specification allows us to estimate how the impact of AI assistance varies by treated agents’ adherence... yit is the resolutions per hour” |
+| E108 | T1 | T1 vs C | O_AHT | adherence quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 4 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E109 | T1 | T1 vs C | O_CPH | adherence quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 4 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E110 | T1 | T1 vs C | O_RR | adherence quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 4 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E111 | T1 | T1 vs C | O_NPS | adherence quintile 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 4 | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E112 | T1 | T1 vs C | O_RPH | adherence quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 5 (highest) | p. 16 ✓ “This specification allows us to estimate how the impact of AI assistance varies by treated agents’ adherence... yit is the resolutions per hour” |
+| E113 | T1 | T1 vs C | O_AHT | adherence quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 5 (highest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E114 | T1 | T1 vs C | O_CPH | adherence quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 5 (highest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E115 | T1 | T1 vs C | O_RR | adherence quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 5 (highest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E116 | T1 | T1 vs C | O_NPS | adherence quintile 5 (highest) |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 5 (highest) | p. 7 ✓ “strongest productivity improvements were observed in metrics such as average handle time (AHT) and chats per hour (CPH), while the effects on resolution rate (RR) and customer satisfaction (NPS) were more variable.” |
+| E117 | T1 | T1 vs C | O_AHT | topic frequency category 1 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 1 | p. 16 ✓ “estimates the impact of AI assistance on chat duration for chats in the topic frequency category r” |
+| E118 | T1 | T1 vs C | O_AHT | topic frequency category 2 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 2 | p. 16 ✓ “estimates the impact of AI assistance on chat duration for chats in the topic frequency category r” |
+| E119 | T1 | T1 vs C | O_AHT | topic frequency category 3 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 3 | p. 16 ✓ “estimates the impact of AI assistance on chat duration for chats in the topic frequency category r” |
+| E120 | T1 | T1 vs C | O_AHT | topic frequency category 4 |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 4 | p. 16 ✓ “estimates the impact of AI assistance on chat duration for chats in the topic frequency category r” |
+| E121 | T1 | T1 vs C | O_Comprehensibility | lower initial fluency |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Comprehensibility, for lower initial fluency | p. 9 ✓ “AI assistance improves overall language fluency.” |
+| E122 | T1 | T1 vs C | O_Native_Fluency | lower initial fluency |  | ai_vs_no_ai |  |  | In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Native Fluency, for lower initial fluency | p. 7 ✓ “AI support helps enhance agents’ English language proficiency” |
 
 ## b. The exhibits as printed
 
@@ -118,227 +199,640 @@ The figure is mentioned but contains no data or chart in the provided text.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Full sample
+### E1 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_est1 | main | text | Main specification |  |  |  |  |  |  |  | 15% | 15 | percent_change | percent |  |  |  |  |  |  | p. 1 ✓ “We find that ac cess to AI assistance increases the productivity of agents by 15%, as measured by the number of customer issues they are able to re solve per hour.” |  |
-| E1_est2 | supporting | Table 1, panel Panel A | Raw difference in means |  | 1.7 |  |  | 2.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Focusing on our main productivity measure, Panel A of Figure 1 and Table 1 show that nevertreated agents resolve an average o f 1.7 chats per hour, whereas posttreatment agents resolve 2.5 chats per hour.” | p. 6 ✓ “Focusing on our main productivity measure, Panel A of Figure 1 and Table 1 show that nevertreated agents resolve an average o f 1.7 chats per hour, whereas posttreatment agents resolve 2.5 chats per hour.” |
+| E1_main | main | text | Difference-in-differences, percentage change from baseline |  |  |  |  |  |  |  | 15% | 15.0 | percent_change | percent |  |  |  |  |  |  | p. 2 ✓ “First, AI assistance increases worker productivity, resulting in a 15% increase in the number of chats that an agent successfully resolves per hour.” |  |
+| E1_raw | supporting | text | Descriptive comparison of post-treatment to never-treated agents |  | 1.7 |  |  | 2.5 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Focusing on our main productivity measure, Panel A of Figure 1 and Table 1 show that nevertreated agents resolve an average o f 1.7 chats per hour, whereas posttreatment agents resolve 2.5 chats per hour.” |  |
 
-*Why E1_est1 is the main estimate:* This is the primary finding stated repeatedly in the abstract and introduction.
+*Why E1_main is the main estimate:* This is the primary causal effect estimate stated in the text.
 
-### E2 — In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Full sample, at Event study (months relative to adoption)
-
-*No estimate mapped.*
-
-### E3 — In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Adoption cohorts
-
-*No estimate mapped.*
-
-### E4 — In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Skill quintiles
+### E2 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_est1 | main | text | Main specification for subgroups |  |  |  |  |  |  |  | 30% | 30 | percent_change | percent |  |  |  |  |  |  | p. 2 ✓ “We find that less -skilled and less-experienced workers improve significantly across all productivity measures we consider, including approximate in crease of 30% in the number of issues they are able to resolve per hour.” |  |
+| E2_raw | main | text | Descriptive comparison of post-treatment to never-treated and pre-treatment agents |  | 40.0 |  |  | 35.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Looking instead at average handle times (Panel B), we see a starker pattern: pre-treatment and never-treated agents have similar distributions of average handle times, centered at 40 minutes, but post-treatment agents have a lower average handle time of 35 minutes.” |  |
 
-*Why E4_est1 is the main estimate:* Only estimate reported for the skill subgroup.
+*Why E2_raw is the main estimate:* The only numerical estimate provided for this outcome.
 
-### E5 — In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Experience categories
+### E3 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for full sample
+
+*No estimate mapped.*
+
+### E4 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for full sample
+
+*No estimate mapped.*
+
+### E5 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for full sample
+
+*No estimate mapped.*
+
+### E6 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for full sample
+
+*No estimate mapped.*
+
+### E7 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Agent Sentiment, for full sample
+
+*No estimate mapped.*
+
+### E8 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for full sample
+
+*No estimate mapped.*
+
+### E9 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for full sample
+
+*No estimate mapped.*
+
+### E10 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Comprehensibility, for full sample
+
+*No estimate mapped.*
+
+### E11 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Native Fluency, for full sample
+
+*No estimate mapped.*
+
+### E12 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 1 (lowest)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_est1 | main | text | Main specification for subgroups |  |  |  |  |  |  |  | 30% | 30 | percent_change | percent |  |  |  |  |  |  | p. 2 ✓ “We find that less -skilled and less-experienced workers improve significantly across all productivity measures we consider, including approximate in crease of 30% in the number of issues they are able to resolve per hour.” |  |
+| E12_main | main | text | Difference-in-differences, percentage change from baseline |  |  |  |  |  |  |  | 30% | 30.0 | percent_change | percent |  |  |  |  |  |  | p. 2 ✓ “We find that less -skilled and less-experienced workers improve significantly across all productivity measures we consider, including approximate in crease of 30% in the number of issues they are able to resolve per hour.” |  |
 
-*Why E5_est1 is the main estimate:* Only estimate reported for the experience subgroup.
+*Why E12_main is the main estimate:* This is the primary causal effect estimate for this subgroup stated in the text.
 
-### E6 — In Customer support chat, AI assistance versus Without AI assistance on Resolutions per hour, for Adherence quintiles
+### E13 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E14 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E15 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E16 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E17 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E18 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E19 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E20 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 2
+
+*No estimate mapped.*
+
+### E21 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 2
+
+*No estimate mapped.*
+
+### E22 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 2
+
+*No estimate mapped.*
+
+### E23 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 2
+
+*No estimate mapped.*
+
+### E24 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 2
+
+*No estimate mapped.*
+
+### E25 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 2
+
+*No estimate mapped.*
+
+### E26 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 2
+
+*No estimate mapped.*
+
+### E27 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 2
+
+*No estimate mapped.*
+
+### E28 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 3
+
+*No estimate mapped.*
+
+### E29 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 3
+
+*No estimate mapped.*
+
+### E30 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 3
+
+*No estimate mapped.*
+
+### E31 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 3
+
+*No estimate mapped.*
+
+### E32 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 3
+
+*No estimate mapped.*
+
+### E33 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 3
+
+*No estimate mapped.*
+
+### E34 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 3
+
+*No estimate mapped.*
+
+### E35 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 3
+
+*No estimate mapped.*
+
+### E36 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 4
+
+*No estimate mapped.*
+
+### E37 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 4
+
+*No estimate mapped.*
+
+### E38 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 4
+
+*No estimate mapped.*
+
+### E39 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 4
+
+*No estimate mapped.*
+
+### E40 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 4
+
+*No estimate mapped.*
+
+### E41 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 4
+
+*No estimate mapped.*
+
+### E42 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 4
+
+*No estimate mapped.*
+
+### E43 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 4
+
+*No estimate mapped.*
+
+### E44 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E45 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E46 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E47 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E48 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E49 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E50 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E51 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for skill quintile 5 (highest)
+
+*No estimate mapped.*
+
+### E52 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 0 months tenure
+
+*No estimate mapped.*
+
+### E53 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 0 months tenure
+
+*No estimate mapped.*
+
+### E54 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 0 months tenure
+
+*No estimate mapped.*
+
+### E55 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 0 months tenure
+
+*No estimate mapped.*
+
+### E56 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 0 months tenure
+
+*No estimate mapped.*
+
+### E57 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 0 months tenure
+
+*No estimate mapped.*
+
+### E58 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 0 months tenure
+
+*No estimate mapped.*
+
+### E59 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 0 months tenure
+
+*No estimate mapped.*
+
+### E60 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E61 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E62 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E63 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E64 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E65 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E66 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E67 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 1-2 months tenure
+
+*No estimate mapped.*
+
+### E68 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E69 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E70 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E71 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E72 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E73 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E74 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E75 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 3-6 months tenure
+
+*No estimate mapped.*
+
+### E76 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E77 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E78 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E79 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E80 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E81 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E82 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E83 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for 7-12 months tenure
+
+*No estimate mapped.*
+
+### E84 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for >12 months tenure
+
+*No estimate mapped.*
+
+### E85 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for >12 months tenure
+
+*No estimate mapped.*
+
+### E86 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for >12 months tenure
+
+*No estimate mapped.*
+
+### E87 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for >12 months tenure
+
+*No estimate mapped.*
+
+### E88 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for >12 months tenure
+
+*No estimate mapped.*
+
+### E89 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Managerial Escalation, for >12 months tenure
+
+*No estimate mapped.*
+
+### E90 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Customer Sentiment, for >12 months tenure
+
+*No estimate mapped.*
+
+### E91 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Attrition, for >12 months tenure
+
+*No estimate mapped.*
+
+### E92 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 1 (lowest)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_est1 | main | text | Main specification for adherence subgroups |  |  |  |  |  |  |  | 25% | 25 | percent_change | percent |  |  |  |  |  |  | p. 7 ✓ “Agents who followed AI recommendations the most —falling in the highest adherence category — saw productivity gains of nearly 25%, more than twice the improvement observed in the lowest adherence group.” |  |
-| E6_est2 | supporting | text | Main specification for adherence subgroups |  |  |  |  |  |  |  | 10% | 10 | percent_change | percent |  |  |  |  |  |  | p. 7 ✓ “Even agents with the lowest adherence levels still experienced around a 10% increase in productivity after AI adoption.” |  |
+| E92_text | main | text | Difference in productivity for agents with the lowest adherence levels |  |  |  |  |  |  |  | 10% | 10 | percent_change | percent |  |  |  |  |  |  | p. 7 ✓ “Even agents with the lowest adherence levels still experienced around a 10% increase in productivity after AI adoption.” |  |
 
-*Why E6_est1 is the main estimate:* Reports the upper bound for the adherence subgroup effect, treated as the key result for this factor.
+*Why E92_text is the main estimate:* Stated in the main text as a key finding for the lowest adherence subgroup.
 
-### E7 — In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Full sample
+### E93 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E94 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E95 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E96 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 1 (lowest)
+
+*No estimate mapped.*
+
+### E97 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 2
+
+*No estimate mapped.*
+
+### E98 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 2
+
+*No estimate mapped.*
+
+### E99 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 2
+
+*No estimate mapped.*
+
+### E100 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 2
+
+*No estimate mapped.*
+
+### E101 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 2
+
+*No estimate mapped.*
+
+### E102 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 3
+
+*No estimate mapped.*
+
+### E103 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 3
+
+*No estimate mapped.*
+
+### E104 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 3
+
+*No estimate mapped.*
+
+### E105 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 3
+
+*No estimate mapped.*
+
+### E106 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 3
+
+*No estimate mapped.*
+
+### E107 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 4
+
+*No estimate mapped.*
+
+### E108 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 4
+
+*No estimate mapped.*
+
+### E109 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 4
+
+*No estimate mapped.*
+
+### E110 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 4
+
+*No estimate mapped.*
+
+### E111 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 4
+
+*No estimate mapped.*
+
+### E112 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolutions Per Hour, for adherence quintile 5 (highest)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_est1 | main | text | Raw difference in means |  | 40 |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  | p. 6 ✓ “Looking instead at average handle times (Panel B), we see a starker pattern: pre-treatment and never-treated agents have similar distributions of average handle times, centered at 40 minutes, but post-treatment agents have a lower average handle time of 35 minutes.” |  |
+| E112_text | main | text | Difference in productivity for agents with the highest adherence levels |  |  |  |  |  |  |  | 25% | 25 | percent_change | percent |  |  |  |  |  |  | p. 7 ✓ “Agents who followed AI recommendations the most —falling in the highest adherence category — saw productivity gains of nearly 25%, more than twice the improvement observed in the lowest adherence group.” |  |
 
-*Why E7_est1 is the main estimate:* Only estimate reported for AHT.
+*Why E112_text is the main estimate:* Stated in the main text as a key finding for the highest adherence subgroup.
 
-### E8 — In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Skill quintiles
-
-*No estimate mapped.*
-
-### E9 — In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Experience categories
+### E113 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for adherence quintile 5 (highest)
 
 *No estimate mapped.*
 
-### E10 — In Customer support chat, AI assistance versus Without AI assistance on Average Handle Time (AHT), for Adherence quintiles
+### E114 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Chats Per Hour, for adherence quintile 5 (highest)
 
 *No estimate mapped.*
 
-### E11 — In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Full sample
+### E115 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Resolution Rate, for adherence quintile 5 (highest)
 
 *No estimate mapped.*
 
-### E12 — In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Skill quintiles
+### E116 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Net Promoter Score, for adherence quintile 5 (highest)
 
 *No estimate mapped.*
 
-### E13 — In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Experience categories
+### E117 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 1
 
 *No estimate mapped.*
 
-### E14 — In Customer support chat, AI assistance versus Without AI assistance on Chats Per Hour (CPH), for Adherence quintiles
+### E118 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 2
 
 *No estimate mapped.*
 
-### E15 — In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Full sample
+### E119 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 3
 
 *No estimate mapped.*
 
-### E16 — In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Skill quintiles
+### E120 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Average Handle Time, for topic frequency category 4
 
 *No estimate mapped.*
 
-### E17 — In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Experience categories
+### E121 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Comprehensibility, for lower initial fluency
 
 *No estimate mapped.*
 
-### E18 — In Customer support chat, AI assistance versus Without AI assistance on Resolution Rate (RR), for Adherence quintiles
-
-*No estimate mapped.*
-
-### E19 — In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Full sample
-
-*No estimate mapped.*
-
-### E20 — In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Skill quintiles
-
-*No estimate mapped.*
-
-### E21 — In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Experience categories
-
-*No estimate mapped.*
-
-### E22 — In Customer support chat, AI assistance versus Without AI assistance on Net Promoter Score (NPS), for Adherence quintiles
-
-*No estimate mapped.*
-
-### E23 — In Customer support chat, AI assistance versus Without AI assistance on Escalation requests, for Full sample
-
-*No estimate mapped.*
-
-### E24 — In Customer support chat, AI assistance versus Without AI assistance on Escalation requests, for Skill quintiles
-
-*No estimate mapped.*
-
-### E25 — In Customer support chat, AI assistance versus Without AI assistance on Escalation requests, for Experience categories
-
-*No estimate mapped.*
-
-### E26 — In Customer support chat, AI assistance versus Without AI assistance on Chat duration, for Topic frequency category
-
-*No estimate mapped.*
-
-### E27 — In Customer support chat, AI assistance versus Without AI assistance on Chat duration, for Agent-specific topic frequency
-
-*No estimate mapped.*
-
-### E28 — In Customer support chat, AI assistance versus Without AI assistance on Attrition, for Full sample
-
-*No estimate mapped.*
-
-### E29 — In Customer support chat, AI assistance versus Without AI assistance on Attrition, for Skill quintiles
-
-*No estimate mapped.*
-
-### E30 — In Customer support chat, AI assistance versus Without AI assistance on Attrition, for Experience categories
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_est1 | main | text | Main specification for experience subgroup |  |  |  |  |  |  |  | -40% | -40 | percent_change | percent |  |  |  |  |  |  | p. 12 ✓ “The result is a notable decrease in turnover rates—approximately 40% lower than the baseline attrition rate for this group.” |  |
-
-*Why E30_est1 is the main estimate:* Only estimate reported for attrition among newer agents.
-
-### E31 — In Customer support chat, AI assistance versus Without AI assistance on Comprehensibility score, for Full sample
-
-*No estimate mapped.*
-
-### E32 — In Customer support chat, AI assistance versus Without AI assistance on Comprehensibility score, for Initial fluency level
-
-*No estimate mapped.*
-
-### E33 — In Customer support chat, AI assistance versus Without AI assistance on Native fluency score, for Full sample
-
-*No estimate mapped.*
-
-### E34 — In Customer support chat, AI assistance versus Without AI assistance on Customer sentiment, for Full sample
-
-*No estimate mapped.*
-
-### E35 — In Customer support chat, AI assistance versus Without AI assistance on Customer sentiment, for Skill quintiles
-
-*No estimate mapped.*
-
-### E36 — In Customer support chat, AI assistance versus Without AI assistance on Customer sentiment, for Experience categories
-
-*No estimate mapped.*
-
-### E37 — In Customer support chat, AI assistance versus Without AI assistance on Agent sentiment, for Full sample
-
-*No estimate mapped.*
-
-### E38 — In Customer support chat, AI assistance versus Without AI assistance on Textual convergence, for Full sample
-
-*No estimate mapped.*
-
-### E39 — In Customer support chat, AI assistance versus Without AI assistance on Textual convergence, for Skill quintiles
+### E122 — In Customer Support Chat Handling, With AI assistance versus Without AI assistance on Native Fluency, for lower initial fluency
 
 *No estimate mapped.*
 
 ### Estimands without a number
 
-- E2: The exhibits associated with this estimand were not provided in the text transcription.
-- E3: The exhibits associated with this estimand were not provided in the text transcription.
-- E8: The exhibits associated with this estimand were not provided in the text transcription.
-- E9: The exhibits associated with this estimand were not provided in the text transcription.
-- E10: The exhibits associated with this estimand were not provided in the text transcription.
-- E11: The exhibits associated with this estimand were not provided in the text transcription.
-- E12: The exhibits associated with this estimand were not provided in the text transcription.
-- E13: The exhibits associated with this estimand were not provided in the text transcription.
-- E14: The exhibits associated with this estimand were not provided in the text transcription.
-- E15: The exhibits associated with this estimand were not provided in the text transcription.
-- E16: The exhibits associated with this estimand were not provided in the text transcription.
-- E17: The exhibits associated with this estimand were not provided in the text transcription.
-- E18: The exhibits associated with this estimand were not provided in the text transcription.
-- E19: The exhibits associated with this estimand were not provided in the text transcription.
-- E20: The exhibits associated with this estimand were not provided in the text transcription.
-- E21: The exhibits associated with this estimand were not provided in the text transcription.
-- E22: The exhibits associated with this estimand were not provided in the text transcription.
-- E23: The exhibits associated with this estimand were not provided in the text transcription.
-- E24: The exhibits associated with this estimand were not provided in the text transcription.
-- E25: The exhibits associated with this estimand were not provided in the text transcription.
-- E26: The exhibits associated with this estimand were not provided in the text transcription.
-- E27: The exhibits associated with this estimand were not provided in the text transcription.
-- E28: The exhibits associated with this estimand were not provided in the text transcription.
-- E29: The exhibits associated with this estimand were not provided in the text transcription.
-- E31: The exhibits associated with this estimand were not provided in the text transcription.
-- E32: The exhibits associated with this estimand were not provided in the text transcription.
-- E33: The exhibits associated with this estimand were not provided in the text transcription.
-- E34: The exhibits associated with this estimand were not provided in the text transcription.
-- E35: The exhibits associated with this estimand were not provided in the text transcription.
-- E36: The exhibits associated with this estimand were not provided in the text transcription.
-- E37: The exhibits associated with this estimand were not provided in the text transcription.
-- E38: The exhibits associated with this estimand were not provided in the text transcription.
-- E39: The exhibits associated with this estimand were not provided in the text transcription.
+- E3: The text states that chats per hour follows a similar pattern but prints no effect size or mean for it.
+- E4: The text states an improvement in resolution rate but prints no numbers for it.
+- E5: The text states there is no significant difference in NPS but prints no numerical estimates for it.
+- E6: The text describes customer sentiment increasing by a significant margin but prints no numerical effect.
+- E7: The text describes agent sentiment as largely unchanged but prints no numerical estimates.
+- E8: The text mentions a measurable decline in escalation requests but prints no numerical estimates.
+- E9: The text mentions lowered turnover rates across all skill levels but prints no specific number for the full sample.
+- E10: The text mentions improvements in comprehensibility and fluency but prints no numerical effect.
+- E11: The text states an improvement in native language fluency but prints no numerical estimates.
+- E13: The text states improvements across all productivity measures for less-skilled workers but prints no specific number for resolution rate.
+- E14: The text states significant improvements for lower-skilled workers but prints no specific numbers for this outcome.
+- E15: The text states significant improvements for lower-skilled workers but prints no specific numbers for this outcome.
+- E16: The text states significant improvements for lower-skilled workers but prints no specific numbers for this outcome.
+- E17: The text states significant improvements for lower-skilled workers but prints no specific numbers for this outcome.
+- E18: The text states significant improvements for lower-skilled workers but prints no specific numbers for this outcome.
+- E19: The text states significant improvements for lower-skilled workers but prints no specific numbers for this outcome.
+- E20: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E21: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E22: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E23: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E24: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E25: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E26: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E27: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E28: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E29: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E30: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E31: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E32: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E33: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E34: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E35: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E36: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E37: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E38: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E39: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E40: The text mentions minimal impacts for more-skilled workers but prints no specific numbers for this skill quintile.
+- E41: The text discusses the impact on escalation for different skill levels qualitatively but provides no specific point estimate for skill quintile 4.
+- E42: The text discusses the impact on customer sentiment for different skill levels qualitatively but provides no specific point estimate for skill quintile 4.
+- E43: The text discusses the impact on attrition for different skill levels qualitatively but provides no specific point estimate for skill quintile 4.
+- E44: The text mentions minimal impacts on productivity for more-skilled workers but provides no specific point estimate for skill quintile 5.
+- E45: No specific point estimate is provided for resolution rate for skill quintile 5.
+- E46: No specific point estimate is provided for NPS for skill quintile 5.
+- E47: No specific point estimate is provided for average handle time for skill quintile 5.
+- E48: No specific point estimate is provided for chats per hour for skill quintile 5.
+- E49: No specific point estimate is provided for managerial escalation for skill quintile 5.
+- E50: No specific point estimate is provided for customer sentiment for skill quintile 5.
+- E51: No specific point estimate is provided for attrition for skill quintile 5.
+- E52: The text describes estimating effects by tenure months but provides no point estimate for resolutions per hour for 0 months tenure.
+- E53: The text describes estimating effects by tenure months but provides no point estimate for resolution rate for 0 months tenure.
+- E54: The text describes estimating effects by tenure months but provides no point estimate for NPS for 0 months tenure.
+- E55: The text describes estimating effects by tenure months but provides no point estimate for average handle time for 0 months tenure.
+- E56: The text describes estimating effects by tenure months but provides no point estimate for chats per hour for 0 months tenure.
+- E57: No point estimate is provided for managerial escalation for 0 months tenure.
+- E58: No point estimate is provided for customer sentiment for 0 months tenure.
+- E59: No point estimate is provided for attrition for 0 months tenure.
+- E60: No point estimate is provided for resolutions per hour for 1-2 months tenure.
+- E61: No point estimate is provided for resolution rate for 1-2 months tenure.
+- E62: No point estimate is provided for NPS for 1-2 months tenure.
+- E63: No point estimate is provided for average handle time for 1-2 months tenure.
+- E64: No point estimate is provided for chats per hour for 1-2 months tenure.
+- E65: No point estimate is provided for managerial escalation for 1-2 months tenure.
+- E66: No point estimate is provided for customer sentiment for 1-2 months tenure.
+- E67: No point estimate is provided for attrition for 1-2 months tenure.
+- E68: No point estimate is provided for resolutions per hour for 3-6 months tenure.
+- E69: No point estimate is provided for resolution rate for 3-6 months tenure.
+- E70: No point estimate is provided for NPS for 3-6 months tenure.
+- E71: No point estimate is provided for average handle time for 3-6 months tenure.
+- E72: No point estimate is provided for chats per hour for 3-6 months tenure.
+- E73: No point estimate is provided for managerial escalation for 3-6 months tenure.
+- E74: No point estimate is provided for customer sentiment for 3-6 months tenure.
+- E75: No point estimate is provided for attrition for 3-6 months tenure.
+- E76: No point estimate is provided for resolutions per hour for 7-12 months tenure.
+- E77: No point estimate is provided for resolution rate for 7-12 months tenure.
+- E78: No point estimate is provided for NPS for 7-12 months tenure.
+- E79: No point estimate is provided for average handle time for 7-12 months tenure.
+- E80: No point estimate is provided for chats per hour for 7-12 months tenure.
+- E81: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E82: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E83: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E84: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E85: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E86: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E87: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E88: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E89: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E90: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E91: The text indicates these tenure subgroups were analyzed (e.g., tenure categories in the empirical strategy), but no numerical estimates are provided in the main text.
+- E93: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E94: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E95: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E96: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E97: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E98: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E99: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E100: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E101: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E102: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E103: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E104: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E105: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E106: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E107: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E108: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E109: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E110: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E111: The paper likely reports estimates for all adherence quintiles in an appendix table, but only mentions the lowest and highest quintiles in the main text.
+- E113: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E114: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E115: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E116: The text discusses productivity improvements in AHT, CPH, RR, and NPS across adherence levels qualitatively, but gives no numerical estimates for this specific outcome in this subgroup.
+- E117: The paper qualitatively discusses the impact on average handle time across topic frequency categories (from routine to rare) but provides no specific numbers.
+- E118: The paper qualitatively discusses the impact on average handle time across topic frequency categories (from routine to rare) but provides no specific numbers.
+- E119: The paper qualitatively discusses the impact on average handle time across topic frequency categories (from routine to rare) but provides no specific numbers.
+- E120: The paper qualitatively discusses the impact on average handle time across topic frequency categories (from routine to rare) but provides no specific numbers.
+- E121: The text describes an improvement in English language proficiency, noting that the greatest improvements are observed among those with lower initial fluency, but it does not report a numerical estimate for comprehensibility.
+- E122: The text describes an improvement in English language proficiency, noting that the greatest improvements are observed among those with lower initial fluency, but it does not report a numerical estimate for native fluency.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- text, p. 12: Estimated reduction in working hours needed due to AI efficiency (-12%).
+- text, p. 12: O_Attrition, subgroup: newer agents with less than six months of experience (approximately 40% lower)
+
+*Pass c was asked in 4 request(s) of 40, 40, 40, 2 estimands.*
 
 ## d. Study, task and arm variables
 
@@ -348,31 +842,33 @@ The figure is mentioned but contains no data or chart in the provided text.
 | research_design | "natural_experiment" (p. 5 ✓) |
 | identification_strategy | "difference_in_differences" (p. 6 ✓) |
 | experimental_design | "within_person" (p. 6 ✓) |
-| unit_of_analysis | "individual" (p. 14 ✓) |
+| unit_of_analysis | "individual" (p. 6 ✓) |
 | data_source | ["private_admin_data"] (p. 1 ✓) |
 | period_start_year | 2020 (p. 5 ✓) |
 | period_start_month | null |
 | period_end_year | 2021 (p. 5 ✓) |
 | period_end_month | null |
 | sample_size | 5172 (p. 6 ✓) |
-| preregistered | "not_stated" |
+| preregistered | "not_stated" (p. 6 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "yes" (p. 5 ✓) |
 | focus_topic | "productivity" (p. 1 ✓) |
-| focus_topic_secondary | ["inequality", "entry_level"] (p. 1 ✓) |
+| focus_topic_secondary | ["inequality"] (p. 1 ✓) |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | null |
+| study_notes | "The study analyzes a staggered rollout of an AI assistant at a Fortune 500 company. While managers assigned agents based on limited training capacity (resembling a quasi-experiment), the deployment constraints and staggered nature driven by external operational factors map well to a natural rollout." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Customer support chat" |
+| task_name | "Customer Support Chat Handling" |
 | task_label | "customer_interaction" (p. 5 ✓) |
 | soc_major_group | "43" (p. 1 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | null |
+| task_notes | "The primary outcome metrics span both pure throughput (handle time, resolutions per hour) and qualitative aspects (NPS, chat sentiment)." |
 
 **Arm C**
 
@@ -382,16 +878,17 @@ The figure is mentioned but contains no data or chart in the provided text.
 | arm_label | "Without AI assistance" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 6 ✓) |
-| sample_population | "customer support agents for a Fortune 500 software firm" (p. 1 ✓) |
+| sample_population | "agents working for a Fortune 500 software firm that provides business process software." (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["Philippines", "United States"] (p. 4 ✓) |
-| n_arm | 5172 (p. 6 ✓) |
-| arm_description | "Normal workflow without generative AI suggestions." (p. 6 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "Agents resolve customer issues without access to the generative AI tool (includes pre-adoption periods and never-treated agents)." (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" |
+| ai_role | "none" (p. 6 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -400,45 +897,44 @@ The figure is mentioned but contains no data or chart in the provided text.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI assistance" |
+| arm_label | "With AI assistance" |
 | is_baseline | false |
-| control_type | null (p. 5 ✓) |
-| sample_population | "customer support agents for a Fortune 500 software firm" (p. 1 ✓) |
+| control_type | null (p. 1 ✓) |
+| sample_population | "agents working for a Fortune 500 software firm that provides business process software." (p. 1 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 1 ✓) |
-| sample_expertise | "expert" (p. 1 ✓) |
+| sample_expertise | "expert" (p. 4 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 1 ✓) |
 | countries | ["Philippines", "United States"] (p. 4 ✓) |
 | n_arm | 1636 (p. 6 ✓) |
-| arm_description | "Access to a generative AI conversational assistant providing real-time response suggestions and technical documentation links." (p. 5 ✓) |
+| arm_description | "Access to an AI system that monitors chats and provides real-time response suggestions and links to technical documentation." (p. 1 ✓) |
 | arm_notes | null |
-| ai_model | "GPT" (p. 1 ✓) |
-| ai_role | "other" [proposed: real-time suggestions] (p. 5 ✓) |
+| ai_model | "Generative Pre-trained Transformer (GPT)" (p. 1 ✓) |
+| ai_role | "human_review" (p. 5 ✓) |
+| ai_use_required | "optional" (p. 1 ✓) |
 | is_agentic | false (p. 5 ✓) |
-| ai_measure | "adoption" (p. 5 ✓) |
+| ai_measure | "adoption" (p. 1 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 14 result row(s) (6 reference-arm rows, 12 marked main). Quotes found: 63/63.
+1 task(s), 2 arm(s), 11 result row(s) (5 reference-arm rows, 10 marked main). Quotes found: 61/61.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Resolutions per hour | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Resolutions per hour | Full sample |  | main | ✓ |  |  |  | 15% |  |  | text |
-| T1 | T1 | C | Resolutions per hour | Full sample |  | supporting |  |  | 2.5 |  |  |  |  | Table 1, panel Panel A |
-| T1 | C |  | Resolutions per hour | Skill quintiles |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Resolutions per hour | Skill quintiles |  | main | ✓ |  |  |  | 30% |  |  | text |
-| T1 | C |  | Resolutions per hour | Experience categories |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Resolutions per hour | Experience categories |  | main | ✓ |  |  |  | 30% |  |  | text |
-| T1 | C |  | Resolutions per hour | Adherence quintiles |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Resolutions per hour | Adherence quintiles |  | main | ✓ |  |  |  | 25% |  |  | text |
-| T1 | T1 | C | Resolutions per hour | Adherence quintiles |  | supporting |  |  |  |  | 10% |  |  | text |
-| T1 | C |  | Average Handle Time (AHT) | Full sample |  | reference | ✓ |  | 40 |  |  |  |  | text |
-| T1 | T1 | C | Average Handle Time (AHT) | Full sample |  | main | ✓ |  | 35 |  |  |  |  | text |
-| T1 | C |  | Attrition | Experience categories |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Attrition | Experience categories |  | main | ✓ |  |  |  | -40% |  |  | text |
+| T1 | C |  | Resolutions Per Hour | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Resolutions Per Hour | full sample |  | main | ✓ |  |  |  | 15% |  |  | text |
+| T1 | T1 | C | Resolutions Per Hour | full sample |  | supporting |  |  | 2.5 |  |  |  |  | text |
+| T1 | C |  | Average Handle Time | full sample |  | reference | ✓ |  | 40.0 |  |  |  |  | text |
+| T1 | T1 | C | Average Handle Time | full sample |  | main | ✓ |  | 35.0 |  |  |  |  | text |
+| T1 | C |  | Resolutions Per Hour | skill quintile 1 (lowest) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Resolutions Per Hour | skill quintile 1 (lowest) |  | main | ✓ |  |  |  | 30% |  |  | text |
+| T1 | C |  | Resolutions Per Hour | adherence quintile 1 (lowest) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Resolutions Per Hour | adherence quintile 1 (lowest) |  | main | ✓ |  |  |  | 10% |  |  | text |
+| T1 | C |  | Resolutions Per Hour | adherence quintile 5 (highest) |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Resolutions Per Hour | adherence quintile 5 (highest) |  | main | ✓ |  |  |  | 25% |  |  | text |
 
-### Checks: 1 failing, 0 warnings
+### Checks: 0 failing, 2 warnings
 
-- **fail** `estimates[E1_est2]` source_exhibit_unknown: source exhibit unknown: {'exhibit': 'Table 1', 'panel': 'Panel A', 'column': None, 'row': None, 'page': 6}
+- **info** `estimates[E92_text]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[E112_text]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there

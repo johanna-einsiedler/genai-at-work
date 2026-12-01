@@ -8,7 +8,7 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E9_1",
+   "headline": "est_prepost_aoi",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -19,12 +19,12 @@
    "excluded": [],
    "plan": {
     "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 5,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O3",
-   "measure": "AI Over-reliance Index",
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
    "horizon": "Month 6"
   },
   {
@@ -32,8 +32,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 1,
-   "headline": "est_E5_1",
+   "candidates": 2,
+   "headline": "est_prepost_err",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -44,12 +44,12 @@
    "excluded": [],
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
-    "named": 11,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
    },
-   "outcome": "O2",
-   "measure": "Output Quality Rating",
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
    "horizon": "Month 6"
   },
   {
@@ -58,7 +58,7 @@
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 1,
-   "headline": "est_E1_1",
+   "headline": "est_prepost_prod",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -69,21 +69,46 @@
    "excluded": [],
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
-    "named": 6,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O1",
+   "outcome": "O_prod",
    "measure": "Productivity Score",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "secondary_outcome",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 3,
+   "headline": "est_prepost_cog",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 3,
+    "in_record": 3,
+    "in_tier": 3
+   },
+   "outcome": "O_cog",
+   "measure": "Cognitive Load Index",
    "horizon": "Month 6"
   },
   {
    "kind": "adoption_usage",
    "task": "T1",
    "arm": "T2",
-   "vs_arm": "C",
+   "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E10_1",
+   "headline": "est_aoi_c1_c0",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -94,21 +119,46 @@
    "excluded": [],
    "plan": {
     "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 5,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O3",
-   "measure": "AI Over-reliance Index",
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
    "horizon": "Month 6"
   },
   {
    "kind": "productivity_quality",
    "task": "T1",
    "arm": "T2",
-   "vs_arm": "C",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "est_err_c1_c0",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T2",
+   "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E6_1",
+   "headline": "est_prod_c1_c0",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -120,35 +170,10 @@
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
     "named": 11,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O2",
-   "measure": "Output Quality Rating",
-   "horizon": "Month 6"
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "est_E2_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "several claims, one numeric → prefer it → no chain → results lead",
-    "named": 6,
-    "in_record": 0,
-    "in_tier": 0
-   },
-   "outcome": "O1",
+   "outcome": "O_prod",
    "measure": "Productivity Score",
    "horizon": "Month 6"
   },
@@ -156,9 +181,9 @@
    "kind": "adoption_usage",
    "task": "T1",
    "arm": "T3",
-   "vs_arm": "C",
+   "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E11_1",
+   "headline": "est_aoi_c2_c0",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -169,21 +194,46 @@
    "excluded": [],
    "plan": {
     "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 5,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O3",
-   "measure": "AI Over-reliance Index",
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
    "horizon": "Month 6"
   },
   {
    "kind": "productivity_quality",
    "task": "T1",
    "arm": "T3",
-   "vs_arm": "C",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "est_err_c2_c0",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T3",
+   "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E7_1",
+   "headline": "est_prod_c2_c0",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -195,45 +245,20 @@
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
     "named": 11,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O2",
-   "measure": "Output Quality Rating",
-   "horizon": "Month 6"
-  },
-  {
-   "kind": "productivity_time",
-   "task": "T1",
-   "arm": "T3",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "est_E3_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "several claims, one numeric → prefer it → no chain → results lead",
-    "named": 6,
-    "in_record": 0,
-    "in_tier": 0
-   },
-   "outcome": "O1",
+   "outcome": "O_prod",
    "measure": "Productivity Score",
    "horizon": "Month 6"
   },
   {
    "kind": "adoption_usage",
    "task": "T1",
-   "arm": "T4",
-   "vs_arm": "C",
+   "arm": "T3",
+   "vs_arm": "T2",
    "candidates": 1,
-   "headline": "est_E12_1",
+   "headline": "est_aoi_c2_c1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -244,21 +269,46 @@
    "excluded": [],
    "plan": {
     "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 5,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O3",
-   "measure": "AI Over-reliance Index",
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
    "horizon": "Month 6"
   },
   {
    "kind": "productivity_quality",
    "task": "T1",
-   "arm": "T4",
-   "vs_arm": "C",
+   "arm": "T3",
+   "vs_arm": "T2",
+   "candidates": 2,
+   "headline": "est_err_c2_c1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T3",
+   "vs_arm": "T2",
    "candidates": 1,
-   "headline": "est_E8_1",
+   "headline": "est_prod_c2_c1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -270,20 +320,45 @@
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
     "named": 11,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O2",
-   "measure": "Output Quality Rating",
+   "outcome": "O_prod",
+   "measure": "Productivity Score",
    "horizon": "Month 6"
   },
   {
-   "kind": "productivity_time",
+   "kind": "adoption_usage",
    "task": "T1",
    "arm": "T4",
-   "vs_arm": "C",
+   "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E4_1",
+   "headline": "est_aoi_c3_c0",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T4",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "est_err_c3_c0",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -294,11 +369,111 @@
    "excluded": [],
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
-    "named": 6,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
    },
-   "outcome": "O1",
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T4",
+   "vs_arm": "C2",
+   "candidates": 1,
+   "headline": "est_prod_c3_c0",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_prod",
+   "measure": "Productivity Score",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T4",
+   "vs_arm": "T2",
+   "candidates": 1,
+   "headline": "est_aoi_c3_c1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T4",
+   "vs_arm": "T2",
+   "candidates": 2,
+   "headline": "est_err_c3_c1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T4",
+   "vs_arm": "T2",
+   "candidates": 1,
+   "headline": "est_prod_c3_c1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_prod",
    "measure": "Productivity Score",
    "horizon": "Month 6"
   },
@@ -308,7 +483,7 @@
    "arm": "T4",
    "vs_arm": "T3",
    "candidates": 1,
-   "headline": "est_E15_1",
+   "headline": "est_aoi_c3_c2",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -317,9 +492,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O3",
-   "measure": "AI Over-reliance Index",
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
    "horizon": "Month 6"
   },
   {
@@ -327,8 +507,33 @@
    "task": "T1",
    "arm": "T4",
    "vs_arm": "T3",
+   "candidates": 2,
+   "headline": "est_err_c3_c2",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T4",
+   "vs_arm": "T3",
    "candidates": 1,
-   "headline": "est_E14_1",
+   "headline": "est_prod_c3_c2",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -340,20 +545,45 @@
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
     "named": 11,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
-   "outcome": "O2",
-   "measure": "Output Quality Rating",
+   "outcome": "O_prod",
+   "measure": "Productivity Score",
    "horizon": "Month 6"
   },
   {
-   "kind": "productivity_time",
+   "kind": "adoption_usage",
    "task": "T1",
-   "arm": "T4",
-   "vs_arm": "T3",
+   "arm": "T5",
+   "vs_arm": "C2",
    "candidates": 1,
-   "headline": "est_E13_1",
+   "headline": "est_aoi_c4_c0",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "est_err_c4_c0",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -364,31 +594,300 @@
    "excluded": [],
    "plan": {
     "branch": "several claims, one numeric → prefer it → no chain → results lead",
-    "named": 6,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
    },
-   "outcome": "O1",
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "C2",
+   "candidates": 1,
+   "headline": "est_prod_c4_c0",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_prod",
+   "measure": "Productivity Score",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T2",
+   "candidates": 1,
+   "headline": "est_aoi_c4_c1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T2",
+   "candidates": 2,
+   "headline": "est_err_c4_c1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T2",
+   "candidates": 1,
+   "headline": "est_prod_c4_c1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_prod",
+   "measure": "Productivity Score",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T3",
+   "candidates": 1,
+   "headline": "est_aoi_c4_c2",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T3",
+   "candidates": 2,
+   "headline": "est_err_c4_c2",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T3",
+   "candidates": 1,
+   "headline": "est_prod_c4_c2",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_prod",
+   "measure": "Productivity Score",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T4",
+   "candidates": 1,
+   "headline": "est_aoi_c4_c3",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T4",
+   "candidates": 2,
+   "headline": "est_err_c4_c3",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 22,
+    "in_record": 2,
+    "in_tier": 2
+   },
+   "outcome": "O_err",
+   "measure": "Error Detection Rate",
+   "horizon": "Month 6"
+  },
+  {
+   "kind": "productivity_time",
+   "task": "T1",
+   "arm": "T5",
+   "vs_arm": "T4",
+   "candidates": 1,
+   "headline": "est_prod_c4_c3",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "several claims, one numeric → prefer it → no chain → results lead",
+    "named": 11,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O_prod",
    "measure": "Productivity Score",
    "horizon": "Month 6"
   }
  ],
  "headlines": [
-  "est_E9_1",
-  "est_E5_1",
-  "est_E1_1",
-  "est_E10_1",
-  "est_E6_1",
-  "est_E2_1",
-  "est_E11_1",
-  "est_E7_1",
-  "est_E3_1",
-  "est_E12_1",
-  "est_E8_1",
-  "est_E4_1",
-  "est_E15_1",
-  "est_E14_1",
-  "est_E13_1"
+  "est_prepost_aoi",
+  "est_prepost_err",
+  "est_prepost_prod",
+  "est_prepost_cog",
+  "est_aoi_c1_c0",
+  "est_err_c1_c0",
+  "est_prod_c1_c0",
+  "est_aoi_c2_c0",
+  "est_err_c2_c0",
+  "est_prod_c2_c0",
+  "est_aoi_c2_c1",
+  "est_err_c2_c1",
+  "est_prod_c2_c1",
+  "est_aoi_c3_c0",
+  "est_err_c3_c0",
+  "est_prod_c3_c0",
+  "est_aoi_c3_c1",
+  "est_err_c3_c1",
+  "est_prod_c3_c1",
+  "est_aoi_c3_c2",
+  "est_err_c3_c2",
+  "est_prod_c3_c2",
+  "est_aoi_c4_c0",
+  "est_err_c4_c0",
+  "est_prod_c4_c0",
+  "est_aoi_c4_c1",
+  "est_err_c4_c1",
+  "est_prod_c4_c1",
+  "est_aoi_c4_c2",
+  "est_err_c4_c2",
+  "est_prod_c4_c2",
+  "est_aoi_c4_c3",
+  "est_err_c4_c3",
+  "est_prod_c4_c3"
  ],
  "excluded": [],
  "ai_alone_units": []

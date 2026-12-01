@@ -1,28 +1,28 @@
 {
  "record_id": "2928f8fe3ffd",
  "title": "Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap",
- "at": "2026-11-01 19:58",
+ "at": "2026-11-30 23:50",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 48328,
-  "output_tokens": 4565,
-  "thinking_tokens": 16298
+  "input_tokens": 53144,
+  "output_tokens": 4928,
+  "thinking_tokens": 16557
  },
- "cost": 0.347012,
+ "cost": 0.364108,
  "tasks": [
   {
-   "quote": "The main task was to create illustrations based on textual excerpts from novels. ... Each participant was randomly assigned two different topics from this set, one for each illustration task.",
+   "quote": "The main task was to create illustrations based on textual excerpts from novels.",
    "page": 8,
    "task_id": "T1",
-   "name": "Illustration Task",
-   "description": "Creating illustrations based on textual excerpts from novels with a 2.5-hour time limit.",
-   "sample": "professional and student artists",
-   "check": "fragments"
+   "name": "Illustration tasks",
+   "description": "Participants completed two illustration tasks based on novel excerpts, evaluated by expert judges for quality.",
+   "sample": "219 professional and student artists",
+   "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.",
+   "quote": "A randomly assigned control group (N=51) completed both tasks without AI",
    "page": 7,
    "arm_id": "C",
    "task_ids": [
@@ -32,329 +32,629 @@
    "is_reference": true,
    "control_type": "no_ai_concurrent",
    "treatment": "completed both tasks without AI",
-   "sample": "randomly assigned control group",
+   "sample": "professional and student artists",
    "n": 51,
-   "n_quote": "A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.",
+   "n_quote": "A randomly assigned control group (N=51) completed both tasks without AI",
    "n_page": 7,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI",
+   "quote": "the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.",
    "page": 7,
    "arm_id": "T1",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Treatment group baseline",
-   "is_reference": true,
-   "control_type": "no_ai_prior",
-   "treatment": "completed their first illustration task without AI",
-   "sample": "treatment group",
-   "n": 168,
-   "n_quote": "the treatment group (N=168) completed their first illustration task without AI",
-   "n_page": 7,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.",
-   "page": 7,
-   "arm_id": "T2",
    "task_ids": [
     "T1"
    ],
    "label": "Treatment",
    "is_reference": false,
    "control_type": null,
-   "treatment": "free access to an AI tool",
-   "sample": "treatment group",
+   "treatment": "completed their first illustration task without AI and their second task with free access to an AI tool",
+   "sample": "professional and student artists",
    "n": 168,
    "n_quote": "the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.",
    "n_page": 7,
    "check": "page",
    "n_check": "page"
+  },
+  {
+   "quote": "The first task, completed by all participants without AI access, served as a baseline.",
+   "page": 8,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment (Task 1)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "first illustration task without AI",
+   "sample": "professional and student artists",
+   "n": 168,
+   "n_quote": "the treatment group (N=168)",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "With AI (Task 2), the time use of the control group remains unchanged, while the treatment group significantly reduces time.",
+   "page": 11,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Task 1)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "first illustration task without AI",
+   "sample": "professional and student artists in the control group",
+   "n": 51,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "“Adopters” are treated participants who used AI in Task 2, identified by self-report and video verification.",
+   "page": 17,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Adopters",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "used AI in Task 2",
+   "sample": "treated participants who used AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "comparing their performance without AI (Task 1, blue curve) and with AI (Task 2, red curve).",
+   "page": 9,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Adopters (Task 1)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "performance without AI",
+   "sample": "treated participants who used AI in Task 2",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Because adoption is voluntary and endogenous, we do not compare outcomes between adopters and nonadopters.",
+   "page": 9,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Nonadopters",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "chose not to use the AI tool",
+   "sample": "treated participants who did not use AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "nonadopters within the treatment group, i.e., those who received the same early access but chose not to use the AI tool, show no systematic change",
+   "page": 8,
+   "arm_id": "C5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Nonadopters (Task 1)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "baseline before choosing not to use AI",
+   "sample": "treated participants who did not use AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   }
  ],
  "outcomes": [
   {
-   "quote": "From each video, we extracted static snapshots at 15-minute intervals. ... evaluated by expert judges (university professors and industry professionals) on a 0–100 scale of overall quality.",
+   "quote": "These snapshots captured the states of the work at fixed times and, together with the final outputs, served as the materials for evaluation.",
    "page": 9,
-   "outcome_id": "out_quality_curve",
-   "measure": "quality at 15-minute intervals",
-   "unit": "score points",
+   "outcome_id": "O_qual_15m",
+   "measure": "Quality at 15-minute intervals",
+   "unit": "0-100 scale",
    "direction": "up",
-   "how_measured": "evaluated by expert judges on static snapshots at 15-minute intervals",
+   "how_measured": "evaluated by expert judges (university professors and industry professionals) on a 0–100 scale of overall quality.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
-   "check": "fragments"
-  },
-  {
-   "quote": "Panel A reports the mean minutes worked to finish each task for the treatment and control groups",
-   "page": 22,
-   "outcome_id": "out_time_spent",
-   "measure": "minutes worked to finish each task",
-   "unit": "minutes",
-   "direction": "down",
-   "how_measured": "time recorded from task start to completion or stopping",
-   "finding_type": "productivity_time",
-   "measure_kind": "duration",
-   "outcome_class": "performance",
-   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "Quality is the expert score at completion, normalized within judge–topic before averaging.",
-   "page": 24,
-   "outcome_id": "out_final_quality",
-   "measure": "final output quality",
-   "unit": "normalized score points",
+   "page": 20,
+   "outcome_id": "O_qual",
+   "measure": "Final output quality",
+   "unit": "normalized score",
    "direction": "up",
-   "how_measured": "expert score at completion, normalized within judge-topic before averaging",
+   "how_measured": "expert score at completion, normalized within judge–topic before averaging",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
-   "check": "page"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
   },
   {
-   "quote": "Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.",
-   "page": 23,
-   "outcome_id": "out_incremental_quality",
-   "measure": "incremental quality gain",
-   "unit": "score points",
+   "quote": "Figure 2A plots mean minutes worked by treatment assignment and task. Without AI (Task 1), creators spend 122 minutes on average.",
+   "page": 11,
+   "outcome_id": "O_time",
+   "measure": "Minutes worked",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "time spent before submission",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.",
+   "page": 19,
+   "outcome_id": "O_inc_qual",
+   "measure": "Incremental quality gain",
+   "unit": "points",
    "direction": "up",
    "how_measured": "change in rated quality between adjacent snapshots at each 15-minute interval",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
-   "check": "page"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
   },
   {
-   "quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group",
-   "page": 17,
-   "outcome_id": "out_joint_change",
-   "measure": "joint changes in time and quality",
-   "unit": "quadrant shares",
+   "quote": "change in time spent (x-axis, minutes) and the change in final quality (y-axis, normalized score points) from Task 1 to Task 2",
+   "page": 21,
+   "outcome_id": "O_qual_time",
+   "measure": "Joint change in time and quality",
+   "unit": "share",
    "direction": "neutral",
-   "how_measured": "cross-tabulation of within-creator changes in time spent and final quality",
+   "how_measured": "change in time spent and the change in final quality from Task 1 to Task 2",
    "finding_type": "other",
-   "measure_kind": null,
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "worker",
-   "check": "page"
+   "finding_type_proposed": "joint change in time and quality",
+   "measure_kind_proposed": "joint change",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "computing within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions generated by BLIP-2",
+   "page": 12,
+   "outcome_id": "O_sim",
+   "measure": "Output similarity",
+   "unit": "similarity score",
+   "direction": "neutral",
+   "how_measured": "within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "cosine similarity",
+   "check": "elsewhere"
   },
   {
    "quote": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26",
-   "page": 17,
-   "outcome_id": "out_persistence",
-   "measure": "performance persistence between tasks",
+   "page": 13,
+   "outcome_id": "O_pers",
+   "measure": "Performance persistence",
    "unit": "slope",
    "direction": "neutral",
    "how_measured": "slope from regressing Task-2 quality on Task-1 quality",
    "finding_type": "performance_dispersion",
    "measure_kind": "dispersion",
    "outcome_class": "performance",
-   "measured_on": "worker",
-   "check": "page"
-  },
-  {
-   "quote": "We measure similarity by computing within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions generated by BLIP-2 for each illustration.",
-   "page": 16,
-   "outcome_id": "out_similarity",
-   "measure": "output similarity",
-   "unit": "cosine similarity",
-   "direction": "neutral",
-   "how_measured": "within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions generated by BLIP-2",
-   "finding_type": "performance_dispersion",
-   "measure_kind": "dispersion",
-   "outcome_class": "performance",
    "measured_on": "output",
-   "check": "page",
-   "finding_type_model": "output_diversity"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
   }
  ],
  "estimands": [
   {
-   "quote": "Panel B reports coefficients from the DID specification with participant and task fixed effects, estimated on the pooled randomized sample (treatment and control).",
-   "page": 21,
-   "estimand_id": "est_quality_curve_did",
+   "quote": "Figure 1A plots average quality scores at 15-minute intervals for the same creators across tasks",
+   "page": 9,
+   "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_quality_curve",
-   "subgroup": "pooled randomized sample",
-   "horizon": "Task 2",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 1"
-   ],
-   "statement": "In Illustration Task, Treatment versus Control on quality at 15-minute intervals, for pooled randomized sample, at Task 2.",
-   "check": "page"
-  },
-  {
-   "quote": "Panel A plots mean quality at 15-minute intervals for the same creators with and without AI using the sample of adopters.",
-   "page": 21,
-   "estimand_id": "est_quality_curve_adopters",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_quality_curve",
-   "subgroup": "adopters",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_qual_15m",
+   "subgroup": "full sample",
    "horizon": "Task 2",
    "contrast_type": "pre_vs_post",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure 1"
    ],
-   "statement": "In Illustration Task, Treatment versus Treatment group baseline on quality at 15-minute intervals, for adopters, at Task 2.",
-   "check": "page"
+   "statement": "In Illustration tasks, Adopters versus Adopters (Task 1) on Quality at 15-minute intervals, at Task 2.",
+   "check": "elsewhere"
   },
   {
-   "quote": "The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intention to treat since treatment is access).",
-   "page": 22,
-   "estimand_id": "est_time_spent_did",
+   "quote": "Figure 1B plots the coefficients of the interactions AI × 15-minute interval from a regression of output quality",
+   "page": 10,
+   "estimand_id": "E2",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_time_spent",
+   "outcome_id": "O_qual_15m",
    "subgroup": "full sample",
    "horizon": "Task 2",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Illustration tasks, Treatment versus Control on Quality at 15-minute intervals, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The treatment effect is estimated from a task level difference-in-differences with participant fixed effects",
+   "page": 18,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure 2"
    ],
-   "statement": "In Illustration Task, Treatment versus Control on minutes worked to finish each task, for full sample, at Task 2.",
-   "check": "page"
+   "statement": "In Illustration tasks, Treatment versus Control on Minutes worked, at Task 2.",
+   "check": "elsewhere"
   },
   {
-   "quote": "Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.",
-   "page": 23,
-   "estimand_id": "est_incremental_quality_adopters",
+   "quote": "Figure 2B highlights the distributional changes among treated participants. Without AI (Task 1), the distribution is unimodal",
+   "page": 11,
+   "estimand_id": "E4",
    "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_incremental_quality",
-   "subgroup": "adopters",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
    "horizon": "Task 2",
    "contrast_type": "pre_vs_post",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Illustration tasks, Treatment versus Treatment (Task 1) on Minutes worked, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Panel A reports the mean minutes worked to finish each task for the treatment and control groups",
+   "page": 18,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Illustration tasks, Control versus Control (Task 1) on Minutes worked, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We calculate the average quality improvement achieved during each 15-minute interval for AI adopters (Figure 3A).",
+   "page": 11,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_inc_qual",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Illustration Task, Treatment versus Treatment group baseline on incremental quality gain, for adopters, at Task 2.",
-   "check": "page"
+   "statement": "In Illustration tasks, Adopters versus Adopters (Task 1) on Incremental quality gain, at Task 2.",
+   "check": "elsewhere"
   },
   {
-   "quote": "The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intent to treat since treatment is access).",
-   "page": 24,
-   "estimand_id": "est_final_quality_did",
+   "quote": "Figure 4A reports average final quality by task and treatment assignment. On average, the final quality increases by 0.11 SD",
+   "page": 12,
+   "estimand_id": "E7",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "out_final_quality",
+   "outcome_id": "O_qual",
    "subgroup": "full sample",
    "horizon": "Task 2",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure 4"
    ],
-   "statement": "In Illustration Task, Treatment versus Control on final output quality, for full sample, at Task 2.",
-   "check": "page"
+   "statement": "In Illustration tasks, Treatment versus Control on Final output quality, at Task 2.",
+   "check": "elsewhere"
   },
   {
-   "quote": "the average reduction in time spent is similar across baseline skill quartiles",
-   "page": 17,
-   "estimand_id": "est_time_spent_skill",
+   "quote": "Figure 4B shows that AI assistance reduces the share of low-quality outputs while simultaneously increasing the proportion of high-quality work.",
+   "page": 12,
+   "estimand_id": "E8",
    "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_time_spent",
-   "subgroup": "baseline skill quartiles",
-   "horizon": "Task 2",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Illustration Task, Treatment versus Control on minutes worked to finish each task, for baseline skill quartiles, at Task 2.",
-   "check": "page"
-  },
-  {
-   "quote": "quality gains from AI are larger for lower baseline performance quartiles, although these differences across quartiles are not statistically significant.",
-   "page": 17,
-   "estimand_id": "est_final_quality_skill",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_final_quality",
-   "subgroup": "baseline skill quartiles",
-   "horizon": "Task 2",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Illustration Task, Treatment versus Control on final output quality, for baseline skill quartiles, at Task 2.",
-   "check": "page"
-  },
-  {
-   "quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group",
-   "page": 17,
-   "estimand_id": "est_joint_change",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_joint_change",
-   "subgroup": "full sample",
-   "horizon": "Task 2",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In Illustration Task, Treatment versus Control on joint changes in time and quality, for full sample, at Task 2.",
-   "check": "page"
-  },
-  {
-   "quote": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26",
-   "page": 17,
-   "estimand_id": "est_persistence",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "out_persistence",
-   "subgroup": "adopters",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [],
-   "statement": "In Illustration Task, Treatment versus Control on performance persistence between tasks, for adopters.",
-   "check": "page"
-  },
-  {
-   "quote": "The distribution of pairwise cosine similarities is very similar to the baseline, suggesting that collective diversity is preserved despite reduced time spent",
-   "page": 16,
-   "estimand_id": "est_similarity",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T1",
-   "outcome_id": "out_similarity",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual",
    "subgroup": "full sample",
    "horizon": "Task 2",
    "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Illustration tasks, Treatment versus Treatment (Task 1) on Final output quality, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Panel A plots mean final quality for treatment and control groups; error bars are 95% confidence intervals.",
+   "page": 20,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Illustration tasks, Control versus Control (Task 1) on Final output quality, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group",
+   "page": 13,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Illustration tasks, Treatment versus Control on Joint change in time and quality.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The distribution of pairwise cosine similarities is very similar to the baseline, suggesting that collective diversity is preserved",
+   "page": 12,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_sim",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Illustration Task, Treatment versus Treatment group baseline on output similarity, for full sample, at Task 2.",
+   "statement": "In Illustration tasks, Treatment versus Treatment (Task 1) on Output similarity, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the average reduction in time spent is similar across baseline skill quartiles",
+   "page": 13,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time",
+   "subgroup": "lower baseline performance quartiles",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Treatment versus Control on Minutes worked, for lower baseline performance quartiles, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the average reduction in time spent is similar across baseline skill quartiles",
+   "page": 13,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time",
+   "subgroup": "higher baseline performance quartiles",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Treatment versus Control on Minutes worked, for higher baseline performance quartiles, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "quality gains from AI are larger for lower baseline performance quartiles",
+   "page": 13,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual",
+   "subgroup": "lower baseline performance quartiles",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Treatment versus Control on Final output quality, for lower baseline performance quartiles, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "although these differences across quartiles are not statistically significant.",
+   "page": 13,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual",
+   "subgroup": "higher baseline performance quartiles",
+   "horizon": "Task 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Treatment versus Control on Final output quality, for higher baseline performance quartiles, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "although these differences across quartiles are not statistically significant. This pattern is not driven by differential time adjustment",
+   "page": 13,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual",
+   "subgroup": "lower vs higher baseline performance quartiles",
+   "horizon": "Task 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Treatment versus Control on Final output quality, for lower vs higher baseline performance quartiles, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant",
+   "page": 13,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pers",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Adopters versus Control on Performance persistence.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "nonadopters within the treatment group, i.e., those who received the same early access but chose not to use the AI tool, show no systematic change in their time spent",
+   "page": 8,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Nonadopters versus Nonadopters (Task 1) on Minutes worked, at Task 2.",
    "check": "page"
+  },
+  {
+   "quote": "Both groups show the same pattern of an initial acceleration with AI followed by a faster plateau",
+   "page": 10,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_qual_15m",
+   "subgroup": "early stoppers",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Adopters versus Adopters (Task 1) on Quality at 15-minute intervals, for early stoppers, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Both groups show the same pattern of an initial acceleration with AI followed by a faster plateau",
+   "page": 10,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_qual_15m",
+   "subgroup": "late stoppers",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Adopters versus Adopters (Task 1) on Quality at 15-minute intervals, for late stoppers, at Task 2.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "This includes nonadopters in the treatment group... Both groups show stable quality trajectories across their two tasks",
+   "page": 10,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_qual_15m",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Nonadopters versus Nonadopters (Task 1) on Quality at 15-minute intervals, at Task 2.",
+   "check": "fragments"
+  },
+  {
+   "quote": "entire control group (which did not have access to AI). Both groups show stable quality trajectories across their two tasks",
+   "page": 10,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_qual_15m",
+   "subgroup": "full sample",
+   "horizon": "Task 2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Illustration tasks, Control versus Control (Task 1) on Quality at 15-minute intervals, at Task 2.",
+   "check": "elsewhere"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_time_spent_did_1",
-   "estimand_id": "est_time_spent_did",
+   "estimate_id": "est_E3_1",
+   "estimand_id": "E3",
    "role": "main",
-   "why_role": "Primary estimate of the treatment effect on time spent, discussed in the main text.",
+   "why_role": "Stated in the main text as the primary estimate of the effect of AI on time spent.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -362,7 +662,7 @@
     "row": null,
     "page": 15
    },
-   "specification": "Difference-in-differences estimation with creator fixed effects",
+   "specification": "Difference-in-differences with creator fixed effects",
    "n_ref": null,
    "mean_ref": 122,
    "sd_ref": null,
@@ -377,10 +677,74 @@
    "se": null,
    "ci_low": null,
    "ci_high": null,
-   "p_value": null,
+   "p_value": 0.001,
    "p_reported": "< 0.001",
    "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "Without AI (Task 1), creators spend 122 minutes on average.",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E3_2",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Standardized effect size presented alongside the main estimate.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Difference-in-differences with creator fixed effects, standardized",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.63",
+   "effect_value": -0.63,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).",
    "page": 15,
    "text_quote": null,
@@ -388,10 +752,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_final_quality_did_1",
-   "estimand_id": "est_final_quality_did",
+   "estimate_id": "est_E7_1",
+   "estimand_id": "E7",
    "role": "main",
-   "why_role": "Primary estimate of the final quality effect, reported in the main text.",
+   "why_role": "Main text reporting the average treatment effect on final quality.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -399,7 +763,7 @@
     "row": null,
     "page": 16
    },
-   "specification": "Task level difference-in-differences with participant fixed effects",
+   "specification": "Difference-in-differences estimation (implied)",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -409,8 +773,8 @@
    "n_obs": null,
    "effect_reported": "0.11",
    "effect_value": 0.11,
-   "effect_type": "difference_in_differences",
-   "effect_units": "SD",
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
    "se": null,
    "ci_low": null,
    "ci_high": null,
@@ -418,6 +782,19 @@
    "p_reported": "0.363",
    "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "On average, the final quality increases by 0.11 SD, a modest and statistically insignificant change ( p = 0.363).",
    "page": 16,
    "text_quote": null,
@@ -425,10 +802,10 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_joint_change_1",
-   "estimand_id": "est_joint_change",
+   "estimate_id": "est_E10_1",
+   "estimand_id": "E10",
    "role": "main",
-   "why_role": "Reports the formal statistical test comparing joint changes between treatment and control groups.",
+   "why_role": "Main text reporting the statistical significance of the joint change in time and quality.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -436,7 +813,7 @@
     "row": null,
     "page": 17
    },
-   "specification": "Chi-square test comparing treatment and control group joint patterns of changes in time and quality",
+   "specification": "Chi-square test comparing joint distribution changes",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -453,8 +830,21 @@
    "ci_high": null,
    "p_value": 0.007,
    "p_reported": "0.007",
-   "statistic": "chi-square",
+   "statistic": "chi-square test",
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "chi_square_test",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group (chi-square test, p = 0.007).",
    "page": 17,
    "text_quote": null,
@@ -470,27 +860,47 @@
    "arm_pairs": [
     [
      "T2",
+     "C4"
+    ],
+    [
+     "T1",
      "C"
     ],
     [
-     "T2",
-     "T1"
+     "T1",
+     "C2"
+    ],
+    [
+     "C",
+     "C3"
+    ],
+    [
+     "T3",
+     "C5"
     ]
    ],
    "outcomes": [
-    "out_quality_curve",
-    "out_incremental_quality",
-    "out_final_quality"
+    "O_qual_15m",
+    "O_inc_qual",
+    "O_qual"
    ],
    "estimands": [
-    "est_quality_curve_did",
-    "est_quality_curve_adopters",
-    "est_incremental_quality_adopters",
-    "est_final_quality_did",
-    "est_final_quality_skill"
+    "E1",
+    "E2",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E14",
+    "E15",
+    "E16",
+    "E19",
+    "E20",
+    "E21",
+    "E22"
    ],
    "estimates": [
-    "est_final_quality_did_1"
+    "est_E7_1"
    ],
    "attributes": {
     "level": "individual",
@@ -503,8 +913,7 @@
      "output"
     ],
     "estimand_types": [
-     "itt",
-     "per_protocol"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
@@ -521,36 +930,101 @@
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
-      "sample_population_type": "other",
+      "sample_population_type": "professionals_in_domain",
       "sample_expertise": "mixed",
       "sample_population": "professional and student artists",
       "n_arm": 51
      },
      {
-      "arm_id": "T1",
-      "label": "Treatment group baseline",
+      "arm_id": "C2",
+      "label": "Treatment (Task 1)",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
-      "sample_population_type": "other",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 168
+     },
+     {
+      "arm_id": "C3",
+      "label": "Control (Task 1)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 51
+     },
+     {
+      "arm_id": "C4",
+      "label": "Adopters (Task 1)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "treated participants who used AI",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C5",
+      "label": "Nonadopters (Task 1)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "treated participants who did not use AI",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment",
+      "is_reference": false,
+      "ai_model": "Tiamat",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
       "sample_expertise": "mixed",
       "sample_population": "professional and student artists",
       "n_arm": 168
      },
      {
       "arm_id": "T2",
-      "label": "Treatment",
+      "label": "Adopters",
       "is_reference": false,
-      "ai_model": "Tiamat, a text-to-image AI system similar to Midjourney or DALL-E",
+      "ai_model": "Tiamat",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "other",
+      "sample_population_type": "professionals_in_domain",
       "sample_expertise": "mixed",
-      "sample_population": "professional and student artists",
-      "n_arm": 168
+      "sample_population": "treated participants who used AI",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Nonadopters",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "treated participants who did not use AI",
+      "n_arm": null
      }
     ]
    }
@@ -561,19 +1035,36 @@
    "category": "productivity_time",
    "arm_pairs": [
     [
-     "T2",
+     "T1",
      "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "C",
+     "C3"
+    ],
+    [
+     "T3",
+     "C5"
     ]
    ],
    "outcomes": [
-    "out_time_spent"
+    "O_time"
    ],
    "estimands": [
-    "est_time_spent_did",
-    "est_time_spent_skill"
+    "E3",
+    "E4",
+    "E5",
+    "E12",
+    "E13",
+    "E18"
    ],
    "estimates": [
-    "est_time_spent_did_1"
+    "est_E3_1",
+    "est_E3_2"
    ],
    "attributes": {
     "level": "individual",
@@ -586,146 +1077,7 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
-    ],
-    "contrast_types": [
-     "ai_vs_no_ai",
-     "interaction"
-    ],
-    "cluster_levels": [],
-    "arms": [
-     {
-      "arm_id": "C",
-      "label": "Control",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "other",
-      "sample_expertise": "mixed",
-      "sample_population": "professional and student artists",
-      "n_arm": 51
-     },
-     {
-      "arm_id": "T2",
-      "label": "Treatment",
-      "is_reference": false,
-      "ai_model": "Tiamat, a text-to-image AI system similar to Midjourney or DALL-E",
-      "ai_role": "open_ended_assistance",
-      "is_agentic": false,
-      "ai_measure": "experimental_access",
-      "sample_population_type": "other",
-      "sample_expertise": "mixed",
-      "sample_population": "professional and student artists",
-      "n_arm": 168
-     }
-    ]
-   }
-  },
-  {
-   "id": "U3",
-   "task": "T1",
-   "category": "other",
-   "arm_pairs": [
-    [
-     "T2",
-     "C"
-    ]
-   ],
-   "outcomes": [
-    "out_joint_change"
-   ],
-   "estimands": [
-    "est_joint_change"
-   ],
-   "estimates": [
-    "est_joint_change_1"
-   ],
-   "attributes": {
-    "level": "individual",
-    "unit_size": null,
-    "level_quote": "We conducted an experiment involving 219 professional and student artists.",
-    "level_page": 7,
-    "level_check": "page",
-    "study_unit_of_analysis": "individual",
-    "measured_on": [
-     "worker"
-    ],
-    "estimand_types": [
-     "itt"
-    ],
-    "contrast_types": [
-     "ai_vs_no_ai"
-    ],
-    "cluster_levels": [],
-    "arms": [
-     {
-      "arm_id": "C",
-      "label": "Control",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
-      "sample_population_type": "other",
-      "sample_expertise": "mixed",
-      "sample_population": "professional and student artists",
-      "n_arm": 51
-     },
-     {
-      "arm_id": "T2",
-      "label": "Treatment",
-      "is_reference": false,
-      "ai_model": "Tiamat, a text-to-image AI system similar to Midjourney or DALL-E",
-      "ai_role": "open_ended_assistance",
-      "is_agentic": false,
-      "ai_measure": "experimental_access",
-      "sample_population_type": "other",
-      "sample_expertise": "mixed",
-      "sample_population": "professional and student artists",
-      "n_arm": 168
-     }
-    ]
-   }
-  },
-  {
-   "id": "U4",
-   "task": "T1",
-   "category": "performance_dispersion",
-   "arm_pairs": [
-    [
-     "T2",
-     "C"
-    ],
-    [
-     "T2",
-     "T1"
-    ]
-   ],
-   "outcomes": [
-    "out_persistence",
-    "out_similarity"
-   ],
-   "estimands": [
-    "est_persistence",
-    "est_similarity"
-   ],
-   "estimates": [],
-   "attributes": {
-    "level": "individual",
-    "unit_size": null,
-    "level_quote": "We conducted an experiment involving 219 professional and student artists.",
-    "level_page": 7,
-    "level_check": "page",
-    "study_unit_of_analysis": "individual",
-    "measured_on": [
-     "output",
-     "worker"
-    ],
-    "estimand_types": [
-     "itt",
-     "per_protocol"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai",
@@ -741,36 +1093,269 @@
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
-      "sample_population_type": "other",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 51
+     },
+     {
+      "arm_id": "C2",
+      "label": "Treatment (Task 1)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 168
+     },
+     {
+      "arm_id": "C3",
+      "label": "Control (Task 1)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 51
+     },
+     {
+      "arm_id": "C5",
+      "label": "Nonadopters (Task 1)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "treated participants who did not use AI",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment",
+      "is_reference": false,
+      "ai_model": "Tiamat",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 168
+     },
+     {
+      "arm_id": "T3",
+      "label": "Nonadopters",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "treated participants who did not use AI",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O_qual_time"
+   ],
+   "estimands": [
+    "E10"
+   ],
+   "estimates": [
+    "est_E10_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted an experiment involving 219 professional and student artists.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
       "sample_expertise": "mixed",
       "sample_population": "professional and student artists",
       "n_arm": 51
      },
      {
       "arm_id": "T1",
-      "label": "Treatment group baseline",
+      "label": "Treatment",
+      "is_reference": false,
+      "ai_model": "Tiamat",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 168
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "output_diversity",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_sim"
+   ],
+   "estimands": [
+    "E11"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted an experiment involving 219 professional and student artists.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Treatment (Task 1)",
       "is_reference": true,
       "ai_model": null,
       "ai_role": "none",
       "is_agentic": null,
       "ai_measure": null,
-      "sample_population_type": "other",
+      "sample_population_type": "professionals_in_domain",
       "sample_expertise": "mixed",
       "sample_population": "professional and student artists",
       "n_arm": 168
      },
      {
-      "arm_id": "T2",
+      "arm_id": "T1",
       "label": "Treatment",
       "is_reference": false,
-      "ai_model": "Tiamat, a text-to-image AI system similar to Midjourney or DALL-E",
+      "ai_model": "Tiamat",
       "ai_role": "open_ended_assistance",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "other",
+      "sample_population_type": "professionals_in_domain",
       "sample_expertise": "mixed",
       "sample_population": "professional and student artists",
       "n_arm": 168
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T2",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O_pers"
+   ],
+   "estimands": [
+    "E17"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted an experiment involving 219 professional and student artists.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "professional and student artists",
+      "n_arm": 51
+     },
+     {
+      "arm_id": "T2",
+      "label": "Adopters",
+      "is_reference": false,
+      "ai_model": "Tiamat",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "treated participants who used AI",
+      "n_arm": null
      }
     ]
    }
@@ -779,13 +1364,23 @@
  "task_evidence": {
   "T1": [
    {
+    "chunk": "P12",
+    "page": 5,
+    "text": "We investigate these questions by conducting an experiment involving professional illustrators, examining their performance with and without the assistance of generative AI. A distinctive feature of our experimental design is to record a video of the entire work process. This allows us to trace out the level of quality achieved against the time spent on the task and thereby construct a quality curve. Analyzing the quality curve provides a framework for distinguishing two types of generative AI effects on quality. First, generative AI can have a direct productivity effect. That is, it can change the quality level achieved for any given time spent.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 103
+   },
+   {
     "chunk": "P21",
     "page": 7,
     "text": "In this sense, our study highlights why AI adoption must be viewed not only as a technological upgrade but as a systemwide shift in the incentive environment. 2 EXPERIMENTAL DESIGN We conducted an experiment involving 219 professional and student artists. Each participant completed two illustrations based on novel excerpts, a creative task familiar from prior academic or professional experience. We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool. A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.",
     "found": true,
     "informs": [
      "what_was_done",
-     "goal_path_specification",
      "knowledge_education"
     ],
     "words": 106
@@ -807,7 +1402,6 @@
     "text": "Table 1 provides summary statistics and compares participant characteristics between treatment and control groups. The sample consisted of over 70% female participants, reflecting the gender composition commonly observed in the fields of art and visual design. Approximately 74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time. On average, the participants had 16 years of education and were 23 years old. Participants were comparable across treatment and control groups on most baseline characteristics, with only a small difference in average years of education.",
     "found": true,
     "informs": [
-     "what_was_done",
      "knowledge_education"
     ],
     "words": 92
@@ -820,6 +1414,7 @@
     "informs": [
      "what_was_done",
      "goal_path_specification",
+     "knowledge_education",
      "resources_context"
     ],
     "words": 102
@@ -840,8 +1435,7 @@
     "text": "To facilitate effective use of the AI tool, participants in the treatment group were granted access to the platform 30 minutes before their second illustration task, while the task topic itself was released only at the official start time. The advanced access period was designed as a light familiarization window, supported by a written manual. 5 4 We set the limit at 150 minutes to reflect practice. Larger commercial pieces often take 3 to 4 hours; our smaller assignment needed a shorter cap so participants could finish two tasks in one day without getting exhausted.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "resources_context"
+     "what_was_done"
     ],
     "words": 95
    },
@@ -875,8 +1469,7 @@
     "found": true,
     "informs": [
      "what_was_done",
-     "resources_context",
-     "interdependence"
+     "resources_context"
     ],
     "words": 100
    },
@@ -886,9 +1479,21 @@
     "text": "The recordings captured only the artwork and process, with no personal identifiers visible. From each video, we extracted static snapshots at 15-minute intervals. These snapshots captured the states of the work at fixed times and, together with the final outputs, served as the materials for evaluation. 7 Illustrations were evaluated by expert judges (university professors and industry professionals) on a 0–100 scale of overall quality. This approach followed standard practice in art college entrance exams and professional competitions. Participants were explicitly informed that prize allocation would be based on this overall quality score.",
     "found": true,
     "informs": [
-     "what_was_done"
+     "what_was_done",
+     "goal_path_specification"
     ],
     "words": 93
+   },
+   {
+    "chunk": "P34",
+    "page": 9,
+    "text": "All evaluations were blinded to treatment status, task 6 Tournament-style incentives are also supported by previous research on creative tasks, see, for example, Charness and Grieco (2018), Bradler et al. (2019), and Gross (2020). 7 Because creators explore and revise, quality between adjacent snapshots can move up or down; we do not impose any smoothing in the analysis.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 58
    },
    {
     "chunk": "P35",
@@ -896,32 +1501,20 @@
     "text": "order, and participant identity. Each image (final or snapshot) was rated by at least five independent judges. To avoid bias, no expert judge evaluated multiple stages of the work of the same participant. Raw quality scores were normalized within judge–topic combinations before averaging, mitigating the effects of judge and illustration topic. 8 3 CONCEPTUAL FRAMEWORK We develop a simple, stylized model to guide the interpretation of the experiment. We provide an informal discussion of the model’s main results in this section. Formal statements of the results and their proofs are in Appendix B, which also includes a discussion of the robustness of the results and how the model can be extended.",
     "found": true,
     "informs": [
-     "what_was_done",
-     "goal_path_specification"
+     "what_was_done"
     ],
     "words": 111
    },
    {
-    "chunk": "P58",
-    "page": 14,
-    "text": "Consequently, the quality gap between AI-assisted and non-AI-assisted illustrations narrows over time. Conditional on working the full 150 minutes, the quality differences are no longer statistically significant. This pattern matches our conceptual framework, i.e., AI raises the level of output early while lowering the marginal returns to additional time later and reflects how AI assists the creative process in practice. Specifically, AI enables creators to quickly generate detailed illustrations from prompts, leading to a rapid initial increase in quality. However, creators reach a quality plateau sooner, as subsequent improvements require the fine-tuning of details and exploration of ideas, tasks that do not necessarily improve quality.",
+    "chunk": "P39",
+    "page": 10,
+    "text": "8 For robustness, a smaller group of expert judges also assessed four subdimensions—–originality, logic, technical skill, and emotional expression—–for exploratory purposes. These subdimension scores were positively correlated with overall quality, but were not used for prize allocation or the main analysis. 9 Creative effort is multidimensional and may include time, cognitive engagement, exploration and experimentation, and technical execution and refinement. In the empirical analysis, we observe time spent before submission as a directly measured and costly dimension of this worker input. Time does not separately capture attention or cognitive intensity.",
     "found": true,
     "informs": [
      "what_was_done",
-     "interdependence"
+     "goal_path_specification"
     ],
-    "words": 105
-   },
-   {
-    "chunk": "P59",
-    "page": 14,
-    "text": "In contrast, without AI, quality improvements arise primarily from manual implementation of details, leading to a steady and sustained increase in quality throughout most of the production process. Because creators stop at different times, observed differences at later intervals could partly reflect who remains in the sample rather than an AI effect. We address this concern in several ways. First, we estimate within-creator changes in quality using a DID specification with participant fixed effects (and time and task fixed effects) on the full sample of treatment and control participants. 12 Figure 1B plots the coefficients of the interactions AI × 15-minute interval from a regression of output quality, confirming that AI access significantly increases quality during the first 60 minutes; thereafter, the magnitude of the improvement decreases and becomes statistically insignificant after 90 minutes.",
-    "found": true,
-    "informs": [
-     "what_was_done",
-     "interdependence"
-    ],
-    "words": 134
+    "words": 90
    }
   ]
  },
@@ -933,69 +1526,64 @@
     "id": "X1",
     "page": 7,
     "text": "Randomization Appendix Figure A.1 summarizes the experimental procedure.",
-    "unit_ids": [
-     "U1",
-     "U2",
-     "U3",
-     "U4"
-    ],
-    "may_hold": "a summary of the experimental procedure"
+    "unit_ids": [],
+    "may_hold": "summarizes the experimental procedure"
    },
    {
     "id": "X2",
     "page": 7,
     "text": "3 2 The Appendix is available at http://dx.doi.org/10.22617/WPS260411-2.",
     "unit_ids": [],
-    "may_hold": "a link to the appendix"
+    "may_hold": "link to the appendix"
    },
    {
     "id": "X3",
     "page": 9,
     "text": "Appendix Figure A.2 shows the interface, including the prompt field and the generated images.",
     "unit_ids": [],
-    "may_hold": "the interface of the AI tool"
+    "may_hold": "AI tool interface and generated images"
    },
    {
     "id": "X4",
     "page": 10,
     "text": "Formal statements of the results and their proofs are in Appendix B, which also includes a discussion of the robustness of the results and how the model can be extended.",
     "unit_ids": [],
-    "may_hold": "formal statements of the results and their proofs"
+    "may_hold": "formal statements of results and proofs"
    },
    {
     "id": "X5",
     "page": 10,
     "text": "11In Appendix B, we show that our model is robust to contestants’ beliefs about the number of participants and the type composition.",
     "unit_ids": [],
-    "may_hold": "robustness of the model to contestants' beliefs"
+    "may_hold": "robustness to contestants' beliefs"
    },
    {
     "id": "X6",
     "page": 11,
     "text": "Under this condition, working to the time limit, that is, choosing the maximal effort level, is the dominant strategy for each contestant (Proposition B.1 in Appendix B).",
     "unit_ids": [],
-    "may_hold": "Proposition B.1"
+    "may_hold": "proof of dominant strategy"
    },
    {
     "id": "X7",
     "page": 11,
     "text": "Appendix B provides a detailed discussion.",
     "unit_ids": [],
-    "may_hold": "a detailed discussion"
+    "may_hold": "detailed discussion"
    },
    {
     "id": "X8",
     "page": 11,
     "text": "Together, these two channels give rise to a symmetric equilibrium in which low types stop strictly earlier than high types (Proposition B.2 in Appendix B).",
     "unit_ids": [],
-    "may_hold": "Proposition B.2"
+    "may_hold": "proof of symmetric equilibrium"
    },
    {
     "id": "X9",
     "page": 12,
     "text": "Appendix B endogenizes the prize and shows that the incentive to stop earlier continues to hold in more general settings.",
     "unit_ids": [],
-    "may_hold": "model extension endogenizing the prize"
+    "may_hold": "endogenized prize model"
    },
    {
     "id": "X10",
@@ -1006,16 +1594,17 @@
      "U2",
      "U3"
     ],
-    "may_hold": "probability of having usable video by treatment assignment"
+    "may_hold": "probability of having usable video by treatment"
    },
    {
     "id": "X11",
     "page": 14,
     "text": "Both groups show the same pattern of an initial acceleration with AI followed by a faster plateau (Appendix Figure A.3).",
     "unit_ids": [
-     "U1"
+     "U1",
+     "U3"
     ],
-    "may_hold": "patterns of output quality over time"
+    "may_hold": "quality acceleration and plateau patterns"
    },
    {
     "id": "X12",
@@ -1033,7 +1622,7 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "analysis of stopping patterns and attrition"
+    "may_hold": "stopping patterns and attrition"
    },
    {
     "id": "X14",
@@ -1042,7 +1631,7 @@
     "unit_ids": [
      "U1"
     ],
-    "may_hold": "quality curve patterns with imputed post-exit snapshots"
+    "may_hold": "quality curve with imputed snapshots"
    },
    {
     "id": "X15",
@@ -1051,19 +1640,14 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "time distributions of nonadopters and the control group"
+    "may_hold": "time distributions of nonadopters and control group"
    },
    {
     "id": "X16",
     "page": 16,
     "text": "Strikingly, the estimated coefficients are similar across all treatment conditions and tasks (Appendix Table A.1).",
-    "unit_ids": [
-     "U1",
-     "U2",
-     "U3",
-     "U4"
-    ],
-    "may_hold": "estimated coefficients across treatment conditions and tasks"
+    "unit_ids": [],
+    "may_hold": "estimated coefficients across treatment conditions"
    },
    {
     "id": "X17",
@@ -1081,16 +1665,16 @@
     "unit_ids": [
      "U2"
     ],
-    "may_hold": "average reduction in time spent across baseline skill quartiles"
+    "may_hold": "reduction in time spent across baseline skill quartiles"
    },
    {
     "id": "X19",
     "page": 17,
     "text": "In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant ( p = 0.343) (Appendix Figures A.7, Panels C and D).",
     "unit_ids": [
-     "U4"
+     "U5"
     ],
-    "may_hold": "slopes of performance persistence among AI adopters"
+    "may_hold": "performance persistence slope among AI adopters"
    }
   ]
  },
@@ -1187,7 +1771,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks estimates for the quality curve at different intervals or incremental quality gains to support the claims about quality at every point and returns to continued effort.",
+   "why": "The record lacks printed numerical estimates for quality at 15-minute intervals and incremental quality gains, as the paper only plots these quantities in figures without printing their numbers.",
    "number_checks": [
     {
      "number": "1",
@@ -1240,11 +1824,12 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_time_spent_did_1",
-    "est_joint_change_1"
+    "est_E3_1",
+    "est_E3_2",
+    "est_E10_1"
    ],
    "coverage": "partial",
-   "why": "The record shows a reduction in average time spent and a significant joint change in time and quality, but it lacks the specific percentages of illustrators who stop earlier (77%) or submit lower-quality work (38%) stated in the introduction sentences.",
+   "why": "The record shows an overall reduction in time spent and a significant joint change in time and quality, but lacks estimates for the specific percentages of illustrators who stop earlier (77%) or submit lower-quality work (38%) stated in the introduction.",
    "number_checks": [
     {
      "number": "77%",
@@ -1302,16 +1887,19 @@
  ],
  "atomic_claims": [
   {
-   "id": "C1",
+   "id": "A4-1",
    "sentence_id": "A4",
-   "statement": "Output quality on the illustration task is higher at every point with AI.",
+   "statement": "output quality at every point in time on the illustration tasks: higher with AI",
    "unit_id": "U1",
    "number": null,
    "direction": "better",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I49",
-    "I52"
+    "I26",
+    "I43",
+    "I52",
+    "I71",
+    "I76"
    ],
    "conclusion_ids": [
     "D2",
@@ -1321,14 +1909,29 @@
    "source": "abstract",
    "intro": [
     {
-     "id": "I49",
+     "id": "I26",
+     "page": 4,
+     "text": "We conducted an experiment with professional illustrators and found that AI assistance flattens the quality curve—it accelerates initial gains but sharply diminishes the returns on sustained effort."
+    },
+    {
+     "id": "I43",
      "page": 5,
-     "text": "1 AI not only can raise the absolute level of quality achievable at a given point in time but, more importantly, can change the slope of the quality curve: marginal returns to extra effort can fall off sooner."
+     "text": "That is, it can change the quality level achieved for any given time spent."
     },
     {
      "id": "I52",
      "page": 5,
      "text": "Empirically, we find that generative AI has a positive direct productivity effect by lifting the entire quality curve upward: at each point in time, the quality achieved using generative AI exceeds 1 Our definition of motivation is consistent with Bénabou and Tirole (2003)."
+    },
+    {
+     "id": "I71",
+     "page": 6,
+     "text": "Field experiments and laboratory studies show that AI tools can boost efficiency and, in many cases, improve output quality ( Noy and Zhang , 2023; Dell’Acqua et al. , 2023; Lee and Chung, 2024; Brynjolfsson et al. , 2025)."
+    },
+    {
+     "id": "I76",
+     "page": 6,
+     "text": "This process view reveals how AI alters the slope of the quality curve—the marginal return to effort—and allows us to show that stopping earlier can be a rational response even when quality at each point is higher."
     }
    ],
    "conclusion": [
@@ -1353,17 +1956,20 @@
    ]
   },
   {
-   "id": "C2",
+   "id": "A4-2",
    "sentence_id": "A4",
-   "statement": "Incremental quality gains and returns to continued effort on the illustration task are lower with AI.",
+   "statement": "incremental quality gains and returns to continued effort on the illustration tasks: lower with AI",
    "unit_id": "U1",
    "number": null,
    "direction": "worse",
    "subgroup_or_horizon": null,
    "intro_ids": [
     "I26",
+    "I45",
+    "I49",
     "I54",
-    "I55"
+    "I55",
+    "I76"
    ],
    "conclusion_ids": [
     "D3",
@@ -1378,6 +1984,16 @@
      "text": "We conducted an experiment with professional illustrators and found that AI assistance flattens the quality curve—it accelerates initial gains but sharply diminishes the returns on sustained effort."
     },
     {
+     "id": "I45",
+     "page": 5,
+     "text": "This is reflected in changes in the quality curve’s slope , which measures the return to effort."
+    },
+    {
+     "id": "I49",
+     "page": 5,
+     "text": "1 AI not only can raise the absolute level of quality achievable at a given point in time but, more importantly, can change the slope of the quality curve: marginal returns to extra effort can fall off sooner."
+    },
+    {
      "id": "I54",
      "page": 6,
      "text": "While generative AI enables the quality curve to rise rapidly in the initial stages of work, it also causes the curve to flatten more quickly."
@@ -1386,6 +2002,11 @@
      "id": "I55",
      "page": 6,
      "text": "In other words, the return to effort diminishes faster with generative AI."
+    },
+    {
+     "id": "I76",
+     "page": 6,
+     "text": "This process view reveals how AI alters the slope of the quality curve—the marginal return to effort—and allows us to show that stopping earlier can be a rational response even when quality at each point is higher."
     }
    ],
    "conclusion": [
@@ -1405,17 +2026,20 @@
      "text": "However, generative AI also accelerates the drop in marginal return to time spent on tasks, causing the quality curve to flatten earlier."
     }
    ],
-   "numbers_in_restatements": []
+   "numbers_in_restatements": [
+    "1"
+   ]
   },
   {
-   "id": "C3",
+   "id": "A5-1",
    "sentence_id": "A5",
-   "statement": "Time taken on the illustration task is lower, as many illustrators choose to stop earlier with AI.",
+   "statement": "time taken on the illustration tasks: lower with AI (stopping earlier, reflecting reduced effort)",
    "unit_id": "U2",
    "number": null,
    "direction": "worse",
    "subgroup_or_horizon": "many illustrators",
    "intro_ids": [
+    "I27",
     "I50",
     "I56",
     "I63"
@@ -1424,10 +2048,16 @@
     "D5",
     "D10",
     "D92",
-    "D93"
+    "D93",
+    "D134"
    ],
    "source": "abstract",
    "intro": [
+    {
+     "id": "I27",
+     "page": 4,
+     "text": "Faced with this, a significant number of professionals made a strategic choice: they sacrificed the final quality to save time."
+    },
     {
      "id": "I50",
      "page": 5,
@@ -1464,6 +2094,11 @@
      "id": "D93",
      "page": 15,
      "text": "This reduction in average time use confirms that creators stop earlier in response to diminishing marginal returns."
+    },
+    {
+     "id": "D134",
+     "page": 17,
+     "text": "We find that 77% of creators reduced the time they spent compared to their earlier work without AI, and approximately 62% achieved higher output quality."
     }
    ],
    "numbers_in_restatements": [
@@ -1472,26 +2107,34 @@
     "24",
     "32%",
     "38%",
+    "62%",
     "77%"
    ]
   },
   {
-   "id": "C4",
+   "id": "A5-2",
    "sentence_id": "A5",
-   "statement": "Final output quality on the illustration task is lower for some illustrators when using AI.",
+   "statement": "final output quality on the illustration tasks: lower with AI for some workers",
    "unit_id": "U1",
    "number": null,
    "direction": "worse",
    "subgroup_or_horizon": "some illustrators",
    "intro_ids": [
+    "I25",
     "I27",
     "I62"
    ],
    "conclusion_ids": [
+    "D15",
     "D137"
    ],
    "source": "abstract",
    "intro": [
+    {
+     "id": "I25",
+     "page": 4,
+     "text": "ABSTRACT While generative artificial intelligence (AI) promises productive efficiency, it can paradoxically lead to lower quality work."
+    },
     {
      "id": "I27",
      "page": 4,
@@ -1505,6 +2148,11 @@
    ],
    "conclusion": [
     {
+     "id": "D15",
+     "page": 12,
+     "text": "Third, the effect on final quality is ambiguous because it combines the two channels: the technological change raises the quality at any given stopping point, while the behavioral response reduces the time spent on the work."
+    },
+    {
      "id": "D137",
      "page": 17,
      "text": "Among creators who experienced lower quality, the vast majority (32% out of 38%) also reduced their time spent on the task."
@@ -1512,68 +2160,75 @@
    ],
    "numbers_in_restatements": [
     "32%",
-    "38%"
+    "38%",
+    "two"
    ]
   },
   {
-   "id": "d1",
+   "id": "dlaim_1",
+   "sentence_id": "D134",
+   "statement": "We find that 77% of creators reduced the time they spent compared to their earlier work without AI, and approximately 62% achieved higher output quality.",
+   "unit_id": "U3",
+   "number": "77%, 62%",
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I56"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I56",
+     "page": 6,
+     "text": "The negative effect on motivation results in shorter work sessions for 77% of illustrators."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "77%"
+   ]
+  },
+  {
+   "id": "dlaim_2",
    "sentence_id": "D137",
    "statement": "Among creators who experienced lower quality, the vast majority (32% out of 38%) also reduced their time spent on the task.",
    "unit_id": "U3",
-   "number": "32%",
+   "number": "32% out of 38%",
    "direction": "mixed",
    "subgroup_or_horizon": "creators who experienced lower quality",
    "intro_ids": [
+    "I61",
+    "I62",
     "I63"
    ],
-   "conclusion_ids": [
-    "D136"
-   ],
+   "conclusion_ids": [],
    "source": "discussion",
    "intro": [
+    {
+     "id": "I61",
+     "page": 6,
+     "text": "For 38% of the illustrators, the detrimental impact of generative AI on motivation outweighs its direct productivity benefits."
+    },
+    {
+     "id": "I62",
+     "page": 6,
+     "text": "Even though generative AI enables these participants to achieve better quality for any specific amount of time spent on tasks, their final quality is lower."
+    },
     {
      "id": "I63",
      "page": 6,
      "text": "Further analysis reveals that most of these creators (32% of 38%) also shorten their time spent on tasks, pointing to a strategic decision to stop earlier in response to the flattening of the quality curve."
     }
    ],
-   "conclusion": [
-    {
-     "id": "D136",
-     "page": 17,
-     "text": "The bottom right quadrant is sparse, reflecting that very few creators simultaneously spend more time on, yet achieve lower quality in, their work."
-    }
-   ],
+   "conclusion": [],
    "numbers_in_restatements": [
     "32%",
     "38%"
    ]
   },
   {
-   "id": "d2",
-   "sentence_id": "D138",
-   "statement": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group (chi-square test, p = 0.007).",
-   "unit_id": "U3",
-   "number": "0.007",
-   "direction": "mixed",
-   "subgroup_or_horizon": null,
-   "intro_ids": [],
-   "conclusion_ids": [
-    "D135"
-   ],
-   "source": "discussion",
-   "intro": [],
-   "conclusion": [
-    {
-     "id": "D135",
-     "page": 17,
-     "text": "More importantly, the distributions of the changes in time and quality are not independent."
-    }
-   ],
-   "numbers_in_restatements": []
-  },
-  {
-   "id": "d3",
+   "id": "dlaim_3",
    "sentence_id": "D122",
    "statement": "Output similarity remains unchanged.",
    "unit_id": "U4",
@@ -1596,10 +2251,10 @@
    "numbers_in_restatements": []
   },
   {
-   "id": "d4",
+   "id": "dlaim_4",
    "sentence_id": "D148",
    "statement": "Second, AI substantially weakens performance persistence between tasks.",
-   "unit_id": "U4",
+   "unit_id": "U5",
    "number": null,
    "direction": "worse",
    "subgroup_or_horizon": null,
@@ -2773,145 +3428,167 @@
  ],
  "uncovered_units": [
   "U3",
-  "U4"
+  "U4",
+  "U5"
  ],
  "numeric_claims": [
   {
-   "claim_id": "C1/I49",
-   "number": "1",
-   "unit_id": "U1",
-   "from": "I49",
-   "statement": "1 AI not only can raise the absolute level of quality achievable at a given point in time but, more importantly, can change the slope of the quality curve: marginal returns to extra effort can fall off sooner."
-  },
-  {
-   "claim_id": "C1/I52",
+   "claim_id": "A4-1/I52",
    "number": "1",
    "unit_id": "U1",
    "from": "I52",
    "statement": "Empirically, we find that generative AI has a positive direct productivity effect by lifting the entire quality curve upward: at each point in time, the quality achieved using generative AI exceeds 1 Our definition of motivation is consistent with Bénabou and Tirole (2003)."
   },
   {
-   "claim_id": "C3/I56",
+   "claim_id": "A4-2/I49",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "I49",
+   "statement": "1 AI not only can raise the absolute level of quality achievable at a given point in time but, more importantly, can change the slope of the quality curve: marginal returns to extra effort can fall off sooner."
+  },
+  {
+   "claim_id": "A5-1/I56",
    "number": "77%",
    "unit_id": "U2",
    "from": "I56",
    "statement": "The negative effect on motivation results in shorter work sessions for 77% of illustrators."
   },
   {
-   "claim_id": "C3/I63",
+   "claim_id": "A5-1/I63",
    "number": "32%",
    "unit_id": "U2",
    "from": "I63",
    "statement": "Further analysis reveals that most of these creators (32% of 38%) also shorten their time spent on tasks, pointing to a strategic decision to stop earlier in response to the flattening of the quality curve."
   },
   {
-   "claim_id": "C3/I63",
+   "claim_id": "A5-1/I63#2",
    "number": "38%",
    "unit_id": "U2",
    "from": "I63",
    "statement": "Further analysis reveals that most of these creators (32% of 38%) also shorten their time spent on tasks, pointing to a strategic decision to stop earlier in response to the flattening of the quality curve."
   },
   {
-   "claim_id": "C3/D92",
+   "claim_id": "A5-1/D92",
    "number": "24",
    "unit_id": "U2",
    "from": "D92",
    "statement": "Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001)."
   },
   {
-   "claim_id": "C3/D92",
+   "claim_id": "A5-1/D92#2",
    "number": "0.63",
    "unit_id": "U2",
    "from": "D92",
    "statement": "Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001)."
   },
   {
-   "claim_id": "C3/D92",
+   "claim_id": "A5-1/D92#3",
    "number": "0.001",
    "unit_id": "U2",
    "from": "D92",
    "statement": "Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001)."
   },
   {
-   "claim_id": "C4/D137",
+   "claim_id": "A5-1/D134",
+   "number": "77%",
+   "unit_id": "U2",
+   "from": "D134",
+   "statement": "We find that 77% of creators reduced the time they spent compared to their earlier work without AI, and approximately 62% achieved higher output quality."
+  },
+  {
+   "claim_id": "A5-1/D134#2",
+   "number": "62%",
+   "unit_id": "U2",
+   "from": "D134",
+   "statement": "We find that 77% of creators reduced the time they spent compared to their earlier work without AI, and approximately 62% achieved higher output quality."
+  },
+  {
+   "claim_id": "A5-2/D15",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "D15",
+   "statement": "Third, the effect on final quality is ambiguous because it combines the two channels: the technological change raises the quality at any given stopping point, while the behavioral response reduces the time spent on the work."
+  },
+  {
+   "claim_id": "A5-2/D137",
    "number": "32%",
    "unit_id": "U1",
    "from": "D137",
    "statement": "Among creators who experienced lower quality, the vast majority (32% out of 38%) also reduced their time spent on the task."
   },
   {
-   "claim_id": "C4/D137",
+   "claim_id": "A5-2/D137#2",
    "number": "38%",
    "unit_id": "U1",
    "from": "D137",
    "statement": "Among creators who experienced lower quality, the vast majority (32% out of 38%) also reduced their time spent on the task."
   },
   {
-   "claim_id": "d1",
-   "number": "32%",
+   "claim_id": "dlaim_1",
+   "number": "77%, 62%",
+   "unit_id": "U3",
+   "from": "discussion",
+   "statement": "We find that 77% of creators reduced the time they spent compared to their earlier work without AI, and approximately 62% achieved higher output quality."
+  },
+  {
+   "claim_id": "dlaim_2",
+   "number": "32% out of 38%",
    "unit_id": "U3",
    "from": "discussion",
    "statement": "Among creators who experienced lower quality, the vast majority (32% out of 38%) also reduced their time spent on the task."
   },
   {
-   "claim_id": "d2",
-   "number": "0.007",
-   "unit_id": "U3",
-   "from": "discussion",
-   "statement": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group (chi-square test, p = 0.007)."
-  },
-  {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149",
    "number": "2",
-   "unit_id": "U4",
+   "unit_id": "U5",
    "from": "D149",
    "statement": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26 ( p = 0 .09)."
   },
   {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149#2",
    "number": "1",
-   "unit_id": "U4",
+   "unit_id": "U5",
    "from": "D149",
    "statement": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26 ( p = 0 .09)."
   },
   {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149#3",
    "number": "0.26",
-   "unit_id": "U4",
+   "unit_id": "U5",
    "from": "D149",
    "statement": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26 ( p = 0 .09)."
   },
   {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149#4",
    "number": "0",
-   "unit_id": "U4",
+   "unit_id": "U5",
    "from": "D149",
    "statement": "In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26 ( p = 0 .09)."
   },
   {
-   "claim_id": "d4/D150",
+   "claim_id": "dlaim_4/D150",
    "number": "0.09",
-   "unit_id": "U4",
+   "unit_id": "U5",
    "from": "D150",
    "statement": "In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant ( p = 0.343) (Appendix Figures A.7, Panels C and D)."
   },
   {
-   "claim_id": "d4/D150",
+   "claim_id": "dlaim_4/D150#2",
    "number": "0.343",
-   "unit_id": "U4",
+   "unit_id": "U5",
    "from": "D150",
    "statement": "In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant ( p = 0.343) (Appendix Figures A.7, Panels C and D)."
   }
  ],
  "chains": [
   {
-   "claim_id": "C1/I49",
+   "claim_id": "A4-1/I52",
    "number": "1",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 1 is a footnote marker or enumerator in the text, not an estimate.",
+   "why": "The number 1 is a footnote marker, not an empirical estimate.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -2919,13 +3596,13 @@
    "cells": []
   },
   {
-   "claim_id": "C1/I52",
+   "claim_id": "A4-2/I49",
    "number": "1",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 1 is a footnote marker in the text, not a computed estimate.",
+   "why": "The number 1 is a footnote or list marker, not an empirical estimate.",
    "unit_id": "U1",
    "claimed_value": 1.0,
    "verified": null,
@@ -2933,13 +3610,13 @@
    "cells": []
   },
   {
-   "claim_id": "C3/I56",
+   "claim_id": "A5-1/I56",
    "number": "77%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The percentage of illustrators with shorter work sessions is not provided in the given estimate fields.",
+   "why": "The share of creators who reduced their work time is not provided in the estimates.",
    "unit_id": "U2",
    "claimed_value": 77.0,
    "verified": null,
@@ -2947,13 +3624,13 @@
    "cells": []
   },
   {
-   "claim_id": "C3/I63",
+   "claim_id": "A5-1/I63",
    "number": "32%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The subgroup share is not available in the given estimate fields.",
+   "why": "The share of creators is not provided in the estimates.",
    "unit_id": "U2",
    "claimed_value": 32.0,
    "verified": null,
@@ -2961,13 +3638,13 @@
    "cells": []
   },
   {
-   "claim_id": "C3/I63",
+   "claim_id": "A5-1/I63#2",
    "number": "38%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The subgroup share is not available in the given estimate fields.",
+   "why": "The share of creators is not provided in the estimates.",
    "unit_id": "U2",
    "claimed_value": 38.0,
    "verified": null,
@@ -2975,15 +3652,15 @@
    "cells": []
   },
   {
-   "claim_id": "C3/D92",
+   "claim_id": "A5-1/D92",
    "number": "24",
    "estimate_ids": [
-    "est_time_spent_did_1"
+    "est_E3_1"
    ],
-   "printed_in": "est_time_spent_did_1.effect_reported",
+   "printed_in": "est_E3_1.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "The number is printed directly in the effect_reported field.",
+   "why": "The number is the reported reduction in time spent in minutes.",
    "unit_id": "U2",
    "claimed_value": 24.0,
    "verified": true,
@@ -2991,7 +3668,7 @@
    "cells": [
     {
      "name": "effect_reported",
-     "estimate_id": "est_time_spent_did_1",
+     "estimate_id": "est_E3_1",
      "field": "effect_reported",
      "value": "24",
      "source": "text",
@@ -3000,41 +3677,105 @@
    ]
   },
   {
-   "claim_id": "C3/D92",
+   "claim_id": "A5-1/D92#2",
    "number": "0.63",
-   "estimate_ids": [],
-   "printed_in": null,
+   "estimate_ids": [
+    "est_E3_2"
+   ],
+   "printed_in": "est_E3_2.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "The effect size in standard deviations is not provided in the given estimate fields.",
+   "why": "The number is the reported standardized reduction in time spent.",
    "unit_id": "U2",
    "claimed_value": 0.63,
-   "verified": null,
-   "computed": null,
-   "cells": []
+   "verified": true,
+   "computed": 0.63,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_E3_2",
+     "field": "effect_reported",
+     "value": "0.63",
+     "source": "text",
+     "page": 15
+    }
+   ]
   },
   {
-   "claim_id": "C3/D92",
+   "claim_id": "A5-1/D92#3",
    "number": "0.001",
+   "estimate_ids": [
+    "est_E3_1"
+   ],
+   "printed_in": "est_E3_1.p_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the p-value of the estimated reduction in time spent.",
+   "unit_id": "U2",
+   "claimed_value": 0.001,
+   "verified": true,
+   "computed": 0.001,
+   "cells": [
+    {
+     "name": "p_value",
+     "estimate_id": "est_E3_1",
+     "field": "p_value",
+     "value": 0.001,
+     "source": "text",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "claim_id": "A5-1/D134",
+   "number": "77%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number is part of the threshold in the reported p-value '< 0.001', which does not exactly match the parsed string or a bare number.",
+   "why": "The share of creators who reduced their time is not provided in the estimates.",
    "unit_id": "U2",
-   "claimed_value": 0.001,
+   "claimed_value": 77.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "C4/D137",
+   "claim_id": "A5-1/D134#2",
+   "number": "62%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The share of creators who achieved higher output quality is not provided in the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 62.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5-2/D15",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a count of channels discussed in the text, not an empirical estimate.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5-2/D137",
    "number": "32%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The subgroup share is not available in the given estimate fields.",
+   "why": "The share of creators is not provided in the estimates.",
    "unit_id": "U1",
    "claimed_value": 32.0,
    "verified": null,
@@ -3042,13 +3783,13 @@
    "cells": []
   },
   {
-   "claim_id": "C4/D137",
+   "claim_id": "A5-2/D137#2",
    "number": "38%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The subgroup share is not available in the given estimate fields.",
+   "why": "The share of creators is not provided in the estimates.",
    "unit_id": "U1",
    "claimed_value": 38.0,
    "verified": null,
@@ -3056,13 +3797,27 @@
    "cells": []
   },
   {
-   "claim_id": "d1",
-   "number": "32%",
+   "claim_id": "dlaim_1",
+   "number": "77%, 62%",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The subgroup share is not available in the given estimate fields.",
+   "why": "The shares of creators who reduced time and achieved higher quality are not provided in the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 77.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "dlaim_2",
+   "number": "32% out of 38%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The shares of creators are not provided in the estimates.",
    "unit_id": "U3",
    "claimed_value": 32.0,
    "verified": null,
@@ -3070,109 +3825,84 @@
    "cells": []
   },
   {
-   "claim_id": "d2",
-   "number": "0.007",
-   "estimate_ids": [
-    "est_joint_change_1"
-   ],
-   "printed_in": "est_joint_change_1.p_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The p-value is printed directly in the p_value field.",
-   "unit_id": "U3",
-   "claimed_value": 0.007,
-   "verified": true,
-   "computed": 0.007,
-   "cells": [
-    {
-     "name": "p_value",
-     "estimate_id": "est_joint_change_1",
-     "field": "p_value",
-     "value": 0.007,
-     "source": "text",
-     "page": 17
-    }
-   ]
-  },
-  {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149",
    "number": "2",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 2 refers to Task 2, which is a design identifier rather than a statistical estimate.",
-   "unit_id": "U4",
+   "why": "The number identifies a task index, not an empirical estimate.",
+   "unit_id": "U5",
    "claimed_value": 2.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149#2",
    "number": "1",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 1 refers to Task 1, which is a design identifier rather than a statistical estimate.",
-   "unit_id": "U4",
+   "why": "The number identifies a task index, not an empirical estimate.",
+   "unit_id": "U5",
    "claimed_value": 1.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149#3",
    "number": "0.26",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The slope coefficient is not provided in the given estimate fields.",
-   "unit_id": "U4",
+   "why": "The slope estimate of performance persistence is not provided in the estimates.",
+   "unit_id": "U5",
    "claimed_value": 0.26,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "d4/D149",
+   "claim_id": "dlaim_4/D149#4",
    "number": "0",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The number 0 appears to be part of a formatted p-value ('p = 0 .09') not present in the given estimates.",
-   "unit_id": "U4",
+   "why": "The number is a misparsed part of a p-value not provided in the estimates.",
+   "unit_id": "U5",
    "claimed_value": 0.0,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "d4/D150",
+   "claim_id": "dlaim_4/D150",
    "number": "0.09",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The slope coefficient is not provided in the given estimate fields.",
-   "unit_id": "U4",
+   "why": "The slope estimate of performance persistence is not provided in the estimates.",
+   "unit_id": "U5",
    "claimed_value": 0.09,
    "verified": null,
    "computed": null,
    "cells": []
   },
   {
-   "claim_id": "d4/D150",
+   "claim_id": "dlaim_4/D150#2",
    "number": "0.343",
    "estimate_ids": [],
    "printed_in": null,
    "formula": null,
    "inputs": [],
-   "why": "The p-value for the slope coefficient is not provided in the given estimate fields.",
-   "unit_id": "U4",
+   "why": "The p-value of the slope is not provided in the estimates.",
+   "unit_id": "U5",
    "claimed_value": 0.343,
    "verified": null,
    "computed": null,
@@ -3183,63 +3913,72 @@
   {
    "unit": "U1",
    "claims": [
-    "C1",
-    "C2",
-    "C4"
+    "A4-1",
+    "A4-2",
+    "A5-2"
    ],
    "numeric_claims": [],
    "branch": "several claims, none numeric → no numbers → results lead",
    "main": [
-    "est_final_quality_did_1"
+    "est_E7_1"
    ],
    "chain": null,
    "note": "the restatements carry no number about this unit",
    "aggregate": [
-    "out_final_quality: final output quality — expert score at completion, normalized within judge-topic before averaging"
+    "O_qual: Final output quality — expert score at completion, normalized within judge–topic before averaging"
    ]
   },
   {
    "unit": "U2",
    "claims": [
-    "C3"
+    "A5-1"
    ],
    "numeric_claims": [],
-   "branch": "one claim, not numeric → intro/conclusion give one number",
+   "branch": "one claim, not numeric → several numbers in the restatements → results lead",
    "main": [
-    "est_time_spent_did_1"
+    "est_E3_1"
    ],
-   "chain": "C3/D92",
-   "note": ""
+   "chain": null,
+   "note": "numbers: 0.001, 0.63, 24"
   },
   {
    "unit": "U3",
    "claims": [
-    "d1",
-    "d2"
+    "dlaim_1",
+    "dlaim_2"
    ],
    "numeric_claims": [
-    "d1",
-    "d2"
+    "dlaim_1",
+    "dlaim_2"
    ],
-   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
+   "branch": "no abstract claim → the discussion's: several numeric claims → no chain → results lead",
    "main": [
-    "est_joint_change_1"
+    "est_E10_1"
    ],
    "chain": null,
-   "note": "mentions: est_joint_change_1 ×2"
+   "note": "no claimed number was traced to an estimate of this unit"
   },
   {
    "unit": "U4",
    "claims": [
-    "d3",
-    "d4"
+    "dlaim_3"
    ],
    "numeric_claims": [],
-   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "dlaim_4"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
    "main": [],
    "chain": null,
    "note": "the restatements carry no number about this unit"
   }
- ],
- "decided_under": "headlines.decide, 30 Nov 2026"
+ ]
 }

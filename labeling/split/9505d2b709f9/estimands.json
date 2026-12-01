@@ -1,18 +1,27 @@
 {
  "tasks": [
   {
-   "quote": "Participants completed one of three tasks specific to their profession during the experiment. These tasks were designed to simulate real-world workflows",
-   "page": 6,
+   "quote": "Participants were tasked with completing complex workflows designed to be representative of their professions",
+   "page": 2,
    "task_id": "T1",
-   "name": "Professional workflow tasks",
-   "description": "Participants completed complex workflows representative of their professions (Management, Consulting, Data Analysis), categorized into agentic and non-agentic tasks, with performance evaluated by expert peer graders.",
-   "sample": "Professionals across three high-skill domains (management, data analysis, and consulting)",
+   "name": "Professional workflows (management, consulting, data analysis)",
+   "description": "Participants completed complex workflows designed to be representative of their professions.",
+   "sample": "experienced professionals",
+   "check": "page"
+  },
+  {
+   "quote": "We collected ”AI-only” responses for the same non-agentic tasks across a range of models",
+   "page": 18,
+   "task_id": "T2",
+   "name": "AI-only non-agentic tasks",
+   "description": "AI models completing non-agentic tasks autonomously without human intervention.",
+   "sample": "AI models",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "Workers were randomly assigned to a control group or to a treatment group equipped with one of thirteen different LLMs",
+   "quote": "Workers were randomly assigned to a control group or to a treatment group",
    "page": 2,
    "arm_id": "C",
    "task_ids": [
@@ -21,124 +30,92 @@
    "label": "Control group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Completed the task without AI assistance.",
-   "sample": "Professionals assigned to control",
+   "treatment": "Completed tasks without AI assistance.",
+   "sample": "experienced professionals",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Workers were randomly assigned to a control group or to a treatment group equipped with one of thirteen different LLMs",
+   "quote": "equipped with one of thirteen different LLMs, spanning various compute scales and release dates.",
    "page": 2,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Any AI",
+   "label": "AI treatment group",
    "is_reference": false,
    "control_type": null,
    "treatment": "Equipped with one of thirteen different LLMs.",
-   "sample": "Professionals assigned to AI access",
+   "sample": "experienced professionals",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "we replace calendar time with log training compute and recover elasticities with respect to a tenfold increase in compute.",
-   "page": 11,
+   "quote": "thirteen different LLMs, spanning various compute scales and release dates.",
+   "page": 2,
    "arm_id": "C2",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2"
    ],
-   "label": "Lower compute AI models",
+   "label": "Baseline AI model",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Assigned to an AI model with lower log training compute.",
-   "sample": "Professionals assigned to AI access",
+   "treatment": "Assigned to an AI model with lower training compute or earlier release date.",
+   "sample": "experienced professionals and autonomous AI models",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "we replace calendar time with log training compute and recover elasticities with respect to a tenfold increase in compute.",
+   "quote": "Second, we replace calendar time with log training compute and recover elasticities with respect to a tenfold increase in compute.",
    "page": 11,
    "arm_id": "T2",
    "task_ids": [
-    "T1"
+    "T1",
+    "T2"
    ],
-   "label": "Higher compute AI models",
+   "label": "Advanced AI model",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Assigned to an AI model with higher log training compute.",
-   "sample": "Professionals assigned to AI access",
+   "treatment": "Assigned to a more advanced AI model with higher training compute or later release date.",
+   "sample": "experienced professionals and autonomous AI models",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
-  },
-  {
-   "quote": "We collected \"AI-only\" responses for the same non-agentic tasks across a range of models, grading them using the same expert rubric",
-   "page": 18,
-   "arm_id": "C3",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Lower compute AI models (AI alone)",
-   "is_reference": true,
-   "control_type": "ai_alone",
-   "treatment": "AI model's autonomous output with no human, for lower compute models.",
-   "sample": "AI models",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "near_page"
-  },
-  {
-   "quote": "We collected \"AI-only\" responses for the same non-agentic tasks across a range of models, grading them using the same expert rubric",
-   "page": 18,
-   "arm_id": "T3",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Higher compute AI models (AI alone)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "AI model's autonomous output with no human, for higher compute models.",
-   "sample": "AI models",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "near_page"
   }
  ],
  "outcomes": [
   {
-   "quote": "AI usage drives a statistically significant increase in base Earnings Per Minute (EPM) of $0.56 (p = 0.001), representing a 81.3% increase",
+   "quote": "We find that AI usage drives a statistically significant increase in base Earnings Per Minute (EPM)",
    "page": 7,
    "outcome_id": "O1",
-   "measure": "Earnings Per Minute (EPM)",
+   "measure": "Earnings Per Minute",
    "unit": "$/min",
    "direction": "up",
-   "how_measured": "Base payment for task divided by time taken",
+   "how_measured": "calculated from fixed base pay and time taken",
    "finding_type": "productivity_time",
-   "measure_kind": "throughput",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
+   "measure_kind_proposed": "earnings per minute",
    "check": "page"
   },
   {
-   "quote": "AI assistance raised output quality by 0.6 points (p < 0.001), an increase of 18% or 0.34 standard deviations.",
+   "quote": "Simultaneously, AI assistance raised output quality by 0.6 points (p < 0.001), an increase of 18%",
    "page": 7,
    "outcome_id": "O2",
-   "measure": "Output Quality (Grade)",
-   "unit": "0-7 scale",
+   "measure": "Output Quality",
+   "unit": "Grade (0-7)",
    "direction": "up",
-   "how_measured": "Assigned by expert peer graders",
+   "how_measured": "evaluated by expert peer graders",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -148,48 +125,48 @@
    "check": "page"
   },
   {
-   "quote": "we consider the impact of AI assistance on Total Earnings Per Minute (TEPM), which incorporates both base pay and performance bonuses.",
+   "quote": "this dual improvement in speed and quality compounded to raise Total Earnings Per Minute (TEPM)",
    "page": 7,
    "outcome_id": "O3",
-   "measure": "Total Earnings Per Minute (TEPM)",
+   "measure": "Total Earnings Per Minute",
    "unit": "$/min",
    "direction": "up",
-   "how_measured": "Total payment including bonuses divided by time taken",
+   "how_measured": "calculated from base pay plus quality bonus, divided by time taken",
    "finding_type": "productivity_time",
-   "measure_kind": "throughput",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
+   "measure_kind_proposed": "total earnings per minute",
    "check": "page"
   },
   {
-   "quote": "we estimate how log time taken, earnings per minute (EPM), and total earnings per minute (TEPM) vary with model release month",
+   "quote": "we estimate how log time taken... vary with model release month",
    "page": 11,
    "outcome_id": "O4",
    "measure": "Time Taken",
-   "unit": "seconds",
+   "unit": "seconds or log time",
    "direction": "down",
-   "how_measured": "Time to complete the assigned task",
+   "how_measured": "automatically recorded on custom-built website",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "fragments"
   }
  ],
  "estimands": [
   {
-   "quote": "For tasks meeting the minimum quality threshold... the average earnings rose from $0.69 per minute for the control group to $1.24 per minute",
-   "page": 7,
+   "quote": "Table 1: Impact of AI Assistance on Earnings Per Minute (Grade≥2)",
+   "page": 29,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -197,18 +174,18 @@
     "Table 1",
     "Figure 1"
    ],
-   "statement": "In T1, T1 versus C on EPM, for Full sample.",
-   "check": "fragments"
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Earnings Per Minute.",
+   "check": "page"
   },
   {
-   "quote": "the average grade increases from 3.32 without AI to 3.91 with AI, an improvement of 0.60 points on a seven-point scale",
-   "page": 7,
+   "quote": "Table 2: Impact of AI Assistance on Output Quality (Grade̸= 0)",
+   "page": 30,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -216,18 +193,18 @@
     "Table 2",
     "Figure 2"
    ],
-   "statement": "In T1, T1 versus C on Grade, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Output Quality.",
    "check": "page"
   },
   {
-   "quote": "Using the same paid-task sample and controlling for profession and task, AI assistance raises TEPM from $0.73 per minute to $1.79 per minute",
-   "page": 9,
+   "quote": "Table 3: Impact of AI Assistance on Total Earnings Per Minute (Grade≥2)",
+   "page": 30,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
@@ -235,30 +212,31 @@
     "Table 3",
     "Figure 3"
    ],
-   "statement": "In T1, T1 versus C on TEPM, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Total Earnings Per Minute.",
    "check": "page"
   },
   {
-   "quote": "For Earnings Per Minute, the effect of any AI usage is $0.83 per minute on non-agentic tasks (p < 0.001) but only $0.18 per minute on agentic tasks",
-   "page": 10,
+   "quote": "Table 7: Impact of AI Assistance on Time Taken (Grade≥2)",
+   "page": 33,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Non-agentic vs Agentic tasks",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "interaction",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 7",
+    "Figure A1"
    ],
-   "statement": "In T1, T1 versus C on EPM, for Non-agentic vs Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Time Taken.",
    "check": "page"
   },
   {
-   "quote": "For Earnings Per Minute, the effect of any AI usage is $0.83 per minute on non-agentic tasks (p < 0.001)",
-   "page": 10,
+   "quote": "Table 4: Heterogeneity by Task Type: Impact of AI on Earnings Per Minute",
+   "page": 31,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
@@ -268,8 +246,10 @@
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In T1, T1 versus C on EPM, for Non-agentic tasks.",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Earnings Per Minute, for Non-agentic tasks.",
    "check": "page"
   },
   {
@@ -285,30 +265,30 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C on EPM, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Earnings Per Minute, for Agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "For grades, AI raises quality by 0.82 points on a seven-point scale on non-agentic tasks... compared to 0.27 points on agentic tasks",
+   "quote": "Using the same specifications as above, we find much larger gains from AI usage on non-agentic tasks",
    "page": 10,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Non-agentic vs Agentic tasks",
+   "outcome_id": "O1",
+   "subgroup": "Agentic vs non-agentic tasks",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 5"
+    "Table 4"
    ],
-   "statement": "In T1, T1 versus C on Grade, for Non-agentic vs Agentic tasks.",
-   "check": "fragments"
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Earnings Per Minute, for Agentic vs non-agentic tasks.",
+   "check": "page"
   },
   {
-   "quote": "For grades, AI raises quality by 0.82 points on a seven-point scale on non-agentic tasks",
-   "page": 10,
+   "quote": "Table 5: Heterogeneity by Task Type: Impact of AI on Output Quality",
+   "page": 31,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
@@ -319,9 +299,10 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
+    "Table 5",
     "Figure 11"
    ],
-   "statement": "In T1, T1 versus C on Grade, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Output Quality, for Non-agentic tasks.",
    "check": "page"
   },
   {
@@ -337,30 +318,30 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C on Grade, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Output Quality, for Agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "Total Earnings Per Minute displays the sharpest heterogeneity: AI increases total earnings by $1.58 per minute on non-agentic tasks",
+   "quote": "AI raises quality by 0.82 points on a seven-point scale on non-agentic tasks (p < 0.001)",
    "page": 10,
    "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Non-agentic vs Agentic tasks",
+   "outcome_id": "O2",
+   "subgroup": "Agentic vs non-agentic tasks",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 5"
    ],
-   "statement": "In T1, T1 versus C on TEPM, for Non-agentic vs Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Output Quality, for Agentic vs non-agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "Total Earnings Per Minute displays the sharpest heterogeneity: AI increases total earnings by $1.58 per minute on non-agentic tasks",
-   "page": 10,
+   "quote": "Table 6: Heterogeneity by Task Type: Impact of AI on Total Earnings Per Minute",
+   "page": 32,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
@@ -371,13 +352,14 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
+    "Table 6",
     "Figure 4"
    ],
-   "statement": "In T1, T1 versus C on TEPM, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Total Earnings Per Minute, for Non-agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "but only $0.34 per minute on agentic tasks (p = 0.46), with the difference between these effects significant",
+   "quote": "but only $0.34 per minute on agentic tasks (p= 0.46), with the difference between these effects significant",
    "page": 10,
    "estimand_id": "E12",
    "task_id": "T1",
@@ -391,26 +373,25 @@
    "exhibits": [
     "Figure 4"
    ],
-   "statement": "In T1, T1 versus C on TEPM, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Total Earnings Per Minute, for Agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "Table 7: Impact of AI Assistance on Time Taken (Grade≥2)",
-   "page": 33,
+   "quote": "AI increases total earnings by $1.58 per minute on non-agentic tasks (p < 0.001)",
+   "page": 10,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Full sample",
+   "outcome_id": "O3",
+   "subgroup": "Agentic vs non-agentic tasks",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 7",
-    "Figure A1"
+    "Table 6"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Total Earnings Per Minute, for Agentic vs non-agentic tasks.",
    "check": "page"
   },
   {
@@ -421,25 +402,43 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O4",
-   "subgroup": "Non-agentic vs Agentic tasks",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Time Taken, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "This divergence suggests that while scaling effectively compresses the time required for well-defined analytical and managerial workflows",
+   "page": 15,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Agentic vs non-agentic tasks",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 8"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Non-agentic vs Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), AI treatment group versus Control group on Time Taken, for Agentic vs non-agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "Moving one year forward in model release date is associated with roughly an 8% reduction in time taken to complete a task",
-   "page": 11,
-   "estimand_id": "E15",
+   "quote": "Table 9: Scaling Laws for Time Taken over Calendar Time",
+   "page": 34,
+   "estimand_id": "E16",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O4",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": "calendar time trend",
@@ -447,16 +446,16 @@
     "Table 9",
     "Figure 5"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Time Taken.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
-   "quote": "full regression results and a breakdown of the scaling law by profession can be found in Table 9 and Figure A2 of Appendix A respectively",
-   "page": 11,
-   "estimand_id": "E16",
+   "quote": "Figure A2: Scaling Laws for Time Taken over Calendar Time, by Profession",
+   "page": 34,
+   "estimand_id": "E17",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "Consultants",
@@ -466,16 +465,16 @@
    "exhibits": [
     "Figure A2"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Consultants.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Time Taken, for Consultants.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
-   "quote": "full regression results and a breakdown of the scaling law by profession can be found in Table 9 and Figure A2 of Appendix A respectively",
+   "quote": "a breakdown of the scaling law by profession can be found in Table 9 and Figure A2",
    "page": 11,
-   "estimand_id": "E17",
+   "estimand_id": "E18",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "Data Analysts",
@@ -485,16 +484,16 @@
    "exhibits": [
     "Figure A2"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Data Analysts.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Time Taken, for Data Analysts.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
-   "quote": "full regression results and a breakdown of the scaling law by profession can be found in Table 9 and Figure A2 of Appendix A respectively",
-   "page": 11,
-   "estimand_id": "E18",
+   "quote": "Scaling Laws for Time Taken over Calendar Time, by Profession",
+   "page": 34,
+   "estimand_id": "E19",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "Managers",
@@ -504,19 +503,19 @@
    "exhibits": [
     "Figure A2"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Managers.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Time Taken, for Managers.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
-   "quote": "Our regression estimates indicate that each month of frontier model progress is associated with an increase in base earnings of $0.019 per minute",
-   "page": 12,
-   "estimand_id": "E19",
+   "quote": "Table 10: Scaling Laws for Earnings Per Minute over Calendar Time",
+   "page": 35,
+   "estimand_id": "E20",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": "calendar time trend",
@@ -524,19 +523,19 @@
     "Table 10",
     "Figure 6"
    ],
-   "statement": "In T1, T1 versus C on EPM, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Earnings Per Minute.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
-   "quote": "our estimates indicate that for every month of frontier model progress, a worker’s total earnings capacity increases by $0.037 per minute",
-   "page": 13,
-   "estimand_id": "E20",
+   "quote": "Table 11: Scaling Laws for Total Earnings Per Minute over Calendar Time",
+   "page": 35,
+   "estimand_id": "E21",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": "calendar time trend",
@@ -544,16 +543,16 @@
     "Table 11",
     "Figure 7"
    ],
-   "statement": "In T1, T1 versus C on TEPM, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Total Earnings Per Minute.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
    "quote": "Table 16: Scaling Laws for Time Taken over Calendar Time (Non-agentic Tasks)",
    "page": 39,
-   "estimand_id": "E21",
+   "estimand_id": "E22",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "Non-agentic tasks",
@@ -562,18 +561,18 @@
    "contrast_type_proposed": "calendar time trend",
    "exhibits": [
     "Table 16",
-    "Figure 8"
+    "Figure 8 (p. 15)"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Time Taken, for Non-agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
    "quote": "Table 17: Scaling Laws for Time Taken over Calendar Time (Agentic Tasks)",
    "page": 39,
-   "estimand_id": "E22",
+   "estimand_id": "E23",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "Agentic tasks",
@@ -582,18 +581,18 @@
    "contrast_type_proposed": "calendar time trend",
    "exhibits": [
     "Table 17",
-    "Figure 8"
+    "Figure 8 (p. 15)"
    ],
-   "statement": "In T1, T1 versus C on Time Taken, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Time Taken, for Agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
    "quote": "Table 20: Scaling Laws for Earnings Per Minute over Calendar Time (Non-agentic Tasks)",
    "page": 42,
-   "estimand_id": "E23",
+   "estimand_id": "E24",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O1",
    "subgroup": "Non-agentic tasks",
@@ -604,16 +603,16 @@
     "Table 20",
     "Figure 9"
    ],
-   "statement": "In T1, T1 versus C on EPM, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Earnings Per Minute, for Non-agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
    "quote": "Table 21: Scaling Laws for Earnings Per Minute over Calendar Time (Agentic Tasks)",
    "page": 42,
-   "estimand_id": "E24",
+   "estimand_id": "E25",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O1",
    "subgroup": "Agentic tasks",
@@ -624,16 +623,16 @@
     "Table 21",
     "Figure 9"
    ],
-   "statement": "In T1, T1 versus C on EPM, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Earnings Per Minute, for Agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
    "quote": "Table 24: Scaling Laws for Total Earnings Per Minute over Calendar Time (Non-agentic Tasks)",
    "page": 45,
-   "estimand_id": "E25",
+   "estimand_id": "E26",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O3",
    "subgroup": "Non-agentic tasks",
@@ -644,16 +643,16 @@
     "Table 24",
     "Figure A7"
    ],
-   "statement": "In T1, T1 versus C on TEPM, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Total Earnings Per Minute, for Non-agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
    "quote": "Table 25: Scaling Laws for Total Earnings Per Minute over Calendar Time (Agentic Tasks)",
    "page": 45,
-   "estimand_id": "E26",
+   "estimand_id": "E27",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O3",
    "subgroup": "Agentic tasks",
@@ -664,16 +663,16 @@
     "Table 25",
     "Figure A7"
    ],
-   "statement": "In T1, T1 versus C on TEPM, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Total Earnings Per Minute, for Agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
    "quote": "Table 28: Scaling Laws for Output Quality over Calendar Time, by Task Type",
    "page": 47,
-   "estimand_id": "E27",
+   "estimand_id": "E28",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O2",
    "subgroup": "Non-agentic tasks",
@@ -683,16 +682,16 @@
    "exhibits": [
     "Table 28"
    ],
-   "statement": "In T1, T1 versus C on Grade, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Output Quality, for Non-agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
-   "quote": "Table 28: Scaling Laws for Output Quality over Calendar Time, by Task Type",
+   "quote": "Table 28: Scaling Laws for Output Quality over Calendar Time",
    "page": 47,
-   "estimand_id": "E28",
+   "estimand_id": "E29",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O2",
    "subgroup": "Agentic tasks",
@@ -702,33 +701,33 @@
    "exhibits": [
     "Table 28"
    ],
-   "statement": "In T1, T1 versus C on Grade, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Control group on Output Quality, for Agentic tasks.",
    "check": "page",
    "contrast_type_model": "other"
   },
   {
-   "quote": "The regression analysis reveals a log-linear relationship where a ten-fold increase in training compute corresponds to approximately a 6% reduction in task completion time",
-   "page": 17,
-   "estimand_id": "E29",
+   "quote": "Table 12: Scaling Laws for Time Taken over Log Compute (AI Users Only, Grade>0)",
+   "page": 36,
+   "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
    "outcome_id": "O4",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 12",
-    "Figure 8"
+    "Figure 8 (p. 17)"
    ],
-   "statement": "In T1, T2 versus C2 on Time Taken, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Time Taken.",
    "check": "page"
   },
   {
    "quote": "Table 13: Scaling Laws for Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
    "page": 36,
-   "estimand_id": "E30",
+   "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -740,13 +739,13 @@
    "exhibits": [
     "Table 13"
    ],
-   "statement": "In T1, T2 versus C2 on Time Taken, for Consultants.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Time Taken, for Consultants.",
    "check": "page"
   },
   {
-   "quote": "Table 13: Scaling Laws for Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
+   "quote": "Scaling Laws for Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
    "page": 36,
-   "estimand_id": "E31",
+   "estimand_id": "E32",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -758,13 +757,13 @@
    "exhibits": [
     "Table 13"
    ],
-   "statement": "In T1, T2 versus C2 on Time Taken, for Data Analysts.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Time Taken, for Data Analysts.",
    "check": "page"
   },
   {
-   "quote": "Table 13: Scaling Laws for Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
+   "quote": "Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
    "page": 36,
-   "estimand_id": "E32",
+   "estimand_id": "E33",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -776,18 +775,18 @@
    "exhibits": [
     "Table 13"
    ],
-   "statement": "In T1, T2 versus C2 on Time Taken, for Managers.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Time Taken, for Managers.",
    "check": "page"
   },
   {
    "quote": "Table 14: Scaling Laws for Earnings Per Minute over Log Compute (AI Users Only, Grade>0)",
    "page": 37,
-   "estimand_id": "E33",
+   "estimand_id": "E34",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
@@ -795,18 +794,18 @@
     "Table 14",
     "Figure A3"
    ],
-   "statement": "In T1, T2 versus C2 on EPM, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Earnings Per Minute.",
    "check": "page"
   },
   {
    "quote": "Table 15: Scaling Laws for Total Earnings Per Minute over Log Compute (AI Users Only, Grade>0)",
    "page": 38,
-   "estimand_id": "E34",
+   "estimand_id": "E35",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
    "outcome_id": "O3",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
@@ -814,13 +813,13 @@
     "Table 15",
     "Figure A4"
    ],
-   "statement": "In T1, T2 versus C2 on TEPM, for Full sample.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Total Earnings Per Minute.",
    "check": "page"
   },
   {
    "quote": "Table 18: Scaling Laws for Time Taken over Log Compute (Non-agentic Tasks, AI Users Only)",
    "page": 40,
-   "estimand_id": "E35",
+   "estimand_id": "E36",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -833,13 +832,13 @@
     "Table 18",
     "Figure A5"
    ],
-   "statement": "In T1, T2 versus C2 on Time Taken, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Time Taken, for Non-agentic tasks.",
    "check": "page"
   },
   {
    "quote": "Table 19: Scaling Laws for Time Taken over Log Compute (Agentic Tasks, AI Users Only)",
    "page": 41,
-   "estimand_id": "E36",
+   "estimand_id": "E37",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -852,13 +851,13 @@
     "Table 19",
     "Figure A5"
    ],
-   "statement": "In T1, T2 versus C2 on Time Taken, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Time Taken, for Agentic tasks.",
    "check": "page"
   },
   {
    "quote": "Table 22: Scaling Laws for Earnings Per Minute over Log Compute (Non-agentic Tasks, AI Users Only)",
    "page": 43,
-   "estimand_id": "E37",
+   "estimand_id": "E38",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -871,13 +870,13 @@
     "Table 22",
     "Figure A6"
    ],
-   "statement": "In T1, T2 versus C2 on EPM, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Earnings Per Minute, for Non-agentic tasks.",
    "check": "page"
   },
   {
    "quote": "Table 23: Scaling Laws for Earnings Per Minute over Log Compute (Agentic Tasks, AI Users Only)",
    "page": 43,
-   "estimand_id": "E38",
+   "estimand_id": "E39",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -890,13 +889,13 @@
     "Table 23",
     "Figure A6"
    ],
-   "statement": "In T1, T2 versus C2 on EPM, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Earnings Per Minute, for Agentic tasks.",
    "check": "page"
   },
   {
    "quote": "Table 26: Scaling Laws for Total Earnings Per Minute over Log Compute (Non-agentic Tasks, AI Users Only)",
    "page": 46,
-   "estimand_id": "E39",
+   "estimand_id": "E40",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -909,13 +908,13 @@
     "Table 26",
     "Figure A8"
    ],
-   "statement": "In T1, T2 versus C2 on TEPM, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Total Earnings Per Minute, for Non-agentic tasks.",
    "check": "page"
   },
   {
    "quote": "Table 27: Scaling Laws for Total Earnings Per Minute over Log Compute (Agentic Tasks, AI Users Only)",
    "page": 46,
-   "estimand_id": "E40",
+   "estimand_id": "E41",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -928,13 +927,13 @@
     "Table 27",
     "Figure A8"
    ],
-   "statement": "In T1, T2 versus C2 on TEPM, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Total Earnings Per Minute, for Agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "The average grades of human participants assisted by AI are displayed against the log compute of the model they used in Figure 13.",
-   "page": 19,
-   "estimand_id": "E41",
+   "quote": "Table 29: Scaling Laws for Output Quality over Log Compute, by Task Type (AI Users Only)",
+   "page": 47,
+   "estimand_id": "E42",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -947,13 +946,13 @@
     "Table 29",
     "Figure 13"
    ],
-   "statement": "In T1, T2 versus C2 on Grade, for Non-agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Output Quality, for Non-agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "Table 29: Scaling Laws for Output Quality over Log Compute, by Task Type (AI Users Only)",
+   "quote": "Scaling Laws for Output Quality over Log Compute, by Task Type (AI Users Only)",
    "page": 47,
-   "estimand_id": "E42",
+   "estimand_id": "E43",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C2",
@@ -965,28 +964,102 @@
    "exhibits": [
     "Table 29"
    ],
-   "statement": "In T1, T2 versus C2 on Grade, for Agentic tasks.",
+   "statement": "In Professional workflows (management, consulting, data analysis), Advanced AI model versus Baseline AI model on Output Quality, for Agentic tasks.",
    "check": "page"
   },
   {
-   "quote": "The relationship between these grades and the log training compute of the model is plotted in Figure 12",
-   "page": 19,
-   "estimand_id": "E43",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
+   "quote": "Table 30: Scaling Laws for Output Quality over Log Compute (AI-only, 11 Models)",
+   "page": 48,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O2",
-   "subgroup": "Non-agentic tasks",
+   "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "human_ai_vs_ai",
+   "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 30",
     "Figure 12"
    ],
-   "statement": "In T1, T3 versus C3 on Grade, for Non-agentic tasks.",
-   "check": "page",
-   "contrast_type_model": "ai_vs_ai"
+   "statement": "In AI-only non-agentic tasks, Advanced AI model versus Baseline AI model on Output Quality.",
+   "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "In contrast, non-agentic tasks are primarily analytical or interpretive",
+   "page": 10,
+   "label": "Non-agentic tasks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "tasks are primarily analytical or interpretive",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "We classify tasks as agentic when successful completion requires multi-step external actions and tool use",
+   "page": 9,
+   "label": "Agentic tasks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "successful completion requires multi-step external actions and tool use",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "we find much larger gains from AI usage on non-agentic tasks... but only $0.18 per minute on agentic tasks",
+   "page": 10,
+   "label": "Agentic vs non-agentic tasks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "agentic tasks versus non-agentic tasks",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "across three high-skill domains: management, data analysis, and consulting.",
+   "page": 2,
+   "label": "Consultants",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Consultants",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants were stratified roughly evenly across three high-skill domains: Management, Consulting, and Data Analysis.",
+   "page": 5,
+   "label": "Data Analysts",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Data Analysts",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "across all professions in our sample (Consultants, Data Analysts, and Managers).",
+   "page": 7,
+   "label": "Managers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Managers",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

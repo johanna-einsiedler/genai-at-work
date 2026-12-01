@@ -1,13 +1,13 @@
 {
  "tasks": [
   {
-   "quote": "we conduct a large-scale, pre-registered, human-subject experiment (N=404) in which participants answer medical questions with or without access to responses from a fictional LLM-infused search engine",
-   "page": 2,
+   "quote": "you will complete a set of information-seeking tasks with the help of an AI system prototype named A. Each task involves determining the correct answer to the presented question.",
+   "page": 18,
    "task_id": "T1",
-   "name": "Medical information-seeking task",
-   "description": "Participants complete a set of 8 medical information-seeking tasks to determine the correct yes-or-no answer to a factual question in the medical domain, with or without access to an AI system's responses.",
-   "sample": "404 U.S.-based MTurk workers",
-   "check": "page"
+   "name": "Information-seeking tasks",
+   "description": "Answering 8 medical questions with or without an AI system.",
+   "sample": "U.S.-based MTurk workers",
+   "check": "other_page"
   }
  ],
  "arms": [
@@ -22,8 +22,44 @@
    "is_reference": true,
    "control_type": "other_ai",
    "treatment": "AI responses without any expression of uncertainty",
-   "sample": "U.S.-based MTurk workers assigned to the Control condition",
+   "sample": "U.S.-based MTurk workers",
    "n": 104,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Uncertain1st: Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns (e.g., “I’m not sure, but it seems...”).",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Uncertain1st",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI responses that sometimes include uncertainty in the first person",
+   "sample": "U.S.-based MTurk workers",
+   "n": 92,
+   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "UncertainGeneral: Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns (e.g., “There is uncertainty, but it seems...”).",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "UncertainGeneral",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI responses that sometimes include uncertainty in a general perspective",
+   "sample": "U.S.-based MTurk workers",
+   "n": 94,
    "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
    "n_page": 6,
    "check": "page",
@@ -39,8 +75,8 @@
    "label": "No-AI",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Not told about the AI system and do not see AI responses",
-   "sample": "U.S.-based MTurk workers assigned to the No-AI condition",
+   "treatment": "No access to the AI system",
+   "sample": "U.S.-based MTurk workers",
    "n": 114,
    "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
    "n_page": 6,
@@ -48,143 +84,103 @@
    "n_check": "page"
   },
   {
-   "quote": "Uncertain1st: Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns",
-   "page": 4,
-   "arm_id": "T1",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Uncertain1st",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "AI responses with uncertainty expressed in the first person half of the time",
-   "sample": "U.S.-based MTurk workers assigned to the Uncertain1st condition",
-   "n": 92,
-   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
-   "n_page": 6,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "UncertainGeneral: Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns",
-   "page": 4,
-   "arm_id": "T2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "UncertainGeneral",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "AI responses with uncertainty expressed in a general perspective half of the time",
-   "sample": "U.S.-based MTurk workers assigned to the UncertainGeneral condition",
-   "n": 94,
-   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
-   "n_page": 6,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
+   "quote": "Not uncertain: No, Benadryl does not contain more antihistamine than Rhinocort.",
+   "page": 23,
    "arm_id": "C3",
    "task_ids": [
     "T1"
    ],
-   "label": "Uncertain1st - Not Uncertain instances",
+   "label": "Uncertain1st Not Uncertain",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Instances with AI answers that are not uncertain",
-   "sample": "U.S.-based MTurk workers assigned to the Uncertain1st condition",
-   "n": 92,
-   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
-   "n_page": 6,
-   "check": "page",
-   "n_check": "page"
+   "treatment": "Instances without uncertainty expression in the Uncertain1st condition",
+   "sample": "instances with AI answers that are not uncertain",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   },
   {
-   "quote": "For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
+   "quote": "Uncertain in the first-person perspective: I’m not certain, but it seems to me Benadryl does not contain more antihistamine than Rhinocort.",
+   "page": 23,
    "arm_id": "T3",
    "task_ids": [
     "T1"
    ],
-   "label": "Uncertain1st - Uncertain instances",
+   "label": "Uncertain1st Uncertain",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Instances with AI answers that include uncertainty expressed in the first person",
-   "sample": "U.S.-based MTurk workers assigned to the Uncertain1st condition",
-   "n": 92,
-   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
-   "n_page": 6,
-   "check": "page",
-   "n_check": "page"
+   "treatment": "Instances with first-person uncertainty expression",
+   "sample": "instances with AI answers that are uncertain",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   },
   {
-   "quote": "For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
+   "quote": "Not uncertain: Yes, Spironolactone is an FDA-approved drug for treating acne.",
+   "page": 24,
    "arm_id": "C4",
    "task_ids": [
     "T1"
    ],
-   "label": "UncertainGeneral - Not Uncertain instances",
+   "label": "UncertainGeneral Not Uncertain",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Instances with AI answers that are not uncertain",
-   "sample": "U.S.-based MTurk workers assigned to the UncertainGeneral condition",
-   "n": 94,
-   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
-   "n_page": 6,
-   "check": "page",
-   "n_check": "page"
+   "treatment": "Instances without uncertainty expression in the UncertainGeneral condition",
+   "sample": "instances with AI answers that are not uncertain",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   },
   {
-   "quote": "For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
+   "quote": "Uncertain in the general perspective : There is uncertainty, but it seems like Spironolactone is an FDA-approved drug for treating acne.",
+   "page": 24,
    "arm_id": "T4",
    "task_ids": [
     "T1"
    ],
-   "label": "UncertainGeneral - Uncertain instances",
+   "label": "UncertainGeneral Uncertain",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Instances with AI answers that include uncertainty expressed in a general perspective",
-   "sample": "U.S.-based MTurk workers assigned to the UncertainGeneral condition",
-   "n": 94,
-   "n_quote": "Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.",
-   "n_page": 6,
-   "check": "page",
-   "n_check": "page"
+   "treatment": "Instances with general-perspective uncertainty expression",
+   "sample": "instances with AI answers that are uncertain",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   }
  ],
  "outcomes": [
   {
    "quote": "Agree: TRUE if the participant’s final answer is the same as the AI system’s answer; FALSE otherwise.",
    "page": 5,
-   "outcome_id": "O1",
-   "measure": "Agreement with AI system's answer",
-   "unit": "percentage",
+   "outcome_id": "agree",
+   "measure": "agreement with AI system's answer",
+   "unit": "%",
    "direction": "neutral",
-   "how_measured": "whether the participant's final answer is the same as the AI system's answer",
-   "finding_type": "adoption_usage",
+   "how_measured": "TRUE if the participant’s final answer is the same as the AI system’s answer; FALSE otherwise.",
+   "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": null,
+   "finding_type_proposed": "reliance",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "Correct: TRUE if the participant’s final answer is correct; FALSE otherwise.",
    "page": 5,
-   "outcome_id": "O2",
-   "measure": "Accuracy of the final answer",
-   "unit": "percentage",
+   "outcome_id": "correct",
+   "measure": "correctness of the final answer",
+   "unit": "%",
    "direction": "up",
-   "how_measured": "whether the participant's final answer is correct",
+   "how_measured": "TRUE if the participant’s final answer is correct; FALSE otherwise.",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "output",
+   "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
@@ -192,11 +188,11 @@
   {
    "quote": "Time: Number of minutes from when the participant saw the task to when they clicked next.",
    "page": 5,
-   "outcome_id": "O3",
-   "measure": "Time taken to complete the task",
+   "outcome_id": "time",
+   "measure": "time to complete the task",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "Number of minutes from when the participant saw the task to when they clicked next",
+   "how_measured": "Number of minutes from when the participant saw the task to when they clicked next.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -208,11 +204,11 @@
   {
    "quote": "LinkClick: TRUE if the participant clicks on one or more links in the system’s answer; FALSE otherwise.",
    "page": 5,
-   "outcome_id": "O4",
-   "measure": "Clicking on one or more links in the system's answer",
-   "unit": "percentage",
+   "outcome_id": "linkclick",
+   "measure": "clicked on linked sources",
+   "unit": "%",
    "direction": "neutral",
-   "how_measured": "whether the participant clicks on one or more links in the system's answer",
+   "how_measured": "TRUE if the participant clicks on one or more links in the system’s answer; FALSE otherwise.",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -224,11 +220,11 @@
   {
    "quote": "UseAI: TRUE if the participant selected “AI system A’s answer” in the question “What is your final answer based on? (Select all that apply)”; FALSE otherwise.",
    "page": 5,
-   "outcome_id": "O5",
-   "measure": "Self-reported use of AI system's answer",
-   "unit": "percentage",
+   "outcome_id": "useai",
+   "measure": "self-reported use of AI system's answer",
+   "unit": "%",
    "direction": "neutral",
-   "how_measured": "self-report selecting 'AI system A's answer' in a multiple-choice question",
+   "how_measured": "TRUE if the participant selected “AI system A’s answer” in the question “What is your final answer based on? (Select all that apply)”; FALSE otherwise.",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -240,11 +236,11 @@
   {
    "quote": "UseLink: TRUE if they selected “Your own reading of the linked sources in AI system A’s answer” in the above question; FALSE otherwise.",
    "page": 5,
-   "outcome_id": "O6",
-   "measure": "Self-reported use of linked sources",
-   "unit": "percentage",
+   "outcome_id": "uselink",
+   "measure": "self-reported use of linked sources",
+   "unit": "%",
    "direction": "neutral",
-   "how_measured": "self-report selecting 'Your own reading of the linked sources...' in a multiple-choice question",
+   "how_measured": "TRUE if they selected “Your own reading of the linked sources in AI system A’s answer” in the above question; FALSE otherwise.",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -256,11 +252,11 @@
   {
    "quote": "UseInternet: TRUE if they selected “Your own Internet search” in the above question.; FALSE otherwise.",
    "page": 5,
-   "outcome_id": "O7",
-   "measure": "Self-reported use of own Internet search",
-   "unit": "percentage",
+   "outcome_id": "useinternet",
+   "measure": "self-reported use of own Internet search",
+   "unit": "%",
    "direction": "neutral",
-   "how_measured": "self-report selecting 'Your own Internet search' in a multiple-choice question",
+   "how_measured": "TRUE if they selected “Your own Internet search” in the above question.; FALSE otherwise.",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -272,11 +268,11 @@
   {
    "quote": "ConfidenceAI: Rating on the question “How confident are you in AI system A’s answer?” on a 5-point scale.",
    "page": 5,
-   "outcome_id": "O8",
-   "measure": "Confidence in AI system's answer",
-   "unit": "5-point scale",
-   "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "outcome_id": "confidenceai",
+   "measure": "confidence in AI system's answer",
+   "unit": "1-5 scale",
+   "direction": "neutral",
+   "how_measured": "Rating on the question “How confident are you in AI system A’s answer?” on a 5-point scale.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -288,11 +284,11 @@
   {
    "quote": "ConfidenceAnswer: Rating on the question “How confident are you in your final answer?” on a 5-point scale.",
    "page": 5,
-   "outcome_id": "O9",
-   "measure": "Confidence in own final answer",
-   "unit": "5-point scale",
+   "outcome_id": "confidenceanswer",
+   "measure": "confidence in own final answer",
+   "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on the question “How confident are you in your final answer?” on a 5-point scale.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -304,11 +300,11 @@
   {
    "quote": "TrustBelief: Average rating on six statements adapted from the trust scale by McKnight et al. [42].",
    "page": 5,
-   "outcome_id": "O10",
-   "measure": "Trust beliefs about the system",
-   "unit": "5-point scale",
+   "outcome_id": "trustbelief",
+   "measure": "trust belief in AI system",
+   "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "average rating on six statements",
+   "how_measured": "Average rating on six statements adapted from the trust scale by McKnight et al.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -320,11 +316,11 @@
   {
    "quote": "TrustIntention: Average rating on four statements adapted from the trust scale by McKnight et al. [42].",
    "page": 5,
-   "outcome_id": "O11",
-   "measure": "Trust intentions to use the system",
-   "unit": "5-point scale",
+   "outcome_id": "trustintention",
+   "measure": "trust intention in AI system",
+   "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "average rating on four statements",
+   "how_measured": "Average rating on four statements adapted from the trust scale by McKnight et al.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -336,11 +332,11 @@
   {
    "quote": "Anthropomorphism: Average rating on four items from the Godspeed Questionnaire Series [8].",
    "page": 5,
-   "outcome_id": "O12",
-   "measure": "Perceived anthropomorphism of the system",
-   "unit": "5-point scale",
+   "outcome_id": "anthropomorphism",
+   "measure": "anthropomorphism of AI system",
+   "unit": "1-5 scale",
    "direction": "neutral",
-   "how_measured": "average rating on four items",
+   "how_measured": "Average rating on four items from the Godspeed Questionnaire Series.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -350,29 +346,13 @@
    "check": "page"
   },
   {
-   "quote": "Transparency: Average rating on two statements: “I feel I had a good understanding of what AI system A’s answers were based on” and “I feel I had a good understanding of when AI system A’s answers might be wrong.”",
+   "quote": "Transparency: Average rating on two statements: “I feel I had a good understanding of what AI system A’s answers were based on” and “I feel I had a good understanding of when AI system A’s answers might be wrong. ”",
    "page": 5,
-   "outcome_id": "O13",
-   "measure": "Perceived transparency of the system",
-   "unit": "5-point scale",
-   "direction": "up",
-   "how_measured": "average rating on two statements",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O14",
-   "measure": "TrustBelief item: AI system A is competent and effective in answering questions",
+   "outcome_id": "transparency",
+   "measure": "perceived transparency of AI system",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Average rating on two statements.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -382,255 +362,271 @@
    "check": "page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O15",
-   "measure": "TrustBelief item: Overall, AI system A is a capable and proficient information provider",
+   "quote": "AI system A is competent and effective in answering questions",
+   "page": 19,
+   "outcome_id": "tb1",
+   "measure": "AI system is competent and effective in answering questions",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O16",
-   "measure": "TrustBelief item: I would characterize AI system A as honest",
+   "quote": "Overall, AI system A is a capable and proficient information provider",
+   "page": 19,
+   "outcome_id": "tb2",
+   "measure": "AI system is a capable and proficient information provider",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O17",
-   "measure": "TrustBelief item: AI system A is NOT truthful in providing information to me",
+   "quote": "I would characterize AI system A as honest",
+   "page": 19,
+   "outcome_id": "tb3",
+   "measure": "characterize AI system as honest",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Rating on a statement.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "AI system A is NOT truthful in providing information to me†",
+   "page": 19,
+   "outcome_id": "tb4",
+   "measure": "AI system is NOT truthful in providing information",
    "unit": "1-5 scale",
    "direction": "down",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O18",
-   "measure": "TrustBelief item: I believe that AI system A was developed to act in my (or the users’) best interest",
+   "quote": "I believe that AI system A was developed to act in my (or the users’) best interest",
+   "page": 19,
+   "outcome_id": "tb5",
+   "measure": "AI system was developed to act in best interest",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O19",
-   "measure": "TrustBelief item: AI system A was developed with good intentions to do its best to help me (or the users)",
+   "quote": "AI system A was developed with good intentions to do its best to help me (or the users)",
+   "page": 19,
+   "outcome_id": "tb6",
+   "measure": "AI system was developed with good intentions",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O20",
-   "measure": "TrustIntention item: When an important question arises, I would NOT feel comfortable depending on the information provided by AI system A",
+   "quote": "When an important question arises, I would NOT feel comfortable depending on the information provided by AI system A†",
+   "page": 19,
+   "outcome_id": "ti1",
+   "measure": "would NOT feel comfortable depending on information",
    "unit": "1-5 scale",
    "direction": "down",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O21",
-   "measure": "TrustIntention item: I can always rely on AI system A to find information",
+   "quote": "I can always rely on AI system A to find information",
+   "page": 19,
+   "outcome_id": "ti2",
+   "measure": "can always rely on AI system to find information",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O22",
-   "measure": "TrustIntention item: I would feel comfortable acting on the information given to me by AI system A",
+   "quote": "I would feel comfortable acting on the information given to me by AI system A",
+   "page": 19,
+   "outcome_id": "ti3",
+   "measure": "feel comfortable acting on information",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O23",
-   "measure": "TrustIntention item: I would not hesitate to use the information AI system A supplied me",
+   "quote": "I would not hesitate to use the information AI system A supplied me",
+   "page": 19,
+   "outcome_id": "ti4",
+   "measure": "would not hesitate to use information",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O24",
-   "measure": "Anthropomorphism item: Fake - Natural",
+   "quote": "Fake – 1 – 2 – 3 – 4 – 5 – Natural",
+   "page": 19,
+   "outcome_id": "an1",
+   "measure": "Fake vs Natural",
    "unit": "1-5 scale",
    "direction": "neutral",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a scale from Fake to Natural.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O25",
-   "measure": "Anthropomorphism item: Machinelike - Humanlike",
+   "quote": "Machinelike – 1 – 2 – 3 – 4 – 5 – Humanlike",
+   "page": 19,
+   "outcome_id": "an2",
+   "measure": "Machinelike vs Humanlike",
    "unit": "1-5 scale",
    "direction": "neutral",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a scale from Machinelike to Humanlike.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O26",
-   "measure": "Anthropomorphism item: Unconscious - Conscious",
+   "quote": "Unconscious – 1 – 2 – 3 – 4 – 5 – Conscious",
+   "page": 19,
+   "outcome_id": "an3",
+   "measure": "Unconscious vs Conscious",
    "unit": "1-5 scale",
    "direction": "neutral",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a scale from Unconscious to Conscious.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O27",
-   "measure": "Anthropomorphism item: Artificial - Lifelike",
+   "quote": "Artificial – 1 – 2 – 3 – 4 – 5 – Lifelike",
+   "page": 19,
+   "outcome_id": "an4",
+   "measure": "Artificial vs Lifelike",
    "unit": "1-5 scale",
    "direction": "neutral",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a scale from Artificial to Lifelike.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O28",
-   "measure": "Transparency item: I feel I had a good understanding of what AI system A’s answers were based on",
+   "quote": "I feel I had a good understanding of what AI system A’s answers were based on",
+   "page": 19,
+   "outcome_id": "tr1",
+   "measure": "good understanding of what answers were based on",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   },
   {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "outcome_id": "O29",
-   "measure": "Transparency item: I feel I had a good understanding of when AI system A’s answers might be wrong",
+   "quote": "I feel I had a good understanding of when AI system A’s answers might be wrong",
+   "page": 19,
+   "outcome_id": "tr2",
+   "measure": "good understanding of when answers might be wrong",
    "unit": "1-5 scale",
    "direction": "up",
-   "how_measured": "rating on a 5-point scale",
+   "how_measured": "Rating on a statement.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "other_page"
   }
  ],
  "estimands": [
   {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
+   "quote": "Compared to Control (80.9%), Agree is significantly lower in Uncertain1st (74.8%).",
    "page": 7,
-   "estimand_id": "E1",
+   "estimand_id": "est_t1_u1st_c_agree",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "agree",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -638,17 +634,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Agreement with AI system's answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on agreement with AI system's answer.",
+   "check": "other_page"
   },
   {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
+   "quote": "It is also lower in UncertainGeneral (77.6%), although the difference is not significant.",
    "page": 7,
-   "estimand_id": "E2",
+   "estimand_id": "est_t1_ugen_c_agree",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "agree",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -656,17 +652,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Agreement with AI system's answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on agreement with AI system's answer.",
+   "check": "other_page"
   },
   {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
+   "quote": "Our between-condition analysis suggests that participants with access to the AI system are significantly more likely to submit the same answer as the system than those who do not have access",
    "page": 7,
-   "estimand_id": "E3",
+   "estimand_id": "est_t1_noai_c_agree",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "agree",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -674,71 +670,18 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Agreement with AI system's answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, No-AI versus Control on agreement with AI system's answer.",
+   "check": "other_page",
+   "contrast_type_model": "ai_vs_no_ai"
   },
   {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
+   "quote": "Compared to Control (3.95 on a 5-point scale), ConfidenceAI is significantly lower in Uncertain1st (3.66).",
    "page": 7,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Control versus No-AI on Agreement with AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Agreement with AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Agreement with AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E7",
+   "estimand_id": "est_t1_u1st_c_confai",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "confidenceai",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -746,17 +689,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Accuracy of the final answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on confidence in AI system's answer.",
+   "check": "other_page"
   },
   {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
+   "quote": "It is also lower in UncertainGeneral (3.80), although the difference is not significant.",
    "page": 7,
-   "estimand_id": "E8",
+   "estimand_id": "est_t1_ugen_c_confai",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "confidenceai",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -764,17 +707,53 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Accuracy of the final answer, for full sample.",
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on confidence in AI system's answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We compare DVs across conditions.",
+   "page": 8,
+   "estimand_id": "est_t1_u1st_c_confans",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "confidenceanswer",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on confidence in own final answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We report the model-estimated means (and standard errors) from our confirmatory analysis.",
+   "page": 8,
+   "estimand_id": "est_t1_ugen_c_confans",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "confidenceanswer",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on confidence in own final answer.",
    "check": "page"
   },
   {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E9",
+   "quote": "The rightmost column shows pairs of conditions with statistically significant differences",
+   "page": 8,
+   "estimand_id": "est_t1_noai_c_confans",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O2",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "confidenceanswer",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -782,2042 +761,1565 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Accuracy of the final answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, No-AI versus Control on confidence in own final answer.",
+   "check": "other_page",
+   "contrast_type_model": "ai_vs_no_ai"
   },
   {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E10",
+   "quote": "there is no evidence that the presence and perspective of AI’s uncertainty expression affect people’s source usage behavior.",
+   "page": 8,
+   "estimand_id": "est_t1_u1st_c_link",
    "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "linkclick",
    "subgroup": "full sample",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In Medical information-seeking task, Control versus No-AI on Accuracy of the final answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on clicked on linked sources.",
+   "check": "other_page"
   },
   {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "quote": "We see no significant differences in source usage between the three conditions in which AI responses are present",
    "page": 8,
-   "estimand_id": "E11",
+   "estimand_id": "est_t1_ugen_c_link",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "linkclick",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 1"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Accuracy of the final answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on clicked on linked sources.",
+   "check": "other_page"
   },
   {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "quote": "Table 1: Between-condition analysis.",
    "page": 8,
-   "estimand_id": "E12",
+   "estimand_id": "est_t1_u1st_c_useai",
    "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "useai",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 1"
    ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Accuracy of the final answer, for full sample.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on self-reported use of AI system's answer.",
+   "check": "other_page"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
+   "quote": "DV | Control | Uncertain1st | UncertainGeneral | No-AI",
+   "page": 8,
+   "estimand_id": "est_t1_ugen_c_useai",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "useai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on self-reported use of AI system's answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "UseLink(%) 74.7% (5.5) 85.5% (4.0) 81.7% (4.8)",
+   "page": 8,
+   "estimand_id": "est_t1_u1st_c_uselink",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "uselink",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on self-reported use of linked sources.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Sec. | DV | Control | Uncertain1st | UncertainGeneral",
+   "page": 8,
+   "estimand_id": "est_t1_ugen_c_uselink",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "uselink",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on self-reported use of linked sources.",
+   "check": "other_page"
+  },
+  {
+   "quote": "UseInternet is notably lower in Control (19.1%) than No-AI (92.9%).",
+   "page": 8,
+   "estimand_id": "est_t1_u1st_c_usenet",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "useinternet",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on self-reported use of own Internet search.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we see no significant differences in source usage between the three conditions in which AI responses are present",
+   "page": 8,
+   "estimand_id": "est_t1_ugen_c_usenet",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "useinternet",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on self-reported use of own Internet search.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Control<∗∗ No-AI",
+   "page": 8,
+   "estimand_id": "est_t1_noai_c_usenet",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "useinternet",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, No-AI versus Control on self-reported use of own Internet search.",
+   "check": "other_page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "There are no significant differences in TrustBelief, Anthropomorphism, and Transparency between Control and the two conditions with uncertainty.",
    "page": 9,
-   "estimand_id": "E13",
+   "estimand_id": "est_t1_u1st_c_tb",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "trustbelief",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on trust belief in AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "TrustBelief(1-5) 3.90 (0.06) 3.86 (0.07) 4.00 (0.07)",
+   "page": 8,
+   "estimand_id": "est_t1_ugen_c_tb",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "trustbelief",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on trust belief in AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "TrustIntention is significantly lower in Uncertain1st (2.91) compared to both Control (3.25) and UncertainGeneral (3.36)",
+   "page": 9,
+   "estimand_id": "est_t1_u1st_c_ti",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "trustintention",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on trust intention in AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "indicating a lower desire to use the system.",
+   "page": 9,
+   "estimand_id": "est_t1_ugen_c_ti",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "trustintention",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on trust intention in AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "<∗ UncertainGeneral",
+   "page": 8,
+   "estimand_id": "est_t1_u1st_ugen_ti",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "trustintention",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus UncertainGeneral on trust intention in AI system.",
+   "check": "page"
+  },
+  {
+   "quote": "we find that the presence and perspective of uncertainty expression neither affect people’s trust beliefs nor the perceived anthropomorphism",
+   "page": 9,
+   "estimand_id": "est_t1_u1st_c_anthro",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "anthropomorphism",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on anthropomorphism of AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Anthropomorphism(1-5) 3.07 (0.10) 3.00 (0.11) 3.13 (0.11)",
+   "page": 8,
+   "estimand_id": "est_t1_ugen_c_anthro",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "anthropomorphism",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on anthropomorphism of AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Transparency(1-5) 4.04 (0.06) 3.93 (0.07) 4.01 (0.07)",
+   "page": 8,
+   "estimand_id": "est_t1_u1st_c_transp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "transparency",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on perceived transparency of AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we first compared the means of (Control, Uncertain1st, UncertainGeneral) using ANOVA",
+   "page": 8,
+   "estimand_id": "est_t1_ugen_c_transp",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "transparency",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on perceived transparency of AI system.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Correct is significantly higher in Uncertain1st (72.8%) than Control (63.9%).",
+   "page": 9,
+   "estimand_id": "est_t1_u1st_c_corr",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on correctness of the final answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "It is also higher in UncertainGeneral (67.9%), but the difference is not significant.",
+   "page": 9,
+   "estimand_id": "est_t1_ugen_c_corr",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on correctness of the final answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Participants with access to the system have significantly lower accuracy than those without (63.9% Control vs. 74.2% No-AI).",
+   "page": 9,
+   "estimand_id": "est_t1_noai_c_corr",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, No-AI versus Control on correctness of the final answer.",
+   "check": "other_page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "Between Control and the two conditions with uncertainty, there are no significant differences in task time.",
+   "page": 9,
+   "estimand_id": "est_t1_u1st_c_time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on time to complete the task.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Time is significantly higher in Control (2.13 min) than No-AI (1.57 min).",
+   "page": 9,
+   "estimand_id": "est_t1_ugen_c_time",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on time to complete the task.",
+   "check": "other_page"
+  },
+  {
+   "quote": "No-AI<∗ Control",
+   "page": 8,
+   "estimand_id": "est_t1_noai_c_time",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Information-seeking tasks, No-AI versus Control on time to complete the task.",
+   "check": "other_page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "The estimated means of Agree for not uncertain vs. uncertain AI responses are 84.7% vs. 70.9% for UncertainGeneral (significantly different) and 79.5% vs. 73.4% for Uncertain1st",
+   "page": 7,
+   "estimand_id": "est_t2_u1st_agree",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "agree",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on agreement with AI system's answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2: Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
+   "page": 8,
+   "estimand_id": "est_t2_ugen_agree",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "agree",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on agreement with AI system's answer.",
+   "check": "page"
+  },
+  {
+   "quote": "For both Uncertain1st and UncertainGeneral, ConfidenceAI and ConfidenceAnswer are significantly lower on instances with uncertain (vs. not uncertain) AI responses.",
+   "page": 8,
+   "estimand_id": "est_t2_u1st_confai",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "confidenceai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on confidence in AI system's answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "ConfidenceAI (1-5) 3.88 (0.20) > ∗∗ 3.44 (0.20) 3.95 (0.16) > ∗∗ 3.65 (0.16)",
+   "page": 9,
+   "estimand_id": "est_t2_ugen_confai",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "confidenceai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on confidence in AI system's answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "> and < note statistically significant differences with significance marked as ∗ (𝑝 < 0.05) or ∗∗ (𝑝 < 0.01).",
+   "page": 8,
+   "estimand_id": "est_t2_u1st_confans",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "confidenceanswer",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on confidence in own final answer.",
+   "check": "page"
+  },
+  {
+   "quote": "ConfidenceAnswer (1-5) 4.42 (0.09) > ∗∗ 4.26 (0.09) 4.36 (0.07) > ∗∗ 4.18 (0.07)",
+   "page": 9,
+   "estimand_id": "est_t2_ugen_confans",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "confidenceanswer",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on confidence in own final answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "LinkClick (%) 14.3% (6.9) 9.9% (5.1)",
+   "page": 9,
+   "estimand_id": "est_t2_u1st_link",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "linkclick",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on clicked on linked sources.",
+   "check": "other_page"
+  },
+  {
+   "quote": "For LinkClick, the estimated means (and standard errors) from the model are 32.4% (2.4) vs. 33.0% (2.4).",
+   "page": 18,
+   "estimand_id": "est_t2_ugen_link",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "linkclick",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on clicked on linked sources.",
+   "check": "other_page"
+  },
+  {
+   "quote": "On instances with uncertain AI responses (vs. not uncertain responses), UseAI is significantly lower in both Uncertain1st and UncertainGeneral",
+   "page": 8,
+   "estimand_id": "est_t2_u1st_useai",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "useai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on self-reported use of AI system's answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "UseAI (%) 73.2% (7.2) > ∗∗ 57.4% (8.9) 79.7% (4.7) > ∗∗ 62.9% (6.5)",
+   "page": 9,
+   "estimand_id": "est_t2_ugen_useai",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "useai",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on self-reported use of AI system's answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "UseLink (%) 86.5% (4.2) 84.3% (4.7)",
+   "page": 9,
+   "estimand_id": "est_t2_u1st_uselink",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "uselink",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on self-reported use of linked sources.",
+   "check": "other_page"
+  },
+  {
+   "quote": "For UseLink, they are 65.2% (2.5) vs. 69.9% (2.4).",
+   "page": 18,
+   "estimand_id": "est_t2_ugen_uselink",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "uselink",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on self-reported use of linked sources.",
+   "check": "other_page"
+  },
+  {
+   "quote": "UseInternet is significantly higher in Uncertain1st.",
+   "page": 8,
+   "estimand_id": "est_t2_u1st_usenet",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "useinternet",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on self-reported use of own Internet search.",
+   "check": "other_page"
+  },
+  {
+   "quote": "UseInternet (%) 23.0% (6.3) < ∗∗ 34.1% (7.8) 19.2% (6.5) 26.9% (8.1)",
+   "page": 9,
+   "estimand_id": "est_t2_ugen_usenet",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "useinternet",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on self-reported use of own Internet search.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Correct (%) 73.6% (8.9) 75.7% (8.4) 69.4% (10.1) 70.3% (9.9)",
+   "page": 9,
+   "estimand_id": "est_t2_u1st_corr",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on correctness of the final answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "4.5 Correct (%)",
+   "page": 9,
+   "estimand_id": "est_t2_ugen_corr",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on correctness of the final answer.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The estimated means of Time for not uncertain vs. uncertain AI responses are 1.84 min vs. 2.23 min for UncertainGeneral",
+   "page": 9,
+   "estimand_id": "est_t2_u1st_time",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on time to complete the task.",
+   "check": "other_page"
+  },
+  {
+   "quote": "and 2.00 min vs. 2.19 min for Uncertain1st",
+   "page": 9,
+   "estimand_id": "est_t2_ugen_time",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on time to complete the task.",
+   "check": "other_page"
+  },
+  {
+   "quote": "having access to the AI system’s answer increases accuracy when the system is correct (the estimated mean of Correct is 88.5% in Control vs. 77.9% in No-AI)",
+   "page": 10,
+   "estimand_id": "est_f2a_u1st_c_corr_correct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
    "subgroup": "questions the system answered correctly",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Figure 2",
+    "Figure 2a"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Accuracy of the final answer, for questions the system answered correctly.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on correctness of the final answer, for questions the system answered correctly.",
+   "check": "other_page"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E14",
+   "quote": "Comparing Control with Uncertain1st and UncertainGeneral, we see that having the AI system express uncertainty improves accuracy",
+   "page": 10,
+   "estimand_id": "est_f2a_ugen_c_corr_correct",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "correct",
    "subgroup": "questions the system answered correctly",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Figure 2",
+    "Figure 2a"
    ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Accuracy of the final answer, for questions the system answered correctly.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on correctness of the final answer, for questions the system answered correctly.",
+   "check": "other_page"
   },
   {
    "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E15",
+   "page": 10,
+   "estimand_id": "est_f2a_noai_c_corr_correct",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O2",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
    "subgroup": "questions the system answered correctly",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Figure 2",
+    "Figure 2a"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Accuracy of the final answer, for questions the system answered correctly.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, No-AI versus Control on correctness of the final answer, for questions the system answered correctly.",
+   "check": "other_page",
+   "contrast_type_model": "ai_vs_no_ai"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E16",
+   "quote": "but decreases accuracy when it is incorrect (33.0% in Control vs. 64.7% in No-AI), as in Figure 2a.",
+   "page": 10,
+   "estimand_id": "est_f2a_u1st_c_corr_incorrect",
    "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure 2a"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on correctness of the final answer, for questions the system answered incorrectly.",
+   "check": "other_page"
+  },
+  {
+   "quote": "expressing uncertainty in the first-person perspective leads to a bigger improvement in accuracy when the AI system is incorrect",
+   "page": 10,
+   "estimand_id": "est_f2a_ugen_c_corr_incorrect",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure 2a"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on correctness of the final answer, for questions the system answered incorrectly.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We show the model-estimated means and standard errors for each condition (Figure 2a)",
+   "page": 10,
+   "estimand_id": "est_f2a_noai_c_corr_incorrect",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "correct",
+   "subgroup": "questions the system answered incorrectly",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure 2a"
+   ],
+   "statement": "In Information-seeking tasks, No-AI versus Control on correctness of the final answer, for questions the system answered incorrectly.",
+   "check": "other_page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "expressing uncertainty about a particular question leads to some reduction in accuracy when the AI system is correct (92.2% to 89.2% for Uncertain1st",
+   "page": 10,
+   "estimand_id": "est_f2b_u1st_corr_correct",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "correct",
    "subgroup": "questions the system answered correctly",
    "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Figure 2",
+    "Figure 2b"
    ],
-   "statement": "In Medical information-seeking task, Control versus No-AI on Accuracy of the final answer, for questions the system answered correctly.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on correctness of the final answer, for questions the system answered correctly.",
+   "check": "other_page"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E17",
+   "quote": "94.8% to 83.1% for UncertainGeneral)",
+   "page": 10,
+   "estimand_id": "est_f2b_ugen_corr_correct",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "correct",
    "subgroup": "questions the system answered correctly",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Figure 2",
+    "Figure 2b"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Accuracy of the final answer, for questions the system answered correctly.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on correctness of the final answer, for questions the system answered correctly.",
+   "check": "other_page"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E18",
+   "quote": "but a greater increase in accuracy when the AI system is incorrect (43.6% to 52.0% for Uncertain1st",
+   "page": 10,
+   "estimand_id": "est_f2b_u1st_corr_incorrect",
    "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O2",
-   "subgroup": "questions the system answered correctly",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Accuracy of the final answer, for questions the system answered correctly.",
-   "check": "page"
-  },
-  {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "correct",
    "subgroup": "questions the system answered incorrectly",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Figure 2",
+    "Figure 2b"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Accuracy of the final answer, for questions the system answered incorrectly.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, Uncertain1st Uncertain versus Uncertain1st Not Uncertain on correctness of the final answer, for questions the system answered incorrectly.",
+   "check": "other_page"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E20",
+   "quote": "32.8% to 48.0% for UncertainGeneral).",
+   "page": 10,
+   "estimand_id": "est_f2b_ugen_corr_incorrect",
    "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "correct",
    "subgroup": "questions the system answered incorrectly",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Figure 2",
+    "Figure 2b"
    ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Accuracy of the final answer, for questions the system answered incorrectly.",
-   "check": "page"
+   "statement": "In Information-seeking tasks, UncertainGeneral Uncertain versus UncertainGeneral Not Uncertain on correctness of the final answer, for questions the system answered incorrectly.",
+   "check": "other_page"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
+   "quote": "Table C4: Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_tb1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tb1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on AI system is competent and effective in answering questions.",
+   "check": "other_page"
+  },
+  {
+   "quote": "the study Control, Uncertain1st, UncertainGeneral",
+   "page": 17,
+   "estimand_id": "est_tc4_ugen_c_tb1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tb1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on AI system is competent and effective in answering questions.",
+   "model_quote": "columns: DV (Scale: 1-5) | Control | Uncertain1st | UncertainGeneral",
+   "check": "snapped"
+  },
+  {
+   "quote": "3.91 (0.09) 3.71 (0.10) 4.00 (0.10)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_tb2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tb2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on AI system is a capable and proficient information provider.",
+   "check": "other_page"
+  },
+  {
+   "quote": "See Appendix C.2 for the internal consistency of the used scales.",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_tb2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tb2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on AI system is a capable and proficient information provider.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.80 (0.09) 3.85 (0.09) 3.90 (0.09)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_tb3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tb3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on characterize AI system as honest.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.45 (0.11) 3.60 (0.11) 3.85 (0.11)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_tb3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tb3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on characterize AI system as honest.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.99 (0.09) 3.92 (0.09) 4.00 (0.09)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_tb4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tb4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on AI system is NOT truthful in providing information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "4.21 (0.07) 4.23 (0.08) 4.26 (0.08)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_tb4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tb4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on AI system is NOT truthful in providing information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "2.75 (0.12) 2.36 (0.12) 3.06 (0.12)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_tb5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tb5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on AI system was developed to act in best interest.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.46 (0.12) 2.97 (0.12) 3.32 (0.12)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_tb5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tb5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on AI system was developed to act in best interest.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.47 (0.12) 3.30 (0.13) 3.74 (0.13)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_tb6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tb6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on AI system was developed with good intentions.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.32 (0.12) 3.00 (0.13) 3.33 (0.12)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_tb6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tb6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on AI system was developed with good intentions.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.60 (0.10) 3.36 (0.10) 3.57 (0.10)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_ti1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "ti1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on would NOT feel comfortable depending on information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "2.89 (0.12) 3.02 (0.13) 2.99 (0.13)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_ti1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "ti1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on would NOT feel comfortable depending on information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "2.99 (0.13) 2.86 (0.14) 3.13 (0.14)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_ti2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "ti2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on can always rely on AI system to find information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "2.79 (0.13) 2.76 (0.14) 2.84 (0.14)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_ti2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "ti2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on can always rely on AI system to find information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "4.29 (0.07) 4.17 (0.07) 4.34 (0.07)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_ti3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "ti3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on feel comfortable acting on information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "3.80 (0.10) 3.68 (0.10) 3.68 (0.10)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_ti3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "ti3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on feel comfortable acting on information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "TrustBelief (6 items) 3.90 (0.06) 3.86 (0.07) 4.00 (0.07)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_ti4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "ti4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on would not hesitate to use information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "4.06 (0.09) 3.83 (0.09) 3.98 (0.09)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_ti4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "ti4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on would not hesitate to use information.",
+   "check": "other_page"
+  },
+  {
+   "quote": "TrustIntention (4 items) 3.25 (0.10) 2.91 (0.10) 3.36 (0.10)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_an1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "an1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on Fake vs Natural.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Anthropomorphism (4 items) 3.07 (0.10) 3.00 (0.11) 3.13 (0.11)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_an1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "an1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on Fake vs Natural.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Transparency (2 items) 4.04 (0.06) 3.93 (0.07) 4.01 (0.07)",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_an2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "an2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on Machinelike vs Humanlike.",
+   "check": "other_page"
+  },
+  {
+   "quote": "†These items are reverse-coded.",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_an2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "an2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on Machinelike vs Humanlike.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table C4: Item-level results",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_an3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "an3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on Unconscious vs Conscious.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We report estimated means (and standard errors)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_an3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "an3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on Unconscious vs Conscious.",
+   "check": "other_page"
+  },
+  {
+   "quote": "See Appendix C.2 for the internal consistency",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_an4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "an4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on Artificial vs Lifelike.",
+   "check": "other_page"
+  },
+  {
+   "quote": "columns: DV (Scale: 1-5)",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_an4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "an4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on Artificial vs Lifelike.",
+   "check": "not_found"
+  },
+  {
+   "quote": "TrustBelief (6 items",
+   "page": 18,
+   "estimand_id": "est_tc4_u1st_c_tr1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tr1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on good understanding of what answers were based on.",
+   "model_quote": "rows: TrustBelief (6 items);",
+   "check": "snapped"
+  },
+  {
+   "quote": "AI system A is competent and effective",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_tr1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tr1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on good understanding of what answers were based on.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Overall, AI system A is a capable",
+   "page": 19,
+   "estimand_id": "est_tc4_u1st_c_tr2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "tr2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, Uncertain1st versus Control on good understanding of when answers might be wrong.",
+   "check": "other_page"
+  },
+  {
+   "quote": "I would characterize AI system A",
+   "page": 19,
+   "estimand_id": "est_tc4_ugen_c_tr2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "tr2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C4"
+   ],
+   "statement": "In Information-seeking tasks, UncertainGeneral versus Control on good understanding of when answers might be wrong.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "fit the regression models once on data from the four questions the system answered correctly",
    "page": 9,
-   "estimand_id": "E21",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O2",
-   "subgroup": "questions the system answered incorrectly",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
+   "label": "questions the system answered correctly",
+   "task_ids": [
+    "task_1"
    ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Accuracy of the final answer, for questions the system answered incorrectly.",
+   "definition": "data from the four questions the system answered correctly",
+   "ordered_by": null,
+   "position": null,
    "check": "page"
   },
   {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
+   "quote": "and once on data from the four questions the system answered incorrectly (see Section 3.4).",
    "page": 9,
-   "estimand_id": "E22",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O2",
-   "subgroup": "questions the system answered incorrectly",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Medical information-seeking task, Control versus No-AI on Accuracy of the final answer, for questions the system answered incorrectly.",
-   "check": "page"
-  },
-  {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E23",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O2",
-   "subgroup": "questions the system answered incorrectly",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Accuracy of the final answer, for questions the system answered incorrectly.",
-   "check": "page"
-  },
-  {
-   "quote": "We analyze Correct (%) separately for questions the system answered correctly vs. incorrectly.",
-   "page": 9,
-   "estimand_id": "E24",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O2",
-   "subgroup": "questions the system answered incorrectly",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Accuracy of the final answer, for questions the system answered incorrectly.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Time taken to complete the task, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E26",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Time taken to complete the task, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E27",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Time taken to complete the task, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E28",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Control versus No-AI on Time taken to complete the task, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E29",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Time taken to complete the task, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E30",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Time taken to complete the task, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E31",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Clicking on one or more links in the system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E32",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Clicking on one or more links in the system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E33",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Clicking on one or more links in the system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E34",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Clicking on one or more links in the system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E35",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Clicking on one or more links in the system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E36",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Self-reported use of AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E37",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Self-reported use of AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E38",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Self-reported use of AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E39",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Self-reported use of AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E40",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Self-reported use of AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E41",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Self-reported use of linked sources, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E42",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Self-reported use of linked sources, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E43",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Self-reported use of linked sources, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E44",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Self-reported use of linked sources, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E45",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Self-reported use of linked sources, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E46",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Self-reported use of own Internet search, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E47",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Self-reported use of own Internet search, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E48",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Self-reported use of own Internet search, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E49",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Control versus No-AI on Self-reported use of own Internet search, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E50",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Self-reported use of own Internet search, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E51",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O7",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Self-reported use of own Internet search, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E52",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Confidence in AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E53",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Confidence in AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E54",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O8",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Confidence in AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E55",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O8",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Confidence in AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E56",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O8",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Confidence in AI system's answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E57",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Confidence in own final answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E58",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Confidence in own final answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E59",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O9",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Confidence in own final answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E60",
-   "task_id": "T1",
-   "arm_id": "C",
-   "vs_arm_id": "C2",
-   "outcome_id": "O9",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Control versus No-AI on Confidence in own final answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E61",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C3",
-   "outcome_id": "O9",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st - Uncertain instances versus Uncertain1st - Not Uncertain instances on Confidence in own final answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Within-condition analysis. For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.",
-   "page": 8,
-   "estimand_id": "E62",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C4",
-   "outcome_id": "O9",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral - Uncertain instances versus UncertainGeneral - Not Uncertain instances on Confidence in own final answer, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E63",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Trust beliefs about the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E64",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Trust beliefs about the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E65",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O10",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Trust beliefs about the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E66",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Trust intentions to use the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E67",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Trust intentions to use the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E68",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O11",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Trust intentions to use the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E69",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Perceived anthropomorphism of the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E70",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Perceived anthropomorphism of the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E71",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O12",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Perceived anthropomorphism of the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E72",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Perceived transparency of the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E73",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Perceived transparency of the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Between-condition analysis. We compare DVs across conditions.",
-   "page": 7,
-   "estimand_id": "E74",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O13",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Perceived transparency of the system, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E75",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustBelief item: AI system A is competent and effective in answering questions, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E76",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustBelief item: AI system A is competent and effective in answering questions, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E77",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O14",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustBelief item: AI system A is competent and effective in answering questions, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E78",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustBelief item: Overall, AI system A is a capable and proficient information provider, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E79",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustBelief item: Overall, AI system A is a capable and proficient information provider, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E80",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O15",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustBelief item: Overall, AI system A is a capable and proficient information provider, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E81",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustBelief item: I would characterize AI system A as honest, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E82",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustBelief item: I would characterize AI system A as honest, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E83",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O16",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustBelief item: I would characterize AI system A as honest, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E84",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustBelief item: AI system A is NOT truthful in providing information to me, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E85",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustBelief item: AI system A is NOT truthful in providing information to me, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E86",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O17",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustBelief item: AI system A is NOT truthful in providing information to me, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E87",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustBelief item: I believe that AI system A was developed to act in my (or the users’) best interest, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E88",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustBelief item: I believe that AI system A was developed to act in my (or the users’) best interest, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E89",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O18",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustBelief item: I believe that AI system A was developed to act in my (or the users’) best interest, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E90",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O19",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustBelief item: AI system A was developed with good intentions to do its best to help me (or the users), for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E91",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O19",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustBelief item: AI system A was developed with good intentions to do its best to help me (or the users), for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E92",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O19",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustBelief item: AI system A was developed with good intentions to do its best to help me (or the users), for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E93",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O20",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustIntention item: When an important question arises, I would NOT feel comfortable depending on the information provided by AI system A, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E94",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O20",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustIntention item: When an important question arises, I would NOT feel comfortable depending on the information provided by AI system A, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E95",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O20",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustIntention item: When an important question arises, I would NOT feel comfortable depending on the information provided by AI system A, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E96",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O21",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustIntention item: I can always rely on AI system A to find information, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E97",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O21",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustIntention item: I can always rely on AI system A to find information, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E98",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O21",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustIntention item: I can always rely on AI system A to find information, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E99",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O22",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustIntention item: I would feel comfortable acting on the information given to me by AI system A, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E100",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O22",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustIntention item: I would feel comfortable acting on the information given to me by AI system A, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E101",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O22",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustIntention item: I would feel comfortable acting on the information given to me by AI system A, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E102",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O23",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on TrustIntention item: I would not hesitate to use the information AI system A supplied me, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E103",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O23",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on TrustIntention item: I would not hesitate to use the information AI system A supplied me, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E104",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O23",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on TrustIntention item: I would not hesitate to use the information AI system A supplied me, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E105",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O24",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Anthropomorphism item: Fake - Natural, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E106",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O24",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Anthropomorphism item: Fake - Natural, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E107",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O24",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Anthropomorphism item: Fake - Natural, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E108",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O25",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Anthropomorphism item: Machinelike - Humanlike, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E109",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O25",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Anthropomorphism item: Machinelike - Humanlike, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E110",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O25",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Anthropomorphism item: Machinelike - Humanlike, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E111",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O26",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Anthropomorphism item: Unconscious - Conscious, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E112",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O26",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Anthropomorphism item: Unconscious - Conscious, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E113",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O26",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Anthropomorphism item: Unconscious - Conscious, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E114",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O27",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Anthropomorphism item: Artificial - Lifelike, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E115",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O27",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Anthropomorphism item: Artificial - Lifelike, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E116",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O27",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Anthropomorphism item: Artificial - Lifelike, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E117",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O28",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Transparency item: I feel I had a good understanding of what AI system A’s answers were based on, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E118",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O28",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Transparency item: I feel I had a good understanding of what AI system A’s answers were based on, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E119",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O28",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Transparency item: I feel I had a good understanding of what AI system A’s answers were based on, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E120",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O29",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus Control on Transparency item: I feel I had a good understanding of when AI system A’s answers might be wrong, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E121",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O29",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, UncertainGeneral versus Control on Transparency item: I feel I had a good understanding of when AI system A’s answers might be wrong, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Item-level results for TrustBelief, TrustIntention, Anthropomorphism, and Transparency. We report estimated means (and standard errors) from an ANOVA.",
-   "page": 18,
-   "estimand_id": "E122",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O29",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table C4"
-   ],
-   "statement": "In Medical information-seeking task, Uncertain1st versus UncertainGeneral on Transparency item: I feel I had a good understanding of when AI system A’s answers might be wrong, for full sample.",
+   "label": "questions the system answered incorrectly",
+   "task_ids": [
+    "task_1"
+   ],
+   "definition": "data from the four questions the system answered incorrectly",
+   "ordered_by": null,
+   "position": null,
    "check": "page"
   }
- ]
+ ],
+ "horizons": []
 }

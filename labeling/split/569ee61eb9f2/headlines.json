@@ -3,32 +3,12 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "adoption_usage",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "est_44",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O_ADOPTION",
-   "measure": "Cumulative adoption rate",
-   "horizon": null
-  },
-  {
    "kind": "productivity_quality",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 7,
-   "headline": "est_23",
+   "candidates": 25,
+   "headline": "E92_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -39,21 +19,21 @@
    "excluded": [],
    "plan": {
     "branch": "no claim in the abstract or the discussion → results lead",
-    "named": 21,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 9,
+    "in_record": 9,
+    "in_tier": 1
    },
    "outcome": "O_BSR",
-   "measure": "Build success rate",
-   "horizon": "initial phase (before control group adopts)"
+   "measure": "build success rate",
+   "horizon": "before significant control group adoption"
   },
   {
    "kind": "productivity_time",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 7,
-   "headline": "est_22",
+   "candidates": 33,
+   "headline": "EST_E32_ITT",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -64,54 +44,21 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 21,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 13,
+    "in_record": 13,
+    "in_tier": 2
    },
-   "outcome": "O_BUILDS",
-   "measure": "Number of builds",
-   "horizon": "initial phase (before control group adopts)"
-  },
-  {
-   "kind": "adoption_usage",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C6",
-   "candidates": 4,
-   "headline": null,
-   "rule": "no candidate (interaction or pre-treatment rows only)",
-   "tier": null,
-   "composite": null,
-   "excluded": [],
-   "plan": null
-  },
-  {
-   "kind": "adoption_usage",
-   "task": "T2",
-   "arm": "T2",
-   "vs_arm": "C2",
-   "candidates": 1,
-   "headline": "est_45",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": null,
-   "outcome": "O_ADOPTION",
-   "measure": "Cumulative adoption rate",
-   "horizon": null
+   "outcome": "O_COM",
+   "measure": "commits",
+   "horizon": "before significant control group adoption"
   },
   {
    "kind": "productivity_quality",
    "task": "T2",
    "arm": "T2",
    "vs_arm": "C2",
-   "candidates": 2,
-   "headline": "est_27",
+   "candidates": 6,
+   "headline": "E135_ITT",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -120,18 +67,23 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 0
+   },
    "outcome": "O_BSR",
-   "measure": "Build success rate",
-   "horizon": "initial phase (before control group adopts)"
+   "measure": "build success rate",
+   "horizon": "before significant control group adoption"
   },
   {
    "kind": "productivity_time",
    "task": "T2",
    "arm": "T2",
    "vs_arm": "C2",
-   "candidates": 6,
-   "headline": "est_26",
+   "candidates": 18,
+   "headline": "E133_ITT",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -140,18 +92,23 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O_BUILDS",
-   "measure": "Number of builds",
-   "horizon": "initial phase (before control group adopts)"
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 6,
+    "in_record": 6,
+    "in_tier": 0
+   },
+   "outcome": "O_BUI",
+   "measure": "builds",
+   "horizon": "before significant control group adoption"
   },
   {
    "kind": "productivity_time",
    "task": "T3",
    "arm": "T3",
    "vs_arm": "C3",
-   "candidates": 1,
-   "headline": "est_9",
+   "candidates": 4,
+   "headline": "E137_WIV",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -160,9 +117,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
    "outcome": "O_PR",
-   "measure": "Number of pull requests",
+   "measure": "completed pull requests",
    "horizon": null
   },
   {
@@ -170,8 +132,8 @@
    "task": "T4",
    "arm": "T4",
    "vs_arm": "C4",
-   "candidates": 4,
-   "headline": "est_31",
+   "candidates": 6,
+   "headline": "E146_ITT",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -180,18 +142,23 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 0
+   },
    "outcome": "O_BSR",
-   "measure": "Build success rate",
-   "horizon": "initial phase (before control group adopts)"
+   "measure": "build success rate",
+   "horizon": "before significant control group adoption"
   },
   {
    "kind": "productivity_time",
    "task": "T4",
    "arm": "T4",
    "vs_arm": "C4",
-   "candidates": 12,
-   "headline": "est_30",
+   "candidates": 18,
+   "headline": "E145_ITT",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -200,10 +167,15 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O_BUILDS",
-   "measure": "Number of builds",
-   "horizon": "initial phase (before control group adopts)"
+   "plan": {
+    "branch": "one claim, numeric → printed",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 0
+   },
+   "outcome": "O_BUI",
+   "measure": "builds",
+   "horizon": "before significant control group adoption"
   },
   {
    "kind": "productivity_quality",
@@ -211,7 +183,7 @@
    "arm": "T5",
    "vs_arm": "C5",
    "candidates": 1,
-   "headline": "est_43",
+   "headline": "E150_WIV",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -220,9 +192,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
    "outcome": "O_BSR",
-   "measure": "Build success rate",
+   "measure": "build success rate",
    "horizon": null
   },
   {
@@ -231,7 +208,7 @@
    "arm": "T5",
    "vs_arm": "C5",
    "candidates": 3,
-   "headline": "est_42",
+   "headline": "E149_WIV",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -240,24 +217,27 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
-   "outcome": "O_BUILDS",
-   "measure": "Number of builds",
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 3,
+    "in_record": 3,
+    "in_tier": 3
+   },
+   "outcome": "O_BUI",
+   "measure": "builds",
    "horizon": null
   }
  ],
  "headlines": [
-  "est_44",
-  "est_23",
-  "est_22",
-  "est_45",
-  "est_27",
-  "est_26",
-  "est_9",
-  "est_31",
-  "est_30",
-  "est_43",
-  "est_42"
+  "E92_1",
+  "EST_E32_ITT",
+  "E135_ITT",
+  "E133_ITT",
+  "E137_WIV",
+  "E146_ITT",
+  "E145_ITT",
+  "E150_WIV",
+  "E149_WIV"
  ],
  "excluded": [],
  "ai_alone_units": []

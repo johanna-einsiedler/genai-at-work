@@ -2,15 +2,15 @@
  "record_id": "4c7d93af3d88",
  "title": "Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment",
  "status": "done",
- "at": "2026-11-17 12:42",
+ "at": "2026-11-30 23:26",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 14396,
-  "output_tokens": 1186,
-  "thinking_tokens": 11712
+  "input_tokens": 14047,
+  "output_tokens": 1077,
+  "thinking_tokens": 10091
  },
- "cost": 0.183568,
+ "cost": 0.16211,
  "abstract": {
   "source": "pdf",
   "how": "head",
@@ -135,22 +135,19 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E1_Table1",
-    "E1_Figure1",
-    "E2_Table1",
-    "E2_Figure1",
-    "E3_Table1",
-    "E3_Figure1"
+    "est_overall_low_main",
+    "est_overall_high_main",
+    "est_overall_highvslow_main"
    ],
    "coverage": "exact",
-   "why": "The 1.242 SD and 0.834 SD increases in overall task score for low- and high-education participants stated in the introduction are exactly matched by the effect values in E1_Table1 (and E1_Figure1) and E2_Table1 (and E2_Figure1).",
+   "why": "1.242 and 0.834 SD effects on overall task score for low- and high-education participants in est_overall_low_main and est_overall_high_main.",
    "number_checks": [
     {
      "number": "1.242",
      "value": 1.242,
      "from": "I35",
      "found": "exact",
-     "in": "E1_Table1",
+     "in": "est_overall_low_main",
      "field": "effect_reported"
     },
     {
@@ -206,19 +203,18 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "E1_Table1",
-    "E2_Table1",
-    "E3_Table1"
+    "est_overall_low_main",
+    "est_overall_high_main"
    ],
    "coverage": "partial",
-   "why": "The baseline gap of 0.548 SD matches the control mean for high education in E2_Table1 (since the low education control mean is 0.0 in E1_Table1). However, the record does not explicitly print the remaining 0.139 SD gap or the 75% fraction (three-quarters) as estimates, although E3_Table1 shows a gap reduction of 0.408 SD.",
+   "why": "The record contains the 0.548 baseline gap (the control mean for high-education participants, compared to 0.0 for low-education) but lacks the 0.139 gap under treatment and the three-quarters reduction.",
    "number_checks": [
     {
      "number": "0.548",
      "value": 0.548,
      "from": "abstract",
      "found": "exact",
-     "in": "E2_Table1",
+     "in": "est_overall_high_main",
      "field": "mean_ref"
     },
     {
@@ -242,7 +238,7 @@
      "value": 0.548,
      "from": "I37",
      "found": "exact",
-     "in": "E2_Table1",
+     "in": "est_overall_high_main",
      "field": "mean_ref"
     },
     {
@@ -308,7 +304,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record completely lacks chat-log measures and outcomes evaluating workflow structure, prompt detail, or how effectively participants used the AI tool.",
+   "why": "The record lacks estimates for chat-log measures, prompt detail, workflow structure, or how effectively participants used the tool.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -348,7 +344,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks any outcomes measuring follow-up performance (when AI is removed), meaning there is no support for the follow-up comparisons or the stated 0.171 SD and 0.200 SD numbers.",
+   "why": "The record lacks estimates for any follow-up performance outcomes (such as the 0.171 SD gain and 0.200 SD gap stated in the introduction).",
    "number_checks": [
     {
      "number": "0.171",
@@ -387,7 +383,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks outcomes for follow-up performance and does not include any subgroups or estimates based on participants' intensity of AI assistance or task engagement.",
+   "why": "The record lacks outcomes for follow-up performance and does not include estimates for subgroups based on engagement or intensive AI use.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1198,50 +1194,37 @@
   }
  ],
  "estimates_claimed": {
-  "E1_Table1": [
+  "est_overall_low_main": [
    "A5",
    "A6"
   ],
-  "E1_Figure1": [
-   "A5"
-  ],
-  "E2_Table1": [
+  "est_overall_high_main": [
    "A5",
    "A6"
   ],
-  "E2_Figure1": [
-   "A5"
-  ],
-  "E3_Table1": [
-   "A5",
-   "A6"
-  ],
-  "E3_Figure1": [
+  "est_overall_highvslow_main": [
    "A5"
   ]
  },
  "main_unclaimed": [
-  "E4_Table1",
-  "E5_Table1",
-  "E6_Table1",
-  "E7_Table1",
-  "E8_Table1",
-  "E9_Table1",
-  "E10_Table1",
-  "E11_Table1",
-  "E12_Table1",
-  "E13_Table1",
-  "E14_Table1",
-  "E15_Table1",
-  "E16_text",
-  "E17_text",
-  "E19_text",
-  "E20_FigureA3",
-  "E21_FigureA3",
-  "E22_FigureA3",
-  "E23_FigA5",
-  "E24_FigA5",
-  "E25_text"
+  "est_writing_low_main",
+  "est_writing_high_main",
+  "est_writing_highvslow_main",
+  "est_content_low_main",
+  "est_content_high_main",
+  "est_content_highvslow_main",
+  "est_rootcause_low_main",
+  "est_rootcause_high_main",
+  "est_rootcause_highvslow_main",
+  "est_duration_low_main",
+  "est_duration_high_main",
+  "est_duration_highvslow_main",
+  "est_difficulty_low_main",
+  "est_difficulty_high_main",
+  "est_completion_low_main",
+  "est_completion_high_main",
+  "est_aiuse_low_main",
+  "est_aiuse_high_main"
  ],
  "counts": {
   "sentences": 10,

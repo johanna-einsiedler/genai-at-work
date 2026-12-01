@@ -3,11 +3,11 @@
  "status": "ok",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "2a89be03a7",
- "written_at": "2026-11-23T04:27:02",
- "summary": "In a randomized field experiment, 7,137 knowledge workers across 66 firms completed their regular tasks using office software, with one group receiving access to an artificial intelligence assistant while the other continued working with their current technologies. The workers with the artificial intelligence assistant spent significantly less time on emails, showing a difference of -1.37 hours in total session time and -0.33 hours in out-of-hours session time. This group also had significantly fewer interactions with the email platform, seeing a difference of -3.56 count in sessions and -6.69 count in emails read, and gained a statistically significant 1.48 hours of email-free work time. Differences between the groups were not statistically significant for other tasks, including a change of -0.16 count in unique email threads replied to, -0.33 hours in time to reply, 0.10 hours in meeting time, and 0.14 hours in word processor time.",
+ "written_at": "2026-12-01T00:17:28",
+ "summary": "In a field experiment, 7,137 knowledge workers performed regular daily tasks in Microsoft Office, with the treatment group receiving access to the generative AI tool Microsoft 365 Copilot while the control group used their standard technology. Providing AI access significantly lowered Outlook total session time against the control group, saving time with an effect of -1.37 hours. The AI tool did not significantly alter the share of meetings attended early or late, which saw a neutral change of 0.019 percentage points. Among the subset of workers who actually adopted the technology, time savings were larger, generating a significant Outlook total session time effect of -2.03 hours. These adopters also saw significant time improvements elsewhere, increasing email-free work time by 2.20 hours and recording an out-of-hours session time change of -0.49 hours. Having a treated teammate similarly decreased a worker's Outlook total session time, but this effect of -0.37 hours was not statistically significant.",
  "sentences": [
   {
-   "text": "In a randomized field experiment, 7,137 knowledge workers across 66 firms completed their regular tasks using office software, with one group receiving access to an artificial intelligence assistant while the other continued working with their current technologies.",
+   "text": "In a field experiment, 7,137 knowledge workers performed regular daily tasks in Microsoft Office, with the treatment group receiving access to the generative AI tool Microsoft 365 Copilot while the control group used their standard technology.",
    "estimate_ids": [],
    "numbers": [
     {
@@ -17,24 +17,17 @@
      "ok": true
     },
     {
-     "number": "66",
+     "number": "365",
      "in_record": true,
-     "in_cited": null,
-     "ok": true
-    },
-    {
-     "number": "one",
-     "in_record": null,
      "in_cited": null,
      "ok": true
     }
    ]
   },
   {
-   "text": "The workers with the artificial intelligence assistant spent significantly less time on emails, showing a difference of -1.37 hours in total session time and -0.33 hours in out-of-hours session time.",
+   "text": "Providing AI access significantly lowered Outlook total session time against the control group, saving time with an effect of -1.37 hours.",
    "estimate_ids": [
-    "E1_1_OLS",
-    "E4_1_OLS"
+    "est_E1_T2_O1_ITT"
    ],
    "numbers": [
     {
@@ -42,9 +35,17 @@
      "in_record": true,
      "in_cited": true,
      "ok": true
-    },
+    }
+   ]
+  },
+  {
+   "text": "The AI tool did not significantly alter the share of meetings attended early or late, which saw a neutral change of 0.019 percentage points.",
+   "estimate_ids": [
+    "est_E19_T2_O10_ITT"
+   ],
+   "numbers": [
     {
-     "number": "-0.33",
+     "number": "0.019",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -52,27 +53,13 @@
    ]
   },
   {
-   "text": "This group also had significantly fewer interactions with the email platform, seeing a difference of -3.56 count in sessions and -6.69 count in emails read, and gained a statistically significant 1.48 hours of email-free work time.",
+   "text": "Among the subset of workers who actually adopted the technology, time savings were larger, generating a significant Outlook total session time effect of -2.03 hours.",
    "estimate_ids": [
-    "E2_1_OLS",
-    "E5_1_OLS",
-    "E3_1_OLS"
+    "est_E2_T2_O1_LATE"
    ],
    "numbers": [
     {
-     "number": "-3.56",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "-6.69",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "1.48",
+     "number": "-2.03",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -80,34 +67,34 @@
    ]
   },
   {
-   "text": "Differences between the groups were not statistically significant for other tasks, including a change of -0.16 count in unique email threads replied to, -0.33 hours in time to reply, 0.10 hours in meeting time, and 0.14 hours in word processor time.",
+   "text": "These adopters also saw significant time improvements elsewhere, increasing email-free work time by 2.20 hours and recording an out-of-hours session time change of -0.49 hours.",
    "estimate_ids": [
-    "E6_1_OLS",
-    "E7_1_1",
-    "E8_1_1",
-    "E12_1_1"
+    "est_E6_T2_O3_LATE",
+    "est_E8_T2_O4_LATE"
    ],
    "numbers": [
     {
-     "number": "-0.16",
+     "number": "2.20",
      "in_record": true,
      "in_cited": true,
      "ok": true
     },
     {
-     "number": "-0.33",
+     "number": "-0.49",
      "in_record": true,
      "in_cited": true,
      "ok": true
-    },
+    }
+   ]
+  },
+  {
+   "text": "Having a treated teammate similarly decreased a worker's Outlook total session time, but this effect of -0.37 hours was not statistically significant.",
+   "estimate_ids": [
+    "est_E_T3_O1_Teammate"
+   ],
+   "numbers": [
     {
-     "number": "0.10",
-     "in_record": true,
-     "in_cited": true,
-     "ok": true
-    },
-    {
-     "number": "0.14",
+     "number": "-0.37",
      "in_record": true,
      "in_cited": true,
      "ok": true
@@ -118,10 +105,10 @@
  "unknown_ids": [],
  "number_fails": [],
  "usage": {
-  "input_tokens": 7358,
-  "output_tokens": 398,
-  "thinking_tokens": 4176,
+  "input_tokens": 7817,
+  "output_tokens": 458,
+  "thinking_tokens": 5296,
   "model_version": "gemini-3.1-pro-preview"
  },
- "cost": 0.069604
+ "cost": 0.084682
 }

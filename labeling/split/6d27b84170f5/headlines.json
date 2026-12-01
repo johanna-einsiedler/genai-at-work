@@ -3,12 +3,37 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
+   "kind": "adoption_usage",
+   "task": "T1",
+   "arm": "T1",
+   "vs_arm": "C",
+   "candidates": 1,
+   "headline": "E11_main",
+   "rule": "claim",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: several claims, one numeric → prefer it → printed",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O8",
+   "measure": "Frequency of decisions based on AI suggestions",
+   "horizon": null
+  },
+  {
    "kind": "other",
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
    "candidates": 2,
-   "headline": "est_E17",
+   "headline": "E9_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -17,9 +42,14 @@
    },
    "composite": null,
    "excluded": [],
-   "plan": null,
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 2,
+    "in_record": 2,
+    "in_tier": 2
+   },
    "outcome": "O6",
-   "measure": "Decisions based on peer consultation",
+   "measure": "Frequency of decisions based on peer consultation",
    "horizon": null
   },
   {
@@ -27,8 +57,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 1,
-   "headline": "est_E1",
+   "candidates": 2,
+   "headline": "E1_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -40,11 +70,11 @@
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
     "named": 1,
-    "in_record": 0,
-    "in_tier": 0
+    "in_record": 1,
+    "in_tier": 1
    },
    "outcome": "O1",
-   "measure": "Translation Quality Score",
+   "measure": "Translation quality",
    "horizon": null
   },
   {
@@ -52,8 +82,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 13,
-   "headline": "est_E2_1",
+   "candidates": 10,
+   "headline": "E2_main",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -64,9 +94,9 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 9,
-    "in_record": 0,
-    "in_tier": 0
+    "named": 10,
+    "in_record": 10,
+    "in_tier": 3
    },
    "outcome": "O2",
    "measure": "Perceived Collaboration Efficiency",
@@ -74,9 +104,10 @@
   }
  ],
  "headlines": [
-  "est_E17",
-  "est_E1",
-  "est_E2_1"
+  "E11_main",
+  "E9_main",
+  "E1_main",
+  "E2_main"
  ],
  "excluded": [],
  "ai_alone_units": []

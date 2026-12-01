@@ -1,6 +1,6 @@
 # Split extraction, a trial — Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba's Customer Service Operations (0d428ee367ef)
 
-Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 149,447 input and 84,662 output tokens, about $1.31. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 126,204 input and 58,770 output tokens, about $0.96. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,60 +8,60 @@ Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Customer service chat resolution | Workers handle customer service inquiries on the Taobao platform via text-based chat. In the treatment period, they supervise an agentic AI for AI-eligible chats and manually resolve AI-ineligible chats. | 647 customer service workers | p. 8 ✓ “The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.” |
+| T1 | Customer service chats | Customer service workers handling and resolving online customer inquiries on Alibaba's Taobao e-commerce platform. | 647 customer service workers | p. 2 ✗ “Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing to resolve AI-ineligible chats themselves.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control | Fully handled all customer service chats manually without the agentic AI. | 345 workers | 345 | p. 8 ✓ “Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group...” | p. 8 ✓ “During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.” |
-| T1 | T1 |  |  | Agentic AI with Human-in-the-loop | Supervised AI-eligible chats handled by an agentic AI system, intervening when necessary, and manually resolved AI-ineligible chats. | 302 workers | 302 | p. 8 ✓ “...and 302 workers (46.7%) in the treatment group.” | p. 8 ✓ “During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.” |
+| C | T1 | yes | no_ai_concurrent | Control | Workers fully handled all chats manually without the agentic AI system. | Control group workers | 345 | p. 8 ✓ “345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group” | p. 3 ✓ “Workers in the control condition fully handled all chats throughout the study period.” |
+| T1 | T1 |  |  | Treatment | Agentic AI system deployment where workers supervised AI-handled chats (and intervened if necessary) and fully handled AI-ineligible chats. | Treatment group workers | 302 | p. 8 ✓ “345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group” | p. 8 ✓ “During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Service Speed: ln(Chat Duration) | log seconds | down | performance | duration | productivity_time | worker | time elapsed between chat initiation and termination, log-transformed | p. 9 ✓ “Service speed is captured by chat duration, defined as the time elapsed between chat initiation and termination; the average chat lasts 462.36 seconds” |
-| O2 | Service Quality: Retrial Rate | indicator | down | performance | error_count | productivity_quality | output | indicator equal to one if the customer contacts the platform again regarding the same issue within seven days | p. 11 ✓ “Objective quality is captured by retrial rate (𝑄𝑟), an important operational measure within Alibaba, which has also been used in prior research as a proxy for ultimate issue resolution” |
-| O3 | Service Quality: Customer Rating | 1-5 scale | up | performance | rating | productivity_quality | recipient | customers rate the service experience on a five-point scale | p. 11 ✓ “Subjective quality is captured by customer rating (𝑄𝑐), which reflects the customer’s overall evaluation of the service experience.” |
-| O4 | Concurrency | chats | neutral | behaviour |  | other | worker | number of simultaneous chats at the start of the focal session | p. 10 ✓ “To capture multitasking intensity, we construct three measures from overlapping chat timelines: concurrency, defined as the number of simultaneous chats at the start of the focal session” |
-| O5 | Number of Chat Switch-Aways | count | neutral | behaviour |  | other | worker | worker activity logs | p. 18 ✓ “Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.” |
-| O6 | Total Away Time from Focal Chat | seconds | down | behaviour |  | other | worker | worker activity logs | p. 18 ✓ “Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.” |
-| O7 | Share of Away Time from Focal Chat | share | down | behaviour |  | other | worker | worker activity logs | p. 18 ✓ “Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.” |
-| O8 | Rating Response Rate | rate | up | behaviour |  | other | recipient | share of chats that received a customer rating | p. 9 ✓ “Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).” |
+| out_duration | Chat Duration | log seconds | down | performance | duration | productivity_time | worker | Time elapsed between chat initiation and termination | p. 9 ✓ “Service speed is captured by chat duration, defined as the time elapsed between chat initiation and termination” |
+| out_retrial | Retrial Rate | share | down | performance | error_count | productivity_quality | output | Indicator if customer contacts again within 7 days | p. 9 ✓ “Retrial is an indicator equal to one if the customer contacts the platform again regarding the same issue within seven days” |
+| out_rating | Customer Rating | points | up | performance | rating | productivity_quality | recipient | 1 to 5 customer satisfaction scale after service | p. 9 ✓ “Rating is measured on a five-point scale, with five being the highest rating.” |
+| out_concurrent | Concurrency | chats | neutral | behaviour |  | other | worker | Number of simultaneous chats handled by a worker | p. 10 ✓ “concurrency, defined as the number of simultaneous chats at the start of the focal session” |
+| out_switch | Number of Chat Switch-Aways | count | neutral | behaviour |  | other | worker | Number of times a worker switched away from the focal chat | p. 3 ✓ “multitasking analyses show that treated workers switched away from these focal chats less frequently” |
+| out_away | Total Away Time from Focal Chat | seconds | neutral | behaviour |  | other | worker | Total seconds spent away from the focal chat | p. 10 ✓ “total away time, defined as the total time the worker spends away from the focal chat interface” |
+| out_share | Share of Away Time from Focal Chat | share | neutral | behaviour |  | other | worker | Proportion of active chat time spent on other simultaneous chats | p. 18 ✓ “devote a smaller share of chat time to other chats.” |
+| out_response_rate | Rating Response Rate | share | neutral | behaviour |  | other | recipient | Share of customers who submit a rating after the chat | p. 9 ✓ “Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | All chats |  | ai_vs_no_ai |  | Table 2, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for All chats. | p. 12 ✓ “Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).” |
-| E2 | T1 | T1 vs C | O2 | All chats |  | ai_vs_no_ai |  | Table 2, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for All chats. | p. 12 ✓ “The estimated effect on objective service quality, measured by retrial rates, is close to zero and statistically insignificant, and the estimated effect on subjective service quality, measured by customer ratings, is likewise statistically insignificant.” |
-| E3 | T1 | T1 vs C | O3 | All chats |  | ai_vs_no_ai |  | Table 2, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for All chats. | p. 12 ✓ “The estimated effect on objective service quality, measured by retrial rates, is close to zero and statistically insignificant, and the estimated effect on subjective service quality, measured by customer ratings, is likewise statistically insignificant.” |
-| E4 | T1 | T1 vs C | O1 | AI-eligible chats |  | ai_vs_no_ai |  | Table 3, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-eligible chats. | p. 12 ✓ “As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).” |
-| E5 | T1 | T1 vs C | O2 | AI-eligible chats |  | ai_vs_no_ai |  | Table 3, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-eligible chats. | p. 12 ✓ “Table 3 Column (2) shows that the estimated effect on retrial rates in AI-eligible chats is statistically insignificant, and Table 4 Column (2) shows the same null result for AI-ineligible chats.” |
-| E6 | T1 | T1 vs C | O3 | AI-eligible chats |  | ai_vs_no_ai |  | Table 3, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-eligible chats. | p. 13 ✓ “For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).” |
-| E7 | T1 | T1 vs C | O1 | AI-ineligible chats |  | ai_vs_no_ai |  | Table 4, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-ineligible chats. | p. 12 ✓ “Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).” |
-| E8 | T1 | T1 vs C | O2 | AI-ineligible chats |  | ai_vs_no_ai |  | Table 4, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-ineligible chats. | p. 12 ✓ “Table 3 Column (2) shows that the estimated effect on retrial rates in AI-eligible chats is statistically insignificant, and Table 4 Column (2) shows the same null result for AI-ineligible chats.” |
-| E9 | T1 | T1 vs C | O3 | AI-ineligible chats |  | ai_vs_no_ai |  | Table 4, Table A4 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-ineligible chats. | p. 13 ✓ “For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).” |
-| E10 | T1 | T1 vs C | O1 | Algorithm-Triggered Technical Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Technical Escalation. | p. 14 ✓ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).” |
-| E11 | T1 | T1 vs C | O2 | Algorithm-Triggered Technical Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Technical Escalation. | p. 14 ✓ “Service quality, however, is preserved: the estimated effects on retrial rates and customer ratings are statistically indistinguishable from those of fully human-handled chats.” |
-| E12 | T1 | T1 vs C | O3 | Algorithm-Triggered Technical Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Technical Escalation. | p. 14 ✓ “Service quality, however, is preserved: the estimated effects on retrial rates and customer ratings are statistically indistinguishable from those of fully human-handled chats.” |
-| E13 | T1 | T1 vs C | O1 | Algorithm-Triggered Emotional Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Emotional Escalation. | p. 14 ✗ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).” |
-| E14 | T1 | T1 vs C | O2 | Algorithm-Triggered Emotional Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Emotional Escalation. | p. 14 ✗ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).” |
-| E15 | T1 | T1 vs C | O3 | Algorithm-Triggered Emotional Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Emotional Escalation. | p. 14 ✗ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).” |
-| E16 | T1 | T1 vs C | O1 | Human-Initiated Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Human-Initiated Escalation. | p. 15 ✓ “Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.” |
-| E17 | T1 | T1 vs C | O2 | Human-Initiated Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Human-Initiated Escalation. | p. 15 ✓ “The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.” |
-| E18 | T1 | T1 vs C | O3 | Human-Initiated Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Human-Initiated Escalation. | p. 15 ✓ “The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.” |
-| E19 | T1 | T1 vs C | O1 | No Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for No Escalation. | p. 15 ✓ “These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).” |
-| E20 | T1 | T1 vs C | O2 | No Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for No Escalation. | p. 15 ✓ “The retrial rate, by contrast, is statistically indistinguishable from that of chats handled entirely by human workers in the control condition.” |
-| E21 | T1 | T1 vs C | O3 | No Escalation |  | ai_vs_no_ai |  | Table 5 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for No Escalation. | p. 15 ✓ “However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.” |
-| E22 | T1 | T1 vs C | O5 | AI-ineligible chats |  | ai_vs_no_ai |  | Table 7 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Number of Chat Switch-Aways, for AI-ineligible chats. | p. 18 ✓ “Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.” |
-| E23 | T1 | T1 vs C | O6 | AI-ineligible chats |  | ai_vs_no_ai |  | Table 7 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Total Away Time from Focal Chat, for AI-ineligible chats. | p. 18 ✓ “Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.” |
-| E24 | T1 | T1 vs C | O7 | AI-ineligible chats |  | ai_vs_no_ai |  | Table 7 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Share of Away Time from Focal Chat, for AI-ineligible chats. | p. 18 ✓ “Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.” |
-| E25 | T1 | T1 vs C | O4 | All chats |  | ai_vs_no_ai |  | Table A2 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for All chats. | p. 18 ✓ “We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.” |
-| E26 | T1 | T1 vs C | O4 | AI-eligible chats |  | ai_vs_no_ai |  | Table A2 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-eligible chats. | p. 18 ✓ “We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.” |
-| E27 | T1 | T1 vs C | O4 | AI-ineligible chats |  | ai_vs_no_ai |  | Table A2 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-ineligible chats. | p. 18 ✓ “We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.” |
-| E28 | T1 | T1 vs C | O8 | All chats |  | ai_vs_no_ai |  | Figure A3 | In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Rating Response Rate, for All chats. | p. 9 ✓ “Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).” |
+| est_1 | T1 | T1 vs C | out_duration | full sample |  | ai_vs_no_ai |  | Table 2, Table A4 | In task_1, Treatment versus Control on Chat Duration, for full sample | p. 24 ✓ “Table 2. Total Effects on All Chats” |
+| est_2 | T1 | T1 vs C | out_retrial | full sample |  | ai_vs_no_ai |  | Table 2, Table A4 | In task_1, Treatment versus Control on Retrial Rate, for full sample | p. 24 ✓ “Table 2. Total Effects on All Chats” |
+| est_3 | T1 | T1 vs C | out_rating | full sample |  | ai_vs_no_ai |  | Table 2, Table A4 | In task_1, Treatment versus Control on Customer Rating, for full sample | p. 24 ✓ “Table 2. Total Effects on All Chats” |
+| est_4 | T1 | T1 vs C | out_concurrent | full sample |  | ai_vs_no_ai |  | Table A2 | In task_1, Treatment versus Control on Concurrency, for full sample | p. 33 ✓ “Table A2. Effects on Concurrency” |
+| est_5 | T1 | T1 vs C | out_response_rate | full sample |  | ai_vs_no_ai |  | Figure A3 | In task_1, Treatment versus Control on Rating Response Rate, for full sample | p. 9 ✓ “Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).” |
+| est_6 | T1 | T1 vs C | out_duration | AI-Eligible Chats |  | ai_vs_no_ai |  | Table 3, Table A4 | In task_1, Treatment versus Control on Chat Duration, for AI-Eligible Chats | p. 24 ✓ “Table 3. Direct Effects on AI-Eligible Chats” |
+| est_7 | T1 | T1 vs C | out_retrial | AI-Eligible Chats |  | ai_vs_no_ai |  | Table 3, Table A4 | In task_1, Treatment versus Control on Retrial Rate, for AI-Eligible Chats | p. 24 ✓ “Table 3. Direct Effects on AI-Eligible Chats” |
+| est_8 | T1 | T1 vs C | out_rating | AI-Eligible Chats |  | ai_vs_no_ai |  | Table 3, Table A4 | In task_1, Treatment versus Control on Customer Rating, for AI-Eligible Chats | p. 24 ✓ “Table 3. Direct Effects on AI-Eligible Chats” |
+| est_9 | T1 | T1 vs C | out_concurrent | AI-Eligible Chats |  | ai_vs_no_ai |  | Table A2 | In task_1, Treatment versus Control on Concurrency, for AI-Eligible Chats | p. 33 ✓ “Table A2. Effects on Concurrency” |
+| est_10 | T1 | T1 vs C | out_duration | AI-Ineligible Chats |  | ai_vs_no_ai |  | Table 4, Table A4 | In task_1, Treatment versus Control on Chat Duration, for AI-Ineligible Chats | p. 25 ✓ “Table 4. Spillover Effects on AI-Ineligible Chats” |
+| est_11 | T1 | T1 vs C | out_retrial | AI-Ineligible Chats |  | ai_vs_no_ai |  | Table 4, Table A4 | In task_1, Treatment versus Control on Retrial Rate, for AI-Ineligible Chats | p. 25 ✓ “Table 4. Spillover Effects on AI-Ineligible Chats” |
+| est_12 | T1 | T1 vs C | out_rating | AI-Ineligible Chats |  | ai_vs_no_ai |  | Table 4, Table A4 | In task_1, Treatment versus Control on Customer Rating, for AI-Ineligible Chats | p. 25 ✓ “Table 4. Spillover Effects on AI-Ineligible Chats” |
+| est_13 | T1 | T1 vs C | out_concurrent | AI-Ineligible Chats |  | ai_vs_no_ai |  | Table A2 | In task_1, Treatment versus Control on Concurrency, for AI-Ineligible Chats | p. 33 ✓ “Table A2. Effects on Concurrency” |
+| est_14 | T1 | T1 vs C | out_switch | AI-Ineligible Chats |  | ai_vs_no_ai |  | Table 7 | In task_1, Treatment versus Control on Number of Chat Switch-Aways, for AI-Ineligible Chats | p. 27 ✓ “Table 7. (Mechanism) AI-Ineligible Chats: Worker Multitasking Behavior” |
+| est_15 | T1 | T1 vs C | out_away | AI-Ineligible Chats |  | ai_vs_no_ai |  | Table 7 | In task_1, Treatment versus Control on Total Away Time from Focal Chat, for AI-Ineligible Chats | p. 27 ✓ “Table 7. (Mechanism) AI-Ineligible Chats: Worker Multitasking Behavior” |
+| est_16 | T1 | T1 vs C | out_share | AI-Ineligible Chats |  | ai_vs_no_ai |  | Table 7 | In task_1, Treatment versus Control on Share of Away Time from Focal Chat, for AI-Ineligible Chats | p. 27 ✓ “Table 7. (Mechanism) AI-Ineligible Chats: Worker Multitasking Behavior” |
+| est_17 | T1 | T1 vs C | out_duration | Algorithm-Triggered Technical Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Chat Duration, for Algorithm-Triggered Technical Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel A. Algorithm-Triggered Technical Escalation” |
+| est_18 | T1 | T1 vs C | out_retrial | Algorithm-Triggered Technical Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Retrial Rate, for Algorithm-Triggered Technical Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel A. Algorithm-Triggered Technical Escalation” |
+| est_19 | T1 | T1 vs C | out_rating | Algorithm-Triggered Technical Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Customer Rating, for Algorithm-Triggered Technical Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel A. Algorithm-Triggered Technical Escalation” |
+| est_20 | T1 | T1 vs C | out_duration | Algorithm-Triggered Emotional Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Chat Duration, for Algorithm-Triggered Emotional Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel B. Algorithm-Triggered Emotional Escalation” |
+| est_21 | T1 | T1 vs C | out_retrial | Algorithm-Triggered Emotional Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Retrial Rate, for Algorithm-Triggered Emotional Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel B. Algorithm-Triggered Emotional Escalation” |
+| est_22 | T1 | T1 vs C | out_rating | Algorithm-Triggered Emotional Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Customer Rating, for Algorithm-Triggered Emotional Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel B. Algorithm-Triggered Emotional Escalation” |
+| est_23 | T1 | T1 vs C | out_duration | Human-Initiated Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Chat Duration, for Human-Initiated Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel C. Human-Initiated Escalation” |
+| est_24 | T1 | T1 vs C | out_retrial | Human-Initiated Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Retrial Rate, for Human-Initiated Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel C. Human-Initiated Escalation” |
+| est_25 | T1 | T1 vs C | out_rating | Human-Initiated Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Customer Rating, for Human-Initiated Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel C. Human-Initiated Escalation” |
+| est_26 | T1 | T1 vs C | out_duration | No Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Chat Duration, for No Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel D. No Escalation” |
+| est_27 | T1 | T1 vs C | out_retrial | No Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Retrial Rate, for No Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel D. No Escalation” |
+| est_28 | T1 | T1 vs C | out_rating | No Escalation |  | ai_vs_no_ai |  | Table 5 | In task_1, Treatment versus Control on Customer Rating, for No Escalation | p. 25 ✓ “Table 5. AI-Eligible Chats: Subsample Analysis by Escalation Type... Panel D. No Escalation” |
 
 ## b. The exhibits as printed
 
@@ -530,255 +530,257 @@ Diagram showing an example of variable construction from dialogue.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for All chats.
+### est_1 — In task_1, Treatment versus Control on Chat Duration, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | Table 2, col (1), row Treat | worker-day panel regression |  |  |  |  |  |  | 15172 | -0.032**** | -0.032 | regression_coefficient | log points | 0.007 |  |  | <0.001 |  | workers | p. 24 ✓ “Treat \| -0.032**** \| 0.003 \| 0.055” | p. 12 ✓ “Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).” |
-| E1_robustness | robustness | Table A4, col (7), row Treat | agent-hour level |  |  |  |  |  |  | 95641 | -0.014** | -0.014 | regression_coefficient | log points | 0.007 |  |  | <0.05 |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
+| est_1_main | main | Table 2, col Service Speed ln(Chat Duration) (1), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects; dependent variable is ln(Chat Duration). |  | 479.31 |  |  |  |  | 15172 | -0.032**** | -0.032 | regression_coefficient | log_points | 0.007 |  |  | **** |  | workers | p. 24 ✓ “Treat \| -0.032**** \| 0.003 \| 0.055 \|” | p. 12 ✓ “Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).” |
+| est_1_rob | robustness | Table A4, col All Chats ln(Chat Duration) (7), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 479.31 |  |  |  |  | 95641 | -0.014** | -0.014 | regression_coefficient | log_points | 0.007 |  |  | ** |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
 
-*Why E1_main is the main estimate:* Main text table presenting the primary aggregate result.
+*Why est_1_main is the main estimate:* Main text table and explicitly discussed as the main aggregate effect on speed.
 
-### E2 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for All chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | Table 2, col (2), row Treat | worker-day panel regression |  |  |  |  |  |  | 15172 | 0.003 | 0.003 | regression_coefficient | percentage points | 0.004 |  |  |  |  | workers | p. 24 ✓ “Treat \| -0.032**** \| 0.003 \| 0.055” |  |
-| E2_robustness | robustness | Table A4, col (8), row Treat | agent-hour level |  |  |  |  |  |  | 95641 | 0.000 | 0.0 | regression_coefficient | percentage points | 0.004 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
-
-*Why E2_main is the main estimate:* Main text table presenting the primary aggregate result.
-
-### E3 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for All chats.
+### est_2 — In task_1, Treatment versus Control on Retrial Rate, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_main | main | Table 2, col (3), row Treat | worker-day panel regression |  |  |  |  |  |  | 14467 | 0.055 | 0.055 | regression_coefficient | points | 0.033 |  |  |  |  | workers | p. 24 ✓ “Treat \| -0.032**** \| 0.003 \| 0.055” |  |
-| E3_robustness | robustness | Table A4, col (9), row Treat | agent-hour level |  |  |  |  |  |  | 59855 | 0.058** | 0.058 | regression_coefficient | points | 0.028 |  |  | <0.05 |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
+| est_2_main | main | Table 2, col Service Quality Retrial Rate (2), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects; outcome is a 0/1 indicator, effect is a proportion difference. |  | 0.45 |  |  |  |  | 15172 | 0.003 | 0.003 | regression_coefficient | proportion | 0.004 |  |  |  |  | workers | p. 24 ✓ “Treat \| -0.032**** \| 0.003 \| 0.055 \|” |  |
+| est_2_rob | robustness | Table A4, col All Chats Retrial Rate (8), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 0.45 |  |  |  |  | 95641 | 0.000 | 0.0 | regression_coefficient | proportion | 0.004 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
 
-*Why E3_main is the main estimate:* Main text table presenting the primary aggregate result.
+*Why est_2_main is the main estimate:* Main text table for the aggregate effect.
 
-### E4 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-eligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | Table 3, col (1), row Treat | worker-day panel regression |  |  |  |  |  |  | 8077 | -0.168**** | -0.168 | regression_coefficient | log points | 0.032 |  |  | <0.001 |  | workers | p. 24 ✓ “Treat \| -0.168**** \| 0.023 \| -0.412****” | p. 12 ✓ “As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).” |
-| E4_robustness | robustness | Table A4, col (4), row Treat | agent-hour level |  |  |  |  |  |  | 22898 | -0.140**** | -0.14 | regression_coefficient | log points | 0.027 |  |  | <0.001 |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
-
-*Why E4_main is the main estimate:* Main text table presenting the primary result for AI-eligible chats.
-
-### E5 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-eligible chats.
+### est_3 — In task_1, Treatment versus Control on Customer Rating, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | Table 3, col (2), row Treat | worker-day panel regression |  |  |  |  |  |  | 8077 | 0.023 | 0.023 | regression_coefficient | percentage points | 0.015 |  |  |  |  | workers | p. 24 ✓ “Treat \| -0.168**** \| 0.023 \| -0.412****” |  |
-| E5_robustness | robustness | Table A4, col (5), row Treat | agent-hour level |  |  |  |  |  |  | 22898 | 0.025** | 0.025 | regression_coefficient | percentage points | 0.012 |  |  | <0.05 |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
+| est_3_main | main | Table 2, col Service Quality Customer Rating (3), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 3.57 |  |  |  |  | 14467 | 0.055 | 0.055 | regression_coefficient | points | 0.033 |  |  |  |  | workers | p. 24 ✓ “Treat \| -0.032**** \| 0.003 \| 0.055 \|” |  |
+| est_3_rob | robustness | Table A4, col All Chats Customer Rating (9), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 3.57 |  |  |  |  | 59855 | 0.058** | 0.058 | regression_coefficient | points | 0.028 |  |  | ** |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
 
-*Why E5_main is the main estimate:* Main text table presenting the primary result for AI-eligible chats.
+*Why est_3_main is the main estimate:* Main text table for the aggregate effect.
 
-### E6 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-eligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | Table 3, col (3), row Treat | worker-day panel regression |  |  |  |  |  |  | 3865 | -0.412**** | -0.412 | regression_coefficient | points | 0.114 |  |  | <0.001 |  | workers | p. 24 ✓ “Treat \| -0.168**** \| 0.023 \| -0.412****” | p. 13 ✓ “For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).” |
-| E6_robustness | robustness | Table A4, col (6), row Treat | agent-hour level |  |  |  |  |  |  | 5939 | -0.420**** | -0.42 | regression_coefficient | points | 0.105 |  |  | <0.001 |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
-
-*Why E6_main is the main estimate:* Main text table presenting the primary result for AI-eligible chats.
-
-### E7 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-ineligible chats.
+### est_4 — In task_1, Treatment versus Control on Concurrency, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | Table 4, col (1), row Treat | worker-day panel regression |  |  |  |  |  |  | 15159 | -0.018** | -0.018 | regression_coefficient | log points | 0.007 |  |  | <0.05 |  | workers | p. 25 ✓ “Treat \| -0.018** \| 0.002 \| 0.091***” | p. 12 ✓ “Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).” |
-| E7_robustness | robustness | Table A4, col (1), row Treat | agent-hour level |  |  |  |  |  |  | 96577 | -0.025**** | -0.025 | regression_coefficient | log points | 0.007 |  |  | <0.001 |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
+| est_4_main | main | Table A2, col All Chats (1), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 2.82 |  |  |  |  | 15172 | -0.005 | -0.005 | regression_coefficient | chats | 0.018 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.005 \| 0.004 \| -0.003 \|” |  |
 
-*Why E7_main is the main estimate:* Main text table presenting the primary result for AI-ineligible chats.
+*Why est_4_main is the main estimate:* The single estimate reported for this outcome and sample.
 
-### E8 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-ineligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_main | main | Table 4, col (2), row Treat | worker-day panel regression |  |  |  |  |  |  | 15159 | 0.002 | 0.002 | regression_coefficient | percentage points | 0.004 |  |  |  |  | workers | p. 25 ✓ “Treat \| -0.018** \| 0.002 \| 0.091***” |  |
-| E8_robustness | robustness | Table A4, col (2), row Treat | agent-hour level |  |  |  |  |  |  | 95677 | 0.002 | 0.002 | regression_coefficient | percentage points | 0.004 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
-
-*Why E8_main is the main estimate:* Main text table presenting the primary result for AI-ineligible chats.
-
-### E9 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-ineligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_main | main | Table 4, col (3), row Treat | worker-day panel regression |  |  |  |  |  |  | 14319 | 0.091*** | 0.091 | regression_coefficient | points | 0.033 |  |  | <0.01 |  | workers | p. 25 ✓ “Treat \| -0.018** \| 0.002 \| 0.091***” | p. 13 ✓ “For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).” |
-| E9_robustness | robustness | Table A4, col (3), row Treat | agent-hour level |  |  |  |  |  |  | 61908 | 0.022 | 0.022 | regression_coefficient | points | 0.028 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058**” |  |
-
-*Why E9_main is the main estimate:* Main text table presenting the primary result for AI-ineligible chats.
-
-### E10 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Technical Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_main | main | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (1), row Treat | matched sample by escalation type |  |  |  |  |  |  | 9758 | 0.191**** | 0.191 | regression_coefficient | log points | 0.017 |  |  | <0.001 |  | workers | p. 25 ✓ “Treat \| 0.191**** \| 0.004 \| -0.007” | p. 14 ✓ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).” |
-
-*Why E10_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E11 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Technical Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_main | main | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (2), row Treat | matched sample by escalation type |  |  |  |  |  |  | 9758 | 0.004 | 0.004 | regression_coefficient | percentage points | 0.009 |  |  |  |  | workers | p. 25 ✓ “Treat \| 0.191**** \| 0.004 \| -0.007” |  |
-
-*Why E11_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E12 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Technical Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_main | main | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (3), row Treat | matched sample by escalation type |  |  |  |  |  |  | 1667 | -0.007 | -0.007 | regression_coefficient | points | 0.089 |  |  |  |  | workers | p. 25 ✓ “Treat \| 0.191**** \| 0.004 \| -0.007” |  |
-
-*Why E12_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E13 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Emotional Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (1), row Treat | matched sample by escalation type |  |  |  |  |  |  | 1908 | 0.408**** | 0.408 | regression_coefficient | log points | 0.035 |  |  | <0.001 |  | workers | p. 25 ✓ “Treat \| 0.408**** \| 0.060*** \| -0.928****” | p. 14 ✗ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).” |
-
-*Why E13_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E14 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Emotional Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (2), row Treat | matched sample by escalation type |  |  |  |  |  |  | 1908 | 0.060*** | 0.06 | regression_coefficient | percentage points | 0.021 |  |  | <0.01 |  | workers | p. 25 ✓ “Treat \| 0.408**** \| 0.060*** \| -0.928****” | p. 14 ✗ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).” |
-
-*Why E14_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E15 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Emotional Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (3), row Treat | matched sample by escalation type |  |  |  |  |  |  | 446 | -0.928**** | -0.928 | regression_coefficient | points | 0.176 |  |  | <0.001 |  | workers | p. 25 ✓ “Treat \| 0.408**** \| 0.060*** \| -0.928****” | p. 14 ✗ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).” |
-
-*Why E15_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E16 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Human-Initiated Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_main | main | Table 5, panel Panel C. Human-Initiated Escalation, col (1), row Treat | matched sample by escalation type |  |  |  |  |  |  | 2724 | 0.095*** | 0.095 | regression_coefficient | log points | 0.033 |  |  | <0.01 |  | workers | p. 25 ✓ “Treat \| 0.095*** \| -0.032* \| -0.524***” | p. 15 ✓ “Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.” |
-
-*Why E16_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E17 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Human-Initiated Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | Table 5, panel Panel C. Human-Initiated Escalation, col (2), row Treat | matched sample by escalation type |  |  |  |  |  |  | 2724 | -0.032* | -0.032 | regression_coefficient | percentage points | 0.019 |  |  | <0.1 |  | workers | p. 25 ✓ “Treat \| 0.095*** \| -0.032* \| -0.524***” | p. 15 ✓ “The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.” |
-
-*Why E17_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E18 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Human-Initiated Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | Table 5, panel Panel C. Human-Initiated Escalation, col (3), row Treat | matched sample by escalation type |  |  |  |  |  |  | 418 | -0.524*** | -0.524 | regression_coefficient | points | 0.185 |  |  | <0.01 |  | workers | p. 25 ✓ “Treat \| 0.095*** \| -0.032* \| -0.524***” | p. 15 ✓ “The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.” |
-
-*Why E18_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E19 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for No Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | Table 5, panel Panel D. No Escalation, col (1), row Treat | matched sample by escalation type |  |  |  |  |  |  | 7748 | -0.646**** | -0.646 | regression_coefficient | log points | 0.021 |  |  | <0.001 |  | workers | p. 26 ✓ “Treat \| -0.646**** \| -0.006 \| -0.858****” | p. 15 ✓ “These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).” |
-
-*Why E19_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E20 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for No Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | Table 5, panel Panel D. No Escalation, col (2), row Treat | matched sample by escalation type |  |  |  |  |  |  | 7748 | -0.006 | -0.006 | regression_coefficient | percentage points | 0.009 |  |  |  |  | workers | p. 26 ✓ “Treat \| -0.646**** \| -0.006 \| -0.858****” |  |
-
-*Why E20_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E21 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for No Escalation.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | Table 5, panel Panel D. No Escalation, col (3), row Treat | matched sample by escalation type |  |  |  |  |  |  | 1208 | -0.858**** | -0.858 | regression_coefficient | points | 0.093 |  |  | <0.001 |  | workers | p. 26 ✓ “Treat \| -0.646**** \| -0.006 \| -0.858****” | p. 15 ✓ “However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.” |
-
-*Why E21_main is the main estimate:* Main text table presenting the matched subsample analysis by escalation type.
-
-### E22 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Number of Chat Switch-Aways, for AI-ineligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | Table 7, col (1), row Treat | worker-day panel regression |  |  |  |  |  |  | 15159 | -0.150** | -0.15 | regression_coefficient | count | 0.06 |  |  | <0.05 |  | workers | p. 27 ✓ “Treat \| -0.150** \| -5.995** \| -0.008**” |  |
-
-*Why E22_main is the main estimate:* Main text table presenting the primary analysis of multitasking behavior.
-
-### E23 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Total Away Time from Focal Chat, for AI-ineligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | Table 7, col (2), row Treat | worker-day panel regression |  |  |  |  |  |  | 15159 | -5.995** | -5.995 | regression_coefficient | seconds | 2.502 |  |  | <0.05 |  | workers | p. 27 ✓ “Treat \| -0.150** \| -5.995** \| -0.008**” |  |
-
-*Why E23_main is the main estimate:* Main text table presenting the primary analysis of multitasking behavior.
-
-### E24 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Share of Away Time from Focal Chat, for AI-ineligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | Table 7, col (3), row Treat | worker-day panel regression |  |  |  |  |  |  | 15159 | -0.008** | -0.008 | regression_coefficient | share | 0.003 |  |  | <0.05 |  | workers | p. 27 ✓ “Treat \| -0.150** \| -5.995** \| -0.008**” |  |
-
-*Why E24_main is the main estimate:* Main text table presenting the primary analysis of multitasking behavior.
-
-### E25 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for All chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_robustness | main | Table A2, col (1), row Treat | worker-day panel regression |  |  |  |  |  |  | 15172 | -0.005 | -0.005 | regression_coefficient | chats | 0.018 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.005 \| 0.004 \| -0.003” |  |
-
-*Why E25_robustness is the main estimate:* Appendix table estimating effects on concurrency.
-
-### E26 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-eligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_robustness | main | Table A2, col (2), row Treat | worker-day panel regression |  |  |  |  |  |  | 8077 | 0.004 | 0.004 | regression_coefficient | chats | 0.031 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.005 \| 0.004 \| -0.003” |  |
-
-*Why E26_robustness is the main estimate:* Appendix table estimating effects on concurrency.
-
-### E27 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-ineligible chats.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_robustness | main | Table A2, col (3), row Treat | worker-day panel regression |  |  |  |  |  |  | 15159 | -0.003 | -0.003 | regression_coefficient | chats | 0.019 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.005 \| 0.004 \| -0.003” |  |
-
-*Why E27_robustness is the main estimate:* Appendix table estimating effects on concurrency.
-
-### E28 — In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Rating Response Rate, for All chats.
+### est_5 — In task_1, Treatment versus Control on Rating Response Rate, for full sample
 
 *No estimate mapped.*
 
+### est_6 — In task_1, Treatment versus Control on Chat Duration, for AI-Eligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_6_main | main | Table 3, col Service Speed ln(Chat Duration) (1), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects; dependent variable is ln(Chat Duration). |  | 479.31 |  |  |  |  | 8077 | -0.168**** | -0.168 | regression_coefficient | log_points | 0.032 |  |  | **** |  | workers | p. 24 ✓ “Treat \| -0.168**** \| 0.023 \| -0.412**** \|” | p. 12 ✓ “As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).” |
+| est_6_rob | robustness | Table A4, col AI-Eligible Chats ln(Chat Duration) (4), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 479.31 |  |  |  |  | 22898 | -0.140**** | -0.14 | regression_coefficient | log_points | 0.027 |  |  | **** |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
+
+*Why est_6_main is the main estimate:* Main text table explicitly discussed as the primary effect on AI-eligible chats.
+
+### est_7 — In task_1, Treatment versus Control on Retrial Rate, for AI-Eligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_7_main | main | Table 3, col Service Quality Retrial Rate (2), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects; outcome is a 0/1 indicator. |  | 0.45 |  |  |  |  | 8077 | 0.023 | 0.023 | regression_coefficient | proportion | 0.015 |  |  |  |  | workers | p. 24 ✓ “Treat \| -0.168**** \| 0.023 \| -0.412**** \|” |  |
+| est_7_rob | robustness | Table A4, col AI-Eligible Chats Retrial Rate (5), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 0.45 |  |  |  |  | 22898 | 0.025** | 0.025 | regression_coefficient | proportion | 0.012 |  |  | ** |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
+
+*Why est_7_main is the main estimate:* Main text table for the direct effect.
+
+### est_8 — In task_1, Treatment versus Control on Customer Rating, for AI-Eligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_8_main | main | Table 3, col Service Quality Customer Rating (3), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 3.57 |  |  |  |  | 3865 | -0.412**** | -0.412 | regression_coefficient | points | 0.114 |  |  | **** |  | workers | p. 24 ✓ “Treat \| -0.168**** \| 0.023 \| -0.412**** \|” | p. 13 ✓ “For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).” |
+| est_8_rob | robustness | Table A4, col AI-Eligible Chats Customer Rating (6), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 3.57 |  |  |  |  | 5939 | -0.420**** | -0.42 | regression_coefficient | points | 0.105 |  |  | **** |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
+
+*Why est_8_main is the main estimate:* Main text table explicitly discussed as the primary effect on AI-eligible chats.
+
+### est_9 — In task_1, Treatment versus Control on Concurrency, for AI-Eligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_9_main | main | Table A2, col AI-Eligible Chats (2), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 2.82 |  |  |  |  | 8077 | 0.004 | 0.004 | regression_coefficient | chats | 0.031 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.005 \| 0.004 \| -0.003 \|” |  |
+
+*Why est_9_main is the main estimate:* The single estimate reported for this outcome and sample.
+
+### est_10 — In task_1, Treatment versus Control on Chat Duration, for AI-Ineligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_10_main | main | Table 4, col Service Speed ln(Chat Duration) (1), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects; dependent variable is ln(Chat Duration). |  | 479.31 |  |  |  |  | 15159 | -0.018** | -0.018 | regression_coefficient | log_points | 0.007 |  |  | ** |  | workers | p. 25 ✓ “Treat \| -0.018** \| 0.002 \| 0.091*** \|” | p. 12 ✓ “Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).” |
+| est_10_rob | robustness | Table A4, col AI-Ineligible Chats ln(Chat Duration) (1), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 479.31 |  |  |  |  | 96577 | -0.025**** | -0.025 | regression_coefficient | log_points | 0.007 |  |  | **** |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
+
+*Why est_10_main is the main estimate:* Main text table explicitly discussed as the primary effect on AI-ineligible chats.
+
+### est_11 — In task_1, Treatment versus Control on Retrial Rate, for AI-Ineligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_11_main | main | Table 4, col Service Quality Retrial Rate (2), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects; outcome is a 0/1 indicator. |  | 0.45 |  |  |  |  | 15159 | 0.002 | 0.002 | regression_coefficient | proportion | 0.004 |  |  |  |  | workers | p. 25 ✓ “Treat \| -0.018** \| 0.002 \| 0.091*** \|” |  |
+| est_11_rob | robustness | Table A4, col AI-Ineligible Chats Retrial Rate (2), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 0.45 |  |  |  |  | 95677 | 0.002 | 0.002 | regression_coefficient | proportion | 0.004 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
+
+*Why est_11_main is the main estimate:* Main text table for the spillover effect.
+
+### est_12 — In task_1, Treatment versus Control on Customer Rating, for AI-Ineligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_12_main | main | Table 4, col Service Quality Customer Rating (3), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 3.57 |  |  |  |  | 14319 | 0.091*** | 0.091 | regression_coefficient | points | 0.033 |  |  | *** |  | workers | p. 25 ✓ “Treat \| -0.018** \| 0.002 \| 0.091*** \|” | p. 13 ✓ “For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).” |
+| est_12_rob | robustness | Table A4, col AI-Ineligible Chats Customer Rating (3), row Treat | Difference-in-differences, agent-hour level, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 3.57 |  |  |  |  | 61908 | 0.022 | 0.022 | regression_coefficient | points | 0.028 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.025**** \| 0.002 \| 0.022 \| -0.140**** \| 0.025** \| -0.420**** \| -0.014** \| 0.000 \| 0.058** \|” |  |
+
+*Why est_12_main is the main estimate:* Main text table explicitly discussed as the primary effect on AI-ineligible chats.
+
+### est_13 — In task_1, Treatment versus Control on Concurrency, for AI-Ineligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_13_main | main | Table A2, col AI-Ineligible Chats (3), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 2.82 |  |  |  |  | 15159 | -0.003 | -0.003 | regression_coefficient | chats | 0.019 |  |  |  |  | workers | p. 33 ✓ “Treat \| -0.005 \| 0.004 \| -0.003 \|” |  |
+
+*Why est_13_main is the main estimate:* The single estimate reported for this outcome and sample.
+
+### est_14 — In task_1, Treatment versus Control on Number of Chat Switch-Aways, for AI-Ineligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_14_main | main | Table 7, col Number of Chat Switch-Aways (1), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  |  |  |  |  |  | 15159 | -0.150** | -0.15 | regression_coefficient | count | 0.06 |  |  | ** |  | workers | p. 27 ✓ “Treat \| -0.150** \| -5.995** \| -0.008** \|” |  |
+
+*Why est_14_main is the main estimate:* The single estimate reported for this outcome and sample.
+
+### est_15 — In task_1, Treatment versus Control on Total Away Time from Focal Chat, for AI-Ineligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_15_main | main | Table 7, col Total Away Time from Focal Chat (2), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  | 200.07 |  |  |  |  | 15159 | -5.995** | -5.995 | regression_coefficient | seconds | 2.502 |  |  | ** |  | workers | p. 27 ✓ “Treat \| -0.150** \| -5.995** \| -0.008** \|” |  |
+
+*Why est_15_main is the main estimate:* The single estimate reported for this outcome and sample.
+
+### est_16 — In task_1, Treatment versus Control on Share of Away Time from Focal Chat, for AI-Ineligible Chats
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_16_main | main | Table 7, col Share of Away Time from Focal Chat (3), row Treat | Difference-in-differences, with time-variant controls, worker fixed effects, and calendar-day fixed effects. |  |  |  |  |  |  | 15159 | -0.008** | -0.008 | regression_coefficient | proportion | 0.003 |  |  | ** |  | workers | p. 27 ✓ “Treat \| -0.150** \| -5.995** \| -0.008** \|” |  |
+
+*Why est_16_main is the main estimate:* The single estimate reported for this outcome and sample.
+
+### est_17 — In task_1, Treatment versus Control on Chat Duration, for Algorithm-Triggered Technical Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_17_main | main | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Speed ln(Chat Duration) (1), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; dependent variable is ln(Chat Duration). |  | 457.76 |  |  |  |  | 9758 | 0.191**** | 0.191 | regression_coefficient | log_points | 0.017 |  |  | **** |  | workers | p. 25 ✓ “Treat \| 0.191**** \| 0.004 \| -0.007 \|” | p. 14 ✓ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).” |
+
+*Why est_17_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_18 — In task_1, Treatment versus Control on Retrial Rate, for Algorithm-Triggered Technical Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_18_main | main | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Quality Retrial Rate (2), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; outcome is a 0/1 indicator. |  |  |  |  |  |  | 9758 | 0.004 | 0.004 | regression_coefficient | proportion | 0.009 |  |  |  |  | workers | p. 25 ✓ “Treat \| 0.191**** \| 0.004 \| -0.007 \|” |  |
+
+*Why est_18_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_19 — In task_1, Treatment versus Control on Customer Rating, for Algorithm-Triggered Technical Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_19_main | main | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Quality Customer Rating (3), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics. |  | 3.33 |  |  |  |  | 1667 | -0.007 | -0.007 | regression_coefficient | points | 0.089 |  |  |  |  | workers | p. 25 ✓ “Treat \| 0.191**** \| 0.004 \| -0.007 \|” |  |
+
+*Why est_19_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_20 — In task_1, Treatment versus Control on Chat Duration, for Algorithm-Triggered Emotional Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_20_main | main | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Speed ln(Chat Duration) (1), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; dependent variable is ln(Chat Duration). |  | 463.19 |  |  |  |  | 1908 | 0.408**** | 0.408 | regression_coefficient | log_points | 0.035 |  |  | **** |  | workers | p. 25 ✓ “Treat \| 0.408**** \| 0.060*** \| -0.928**** \|” | p. 14 ✓ “Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001)” |
+
+*Why est_20_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_21 — In task_1, Treatment versus Control on Retrial Rate, for Algorithm-Triggered Emotional Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_21_main | main | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Quality Retrial Rate (2), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; outcome is a 0/1 indicator. |  |  |  |  |  |  | 1908 | 0.060*** | 0.06 | regression_coefficient | proportion | 0.021 |  |  | *** |  | workers | p. 25 ✓ “Treat \| 0.408**** \| 0.060*** \| -0.928**** \|” | p. 14 ✓ “the retrial rate rises by 6 percentage points (p < 0.01)” |
+
+*Why est_21_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_22 — In task_1, Treatment versus Control on Customer Rating, for Algorithm-Triggered Emotional Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_22_main | main | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Quality Customer Rating (3), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics. |  | 3.37 |  |  |  |  | 446 | -0.928**** | -0.928 | regression_coefficient | points | 0.176 |  |  | **** |  | workers | p. 25 ✓ “Treat \| 0.408**** \| 0.060*** \| -0.928**** \|” | p. 14 ✓ “and customer ratings decline by 0.928 points (p < 0.001).” |
+
+*Why est_22_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_23 — In task_1, Treatment versus Control on Chat Duration, for Human-Initiated Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_23_main | main | Table 5, panel Panel C. Human-Initiated Escalation, col Service Speed ln(Chat Duration) (1), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; dependent variable is ln(Chat Duration). |  | 465.65 |  |  |  |  | 2724 | 0.095*** | 0.095 | regression_coefficient | log_points | 0.033 |  |  | *** |  | workers | p. 25 ✓ “Treat \| 0.095*** \| -0.032* \| -0.524*** \|” | p. 15 ✓ “Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01)” |
+
+*Why est_23_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_24 — In task_1, Treatment versus Control on Retrial Rate, for Human-Initiated Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_24_main | main | Table 5, panel Panel C. Human-Initiated Escalation, col Service Quality Retrial Rate (2), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; outcome is a 0/1 indicator. |  |  |  |  |  |  | 2724 | -0.032* | -0.032 | regression_coefficient | proportion | 0.019 |  |  | * |  | workers | p. 25 ✓ “Treat \| 0.095*** \| -0.032* \| -0.524*** \|” | p. 15 ✓ “The retrial rate declines by 3.2 percentage points (p < 0.1)” |
+
+*Why est_24_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_25 — In task_1, Treatment versus Control on Customer Rating, for Human-Initiated Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_25_main | main | Table 5, panel Panel C. Human-Initiated Escalation, col Service Quality Customer Rating (3), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics. |  | 3.33 |  |  |  |  | 418 | -0.524*** | -0.524 | regression_coefficient | points | 0.185 |  |  | *** |  | workers | p. 25 ✓ “Treat \| 0.095*** \| -0.032* \| -0.524*** \|” | p. 15 ✓ “the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.” |
+
+*Why est_25_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_26 — In task_1, Treatment versus Control on Chat Duration, for No Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_26_main | main | Table 5, panel Panel D. No Escalation, col Service Speed ln(Chat Duration) (1), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; dependent variable is ln(Chat Duration). |  | 459.78 |  |  |  |  | 7748 | -0.646**** | -0.646 | regression_coefficient | log_points | 0.021 |  |  | **** |  | workers | p. 26 ✓ “Treat \| -0.646**** \| -0.006 \| -0.858**** \|” | p. 15 ✓ “These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).” |
+
+*Why est_26_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_27 — In task_1, Treatment versus Control on Retrial Rate, for No Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_27_main | main | Table 5, panel Panel D. No Escalation, col Service Quality Retrial Rate (2), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics; outcome is a 0/1 indicator. |  |  |  |  |  |  | 7748 | -0.006 | -0.006 | regression_coefficient | proportion | 0.009 |  |  |  |  | workers | p. 26 ✓ “Treat \| -0.646**** \| -0.006 \| -0.858**** \|” |  |
+
+*Why est_27_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
+### est_28 — In task_1, Treatment versus Control on Customer Rating, for No Escalation
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_28_main | main | Table 5, panel Panel D. No Escalation, col Service Quality Customer Rating (3), row Treat | Subsample matching and OLS with customer, worker, and chat characteristics. |  | 3.33 |  |  |  |  | 1208 | -0.858**** | -0.858 | regression_coefficient | points | 0.093 |  |  | **** |  | workers | p. 26 ✓ “Treat \| -0.646**** \| -0.006 \| -0.858**** \|” | p. 15 ✓ “However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001)” |
+
+*Why est_28_main is the main estimate:* The single estimate reported for this outcome and subsample.
+
 ### Estimands without a number
 
-- E28: The exhibit (Figure A3) is a chart showing rating response rates over time visually, without printed numbers for a comparison.
+- est_5: Figure A3 displays Rating Response Rates over time but prints no numerical point estimate of the treatment effect.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 3 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "field_rct" (p. 2 ✓) |
 | identification_strategy | "difference_in_differences" (p. 3 ✓) |
 | experimental_design | "across_person" (p. 8 ✓) |
 | unit_of_analysis | "individual" (p. 10 ✓) |
 | data_source | ["experimental_data", "private_admin_data"] (p. 9 ✓) |
-| period_start_year | 2024 (p. 2 ✓) |
+| period_start_year | 2024 (p. 8 ✓) |
 | period_start_month | 8 |
-| period_end_year | 2024 (p. 2 ✓) |
+| period_end_year | 2024 (p. 8 ✓) |
 | period_end_month | 8 |
-| sample_size | 647 (p. 2 ✓) |
+| sample_size | 647 (p. 8 ✓) |
 | preregistered | "not_stated" |
+| preregistration_id | null |
+| also_reported_in | null |
 | incentivized | "yes" (p. 6 ✓) |
 | focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | [] |
@@ -790,9 +792,9 @@ Diagram showing an example of variable construction from dialogue.
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Customer service chat resolution" |
-| task_label | "customer_interaction" (p. 2 ✓) |
-| soc_major_group | "43" (p. 2 ✓) |
+| task_name | "Customer service chats" |
+| task_label | "customer_interaction" (p. 6 ✓) |
+| soc_major_group | "43" (p. 6 ✓) |
 | task_structure | "open_ended" (p. 7 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
 | task_notes | null |
@@ -804,17 +806,18 @@ Diagram showing an example of variable construction from dialogue.
 | arm_id | "C" |
 | arm_label | "Control" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 8 ✓) |
-| sample_population | "customer service workers" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| control_type | "no_ai_concurrent" (p. 3 ✓) |
+| sample_population | "customer service workers" (p. 6 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["China"] (p. 6 ✓) |
 | n_arm | 345 (p. 8 ✓) |
-| arm_description | "Fully handled all customer service chats manually without the agentic AI." (p. 8 ✓) |
+| arm_description | "Workers fully handled all chats manually without the agentic AI system." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 3 ✓) |
+| ai_role | "none" |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -823,105 +826,128 @@ Diagram showing an example of variable construction from dialogue.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Agentic AI with Human-in-the-loop" |
+| arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
 | sample_population | "customer service workers" (p. 2 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 2 ✓) |
-| sample_expertise | "expert" (p. 2 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["China"] (p. 2 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
+| sample_expertise | "expert" (p. 9 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
+| countries | ["China"] (p. 6 ✓) |
 | n_arm | 302 (p. 8 ✓) |
-| arm_description | "Supervised AI-eligible chats handled by an agentic AI system, intervening when necessary, and manually resolved AI-ineligible chats." (p. 8 ✓) |
+| arm_description | "Agentic AI system deployment where workers supervised AI-handled chats (and intervened if necessary) and fully handled AI-ineligible chats." (p. 8 ✓) |
 | arm_notes | null |
-| ai_model | "large language model (LLM)" (p. 7 ✓) |
-| ai_role | "other" [proposed: human supervision and intervention] (p. 2 ✓) |
+| ai_model | "agentic AI system" (p. 7 ✓) |
+| ai_role | "ai_acts_human_oversees" (p. 2 ✓) |
+| ai_use_required | "required" (p. 8 ✓) |
 | is_agentic | true (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 8 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 63 result row(s) (27 reference-arm rows, 54 marked main). Quotes found: 133/140.
+1 task(s), 2 arm(s), 63 result row(s) (27 reference-arm rows, 54 marked main). Quotes found: 140/140.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Service Speed: ln(Chat Duration) | All chats |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | All chats |  | main | ✓ |  |  |  | -0.032**** | 0.007 | <0.001 | Table 2, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | All chats |  | robustness |  |  |  |  | -0.014** | 0.007 | <0.05 | Table A4, col (7), row Treat |
-| T1 | C |  | Service Quality: Retrial Rate | All chats |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | All chats |  | main | ✓ |  |  |  | 0.003 | 0.004 |  | Table 2, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | All chats |  | robustness |  |  |  |  | 0.000 | 0.004 |  | Table A4, col (8), row Treat |
-| T1 | C |  | Service Quality: Customer Rating | All chats |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | All chats |  | main | ✓ |  |  |  | 0.055 | 0.033 |  | Table 2, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | All chats |  | robustness |  |  |  |  | 0.058** | 0.028 | <0.05 | Table A4, col (9), row Treat |
-| T1 | C |  | Service Speed: ln(Chat Duration) | AI-eligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | AI-eligible chats |  | main | ✓ |  |  |  | -0.168**** | 0.032 | <0.001 | Table 3, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | AI-eligible chats |  | robustness |  |  |  |  | -0.140**** | 0.027 | <0.001 | Table A4, col (4), row Treat |
-| T1 | C |  | Service Quality: Retrial Rate | AI-eligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | AI-eligible chats |  | main | ✓ |  |  |  | 0.023 | 0.015 |  | Table 3, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | AI-eligible chats |  | robustness |  |  |  |  | 0.025** | 0.012 | <0.05 | Table A4, col (5), row Treat |
-| T1 | C |  | Service Quality: Customer Rating | AI-eligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | AI-eligible chats |  | main | ✓ |  |  |  | -0.412**** | 0.114 | <0.001 | Table 3, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | AI-eligible chats |  | robustness |  |  |  |  | -0.420**** | 0.105 | <0.001 | Table A4, col (6), row Treat |
-| T1 | C |  | Service Speed: ln(Chat Duration) | AI-ineligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | AI-ineligible chats |  | main | ✓ |  |  |  | -0.018** | 0.007 | <0.05 | Table 4, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | AI-ineligible chats |  | robustness |  |  |  |  | -0.025**** | 0.007 | <0.001 | Table A4, col (1), row Treat |
-| T1 | C |  | Service Quality: Retrial Rate | AI-ineligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | AI-ineligible chats |  | main | ✓ |  |  |  | 0.002 | 0.004 |  | Table 4, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | AI-ineligible chats |  | robustness |  |  |  |  | 0.002 | 0.004 |  | Table A4, col (2), row Treat |
-| T1 | C |  | Service Quality: Customer Rating | AI-ineligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | AI-ineligible chats |  | main | ✓ |  |  |  | 0.091*** | 0.033 | <0.01 | Table 4, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | AI-ineligible chats |  | robustness |  |  |  |  | 0.022 | 0.028 |  | Table A4, col (3), row Treat |
-| T1 | C |  | Service Speed: ln(Chat Duration) | Algorithm-Triggered Technical Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | Algorithm-Triggered Technical Escalation |  | main | ✓ |  |  |  | 0.191**** | 0.017 | <0.001 | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (1), row Treat |
-| T1 | C |  | Service Quality: Retrial Rate | Algorithm-Triggered Technical Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | Algorithm-Triggered Technical Escalation |  | main | ✓ |  |  |  | 0.004 | 0.009 |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (2), row Treat |
-| T1 | C |  | Service Quality: Customer Rating | Algorithm-Triggered Technical Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | Algorithm-Triggered Technical Escalation |  | main | ✓ |  |  |  | -0.007 | 0.089 |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (3), row Treat |
-| T1 | C |  | Service Speed: ln(Chat Duration) | Algorithm-Triggered Emotional Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | Algorithm-Triggered Emotional Escalation |  | main | ✓ |  |  |  | 0.408**** | 0.035 | <0.001 | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (1), row Treat |
-| T1 | C |  | Service Quality: Retrial Rate | Algorithm-Triggered Emotional Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | Algorithm-Triggered Emotional Escalation |  | main | ✓ |  |  |  | 0.060*** | 0.021 | <0.01 | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (2), row Treat |
-| T1 | C |  | Service Quality: Customer Rating | Algorithm-Triggered Emotional Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | Algorithm-Triggered Emotional Escalation |  | main | ✓ |  |  |  | -0.928**** | 0.176 | <0.001 | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (3), row Treat |
-| T1 | C |  | Service Speed: ln(Chat Duration) | Human-Initiated Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel C. Human-Initiated Escalation, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | Human-Initiated Escalation |  | main | ✓ |  |  |  | 0.095*** | 0.033 | <0.01 | Table 5, panel Panel C. Human-Initiated Escalation, col (1), row Treat |
-| T1 | C |  | Service Quality: Retrial Rate | Human-Initiated Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel C. Human-Initiated Escalation, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | Human-Initiated Escalation |  | main | ✓ |  |  |  | -0.032* | 0.019 | <0.1 | Table 5, panel Panel C. Human-Initiated Escalation, col (2), row Treat |
-| T1 | C |  | Service Quality: Customer Rating | Human-Initiated Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel C. Human-Initiated Escalation, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | Human-Initiated Escalation |  | main | ✓ |  |  |  | -0.524*** | 0.185 | <0.01 | Table 5, panel Panel C. Human-Initiated Escalation, col (3), row Treat |
-| T1 | C |  | Service Speed: ln(Chat Duration) | No Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel D. No Escalation, col (1), row Treat |
-| T1 | T1 | C | Service Speed: ln(Chat Duration) | No Escalation |  | main | ✓ |  |  |  | -0.646**** | 0.021 | <0.001 | Table 5, panel Panel D. No Escalation, col (1), row Treat |
-| T1 | C |  | Service Quality: Retrial Rate | No Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel D. No Escalation, col (2), row Treat |
-| T1 | T1 | C | Service Quality: Retrial Rate | No Escalation |  | main | ✓ |  |  |  | -0.006 | 0.009 |  | Table 5, panel Panel D. No Escalation, col (2), row Treat |
-| T1 | C |  | Service Quality: Customer Rating | No Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel D. No Escalation, col (3), row Treat |
-| T1 | T1 | C | Service Quality: Customer Rating | No Escalation |  | main | ✓ |  |  |  | -0.858**** | 0.093 | <0.001 | Table 5, panel Panel D. No Escalation, col (3), row Treat |
-| T1 | C |  | Number of Chat Switch-Aways | AI-ineligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1), row Treat |
-| T1 | T1 | C | Number of Chat Switch-Aways | AI-ineligible chats |  | main | ✓ |  |  |  | -0.150** | 0.06 | <0.05 | Table 7, col (1), row Treat |
-| T1 | C |  | Total Away Time from Focal Chat | AI-ineligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (2), row Treat |
-| T1 | T1 | C | Total Away Time from Focal Chat | AI-ineligible chats |  | main | ✓ |  |  |  | -5.995** | 2.502 | <0.05 | Table 7, col (2), row Treat |
-| T1 | C |  | Share of Away Time from Focal Chat | AI-ineligible chats |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (3), row Treat |
-| T1 | T1 | C | Share of Away Time from Focal Chat | AI-ineligible chats |  | main | ✓ |  |  |  | -0.008** | 0.003 | <0.05 | Table 7, col (3), row Treat |
-| T1 | C |  | Concurrency | All chats |  | reference | ✓ |  |  |  |  |  |  | Table A2, col (1), row Treat |
-| T1 | T1 | C | Concurrency | All chats |  | main | ✓ |  |  |  | -0.005 | 0.018 |  | Table A2, col (1), row Treat |
-| T1 | C |  | Concurrency | AI-eligible chats |  | reference | ✓ |  |  |  |  |  |  | Table A2, col (2), row Treat |
-| T1 | T1 | C | Concurrency | AI-eligible chats |  | main | ✓ |  |  |  | 0.004 | 0.031 |  | Table A2, col (2), row Treat |
-| T1 | C |  | Concurrency | AI-ineligible chats |  | reference | ✓ |  |  |  |  |  |  | Table A2, col (3), row Treat |
-| T1 | T1 | C | Concurrency | AI-ineligible chats |  | main | ✓ |  |  |  | -0.003 | 0.019 |  | Table A2, col (3), row Treat |
+| T1 | C |  | Chat Duration | full sample |  | reference | ✓ |  | 479.31 |  |  |  |  | Table 2, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | full sample |  | main | ✓ |  |  |  | -0.032**** | 0.007 | **** | Table 2, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | full sample |  | robustness |  |  |  |  | -0.014** | 0.007 | ** | Table A4, col All Chats ln(Chat Duration) (7), row Treat |
+| T1 | C |  | Retrial Rate | full sample |  | reference | ✓ |  | 0.45 |  |  |  |  | Table 2, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | full sample |  | main | ✓ |  |  |  | 0.003 | 0.004 |  | Table 2, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | full sample |  | robustness |  |  |  |  | 0.000 | 0.004 |  | Table A4, col All Chats Retrial Rate (8), row Treat |
+| T1 | C |  | Customer Rating | full sample |  | reference | ✓ |  | 3.57 |  |  |  |  | Table 2, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | full sample |  | main | ✓ |  |  |  | 0.055 | 0.033 |  | Table 2, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | full sample |  | robustness |  |  |  |  | 0.058** | 0.028 | ** | Table A4, col All Chats Customer Rating (9), row Treat |
+| T1 | C |  | Concurrency | full sample |  | reference | ✓ |  | 2.82 |  |  |  |  | Table A2, col All Chats (1), row Treat |
+| T1 | T1 | C | Concurrency | full sample |  | main | ✓ |  |  |  | -0.005 | 0.018 |  | Table A2, col All Chats (1), row Treat |
+| T1 | C |  | Chat Duration | AI-Eligible Chats |  | reference | ✓ |  | 479.31 |  |  |  |  | Table 3, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | AI-Eligible Chats |  | main | ✓ |  |  |  | -0.168**** | 0.032 | **** | Table 3, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | AI-Eligible Chats |  | robustness |  |  |  |  | -0.140**** | 0.027 | **** | Table A4, col AI-Eligible Chats ln(Chat Duration) (4), row Treat |
+| T1 | C |  | Retrial Rate | AI-Eligible Chats |  | reference | ✓ |  | 0.45 |  |  |  |  | Table 3, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | AI-Eligible Chats |  | main | ✓ |  |  |  | 0.023 | 0.015 |  | Table 3, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | AI-Eligible Chats |  | robustness |  |  |  |  | 0.025** | 0.012 | ** | Table A4, col AI-Eligible Chats Retrial Rate (5), row Treat |
+| T1 | C |  | Customer Rating | AI-Eligible Chats |  | reference | ✓ |  | 3.57 |  |  |  |  | Table 3, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | AI-Eligible Chats |  | main | ✓ |  |  |  | -0.412**** | 0.114 | **** | Table 3, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | AI-Eligible Chats |  | robustness |  |  |  |  | -0.420**** | 0.105 | **** | Table A4, col AI-Eligible Chats Customer Rating (6), row Treat |
+| T1 | C |  | Concurrency | AI-Eligible Chats |  | reference | ✓ |  | 2.82 |  |  |  |  | Table A2, col AI-Eligible Chats (2), row Treat |
+| T1 | T1 | C | Concurrency | AI-Eligible Chats |  | main | ✓ |  |  |  | 0.004 | 0.031 |  | Table A2, col AI-Eligible Chats (2), row Treat |
+| T1 | C |  | Chat Duration | AI-Ineligible Chats |  | reference | ✓ |  | 479.31 |  |  |  |  | Table 4, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | AI-Ineligible Chats |  | main | ✓ |  |  |  | -0.018** | 0.007 | ** | Table 4, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | AI-Ineligible Chats |  | robustness |  |  |  |  | -0.025**** | 0.007 | **** | Table A4, col AI-Ineligible Chats ln(Chat Duration) (1), row Treat |
+| T1 | C |  | Retrial Rate | AI-Ineligible Chats |  | reference | ✓ |  | 0.45 |  |  |  |  | Table 4, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | AI-Ineligible Chats |  | main | ✓ |  |  |  | 0.002 | 0.004 |  | Table 4, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | AI-Ineligible Chats |  | robustness |  |  |  |  | 0.002 | 0.004 |  | Table A4, col AI-Ineligible Chats Retrial Rate (2), row Treat |
+| T1 | C |  | Customer Rating | AI-Ineligible Chats |  | reference | ✓ |  | 3.57 |  |  |  |  | Table 4, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | AI-Ineligible Chats |  | main | ✓ |  |  |  | 0.091*** | 0.033 | *** | Table 4, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | AI-Ineligible Chats |  | robustness |  |  |  |  | 0.022 | 0.028 |  | Table A4, col AI-Ineligible Chats Customer Rating (3), row Treat |
+| T1 | C |  | Concurrency | AI-Ineligible Chats |  | reference | ✓ |  | 2.82 |  |  |  |  | Table A2, col AI-Ineligible Chats (3), row Treat |
+| T1 | T1 | C | Concurrency | AI-Ineligible Chats |  | main | ✓ |  |  |  | -0.003 | 0.019 |  | Table A2, col AI-Ineligible Chats (3), row Treat |
+| T1 | C |  | Number of Chat Switch-Aways | AI-Ineligible Chats |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Number of Chat Switch-Aways (1), row Treat |
+| T1 | T1 | C | Number of Chat Switch-Aways | AI-Ineligible Chats |  | main | ✓ |  |  |  | -0.150** | 0.06 | ** | Table 7, col Number of Chat Switch-Aways (1), row Treat |
+| T1 | C |  | Total Away Time from Focal Chat | AI-Ineligible Chats |  | reference | ✓ |  | 200.07 |  |  |  |  | Table 7, col Total Away Time from Focal Chat (2), row Treat |
+| T1 | T1 | C | Total Away Time from Focal Chat | AI-Ineligible Chats |  | main | ✓ |  |  |  | -5.995** | 2.502 | ** | Table 7, col Total Away Time from Focal Chat (2), row Treat |
+| T1 | C |  | Share of Away Time from Focal Chat | AI-Ineligible Chats |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Share of Away Time from Focal Chat (3), row Treat |
+| T1 | T1 | C | Share of Away Time from Focal Chat | AI-Ineligible Chats |  | main | ✓ |  |  |  | -0.008** | 0.003 | ** | Table 7, col Share of Away Time from Focal Chat (3), row Treat |
+| T1 | C |  | Chat Duration | Algorithm-Triggered Technical Escalation |  | reference | ✓ |  | 457.76 |  |  |  |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | Algorithm-Triggered Technical Escalation |  | main | ✓ |  |  |  | 0.191**** | 0.017 | **** | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | C |  | Retrial Rate | Algorithm-Triggered Technical Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | Algorithm-Triggered Technical Escalation |  | main | ✓ |  |  |  | 0.004 | 0.009 |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | C |  | Customer Rating | Algorithm-Triggered Technical Escalation |  | reference | ✓ |  | 3.33 |  |  |  |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | Algorithm-Triggered Technical Escalation |  | main | ✓ |  |  |  | -0.007 | 0.089 |  | Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col Service Quality Customer Rating (3), row Treat |
+| T1 | C |  | Chat Duration | Algorithm-Triggered Emotional Escalation |  | reference | ✓ |  | 463.19 |  |  |  |  | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | Algorithm-Triggered Emotional Escalation |  | main | ✓ |  |  |  | 0.408**** | 0.035 | **** | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | C |  | Retrial Rate | Algorithm-Triggered Emotional Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | Algorithm-Triggered Emotional Escalation |  | main | ✓ |  |  |  | 0.060*** | 0.021 | *** | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | C |  | Customer Rating | Algorithm-Triggered Emotional Escalation |  | reference | ✓ |  | 3.37 |  |  |  |  | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | Algorithm-Triggered Emotional Escalation |  | main | ✓ |  |  |  | -0.928**** | 0.176 | **** | Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col Service Quality Customer Rating (3), row Treat |
+| T1 | C |  | Chat Duration | Human-Initiated Escalation |  | reference | ✓ |  | 465.65 |  |  |  |  | Table 5, panel Panel C. Human-Initiated Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | Human-Initiated Escalation |  | main | ✓ |  |  |  | 0.095*** | 0.033 | *** | Table 5, panel Panel C. Human-Initiated Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | C |  | Retrial Rate | Human-Initiated Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel C. Human-Initiated Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | Human-Initiated Escalation |  | main | ✓ |  |  |  | -0.032* | 0.019 | * | Table 5, panel Panel C. Human-Initiated Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | C |  | Customer Rating | Human-Initiated Escalation |  | reference | ✓ |  | 3.33 |  |  |  |  | Table 5, panel Panel C. Human-Initiated Escalation, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | Human-Initiated Escalation |  | main | ✓ |  |  |  | -0.524*** | 0.185 | *** | Table 5, panel Panel C. Human-Initiated Escalation, col Service Quality Customer Rating (3), row Treat |
+| T1 | C |  | Chat Duration | No Escalation |  | reference | ✓ |  | 459.78 |  |  |  |  | Table 5, panel Panel D. No Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | T1 | C | Chat Duration | No Escalation |  | main | ✓ |  |  |  | -0.646**** | 0.021 | **** | Table 5, panel Panel D. No Escalation, col Service Speed ln(Chat Duration) (1), row Treat |
+| T1 | C |  | Retrial Rate | No Escalation |  | reference | ✓ |  |  |  |  |  |  | Table 5, panel Panel D. No Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | T1 | C | Retrial Rate | No Escalation |  | main | ✓ |  |  |  | -0.006 | 0.009 |  | Table 5, panel Panel D. No Escalation, col Service Quality Retrial Rate (2), row Treat |
+| T1 | C |  | Customer Rating | No Escalation |  | reference | ✓ |  | 3.33 |  |  |  |  | Table 5, panel Panel D. No Escalation, col Service Quality Customer Rating (3), row Treat |
+| T1 | T1 | C | Customer Rating | No Escalation |  | main | ✓ |  |  |  | -0.858**** | 0.093 | **** | Table 5, panel Panel D. No Escalation, col Service Quality Customer Rating (3), row Treat |
 
-### Checks: 7 failing, 72 warnings
+### Checks: 30 failing, 129 warnings
 
-- **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 6): "decision trees that specified predefined responses and recommended actions... analyze order information and prior chat h"
-- **fail** `tasks[0].results[34].stats` quote_not_found: quote not found in the PDF text (p. 25): "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro"
-- **fail** `tasks[0].results[34].effect` quote_not_found: quote not found in the PDF text (p. 25): "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro"
-- **fail** `tasks[0].results[36].stats` quote_not_found: quote not found in the PDF text (p. 25): "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro"
-- **fail** `tasks[0].results[36].effect` quote_not_found: quote not found in the PDF text (p. 25): "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro"
-- **fail** `tasks[0].results[38].stats` quote_not_found: quote not found in the PDF text (p. 25): "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro"
-- **fail** `tasks[0].results[38].effect` quote_not_found: quote not found in the PDF text (p. 25): "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro"
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 479.31 does not appear in its quote
+- **fail** `tasks[0].results[1].effect:se` number_not_in_quote: se = 0.007 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 0.45 does not appear in its quote
+- **fail** `tasks[0].results[6].stats:mean` number_not_in_quote: mean = 3.57 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 2.82 does not appear in its quote
+- **fail** `tasks[0].results[11].stats:mean` number_not_in_quote: mean = 479.31 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 0.45 does not appear in its quote
+- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 3.57 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 2.82 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 479.31 does not appear in its quote
+- **fail** `tasks[0].results[23].effect:se` number_not_in_quote: se = 0.007 does not appear in its quote
+- **fail** `tasks[0].results[25].stats:mean` number_not_in_quote: mean = 0.45 does not appear in its quote
+- **fail** `tasks[0].results[28].stats:mean` number_not_in_quote: mean = 3.57 does not appear in its quote
+- **fail** `tasks[0].results[31].stats:mean` number_not_in_quote: mean = 2.82 does not appear in its quote
+- **fail** `tasks[0].results[35].stats:mean` number_not_in_quote: mean = 200.07 does not appear in its quote
+- **fail** `tasks[0].results[39].stats:mean` number_not_in_quote: mean = 457.76 does not appear in its quote
+- **fail** `tasks[0].results[40].effect:se` number_not_in_quote: se = 0.017 does not appear in its quote
+- **fail** `tasks[0].results[43].stats:mean` number_not_in_quote: mean = 3.33 does not appear in its quote
+- **fail** `tasks[0].results[45].stats:mean` number_not_in_quote: mean = 463.19 does not appear in its quote
+- **fail** `tasks[0].results[46].effect:se` number_not_in_quote: se = 0.035 does not appear in its quote
+- **fail** `tasks[0].results[48].effect:se` number_not_in_quote: se = 0.021 does not appear in its quote
+- **fail** `tasks[0].results[49].stats:mean` number_not_in_quote: mean = 3.37 does not appear in its quote
+- **fail** `tasks[0].results[50].effect:se` number_not_in_quote: se = 0.176 does not appear in its quote
+- **fail** `tasks[0].results[51].stats:mean` number_not_in_quote: mean = 465.65 does not appear in its quote
+- **fail** `tasks[0].results[55].stats:mean` number_not_in_quote: mean = 3.33 does not appear in its quote
+- **fail** `tasks[0].results[56].effect:se` number_not_in_quote: se = 0.185 does not appear in its quote
+- **fail** `tasks[0].results[57].stats:mean` number_not_in_quote: mean = 459.78 does not appear in its quote
+- **fail** `tasks[0].results[58].effect:se` number_not_in_quote: se = 0.021 does not appear in its quote
+- **fail** `tasks[0].results[61].stats:mean` number_not_in_quote: mean = 3.33 does not appear in its quote
+- **fail** `tasks[0].results[62].effect:se` number_not_in_quote: se = 0.093 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` n_not_in_quote: n_obs = 15172 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 95641 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 15172 is on the cited page but not in the quote
@@ -932,54 +958,55 @@ Diagram showing an example of variable construction from dialogue.
 - **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.033 is on the cited page but not in the quote
 - **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 59855 is on the cited page but not in the quote
 - **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:n_obs` n_not_in_quote: n_obs = 8077 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.032 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 22898 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 8077 is on the cited page but not in the quote
-- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.015 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 22898 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.012 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` n_not_in_quote: n_obs = 3865 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.114 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 5939 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.105 is on the cited page but not in the quote
-- **warn** `tasks[0].results[19].effect:n_obs` n_not_in_quote: n_obs = 15159 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 96577 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 15159 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 95677 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` n_not_in_quote: n_obs = 14319 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.033 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 61908 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:n_obs` n_not_in_quote: n_obs = 9758 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 9758 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.009 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 1667 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.089 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 1908 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.035 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 1908 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 446 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 0.176 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:n_obs` n_not_in_quote: n_obs = 2724 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[40].effect:se` number_on_page_not_in_quote: se = 0.033 is on the cited page but not in the quote
-- **warn** `tasks[0].results[42].effect:n_obs` n_not_in_quote: n_obs = 2724 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.019 is on the cited page but not in the quote
-- **warn** `tasks[0].results[44].effect:n_obs` n_not_in_quote: n_obs = 418 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[44].effect:se` number_on_page_not_in_quote: se = 0.185 is on the cited page but not in the quote
-- **warn** `tasks[0].results[46].effect:n_obs` n_not_in_quote: n_obs = 7748 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[46].effect:se` number_on_page_not_in_quote: se = 0.021 is on the cited page but not in the quote
-- **warn** `tasks[0].results[48].effect:n_obs` number_on_page_not_in_quote: n_obs = 7748 is on the cited page but not in the quote
-- **warn** `tasks[0].results[48].effect:se` number_on_page_not_in_quote: se = 0.009 is on the cited page but not in the quote
-- **warn** `tasks[0].results[50].effect:n_obs` n_not_in_quote: n_obs = 1208 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[50].effect:se` number_on_page_not_in_quote: se = 0.093 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 15172 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:n_obs` n_not_in_quote: n_obs = 8077 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.032 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 22898 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 8077 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.015 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 22898 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.012 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 3865 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.114 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 5939 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.105 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 8077 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.031 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` n_not_in_quote: n_obs = 15159 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 96577 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.007 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 15159 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 95677 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 14319 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.033 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 61908 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 15159 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.019 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 15159 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.06 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 15159 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 2.502 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 15159 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 0.003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:n_obs` n_not_in_quote: n_obs = 9758 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 9758 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:se` number_on_page_not_in_quote: se = 0.009 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 1667 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:se` number_on_page_not_in_quote: se = 0.089 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:n_obs` n_not_in_quote: n_obs = 1908 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[48].effect:n_obs` n_not_in_quote: n_obs = 1908 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[50].effect:n_obs` n_not_in_quote: n_obs = 446 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[52].effect:n_obs` number_on_page_not_in_quote: n_obs = 2724 is on the cited page but not in the quote
+- **warn** `tasks[0].results[52].effect:se` number_on_page_not_in_quote: se = 0.033 is on the cited page but not in the quote
+- **warn** `tasks[0].results[54].effect:n_obs` number_on_page_not_in_quote: n_obs = 2724 is on the cited page but not in the quote
+- **warn** `tasks[0].results[54].effect:se` number_on_page_not_in_quote: se = 0.019 is on the cited page but not in the quote
+- **warn** `tasks[0].results[56].effect:n_obs` n_not_in_quote: n_obs = 418 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[58].effect:n_obs` n_not_in_quote: n_obs = 7748 is not in the quote (counts are often stated elsewhere)
 - …
 
 ## Stability across runs (primary vs r2)
@@ -987,10 +1014,5 @@ Diagram showing an example of variable construction from dialogue.
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
 - estimands: 28 in both runs, 0 only here, 0 only in r2
 - estimates: 36 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 13/14, tasks 4/4, arms 16/16
-- design cells over 0 runs and the primary: 31 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
-
-Disagreements:
-
-- `study.identification_strategy`: 'difference_in_differences' by 2 of 3 readings; also random_assignment (1)
-- `study.data_source`: ('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('private_admin_data',) (1)
+- design cells equal: study 14/14, tasks 4/4, arms 16/16
+- design cells over 0 runs and the primary: 34 agree, 0 settled by a majority (uncertainty marker), 0 unsettled (for a coder)

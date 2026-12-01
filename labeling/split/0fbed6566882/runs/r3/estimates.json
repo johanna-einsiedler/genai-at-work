@@ -1,10 +1,10 @@
 {
  "estimates": [
   {
-   "estimate_id": "est_1",
+   "estimate_id": "E1_main",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "This is the primary specification for the baseline DID model on the number of generated answers, heavily discussed in the text.",
+   "why_role": "It is the baseline DID model quoted in the text as the primary result for the number of generated answers.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -12,10 +12,10 @@
     "row": "Treatment",
     "page": 17
    },
-   "specification": "Baseline DID model with two-way fixed effects and controls",
+   "specification": "Baseline DID model with user and day fixed effects and controls",
    "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
+   "mean_ref": 0.984,
+   "sd_ref": 0.475,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
@@ -23,7 +23,7 @@
    "effect_reported": "0.155***",
    "effect_value": 0.155,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.01,
    "ci_low": null,
    "ci_high": null,
@@ -36,18 +36,27 @@
    "cell_as_printed": "0.155***",
    "se_cell_as_printed": "(0.01)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 2, row Log(NumAnswer), column Mean",
+   "mean_ref_quote": "Log(NumAnswer) | 578480 | .984 | .475 | .693 | 5.697",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treatment | 0.155***",
    "page": 17,
    "text_quote": "Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
    "text_page": 18,
    "check": "page",
-   "text_check": "page"
+   "text_check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_2",
+   "estimate_id": "E1_rob",
    "estimand_id": "E1",
    "role": "robustness",
-   "why_role": "Presented as a robustness check using an imputation estimator to account for unobserved time-varying confounders and treatment heterogeneity.",
+   "why_role": "It is a robustness check using an imputation estimator to address treatment heterogeneity.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -55,10 +64,10 @@
     "row": "Treatment",
     "page": 19
    },
-   "specification": "Imputation estimator with control variables",
+   "specification": "Imputation estimator",
    "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
+   "mean_ref": 0.984,
+   "sd_ref": 0.475,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
@@ -66,7 +75,7 @@
    "effect_reported": "0.182***",
    "effect_value": 0.182,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "log points",
    "se": 0.01,
    "ci_low": null,
    "ci_high": null,
@@ -79,17 +88,26 @@
    "cell_as_printed": "0.182***",
    "se_cell_as_printed": "(0.01)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 2, row Log(NumAnswer), column Mean",
+   "mean_ref_quote": "Log(NumAnswer) | 578480 | .984 | .475 | .693 | 5.697",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treatment | 0.182***",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_3",
+   "estimate_id": "E2_main",
    "estimand_id": "E2",
    "role": "main",
-   "why_role": "Primary estimate of the baseline DID effect on answer length, quoted in the main text.",
+   "why_role": "It is the baseline DID model quoted in the text as the primary result for answer length.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -97,10 +115,10 @@
     "row": "Treatment",
     "page": 17
    },
-   "specification": "Baseline DID model with two-way fixed effects and controls",
+   "specification": "Baseline DID model with user and day fixed effects and controls",
    "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
+   "mean_ref": 26.639,
+   "sd_ref": 19.162,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
@@ -108,7 +126,7 @@
    "effect_reported": "-22.64***",
    "effect_value": -22.64,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "words",
    "se": 0.75,
    "ci_low": null,
    "ci_high": null,
@@ -121,18 +139,27 @@
    "cell_as_printed": "-22.64***",
    "se_cell_as_printed": "(0.75)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 2, row Length, column Mean",
+   "mean_ref_quote": "Length | 578480 | 26.639 | 19.162 | 1 | 453",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treatment | -22.64***",
    "page": 17,
    "text_quote": "However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
    "text_page": 18,
    "check": "table_cells",
-   "text_check": "page"
+   "text_check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_4",
+   "estimate_id": "E2_rob",
    "estimand_id": "E2",
    "role": "robustness",
-   "why_role": "Presented as a robustness check using an imputation estimator.",
+   "why_role": "It is a robustness check using an imputation estimator for answer length.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -140,10 +167,10 @@
     "row": "Treatment",
     "page": 19
    },
-   "specification": "Imputation estimator with control variables",
+   "specification": "Imputation estimator",
    "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
+   "mean_ref": 26.639,
+   "sd_ref": 19.162,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
@@ -151,7 +178,7 @@
    "effect_reported": "-22.228***",
    "effect_value": -22.228,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "words",
    "se": 0.96,
    "ci_low": null,
    "ci_high": null,
@@ -164,17 +191,26 @@
    "cell_as_printed": "-22.228***",
    "se_cell_as_printed": "(0.96)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 2, row Length, column Mean",
+   "mean_ref_quote": "Length | 578480 | 26.639 | 19.162 | 1 | 453",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treatment | -22.228***",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "table_cells"
+   "check": "table_cells",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_5",
+   "estimate_id": "E3_main",
    "estimand_id": "E3",
    "role": "main",
-   "why_role": "Primary estimate of the baseline DID effect on answer readability, quoted in the main text.",
+   "why_role": "It is the baseline DID model quoted in the text as the primary result for answer readability.",
    "source": {
     "exhibit": "Table 5",
     "panel": null,
@@ -182,10 +218,10 @@
     "row": "Treatment",
     "page": 17
    },
-   "specification": "Baseline DID model with two-way fixed effects and controls",
+   "specification": "Baseline DID model with user and day fixed effects and controls",
    "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
+   "mean_ref": 10.118,
+   "sd_ref": 6.489,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
@@ -193,7 +229,7 @@
    "effect_reported": "-2.165***",
    "effect_value": -2.165,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "years of education",
    "se": 0.21,
    "ci_low": null,
    "ci_high": null,
@@ -206,18 +242,27 @@
    "cell_as_printed": "-2.165***",
    "se_cell_as_printed": "(0.21)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 2, row Readability, column Mean",
+   "mean_ref_quote": "Readability | 578480 | 10.118 | 6.489 | 0 | 280.400",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treatment | -2.165***",
    "page": 17,
    "text_quote": "However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
    "text_page": 18,
    "check": "table_cells",
-   "text_check": "page"
+   "text_check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_6",
+   "estimate_id": "E3_rob",
    "estimand_id": "E3",
    "role": "robustness",
-   "why_role": "Presented as a robustness check using an imputation estimator.",
+   "why_role": "It is a robustness check using an imputation estimator for readability.",
    "source": {
     "exhibit": "Table 6",
     "panel": null,
@@ -225,10 +270,10 @@
     "row": "Treatment",
     "page": 19
    },
-   "specification": "Imputation estimator with control variables",
+   "specification": "Imputation estimator",
    "n_ref": null,
-   "mean_ref": null,
-   "sd_ref": null,
+   "mean_ref": 10.118,
+   "sd_ref": 6.489,
    "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
@@ -236,7 +281,7 @@
    "effect_reported": "-2.122***",
    "effect_value": -2.122,
    "effect_type": "difference_in_differences",
-   "effect_units": null,
+   "effect_units": "years of education",
    "se": 0.32,
    "ci_low": null,
    "ci_high": null,
@@ -249,17 +294,26 @@
    "cell_as_printed": "-2.122***",
    "se_cell_as_printed": "(0.32)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 2, row Readability, column Mean",
+   "mean_ref_quote": "Readability | 578480 | 10.118 | 6.489 | 0 | 280.400",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "Treatment | -2.122***",
    "page": 19,
    "text_quote": null,
    "text_page": null,
-   "check": "table_cells"
+   "check": "table_cells",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_7",
-   "estimand_id": "E5",
+   "estimate_id": "E4_main",
+   "estimand_id": "E4",
    "role": "main",
-   "why_role": "Primary specification for the interaction effect of cumulative usage, quoted in the main text.",
+   "why_role": "This is the only estimate presented for the interaction effect of cumulative usage on the number of answers.",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -267,7 +321,7 @@
     "row": "Treatment * Cumu_usage",
     "page": 26
    },
-   "specification": "Interaction model on matched sample with fixed effects and controls",
+   "specification": "DID model on matched sample with interaction for cumulative usage",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -277,8 +331,8 @@
    "n_obs": 59194,
    "effect_reported": "0.296***",
    "effect_value": 0.296,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
    "se": 0.00509,
    "ci_low": null,
    "ci_high": null,
@@ -291,18 +345,27 @@
    "cell_as_printed": "0.296***",
    "se_cell_as_printed": "(0.00509)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Interaction Effect of Cumulative Usage on the Matched Sample",
+   "placement_page": 26,
    "quote": "Treatment * Cumu_usage | 0.296***",
    "page": 26,
    "text_quote": "Specifically, when users have a higher cumulative usage, we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
    "text_page": 26,
    "check": "page",
-   "text_check": "page"
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_8",
-   "estimand_id": "E6",
+   "estimate_id": "E5_main",
+   "estimand_id": "E5",
    "role": "main",
-   "why_role": "Primary specification for the interaction effect of cumulative usage, quoted in the main text.",
+   "why_role": "This is the only estimate presented for the interaction effect of cumulative usage on answer length.",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -310,7 +373,7 @@
     "row": "Treatment * Cumu_usage",
     "page": 26
    },
-   "specification": "Interaction model on matched sample with fixed effects and controls",
+   "specification": "DID model on matched sample with interaction for cumulative usage",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -320,8 +383,8 @@
    "n_obs": 59194,
    "effect_reported": "-2.582***",
    "effect_value": -2.582,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "words",
    "se": 0.232,
    "ci_low": null,
    "ci_high": null,
@@ -334,19 +397,27 @@
    "cell_as_printed": "-2.582***",
    "se_cell_as_printed": "(0.232)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment * Cumu_usage 0.296*** -2.582",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Interaction Effect of Cumulative Usage on the Matched Sample",
+   "placement_page": 26,
+   "quote": "Treatment * Cumu_usage | -2.582***",
    "page": 26,
    "text_quote": "Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
    "text_page": 26,
-   "model_quote": "Treatment * Cumu_usage | -2.582***",
-   "check": "snapped",
-   "text_check": "page"
+   "check": "near_page",
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_9",
-   "estimand_id": "E7",
+   "estimate_id": "E6_main",
+   "estimand_id": "E6",
    "role": "main",
-   "why_role": "Primary specification for the interaction effect of cumulative usage, quoted in the main text.",
+   "why_role": "This is the only estimate presented for the interaction effect of cumulative usage on readability.",
    "source": {
     "exhibit": "Table 7",
     "panel": null,
@@ -354,7 +425,7 @@
     "row": "Treatment * Cumu_usage",
     "page": 26
    },
-   "specification": "Interaction model on matched sample with fixed effects and controls",
+   "specification": "DID model on matched sample with interaction for cumulative usage",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -364,8 +435,8 @@
    "n_obs": 59194,
    "effect_reported": "-0.490***",
    "effect_value": -0.49,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "years of education",
    "se": 0.0898,
    "ci_low": null,
    "ci_high": null,
@@ -378,19 +449,28 @@
    "cell_as_printed": "-0.490***",
    "se_cell_as_printed": "(0.0898)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Interaction Effect of Cumulative Usage on the Matched Sample",
+   "placement_page": 26,
    "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0",
    "page": 26,
    "text_quote": "Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
    "text_page": 26,
    "model_quote": "Treatment * Cumu_usage | -0.490***",
    "check": "snapped",
-   "text_check": "page"
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_10",
-   "estimand_id": "E8",
+   "estimate_id": "E7_main",
+   "estimand_id": "E7",
    "role": "main",
-   "why_role": "Primary specification for the interaction effect of usage intensity, quoted in the main text.",
+   "why_role": "This is the only estimate presented for the interaction effect of usage intensity on the number of answers.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -398,7 +478,7 @@
     "row": "Treatment * Intensity",
     "page": 27
    },
-   "specification": "Interaction model on matched sample with fixed effects and controls",
+   "specification": "DID model on matched sample with interaction for usage intensity",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -408,8 +488,8 @@
    "n_obs": 59194,
    "effect_reported": "-0.0210***",
    "effect_value": -0.021,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
    "se": 0.00537,
    "ci_low": null,
    "ci_high": null,
@@ -422,18 +502,27 @@
    "cell_as_printed": "-0.0210***",
    "se_cell_as_printed": "(0.00537)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Interaction Effect of the Usage Intensity on the Matched Sample",
+   "placement_page": 27,
    "quote": "Treatment * Intensity | -0.0210***",
    "page": 27,
    "text_quote": "Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
    "text_page": 28,
    "check": "page",
-   "text_check": "page"
+   "text_check": "page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_11",
-   "estimand_id": "E9",
+   "estimate_id": "E8_main",
+   "estimand_id": "E8",
    "role": "main",
-   "why_role": "Primary model presented in the text for the usage intensity interaction on length.",
+   "why_role": "This is the only estimate presented for the interaction effect of usage intensity on answer length.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -441,7 +530,7 @@
     "row": "Treatment * Intensity",
     "page": 27
    },
-   "specification": "Interaction model on matched sample with fixed effects and controls",
+   "specification": "DID model on matched sample with interaction for usage intensity",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -451,8 +540,8 @@
    "n_obs": 59194,
    "effect_reported": "0.0574",
    "effect_value": 0.0574,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "words",
    "se": 0.249,
    "ci_low": null,
    "ci_high": null,
@@ -465,18 +554,26 @@
    "cell_as_printed": "0.0574",
    "se_cell_as_printed": "(0.249)",
    "sign_as_printed": "effect_of_ai",
-   "quote": "Treatment * Intensity -0.0210*** 0.0574",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Interaction Effect of the Usage Intensity on the Matched Sample",
+   "placement_page": 27,
+   "quote": "Treatment * Intensity | 0.0574",
    "page": 27,
    "text_quote": null,
    "text_page": null,
-   "model_quote": "Treatment * Intensity | 0.0574",
-   "check": "snapped"
+   "check": "near_page",
+   "placement_check": "page"
   },
   {
-   "estimate_id": "est_12",
-   "estimand_id": "E10",
+   "estimate_id": "E9_main",
+   "estimand_id": "E9",
    "role": "main",
-   "why_role": "Primary model presented in the text for the usage intensity interaction on readability.",
+   "why_role": "This is the only estimate presented for the interaction effect of usage intensity on readability.",
    "source": {
     "exhibit": "Table 8",
     "panel": null,
@@ -484,7 +581,7 @@
     "row": "Treatment * Intensity",
     "page": 27
    },
-   "specification": "Interaction model on matched sample with fixed effects and controls",
+   "specification": "DID model on matched sample with interaction for usage intensity",
    "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
@@ -494,8 +591,8 @@
    "n_obs": 59194,
    "effect_reported": "-0.0636",
    "effect_value": -0.0636,
-   "effect_type": "interaction",
-   "effect_units": null,
+   "effect_type": "difference_in_differences",
+   "effect_units": "years of education",
    "se": 0.0961,
    "ci_low": null,
    "ci_high": null,
@@ -508,151 +605,47 @@
    "cell_as_printed": "-0.0636",
    "se_cell_as_printed": "(0.0961)",
    "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Interaction Effect of the Usage Intensity on the Matched Sample",
+   "placement_page": 27,
    "quote": "Treatment * Intensity -0.0210",
    "page": 27,
    "text_quote": null,
    "text_page": null,
    "model_quote": "Treatment * Intensity | -0.0636",
-   "check": "snapped"
+   "check": "snapped",
+   "placement_check": "page"
   }
  ],
  "unmatched_estimands": [
   {
-   "estimand_id": "E4",
+   "estimand_id": "E10",
    "reason": "online_appendix",
-   "why": "The text states the results are in Table D.6 of Online Appendix D."
-  },
-  {
-   "estimand_id": "E11",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table L.1 in Online Appendix L."
-  },
-  {
-   "estimand_id": "E12",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table L.2 in Online Appendix L."
-  },
-  {
-   "estimand_id": "E13",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table L.2 in Online Appendix L."
-  },
-  {
-   "estimand_id": "E14",
-   "reason": "online_appendix",
-   "why": "Results are mentioned in the text but not tabulated in the main exhibits."
-  },
-  {
-   "estimand_id": "E15",
-   "reason": "online_appendix",
-   "why": "Results are mentioned in the text but not tabulated in the main exhibits."
-  },
-  {
-   "estimand_id": "E16",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.15 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E17",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.16 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E18",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.4 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E19",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.4 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E20",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.4 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E21",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Tables J.4-J.6 of Online Appendix J."
-  },
-  {
-   "estimand_id": "E22",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Tables J.4-J.6 of Online Appendix J."
-  },
-  {
-   "estimand_id": "E23",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Tables J.4-J.6 of Online Appendix J."
-  },
-  {
-   "estimand_id": "E24",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.2 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E25",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.2 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E26",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.2 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E27",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.3 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E28",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.3 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E29",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Table K.3 of Online Appendix K."
-  },
-  {
-   "estimand_id": "E30",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Online Appendix N."
-  },
-  {
-   "estimand_id": "E31",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Online Appendix N."
-  },
-  {
-   "estimand_id": "E32",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Online Appendix N."
-  },
-  {
-   "estimand_id": "E33",
-   "reason": "online_appendix",
-   "why": "The text states the results are in Online Appendix N."
+   "why": "The paper mentions that the impact on answer scores is examined with insignificant findings and shown in Table D.6 of Online Appendix D, which is not provided in the text."
   }
  ],
  "orphan_numbers": [
   {
    "exhibit": "Table 7",
-   "where": "Row 'Treatment', columns (1), (2), (3)",
-   "seems_to_estimate": "Main effect of AI usage on the matched sample when cumulative usage is zero."
+   "where": "Row Treatment, Columns (1)-(3)",
+   "seems_to_estimate": "The main effect of generative AI on outcomes when cumulative usage is zero on the matched sample."
   },
   {
    "exhibit": "Table 8",
-   "where": "Row 'Treatment', columns (1), (2), (3)",
-   "seems_to_estimate": "Main effect of AI usage on the matched sample when usage intensity is zero."
-  },
+   "where": "Row Treatment, Columns (1)-(3)",
+   "seems_to_estimate": "The main effect of generative AI on outcomes when usage intensity is zero on the matched sample."
+  }
+ ],
+ "parts": [
   {
-   "exhibit": "Table 8",
-   "where": "Row 'Repetitive_usage', columns (1), (2), (3)",
-   "seems_to_estimate": "Effect of repetitive AI usage on the outcomes, as a control variable."
+   "key": "estimates:1",
+   "estimands": 10,
+   "short": false
   }
  ]
 }

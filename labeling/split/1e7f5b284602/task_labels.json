@@ -6,37 +6,37 @@
    "runs": {
     "r1": {
      "entry_type": "single_task",
-     "task_label": "evaluating_classifying",
+     "task_label": "analytical_problem_solving",
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [
-      "analytical_problem_solving"
+      "writing_editing"
      ],
      "confidence": 0.8,
-     "reason": "Ophthalmologists perform one core activity of screening individual color fundus photos into predefined eye-disease categories, which is image classification and screening."
+     "reason": "Ophthalmologists and the AI independently performed a single core activity—answering clinical vision questions about patient cases covering etiology, examinations, treatments, and prognosis—which primarily requires clinical reasoning and medical recommendations delivered in written form."
     },
     "r2": {
      "entry_type": "single_task",
-     "task_label": "evaluating_classifying",
+     "task_label": "analytical_problem_solving",
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [
-      "analytical_problem_solving"
+      "writing_editing"
      ],
      "confidence": 0.8,
-     "reason": "Ophthalmologists independently inspect individual color fundus photographs and classify each image for the presence of predefined vision-threatening eye diseases, which is a single image-screening and classification task."
+     "reason": "Ophthalmologists and the model performed one core activity—interpreting patient cases and images to answer clinical questions on etiology, examinations, treatments, and prognosis—which is primarily clinical reasoning and recommendation, with empathetic text explanation as a secondary element."
     }
    },
    "entry_type": "single_task",
-   "adopted": "evaluating_classifying",
+   "adopted": "analytical_problem_solving",
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
    "confidence": 0.8,
    "also": [
-    "analytical_problem_solving"
+    "writing_editing"
    ],
-   "task_label_d": "classification_detection"
+   "task_label_d": "analytical_problem_solving"
   },
   "T2": {
    "runs": {
@@ -48,8 +48,8 @@
      "task_label_also": [
       "analytical_problem_solving"
      ],
-     "confidence": 0.8,
-     "reason": "Participants perform a single core activity of screening 200 eyes via CFP and OCT images to make a binary classification of whether diabetic macular edema is present, which is primarily image evaluation and classification with a secondary diagnostic aspect."
+     "confidence": 0.75,
+     "reason": "Ophthalmologists inspected individual fundus photographs to screen and classify each eye for three predefined disease categories, making this a single image-classification task that also involves clinical diagnostic judgement."
     },
     "r2": {
      "entry_type": "single_task",
@@ -60,7 +60,43 @@
       "analytical_problem_solving"
      ],
      "confidence": 0.8,
-     "reason": "Ophthalmologists performed a single core activity of inspecting paired retinal images to make a binary classification of whether diabetic macular edema was present, which is primarily image classification and screening with a secondary clinical diagnostic aspect."
+     "reason": "Ophthalmologists performed one core activity—screening individual color fundus photographs into predefined vision-threatening eye disease categories against ground-truth labels—which is a single task of evaluating and classifying images."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "evaluating_classifying",
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 0.78,
+   "also": [
+    "analytical_problem_solving"
+   ],
+   "task_label_d": "evaluating_classifying"
+  },
+  "T3": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
+     "task_label": "evaluating_classifying",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "analytical_problem_solving"
+     ],
+     "confidence": 0.8,
+     "reason": "Ophthalmologists performed one core activity—visually assessing individual retinal images to classify whether diabetic macular edema was present or absent, measured by sensitivity and specificity."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "evaluating_classifying",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "analytical_problem_solving"
+     ],
+     "confidence": 0.8,
+     "reason": "Ophthalmologists performed a single core activity of examining fundus photographs to classify each eye for the presence or absence of diabetic macular edema, which is primarily image-based binary classification with diagnostic overlap."
     }
    },
    "entry_type": "single_task",
@@ -72,9 +108,9 @@
    "also": [
     "analytical_problem_solving"
    ],
-   "task_label_d": "classification_detection"
+   "task_label_d": "evaluating_classifying"
   },
-  "T3": {
+  "T4": {
    "runs": {
     "r1": {
      "entry_type": "single_task",
@@ -85,7 +121,7 @@
       "evaluating_classifying"
      ],
      "confidence": 0.9,
-     "reason": "Ophthalmologists perform a single core diagnostic task, reasoning from medical records and retinal images to provide open-ended diagnoses for rare eye diseases, which directly matches diagnosing a patient from a case history under analytical_problem_solving."
+     "reason": "Ophthalmologists performed one core clinical activity—diagnosing rare eye diseases from clinical records and images—which matches analytical_problem_solving."
     },
     "r2": {
      "entry_type": "single_task",
@@ -95,8 +131,8 @@
      "task_label_also": [
       "evaluating_classifying"
      ],
-     "confidence": 0.9,
-     "reason": "Six ophthalmologists perform one core diagnostic activity, reasoning from ophthalmic medical records and fundus photographs to provide open-ended diagnoses for rare disease cases."
+     "confidence": 0.85,
+     "reason": "Ophthalmologists perform a single diagnostic task by reasoning over clinical records and images to determine the most probable rare eye disease diagnoses."
     }
    },
    "entry_type": "single_task",
@@ -104,13 +140,13 @@
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.9,
+   "confidence": 0.88,
    "also": [
     "evaluating_classifying"
    ],
-   "task_label_d": "classification_detection"
+   "task_label_d": "analytical_problem_solving"
   },
-  "T4": {
+  "T5": {
    "runs": {
     "r1": {
      "entry_type": "single_task",
@@ -120,8 +156,8 @@
      "task_label_also": [
       "analytical_problem_solving"
      ],
-     "confidence": 0.8,
-     "reason": "Ophthalmologists performed one core activity—drafting fundus fluorescein angiography clinical reports judged on report quality axes (factual error, completeness, unrelated information, and potential harm) and time—making this a single writing and editing task that also draws on clinical diagnostic reasoning."
+     "confidence": 0.75,
+     "reason": "Ophthalmologists performed one core activity producing a clinical FFA image report judged on accuracy, completeness, relevance, potential harm, and writing time, making it a single writing_editing task that also involves clinical image interpretation."
     },
     "r2": {
      "entry_type": "single_task",
@@ -132,7 +168,7 @@
       "analytical_problem_solving"
      ],
      "confidence": 0.75,
-     "reason": "Ophthalmologists performed one core activity—drafting clinical fundus fluorescein angiography image reports evaluated on completeness, relevance, accuracy, and safety—making it a single task primarily in writing_editing, though interpreting clinical findings from the images also involves analytical_problem_solving."
+     "reason": "Ophthalmologists performed one core activity of drafting clinical FFA image reports that were judged as written reports on completeness, relevance, factual accuracy, and potential harm, though interpreting the images also involves clinical reasoning."
     }
    },
    "entry_type": "single_task",
@@ -140,47 +176,11 @@
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.78,
+   "confidence": 0.75,
    "also": [
     "analytical_problem_solving"
    ],
-   "task_label_d": "writing"
-  },
-  "T5": {
-   "runs": {
-    "r1": {
-     "entry_type": "single_task",
-     "task_label": "evaluating_classifying",
-     "task_label_proposed": "",
-     "task_label_components": [],
-     "task_label_also": [
-      "analytical_problem_solving"
-     ],
-     "confidence": 0.7,
-     "reason": "This is a single core activity in which a primary care provider screens patient color fundus photographs to classify whether referable eye diseases are present, which is primarily visual screening and categorization with diagnostic reasoning as a close alternative."
-    },
-    "r2": {
-     "entry_type": "single_task",
-     "task_label": "evaluating_classifying",
-     "task_label_proposed": "",
-     "task_label_components": [],
-     "task_label_also": [
-      "analytical_problem_solving"
-     ],
-     "confidence": 0.6,
-     "reason": "This is a single clinical task in which a primary care provider screens color fundus photographs to classify patients into predefined eye-disease categories, which primarily fits evaluating_classifying while also overlapping with medical diagnosis under analytical_problem_solving."
-    }
-   },
-   "entry_type": "single_task",
-   "adopted": "evaluating_classifying",
-   "settled_by": "two runs",
-   "components": [],
-   "proposed": "",
-   "confidence": 0.65,
-   "also": [
-    "analytical_problem_solving"
-   ],
-   "task_label_d": "classification_detection"
+   "task_label_d": "writing_editing"
   },
   "T6": {
    "runs": {
@@ -192,8 +192,8 @@
      "task_label_also": [
       "analytical_problem_solving"
      ],
-     "confidence": 0.7,
-     "reason": "Junior ophthalmologists performed a single clinical screening activity—inspecting color fundus photographs to classify patients into predefined referral/suspect disease categories—which is primarily evaluating_classifying (with analytical_problem_solving as a secondary reading given the diagnostic clinical context)."
+     "confidence": 0.8,
+     "reason": "The junior primary care provider performs one core real-world activity—screening patients' color fundus photographs to identify vision-threatening eye diseases—which is primarily image-based classification and screening, with secondary overlap with clinical diagnosis."
     },
     "r2": {
      "entry_type": "single_task",
@@ -204,7 +204,7 @@
       "analytical_problem_solving"
      ],
      "confidence": 0.8,
-     "reason": "This is a single clinical screening task in which junior ophthalmologists classify patients from color fundus photographs into predefined disease-suspect categories (referable diabetic retinopathy, glaucoma suspect, AMD suspect), which primarily involves image-based classification with secondary overlap with clinical diagnosis."
+     "reason": "This is a single task in which a primary care provider examines color fundus photographs to screen and classify patients for vision-threatening eye diseases, which is primarily image-based screening and classification with a secondary diagnostic aspect."
     }
    },
    "entry_type": "single_task",
@@ -212,61 +212,96 @@
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.75,
+   "confidence": 0.8,
    "also": [
     "analytical_problem_solving"
    ],
-   "task_label_d": "classification_detection"
+   "task_label_d": "evaluating_classifying"
   },
   "T7": {
    "runs": {
     "r1": {
      "entry_type": "single_task",
-     "task_label": "analytical_problem_solving",
+     "task_label": "evaluating_classifying",
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [
-      "evaluating_classifying"
+      "analytical_problem_solving"
      ],
-     "confidence": 0.8,
-     "reason": "Junior ophthalmologists perform one core clinical activity—diagnosing patients' eye diseases by integrating multimodal CFP and OCT examinations—which fits analytical problem solving (medical diagnosis) while also overlapping with classifying diseases from medical images."
+     "confidence": 0.75,
+     "reason": "Junior ophthalmologists perform one core activity—screening patients for common retinal diseases from color fundus photographs—which is primarily classifying medical images for disease presence, though it also borders on clinical diagnosis."
     },
     "r2": {
      "entry_type": "single_task",
-     "task_label": "analytical_problem_solving",
+     "task_label": "evaluating_classifying",
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [
-      "evaluating_classifying"
+      "analytical_problem_solving"
      ],
      "confidence": 0.8,
-     "reason": "Junior ophthalmologists perform one core clinical activity—diagnosing patients using multimodal CFP and OCT examinations—which is analytical problem solving, though disease detection from medical images also overlaps with evaluating and classifying."
+     "reason": "Junior ophthalmologists perform one core activity—screening patients' color fundus photographs to detect and classify common retinal diseases, measured by sensitivity and time—which is primarily evaluating and classifying medical images, though closely related to clinical diagnosis."
     }
    },
    "entry_type": "single_task",
-   "adopted": "analytical_problem_solving",
+   "adopted": "evaluating_classifying",
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.8,
+   "confidence": 0.78,
    "also": [
-    "evaluating_classifying"
+    "analytical_problem_solving"
    ],
-   "task_label_d": "classification_detection"
+   "task_label_d": "evaluating_classifying"
   },
   "T8": {
    "runs": {
     "r1": {
      "entry_type": "single_task",
+     "task_label": "evaluating_classifying",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "analytical_problem_solving"
+     ],
+     "confidence": 0.7,
+     "reason": "Junior ophthalmologists perform one core activity of examining patients' CFP and OCT scans to screen and classify them for three retinal diseases, which primarily fits evaluating_classifying with analytical_problem_solving as a plausible alternative for clinical diagnosis."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "evaluating_classifying",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "analytical_problem_solving"
+     ],
+     "confidence": 0.7,
+     "reason": "Junior ophthalmologists perform a single core activity of examining patients' CFP and OCT images to screen and classify them for three specific retinal diseases, which primarily fits evaluating_classifying while also bordering on clinical diagnosis in analytical_problem_solving."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "evaluating_classifying",
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 0.7,
+   "also": [
+    "analytical_problem_solving"
+   ],
+   "task_label_d": "evaluating_classifying"
+  },
+  "T9": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
      "task_label": "analytical_problem_solving",
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [
-      "evaluating_classifying",
-      "writing_editing"
+      "evaluating_classifying"
      ],
-     "confidence": 0.8,
-     "reason": "Ophthalmologists perform a single clinical screening activity per patient encounter—diagnosing fundus diseases and making referral and management recommendations from clinical information and fundus photos—which is analytical problem solving even though it is delivered in a standardized report."
+     "confidence": 0.85,
+     "reason": "Ophthalmologists perform one core clinical activity—screening high-risk patients to diagnose seven major eye diseases and recommend referrals and management, delivered via clinical reports—which fits analytical_problem_solving with some overlap with evaluating_classifying."
     },
     "r2": {
      "entry_type": "single_task",
@@ -274,10 +309,10 @@
      "task_label_proposed": "",
      "task_label_components": [],
      "task_label_also": [
-      "writing_editing"
+      "evaluating_classifying"
      ],
      "confidence": 0.85,
-     "reason": "Ophthalmologists perform one core clinical activity—screening patients with fundus images and clinical information to reach diagnoses, referral decisions, and management recommendations—which is analytical problem solving even though it is delivered as a clinical report."
+     "reason": "Ophthalmologists performed one core clinical screening activity—analyzing each patient to diagnose seven eye diseases and recommend referral or management—which is analytical problem solving delivered via a clinical report."
     }
    },
    "entry_type": "single_task",
@@ -285,57 +320,11 @@
    "settled_by": "two runs",
    "components": [],
    "proposed": "",
-   "confidence": 0.82,
+   "confidence": 0.85,
    "also": [
-    "evaluating_classifying",
-    "writing_editing"
+    "evaluating_classifying"
    ],
-   "task_label_d": "classification_detection"
-  },
-  "T9": {
-   "runs": {
-    "r1": {
-     "entry_type": "ai_only_output",
-     "task_label": "",
-     "task_label_proposed": "",
-     "task_label_components": [],
-     "task_label_also": [],
-     "confidence": 0.85,
-     "reason": "This is a head-to-head model benchmark scoring standalone EyeFM-generated VQA answers against ophthalmologists' unassisted answers rather than people doing a task with AI assistance."
-    },
-    "r2": {
-     "entry_type": "single_task",
-     "task_label": "analytical_problem_solving",
-     "task_label_proposed": "",
-     "task_label_components": [],
-     "task_label_also": [
-      "writing_editing"
-     ],
-     "confidence": 0.8,
-     "reason": "Ophthalmologists performed the single task of answering clinical vision-related questions in a head-to-head comparison with EyeFM, which primarily requires medical reasoning to deliver accurate, safe answers even though the written responses are also rated for empathy."
-    },
-    "r3": {
-     "entry_type": "single_task",
-     "task_label": "analytical_problem_solving",
-     "task_label_proposed": "",
-     "task_label_components": [],
-     "task_label_also": [
-      "writing_editing"
-     ],
-     "confidence": 0.8,
-     "reason": "Ophthalmologists performed a single task of independently answering vision-related medical questions for head-to-head comparison with EyeFM, which primarily requires clinical reasoning to provide accurate and safe answers alongside empathetic written communication."
-    }
-   },
-   "entry_type": "single_task",
-   "adopted": "analytical_problem_solving",
-   "settled_by": "third run",
-   "components": [],
-   "proposed": "",
-   "confidence": 0.82,
-   "also": [
-    "writing_editing"
-   ],
-   "task_label_d": "problem_solving_reasoning"
+   "task_label_d": "analytical_problem_solving"
   }
  }
 }

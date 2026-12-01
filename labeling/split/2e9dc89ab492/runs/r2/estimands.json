@@ -1,20 +1,56 @@
 {
  "tasks": [
   {
-   "quote": "Participants were required to have a minimum of six months' tenure in their current role and to perform a minimum of 50% of their working time on AI-amenable knowledge tasks.",
+   "quote": "Productivity was operationalized as task completion rate (number of standardized tasks completed per hour) assessed through instrumented task environments that logged all work activities.",
    "page": 5,
    "task_id": "T1",
-   "name": "AI-assisted knowledge work and independent skill assessments",
-   "description": "Participants performed their standard domain tasks (consulting analysis, software development, academic writing) using their assigned AI condition in instrumented environments. Independent capabilities were additionally assessed without AI via unannounced probe tasks (Independent Task Performance), error detection tests on seeded AI outputs, and learning retention tests, which were aggregated into a Skill Drift Index (SDI) post-test.",
-   "sample": "Knowledge workers (consultants, software developers, academic researchers)",
+   "name": "Domain-relevant knowledge work tasks",
+   "description": "Participants completed knowledge work tasks (consulting analysis, software development, or academic writing) in instrumented task environments over six months. The study also evaluated unassisted skills via monthly no-AI probe tasks (Independent Task Performance), diagnostic assessments (Learning Retention Score), and a composite Skill Drift Index, which are unaided post-tests and explicitly excluded from outcomes.",
+   "sample": "Knowledge workers from 18 organizations",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "Control None (C0) No AI tools available",
+   "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions (C0–C4) and three measurement waves (Baseline, Month 3, Month 6).",
    "page": 4,
    "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline measurement before AI assignment",
+   "sample": "All participants",
+   "n": 225,
+   "n_quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The Skill Drift Index demonstrates a significant negative trajectory across the six-month study period (M at baseline = 0.00; M at Month 6 = –0.31, p < .001)",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "All Study Measures (N = 225)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pooled over all experimental conditions across the six-month study period",
+   "sample": "All participants",
+   "n": 225,
+   "n_quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Control None (C0) No AI tools available",
+   "page": 4,
+   "arm_id": "C2",
    "task_ids": [
     "T1"
    ],
@@ -32,11 +68,11 @@
   {
    "quote": "Low Support Minimal (C1) Autocomplete suggestions only; no generative output",
    "page": 5,
-   "arm_id": "T1",
+   "arm_id": "T2",
    "task_ids": [
     "T1"
    ],
-   "label": "Low Support Minimal (C1)",
+   "label": "Low Support (C1)",
    "is_reference": false,
    "control_type": null,
    "treatment": "Autocomplete suggestions only; no generative output",
@@ -50,11 +86,11 @@
   {
    "quote": "Moderate Support Balanced (C2) AI drafts; human reviews, edits, and approves",
    "page": 5,
-   "arm_id": "T2",
+   "arm_id": "T3",
    "task_ids": [
     "T1"
    ],
-   "label": "Moderate Support Balanced (C2)",
+   "label": "Moderate Support (C2)",
    "is_reference": false,
    "control_type": null,
    "treatment": "AI drafts; human reviews, edits, and approves",
@@ -68,11 +104,11 @@
   {
    "quote": "High Support Full (C3) AI generates; human reviews output with minimal editing",
    "page": 5,
-   "arm_id": "T3",
+   "arm_id": "T4",
    "task_ids": [
     "T1"
    ],
-   "label": "High Support Full (C3)",
+   "label": "High Support (C3)",
    "is_reference": false,
    "control_type": null,
    "treatment": "AI generates; human reviews output with minimal editing",
@@ -86,11 +122,11 @@
   {
    "quote": "Adaptive Support Dynamic (C4) AI adjusts assistance based on real-time skill signals",
    "page": 5,
-   "arm_id": "T4",
+   "arm_id": "T5",
    "task_ids": [
     "T1"
    ],
-   "label": "Adaptive Support Dynamic (C4)",
+   "label": "Adaptive Support (C4)",
    "is_reference": false,
    "control_type": null,
    "treatment": "AI adjusts assistance based on real-time skill signals",
@@ -106,11 +142,11 @@
   {
    "quote": "Productivity was operationalized as task completion rate (number of standardized tasks completed per hour) assessed through instrumented task environments that logged all work activities.",
    "page": 5,
-   "outcome_id": "O1",
+   "outcome_id": "O_prod",
    "measure": "Productivity Score",
    "unit": "tasks/hr",
    "direction": "up",
-   "how_measured": "task completion rate assessed through instrumented task environments that logged all work activities",
+   "how_measured": "Task completion rate assessed through instrumented task environments.",
    "finding_type": "productivity_time",
    "measure_kind": "throughput",
    "outcome_class": "performance",
@@ -122,11 +158,11 @@
   {
    "quote": "Output Quality was assessed by domain-expert blind raters on standardized rubrics (interrater reliability ICC = 0.84).",
    "page": 5,
-   "outcome_id": "O2",
+   "outcome_id": "O_qual",
    "measure": "Output Quality Rating",
    "unit": "0-10 scale",
    "direction": "up",
-   "how_measured": "assessed by domain-expert blind raters on standardized rubrics",
+   "how_measured": "Assessed by domain-expert blind raters on standardized rubrics.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -136,13 +172,45 @@
    "check": "page"
   },
   {
+   "quote": "Error Detection Rate measured accuracy on AI-generated outputs deliberately seeded with domain-specific errors at three severity levels.",
+   "page": 5,
+   "outcome_id": "O_err",
+   "measure": "Error Detection Rate",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Measured accuracy on AI-generated outputs deliberately seeded with domain-specific errors.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Mediation analyses tested cognitive load and metacognitive accuracy as mechanisms linking AI assistance intensity to skill drift outcomes.",
+   "page": 6,
+   "outcome_id": "O_cog",
+   "measure": "Cognitive Load Index",
+   "unit": "0-10 scale",
+   "direction": "down",
+   "how_measured": "Index assessed during the study.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
    "quote": "AI Over-reliance Index (AOI) measured the proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging.",
    "page": 5,
-   "outcome_id": "O3",
-   "measure": "AI Over-reliance Index",
-   "unit": "proportion",
+   "outcome_id": "O_aoi",
+   "measure": "AI Over-reliance Index (AOI)",
+   "unit": "index",
    "direction": "down",
-   "how_measured": "proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging",
+   "how_measured": "Measured the proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging.",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -150,179 +218,175 @@
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
+  },
+  {
+   "quote": "The significant negative trajectories observed in Error Detection Rate (–7.6%, p < .01) and Metacognitive Accuracy (Δ = –0.11, p < .001) are particularly consequential",
+   "page": 6,
+   "outcome_id": "O_meta",
+   "measure": "Metacognitive Accuracy",
+   "unit": "0-1 scale",
+   "direction": "up",
+   "how_measured": "Assessed during the study.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225) ... Self-Efficacy Scale (1–7)",
+   "page": 6,
+   "outcome_id": "O_self",
+   "measure": "Self-Efficacy Scale",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Self-reported survey scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
   }
  ],
  "estimands": [
   {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E1",
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "page": 6,
+   "estimand_id": "E_prepost_prod",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "O_prod",
    "subgroup": "full sample",
    "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3"
+    "Table 2"
    ],
-   "statement": "In T1, Low Support Minimal (C1) versus Control (C0) on Productivity Score, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, All Study Measures (N = 225) versus Baseline on Productivity Score, at Month 6",
    "check": "page"
   },
   {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E2",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, Moderate Support Balanced (C2) versus Control (C0) on Productivity Score, for full sample, at Month 6",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, High Support Full (C3) versus Control (C0) on Productivity Score, for full sample, at Month 6",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, Adaptive Support Dynamic (C4) versus Control (C0) on Productivity Score, for full sample, at Month 6",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E5",
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "page": 6,
+   "estimand_id": "E_prepost_qual",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "O_qual",
    "subgroup": "full sample",
    "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3"
+    "Table 2"
    ],
-   "statement": "In T1, Low Support Minimal (C1) versus Control (C0) on Output Quality Rating, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, All Study Measures (N = 225) versus Baseline on Output Quality Rating, at Month 6",
    "check": "page"
   },
   {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, Moderate Support Balanced (C2) versus Control (C0) on Output Quality Rating, for full sample, at Month 6",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E7",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, High Support Full (C3) versus Control (C0) on Output Quality Rating, for full sample, at Month 6",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E8",
-   "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, Adaptive Support Dynamic (C4) versus Control (C0) on Output Quality Rating, for full sample, at Month 6",
-   "check": "page"
-  },
-  {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
-   "page": 7,
-   "estimand_id": "E9",
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "page": 6,
+   "estimand_id": "E_prepost_err",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "outcome_id": "O_err",
    "subgroup": "full sample",
    "horizon": "Month 6",
-   "contrast_type": "ai_vs_no_ai",
+   "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3"
+    "Table 2"
    ],
-   "statement": "In T1, Low Support Minimal (C1) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, All Study Measures (N = 225) versus Baseline on Error Detection Rate, at Month 6",
    "check": "page"
   },
   {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "page": 6,
+   "estimand_id": "E_prepost_cog",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_cog",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, All Study Measures (N = 225) versus Baseline on Cognitive Load Index, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "page": 6,
+   "estimand_id": "E_prepost_aoi",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, All Study Measures (N = 225) versus Baseline on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "page": 6,
+   "estimand_id": "E_prepost_meta",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_meta",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, All Study Measures (N = 225) versus Baseline on Metacognitive Accuracy, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "page": 6,
+   "estimand_id": "E_prepost_self",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_self",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, All Study Measures (N = 225) versus Baseline on Self-Efficacy Scale, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
    "page": 7,
-   "estimand_id": "E10",
+   "estimand_id": "E_prod_c1_c0",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prod",
    "subgroup": "full sample",
    "horizon": "Month 6",
    "contrast_type": "ai_vs_no_ai",
@@ -330,17 +394,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, Moderate Support Balanced (C2) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, Low Support (C1) versus Control (C0) on Productivity Score, at Month 6",
    "check": "page"
   },
   {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
    "page": 7,
-   "estimand_id": "E11",
+   "estimand_id": "E_prod_c2_c0",
    "task_id": "T1",
    "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prod",
    "subgroup": "full sample",
    "horizon": "Month 6",
    "contrast_type": "ai_vs_no_ai",
@@ -348,17 +412,17 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, High Support Full (C3) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Control (C0) on Productivity Score, at Month 6",
    "check": "page"
   },
   {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
    "page": 7,
-   "estimand_id": "E12",
+   "estimand_id": "E_prod_c3_c0",
    "task_id": "T1",
    "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prod",
    "subgroup": "full sample",
    "horizon": "Month 6",
    "contrast_type": "ai_vs_no_ai",
@@ -366,61 +430,688 @@
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, Adaptive Support Dynamic (C4) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Control (C0) on Productivity Score, at Month 6",
    "check": "page"
   },
   {
-   "quote": "The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition",
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
    "page": 7,
-   "estimand_id": "E13",
+   "estimand_id": "E_prod_c4_c0",
    "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "T3",
-   "outcome_id": "O1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prod",
    "subgroup": "full sample",
    "horizon": "Month 6",
-   "contrast_type": "ai_vs_ai",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on Productivity Score, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Control (C0) on Productivity Score, at Month 6",
    "check": "page"
   },
   {
-   "quote": "The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition",
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
    "page": 7,
-   "estimand_id": "E14",
+   "estimand_id": "E_prod_c2_c1",
    "task_id": "T1",
-   "arm_id": "T4",
-   "vs_arm_id": "T3",
-   "outcome_id": "O2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_prod",
    "subgroup": "full sample",
    "horizon": "Month 6",
-   "contrast_type": "ai_vs_ai",
+   "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on Output Quality Rating, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Low Support (C1) on Productivity Score, at Month 6",
    "check": "page"
   },
   {
-   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
    "page": 7,
-   "estimand_id": "E15",
+   "estimand_id": "E_prod_c3_c1",
    "task_id": "T1",
    "arm_id": "T4",
-   "vs_arm_id": "T3",
-   "outcome_id": "O3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_prod",
    "subgroup": "full sample",
    "horizon": "Month 6",
-   "contrast_type": "ai_vs_ai",
+   "contrast_type": "dose",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on AI Over-reliance Index, for full sample, at Month 6",
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Low Support (C1) on Productivity Score, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_prod_c4_c1",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Low Support (C1) on Productivity Score, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_prod_c3_c2",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Moderate Support (C2) on Productivity Score, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_prod_c4_c2",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Moderate Support (C2) on Productivity Score, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_prod_c4_c3",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus High Support (C3) on Productivity Score, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c1_c0",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Low Support (C1) versus Control (C0) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c2_c0",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Control (C0) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c3_c0",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Control (C0) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c4_c0",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Control (C0) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c2_c1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Low Support (C1) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c3_c1",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Low Support (C1) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c4_c1",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Low Support (C1) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c3_c2",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Moderate Support (C2) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c4_c2",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Moderate Support (C2) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_qual_c4_c3",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus High Support (C3) on Output Quality Rating, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c1_c0",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Low Support (C1) versus Control (C0) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c2_c0",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Control (C0) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c3_c0",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Control (C0) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c4_c0",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Control (C0) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c2_c1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Low Support (C1) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c3_c1",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Low Support (C1) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c4_c1",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Low Support (C1) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c3_c2",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Moderate Support (C2) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c4_c2",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Moderate Support (C2) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_err_c4_c3",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus High Support (C3) on Error Detection Rate, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c1_c0",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Low Support (C1) versus Control (C0) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c2_c0",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Control (C0) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c3_c0",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Control (C0) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c4_c0",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Control (C0) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c2_c1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Moderate Support (C2) versus Low Support (C1) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c3_c1",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Low Support (C1) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c4_c1",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Low Support (C1) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c3_c2",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, High Support (C3) versus Moderate Support (C2) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c4_c2",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus Moderate Support (C2) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "estimand_id": "E_aoi_c4_c3",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Domain-relevant knowledge work tasks, Adaptive Support (C4) versus High Support (C3) on AI Over-reliance Index (AOI), at Month 6",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": [
+  {
+   "quote": "Table 3. ANCOVA Results: Condition Effects on All Study Outcomes at Month 6 (N = 225)",
+   "page": 7,
+   "label": "Month 6",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Six months after the start of the experimental conditions",
    "check": "page"
   }
  ]

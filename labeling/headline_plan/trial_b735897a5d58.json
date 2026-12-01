@@ -1,37 +1,46 @@
 {
  "record_id": "b735897a5d58",
  "title": "Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach",
- "at": "2026-11-01 20:15",
+ "at": "2026-12-01 00:00",
  "model": "gemini-3.1-pro-preview",
  "usage": {
-  "input_tokens": 25163,
-  "output_tokens": 2640,
-  "thinking_tokens": 13293
+  "input_tokens": 29821,
+  "output_tokens": 3436,
+  "thinking_tokens": 13462
  },
- "cost": 0.241522,
+ "cost": 0.262418,
  "tasks": [
   {
-   "quote": "A sample of 244 third-year Business English majors from a uni-versity was selected using the following criteria",
+   "quote": "This study adopted a randomized stratified controlled trial (RCT) to compare the intervention effects of two teaching modes. The experimental group relied on the self-developed VocWriteBench platform",
    "page": 4,
    "task_id": "T1",
-   "name": "Vocational English writing course",
-   "description": "A 16-week randomized controlled trial comparing a big data-driven platform to traditional manual correction in a professional writing course.",
+   "name": "Professional English writing task",
+   "description": "Students completed professional English writing tasks over 16 weeks, receiving either algorithmic feedback or traditional manual correction.",
    "sample": "244 third-year Business English majors",
    "check": "page"
   },
   {
-   "quote": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score",
+   "quote": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926",
    "page": 5,
    "task_id": "T2",
-   "name": "Professional writing error correction benchmark",
-   "description": "Evaluating the domain-tuned BERT model on a test set of professional writing errors against Grammarly.",
-   "sample": "a test set of 2,000 professional writing errors",
+   "name": "AI model error correction benchmark",
+   "description": "An automated evaluation comparing the ProWritingBERT model against Grammarly on a test set of professional writing errors.",
+   "sample": "Test set of 2,000 professional writing errors",
+   "check": "page"
+  },
+  {
+   "quote": "The teacher correction efficiency refers to the average time (minutes per essay) required for teachers to complete individual writing task corrections",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Teacher writing correction task",
+   "description": "Teachers grading and providing feedback on student essays.",
+   "sample": "Teachers",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "the control group adopted the traditional manual correction mode without technical support.",
+   "quote": "while the control group adopted the traditional manual correction mode without technical support.",
    "page": 4,
    "arm_id": "C",
    "task_ids": [
@@ -40,8 +49,8 @@
    "label": "Control Group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "traditional manual correction mode without technical support",
-   "sample": "third-year Business English majors",
+   "treatment": "Traditional manual correction mode without technical support",
+   "sample": "Business English majors",
    "n": 118,
    "n_quote": "Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).",
    "n_page": 4,
@@ -49,7 +58,7 @@
    "n_check": "page"
   },
   {
-   "quote": "The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommen-dation algorithm",
+   "quote": "The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommendation algorithm",
    "page": 4,
    "arm_id": "T1",
    "task_ids": [
@@ -59,7 +68,7 @@
    "is_reference": false,
    "control_type": null,
    "treatment": "VocWriteBench platform with intelligent feedback and strategy recommendation",
-   "sample": "third-year Business English majors",
+   "sample": "Business English majors",
    "n": 126,
    "n_quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)",
    "n_page": 4,
@@ -67,95 +76,326 @@
    "n_check": "page"
   },
   {
-   "quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)",
-   "page": 4,
-   "arm_id": "T2",
+   "quote": "By standardizing Z-score normalization on 9-dimensional data, we generated a “pre-intervention (blue) vs post-intervention (red)” radar chart",
+   "page": 3,
+   "arm_id": "C2",
    "task_ids": [
     "T1"
    ],
-   "label": "Pre-intervention baseline",
+   "label": "Pre-intervention",
    "is_reference": true,
    "control_type": "no_ai_prior",
-   "treatment": "Students' baseline state before the 16-week intervention",
-   "sample": "Experimental Group students before intervention",
-   "n": 126,
-   "n_quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)",
-   "n_page": 4,
+   "treatment": "Before platform intervention",
+   "sample": "Students and trainees",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Using a corpus of 2,000 “ideal candidate” profiles annotated by top 500 corporate recruiters, we established professional competency benchmarks",
+   "page": 3,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Corporate benchmark",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Ideal candidate profiles from corporate recruiters",
+   "sample": "Corporate benchmarks",
+   "n": 2000,
+   "n_quote": "Using a corpus of 2,000 “ideal candidate” profiles",
+   "n_page": 3,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly",
+   "quote": "significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001). This improvement stems from the model’s reliance on industry-specific corpora",
    "page": 5,
-   "arm_id": "T3",
+   "arm_id": "C4",
    "task_ids": [
     "T2"
    ],
    "label": "Grammarly",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Grammarly's general error correction model",
-   "sample": "test set of professional writing errors",
-   "n": 2000,
-   "n_quote": "using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set",
-   "n_page": 5,
-   "model_quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes-sional term correction and format compliance verification, significantly outperforming Grammarly’s 0.812",
-   "check": "snapped",
-   "n_check": "page"
+   "treatment": "Grammarly model",
+   "sample": "AI models",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   },
   {
-   "quote": "To address the characteristics of professional writing scenarios, we developed a domain-tuned BERT model (ProWritingBERT).",
+   "quote": "we developed a domain-tuned BERT model (ProWritingBERT). Building upon the general BERT architecture, we conducted domain-adaptive pre-training using 1.2 million JD job descriptions",
    "page": 5,
-   "arm_id": "T4",
+   "arm_id": "T2",
    "task_ids": [
     "T2"
    ],
    "label": "ProWritingBERT",
    "is_reference": false,
    "control_type": null,
-   "treatment": "domain-tuned BERT model (ProWritingBERT)",
-   "sample": "test set of professional writing errors",
-   "n": 2000,
-   "n_quote": "using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set",
-   "n_page": 5,
-   "check": "page",
-   "n_check": "page"
+   "treatment": "ProWritingBERT model",
+   "sample": "AI models",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes",
+   "page": 5,
+   "arm_id": "C5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Manual correction mode",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Traditional manual correction mode",
+   "sample": "Teachers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "/professional layer stratégical layer) VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time",
+   "page": 5,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Automated preprocessing",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "VocWriteBench platform with automated preprocessing",
+   "sample": "Teachers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "model_quote": "Through automated preprocessing via the VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time",
+   "check": "snapped"
   }
  ],
  "outcomes": [
   {
-   "quote": "The standardized scores for writing accuracy were cal-culated using a composite metric combining grammatical error density (errors per 100 words) and lexical misuse rate",
+   "quote": "The standardized scores for writing accuracy were calculated using a composite metric combining grammatical error density (errors per 100 words) and lexical misuse rate",
    "page": 4,
-   "outcome_id": "O1",
-   "measure": "Writing accuracy",
-   "unit": "composite score (0-100)",
+   "outcome_id": "O_acc",
+   "measure": "Standardized scores for writing accuracy",
+   "unit": "score (0-100)",
    "direction": "up",
-   "how_measured": "calculated using a composite metric combining grammatical error density and lexical misuse rate",
+   "how_measured": "composite metric combining grammatical error density and lexical misuse rate",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "The usage of professional terms was quantified using a “post-intervention vs. pre-intervention” ratio, based on the frequency of core terms",
    "page": 4,
-   "outcome_id": "O2",
+   "outcome_id": "O_term",
    "measure": "Professional term usage",
    "unit": "terms per text",
    "direction": "up",
-   "how_measured": "based on the frequency of core terms extracted from the JD corpus",
+   "how_measured": "frequency of core terms extracted from the JD corpus",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value",
+   "page": 6,
+   "outcome_id": "O_eff",
+   "measure": "Self-efficacy scale score",
+   "unit": "score (1-5)",
+   "direction": "up",
+   "how_measured": "self-efficacy scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)",
+   "page": 3,
+   "outcome_id": "O_gram",
+   "measure": "Grammar error rate",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "error data inversion from writing tasks",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)",
+   "page": 3,
+   "outcome_id": "O_vocab",
+   "measure": "Vocabulary misuse rate",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "error data inversion",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)",
+   "page": 3,
+   "outcome_id": "O_ind_term",
+   "measure": "Industry-specific terminology error rate",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "error data inversion",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)",
+   "page": 3,
+   "outcome_id": "O_logic",
+   "measure": "Logical coherence error rate",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "error data inversion",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)",
+   "page": 3,
+   "outcome_id": "O_format",
+   "measure": "Format compliance error rate",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "error data inversion",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)",
+   "page": 3,
+   "outcome_id": "O_cross",
+   "measure": "Cross-cultural expression error rate",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "error data inversion",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "-Confidence level errors in revision hesitation were reduced by 35% post-intervention",
+   "page": 3,
+   "outcome_id": "O_conf",
+   "measure": "Confidence level errors in revision hesitation",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "revision hesitation metrics",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "error rate",
+   "check": "page"
+  },
+  {
+   "quote": "Post-experiment analysis shows students’ professional terminology usage increased by 2.8 times (5.2 sessions), while format compliance rose from 64% to 89%.",
+   "page": 5,
+   "outcome_id": "O_format_comp",
+   "measure": "Format compliance",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "platform compliance checker",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
+   "page": 5,
+   "outcome_id": "O_adopt",
+   "measure": "Adoption rate of teaching strategies",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "natural adoption versus algorithmic recommendation adoption behaviors",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "achieved an F1 score of 0.926 in scenarios like professional term correction",
+   "page": 5,
+   "outcome_id": "O_f1",
+   "measure": "F1 score",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "comparison with test set annotations",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "F1 score",
    "check": "page"
   },
   {
-   "quote": "The teacher correction efficiency refers to the average time (min-utes per essay) required for teachers to complete individual writing task corrections",
-   "page": 4,
-   "outcome_id": "O3",
-   "measure": "Teacher correction efficiency",
+   "quote": "reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.",
+   "page": 5,
+   "outcome_id": "O_time",
+   "measure": "Individual correction time",
    "unit": "minutes per essay",
    "direction": "down",
    "how_measured": "average time required for teachers to complete individual writing task corrections",
@@ -163,158 +403,471 @@
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model",
+   "quote": "boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).",
    "page": 6,
-   "outcome_id": "O4",
-   "measure": "Self-efficacy",
-   "unit": "scale score",
-   "direction": "up",
-   "how_measured": "Self-Efficacy Scale",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
+   "outcome_id": "O_eff2",
+   "measure": "Manual decision-making time for error-strategy matching",
+   "unit": "minutes per essay",
+   "direction": "down",
+   "how_measured": "time to match errors to strategies manually",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
-   "page": 5,
-   "outcome_id": "O5",
-   "measure": "Strategy adoption rate",
+   "quote": "Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%",
+   "page": 6,
+   "outcome_id": "O_teach_eff",
+   "measure": "Overall teaching efficiency",
    "unit": "percentage",
    "direction": "up",
-   "how_measured": "adoption behaviors in the experimental group compared to control",
-   "finding_type": "adoption_usage",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "model_quote": "The A/B test based on the two-dimensional adaptation model (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
-   "check": "snapped"
-  },
-  {
-   "quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes-sional term correction",
-   "page": 5,
-   "outcome_id": "O6",
-   "measure": "Model correction accuracy",
-   "unit": "F1 score",
-   "direction": "up",
-   "how_measured": "comparative experiments using a test set of 2,000 professional writing errors",
-   "finding_type": "productivity_quality",
+   "how_measured": "composite metrics measuring time cost and strategy effectiveness",
+   "finding_type": "productivity_time",
    "measure_kind": "other",
    "outcome_class": "performance",
-   "measured_on": "output",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "composite efficiency metric",
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5%",
+   "quote": "significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5).",
    "page": 4,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
+   "outcome_id": "O_acc",
    "subgroup": "full sample",
    "horizon": "post-test",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Writing accuracy, for the full sample, at post-test.",
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Standardized scores for writing accuracy, at post-test.",
    "check": "page"
   },
   {
-   "quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase",
+   "quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1)",
+   "page": 4,
+   "estimand_id": "E1b",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_acc",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Standardized scores for writing accuracy, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3).",
    "page": 4,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
+   "outcome_id": "O_term",
    "subgroup": "full sample",
    "horizon": "post-test",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Professional term usage, for the full sample, at post-test.",
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Professional term usage, at post-test.",
    "check": "page"
   },
   {
-   "quote": "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.",
-   "page": 5,
-   "estimand_id": "E3",
+   "quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test",
+   "page": 4,
+   "estimand_id": "E2b",
    "task_id": "T1",
    "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Teacher correction efficiency, for the full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model",
-   "page": 6,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T2",
-   "outcome_id": "O4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_term",
    "subgroup": "full sample",
    "horizon": "post-test",
    "contrast_type": "pre_vs_post",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In the vocational English writing course, Experimental Group versus Pre-intervention baseline on Self-efficacy, for the full sample, at post-test.",
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Professional term usage, at post-test.",
    "check": "page"
   },
   {
-   "quote": "test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
-   "page": 5,
+   "quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_eff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Self-efficacy scale score.",
+   "check": "page"
+  },
+  {
+   "quote": "-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)",
+   "page": 3,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_gram",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Grammar error rate.",
+   "check": "page"
+  },
+  {
+   "quote": "-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)",
+   "page": 3,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_vocab",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Vocabulary misuse rate.",
+   "check": "page"
+  },
+  {
+   "quote": "-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)",
+   "page": 3,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ind_term",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Industry-specific terminology error rate.",
+   "check": "page"
+  },
+  {
+   "quote": "-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_logic",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Logical coherence error rate.",
+   "check": "page"
+  },
+  {
+   "quote": "-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_format",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Format compliance error rate.",
+   "check": "page"
+  },
+  {
+   "quote": "-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)",
+   "page": 3,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_cross",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Cross-cultural expression error rate.",
+   "check": "page"
+  },
+  {
+   "quote": "-Confidence level errors in revision hesitation were reduced by 35% post-intervention",
+   "page": 3,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Confidence level errors in revision hesitation.",
+   "check": "page"
+  },
+  {
+   "quote": "Their error rate in terminology reached 78% before intervention... which improved to 22% post-intervention.",
+   "page": 3,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ind_term",
+   "subgroup": "Technical trainees",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Industry-specific terminology error rate, for Technical trainees.",
+   "check": "fragments"
+  },
+  {
+   "quote": "showing significant **-level deviation from the benchmark",
+   "page": 3,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_ind_term",
+   "subgroup": "Technical trainees",
+   "horizon": "pre-intervention",
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Professional English writing task, Arm A_T1_Pre versus Arm A_T1_Bench on Industry-specific terminology error rate, for Technical trainees, at pre-intervention.",
+   "check": "page"
+  },
+  {
+   "quote": "Cultural errors initially stood at 30%... but dropped to 10% post-intervention, eliminating the gap.",
+   "page": 3,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_cross",
+   "subgroup": "Liberal arts trainees",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Cross-cultural expression error rate, for Liberal arts trainees.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05)",
+   "page": 3,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_cross",
+   "subgroup": "Liberal arts trainees",
+   "horizon": "pre-intervention",
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Professional English writing task, Arm A_T1_Pre versus Arm A_T1_Bench on Cross-cultural expression error rate, for Liberal arts trainees, at pre-intervention.",
+   "check": "page"
+  },
+  {
+   "quote": "while format compliance rose from 64% to 89%.",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_format_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_Pre on Format compliance.",
+   "check": "page"
+  },
+  {
+   "quote": "demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
+   "page": 5,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
+   "outcome_id": "O_adopt",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In the vocational English writing course, Experimental Group versus Control Group on Strategy adoption rate, for the full sample.",
-   "model_quote": "The A/B test based on the two-dimensional adaptation model (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
-   "check": "snapped"
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies.",
+   "check": "page"
   },
   {
-   "quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly",
+   "quote": "the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%.",
    "page": 5,
-   "estimand_id": "E6",
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_adopt",
+   "subgroup": "Professional layer",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Professional layer.",
+   "check": "page"
+  },
+  {
+   "quote": "platform delivered challenging tasks to high-performing learners, activating an additional 25.3% adoption rate growth.",
+   "page": 5,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_adopt",
+   "subgroup": "Strategical layer",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Strategical layer.",
+   "check": "page"
+  },
+  {
+   "quote": "The algorithm’s efficiency enhancement only achieved marginal improvement (+7.2%).",
+   "page": 5,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_adopt",
+   "subgroup": "Basic layer",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Professional English writing task, Arm A_T1_T versus Arm A_T1_C on Adoption rate of teaching strategies, for Basic layer.",
+   "check": "page"
+  },
+  {
+   "quote": "achieved an F1 score of 0.926 in scenarios like professional term correction... significantly outperforming Grammarly’s 0.812",
+   "page": 5,
+   "estimand_id": "E16",
    "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "T3",
-   "outcome_id": "O6",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_f1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
-   "estimand_type": "not_applicable",
+   "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In the Professional writing error correction benchmark, ProWritingBERT versus Grammarly on Model correction accuracy, for the full sample.",
-   "model_quote": "demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes-sional term correction and format compliance verification, significantly outperforming Grammarly’s 0.812",
-   "check": "snapped"
+   "statement": "In AI model error correction benchmark, Arm A_T2_T versus Arm A_T2_C on F1 score.",
+   "check": "fragments"
+  },
+  {
+   "quote": "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Individual correction time.",
+   "check": "page"
+  },
+  {
+   "quote": "boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).",
+   "page": 6,
+   "estimand_id": "E24",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_eff2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Manual decision-making time for error-strategy matching.",
+   "check": "page"
+  },
+  {
+   "quote": "Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%",
+   "page": 6,
+   "estimand_id": "E25",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_teach_eff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Teacher writing correction task, Arm A_T3_T versus Arm A_T3_C on Overall teaching efficiency.",
+   "check": "page"
   }
  ],
  "estimates": [
   {
-   "estimate_id": "est_E1_1",
+   "estimate_id": "est_E1",
    "estimand_id": "E1",
    "role": "main",
-   "why_role": "It is the primary result reported for writing accuracy comparing experimental to control group at post-test.",
+   "why_role": "Cohen's d is reported in the text as the primary effect size for the main T vs C comparison.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -322,15 +875,15 @@
     "row": null,
     "page": 4
    },
-   "specification": "Independent samples t-test at post-test",
-   "n_ref": 118,
+   "specification": "Independent samples t-test",
+   "n_ref": null,
    "mean_ref": 58.4,
    "sd_ref": 7.5,
-   "n_treat": 126,
-   "mean_treat": 72.2,
-   "sd_treat": 6.1,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "d=1.23",
+   "effect_reported": "1.23",
    "effect_value": 1.23,
    "effect_type": "standardized_difference",
    "effect_units": "SDs",
@@ -341,17 +894,31 @@
    "p_reported": "<0.001",
    "statistic": null,
    "cluster_level": null,
-   "quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5). Independent sam- ples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size)",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5).",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Independent samples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size)",
    "page": 4,
    "text_quote": null,
    "text_page": null,
-   "check": "page"
+   "check": "page",
+   "mean_ref_check": "page"
   },
   {
-   "estimate_id": "est_E2_1",
-   "estimand_id": "E2",
+   "estimate_id": "est_E1b",
+   "estimand_id": "E1b",
    "role": "main",
-   "why_role": "It is the main comparison between groups for professional term usage at post-test.",
+   "why_role": "Reported in text as main outcome improvement.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -359,53 +926,16 @@
     "row": null,
     "page": 4
    },
-   "specification": "Independent samples t-test at post-test",
-   "n_ref": 118,
-   "mean_ref": 5.3,
-   "sd_ref": null,
-   "n_treat": 126,
-   "mean_treat": 12.1,
-   "sd_treat": null,
-   "n_obs": null,
-   "effect_reported": "d =0.97",
-   "effect_value": 0.97,
-   "effect_type": "standardized_difference",
-   "effect_units": "SDs",
-   "se": null,
-   "ci_low": null,
-   "ci_high": null,
-   "p_value": 0.003,
-   "p_reported": null,
-   "statistic": null,
-   "cluster_level": null,
-   "quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post- test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3). This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size)",
-   "page": 4,
-   "text_quote": null,
-   "text_page": null,
-   "check": "page"
-  },
-  {
-   "estimate_id": "est_E3_1",
-   "estimand_id": "E3",
-   "role": "main",
-   "why_role": "It is the main outcome reported for teacher correction efficiency.",
-   "source": {
-    "exhibit": "text",
-    "panel": null,
-    "column": null,
-    "row": null,
-    "page": 5
-   },
-   "specification": "Comparison of correction time",
+   "specification": "Pre-post comparison",
    "n_ref": null,
-   "mean_ref": 12.5,
-   "sd_ref": null,
+   "mean_ref": 52.6,
+   "sd_ref": 7.8,
    "n_treat": null,
-   "mean_treat": 4.0,
-   "sd_treat": null,
+   "mean_treat": 72.2,
+   "sd_treat": 6.1,
    "n_obs": null,
-   "effect_reported": "68%",
-   "effect_value": 68,
+   "effect_reported": "37.2%",
+   "effect_value": 37.2,
    "effect_type": "percent_change",
    "effect_units": "percent",
    "se": null,
@@ -415,17 +945,131 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving",
-   "page": 5,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1)",
+   "page": 4,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_E4_1",
-   "estimand_id": "E4",
+   "estimate_id": "est_E2",
+   "estimand_id": "E2",
    "role": "main",
-   "why_role": "It represents the primary finding regarding self-efficacy improvement.",
+   "why_role": "Cohen's d is reported in the text as the primary effect size for this comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Independent samples t-test",
+   "n_ref": null,
+   "mean_ref": 5.3,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.97",
+   "effect_value": 0.97,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "0.003",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3).",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size)",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E2b",
+   "estimand_id": "E2b",
+   "role": "main",
+   "why_role": "Reported in text as main outcome improvement for term usage.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 3.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 12.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "2.8",
+   "effect_value": 2.8,
+   "effect_type": "ratio",
+   "effect_units": "fold",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "fold increase",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "ratio",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text)",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Reported in text as the result for self-efficacy.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -433,7 +1077,7 @@
     "row": null,
     "page": 6
    },
-   "specification": "Pre-post comparison for experimental group",
+   "specification": "Pre-post comparison",
    "n_ref": null,
    "mean_ref": 3.2,
    "sd_ref": null,
@@ -449,9 +1093,22 @@
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "p<0.05",
+   "p_reported": "<0.05",
    "statistic": null,
    "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
    "quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05)",
    "page": 6,
    "text_quote": null,
@@ -459,27 +1116,327 @@
    "check": "page"
   },
   {
-   "estimate_id": "est_E5_1",
-   "estimand_id": "E5",
+   "estimate_id": "est_E4",
+   "estimand_id": "E4",
    "role": "main",
-   "why_role": "It quantifies the main treatment effect on the strategy adoption rate.",
+   "why_role": "Reported in text.",
    "source": {
     "exhibit": "text",
     "panel": null,
     "column": null,
     "row": null,
-    "page": 5
+    "page": 3
    },
-   "specification": "A/B test using two-dimensional adaptation model",
-   "n_ref": 118,
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 52.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 20.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "32",
+   "effect_value": 32.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-Grammar error rate decreased from 52% to 20% (32 percentage points improvement)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 42.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 15.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "27",
+   "effect_value": 27.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-Vocabulary misuse rate reduced from 42% to 15% (27 percentage points improvement)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 78.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 22.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "56",
+   "effect_value": 56.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-Industry-specific terminology error rate decreased from 78% to 22% (56 percentage points improvement)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 39.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 14.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "25",
+   "effect_value": 25.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-Logical coherence error rate decreased from 39% to 14% (25 percentage points improvement)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 64.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 28.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "36",
+   "effect_value": 36.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-Format compliance error rate decreased from 64% to 28% (36 percentage points improvement)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 30.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 10.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "20",
+   "effect_value": 20.0,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-Cross-cultural expression error rate decreased from 30% to 10% (20 percentage points improvement)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
    "mean_ref": null,
    "sd_ref": null,
-   "n_treat": 126,
+   "n_treat": null,
    "mean_treat": null,
    "sd_treat": null,
    "n_obs": null,
-   "effect_reported": "53%",
-   "effect_value": 53,
+   "effect_reported": "35%",
+   "effect_value": 35.0,
    "effect_type": "percent_change",
    "effect_units": "percent",
    "se": null,
@@ -489,17 +1446,183 @@
    "p_reported": null,
    "statistic": null,
    "cluster_level": null,
-   "quote": "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
-   "page": 5,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-Confidence level errors in revision hesitation were reduced by 35% post-intervention",
+   "page": 3,
    "text_quote": null,
    "text_page": null,
    "check": "page"
   },
   {
-   "estimate_id": "est_E6_1",
-   "estimand_id": "E6",
+   "estimate_id": "est_E11",
+   "estimand_id": "E11",
    "role": "main",
-   "why_role": "It evaluates the benchmark accuracy of the proposed model against a baseline.",
+   "why_role": "Reported in text for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 78.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 22.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Technical trainees exhibited “term proficiency (45 points) <innovation capability (79 points)”.",
+   "placement_page": 3,
+   "quote": "Their error rate in terminology reached 78% before intervention, [ 5] showing significant **-level deviation from the benchmark, which improved to 22% post-intervention.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Reported in text for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 30.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 10.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Liberal arts trainees demonstrated “cultural literacy (58 points) <format mastery (90 points)”.",
+   "placement_page": 3,
+   "quote": "Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05), but dropped to 10% post-intervention, eliminating the gap.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Reported in text as deviation from benchmark.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Compared against benchmark",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 30.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "5%",
+   "effect_value": 5.0,
+   "effect_type": "mean_difference",
+   "effect_units": "%",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "Liberal arts trainees demonstrated “cultural literacy (58 points) <format mastery (90 points)”.",
+   "placement_page": 3,
+   "quote": "Cultural errors initially stood at 30%, significantly higher than the benchmark by 5% (p<0.05)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E15",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Reported in text.",
    "source": {
     "exhibit": "text",
     "panel": null,
@@ -507,7 +1630,258 @@
     "row": null,
     "page": 5
    },
-   "specification": "Comparative experiments on test set",
+   "specification": "Pre-post comparison",
+   "n_ref": null,
+   "mean_ref": 64.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 89.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "baseline",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "while format compliance rose from 64% to 89%.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E18",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Reported in text as main finding for adoption rate.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "A/B test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "53%",
+   "effect_value": 53.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies (Occupational Level + 26.2%, Strategy Level + 25.3%), with mid-to-high-level strategies (Occupational/Strategy Level) showing over 25% adoption growth.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E19",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Reported in text for this layer.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "A/B test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "26.2%",
+   "effect_value": 26.2,
+   "effect_type": "mean_difference",
+   "effect_units": "%",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "While traditional methods required teachers to manually review 1.2 million JD.com corpora to identify “industry-specific phrase gaps, ” the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E20",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Reported in text for this layer.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "A/B test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "25.3%",
+   "effect_value": 25.3,
+   "effect_type": "mean_difference",
+   "effect_units": "%",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Leveraging metaphor detection models (Section 4.2, GPT-4 few-shot training) and learner confidence profiles (Section 4.1), the platform delivered challenging tasks to high-performing learners, activating an additional 25.3% adoption rate growth.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E21",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Reported in text for this layer.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "A/B test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+7.2%",
+   "effect_value": 7.2,
+   "effect_type": "mean_difference",
+   "effect_units": "%",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "At the foundational layer, grammar correction demonstrated higher acceptance rates (82.5%) due to its inherent necessity for writing quality and ease of manual verification.",
+   "placement_page": 5,
+   "quote": "The algorithm’s efficiency enhancement only achieved marginal improvement (+7.2%).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E16",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Reported as the primary result for benchmark task.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Automated evaluation against Grammarly",
    "n_ref": null,
    "mean_ref": 0.812,
    "sd_ref": null,
@@ -517,17 +1891,180 @@
    "n_obs": 2000,
    "effect_reported": null,
    "effect_value": null,
-   "effect_type": "mean_difference",
+   "effect_type": null,
    "effect_units": null,
    "se": null,
    "ci_low": null,
    "ci_high": null,
    "p_value": null,
-   "p_reported": "p<0.001",
+   "p_reported": "<0.001",
    "statistic": "t=7.34",
    "cluster_level": null,
-   "quote": "Comparative exper- iments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes- sional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).",
    "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E17",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Efficiency comparison",
+   "n_ref": null,
+   "mean_ref": 12.5,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "68%",
+   "effect_value": 68.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Through automated preprocessing via the VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E24",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Efficiency comparison",
+   "n_ref": null,
+   "mean_ref": 12.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.4,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "72%",
+   "effect_value": 72.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "By integrating Spark stream processing (real-time process data analysis), intelligent feedback generation (multi-strategy collaborative model), and reinforcement learning recommendation algorithms, it reduces teachers’ grading time by 68% (from 12.5 minutes per essay to 4.0 minutes, 5.2 sessions) while boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E25",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Reported in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Efficiency comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "41.8%",
+   "effect_value": 41.8,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%, breaking through the efficiency bottleneck of traditional manual grading.",
+   "page": 6,
    "text_quote": null,
    "text_page": null,
    "check": "page"
@@ -542,35 +2079,73 @@
     [
      "T1",
      "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "C2",
+     "C3"
     ]
    ],
    "outcomes": [
-    "O1",
-    "O2"
+    "O_acc",
+    "O_gram",
+    "O_vocab",
+    "O_ind_term",
+    "O_logic",
+    "O_format",
+    "O_cross",
+    "O_conf"
    ],
    "estimands": [
     "E1",
-    "E2"
+    "E1b",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14"
    ],
    "estimates": [
-    "est_E1_1",
-    "est_E2_1"
+    "est_E1",
+    "est_E1b",
+    "est_E4",
+    "est_E5",
+    "est_E6",
+    "est_E7",
+    "est_E8",
+    "est_E9",
+    "est_E10",
+    "est_E11",
+    "est_E13",
+    "est_E14"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "A sample of 244 third-year Business English majors from a university was selected using the following criteria: g1 Completed “Professional English Writing” course; g2 IELTS score <7.0 (to avoid ceiling effect interference).",
+    "level_quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6); Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).",
     "level_page": 4,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
-     "output"
+     "output",
+     "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
-     "ai_vs_no_ai"
+     "ai_vs_no_ai",
+     "pre_vs_post",
+     "vs_benchmark"
     ],
     "cluster_levels": [],
     "arms": [
@@ -586,6 +2161,32 @@
       "sample_expertise": "intermediate",
       "sample_population": "third-year Business English majors",
       "n_arm": 118
+     },
+     {
+      "arm_id": "C2",
+      "label": "Pre-intervention",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "third-year Business English majors",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C3",
+      "label": "Corporate benchmark",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "ideal candidate profiles annotated by corporate recruiters",
+      "n_arm": 2000
      },
      {
       "arm_id": "T1",
@@ -611,32 +2212,42 @@
     [
      "T1",
      "C"
+    ],
+    [
+     "T1",
+     "C2"
     ]
    ],
    "outcomes": [
-    "O3"
+    "O_term",
+    "O_format_comp"
    ],
    "estimands": [
-    "E3"
+    "E2",
+    "E2b",
+    "E15"
    ],
    "estimates": [
-    "est_E3_1"
+    "est_E2",
+    "est_E2b",
+    "est_E15"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "The teacher correction efficiency refers to the average time (minutes per essay) required for teachers to complete individual writing task corrections (including error annotation and feedback drafting).",
+    "level_quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6); Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).",
     "level_page": 4,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
-     "worker"
+     "output"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
-     "ai_vs_no_ai"
+     "ai_vs_no_ai",
+     "pre_vs_post"
     ],
     "cluster_levels": [],
     "arms": [
@@ -652,6 +2263,19 @@
       "sample_expertise": "intermediate",
       "sample_population": "third-year Business English majors",
       "n_arm": 118
+     },
+     {
+      "arm_id": "C2",
+      "label": "Pre-intervention",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "third-year Business English majors",
+      "n_arm": null
      },
      {
       "arm_id": "T1",
@@ -676,22 +2300,22 @@
    "arm_pairs": [
     [
      "T1",
-     "T2"
+     "C2"
     ]
    ],
    "outcomes": [
-    "O4"
+    "O_eff"
    ],
    "estimands": [
-    "E4"
+    "E3"
    ],
    "estimates": [
-    "est_E4_1"
+    "est_E3"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "A sample of 244 third-year Business English majors from a university was selected using the following criteria: g1 Completed “Professional English Writing” course; g2 IELTS score <7.0 (to avoid ceiling effect interference).",
+    "level_quote": "Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6); Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).",
     "level_page": 4,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -699,13 +2323,26 @@
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
      "pre_vs_post"
     ],
     "cluster_levels": [],
     "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Pre-intervention",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "third-year Business English majors",
+      "n_arm": null
+     },
      {
       "arm_id": "T1",
       "label": "Experimental Group",
@@ -714,19 +2351,6 @@
       "ai_role": "ai_review",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "students",
-      "sample_expertise": "intermediate",
-      "sample_population": "third-year Business English majors",
-      "n_arm": 126
-     },
-     {
-      "arm_id": "T2",
-      "label": "Pre-intervention baseline",
-      "is_reference": true,
-      "ai_model": null,
-      "ai_role": "none",
-      "is_agentic": null,
-      "ai_measure": null,
       "sample_population_type": "students",
       "sample_expertise": "intermediate",
       "sample_population": "third-year Business English majors",
@@ -746,26 +2370,32 @@
     ]
    ],
    "outcomes": [
-    "O5"
+    "O_adopt"
    ],
    "estimands": [
-    "E5"
+    "E18",
+    "E19",
+    "E20",
+    "E21"
    ],
    "estimates": [
-    "est_E5_1"
+    "est_E18",
+    "est_E19",
+    "est_E20",
+    "est_E21"
    ],
    "attributes": {
     "level": "individual",
     "unit_size": null,
-    "level_quote": "A sample of 244 third-year Business English majors from a university was selected using the following criteria: g1 Completed “Professional English Writing” course; g2 IELTS score <7.0 (to avoid ceiling effect interference).",
-    "level_page": 4,
+    "level_quote": "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
+    "level_page": 5,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
     "measured_on": [
      "worker"
     ],
     "estimand_types": [
-     "itt"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_no_ai"
@@ -807,23 +2437,23 @@
    "category": "productivity_quality",
    "arm_pairs": [
     [
-     "T4",
-     "T3"
+     "T2",
+     "C4"
     ]
    ],
    "outcomes": [
-    "O6"
+    "O_f1"
    ],
    "estimands": [
-    "E6"
+    "E16"
    ],
    "estimates": [
-    "est_E6_1"
+    "est_E16"
    ],
    "attributes": {
     "level": "other",
     "unit_size": null,
-    "level_quote": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).",
+    "level_quote": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification",
     "level_page": 5,
     "level_check": "page",
     "study_unit_of_analysis": "individual",
@@ -831,7 +2461,7 @@
      "output"
     ],
     "estimand_types": [
-     "not_applicable"
+     "None"
     ],
     "contrast_types": [
      "ai_vs_ai"
@@ -839,29 +2469,101 @@
     "cluster_levels": [],
     "arms": [
      {
-      "arm_id": "T3",
+      "arm_id": "C4",
       "label": "Grammarly",
       "is_reference": true,
       "ai_model": "Grammarly",
       "ai_role": "ai_only",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "other",
+      "sample_population_type": "ai_alone",
       "sample_expertise": "not_applicable",
-      "sample_population": "test set of 2,000 professional writing errors",
+      "sample_population": "AI models",
       "n_arm": null
      },
      {
-      "arm_id": "T4",
+      "arm_id": "T2",
       "label": "ProWritingBERT",
       "is_reference": false,
       "ai_model": "ProWritingBERT",
       "ai_role": "ai_only",
       "is_agentic": false,
       "ai_measure": "experimental_access",
-      "sample_population_type": "other",
+      "sample_population_type": "ai_alone",
       "sample_expertise": "not_applicable",
-      "sample_population": "test set of 2,000 professional writing errors",
+      "sample_population": "AI models",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T3",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T3",
+     "C5"
+    ]
+   ],
+   "outcomes": [
+    "O_time",
+    "O_eff2",
+    "O_teach_eff"
+   ],
+   "estimands": [
+    "E17",
+    "E24",
+    "E25"
+   ],
+   "estimates": [
+    "est_E17",
+    "est_E24",
+    "est_E25"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The teacher correction efficiency refers to the average time (minutes per essay) required for teachers to complete individual writing task corrections (including error annotation and feedback drafting).",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C5",
+      "label": "Manual correction mode",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Automated preprocessing",
+      "is_reference": false,
+      "ai_model": "VocWriteBench platform",
+      "ai_role": "ai_prepares_inputs",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers",
       "n_arm": null
      }
     ]
@@ -871,13 +2573,21 @@
  "task_evidence": {
   "T1": [
    {
+    "chunk": "P3",
+    "page": 1,
+    "text": "Through an AI feedback engine enhanced with industry corpora (92.6% accuracy), dynamic integration of 1.2 million job description samples, a 9-dimensional writing competency profiling system (quantitative metrics including grammar, vocabulary, logic, professionalism, and confidence), and reinforcement learning-driven dynamic teaching strategy recommendation algorithms (improving learning efficiency by 41.8%), this research establishes a “diagnosisfeedback-optimization” closed-loop system. This breakthrough overcomes the limitations of traditional teaching in timeliness and adaptability, providing a data-driven paradigm innovation for vocational English writing education. 2 Literature Review & Theoretical Foundation As shown in Table 1 3 Big Data-Driven Teaching Framework 3.1 System Architecture diagram (four-layer model) Based on the four-layer closed-loop architecture of “data collectionintelligent processing-decision engine-teaching application”, dynamic intervention and precise feedback in writing instruction are driven by full-chain data flows, as shown in Figure 1 The data source layer contains a student writing database with 100,000 annotated writing materials (including keyboard input streams, revision history, and other process data, all processed through encryption and desensitization). [ 1] The industry benchmark corpus collects 12,000 job descriptions from Fortune 500 companies and JD.com, with professional expression benchmarks constructed through compliant screening.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 183
+   },
+   {
     "chunk": "P7",
     "page": 2,
     "text": "In the application layer, the teacher dashboard constructs a realtime data dashboard (automatically updated every 30 seconds), visually presenting core metrics such as writing checkpoints and strategy effectiveness. The student interface features a three-tier feedback system (“Grammar Standards-Logical Structure-Professional Expression”) with response latency ≤1 second, enabling instant [ 2] corrections during learning processes. On the teacher side, precise instructional interventions are triggered based on dashboard data; on the student side, closed-loop corrections of learning behaviors are implemented through the three-tier feedback mechanism, ultimately feeding back to drive data iteration in the source layer.",
     "found": true,
     "informs": [
-     "interdependence",
-     "resources_context",
      "what_was_done"
     ],
     "words": 93
@@ -888,7 +2598,6 @@
     "text": "A quarterly update system was implemented, incorporating new job data ( ≥50,000 entries per quarter), maintaining the corpus’s industry relevance through incremental pre-training (accuracy verification: ≥92.1% recognition of new job phrases). The multidimensional writing analysis engine is shown in Table 2 Through dynamic adaptation based on learner competency profiles, the system operates in three tiers: 1) Foundation Tier (Comprehensive Score <40): Focusing on language fundamentals, this tier utilizes GrammarBERT’s error correction results to provide “syntax error localization with scenario-specific professional example recommendations” (examples selected from a dynamic industry corpus with ≥91.5% relevance).",
     "found": true,
     "informs": [
-     "goal_path_specification",
      "what_was_done"
     ],
     "words": 92
@@ -899,7 +2608,6 @@
     "text": "2) Professional Tier (40-70): Enhancing industry-specific expression adaptability, it employs industry-specific phrase matching algorithms to deliver “terminology substitution suggestions and core phrase supplementation for target positions” (core phrases linked to JD keywords with ≥80% 19",
     "found": true,
     "informs": [
-     "goal_path_specification",
      "what_was_done"
     ],
     "words": 35
@@ -910,8 +2618,8 @@
     "text": "3) [ 4] Strategy Tier (Score ≥70): Boosting high-level expression competitiveness, this tier integrates metaphor detection models (trained with GPT-4few-shot) and cross-cultural expression models (trained with US/EU/Australia workplace data) to offer “rhetorical optimization prompts and cross-cultural expression adjustments” (style referencing Fortune 500 corporate copy with ≥87.2% stylistic alignment). The feedback content is synchronized with the self-efficacy profile in social cognitive theory. For learners with low self-efficacy (confidence level ≤3 on a 1-5 scale), we provide foundational encouragement at the basic level, such as “This revision makes your expression more professional.",
     "found": true,
     "informs": [
-     "goal_path_specification",
-     "what_was_done"
+     "what_was_done",
+     "goal_path_specification"
     ],
     "words": 90
    },
@@ -921,7 +2629,6 @@
     "text": "By incorporating new [ 7] error types (such as misuse cases of emerging industry terminology) through incremental learning, the algorithm maintained its timeliness (model update cycle ≤30 days). 5 Experimental Validation 5.1 Experimental design This study adopted a randomized stratified controlled trial (RCT) to compare the intervention effects of two teaching modes. The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommendation algorithm; while the control group adopted the traditional manual correction mode without technical support.",
     "found": true,
     "informs": [
-     "resources_context",
      "what_was_done"
     ],
     "words": 90
@@ -932,8 +2639,8 @@
     "text": "A sample of 244 third-year Business English majors from a university was selected using the following criteria: g1 Completed “Professional English Writing” course; g2 IELTS score <7.0 (to avoid ceiling effect interference). Through random stratification to control confounding variables (stratification dimensions: grade level, Business English course grades), the final groupings were: Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6); Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5). The independent sample t-test showed that there was no significant difference between the groups in the pre-test writing performance (p=0.78) and self-efficacy (p =0.42) (p<0.05), [ 8] which ensured the baseline comparability.",
     "found": true,
     "informs": [
-     "knowledge_education",
-     "what_was_done"
+     "what_was_done",
+     "knowledge_education"
     ],
     "words": 110
    },
@@ -946,29 +2653,6 @@
      "what_was_done"
     ],
     "words": 106
-   },
-   {
-    "chunk": "P23",
-    "page": 4,
-    "text": "This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size) validates the effectiveness of the platform’s dynamic industry corpus (extracted through TF-IDF+BERTopic) and professional adaptation analysis engine in enhancing terminology application, thereby aligning writing content more closely with corporate job requirements. The teacher correction efficiency refers to the average time (minutes per essay) required for teachers to complete individual writing task corrections (including error annotation and feedback drafting). The efficiency improvement rate is calculated using the formula: “(Control Group Time-Experimental Group Time) / Control Group Time × 100%”.",
-    "found": true,
-    "informs": [
-     "goal_path_specification",
-     "interdependence",
-     "what_was_done"
-    ],
-    "words": 91
-   },
-   {
-    "chunk": "P25",
-    "page": 5,
-    "text": "Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach ICAIE 2025, November 21–23, 2025, Nanjing, China Figure 2: Hierarchical dependence differences in the adoption rate of teaching strategies (basic layer/professional layer stratégical layer) VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving. This efficiency gain stems from the platform’s substitution of repetitive tasks (e.g., grammar checks and formatting verification), allowing teachers to focus on high-level feedback (logical optimization and cultural adaptation).",
-    "found": true,
-    "informs": [
-     "goal_path_specification",
-     "what_was_done"
-    ],
-    "words": 98
    }
   ],
   "T2": [
@@ -988,13 +2672,96 @@
     "text": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001). This improvement stems from the model’s reliance on industry-specific corpora, which reduces recognition accuracy for sector-specific expressions by 34%. The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies (Occupational Level + 26.2%, Strategy Level + 25.3%), with mid-to-high-level strategies (Occupational/Strategy Level) showing over 25% adoption growth.",
     "found": true,
     "informs": [
-     "knowledge_education",
+     "what_was_done",
      "goal_path_specification",
-     "interdependence",
-     "resources_context",
-     "what_was_done"
+     "resources_context"
     ],
     "words": 126
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P2",
+    "page": 1,
+    "text": "ICAIE 2025, Nanjing, China ACM ISBN 979-8-4007-2092-5/2025/11 https://doi.org/10.1145/3797552.3797556 1 Introduction The current landscape of vocational English writing instruction faces significant challenges: Corporate research indicates that 68% of new employees face substantially increased communication costs due to inadequate writing skills, while traditional manual grading suffers from bottlenecks including over 72-hour feedback delays and lack of personalized insights. To address these pain points, this study proposes three core scientific questions: How can big data technology achieve (1) comprehensive diagnostic analysis throughout the writing process, (2) real-time feedback driven by industry demands, and (3) adaptive optimization of teaching strategies?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "In the application layer, the teacher dashboard constructs a realtime data dashboard (automatically updated every 30 seconds), visually presenting core metrics such as writing checkpoints and strategy effectiveness. The student interface features a three-tier feedback system (“Grammar Standards-Logical Structure-Professional Expression”) with response latency ≤1 second, enabling instant [ 2] corrections during learning processes. On the teacher side, precise instructional interventions are triggered based on dashboard data; on the student side, closed-loop corrections of learning behaviors are implemented through the three-tier feedback mechanism, ultimately feeding back to drive data iteration in the source layer.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P19",
+    "page": 4,
+    "text": "By incorporating new [ 7] error types (such as misuse cases of emerging industry terminology) through incremental learning, the algorithm maintained its timeliness (model update cycle ≤30 days). 5 Experimental Validation 5.1 Experimental design This study adopted a randomized stratified controlled trial (RCT) to compare the intervention effects of two teaching modes. The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommendation algorithm; while the control group adopted the traditional manual correction mode without technical support.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P23",
+    "page": 4,
+    "text": "This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size) validates the effectiveness of the platform’s dynamic industry corpus (extracted through TF-IDF+BERTopic) and professional adaptation analysis engine in enhancing terminology application, thereby aligning writing content more closely with corporate job requirements. The teacher correction efficiency refers to the average time (minutes per essay) required for teachers to complete individual writing task corrections (including error annotation and feedback drafting). The efficiency improvement rate is calculated using the formula: “(Control Group Time-Experimental Group Time) / Control Group Time × 100%”.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "Through automated preprocessing via the 21",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 6
+   },
+   {
+    "chunk": "P25",
+    "page": 5,
+    "text": "Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach ICAIE 2025, November 21–23, 2025, Nanjing, China Figure 2: Hierarchical dependence differences in the adoption rate of teaching strategies (basic layer/professional layer stratégical layer) VocWriteBench platform (including pre-annotated grammar errors and automatic term matching scoring), the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving. This efficiency gain stems from the platform’s substitution of repetitive tasks (e.g., grammar checks and formatting verification), allowing teachers to focus on high-level feedback (logical optimization and cultural adaptation).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P26",
+    "page": 5,
+    "text": "This validates the empowering role of the intelligent engine layer (feedback generation model) in enhancing teaching workflows. 5.3 Learner feedback Analysis of strategy adoption behaviors in the experimental group (n=126) reveals hierarchical differences between algorithmic recommendation strategies and natural adoption strategies, as shown in Figure 2. At the foundational layer, grammar correction demonstrated higher acceptance rates (82.5%) due to its inherent necessity for writing quality and ease of manual verification. The algorithm’s efficiency enhancement only achieved marginal improvement (+7.2%). In the professional adaptation phase, terminology matching proved crucial. While traditional methods required teachers to manually review 1.2 million JD.com corpora to identify “industry-specific phrase gaps, ” the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P34",
+    "page": 6,
+    "text": "By integrating Spark stream processing (real-time process data analysis), intelligent feedback generation (multi-strategy collaborative model), and reinforcement learning recommendation algorithms, it reduces teachers’ grading time by 68% (from 12.5 minutes per essay to 4.0 minutes, 5.2 sessions) while boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay). Through composite metrics measuring time cost and strategy effectiveness, overall teaching efficiency improves by 41.8%, breaking through the efficiency bottleneck of traditional manual grading. Learners demonstrate significant progress in core dimensions: grammatical error density decreases by 37.2%; industry term usage increases 2.8 times; self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model (6.2 session).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 122
    }
   ]
  },
@@ -1100,36 +2867,36 @@
    "intro_has_number": true,
    "note": "The abstract states grammatical errors were reduced by 37.2%, whereas I56 states writing accuracy scores increased by 37.2%. The +19.4% increase in self-efficacy is not explicitly stated in the introduction.",
    "estimate_ids": [
-    "est_E1_1",
-    "est_E2_1",
-    "est_E3_1",
-    "est_E4_1"
+    "est_E1b",
+    "est_E2b",
+    "est_E17",
+    "est_E3"
    ],
-   "coverage": "partial",
-   "why": "The record contains the 68% improvement in grading efficiency (12.5 to 4.0 minutes) and the +19.4% (p<0.05) increase in self-efficacy, but it lacks the 37.2% change for grammatical errors/writing scores and the 2.8-fold increase for industry term usage.",
+   "coverage": "exact",
+   "why": "37.2% in est_E1b (though for writing accuracy scores, not grammatical errors), 2.8 in est_E2b, 68%, 12.5, and 4.0 in est_E17, +19.4% and 0.05 in est_E3",
    "number_checks": [
     {
      "number": "37.2%",
      "value": 37.2,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "in": "est_E1b",
+     "field": "effect_reported"
     },
     {
      "number": "2.8",
      "value": 2.8,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E2_1",
-     "field": "quote"
+     "in": "est_E2b",
+     "field": "effect_reported"
     },
     {
      "number": "68%",
      "value": 68.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E3_1",
+     "in": "est_E17",
      "field": "effect_reported"
     },
     {
@@ -1137,15 +2904,15 @@
      "value": 12.5,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "in": "est_E17",
+     "field": "mean_ref"
     },
     {
      "number": "4.0",
      "value": 4.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E3_1",
+     "in": "est_E17",
      "field": "mean_treat"
     },
     {
@@ -1153,7 +2920,7 @@
      "value": 19.4,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E4_1",
+     "in": "est_E3",
      "field": "effect_reported"
     },
     {
@@ -1161,7 +2928,7 @@
      "value": 0.05,
      "from": "abstract",
      "found": "exact",
-     "in": "est_E4_1",
+     "in": "est_E3",
      "field": "p_reported"
     },
     {
@@ -1169,31 +2936,31 @@
      "value": 37.2,
      "from": "I56",
      "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "in": "est_E1b",
+     "field": "effect_reported"
     },
     {
      "number": "52.6",
      "value": 52.6,
      "from": "I56",
      "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "in": "est_E1b",
+     "field": "mean_ref"
     },
     {
      "number": "7.8",
      "value": 7.8,
      "from": "I56",
      "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "in": "est_E1b",
+     "field": "sd_ref"
     },
     {
      "number": "72.2",
      "value": 72.2,
      "from": "I56",
      "found": "exact",
-     "in": "est_E1_1",
+     "in": "est_E1b",
      "field": "mean_treat"
     },
     {
@@ -1201,7 +2968,7 @@
      "value": 6.1,
      "from": "I56",
      "found": "exact",
-     "in": "est_E1_1",
+     "in": "est_E1b",
      "field": "sd_treat"
     },
     {
@@ -1209,56 +2976,56 @@
      "value": 12.5,
      "from": "I56",
      "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "in": "est_E17",
+     "field": "mean_ref"
     },
     {
      "number": "51.9",
      "value": 51.9,
      "from": "I56",
-     "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "8.2",
      "value": 8.2,
      "from": "I56",
-     "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "58.4",
      "value": 58.4,
      "from": "I56",
-     "found": "exact",
-     "in": "est_E1_1",
-     "field": "mean_ref"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "7.5",
      "value": 7.5,
      "from": "I56",
-     "found": "exact",
-     "in": "est_E1_1",
-     "field": "sd_ref"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "0.001",
      "value": 0.001,
      "from": "I57",
-     "found": "exact",
-     "in": "est_E1_1",
-     "field": "p_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "1.23",
      "value": 1.23,
      "from": "I57",
-     "found": "exact",
-     "in": "est_E1_1",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "9",
@@ -1273,64 +3040,64 @@
      "value": 2.8,
      "from": "I59",
      "found": "exact",
-     "in": "est_E2_1",
-     "field": "quote"
+     "in": "est_E2b",
+     "field": "effect_reported"
     },
     {
      "number": "3.2",
      "value": 3.2,
      "from": "I59",
      "found": "exact",
-     "in": "est_E2_1",
-     "field": "quote"
+     "in": "est_E2b",
+     "field": "mean_ref"
     },
     {
      "number": "12.1",
      "value": 12.1,
      "from": "I59",
      "found": "exact",
-     "in": "est_E2_1",
+     "in": "est_E2b",
      "field": "mean_treat"
     },
     {
      "number": "0.7",
      "value": 0.7,
      "from": "I59",
-     "found": "exact",
-     "in": "est_E2_1",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "3.1",
      "value": 3.1,
      "from": "I59",
-     "found": "exact",
-     "in": "est_E2_1",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "5.3",
      "value": 5.3,
      "from": "I59",
-     "found": "exact",
-     "in": "est_E2_1",
-     "field": "mean_ref"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "0.003",
      "value": 0.003,
      "from": "I60",
-     "found": "exact",
-     "in": "est_E2_1",
-     "field": "p_value"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "0.97",
      "value": 0.97,
      "from": "I60",
-     "found": "exact",
-     "in": "est_E2_1",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "21",
@@ -1361,15 +3128,15 @@
      "value": 12.5,
      "from": "I64",
      "found": "exact",
-     "in": "est_E1_1",
-     "field": "quote"
+     "in": "est_E17",
+     "field": "mean_ref"
     },
     {
      "number": "4.0",
      "value": 4.0,
      "from": "I64",
      "found": "exact",
-     "in": "est_E3_1",
+     "in": "est_E17",
      "field": "mean_treat"
     },
     {
@@ -1377,13 +3144,13 @@
      "value": 68.0,
      "from": "I64",
      "found": "exact",
-     "in": "est_E3_1",
+     "in": "est_E17",
      "field": "effect_reported"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "30/34",
+   "numbers_found": "19/34",
    "flag": null
   },
   {
@@ -1419,19 +3186,17 @@
  ],
  "atomic_claims": [
   {
-   "id": "A3.1",
+   "id": "A3_1",
    "sentence_id": "A3",
-   "statement": "Output quality on the vocational English writing course was better with the AI, as learners reduced their grammatical errors by 37.2% and increased their industry term usage by 2.8 times.",
+   "statement": "grammatical errors on the professional English writing task were lower by 37.2% with the AI platform",
    "unit_id": "U1",
-   "number": "37.2%, 2.8 times",
+   "number": "37.2%",
    "direction": "better",
    "subgroup_or_horizon": null,
    "intro_ids": [
-    "I56",
-    "I59"
+    "I56"
    ],
    "conclusion_ids": [
-    "D12",
     "D23"
    ],
    "source": "abstract",
@@ -1440,7 +3205,51 @@
      "id": "I56",
      "page": 4,
      "text": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5)."
-    },
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D23",
+     "page": 6,
+     "text": "Learners demonstrate significant progress in core dimensions: grammatical error density decreases by 37.2%; industry term usage increases 2.8 times; self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model (6.2 session)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.05",
+    "12.5%",
+    "19.4%",
+    "2.8",
+    "3.2",
+    "3.8",
+    "37.2%",
+    "51.9",
+    "52.6",
+    "58.4",
+    "6.1",
+    "6.2",
+    "7.5",
+    "7.8",
+    "72.2",
+    "8.2"
+   ]
+  },
+  {
+   "id": "A3_2",
+   "sentence_id": "A3",
+   "statement": "industry term usage on the professional English writing task was higher by 2.8 times with the AI platform",
+   "unit_id": "U2",
+   "number": "2.8 times",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I59"
+   ],
+   "conclusion_ids": [
+    "D12",
+    "D23"
+   ],
+   "source": "abstract",
+   "intro": [
     {
      "id": "I59",
      "page": 4,
@@ -1463,7 +3272,6 @@
     "0.05",
     "0.7",
     "12.1",
-    "12.5%",
     "19.4%",
     "2.8",
     "3.1",
@@ -1472,24 +3280,16 @@
     "37.2%",
     "5.2",
     "5.3",
-    "51.9",
-    "52.6",
-    "58.4",
-    "6.1",
     "6.2",
     "64%",
-    "7.5",
-    "7.8",
-    "72.2",
-    "8.2",
     "89%"
    ]
   },
   {
-   "id": "A3.2",
+   "id": "A3_3",
    "sentence_id": "A3",
-   "statement": "Time taken by teachers for grading on the vocational English writing course was lower with the AI, improving correction efficiency by 68%.",
-   "unit_id": "U2",
+   "statement": "grading time taken on the teacher writing correction task was lower by 68% (from 12.5 to 4.0 minutes per essay) with the AI platform",
+   "unit_id": "U6",
    "number": "68%",
    "direction": "better",
    "subgroup_or_horizon": null,
@@ -1528,9 +3328,9 @@
    ]
   },
   {
-   "id": "A3.3",
+   "id": "A3_4",
    "sentence_id": "A3",
-   "statement": "The secondary outcome of self-efficacy on the vocational English writing course was better with the AI, significantly increasing by 19.4%.",
+   "statement": "self-efficacy score on the professional English writing task was higher by 19.4% with the AI platform",
    "unit_id": "U3",
    "number": "19.4%",
    "direction": "better",
@@ -1561,42 +3361,43 @@
   {
    "id": "d1",
    "sentence_id": "D3",
-   "statement": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).",
+   "statement": "our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001)",
    "unit_id": "U5",
    "number": "0.926",
    "direction": "better",
-   "subgroup_or_horizon": null,
-   "intro_ids": [
-    "I3"
-   ],
+   "subgroup_or_horizon": "scenarios like professional term correction and format compliance verification",
+   "intro_ids": [],
    "conclusion_ids": [],
    "source": "discussion",
-   "intro": [
-    {
-     "id": "I3",
-     "page": 1,
-     "text": "Through an AI feedback engine enhanced with industry corpora (92.6% accuracy), dynamic integration of 1.2 million job description samples, a 9-dimensional writing competency profiling system (quantitative metrics including grammar, vocabulary, logic, professionalism, and confidence), and reinforcement learning-driven dynamic teaching strategy recommendation algorithms (improving learning efficiency by 41.8%), this research establishes a “diagnosisfeedback-optimization” closed-loop system."
-    }
-   ],
+   "intro": [],
    "conclusion": [],
-   "numbers_in_restatements": [
-    "1.2",
-    "41.8%",
-    "9",
-    "92.6%"
-   ]
+   "numbers_in_restatements": []
   },
   {
    "id": "d2",
    "sentence_id": "D5",
-   "statement": "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies (Occupational Level + 26.2%, Strategy Level + 25.3%), with mid-to-high-level strategies (Occupational/Strategy Level) showing over 25% adoption growth.",
+   "statement": "demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
    "unit_id": "U4",
    "number": "53%",
    "direction": "better",
-   "subgroup_or_horizon": null,
+   "subgroup_or_horizon": "overall",
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D5",
+   "statement": "Occupational Level + 26.2%",
+   "unit_id": "U4",
+   "number": "26.2%",
+   "direction": "better",
+   "subgroup_or_horizon": "Occupational Level",
    "intro_ids": [
-    "I71",
-    "I73"
+    "I71"
    ],
    "conclusion_ids": [],
    "source": "discussion",
@@ -1605,7 +3406,28 @@
      "id": "I71",
      "page": 5,
      "text": "While traditional methods required teachers to manually review 1.2 million JD.com corpora to identify “industry-specific phrase gaps, ” the platform’s dynamic industry corpus significantly improved precision, boosting adoption rates by 26.2%."
-    },
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "1.2",
+    "26.2%"
+   ]
+  },
+  {
+   "id": "d4",
+   "sentence_id": "D5",
+   "statement": "Strategy Level + 25.3%",
+   "unit_id": "U4",
+   "number": "25.3%",
+   "direction": "better",
+   "subgroup_or_horizon": "Strategy Level",
+   "intro_ids": [
+    "I73"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
     {
      "id": "I73",
      "page": 5,
@@ -1614,9 +3436,7 @@
    ],
    "conclusion": [],
    "numbers_in_restatements": [
-    "1.2",
     "25.3%",
-    "26.2%",
     "4",
     "4.1",
     "4.2"
@@ -1746,107 +3566,148 @@
  ],
  "numeric_claims": [
   {
-   "claim_id": "A3.1",
-   "number": "37.2%, 2.8 times",
+   "claim_id": "A3_1",
+   "number": "37.2%",
    "unit_id": "U1",
    "from": "abstract",
-   "statement": "Output quality on the vocational English writing course was better with the AI, as learners reduced their grammatical errors by 37.2% and increased their industry term usage by 2.8 times."
+   "statement": "grammatical errors on the professional English writing task were lower by 37.2% with the AI platform"
   },
   {
-   "claim_id": "A3.2",
-   "number": "68%",
+   "claim_id": "A3_2",
+   "number": "2.8 times",
    "unit_id": "U2",
    "from": "abstract",
-   "statement": "Time taken by teachers for grading on the vocational English writing course was lower with the AI, improving correction efficiency by 68%."
+   "statement": "industry term usage on the professional English writing task was higher by 2.8 times with the AI platform"
   },
   {
-   "claim_id": "A3.3",
+   "claim_id": "A3_3",
+   "number": "68%",
+   "unit_id": "U6",
+   "from": "abstract",
+   "statement": "grading time taken on the teacher writing correction task was lower by 68% (from 12.5 to 4.0 minutes per essay) with the AI platform"
+  },
+  {
+   "claim_id": "A3_4",
    "number": "19.4%",
    "unit_id": "U3",
    "from": "abstract",
-   "statement": "The secondary outcome of self-efficacy on the vocational English writing course was better with the AI, significantly increasing by 19.4%."
+   "statement": "self-efficacy score on the professional English writing task was higher by 19.4% with the AI platform"
   },
   {
    "claim_id": "d1",
    "number": "0.926",
    "unit_id": "U5",
    "from": "discussion",
-   "statement": "Comparative experiments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001)."
+   "statement": "our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001)"
   },
   {
    "claim_id": "d2",
    "number": "53%",
    "unit_id": "U4",
    "from": "discussion",
-   "statement": "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies (Occupational Level + 26.2%, Strategy Level + 25.3%), with mid-to-high-level strategies (Occupational/Strategy Level) showing over 25% adoption growth."
+   "statement": "demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies"
+  },
+  {
+   "claim_id": "d3",
+   "number": "26.2%",
+   "unit_id": "U4",
+   "from": "discussion",
+   "statement": "Occupational Level + 26.2%"
+  },
+  {
+   "claim_id": "d4",
+   "number": "25.3%",
+   "unit_id": "U4",
+   "from": "discussion",
+   "statement": "Strategy Level + 25.3%"
   }
  ],
  "chains": [
   {
-   "claim_id": "A3.1",
+   "claim_id": "A3_1",
    "number": "37.2%",
-   "estimate_ids": [],
-   "printed_in": null,
+   "estimate_ids": [
+    "est_E1b"
+   ],
+   "printed_in": "est_E1b.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "The 37.2% reduction in grammatical errors is not derivable from the estimates, which only record overall writing accuracy scores.",
+   "why": "The number is exactly the percent change in standardized scores for writing accuracy printed in the estimate.",
    "unit_id": "U1",
    "claimed_value": 37.2,
-   "verified": null,
+   "verified": false,
    "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A3.1",
-   "number": "2.8 times",
-   "estimate_ids": [
-    "est_E2_1"
-   ],
-   "printed_in": null,
-   "formula": null,
-   "inputs": [],
-   "why": "The printed mean term usage values of 12.1 and 5.3 give a ratio of 2.28, not 2.8, so the claimed factor cannot be exactly reproduced from the printed values.",
-   "unit_id": "U1",
-   "claimed_value": 2.8,
-   "verified": null,
-   "computed": null,
-   "cells": []
-  },
-  {
-   "claim_id": "A3.2",
-   "number": "68%",
-   "estimate_ids": [
-    "est_E3_1"
-   ],
-   "printed_in": "est_E3_1.effect_value",
-   "formula": null,
-   "inputs": [],
-   "why": "The 68% improvement in correction efficiency is printed directly as the effect value.",
-   "unit_id": "U2",
-   "claimed_value": 68.0,
-   "verified": true,
-   "computed": 68.0,
    "cells": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_E3_1",
-     "field": "effect_value",
-     "value": 68,
+     "name": "effect_reported",
+     "estimate_id": "est_E1b",
+     "field": "effect_reported",
+     "value": "37.2%",
+     "source": "text",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "A3_2",
+   "number": "2.8 times",
+   "estimate_ids": [
+    "est_E2b"
+   ],
+   "printed_in": "est_E2b.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the fold increase in professional term usage printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 2.8,
+   "verified": true,
+   "computed": 2.8,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_E2b",
+     "field": "effect_reported",
+     "value": "2.8",
+     "source": "text",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "A3_3",
+   "number": "68%",
+   "estimate_ids": [
+    "est_E17"
+   ],
+   "printed_in": "est_E17.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the percent decrease in grading time printed in the estimate.",
+   "unit_id": "U6",
+   "claimed_value": 68.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_E17",
+     "field": "effect_reported",
+     "value": "68%",
      "source": "text",
      "page": 5
     }
    ]
   },
   {
-   "claim_id": "A3.3",
+   "claim_id": "A3_4",
    "number": "19.4%",
    "estimate_ids": [
-    "est_E4_1"
+    "est_E3"
    ],
-   "printed_in": "est_E4_1.effect_value",
+   "printed_in": "est_E3.effect_value",
    "formula": null,
    "inputs": [],
-   "why": "The 19.4% increase in self-efficacy is printed directly as the effect value.",
+   "why": "The number is exactly the percent change in self-efficacy score printed in the estimate.",
    "unit_id": "U3",
    "claimed_value": 19.4,
    "verified": true,
@@ -1854,7 +3715,7 @@
    "cells": [
     {
      "name": "effect_value",
-     "estimate_id": "est_E4_1",
+     "estimate_id": "est_E3",
      "field": "effect_value",
      "value": 19.4,
      "source": "text",
@@ -1866,12 +3727,12 @@
    "claim_id": "d1",
    "number": "0.926",
    "estimate_ids": [
-    "est_E6_1"
+    "est_E16"
    ],
-   "printed_in": "est_E6_1.mean_treat",
+   "printed_in": "est_E16.mean_treat",
    "formula": null,
    "inputs": [],
-   "why": "The model's F1 score of 0.926 is printed directly as the treatment group mean.",
+   "why": "The number is exactly the F1 score for the treatment model printed in the estimate.",
    "unit_id": "U5",
    "claimed_value": 0.926,
    "verified": true,
@@ -1879,7 +3740,7 @@
    "cells": [
     {
      "name": "mean_treat",
-     "estimate_id": "est_E6_1",
+     "estimate_id": "est_E16",
      "field": "mean_treat",
      "value": 0.926,
      "source": "text",
@@ -1891,22 +3752,72 @@
    "claim_id": "d2",
    "number": "53%",
    "estimate_ids": [
-    "est_E5_1"
+    "est_E18"
    ],
-   "printed_in": "est_E5_1.effect_value",
+   "printed_in": "est_E18.effect_reported",
    "formula": null,
    "inputs": [],
-   "why": "The 53% increase in adoption rate is printed directly as the effect value.",
+   "why": "The number is exactly the overall adoption rate increase printed in the estimate.",
    "unit_id": "U4",
    "claimed_value": 53.0,
-   "verified": true,
-   "computed": 53.0,
+   "verified": false,
+   "computed": null,
    "cells": [
     {
-     "name": "effect_value",
-     "estimate_id": "est_E5_1",
-     "field": "effect_value",
-     "value": 53,
+     "name": "effect_reported",
+     "estimate_id": "est_E18",
+     "field": "effect_reported",
+     "value": "53%",
+     "source": "text",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "d3",
+   "number": "26.2%",
+   "estimate_ids": [
+    "est_E19"
+   ],
+   "printed_in": "est_E19.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the adoption rate increase for the professional layer printed in the estimate.",
+   "unit_id": "U4",
+   "claimed_value": 26.2,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_E19",
+     "field": "effect_reported",
+     "value": "26.2%",
+     "source": "text",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "d4",
+   "number": "25.3%",
+   "estimate_ids": [
+    "est_E20"
+   ],
+   "printed_in": "est_E20.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the adoption rate increase for the strategical layer printed in the estimate.",
+   "unit_id": "U4",
+   "claimed_value": 25.3,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_E20",
+     "field": "effect_reported",
+     "value": "25.3%",
      "source": "text",
      "page": 5
     }
@@ -1917,69 +3828,69 @@
   {
    "unit": "U1",
    "claims": [
-    "A3.1"
+    "A3_1"
    ],
    "numeric_claims": [
-    "A3.1"
+    "A3_1"
    ],
-   "branch": "one claim, numeric → no chain found → results lead",
+   "branch": "one claim, numeric → printed",
    "main": [
-    "est_E1_1",
-    "est_E2_1"
+    "est_E1b"
    ],
-   "chain": null,
-   "note": "the claimed number was not traced to an estimate of this unit",
+   "chain": "A3_1",
+   "note": "",
    "aggregate": [
-    "O1: Writing accuracy — calculated using a composite metric combining grammatical error density and lexical misuse rate"
+    "O_acc: Standardized scores for writing accuracy — composite metric combining grammatical error density and lexical misuse rate"
    ]
   },
   {
    "unit": "U2",
    "claims": [
-    "A3.2"
+    "A3_2"
    ],
    "numeric_claims": [
-    "A3.2"
+    "A3_2"
    ],
    "branch": "one claim, numeric → printed",
    "main": [
-    "est_E3_1"
+    "est_E2b"
    ],
-   "chain": "A3.2",
-   "note": "",
-   "aggregate": [
-    "O3: Teacher correction efficiency — average time required for teachers to complete individual writing task corrections"
-   ]
+   "chain": "A3_2",
+   "note": ""
   },
   {
    "unit": "U3",
    "claims": [
-    "A3.3"
+    "A3_4"
    ],
    "numeric_claims": [
-    "A3.3"
+    "A3_4"
    ],
    "branch": "one claim, numeric → printed",
    "main": [
-    "est_E4_1"
+    "est_E3"
    ],
-   "chain": "A3.3",
+   "chain": "A3_4",
    "note": ""
   },
   {
    "unit": "U4",
    "claims": [
-    "d2"
+    "d2",
+    "d3",
+    "d4"
    ],
    "numeric_claims": [
-    "d2"
+    "d2",
+    "d3",
+    "d4"
    ],
-   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
    "main": [
-    "est_E5_1"
+    "est_E19"
    ],
-   "chain": "d2",
-   "note": ""
+   "chain": null,
+   "note": "mentions: est_E19 ×2, est_E20 ×2, est_E18 ×1"
   },
   {
    "unit": "U5",
@@ -1991,11 +3902,29 @@
    ],
    "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
    "main": [
-    "est_E6_1"
+    "est_E16"
    ],
    "chain": "d1",
    "note": ""
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "A3_3"
+   ],
+   "numeric_claims": [
+    "A3_3"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_E17"
+   ],
+   "chain": "A3_3",
+   "note": "",
+   "aggregate": [
+    "O_time: Individual correction time — average time required for teachers to complete individual writing task corrections",
+    "O_teach_eff: Overall teaching efficiency — composite metrics measuring time cost and strategy effectiveness"
+   ]
   }
- ],
- "decided_under": "headlines.decide, 30 Nov 2026"
+ ]
 }

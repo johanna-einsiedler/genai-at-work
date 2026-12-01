@@ -2,15 +2,15 @@
  "record_id": "e71a3b81e5de",
  "title": "Construction and application of an intelligent tutoring system for resident physicians’ medical record writing based on large language models",
  "status": "done",
- "at": "2026-11-17 13:16",
+ "at": "2026-11-30 23:31",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 7772,
-  "output_tokens": 1017,
-  "thinking_tokens": 4836
+  "input_tokens": 7156,
+  "output_tokens": 1063,
+  "thinking_tokens": 4872
  },
- "cost": 0.08578,
+ "cost": 0.085532,
  "abstract": {
   "source": "pdf",
   "how": "head",
@@ -157,13 +157,13 @@
    "intro_has_number": false,
    "note": "Sample sizes (240, 120) excluded as per rules for result sentences.",
    "estimate_ids": [
-    "E1_1",
-    "E25_1",
-    "E28_1",
-    "E31_1"
+    "est_E1",
+    "est_E22",
+    "est_E24",
+    "est_E26"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "exact",
+   "why": "240 total observations and 120 per arm in E1, and comparable baselines in E1, E22, E24, and E26",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -186,17 +186,18 @@
    "intro_has_number": false,
    "note": "The introduction section provided does not contain any result restatements.",
    "estimate_ids": [
-    "E3_1"
+    "est_E3_1",
+    "est_E3_2"
    ],
-   "coverage": "partial",
-   "why": "The record lacks the effect size Cohen's d of 1.56.",
+   "coverage": "exact",
+   "why": "9.0 points mean difference with CI 7.5 to 10.5 in E3_1, and 1.56 Cohen's d in E3_2",
    "number_checks": [
     {
      "number": "9.0",
      "value": 9.0,
      "from": "abstract",
      "found": "exact",
-     "in": "E3_1",
+     "in": "est_E3_1",
      "field": "effect_reported"
     },
     {
@@ -204,7 +205,7 @@
      "value": 7.5,
      "from": "abstract",
      "found": "exact",
-     "in": "E3_1",
+     "in": "est_E3_1",
      "field": "ci_low"
     },
     {
@@ -212,7 +213,7 @@
      "value": 10.5,
      "from": "abstract",
      "found": "exact",
-     "in": "E3_1",
+     "in": "est_E3_1",
      "field": "ci_high"
     },
     {
@@ -220,14 +221,14 @@
      "value": 1.56,
      "from": "abstract",
      "found": "exact",
-     "in": "E3_1",
-     "field": "quote"
+     "in": "est_E3_2",
+     "field": "effect_reported"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
    "numbers_found": "4/4",
-   "flag": "every stated number printed, but not called exact"
+   "flag": null
   },
   {
    "id": "A10",
@@ -240,9 +241,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E4_1",
-    "E6_1",
-    "E7_1"
+    "est_E4",
+    "est_E9",
+    "est_E14"
    ],
    "coverage": "consistent",
    "why": null,
@@ -263,15 +264,12 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E26_1",
-    "E27_1",
-    "E29_1",
-    "E30_1",
-    "E32_1",
-    "E33_1",
-    "E36_1",
-    "E37_1",
-    "E38_1"
+    "est_E23",
+    "est_E25",
+    "est_E27",
+    "est_E29",
+    "est_E30",
+    "est_E31"
    ],
    "coverage": "consistent",
    "why": null,
@@ -440,80 +438,70 @@
   }
  ],
  "estimates_claimed": {
-  "E1_1": [
+  "est_E1": [
    "A8"
   ],
-  "E25_1": [
+  "est_E22": [
    "A8"
   ],
-  "E28_1": [
+  "est_E24": [
    "A8"
   ],
-  "E31_1": [
+  "est_E26": [
    "A8"
   ],
-  "E3_1": [
+  "est_E3_1": [
    "A9"
   ],
-  "E4_1": [
+  "est_E3_2": [
+   "A9"
+  ],
+  "est_E4": [
    "A10"
   ],
-  "E6_1": [
+  "est_E9": [
    "A10"
   ],
-  "E7_1": [
+  "est_E14": [
    "A10"
   ],
-  "E26_1": [
+  "est_E23": [
    "A11"
   ],
-  "E27_1": [
+  "est_E25": [
    "A11"
   ],
-  "E29_1": [
+  "est_E27": [
    "A11"
   ],
-  "E30_1": [
+  "est_E29": [
    "A11"
   ],
-  "E32_1": [
+  "est_E30": [
    "A11"
   ],
-  "E33_1": [
-   "A11"
-  ],
-  "E36_1": [
-   "A11"
-  ],
-  "E37_1": [
-   "A11"
-  ],
-  "E38_1": [
+  "est_E31": [
    "A11"
   ]
  },
  "main_unclaimed": [
-  "E2_1",
-  "E5_1",
-  "E8_1",
-  "E9_1",
-  "E10_1",
-  "E11_1",
-  "E12_1",
-  "E13_1",
-  "E14_1",
-  "E15_1",
-  "E16_1",
-  "E17_1",
-  "E18_1",
-  "E19_1",
-  "E20_1",
-  "E21_1",
-  "E22_1",
-  "E23_1",
-  "E24_1",
-  "E34_1",
-  "E35_1"
+  "est_E2",
+  "est_E5",
+  "est_E6",
+  "est_E7",
+  "est_E8",
+  "est_E10",
+  "est_E11",
+  "est_E12",
+  "est_E13",
+  "est_E15",
+  "est_E16",
+  "est_E17",
+  "est_E18",
+  "est_E19",
+  "est_E20",
+  "est_E21",
+  "est_E28"
  ],
  "counts": {
   "sentences": 13,
@@ -522,9 +510,9 @@
   "without_number": 3,
   "intro_gives_number": 0,
   "restated": 0,
-  "exact": 0,
-  "consistent": 3,
-  "partial": 1,
+  "exact": 2,
+  "consistent": 2,
+  "partial": 0,
   "none": 0,
   "numbers_stated": 4,
   "numbers_found": 4

@@ -1,12 +1,12 @@
 {
  "tasks": [
   {
-   "quote": "For the experiment, we designed an idea generation task in which the crowdworkers had to collect innovative product ideas.",
-   "page": 4,
+   "quote": "The experimental task was to generate as many ideas for travel cases as possible within ten minutes.",
+   "page": 14,
    "task_id": "T1",
-   "name": "Travel case idea generation",
-   "description": "A 10-minute microtask where crowdworkers generate innovative product ideas for travel cases while conversing with a conversational agent (Crowy).",
-   "sample": "239 participants on Amazon Mechanical Turk",
+   "name": "Idea generation for travel cases",
+   "description": "Participants generated innovative ideas for travel cases guided by a conversational agent.",
+   "sample": "239 crowdworkers on MTurk",
    "check": "page"
   }
  ],
@@ -18,28 +18,28 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Baseline treatment",
+   "label": "Baseline CA",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Conversational agent with no leadership and no emotional capabilities.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "Baseline CA with no leadership and no emotional capabilities.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "a (2) leadership treatment : the CA has transformational leadership capabilities only",
+   "quote": "a (2) leadership treatment: the CA has transformational leadership capabilities only",
    "page": 15,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Leadership treatment",
+   "label": "Leadership CA",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Conversational agent with transformational leadership capabilities only.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "CA with transformational leadership capabilities only.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -52,28 +52,28 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Emotional treatment",
+   "label": "Emotional CA",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Conversational agent with emotional capabilities only.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "CA with emotional capabilities only.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "a (4) full treatment: the CA has transformational leadership and emotional capabilities.",
+   "quote": "a (4) full treatment: the CA has transformational leadership and emotional capabilities",
    "page": 15,
    "arm_id": "T3",
    "task_ids": [
     "T1"
    ],
-   "label": "Full treatment",
+   "label": "Leadership and Emotional CA",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Conversational agent with transformational leadership and emotional capabilities.",
-   "sample": "MTurk crowdworkers",
+   "treatment": "CA with transformational leadership and emotional capabilities.",
+   "sample": "Crowdworkers",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -84,11 +84,11 @@
   {
    "quote": "To measure the quality of the exchange relationship between the CA and the participant we adapted the LMX-7 questionnaire.",
    "page": 16,
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "measure": "Leader-member exchange (LMX)",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Adapted LMX-7 questionnaire with four items.",
+   "how_measured": "LMX-7 questionnaire",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -100,11 +100,11 @@
   {
    "quote": "We conducted a second study with a new cohort of crowdworkers (376 participants) in which multiple crowdworkers assessed the quality of each idea.",
    "page": 17,
-   "outcome_id": "O_Quality",
-   "measure": "Objective performance: Idea quality",
-   "unit": "rating scale",
+   "outcome_id": "Idea_quality",
+   "measure": "Idea quality",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Quality assessed by three independent crowdworkers on a four-dimensional scale.",
+   "how_measured": "assessed by independent crowdworkers",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -116,27 +116,27 @@
   {
    "quote": "Second, we collected the elaboration of each idea in terms of written letters per idea.",
    "page": 17,
-   "outcome_id": "O_Elaboration",
-   "measure": "Objective performance: Idea elaboration",
+   "outcome_id": "Idea_elaboration",
+   "measure": "Idea elaboration",
    "unit": "letters per idea",
    "direction": "up",
-   "how_measured": "Averaged number of letters per idea provided by a participant.",
+   "how_measured": "letters per idea",
    "finding_type": "productivity_quality",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "elaboration",
+   "measure_kind_proposed": "letters per idea",
    "check": "page"
   },
   {
    "quote": "Third, we assessed idea quantity and counted the number of ideas produced by each crowdworker.",
    "page": 17,
-   "outcome_id": "O_Quantity",
-   "measure": "Objective performance: Idea quantity",
+   "outcome_id": "Idea_quantity",
+   "measure": "Idea quantity",
    "unit": "ideas",
    "direction": "up",
-   "how_measured": "Number of ideas provided by a participant.",
+   "how_measured": "count of ideas produced",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -148,11 +148,11 @@
   {
    "quote": "We measured the subjective performance perceptions of the participants with a four-item scale of perceived effectiveness by Dennis et al.",
    "page": 17,
-   "outcome_id": "O_Effectiveness",
+   "outcome_id": "Perceived_effectiveness",
    "measure": "Perceived effectiveness",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Four-item scale of perceived effectiveness by Dennis et al.",
+   "how_measured": "four-item scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -162,29 +162,29 @@
    "check": "page"
   },
   {
-   "quote": "In addition to performance, we measured the perceived enjoyment of the crowdworkers during task execution to analyze the enjoyment",
+   "quote": "Therefore, we used a three-item scale by F<ller et al. (2009).",
    "page": 17,
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "measure": "Perceived enjoyment",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Three-item scale by Füller et al.",
+   "how_measured": "three-item scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "near_page"
   },
   {
-   "quote": "To ensure that the manipulation of the transformational leadership capabilities was effective, we collected the perceived leadership effectiveness",
+   "quote": "To ensure that the manipulation of the transformational leadership capabilities was effective, we collected the perceived leadership effectiveness of the CA with an adapted scale by van Knippenberg and van Knippenberg (2005).",
    "page": 17,
-   "outcome_id": "O_LeadershipEffectiveness",
+   "outcome_id": "Perceived_leadership",
    "measure": "Perceived leadership effectiveness",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Adapted scale by van Knippenberg and van Knippenberg (2005) with three items.",
+   "how_measured": "adapted scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -194,13 +194,13 @@
    "check": "page"
   },
   {
-   "quote": "For emotional capabilities of the CA, we collected the perceived empathy of the CA with an adapted scale by Watson et al.",
+   "quote": "For emotional capabilities of the CA, we collected the perceived empathy of the CA with an adapted scale by Watson et al. (1998)",
    "page": 17,
-   "outcome_id": "O_Empathy",
+   "outcome_id": "Perceived_empathy",
    "measure": "Perceived empathy",
-   "unit": "7-point scale",
+   "unit": "scale",
    "direction": "up",
-   "how_measured": "Adapted scale by Watson et al. (1998) with three items.",
+   "how_measured": "adapted scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -212,51 +212,51 @@
  ],
  "estimands": [
   {
-   "quote": "transformational leadership capabilities by a CA have a positive effect on LMX (β = 0.456, f² = 0.267, p < 0.001).",
-   "page": 20,
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 4",
-    "Table 2"
+    "Figure 4"
    ],
-   "statement": "In T1, T1 versus C on O_LMX, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Leader-member exchange (LMX).",
    "check": "page"
   },
   {
-   "quote": "we also analyzed the relationship of emotional capabilities by a CA on LMX. To complement our analysis, we see a positive direct effect",
-   "page": 20,
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1"
+    "Table 1",
+    "Figure 4"
    ],
-   "statement": "In T1, T2 versus C on O_LMX, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Leader-member exchange (LMX).",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T3",
    "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
+   "outcome_id": "LMX",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -264,37 +264,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T3 versus C on O_LMX, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "emotional capabilities in the CA have a small negative moderating effect on the relationship between transformational leadership capabilities in the CA and LMX",
-   "page": 20,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LMX",
-   "subgroup": "interaction of leadership and emotional capabilities",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Table 2"
-   ],
-   "statement": "In T1, T3 versus C on O_LMX, for interaction of leadership and emotional capabilities.",
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Leader-member exchange (LMX).",
    "check": "page"
   },
   {
-   "quote": "However, we also see lower values for idea quality and elaboration with the transformational leadership treatments.",
-   "page": 18,
-   "estimand_id": "E5",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quality",
+   "outcome_id": "Idea_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -302,17 +282,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Quality, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Idea quality.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX... is higher... but lower for idea quality and perceived enjoyment.",
-   "page": 18,
-   "estimand_id": "E6",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quality",
+   "outcome_id": "Idea_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -320,36 +300,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Quality, for full sample.",
-   "check": "fragments"
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Idea quality.",
+   "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Idea_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Idea quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E7",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Quality",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Quality, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "However, we also see lower values for idea quality and elaboration with the transformational leadership treatments.",
-   "page": 18,
-   "estimand_id": "E8",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Elaboration",
+   "outcome_id": "Idea_elaboration",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -357,17 +336,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Elaboration, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Idea elaboration.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX, idea quantity, idea elaboration, and perceived effectivity is higher than in the baseline treatment",
-   "page": 18,
-   "estimand_id": "E9",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Elaboration",
+   "outcome_id": "Idea_elaboration",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -375,36 +354,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Elaboration, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Idea elaboration.",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Idea_elaboration",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Idea elaboration.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E10",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Elaboration",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Elaboration, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "treatments with transformational leadership capabilities has higher means for LMX, idea quantity, perceived effectiveness, and perceived enjoyment compared to treatments without them",
-   "page": 18,
-   "estimand_id": "E11",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quantity",
+   "outcome_id": "Idea_quantity",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -412,17 +390,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Quantity, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Idea quantity.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX, idea quantity, idea elaboration, and perceived effectivity is higher than in the baseline treatment",
-   "page": 18,
-   "estimand_id": "E12",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Quantity",
+   "outcome_id": "Idea_quantity",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -430,36 +408,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Quantity, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Idea quantity.",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Idea_quantity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Idea quantity.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E13",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Quantity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Quantity, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "treatments with transformational leadership capabilities has higher means for LMX, idea quantity, perceived effectiveness, and perceived enjoyment compared to treatments without them",
-   "page": 18,
-   "estimand_id": "E14",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Effectiveness",
+   "outcome_id": "Perceived_effectiveness",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -467,17 +444,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Effectiveness, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Perceived effectiveness.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX, idea quantity, idea elaboration, and perceived effectivity is higher than in the baseline treatment",
-   "page": 18,
-   "estimand_id": "E15",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Effectiveness",
+   "outcome_id": "Perceived_effectiveness",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -485,36 +462,35 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Effectiveness, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Perceived effectiveness.",
    "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "Perceived_effectiveness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Perceived effectiveness.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
    "estimand_id": "E16",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Effectiveness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 1"
-   ],
-   "statement": "In T1, T3 versus C on O_Effectiveness, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
-  },
-  {
-   "quote": "treatments with transformational leadership capabilities has higher means for LMX, idea quantity, perceived effectiveness, and perceived enjoyment compared to treatments without them",
-   "page": 18,
-   "estimand_id": "E17",
-   "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -522,17 +498,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T1 versus C on O_Enjoyment, for full sample.",
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Perceived enjoyment.",
    "check": "page"
   },
   {
-   "quote": "The treatment with emotional capabilities reveals multifaceted results , since the mean for LMX... is higher... but lower for idea quality and perceived enjoyment.",
-   "page": 18,
-   "estimand_id": "E18",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
+   "page": 19,
+   "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -540,17 +516,17 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T2 versus C on O_Enjoyment, for full sample.",
-   "check": "fragments"
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Perceived enjoyment.",
+   "check": "page"
   },
   {
-   "quote": "the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities",
+   "quote": "Table 1. Mean and Standard Deviation of the Experimental Variables depending on the Four Experimental Treatment Conditions.",
    "page": 19,
-   "estimand_id": "E19",
+   "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T3",
    "vs_arm_id": "C",
-   "outcome_id": "O_Enjoyment",
+   "outcome_id": "Perceived_enjoyment",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -558,41 +534,42 @@
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, T3 versus C on O_Enjoyment, for full sample.",
-   "model_quote": "Further, the mean of the treatment with leadership and emotional capabilities is between the mean of the treatments with single capabilities.",
-   "check": "snapped"
+   "statement": "In Idea generation for travel cases, Leadership and Emotional CA versus Baseline CA on Perceived enjoyment.",
+   "check": "page"
   },
   {
-   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.001) between the baseline condition (M = 3.28, SD = 1.77) and the transformational leadership condition",
+   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.001) between the baseline condition (M = 3.28, SD = 1.77) and the transformational leadership condition (M = 5.06, SD = 1.61).",
+   "page": 42,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "Perceived_leadership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Idea generation for travel cases, Leadership CA versus Baseline CA on Perceived leadership effectiveness.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.05) between the baseline condition (M = 3.62, SD = 1.57) and the emotional capabilities condition (M = 4.39, SD = 1.84).",
    "page": 42,
    "estimand_id": "E20",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_LeadershipEffectiveness",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In T1, T1 versus C on O_LeadershipEffectiveness, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "The results of a Tukey HSD post hoc comparison showed that there was a significant difference (p < 0.05) between the baseline condition (M = 3.62, SD = 1.57) and the emotional capabilities condition",
-   "page": 42,
-   "estimand_id": "E21",
-   "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Empathy",
+   "outcome_id": "Perceived_empathy",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T2 versus C on O_Empathy, for full sample.",
+   "statement": "In Idea generation for travel cases, Emotional CA versus Baseline CA on Perceived empathy.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [],
+ "horizons": []
 }

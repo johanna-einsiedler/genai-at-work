@@ -1,6 +1,6 @@
 # Split extraction, a trial — Accepted with Minor Revisions: Value of AI-Assisted Scientific Writing (68d0b7631904)
 
-Four passes run 2026-11-17 11:29 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 44,949 input and 8,775 output tokens, about $0.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:28 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 48,707 input and 11,526 output tokens, about $0.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,69 +8,68 @@ Four passes run 2026-11-17 11:29 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Editing scientific abstracts | Authors read research excerpts and edit a provided abstract (either human-written or AI-generated, with or without source disclosure) to make it submission-ready. Reviewers subsequently Accept or Reject the edited abstracts. | 297 authors from Prolific with computer science backgrounds | p. 2 ✓ “We simulate an abstract editing and reviewing process mimicking the process of scientific publication in a laboratory setting using the methodology of incentivized behavioral experiments” |
+| T1 | Editing scientific abstracts | Authors are provided with research excerpts and a draft abstract (either human-written or AI-generated), and edit the abstract within a custom interface to make it submission-ready for a hypothetical conference publication. | Authors (domain experts in computer science) | p. 2 ✓ “Authors edit the abstracts, and we quantify author reliance based on the extent of their modifications to make them submission-ready for a hypothetical conference publication.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | placebo_tool | Human-noInfo | Provided with a human-written abstract to edit, without disclosure of its source. | Authors in the Human-noInfo condition | 225 | p. 10 ✓ “when they were not told that the abstract was human-written (M = 309.98, SD = 353.40, N = 225).” | p. 9 ✓ “Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper” |
-| C2 | T1 | yes | placebo_tool | Human-withInfo | Provided with a human-written abstract to edit, with disclosure that it is human-written. | Authors in the Human-withInfo condition | 219 | p. 10 ✓ “than when source information is disclosed (M = 247.87, SD = 294.86, N = 219)” | p. 10 ✓ “In both treatment conditions, we inform authors of the source of the provided abstract.” |
-| T1 | T1 |  |  | AI-noInfo | Provided with an AI-generated abstract to edit, without disclosure of its source. | Authors in the AI-noInfo condition | 225 | p. 10 ✓ “in the no-information condition (M = 245.09, SD = 306.50, N = 225)” | p. 9 ✓ “authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.” |
-| T2 | T1 |  |  | AI-withInfo | Provided with an AI-generated abstract to edit, with disclosure that it is AI-generated. | Authors in the AI-withInfo condition | 222 | p. 10 ✓ “when AI origin was disclosed (M = 210.50, SD = 228.27, N = 222)” | p. 10 ✓ “In both treatment conditions, we inform authors of the source of the provided abstract.” |
+| C | T1 | yes | no_ai_concurrent | Human-written, No Info | Authors are provided with human-written original abstracts from selected published research papers and are not informed of the source. | Authors in the Human-noInfo treatment | 225 | p. 10 ✓ “human-written (𝑀= 309.98, 𝑆𝐷= 353.40, 𝑁= 225” | p. 9 ✓ “Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper” |
+| T1 | T1 |  |  | AI-generated, No Info | Authors are provided with AI-generated abstracts of the selected published research paper and are not informed of the source. | Authors in the AI-noInfo treatment | 225 | p. 10 ✓ “condition (𝑀= 245.09, 𝑆𝐷= 306.50, 𝑁= 225” | p. 9 ✓ “authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.” |
+| C2 | T1 | yes | no_ai_concurrent | Human-written, With Info | Authors are provided with human-written abstracts and are informed that the abstract was written by a human expert. | Authors in the Human-withInfo treatment | 219 | p. 10 ✓ “than when source information is disclosed (M = 247.87, SD = 294.86, N = 219)” | p. 2 ✓ “we also provide the authors with human-written abstracts under the same source information conditions.” |
+| T2 | T1 |  |  | AI-generated, With Info | Authors are provided with AI-generated abstracts and are informed of the source. | Authors in the AI-withInfo treatment | 222 | p. 10 ✓ “AI-withInfo (M = 210.50, SD = 228.27, N = 222)” | p. 2 ✓ “authors are informed that the original abstract provided to them was AI-generated” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Edit distance | characters | neutral | behaviour |  | other | worker | Computed character-level Levenshtein distance between original and edited texts | p. 9 ✓ “we compileedit distance scoremeasures the character-level Levenshtein distance16 between the original and edited abstract” |
-| O2 | Perceived readability | 0-100 scale | up | subjective |  | secondary_outcome | output | Self-reported on a slider scale | p. 6 ✓ “rate the readability of the provided abstracts, using a slider scale where 0 indicates no readability and 100 indicates complete readability.” |
-| O3 | Original confidence | 0-50 scale | up | subjective |  | secondary_outcome | worker | Self-reported expected acceptance of the unedited abstract | p. 6 ✓ “evaluate the provided abstract and indicate how likely they believe it is to receive at least two Accept decisions by the reviewers.” |
-| O4 | Confidence change | 0-50 scale | up | subjective |  | secondary_outcome | worker | Self-reported expected acceptance of the edited abstract | p. 6 ✓ “evaluate the edited abstract, which now includes their own revisions, and indicate how likely they believe it is to receive at least two Accept decisions” |
-| O5 | Acceptance rate | probability | up | performance | pass_rate | productivity_quality | output | Majority vote by three independent reviewers | p. 9 ✓ “we compute a final decision ("Accept"/"Reject") using the majority voting rule.” |
-| O6 | Topic-Continuity Index | index | up | performance | other | productivity_quality | output | Extracted linguistic feature using Spacy | p. 12 ✓ “Topic-Continuity Index represents cohesion & coherence by tracking whether successive sentences maintains the same topic” |
-| O7 | Nominalization Density | density | down | performance | other | productivity_quality | output | Extracted linguistic feature using Spacy | p. 12 ✓ “Nominalization Density detects when actions are hidden in nouns” |
-| O8 | New-at-End Score | score | up | performance | other | productivity_quality | output | Extracted linguistic feature using Spacy | p. 12 ✓ “New-at-End Score tests whether novel information is delivered in the stress position” |
-| O9 | Passive-Voice Share | share | down | performance | other | productivity_quality | output | Extracted linguistic feature using Spacy | p. 12 ✓ “Passive-Voice Share reveals disguised agency of the main sentence character” |
-| O10 | Initial-Momentum | score | down | performance | other | productivity_quality | output | Extracted linguistic feature using Spacy | p. 12 ✓ “Subject-Onset Distance, 6)Initial-Momentum, and 7)Pre-Main-Clause Lengthjointly estimates the sentence shape objective of reaching the subject and verb quickly” |
-| O11 | Subject-Onset Distance | distance | down | performance | other | productivity_quality | output | Extracted linguistic feature using Spacy | p. 12 ✓ “Subject-Onset Distance, 6)Initial-Momentum, and 7)Pre-Main-Clause Lengthjointly estimates the sentence shape objective of reaching the subject and verb quickly” |
-| O12 | Pre-Main-Clause Length | length | down | performance | other | productivity_quality | output | Extracted linguistic feature using Spacy | p. 12 ✓ “Subject-Onset Distance, 6)Initial-Momentum, and 7)Pre-Main-Clause Lengthjointly estimates the sentence shape objective of reaching the subject and verb quickly” |
-| O13 | Human-like classification rate | probability | up | performance | pass_rate | productivity_quality | output | Automated classification using Pangram AI detection tool | p. 13 ✓ “probability that an edited abstract is no longer classified as AI” |
+| O1 | Character-level edit distance | characters | neutral | behaviour |  | other | output | edit distance score measures the character-level Levenshtein distance between the original and edited abstract. | p. 9 ✓ “edit distance score measures the character-level Levenshtein distance between the original and edited abstract.” |
+| O2 | Perceived readability | score (0-100) | up | subjective |  | secondary_outcome | worker | rate the readability of the provided abstracts, using a slider scale where 0 indicates no readability and 100 indicates complete readability. | p. 6 ✓ “rate the readability of the provided abstracts, using a slider scale where 0 indicates no readability and 100 indicates complete readability.” |
+| O3 | Confidence in edits (post-edit) | score (0-50) | up | subjective |  | secondary_outcome | worker | evaluate the edited abstract, which now includes their own revisions, and indicate how likely they believe it is to receive at least two Accept decisions from reviewers. | p. 6 ✓ “evaluate the edited abstract, which now includes their own revisions, and indicate how likely they believe it is to receive at least two Accept decisions from reviewers.” |
+| O14 | Original confidence (pre-edit) | score (0-50) | up | subjective |  | secondary_outcome | worker | evaluate the provided abstract and indicate how likely they believe it is to receive at least two Accept decisions by the reviewers. | p. 6 ✓ “evaluate the provided abstract and indicate how likely they believe it is to receive at least two Accept decisions by the reviewers.” |
+| O4 | Confidence change | points | up | subjective |  | secondary_outcome | worker | confidence change—the difference between confidence in the edited and original abstract. | p. 11 ✓ “confidence change—the difference between confidence in the edited and original abstract.” |
+| O5 | Acceptance rate | proportion | up | performance | pass_rate | productivity_quality | output | final decision ("Accept"/"Reject") using the majority voting rule. | p. 9 ✓ “three independent "Accept"/"Reject" decisions are collected, and we compute a final decision ("Accept"/"Reject") using the majority voting rule.” |
+| O6 | Nominalization Density change | difference in index | neutral | performance | other | productivity_quality | output | Nominalization Density detects when actions are hidden in nouns; | p. 12 ✓ “Nominalization Density detects when actions are hidden in nouns;” |
+| O7 | Topic-Continuity Index change | difference in index | neutral | performance | other | productivity_quality | output | Topic-Continuity Index represents cohesion & coherence by tracking whether successive sentences maintains the same topic; | p. 12 ✓ “Topic-Continuity Index represents cohesion & coherence by tracking whether successive sentences maintains the same topic;” |
+| O8 | New-at-End Score change | difference in index | neutral | performance | other | productivity_quality | output | New-at-End Score tests whether novel information is delivered in the stress position; | p. 12 ✓ “New-at-End Score tests whether novel information is delivered in the stress position;” |
+| O9 | Passive-Voice Share change | difference in proportion | neutral | performance | other | productivity_quality | output | Passive-Voice Share reveals disguised agency of the main sentence character; | p. 12 ✓ “Passive-Voice Share reveals disguised agency of the main sentence character;” |
+| O10 | Initial-Momentum change | difference in index | neutral | performance | other | productivity_quality | output | Initial-Momentum, and 7) Pre-Main-Clause Length jointly estimates the sentence shape objective of reaching the subject and verb quickly. | p. 12 ✓ “Subject-Onset Distance, 6) Initial-Momentum, and 7) Pre-Main-Clause Length jointly estimates the sentence shape objective of reaching the subject and verb quickly.” |
+| O11 | Subject-Onset Distance change | difference in index | neutral | performance | other | productivity_quality | output | Each metric can be computed with a part-of-speech tagger and first-order dependency labels | p. 12 ✓ “For each of 36 stylistic metrics, we computed the change from the original to the edited version” |
+| O12 | Pre-Main-Clause Length change | difference in index | neutral | performance | other | productivity_quality | output | jointly estimates the sentence shape objective of reaching the subject and verb quickly. | p. 12 ✓ “jointly estimates the sentence shape objective of reaching the subject and verb quickly.” |
+| O13 | Probability that edited abstract is no longer classified as AI | proportion | neutral | performance | pass_rate | productivity_quality | output | use Pangram, an automated AI detection tool, to find cases where author’s edit made the edited abstract more human-written. | p. 13 ✓ “use Pangram, an automated AI detection tool, to find cases where author’s edit made the edited abstract more human-written.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Edit distance, for full sample. | p. 9 ✓ “authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer” |
-| E2 | T1 | T1 vs C | O1 | doctorate vs undergrad/masters |  | interaction |  | Figure 5 | In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Edit distance, for doctorate vs undergrad/masters. | p. 9 ✓ “Authors with doctoral degrees made substantially more edits to AI-generated abstracts (p = 0.012; joint Wald test), reversing the average effect.” |
-| E4 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Confidence change, for full sample. | p. 10 ✓ “Authors express consistently higher confidence in their edits on AI-generated abstracts (β = 2.34, p = 0.011 from an OLS) compared to human-generated ones” |
-| E5 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Perceived readability, for full sample. | p. 10 ✓ “Authors rate AI-generated abstracts as more readable on average (M = 73.01, SD = 19.91) than those written by humans” |
-| E6 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Acceptance rate, for full sample. | p. 10 ✓ “We find no difference in acceptance probability (AI: β = −0.198, p = 0.346), indicating authors are able to bring the abstracts to an acceptable quality” |
-| E7 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Topic-Continuity Index, for full sample. | p. 12 ✓ “When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower Topic-Continuity Index” |
-| E8 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Nominalization Density, for full sample. | p. 13 ✓ “Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007” |
-| E9 | T1 | C2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Edit distance, for full sample. | p. 10 ✓ “Authors make substantially larger edits when they were not told that the abstract was human-written... than when source information is disclosed” |
-| E10 | T1 | C2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Original confidence, for full sample. | p. 11 ✓ “Authors’ confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions.” |
-| E11 | T1 | C2 vs C | O4 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Confidence change, for full sample. | p. 11 ✓ “Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10), suggesting that disclosing human authorship does not influence” |
-| E12 | T1 | C2 vs C | O5 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Acceptance rate, for full sample. | p. 12 ✓ “The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo” |
-| E13 | T1 | T2 vs T1 | O1 | full sample |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Edit distance, for full sample. | p. 10 ✓ “Edits were moderately higher (p = .176) in the no-information condition (M = 245.09, SD = 306.50, N = 225) than when AI origin was disclosed” |
-| E14 | T1 | T2 vs T1 | O1 | willingness to use AI |  | interaction |  | Figure 6 | In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Edit distance, for willingness to use AI. | p. 11 ✓ “For AI-noInfo vs. AI-withInfo (N=447), we observe a significant moderation by author’s willingness to use AI.” |
-| E15 | T1 | T2 vs T1 | O3 | full sample |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Original confidence, for full sample. | p. 11 ✓ “Authors show slightly higher original confidence when AI authorship remains undisclosed... slightly lowers self-reported pre-edit confidence” |
-| E16 | T1 | T2 vs T1 | O4 | full sample |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Confidence change, for full sample. | p. 11 ✓ “as well as confidence change did not differ significantly. Thus, disclosure of AI authorship marginally lowers authors’ original confidence” |
-| E17 | T1 | T2 vs T1 | O2 | full sample |  | ai_variant |  |  | In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Perceived readability, for full sample. | p. 11 ✓ “We find disclosure of AI authorship slightly reduces perceived readability (p = .06), and readability positively predicts original confidence” |
-| E18 | T1 | T2 vs T1 | O5 | full sample |  | ai_variant |  | Figure 7 | In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Acceptance rate, for full sample. | p. 12 ✓ “For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure” |
-| E19 | T1 | T2 vs T1 | O13 | full sample |  | ai_variant |  |  | In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Human-like classification rate, for full sample. | p. 13 ✓ “Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, N = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition” |
-| E20 | T1 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for full sample. | p. 11 ✓ “Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts” |
-| E21 | T1 | T2 vs C2 | O1 | believe others use GPT |  | interaction |  |  | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for believe others use GPT. | p. 11 ✓ “First, authors who believe others would use GPT show a larger human-versus-AI difference β = +193.86, p = 0.005.” |
-| E22 | T1 | T2 vs C2 | O1 | would not use GPT |  | interaction |  |  | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for would not use GPT. | p. 11 ✓ “Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference β = −189.80, p = 0.028.” |
-| E23 | T1 | T2 vs C2 | O3 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Original confidence, for full sample. | p. 11 ✓ “With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)” |
-| E24 | T1 | T2 vs C2 | O4 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Confidence change, for full sample. | p. 11 ✓ “With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)” |
-| E25 | T1 | T2 vs C2 | O5 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Acceptance rate, for full sample. | p. 12 ✓ “Comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.” |
-| E26 | T1 | T2 vs C2 | O6 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Topic-Continuity Index, for full sample. | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (p = 0.0032), New-at-End-Score (p = 0.0032), Passive-Voice Share” |
-| E27 | T1 | T2 vs C2 | O8 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on New-at-End Score, for full sample. | p. 13 ✓ “New-at-End-Score (p = 0.0032), Passive-Voice Share (p = 0.021), Initial-Momentum (p = 0.024)” |
-| E28 | T1 | T2 vs C2 | O9 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Passive-Voice Share, for full sample. | p. 13 ✓ “Passive-Voice Share (p = 0.021), Initial-Momentum (p = 0.024), Subject-Onset Distance (p = 0.036)” |
-| E29 | T1 | T2 vs C2 | O10 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Initial-Momentum, for full sample. | p. 13 ✓ “Initial-Momentum (p = 0.024), Subject-Onset Distance (p = 0.036), and Pre-Main-Clause Length (p = 0.044).” |
-| E30 | T1 | T2 vs C2 | O11 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Subject-Onset Distance, for full sample. | p. 13 ✓ “Subject-Onset Distance (p = 0.036), and Pre-Main-Clause Length (p = 0.044).” |
-| E31 | T1 | T2 vs C2 | O12 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Pre-Main-Clause Length, for full sample. | p. 13 ✓ “and Pre-Main-Clause Length (p = 0.044). Across all six, edits to AI-generated abstracts were to make them structurally shorter” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for full sample. | p. 9 ✓ “the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer” |
+| E2 | T1 | T1 vs C | O1 | doctorate-level |  | ai_vs_no_ai |  | Figure 5 | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for doctorate-level. | p. 9 ✓ “Authors with doctoral degrees made substantially more edits to AI-generated abstracts (p = 0.012; joint Wald test), reversing the average effect.” |
+| E3 | T1 | T1 vs C | O1 | undergraduate or master's |  | ai_vs_no_ai |  | Figure 5 | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for undergraduate or master's. | p. 9 ✓ “On the contrary, those with undergraduate or master’s degrees made smaller changes (see Figure 5, Middle).” |
+| E4 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Perceived readability, for full sample. | p. 10 ✓ “Authors rate AI-generated abstracts as more readable on average (M = 73.01, SD = 19.91) than those written by humans” |
+| E5 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Figure 5 | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Confidence in edits (post-edit), for full sample. | p. 10 ✓ “Authors express consistently higher confidence in their edits on AI-generated abstracts (β = 2.34, p = 0.011 from an OLS) compared to human-generated ones” |
+| E6 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Acceptance rate, for full sample. | p. 10 ✓ “We find no difference in acceptance probability (AI: β = −0.198, p = 0.346), indicating authors are able to bring the abstracts to an acceptable quality” |
+| E7 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Topic-Continuity Index change, for full sample. | p. 12 ✓ “When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower Topic-Continuity Index” |
+| E8 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Nominalization Density change, for full sample. | p. 13 ✓ “Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007” |
+| E9 | T1 | T2 vs T1 | O1 | full sample |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for full sample. | p. 10 ✓ “Edits were moderately higher (p = .176) in the no-information condition (M = 245.09, SD = 306.50, N = 225) than when AI origin was disclosed” |
+| E10 | T1 | T2 vs T1 | O1 | willing to use AI |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for willing to use AI. | p. 11 ✓ “Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (p = 0.030) compared when authors who would not” |
+| E11 | T1 | T2 vs T1 | O1 | not willing to use AI |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for not willing to use AI. | p. 11 ✓ “among those not willing to use AI, disclosure had little impact;” |
+| E12 | T1 | T2 vs T1 | O14 | full sample |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Original confidence (pre-edit), for full sample. | p. 11 ✓ “Authors show slightly higher original confidence when AI authorship remains undisclosed (β ≈ −0.15, p = .08)” |
+| E13 | T1 | T2 vs T1 | O4 | full sample |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Confidence change, for full sample. | p. 11 ✓ “as well as confidence change did not differ significantly.” |
+| E14 | T1 | T2 vs T1 | O2 | full sample |  | ai_variant |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Perceived readability, for full sample. | p. 11 ✓ “We find disclosure of AI authorship slightly reduces perceived readability (p = .06)” |
+| E15 | T1 | T2 vs T1 | O5 | full sample |  | ai_variant |  | Figure 7 | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Acceptance rate, for full sample. | p. 11 ✓ “For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure” |
+| E16 | T1 | T2 vs T1 | O13 | full sample |  | ai_variant |  |  | In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Probability that edited abstract is no longer classified as AI, for full sample. | p. 13 ✓ “Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, N = 225)” |
+| E17 | T1 | T2 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for full sample. | p. 11 ✓ “authors tend to make larger edits to human-authored original abstracts (M = 247.87, SD = 294.86) than to AI-authored ones” |
+| E18 | T1 | T2 vs C2 | O1 | believe others would use GPT |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for believe others would use GPT. | p. 11 ✓ “First, authors who believe others would use GPT show a larger human-versus-AI difference β = +193.86, p = 0.005.” |
+| E19 | T1 | T2 vs C2 | O1 | believe others would not use GPT |  | ai_vs_no_ai |  |  | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for believe others would not use GPT. | p. 11 ✓ “Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference β = −189.80, p = 0.028.” |
+| E20 | T1 | T2 vs C2 | O14 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Original confidence (pre-edit), for full sample. | p. 11 ✓ “With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly” |
+| E21 | T1 | T2 vs C2 | O4 | full sample |  | ai_vs_no_ai |  | Figure 6 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Confidence change, for full sample. | p. 11 ✓ “neither original confidence nor confidence change differed significantly (p > .10), indicating that once source information is provided” |
+| E22 | T1 | T2 vs C2 | O5 | full sample |  | ai_vs_no_ai |  | Figure 7 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Acceptance rate, for full sample. | p. 12 ✓ “Comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.” |
+| E23 | T1 | T2 vs C2 | O7 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Topic-Continuity Index change, for full sample. | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (p = 0.0032), New-at-End-Score (p = 0.0032), Passive-Voice Share” |
+| E24 | T1 | T2 vs C2 | O8 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on New-at-End Score change, for full sample. | p. 13 ✓ “New-at-End-Score (p = 0.0032), Passive-Voice Share (p = 0.021), Initial-Momentum (p = 0.024),” |
+| E25 | T1 | T2 vs C2 | O9 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Passive-Voice Share change, for full sample. | p. 13 ✓ “Passive-Voice Share (p = 0.021), Initial-Momentum (p = 0.024), Subject-Onset Distance (p = 0.036)” |
+| E26 | T1 | T2 vs C2 | O10 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Initial-Momentum change, for full sample. | p. 13 ✓ “Initial-Momentum (p = 0.024), Subject-Onset Distance (p = 0.036), and Pre-Main-Clause Length (p = 0.044).” |
+| E27 | T1 | T2 vs C2 | O11 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Subject-Onset Distance change, for full sample. | p. 13 ✓ “Subject-Onset Distance (p = 0.036), and Pre-Main-Clause Length (p = 0.044).” |
+| E28 | T1 | T2 vs C2 | O12 | full sample |  | ai_vs_no_ai |  | Figure 8 | In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Pre-Main-Clause Length change, for full sample. | p. 13 ✓ “and Pre-Main-Clause Length (p = 0.044).” |
 
 ## b. The exhibits as printed
 
@@ -307,254 +306,241 @@ Screenshot of human-written abstract.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Edit distance, for full sample.
+### E1 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | text | OLS regression with demographic controls |  |  |  |  |  |  |  | -64.9 | -64.9 | regression_coefficient | characters |  |  | 0.038 |  |  |  | p. 10 ✓ “The main treatment effect remains robust and negative (𝛽 = −64.9, 𝑝 = 0.038).” |  |
-| E1_supp | supporting | Figure 5, panel Left | Welch unequal-variance test (raw difference) | 225 | 309.98 | 353.4 | 225 | 245.09 | 306.5 |  |  |  | mean_difference | characters |  |  | 0.0293 |  |  |  | p. 9 ✓ “the Welch unequal-variance test indicates a statistically reliable reduction in edits for AI abstracts (p = 0.0293).” | p. 10 ✓ “Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). ... Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225)” |
-| E1_robust | robustness | text | OLS regression with heteroskedasticity-consistent standard errors |  |  |  |  |  |  |  | 63 | 63 | mean_difference | characters |  |  |  |  |  |  | p. 9 ✓ “We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer” |  |
+| est_1 | main | text | OLS regression with heteroskedasticity-consistent standard errors | 225 | 309.98 | 353.4 | 225 | 245.09 | 306.5 |  | 63 | -63.0 | regression_coefficient | outcome_units |  |  |  |  |  |  | p. 9 ✓ “We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer (see Figure 5, Left).” |  |
+| est_2 | robustness | text | Main treatment effect, potentially with covariates |  |  |  |  |  |  |  | −64.9 | -64.9 | regression_coefficient | outcome_units |  |  | 0.038 |  |  |  | p. 10 ✓ “The main treatment effect remains robust and negative (𝛽 = −64.9, 𝑝 = 0.038).” |  |
 
-*Why E1_main is the main estimate:* Authors state 'The main treatment effect remains robust and negative' for this specification with covariates.
+*Why est_1 is the main estimate:* the authors lead with this OLS estimate in the text for the main effect
 
-### E2 — In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Edit distance, for doctorate vs undergrad/masters.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | text | Joint Wald test for subgroup difference |  |  |  |  |  |  |  |  |  | interaction |  |  |  | 0.012 |  |  |  | p. 9 ✓ “Authors with doctoral degrees made substantially more edits to AI-generated abstracts (𝑝 = 0.012; joint Wald test), reversing the average effect.” |  |
-
-*Why E2_main is the main estimate:* Sole estimate for this subgroup interaction.
-
-### E4 — In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Confidence change, for full sample.
+### E2 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for doctorate-level.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | text | OLS regression |  |  |  |  |  |  |  | 2.34 | 2.34 | regression_coefficient | points |  |  | 0.011 |  |  |  | p. 10 ✓ “Authors express consistently higher confidence in their edits on AI-generated abstracts (𝛽 = 2.34, 𝑝 = 0.011 from an OLS) compared to human-generated ones when they remain unaware of the source of the text.” |  |
+| est_3 | main | text | Joint Wald test for subgroup |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.012 |  |  |  | p. 9 ✓ “Authors with doctoral degrees made substantially more edits to AI-generated abstracts (𝑝 = 0.012; joint Wald test), reversing the average effect.” |  |
 
-*Why E4_main is the main estimate:* Sole estimate for this outcome.
+*Why est_3 is the main estimate:* the only estimate of this subgroup's effect reported
 
-### E5 — In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Perceived readability, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | text | Raw difference in means |  | 67.94 | 22.8 |  | 73.01 | 19.91 |  |  |  | mean_difference | points |  |  |  |  |  |  | p. 10 ✓ “Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)” |  |
-
-*Why E5_main is the main estimate:* Sole estimate for this outcome.
-
-### E6 — In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Acceptance rate, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | text | Regression |  |  |  |  |  |  |  | -0.198 | -0.198 | regression_coefficient | probability |  |  | 0.346 |  |  |  | p. 10 ✓ “We find no difference in acceptance probability (AI: 𝛽 = −0.198, 𝑝 = 0.346)” |  |
-| E6_supp | supporting | text | Raw rates |  | 0.73 |  |  | 0.706 |  |  |  |  | mean_difference | probability |  |  |  |  |  |  | p. 12 ✓ “0.730 in Human-noInfo ... For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo” |  |
-
-*Why E6_main is the main estimate:* Authors present the regression coefficient as their main test.
-
-### E7 — In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Topic-Continuity Index, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | text | Difference in changes |  |  |  |  |  |  |  | + 0.051 | 0.051 | difference_in_differences | index |  |  | 0.0002 |  |  |  | p. 12 ✓ “When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower TopicContinuity Index (ΔAI −Δ Human =+ 0.051; 𝑝= 0.0002)” |  |
-
-*Why E7_main is the main estimate:* Sole estimate for this outcome.
-
-### E8 — In Editing scientific abstracts, AI-noInfo versus Human-noInfo on Nominalization Density, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_main | main | text | Difference in changes |  |  |  |  |  |  |  | - 0.0036 | -0.0036 | difference_in_differences | density |  |  | 0.0007 |  |  |  | p. 13 ✓ “Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007” |  |
-
-*Why E8_main is the main estimate:* Sole estimate for this outcome.
-
-### E9 — In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Edit distance, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_main | main | Figure 6, panel Left | T-test (raw difference) | 225 | 309.98 | 353.4 | 219 | 247.87 | 294.86 |  |  |  | mean_difference | characters |  |  | 0.045 |  | t(431.96) = 2.01 |  | p. 11 ✓ “Disclosing human authorship (Human-withInfo) significantly reduced edits relative to the no-disclosure baseline (Human-noInfo; 𝑝 = .045)” | p. 10 ✓ “Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). In contrast, than when source information is disclosed (𝑀 = 247.87, 𝑆𝐷 = 294.86, 𝑁 = 219), there emerges a statistically significant difference, 𝑡(431.96) = 2.01, 𝑝 = .045 (see Figure 6, Left).” |
-
-*Why E9_main is the main estimate:* Sole estimate for this comparison.
-
-### E10 — In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Original confidence, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_main | main | text | Test for difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  |  | > .10 |  |  | p. 11 ✓ “Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...” |  |
-
-*Why E10_main is the main estimate:* Sole estimate for this outcome.
-
-### E11 — In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Confidence change, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_main | main | text | Test for difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  |  | > .10 |  |  | p. 11 ✓ “Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...” |  |
-
-*Why E11_main is the main estimate:* Sole estimate for this outcome.
-
-### E12 — In Editing scientific abstracts, Human-withInfo versus Human-noInfo on Acceptance rate, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_main | main | text | Difference in proportions |  | 0.73 |  |  | 0.736 |  |  | -.006 | -0.006 | mean_difference | probability |  |  |  |  |  |  | p. 12 ✓ “The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo (Δ = −.006).” |  |
-
-*Why E12_main is the main estimate:* Sole estimate for this outcome.
-
-### E13 — In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Edit distance, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | text | Test for difference | 225 | 245.09 | 306.5 | 222 | 210.5 | 228.27 |  |  |  | mean_difference | characters |  |  | 0.176 |  |  |  | p. 10 ✓ “Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).” |  |
-
-*Why E13_main is the main estimate:* Sole estimate for this comparison.
-
-### E14 — In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Edit distance, for willingness to use AI.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | Figure 6, panel Middle | Interaction test |  |  |  |  |  |  |  |  |  | interaction |  |  |  | 0.03 |  |  |  | p. 11 ✓ “Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (𝑝 = 0.030) compared when authors who would not (see Figure 6, Middle).” |  |
-
-*Why E14_main is the main estimate:* Sole estimate for this subgroup.
-
-### E15 — In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Original confidence, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | text | Regression |  |  |  |  |  |  |  | -0.15 | -0.15 | regression_coefficient | points |  |  | 0.08 |  |  |  | p. 11 ✓ “Authors show slightly higher original confidence when AI authorship remains undisclosed (𝛽 ≈ −0.15, 𝑝 = .08)” |  |
-
-*Why E15_main is the main estimate:* Sole estimate for this outcome.
-
-### E16 — In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Confidence change, for full sample.
+### E3 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Character-level edit distance, for undergraduate or master's.
 
 *No estimate mapped.*
 
-### E17 — In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Perceived readability, for full sample.
+### E4 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Perceived readability, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | text | Test for difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.06 |  |  |  | p. 11 ✓ “We find disclosure of AI authorship slightly reduces perceived readability (𝑝 = .06)” |  |
+| est_4 | main | text | Descriptive comparison of means |  | 67.94 | 22.8 |  | 73.01 | 19.91 |  |  |  | mean_difference | outcome_units |  |  |  |  |  |  | p. 10 ✓ “Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)” |  |
 
-*Why E17_main is the main estimate:* Sole estimate for this outcome.
+*Why est_4 is the main estimate:* the descriptive means of perceived readability reported in the text
 
-### E18 — In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Acceptance rate, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | text | Difference in proportions |  | 0.706 |  |  | 0.773 |  |  | -.068 | -0.068 | mean_difference | probability |  |  | 0.081 |  |  |  | p. 12 ✓ “For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).” |  |
-
-*Why E18_main is the main estimate:* Sole estimate for this outcome.
-
-### E19 — In Editing scientific abstracts, AI-withInfo versus AI-noInfo on Human-like classification rate, for full sample.
+### E5 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Confidence in edits (post-edit), for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | text | Test for difference | 225 | 0.18 |  | 225 | 0.23 |  |  |  |  | mean_difference | probability |  |  |  |  |  |  | p. 13 ✓ “Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)” |  |
+| est_5 | main | text | OLS regression without additional covariates |  |  |  |  |  |  |  | 2.34 | 2.34 | regression_coefficient | outcome_units |  |  | 0.011 |  |  |  | p. 10 ✓ “Authors express consistently higher confidence in their edits on AI-generated abstracts (𝛽 = 2.34, 𝑝 = 0.011 from an OLS) compared to human-generated ones when they remain unaware of the source of the text.” |  |
+| est_6 | robustness | text | OLS regression controlling for perceived readability |  |  |  |  |  |  |  | 1.25 | 1.25 | regression_coefficient | outcome_units |  |  | 0.123 |  |  |  | p. 10 ✓ “When we add perceived readability as a covariate, the coefficient on the AI indicator drops by nearly half and becomes statistically insignificant (𝛽 = 1.25, 𝑝 = 0.123)” |  |
+| est_7 | robustness | text | OLS regression including demographic controls (gender and education) and perceived readability |  |  |  |  |  |  |  | 2.24 | 2.24 | regression_coefficient | outcome_units |  |  | 0.024 |  |  |  | p. 10 ✓ “Even after including demographic controls (gender and education), perceived readability remains a strong and stable predictor of confidence (𝛽 = 0.19, 𝑝 < 10−9), whereas the AI effect remains modest and only marginally significant (𝛽 = 2.24, 𝑝 = 0.024).” |  |
 
-*Why E19_main is the main estimate:* Sole estimate for this outcome.
+*Why est_5 is the main estimate:* the initial unconditional OLS regression reported in the text
 
-### E20 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | text | T-test (raw difference) |  | 247.87 | 294.86 |  | 210.5 | 228.27 |  |  |  | mean_difference | characters |  |  | 0.138 |  | t(410.46) = 1.49 |  | p. 11 ✓ “Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.” |  |
-
-*Why E20_main is the main estimate:* Sole estimate for this comparison.
-
-### E21 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for believe others use GPT.
+### E6 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Acceptance rate, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | text | Regression |  |  |  |  |  |  |  | +193.86 | 193.86 | interaction | characters |  |  | 0.005 |  |  |  | p. 11 ✓ “First, authors who believe others would use GPT show a larger human-versus-AI difference 𝛽 = +193.86, 𝑝 = 0.005.” |  |
+| est_8 | main | text | Effect of AI on acceptance probability |  |  |  |  |  |  |  | −0.198 | -0.198 | regression_coefficient | outcome_units |  |  | 0.346 |  |  |  | p. 10 ✓ “We find no difference in acceptance probability (AI: 𝛽 = −0.198, 𝑝 = 0.346), indicating authors are able to bring the abstracts to an acceptable quality when starting from either AI- or human-authored versions when the source is undisclosed.” |  |
 
-*Why E21_main is the main estimate:* Sole estimate for this subgroup interaction.
+*Why est_8 is the main estimate:* the single estimate stated in the text for acceptance probability difference
 
-### E22 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Edit distance, for would not use GPT.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | text | Regression |  |  |  |  |  |  |  | -189.80 | -189.8 | interaction | characters |  |  | 0.028 |  |  |  | p. 11 ✓ “Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference 𝛽 = −189.80, 𝑝 = 0.028.” |  |
-
-*Why E22_main is the main estimate:* Sole estimate for this subgroup interaction.
-
-### E23 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Original confidence, for full sample.
+### E7 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Topic-Continuity Index change, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | text | Test for difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  |  | > .10 |  |  | p. 11 ✓ “With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)” |  |
+| est_9 | main | text | Difference between AI-generated and Human-generated in no-disclosure |  |  |  |  |  |  |  | + 0.051 | 0.051 | mean_difference | outcome_units |  |  | 0.0002 |  |  |  | p. 12 ✓ “When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower TopicContinuity Index (ΔAI −Δ Human =+ 0.051; 𝑝= 0.0002)” |  |
 
-*Why E23_main is the main estimate:* Sole estimate for this outcome.
+*Why est_9 is the main estimate:* the stated difference in stylistic metric
 
-### E24 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Confidence change, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | text | Test for difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  |  | > .10 |  |  | p. 11 ✓ “With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)” |  |
-
-*Why E24_main is the main estimate:* Sole estimate for this outcome.
-
-### E25 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Acceptance rate, for full sample.
+### E8 — In Editing scientific abstracts, AI-generated, No Info versus Human-written, No Info on Nominalization Density change, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_main | main | text | Test for difference |  | 0.736 |  |  | 0.773 |  |  |  |  | mean_difference | probability |  |  |  |  |  |  | p. 12 ✓ “Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.” |  |
+| est_10 | main | text | Difference between AI-generated and Human-generated in no-disclosure |  |  |  |  |  |  |  | − 0.0036 | -0.0036 | mean_difference | outcome_units |  |  | 0.0007 |  |  |  | p. 13 ✓ “Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007” |  |
 
-*Why E25_main is the main estimate:* Sole estimate for this outcome.
+*Why est_10 is the main estimate:* the stated difference in stylistic metric
 
-### E26 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Topic-Continuity Index, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_main | main | text | Test for stylistic change difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.0032 |  |  |  | p. 13 ✓ “Topic-Continuity Index (𝑝 = 0.0032)” |  |
-
-*Why E26_main is the main estimate:* Sole number provided for this comparison.
-
-### E27 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on New-at-End Score, for full sample.
+### E9 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_main | main | text | Test for stylistic change difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.0032 |  |  |  | p. 13 ✓ “New-at-End-Score (𝑝 = 0.0032)” |  |
+| est_11 | main | text | Comparison of edit distance between AI-withInfo and AI-noInfo | 225 | 245.09 | 306.5 | 222 | 210.5 | 228.27 |  |  |  | mean_difference | outcome_units |  |  | 0.176 |  |  |  | p. 10 ✓ “Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).” |  |
 
-*Why E27_main is the main estimate:* Sole number provided for this comparison.
+*Why est_11 is the main estimate:* the comparison of edits for AI origin disclosed versus undisclosed
 
-### E28 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Passive-Voice Share, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28_main | main | text | Test for stylistic change difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.021 |  |  |  | p. 13 ✓ “Passive-Voice Share (𝑝 = 0.021)” |  |
-
-*Why E28_main is the main estimate:* Sole number provided for this comparison.
-
-### E29 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Initial-Momentum, for full sample.
+### E10 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for willing to use AI.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_main | main | text | Test for stylistic change difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.024 |  |  |  | p. 13 ✓ “Initial-Momentum (𝑝 = 0.024)” |  |
+| est_12 | main | text | Subgroup comparison among those willing to use AI |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.03 |  |  |  | p. 11 ✓ “Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (𝑝 = 0.030) compared when authors who would not (see Figure 6, Middle).” |  |
 
-*Why E29_main is the main estimate:* Sole number provided for this comparison.
+*Why est_12 is the main estimate:* the stated difference in tendency for this subgroup
 
-### E30 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Subject-Onset Distance, for full sample.
+### E11 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Character-level edit distance, for not willing to use AI.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | text | Test for stylistic change difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.036 |  |  |  | p. 13 ✓ “Subject-Onset Distance (𝑝 = 0.036)” |  |
+*No estimate mapped.*
 
-*Why E30_main is the main estimate:* Sole number provided for this comparison.
-
-### E31 — In Editing scientific abstracts, AI-withInfo versus Human-withInfo on Pre-Main-Clause Length, for full sample.
+### E12 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Original confidence (pre-edit), for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31_main | main | text | Test for stylistic change difference |  |  |  |  |  |  |  |  |  | mean_difference |  |  |  | 0.044 |  |  |  | p. 13 ✓ “Pre-Main-Clause Length (𝑝 = 0.044)” |  |
+| est_13 | main | text | Linear model for original confidence under disclosure |  |  |  |  |  |  |  | −0.15 | -0.15 | regression_coefficient | outcome_units |  |  | 0.08 |  |  |  | p. 11 ✓ “Authors show slightly higher original confidence when AI authorship remains undisclosed (𝛽 ≈ −0.15, 𝑝 = .08)” |  |
 
-*Why E31_main is the main estimate:* Sole number provided for this comparison.
+*Why est_13 is the main estimate:* regression estimate of disclosure for original confidence
+
+### E13 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Confidence change, for full sample.
+
+*No estimate mapped.*
+
+### E14 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Perceived readability, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_14 | main | text | Difference in perceived readability from AI authorship disclosure |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.06 |  |  |  | p. 11 ✓ “We find disclosure of AI authorship slightly reduces perceived readability (𝑝 = .06)” |  |
+
+*Why est_14 is the main estimate:* the reported p-value for readability reduction upon AI disclosure
+
+### E15 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Acceptance rate, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_15 | main | text | Comparison of acceptance rates across AI treatments |  | 0.706 |  |  | 0.773 |  |  | −.068 | -0.068 | mean_difference | outcome_units |  |  | 0.081 |  |  |  | p. 12 ✓ “For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).” |  |
+
+*Why est_15 is the main estimate:* the main effect on acceptance rates for AI disclosure
+
+### E16 — In Editing scientific abstracts, AI-generated, With Info versus AI-generated, No Info on Probability that edited abstract is no longer classified as AI, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_16 | main | text | Difference in classification as non-AI-generated | 225 | 18.0 |  | 225 | 23.0 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 13 ✓ “Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225), although this difference is not statistically significant.” |  |
+
+*Why est_16 is the main estimate:* the direct proportion text on probability the text is classified as human
+
+### E17 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_17 | main | text | Significance test for difference in edit distance across AI vs Human when disclosed |  | 247.87 | 294.86 |  | 210.5 | 228.27 |  |  |  | mean_difference | outcome_units |  |  | 0.138 |  | t(410.46) = 1.49 |  | p. 11 ✓ “This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.” |  |
+
+*Why est_17 is the main estimate:* the statistical test for difference in editing when source info is disclosed
+
+### E18 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for believe others would use GPT.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_18 | main | text | Difference among authors believing others use GPT |  |  |  |  |  |  |  | +193.86 | 193.86 | regression_coefficient | outcome_units |  |  | 0.005 |  |  |  | p. 11 ✓ “First, authors who believe others would use GPT show a larger human-versus-AI difference 𝛽 = +193.86, 𝑝 = 0.005.” |  |
+
+*Why est_18 is the main estimate:* regression on subgroups by belief of others' GPT usage
+
+### E19 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Character-level edit distance, for believe others would not use GPT.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_19 | main | text | Difference among authors believing others would not use GPT |  |  |  |  |  |  |  | −189.80 | -189.8 | regression_coefficient | outcome_units |  |  | 0.028 |  |  |  | p. 11 ✓ “Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference 𝛽 = −189.80, 𝑝 = 0.028.” |  |
+
+*Why est_19 is the main estimate:* regression on subgroups by belief of others' GPT usage
+
+### E20 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Original confidence (pre-edit), for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_20 | main | text | Difference in original confidence under disclosure conditions |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  |  | > .10 |  |  | p. 11 ✓ “With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (𝑝 > .10)” |  |
+
+*Why est_20 is the main estimate:* stated lack of significance between human/AI conditions when disclosed
+
+### E21 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Confidence change, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_21 | main | text | Difference in confidence change under disclosure conditions |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  |  | > .10 |  |  | p. 11 ✓ “With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (𝑝 > .10)” |  |
+
+*Why est_21 is the main estimate:* stated lack of significance between human/AI conditions when disclosed
+
+### E22 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Acceptance rate, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_22 | main | text | Difference in acceptance for Human-withInfo vs AI-withInfo |  | 0.736 |  |  | 0.773 |  |  |  |  | mean_difference | outcome_units |  |  |  |  |  |  | p. 12 ✓ “Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.” |  |
+
+*Why est_22 is the main estimate:* descriptive comparison of acceptance across human/AI disclosed
+
+### E23 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Topic-Continuity Index change, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_23 | main | text | Difference in Topic-Continuity Index under disclosure condition |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.0032 |  |  |  | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (𝑝 = 0.0032), New-at-End-Score (𝑝 = 0.0032), Passive-Voice Share (𝑝 = 0.021), Initial-Momentum (𝑝 = 0.024), Subject-Onset Distance (𝑝 = 0.036), and Pre-Main-Clause Length (𝑝 = 0.044).” |  |
+
+*Why est_23 is the main estimate:* the p-value for differences in stylist metrics between human and AI when disclosed
+
+### E24 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on New-at-End Score change, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_24 | main | text | Difference in New-at-End Score under disclosure condition |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.0032 |  |  |  | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (𝑝 = 0.0032), New-at-End-Score (𝑝 = 0.0032), Passive-Voice Share (𝑝 = 0.021), Initial-Momentum (𝑝 = 0.024), Subject-Onset Distance (𝑝 = 0.036), and Pre-Main-Clause Length (𝑝 = 0.044).” |  |
+
+*Why est_24 is the main estimate:* the p-value for differences in stylist metrics between human and AI when disclosed
+
+### E25 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Passive-Voice Share change, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_25 | main | text | Difference in Passive-Voice Share under disclosure condition |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.021 |  |  |  | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (𝑝 = 0.0032), New-at-End-Score (𝑝 = 0.0032), Passive-Voice Share (𝑝 = 0.021), Initial-Momentum (𝑝 = 0.024), Subject-Onset Distance (𝑝 = 0.036), and Pre-Main-Clause Length (𝑝 = 0.044).” |  |
+
+*Why est_25 is the main estimate:* the p-value for differences in stylist metrics between human and AI when disclosed
+
+### E26 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Initial-Momentum change, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_26 | main | text | Difference in Initial-Momentum under disclosure condition |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.024 |  |  |  | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (𝑝 = 0.0032), New-at-End-Score (𝑝 = 0.0032), Passive-Voice Share (𝑝 = 0.021), Initial-Momentum (𝑝 = 0.024), Subject-Onset Distance (𝑝 = 0.036), and Pre-Main-Clause Length (𝑝 = 0.044).” |  |
+
+*Why est_26 is the main estimate:* the p-value for differences in stylist metrics between human and AI when disclosed
+
+### E27 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Subject-Onset Distance change, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_27 | main | text | Difference in Subject-Onset Distance under disclosure condition |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.036 |  |  |  | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (𝑝 = 0.0032), New-at-End-Score (𝑝 = 0.0032), Passive-Voice Share (𝑝 = 0.021), Initial-Momentum (𝑝 = 0.024), Subject-Onset Distance (𝑝 = 0.036), and Pre-Main-Clause Length (𝑝 = 0.044).” |  |
+
+*Why est_27 is the main estimate:* the p-value for differences in stylist metrics between human and AI when disclosed
+
+### E28 — In Editing scientific abstracts, AI-generated, With Info versus Human-written, With Info on Pre-Main-Clause Length change, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_28 | main | text | Difference in Pre-Main-Clause Length under disclosure condition |  |  |  |  |  |  |  |  |  | mean_difference | outcome_units |  |  | 0.044 |  |  |  | p. 13 ✓ “All six metrics show significant changes: Topic-Continuity Index (𝑝 = 0.0032), New-at-End-Score (𝑝 = 0.0032), Passive-Voice Share (𝑝 = 0.021), Initial-Momentum (𝑝 = 0.024), Subject-Onset Distance (𝑝 = 0.036), and Pre-Main-Clause Length (𝑝 = 0.044).” |  |
+
+*Why est_28 is the main estimate:* the p-value for differences in stylist metrics between human and AI when disclosed
 
 ### Estimands without a number
 
-- E16: The text states 'confidence change did not differ significantly' without printing any test statistic, p-value, or mean for this comparison.
+- E3: Text describes the trend for undergraduate or master's students (smaller changes) but prints no numbers or p-values, referring only to Figure 5 which lacks printed numbers.
+- E11: Text mentions that among those not willing to use AI, disclosure had little impact, but prints no values.
+- E13: Text notes that confidence change did not differ significantly between AI-withInfo and AI-noInfo but provides no numbers.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- text, p. 10: Effect of authors' self-reported ability to distinguish AI-generated writing on edit distance.
-- text, p. 10: Mediation analysis: effect of AI vs Human on confidence, controlling for perceived readability.
-- text, p. 10: Mediation analysis: effect of AI vs Human on confidence, controlling for demographic covariates.
+- text, Authors make substantially larger edits when they were not told that the abstract was human-written... In contrast, than when source information is disclosed... there emerges a statistically significant difference...: Difference in edit distance between Human-noInfo and Human-withInfo
+- text, The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo...: Difference in acceptance rate between Human-noInfo and Human-withInfo
+- text, Authors who claim they could distinguish AI-generated writing made larger edits on average...: Subgroup comparison of edit distance for AI-noInfo by ability to distinguish AI
+- text, The effect of AI distinguishability remains positive but becomes statistically insignificant (𝛽 = 97.15, 𝑝 = 0.124)...: Regression coefficient of AI distinguishability on edit distance controlling for covariates
+- text, Authors with higher pre-edit confidence tend to make smaller edits (𝛽 = −6.20, 𝑝 = 0.074)...: Regression coefficient of pre-edit confidence on edit distance
+- text, perceived readability itself emerges as a strong positive predictor of confidence (𝛽 = 0.22, 𝑝 < 10−18): Regression coefficient of perceived readability on confidence
+- text, perceived readability is moderately correlated with confidence (𝑟 = 0.48).: Correlation between perceived readability and confidence
+- text, In an auxiliary model using perceived readability as a moderator, higher perceived readability strongly predicts lighter editing (𝑝 < 0.001).: Effect of perceived readability on edit distance
+- text, For Human-noInfo vs. Human-withInfo (𝑁 = 444), none of the demographic or AI-perception covariates showed a reliable interaction with disclosure conditions.: Lack of interaction effects for Human-noInfo vs Human-withInfo
+- text, readability positively predicts original confidence (𝑝 = .02).: Predictive effect of readability on original confidence
+- text, The Sobel test for the indirect effect remains marginal (𝑧 = 1.72, 𝑝 = .085).: Mediation effect of perceived readability
+- text, Conclusively, character-level edit distance emerges as a strong predictor of AI detection outcomes (𝑝 < 0.001).: Predictive effect of edit distance on AI detection classification
 
 ## d. Study, task and arm variables
 
@@ -565,18 +551,20 @@ Screenshot of human-written abstract.
 | identification_strategy | "random_assignment" (p. 9 ✓) |
 | experimental_design | "across_person" (p. 9 ✓) |
 | unit_of_analysis | "individual" (p. 9 ✓) |
-| data_source | ["experimental_data"] (p. 4 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 297 (p. 7 ✓) |
 | preregistered | "yes" (p. 7 ✓) |
+| preregistration_id | "https://doi.org/10.1257/rct.16740-1.0" (p. 7 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 6 ✓) |
-| focus_topic | "other" [proposed: human reliance on AI writing] (p. 2 ✓) |
+| focus_topic | "substitute_complement" (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | null |
+| study_notes | "The reviewer pool counts as human subjects but is part of the evaluation mechanism for the task output rather than the focus of the AI treatment contrast (reviewers evaluate output blindly)." |
 
 ### Task T1
 
@@ -584,51 +572,31 @@ Screenshot of human-written abstract.
 |---|---|
 | task_id | "T1" |
 | task_name | "Editing scientific abstracts" |
-| task_label | "editing_feedback" (p. 2 ✓) |
+| task_label | "writing_editing" (p. 2 ✓) |
 | soc_major_group | "15" (p. 7 ✓) |
 | task_structure | "open_ended" (p. 2 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
+| task_embodiment | "remote" (p. 4 ✓) |
+| task_notes | "The task consists of participants editing provided drafts (either AI-generated or human-written) within a custom interface." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Human-noInfo" |
+| arm_label | "Human-written, No Info" |
 | is_baseline | true |
-| control_type | "placebo_tool" (p. 9 ✓) |
-| sample_population | "authors from Prolific with computer science backgrounds" (p. 7 ✓) |
-| sample_population_type | "students" (p. 7 ✓) |
+| control_type | "no_ai_concurrent" (p. 9 ✓) |
+| sample_population | "authors" (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "intermediate" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["online, unspecified"] (p. 7 ✓) |
 | n_arm | 225 (p. 10 ✓) |
-| arm_description | "Provided with a human-written abstract to edit, without disclosure of its source." (p. 9 ✓) |
-| arm_notes | null |
+| arm_description | "Authors are provided with human-written original abstracts from selected published research papers and are not informed of the source." (p. 9 ✓) |
+| arm_notes | "The paper reports abstract-level Ns (e.g., N=225 abstracts) rather than the precise number of authors in this arm." |
 | ai_model | null |
 | ai_role | "none" (p. 9 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Human-withInfo" |
-| is_baseline | true |
-| control_type | "placebo_tool" (p. 10 ✓) |
-| sample_population | "authors from Prolific with computer science backgrounds" (p. 7 ✓) |
-| sample_population_type | "students" (p. 7 ✓) |
-| sample_expertise | "intermediate" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
-| countries | ["online, unspecified"] (p. 7 ✓) |
-| n_arm | 219 (p. 10 ✓) |
-| arm_description | "Provided with a human-written abstract to edit, with disclosure that it is human-written." (p. 10 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 10 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -637,148 +605,190 @@ Screenshot of human-written abstract.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "AI-noInfo" |
+| arm_label | "AI-generated, No Info" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
-| sample_population | "authors from Prolific with computer science backgrounds" (p. 7 ✓) |
-| sample_population_type | "students" (p. 7 ✓) |
+| sample_population | "authors" (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "intermediate" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["online, unspecified"] (p. 7 ✓) |
 | n_arm | 225 (p. 10 ✓) |
-| arm_description | "Provided with an AI-generated abstract to edit, without disclosure of its source." (p. 9 ✓) |
+| arm_description | "Authors are provided with AI-generated abstracts of the selected published research paper and are not informed of the source." (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4o" (p. 5 ✓) |
 | ai_role | "human_review" (p. 9 ✓) |
-| is_agentic | false (p. 2 ✓) |
+| ai_use_required | "required" (p. 9 ✓) |
+| is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 9 ✓) |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Human-written, With Info" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 2 ✓) |
+| sample_population | "authors" (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "intermediate" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["online, unspecified"] (p. 7 ✓) |
+| n_arm | 219 (p. 10 ✓) |
+| arm_description | "Authors are provided with human-written abstracts and are informed that the abstract was written by a human expert." (p. 2 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 10 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "AI-withInfo" |
+| arm_label | "AI-generated, With Info" |
 | is_baseline | false |
-| control_type | null (p. 10 ✓) |
-| sample_population | "authors from Prolific with computer science backgrounds" (p. 7 ✓) |
-| sample_population_type | "students" (p. 7 ✓) |
+| control_type | null (p. 2 ✓) |
+| sample_population | "authors" (p. 7 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
 | sample_expertise | "intermediate" (p. 7 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["online, unspecified"] (p. 7 ✓) |
 | n_arm | 222 (p. 10 ✓) |
-| arm_description | "Provided with an AI-generated abstract to edit, with disclosure that it is AI-generated." (p. 10 ✓) |
+| arm_description | "Authors are provided with AI-generated abstracts and are informed of the source." (p. 2 ✓) |
 | arm_notes | null |
 | ai_model | "GPT-4o" (p. 5 ✓) |
-| ai_role | "human_review" (p. 9 ✓) |
-| is_agentic | false (p. 2 ✓) |
-| ai_measure | "experimental_access" (p. 9 ✓) |
+| ai_role | "human_review" (p. 10 ✓) |
+| ai_use_required | "required" (p. 10 ✓) |
+| is_agentic | false (p. 10 ✓) |
+| ai_measure | "experimental_access" (p. 10 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 58 result row(s) (26 reference-arm rows, 55 marked main). Quotes found: 151/151.
+1 task(s), 4 arm(s), 53 result row(s) (25 reference-arm rows, 50 marked main). Quotes found: 145/145.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Edit distance | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Edit distance | full sample |  | main | ✓ |  |  |  | -64.9 |  | 0.038 | text |
-| T1 | T1 | C | Edit distance | full sample |  | supporting |  | 225 | 245.09 | 306.5 |  |  | 0.0293 | Figure 5, panel Left |
-| T1 | T1 | C | Edit distance | full sample |  | robustness |  |  |  |  | 63 |  |  | text |
-| T1 | C |  | Edit distance | doctorate vs undergrad/masters |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Edit distance | doctorate vs undergrad/masters |  | main | ✓ |  |  |  |  |  | 0.012 | text |
-| T1 | C |  | Confidence change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Confidence change | full sample |  | main | ✓ |  |  |  | 2.34 |  | 0.011 | text |
+| T1 | C |  | Character-level edit distance | full sample |  | reference | ✓ | 225 | 309.98 | 353.4 |  |  |  | text |
+| T1 | T1 | C | Character-level edit distance | full sample |  | main | ✓ | 225 | 245.09 | 306.5 | 63 |  |  | text |
+| T1 | T1 | C | Character-level edit distance | full sample |  | robustness |  |  |  |  | −64.9 |  | 0.038 | text |
+| T1 | C |  | Character-level edit distance | doctorate-level |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Character-level edit distance | doctorate-level |  | main | ✓ |  |  |  |  |  | 0.012 | text |
 | T1 | C |  | Perceived readability | full sample |  | reference | ✓ |  | 67.94 | 22.8 |  |  |  | text |
 | T1 | T1 | C | Perceived readability | full sample |  | main | ✓ |  | 73.01 | 19.91 |  |  |  | text |
+| T1 | C |  | Confidence in edits (post-edit) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Confidence in edits (post-edit) | full sample |  | main | ✓ |  |  |  | 2.34 |  | 0.011 | text |
+| T1 | T1 | C | Confidence in edits (post-edit) | full sample |  | robustness |  |  |  |  | 1.25 |  | 0.123 | text |
+| T1 | T1 | C | Confidence in edits (post-edit) | full sample |  | robustness |  |  |  |  | 2.24 |  | 0.024 | text |
 | T1 | C |  | Acceptance rate | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Acceptance rate | full sample |  | main | ✓ |  |  |  | -0.198 |  | 0.346 | text |
-| T1 | T1 | C | Acceptance rate | full sample |  | supporting |  |  | 0.706 |  |  |  |  | text |
-| T1 | C |  | Topic-Continuity Index | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Topic-Continuity Index | full sample |  | main | ✓ |  |  |  | + 0.051 |  | 0.0002 | text |
-| T1 | C |  | Nominalization Density | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Nominalization Density | full sample |  | main | ✓ |  |  |  | - 0.0036 |  | 0.0007 | text |
-| T1 | C2 | C | Edit distance | full sample |  | main | ✓ | 219 | 247.87 | 294.86 |  |  | 0.045 | Figure 6, panel Left |
-| T1 | C |  | Original confidence | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | C2 | C | Original confidence | full sample |  | main | ✓ |  |  |  |  |  | > .10 | text |
-| T1 | C2 | C | Confidence change | full sample |  | main | ✓ |  |  |  |  |  | > .10 | text |
-| T1 | C2 | C | Acceptance rate | full sample |  | main | ✓ |  | 0.736 |  | -.006 |  |  | text |
-| T1 | T1 |  | Edit distance | full sample |  | reference | ✓ | 225 | 245.09 | 306.5 |  |  |  | text |
-| T1 | T2 | T1 | Edit distance | full sample |  | main | ✓ | 222 | 210.5 | 228.27 |  |  | 0.176 | text |
-| T1 | T1 |  | Edit distance | willingness to use AI |  | reference | ✓ |  |  |  |  |  |  | Figure 6, panel Middle |
-| T1 | T2 | T1 | Edit distance | willingness to use AI |  | main | ✓ |  |  |  |  |  | 0.03 | Figure 6, panel Middle |
-| T1 | T1 |  | Original confidence | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | T1 | Original confidence | full sample |  | main | ✓ |  |  |  | -0.15 |  | 0.08 | text |
+| T1 | T1 | C | Acceptance rate | full sample |  | main | ✓ |  |  |  | −0.198 |  | 0.346 | text |
+| T1 | C |  | Topic-Continuity Index change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Topic-Continuity Index change | full sample |  | main | ✓ |  |  |  | + 0.051 |  | 0.0002 | text |
+| T1 | C |  | Nominalization Density change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Nominalization Density change | full sample |  | main | ✓ |  |  |  | − 0.0036 |  | 0.0007 | text |
+| T1 | T1 |  | Character-level edit distance | full sample |  | reference | ✓ | 225 | 245.09 | 306.5 |  |  |  | text |
+| T1 | T2 | T1 | Character-level edit distance | full sample |  | main | ✓ | 222 | 210.5 | 228.27 |  |  | 0.176 | text |
+| T1 | T1 |  | Character-level edit distance | willing to use AI |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | T1 | Character-level edit distance | willing to use AI |  | main | ✓ |  |  |  |  |  | 0.03 | text |
+| T1 | T1 |  | Original confidence (pre-edit) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | T1 | Original confidence (pre-edit) | full sample |  | main | ✓ |  |  |  | −0.15 |  | 0.08 | text |
 | T1 | T1 |  | Perceived readability | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T2 | T1 | Perceived readability | full sample |  | main | ✓ |  |  |  |  |  | 0.06 | text |
 | T1 | T1 |  | Acceptance rate | full sample |  | reference | ✓ |  | 0.706 |  |  |  |  | text |
-| T1 | T2 | T1 | Acceptance rate | full sample |  | main | ✓ |  | 0.773 |  | -.068 |  | 0.081 | text |
-| T1 | T1 |  | Human-like classification rate | full sample |  | reference | ✓ | 225 | 0.18 |  |  |  |  | text |
-| T1 | T2 | T1 | Human-like classification rate | full sample |  | main | ✓ | 225 | 0.23 |  |  |  |  | text |
-| T1 | C2 |  | Edit distance | full sample |  | reference | ✓ |  | 247.87 | 294.86 |  |  |  | text |
-| T1 | T2 | C2 | Edit distance | full sample |  | main | ✓ |  | 210.5 | 228.27 |  |  | 0.138 | text |
-| T1 | C2 |  | Edit distance | believe others use GPT |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Edit distance | believe others use GPT |  | main | ✓ |  |  |  | +193.86 |  | 0.005 | text |
-| T1 | C2 |  | Edit distance | would not use GPT |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Edit distance | would not use GPT |  | main | ✓ |  |  |  | -189.80 |  | 0.028 | text |
-| T1 | C2 |  | Original confidence | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Original confidence | full sample |  | main | ✓ |  |  |  |  |  | > .10 | text |
+| T1 | T2 | T1 | Acceptance rate | full sample |  | main | ✓ |  | 0.773 |  | −.068 |  | 0.081 | text |
+| T1 | T1 |  | Probability that edited abstract is no longer classified as AI | full sample |  | reference | ✓ | 225 | 18.0 |  |  |  |  | text |
+| T1 | T2 | T1 | Probability that edited abstract is no longer classified as AI | full sample |  | main | ✓ | 225 | 23.0 |  |  |  |  | text |
+| T1 | C2 |  | Character-level edit distance | full sample |  | reference | ✓ |  | 247.87 | 294.86 |  |  |  | text |
+| T1 | T2 | C2 | Character-level edit distance | full sample |  | main | ✓ |  | 210.5 | 228.27 |  |  | 0.138 | text |
+| T1 | C2 |  | Character-level edit distance | believe others would use GPT |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Character-level edit distance | believe others would use GPT |  | main | ✓ |  |  |  | +193.86 |  | 0.005 | text |
+| T1 | C2 |  | Character-level edit distance | believe others would not use GPT |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Character-level edit distance | believe others would not use GPT |  | main | ✓ |  |  |  | −189.80 |  | 0.028 | text |
+| T1 | C2 |  | Original confidence (pre-edit) | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Original confidence (pre-edit) | full sample |  | main | ✓ |  |  |  |  |  | > .10 | text |
 | T1 | C2 |  | Confidence change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T2 | C2 | Confidence change | full sample |  | main | ✓ |  |  |  |  |  | > .10 | text |
 | T1 | C2 |  | Acceptance rate | full sample |  | reference | ✓ |  | 0.736 |  |  |  |  | text |
 | T1 | T2 | C2 | Acceptance rate | full sample |  | main | ✓ |  | 0.773 |  |  |  |  | text |
-| T1 | C2 |  | Topic-Continuity Index | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Topic-Continuity Index | full sample |  | main | ✓ |  |  |  |  |  | 0.0032 | text |
-| T1 | C2 |  | New-at-End Score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | New-at-End Score | full sample |  | main | ✓ |  |  |  |  |  | 0.0032 | text |
-| T1 | C2 |  | Passive-Voice Share | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Passive-Voice Share | full sample |  | main | ✓ |  |  |  |  |  | 0.021 | text |
-| T1 | C2 |  | Initial-Momentum | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Initial-Momentum | full sample |  | main | ✓ |  |  |  |  |  | 0.024 | text |
-| T1 | C2 |  | Subject-Onset Distance | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Subject-Onset Distance | full sample |  | main | ✓ |  |  |  |  |  | 0.036 | text |
-| T1 | C2 |  | Pre-Main-Clause Length | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T2 | C2 | Pre-Main-Clause Length | full sample |  | main | ✓ |  |  |  |  |  | 0.044 | text |
+| T1 | C2 |  | Topic-Continuity Index change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Topic-Continuity Index change | full sample |  | main | ✓ |  |  |  |  |  | 0.0032 | text |
+| T1 | C2 |  | New-at-End Score change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | New-at-End Score change | full sample |  | main | ✓ |  |  |  |  |  | 0.0032 | text |
+| T1 | C2 |  | Passive-Voice Share change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Passive-Voice Share change | full sample |  | main | ✓ |  |  |  |  |  | 0.021 | text |
+| T1 | C2 |  | Initial-Momentum change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Initial-Momentum change | full sample |  | main | ✓ |  |  |  |  |  | 0.024 | text |
+| T1 | C2 |  | Subject-Onset Distance change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Subject-Onset Distance change | full sample |  | main | ✓ |  |  |  |  |  | 0.036 | text |
+| T1 | C2 |  | Pre-Main-Clause Length change | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T2 | C2 | Pre-Main-Clause Length change | full sample |  | main | ✓ |  |  |  |  |  | 0.044 | text |
 
-### Checks: 2 failing, 37 warnings
+### Checks: 6 failing, 56 warnings
 
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 245.09 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 306.5 does not appear in its quote
+- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 210.5 does not appear in its quote
+- **fail** `tasks[0].results[30].stats:sd` number_not_in_quote: sd = 228.27 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 891 exceeds sample_size 297
-- **fail** `tasks[0].results[31]` sign_disagrees: effect_value -0.068 has the opposite sign of mean difference 0.067
+- **fail** `tasks[0].results[26]` sign_disagrees: effect_value -0.068 has the opposite sign of mean difference 0.067
+- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 225 is on the cited page but not in the quote
 - **warn** `tasks[0].arms` several_baselines: 2 reference arms and rows compared with a non-reference arm: ['T1']
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O13
+- **info** `estimates[est_2]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_3]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_5]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_6]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_7]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_8]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_9]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_10]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_12]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_13]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_18]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_18]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_19]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[est_19]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there

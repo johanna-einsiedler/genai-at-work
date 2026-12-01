@@ -1,8 +1,8 @@
 # The abstract's claims — Construction and application of an intelligent tutoring system for resident physicians’ medical record writing based on large language models (e71a3b81e5de)
 
-Two calls run 2026-11-17 13:16 with gemini-3.1-pro-preview, prompt version de773e57b5; 7,772 input and 5,853 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (4,209 characters, ending at heading: Results), 25 sentences.
+Two calls run 2026-11-30 23:31 with gemini-3.1-pro-preview, prompt version de773e57b5; 7,156 input and 5,935 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (4,209 characters, ending at heading: Results), 25 sentences.
 
-13 sentences, 4 results: 1 with a number, 3 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 3 consistent, 1 partial, 0 none; 4/4 stated numbers printed in the mapped estimates.
+13 sentences, 4 results: 1 with a number, 3 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 2 exact, 2 consistent, 0 partial, 0 none; 4/4 stated numbers printed in the mapped estimates.
 
 ## The abstract, sentence by sentence
 
@@ -15,59 +15,49 @@ Two calls run 2026-11-17 13:16 with gemini-3.1-pro-preview, prompt version de773
 | A5 | method | The primary outcome was the overall medical record writing score (0-100). | 0, 100 |  |  |  |  |  |
 | A6 | method | Secondary outcomes included domain-specific documentation scores, documentation error rates, completion time, and resident satisfaction. |  |  |  |  |  |  |
 | A7 | method | Statistical analyses included t tests, chi-square tests, effect-size estimation with 95% confidence intervals, and multivariable linear regression. | 95% |  |  |  |  |  |
-| A8 | result | Results: A total of 240 residents were included in the analysis (120 per cohort), with comparable baseline characteristics. |  |  | E1_1, E25_1, E28_1, E31_1 | consistent |  |  (note: Sample sizes (240, 120) excluded as per rules for result sentences.) |
-| A9 | result | After 6 months, the intervention cohort demonstrated significantly greater improvement in overall medical record writing scores compared with the control cohort (between-group mean difference in change, 9.0 points; 95% CI, 7.5–10.5; Cohen’s d = 1.56; P < 0.001). | 9.0, 7.5, 10.5, 1.56 |  | E3_1 | partial | 9.0 (abstract): exact in E3_1.effect_reported; 7.5 (abstract): exact in E3_1.ci_low; 10.5 (abstract): exact in E3_1.ci_high; 1.56 (abstract): exact in E3_1.quote | The record lacks the effect size Cohen's d of 1.56. ⚑ every stated number printed, but not called exact (note: The introduction section provided does not contain any result restatements.) |
-| A10 | result | Improvements were also observed in documentation domains related to history taking, diagnostic analysis, differential diagnosis, and treatment planning. |  |  | E4_1, E6_1, E7_1 | consistent |  |  |
-| A11 | result | Documentation error rates decreased significantly in the intervention cohort, and residents reported high satisfaction with the system. |  |  | E26_1, E27_1, E29_1, E30_1, E32_1, E33_1, E36_1, E37_1, E38_1 | consistent |  |  |
+| A8 | result | Results: A total of 240 residents were included in the analysis (120 per cohort), with comparable baseline characteristics. |  |  | est_E1, est_E22, est_E24, est_E26 | exact |  | 240 total observations and 120 per arm in E1, and comparable baselines in E1, E22, E24, and E26 (note: Sample sizes (240, 120) excluded as per rules for result sentences.) |
+| A9 | result | After 6 months, the intervention cohort demonstrated significantly greater improvement in overall medical record writing scores compared with the control cohort (between-group mean difference in change, 9.0 points; 95% CI, 7.5–10.5; Cohen’s d = 1.56; P < 0.001). | 9.0, 7.5, 10.5, 1.56 |  | est_E3_1, est_E3_2 | exact | 9.0 (abstract): exact in est_E3_1.effect_reported; 7.5 (abstract): exact in est_E3_1.ci_low; 10.5 (abstract): exact in est_E3_1.ci_high; 1.56 (abstract): exact in est_E3_2.effect_reported | 9.0 points mean difference with CI 7.5 to 10.5 in E3_1, and 1.56 Cohen's d in E3_2 (note: The introduction section provided does not contain any result restatements.) |
+| A10 | result | Improvements were also observed in documentation domains related to history taking, diagnostic analysis, differential diagnosis, and treatment planning. |  |  | est_E4, est_E9, est_E14 | consistent |  |  |
+| A11 | result | Documentation error rates decreased significantly in the intervention cohort, and residents reported high satisfaction with the system. |  |  | est_E23, est_E25, est_E27, est_E29, est_E30, est_E31 | consistent |  |  |
 | A12 | implication | Conclusions: The LLM-based intelligent tutoring system was associated with improved medical record writing quality, documentation efficiency, and resident satisfaction in a residency training setting. |  |  |  |  |  |  |
 | A13 | implication | These findings support its use as a scalable supplement to conventional documentation training while requiring further validation for broader educational outcomes beyond documentation. |  |  |  |  |  |  |
 
-## Claims the record does not back in full
-
-- **A9** (partial): “After 6 months, the intervention cohort demonstrated significantly greater improvement in overall medical record writing scores compared with the control cohort (between-group mean difference in change, 9.0 points; 95% CI, 7.5–10.5; Cohen’s d = 1.56; P < 0.001).” — The record lacks the effect size Cohen's d of 1.56.
-
 ## Main estimates no claim rests on
 
-- E2_1: In T1, T1 versus C1 on O1, for full sample, at After intervention — None (Table 2, col After intervention)
-- E5_1: In T1, T1 versus C1 on O3, for full sample, at After intervention — None (Table 3, row Records of physical examination and auxiliary examinations (15 points))
-- E8_1: In T1, T1 versus C1 on O6, for full sample, at After intervention — None (Table 3, row Standardization of medical record format (15 points))
-- E9_1: In T1, T1 versus C2 on O6, for PGY1, at Score improvement — 5.1 (Table 5, col Medical record standardization, row PGY1(n = 42))
-- E10_1: In T1, T1 versus C2 on O6, for PGY2, at Score improvement — 3.8 (Table 5, col Medical record standardization, row PGY2(n = 46))
-- E11_1: In T1, T1 versus C2 on O6, for PGY3, at Score improvement — 3.2 (Table 5, col Medical record standardization, row PGY3(n = 32))
-- E12_1: In T1, T1 versus C2 on O2, for PGY1, at Score improvement — 4.8 (Table 5, col History taking, row PGY1(n = 42))
-- E13_1: In T1, T1 versus C2 on O2, for PGY2, at Score improvement — 3.9 (Table 5, col History taking, row PGY2(n = 46))
-- E14_1: In T1, T1 versus C2 on O2, for PGY3, at Score improvement — 3.5 (Table 5, col History taking, row PGY3(n = 32))
-- E15_1: In T1, T1 versus C2 on O4, for PGY1, at Score improvement — 4.2 (Table 5, col Documented diagnostic analysis, row PGY1(n = 42))
-- E16_1: In T1, T1 versus C2 on O4, for PGY2, at Score improvement — 5.3 (Table 5, col Documented diagnostic analysis, row PGY2(n = 46))
-- E17_1: In T1, T1 versus C2 on O4, for PGY3, at Score improvement — 5.6 (Table 5, col Documented diagnostic analysis, row PGY3(n = 32))
-- E18_1: In T1, T1 versus C2 on O5, for PGY1, at Score improvement — 3.9 (Table 5, col Treatment planning, row PGY1(n = 42))
-- E19_1: In T1, T1 versus C2 on O5, for PGY2, at Score improvement — 4.7 (Table 5, col Treatment planning, row PGY2(n = 46))
-- E20_1: In T1, T1 versus C2 on O5, for PGY3, at Score improvement — 5.1 (Table 5, col Treatment planning, row PGY3(n = 32))
-- E21_1: In T1, T1 versus C2 on O6, for training year subgroups, at Score improvement — None (Table 5, col Medical record standardization, row F value)
-- E22_1: In T1, T1 versus C2 on O2, for training year subgroups, at Score improvement — None (Table 5, col History taking, row F value)
-- E23_1: In T1, T1 versus C2 on O4, for training year subgroups, at Score improvement — None (Table 5, col Documented diagnostic analysis, row F value)
-- E24_1: In T1, T1 versus C2 on O5, for training year subgroups, at Score improvement — None (Table 5, col Treatment planning, row F value)
-- E34_1: In T1, T1 versus C2 on O10, for full sample, at After intervention — None (Table 6, row Intelligent tutoring system group)
-- E35_1: In T1, T1 versus C1 on O10, for full sample, at After intervention — None (Table 6)
+- est_E2: In T1, T versus C on Total medical record writing score, at After intervention — None (Table 2, col After intervention, row Intelligent tutoring system group)
+- est_E5: In T1, T versus C_prior on Completeness of medical history collection, for PGY1 — 4.8 (Table 5, col History taking, row PGY1(n = 42))
+- est_E6: In T1, T versus C_prior on Completeness of medical history collection, for PGY2 — 3.9 (Table 5, col History taking, row PGY2(n = 46))
+- est_E7: In T1, T versus C_prior on Completeness of medical history collection, for PGY3 — 3.5 (Table 5, col History taking, row PGY3(n = 32))
+- est_E8: In T1, T versus C on Records of physical examination and auxiliary examinations, at After intervention — None (Table 3, col Intelligent tutoring system group, row Records of physical examination and auxiliary examinations (15 points))
+- est_E10: In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY1 — 4.2 (Table 5, col Documented diagnostic analysis, row PGY1(n = 42))
+- est_E11: In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY2 — 5.3 (Table 5, col Documented diagnostic analysis, row PGY2(n = 46))
+- est_E12: In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY3 — 5.6 (Table 5, col Documented diagnostic analysis, row PGY3(n = 32))
+- est_E13: In T1, T versus C_prior on Diagnostic analysis and differential diagnosis, for PGY3 vs junior residents — None (text)
+- est_E15: In T1, T versus C_prior on Reasonableness of the treatment plan, for PGY1 — 3.9 (Table 5, col Treatment planning, row PGY1(n = 42))
+- est_E16: In T1, T versus C_prior on Reasonableness of the treatment plan, for PGY2 — 4.7 (Table 5, col Treatment planning, row PGY2(n = 46))
+- est_E17: In T1, T versus C_prior on Reasonableness of the treatment plan, for PGY3 — 5.1 (Table 5, col Treatment planning, row PGY3(n = 32))
+- est_E18: In T1, T versus C on Standardization of medical record format, at After intervention — None (Table 3, col Intelligent tutoring system group, row Standardization of medical record format (15 points))
+- est_E19: In T1, T versus C_prior on Standardization of medical record format, for PGY1 — 5.1 (Table 5, col Medical record standardization, row PGY1(n = 42))
+- est_E20: In T1, T versus C_prior on Standardization of medical record format, for PGY2 — 3.8 (Table 5, col Medical record standardization, row PGY2(n = 46))
+- est_E21: In T1, T versus C_prior on Standardization of medical record format, for PGY3 — 3.2 (Table 5, col Medical record standardization, row PGY3(n = 32))
+- est_E28: In T1, T versus C_prior on Average time for writing medical records — None (Table 6, col Result, row Intelligent tutoring system group (after intervention))
 
 ## Estimates by the claims that rest on them
 
 | estimate | role | estimand | effect as printed | claims |
 |---|---|---|---|---|
-| E1_1 | main | In T1, T1 versus C1 on O1, for full sample, at Before intervention |  | A8 |
-| E25_1 | main | In T1, T1 versus C1 on O7, for full sample, at Before intervention |  | A8 |
-| E28_1 | main | In T1, T1 versus C1 on O8, for full sample, at Before intervention |  | A8 |
-| E31_1 | main | In T1, T1 versus C1 on O9, for full sample, at Before intervention |  | A8 |
-| E3_1 | main | In T1, T1 versus C1 on O1, for full sample, at Score improvement | 9.0 | A9 |
-| E4_1 | main | In T1, T1 versus C1 on O2, for full sample, at After intervention |  | A10 |
-| E6_1 | main | In T1, T1 versus C1 on O4, for full sample, at After intervention |  | A10 |
-| E7_1 | main | In T1, T1 versus C1 on O5, for full sample, at After intervention |  | A10 |
-| E26_1 | main | In T1, T1 versus C1 on O7, for full sample, at After intervention |  | A11 |
-| E27_1 | main | In T1, T1 versus C2 on O7, for full sample, at After intervention |  | A11 |
-| E29_1 | main | In T1, T1 versus C1 on O8, for full sample, at After intervention |  | A11 |
-| E30_1 | main | In T1, T1 versus C2 on O8, for full sample, at After intervention |  | A11 |
-| E32_1 | main | In T1, T1 versus C1 on O9, for full sample, at After intervention |  | A11 |
-| E33_1 | main | In T1, T1 versus C2 on O9, for full sample, at After intervention |  | A11 |
-| E36_1 | main | In T1, T1 versus C3 on O11, for full sample, at After intervention |  | A11 |
-| E37_1 | main | In T1, T1 versus C3 on O12, for full sample, at After intervention |  | A11 |
-| E38_1 | main | In T1, T1 versus C3 on O13, for full sample, at After intervention |  | A11 |
+| est_E1 | main | In T1, T versus C on Total medical record writing score, at Before intervention |  | A8 |
+| est_E22 | main | In T1, T versus C on Missing key medical history elements, at Before intervention |  | A8 |
+| est_E24 | main | In T1, T versus C on Insufficient diagnostic evidence, at Before intervention |  | A8 |
+| est_E26 | main | In T1, T versus C on Incomplete differential diagnosis, at Before intervention |  | A8 |
+| est_E3_1 | main | In T1, T versus C on Score improvement | 9.0 | A9 |
+| est_E3_2 | supporting | In T1, T versus C on Score improvement | 1.56 | A9 |
+| est_E4 | main | In T1, T versus C on Completeness of medical history collection, at After intervention |  | A10 |
+| est_E9 | main | In T1, T versus C on Diagnostic analysis and differential diagnosis, at After intervention |  | A10 |
+| est_E14 | main | In T1, T versus C on Reasonableness of the treatment plan, at After intervention |  | A10 |
+| est_E23 | main | In T1, T versus C_prior on Missing key medical history elements |  | A11 |
+| est_E25 | main | In T1, T versus C_prior on Insufficient diagnostic evidence |  | A11 |
+| est_E27 | main | In T1, T versus C_prior on Incomplete differential diagnosis |  | A11 |
+| est_E29 | main | In T1, T versus None_Ref on Considered the system helpful or very helpful |  | A11 |
+| est_E30 | main | In T1, T versus None_Ref on Considered feedback timely and targeted |  | A11 |
+| est_E31 | main | In T1, T versus None_Ref on Willing to continue using the system |  | A11 |

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education (363e8f38029b)
 
-Four passes run 2026-11-17 11:26 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 51,287 input and 9,866 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:46 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 54,829 input and 11,770 output tokens, about $0.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,68 +8,67 @@ Four passes run 2026-11-17 11:26 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Divide and Conquer concurrent programming exercise | A 90-minute, auto-graded programming task covering concurrent programming concepts using Java. Students were evaluated on exercise performance and duration, as well as subjective measures of cognitive load, motivation, and frustration. Post-tests (Knowledge Assessment and Code Comprehension) measured learning without AI and are excluded from outcomes. | Students enrolled in an introductory programming (CS1) course at TUM | p. 2 ✓ “Participants completed a 90-minute, auto-graded programming task covering concurrent programming concepts using Java.” |
+| T1 | Divide and Conquer programming exercise | Participants completed a 90-minute programming exercise requiring the implementation of parallel sum calculators using Java's concurrency primitives. Knowledge Assessment and Code Comprehension were administered post-intervention as retention tests. | students enrolled in a CS1 course at the TUM | p. 2 ✓ “Participants completed a 90-minute, auto-graded programming task covering concurrent programming concepts using Java.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | NOAI | Traditional web resources such as StackOverflow, Google, or YouTube. Explicitly prohibited from using any AI tools. | Students in introductory programming (CS1) course | 96 | p. 11 ✗ “NOAI (n = 96)” | p. 7 ✓ “Students relied on lecture slides and web resources, such as StackOverflow, Google, or YouTube, to complete the exercise.” |
-| C2 | T1 | yes | other_ai | IRIS (Reference) | Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0. | Students in introductory programming (CS1) course | 91 | p. 11 ✗ “IRIS (n = 91)” | p. 7 ✓ “Students used only Iris (see Section 3) within Artemis based on OpenAI’s GPT-4.0 for the experiment, avoiding the web, ChatGPT, or other AI assistants.” |
-| T1 | T1 |  |  | IRIS | Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0. | Students in introductory programming (CS1) course | 91 | p. 11 ✗ “IRIS (n = 91)” | p. 7 ✓ “Students used only Iris (see Section 3) within Artemis based on OpenAI’s GPT-4.0 for the experiment, avoiding the web, ChatGPT, or other AI assistants.” |
-| T2 | T1 |  |  | GPT | Unrestricted AI assistance via ChatGPT based on OpenAI's GPT-4.0, which follows all requests including full solutions, without access to course context. | Students in introductory programming (CS1) course | 88 | p. 11 ✗ “GPT (n = 88)” | p. 7 ✓ “Students used only ChatGPT within Artemis based on OpenAI’s GPT-4.0 for the experiment, excluding the web, Iris, or other AI assistants.” |
+| C | T1 | yes | no_ai_concurrent | No-AI control group | traditional web resources | students | 96 | p. 11 ✓ “NOAI (n = 96)” | p. 6 ✓ “Students relied on lecture slides and web resources, such as StackOverflow, Google, or YouTube, to complete the exercise.” |
+| T1 | T1 |  |  | Iris group | scaffolded AI support | students | 91 | p. 11 ✓ “IRIS (n = 91)” | p. 6 ✓ “Students used only Iris (see Section 3) within Artemis based on OpenAI’s GPT-4.0 for the experiment, avoiding the web, ChatGPT, or other AI assistants.” |
+| T2 | T1 |  |  | ChatGPT group | unrestricted AI assistance | students | 88 | p. 11 ✓ “GPT (n = 88)” | p. 6 ✓ “Students used only ChatGPT within Artemis based on OpenAI’s GPT-4.0 for the experiment, excluding the web, Iris, or other AI assistants.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_EP | Exercise Performance | % | up | performance | pass_rate | productivity_quality | output | Automatically captured by Artemis learning platform as the percentage of test cases passed (0%–100%). | p. 8 ✓ “Performance was measured as the percentage of test cases passed (0 %–100 %), while duration represented the elapsed time from exercise start to final submission in minutes.” |
-| O_ED | Exercise Duration | minutes | down | performance | duration | productivity_time | worker | Automatically recorded by the learning management system, representing the elapsed time from exercise start to final submission in minutes. | p. 8 ✓ “Performance was measured as the percentage of test cases passed (0 %–100 %), while duration represented the elapsed time from exercise start to final submission in minutes.” |
-| O_IM | Intrinsic Motivation | score | up | subjective |  | secondary_outcome | worker | Mean of 7 items from the Interest & Enjoyment subscale of the Intrinsic Motivation Inventory using a 5-point Likert scale. | p. 9 ✓ “The analysis evaluated this construct using seven items from the well-validated Interest & Enjoyment subscale of the Intrinsic Motivation Inventory” |
-| O_ICL | Intrinsic Cognitive Load | score | down | subjective |  | secondary_outcome | worker | Mean of 2 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high). | p. 9 ✓ “Intrinsic Cognitive Load (ICL) represents the mental effort inherent in the learning material itself” |
-| O_GCL | Germane Cognitive Load | score | up | subjective |  | secondary_outcome | worker | Mean of 2 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high). | p. 9 ✓ “Germane Cognitive Load (GCL) reflects the mental effort devoted to processing and constructing knowledge schemas.” |
-| O_ECL | Extraneous Cognitive Load | score | down | subjective |  | secondary_outcome | worker | Mean of 3 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high). | p. 9 ✓ “Extraneous Cognitive Load (ECL) refers to the mental effort caused by poor instructional design or irrelevant information” |
-| O_FR | Frustration level | score | down | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 12 ✓ “Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group” |
-| O_AI_EXP | Overall AI experience | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| O_AI_EASE | AI was easy to use | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| O_AI_TRAD | More effective than traditional | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| O_AI_FEEDBACK | Feedback was helpful | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| O_AI_QUERY | AI understood queries | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| O_AI_RESOLVE | Helped resolve exercise issues | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| O_AI_CONCEPT | Improved concept understanding | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| O_AI_GENHELP | General helpfulness | score | up | subjective |  | secondary_outcome | worker | Single item using a 5-point Likert scale. | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
+| O1 | Exercise Performance | % | up | performance | pass_rate | productivity_quality | output | percentage of test cases passed | p. 8 ✓ “Performance was measured as the percentage of test cases passed (0 %–100 %)” |
+| O2 | Exercise Duration | min | down | performance | duration | productivity_time | worker | elapsed time from exercise start to final submission | p. 9 ✓ “One important measure was exercise duration, which the analysis calculated by determining the time elapsed between when students started the programming exercise and the last submission.” |
+| O3 | Frustration | 5-point Likert scale | down | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “Left panel shows FR levels measured on a 5-point scale, with both AI groups demonstrating significantly lower FR than the NOAI group” |
+| O4 | Intrinsic Motivation | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | 7 items from the Interest & Enjoyment subscale | p. 9 ✓ “The analysis evaluated this construct using seven items from the well-validated Interest & Enjoyment subscale of the Intrinsic Motivation Inventory” |
+| O5 | Intrinsic Cognitive Load | 5-point Likert scale | neutral | subjective |  | secondary_outcome | worker | 2 items on a 5-point Likert scale | p. 9 ✓ “Intrinsic Cognitive Load (ICL) represents the mental effort inherent in the learning material itself and is the answer to the question: How much information must be understood and connected by the learner to comprehend the material.” |
+| O6 | Germane Cognitive Load | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | 2 items on a 5-point Likert scale | p. 9 ✓ “Germane Cognitive Load (GCL) reflects the mental effort devoted to processing and constructing knowledge schemas.” |
+| O7 | Extraneous Cognitive Load | 5-point Likert scale | down | subjective |  | secondary_outcome | worker | 3 items on a 5-point Likert scale | p. 9 ✓ “Extraneous Cognitive Load (ECL) refers to the mental effort caused by poor instructional design or irrelevant information; thus, it is the load that hinders meaningful learning and should be minimized.” |
+| O8 | Overall AI experience | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
+| O9 | Ease of use | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
+| O10 | More effective than traditional | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
+| O11 | Feedback was helpful | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
+| O12 | AI understood queries | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
+| O13 | Helped resolve exercise issues | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
+| O14 | Improved concept understanding | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
+| O15 | General helpfulness | 5-point Likert scale | up | subjective |  | secondary_outcome | worker | single item on a 5-point Likert scale | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O_EP | full sample |  | ai_vs_no_ai |  | Table 4, Table 5, Fig 3 | In T1, T1 versus C1 on O_EP, for full sample | p. 12 ✓ “Tukey HSD test results show that all three groups differed significantly from each other.” |
-| E2 | T1 | T2 vs C | O_EP | full sample |  | ai_vs_no_ai |  | Table 4, Table 5, Fig 3 | In T1, T2 versus C1 on O_EP, for full sample | p. 12 ✓ “GPT users outperformed both IRIS (p = .031) and NOAI (p < .001) groups, while IRIS users also significantly outperformed the NOAI group (p < .001).” |
-| E3 | T1 | T2 vs C2 | O_EP | full sample |  | ai_vs_ai |  | Table 5 | In T1, T2 versus C2 on O_EP, for full sample | p. 12 ✓ “GPT users outperformed both IRIS (p = .031) and NOAI (p < .001) groups, while IRIS users also significantly outperformed the NOAI group (p < .001).” |
-| E4 | T1 | T1 vs C | O_ED | full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T1 versus C1 on O_ED, for full sample | p. 12 ✓ “Despite these performance differences, exercise duration remained similar across all three groups, suggesting that AI assistance improved efficiency rather than simply allowing more time on task.” |
-| E5 | T1 | T2 vs C | O_ED | full sample |  | ai_vs_no_ai |  | Table 4 | In T1, T2 versus C1 on O_ED, for full sample | p. 12 ✓ “Despite these performance differences, exercise duration remained similar across all three groups, suggesting that AI assistance improved efficiency rather than simply allowing more time on task.” |
-| E6 | T1 | T1 vs C | O_FR | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In T1, T1 versus C1 on O_FR, for full sample | p. 12 ✓ “Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group” |
-| E7 | T1 | T2 vs C | O_FR | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In T1, T2 versus C1 on O_FR, for full sample | p. 12 ✓ “Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group” |
-| E8 | T1 | T2 vs C2 | O_FR | full sample |  | ai_vs_ai |  | Table 8 | In T1, T2 versus C2 on O_FR, for full sample | p. 12 ✓ “while the two AI groups did not differ from each other (p = .886).” |
-| E9 | T1 | T1 vs C | O_IM | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In T1, T1 versus C1 on O_IM, for full sample | p. 12 ✓ “only the IRIS group demonstrated significantly higher motivation compared to the NOAI group” |
-| E10 | T1 | T2 vs C | O_IM | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In T1, T2 versus C1 on O_IM, for full sample | p. 12 ✓ “while the GPT group showed no motivational advantage over traditional resources (p = .076).” |
-| E11 | T1 | T2 vs C2 | O_IM | full sample |  | ai_vs_ai |  | Table 8 | In T1, T2 versus C2 on O_IM, for full sample | p. 13 ✓ “Effect sizes (Cohen’s d) indicate medium to large practical significance for most comparisons, with FR and extraneous load showing the strongest effects.” |
-| E12 | T1 | T1 vs C | O_ICL | full sample |  | ai_vs_no_ai |  | Table 7, Fig 5 | In T1, T1 versus C1 on O_ICL, for full sample | p. 12 ✓ “ICL showed no significant differences between groups (p = .080), with all three conditions reporting similar task complexity.” |
-| E13 | T1 | T2 vs C | O_ICL | full sample |  | ai_vs_no_ai |  | Table 7, Fig 5 | In T1, T2 versus C1 on O_ICL, for full sample | p. 12 ✓ “ICL showed no significant differences between groups (p = .080), with all three conditions reporting similar task complexity.” |
-| E14 | T1 | T1 vs C | O_GCL | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In T1, T1 versus C1 on O_GCL, for full sample | p. 12 ✓ “For GCL, both AI groups showed significant reductions compared to NOAI (p < .001).” |
-| E15 | T1 | T2 vs C | O_GCL | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In T1, T2 versus C1 on O_GCL, for full sample | p. 12 ✓ “For GCL, both AI groups showed significant reductions compared to NOAI (p < .001).” |
-| E16 | T1 | T2 vs C2 | O_GCL | full sample |  | ai_vs_ai |  | Table 8 | In T1, T2 versus C2 on O_GCL, for full sample | p. 12 ✓ “The GPT group demonstrated the largest reduction (d = -0.77), followed by the IRIS group (d = -0.56)” |
-| E17 | T1 | T1 vs C | O_ECL | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In T1, T1 versus C1 on O_ECL, for full sample | p. 12 ✓ “Similarly, ECL decreased significantly in both AI groups compared to NOAI (p < .001).” |
-| E18 | T1 | T2 vs C | O_ECL | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In T1, T2 versus C1 on O_ECL, for full sample | p. 12 ✓ “Similarly, ECL decreased significantly in both AI groups compared to NOAI (p < .001).” |
-| E19 | T1 | T2 vs C2 | O_ECL | full sample |  | ai_vs_ai |  | Table 8 | In T1, T2 versus C2 on O_ECL, for full sample | p. 13 ✓ “The GPT group showed the strongest reduction (d = -0.87) and the IRIS group also demonstrated substantial reduction (d = -0.70)” |
-| E20 | T1 | T2 vs C2 | O_AI_EXP | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_EXP, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| E21 | T1 | T2 vs C2 | O_AI_EASE | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_EASE, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| E22 | T1 | T2 vs C2 | O_AI_TRAD | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_TRAD, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| E23 | T1 | T2 vs C2 | O_AI_FEEDBACK | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_FEEDBACK, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| E24 | T1 | T2 vs C2 | O_AI_QUERY | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_QUERY, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| E25 | T1 | T2 vs C2 | O_AI_RESOLVE | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_RESOLVE, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| E26 | T1 | T2 vs C2 | O_AI_CONCEPT | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_CONCEPT, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
-| E27 | T1 | T2 vs C2 | O_AI_GENHELP | full sample |  | ai_vs_ai |  | Table 9 | In T1, T2 versus C2 on O_AI_GENHELP, for full sample | p. 14 ✓ “The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 4, Table 5, Fig 3 | In Divide and Conquer programming exercise, Iris group versus No-AI control group on Exercise Performance. | p. 12 ✓ “while IRIS users also significantly outperformed the NOAI group” |
+| E2 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 4, Table 5, Fig 3 | In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Exercise Performance. | p. 12 ✓ “EP demonstrates the immediate performance advantage of AI assistance, with GPT users achieving 2.4× higher scores than NOAI.” |
+| E3 | T1 | T2 vs T1 | O1 | full sample |  | ai_vs_ai |  | Table 4, Table 5, Fig 3 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Exercise Performance. | p. 12 ✓ “GPT users outperformed both IRIS (𝑝 = .031) and NOAI (𝑝 < .001) groups” |
+| E4 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 4 | In Divide and Conquer programming exercise, Iris group versus No-AI control group on Exercise Duration. | p. 12 ✓ “Despite these performance differences, exercise duration remained similar across all three groups” |
+| E5 | T1 | T2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table 4 | In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Exercise Duration. | p. 12 ✓ “Despite these performance differences, exercise duration remained similar across all three groups” |
+| E6 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In Divide and Conquer programming exercise, Iris group versus No-AI control group on Frustration. | p. 12 ✓ “Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group, while the two AI groups did not differ from each other” |
+| E7 | T1 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Frustration. | p. 12 ✓ “Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group, while the two AI groups did not differ from each other” |
+| E8 | T1 | T2 vs T1 | O3 | full sample |  | ai_vs_ai |  | Table 7, Table 8, Fig 4 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Frustration. | p. 12 ✓ “Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group, while the two AI groups did not differ from each other” |
+| E9 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In Divide and Conquer programming exercise, Iris group versus No-AI control group on Intrinsic Motivation. | p. 12 ✓ “only the IRIS group demonstrated significantly higher motivation compared to the NOAI group” |
+| E10 | T1 | T2 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 4 | In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Intrinsic Motivation. | p. 12 ✓ “while the GPT group showed no motivational advantage over traditional resources” |
+| E11 | T1 | T2 vs T1 | O4 | full sample |  | ai_vs_ai |  | Table 7, Table 8, Fig 4 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Intrinsic Motivation. | p. 13 ✓ “Table 8 (p. 13): Affective measures and cognitive load: Post-hoc pairwise comparisons.” |
+| E12 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 7, Fig 5 | In Divide and Conquer programming exercise, Iris group versus No-AI control group on Intrinsic Cognitive Load. | p. 12 ✓ “ICL showed no significant differences between groups (𝑝 = .080), with all three conditions reporting similar task complexity.” |
+| E13 | T1 | T2 vs C | O5 | full sample |  | ai_vs_no_ai |  | Table 7, Fig 5 | In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Intrinsic Cognitive Load. | p. 12 ✓ “ICL showed no significant differences between groups (𝑝 = .080), with all three conditions reporting similar task complexity.” |
+| E14 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In Divide and Conquer programming exercise, Iris group versus No-AI control group on Germane Cognitive Load. | p. 12 ✓ “For GCL, both AI groups showed significant reductions compared to NOAI” |
+| E15 | T1 | T2 vs C | O6 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Germane Cognitive Load. | p. 12 ✓ “For GCL, both AI groups showed significant reductions compared to NOAI” |
+| E16 | T1 | T2 vs T1 | O6 | full sample |  | ai_vs_ai |  | Table 7, Table 8, Fig 5 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Germane Cognitive Load. | p. 12 ✓ “though the difference between AI groups was not significant (𝑝 = .191).” |
+| E17 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In Divide and Conquer programming exercise, Iris group versus No-AI control group on Extraneous Cognitive Load. | p. 12 ✓ “Similarly, ECL decreased significantly in both AI groups compared to NOAI” |
+| E18 | T1 | T2 vs C | O7 | full sample |  | ai_vs_no_ai |  | Table 7, Table 8, Fig 5 | In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Extraneous Cognitive Load. | p. 12 ✓ “Similarly, ECL decreased significantly in both AI groups compared to NOAI” |
+| E19 | T1 | T2 vs T1 | O7 | full sample |  | ai_vs_ai |  | Table 7, Table 8, Fig 5 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Extraneous Cognitive Load. | p. 13 ✓ “with no significant difference between AI groups (𝑝 = .342).” |
+| E20 | T1 | T2 vs T1 | O8 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Overall AI experience. | p. 13 ✓ “Differences in overall perceived AI experience favoring Iris approached but did not reach significance” |
+| E21 | T1 | T2 vs T1 | O9 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Ease of use. | p. 13 ✓ “Students perceived ChatGPT as significantly easier to use compared to Iris” |
+| E22 | T1 | T2 vs T1 | O10 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on More effective than traditional. | p. 13 ✓ “both tools were rated similarly when students compared them to traditional learning methods.” |
+| E23 | T1 | T2 vs T1 | O11 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Feedback was helpful. | p. 13 ✓ “GPT users rated its feedback as more helpful than IRIS users” |
+| E24 | T1 | T2 vs T1 | O12 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on AI understood queries. | p. 13 ✓ “GPT users also felt the tool better understood their queries” |
+| E25 | T1 | T2 vs T1 | O13 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Helped resolve exercise issues. | p. 13 ✓ “and was more effective at helping resolve exercise-related issues” |
+| E26 | T1 | T2 vs T1 | O14 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Improved concept understanding. | p. 13 ✓ “Additionally, GPT users reported greater perceived improvement in their concept understanding compared to IRIS users” |
+| E27 | T1 | T2 vs T1 | O15 | full sample |  | ai_vs_ai |  | Table 9 | In Divide and Conquer programming exercise, ChatGPT group versus Iris group on General helpfulness. | p. 13 ✓ “Perceived general helpfulness for understanding showed no significant difference between the AI tools” |
 
 ## b. The exhibits as printed
 
@@ -283,338 +282,321 @@ Boxplots without specific printed text numbers estimating values in the figure.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C1 on O_EP, for full sample
+### E1 — In Divide and Conquer programming exercise, Iris group versus No-AI control group on Exercise Performance.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_tab5 | main | Table 5, col Mean difference, row IRIS vs. NOAI | Tukey HSD post-hoc test |  |  |  |  |  |  |  | 27.649 | 27.649 | mean_difference | percentage points |  |  |  | < .001 |  |  | p. 12 ✓ “IRIS vs. NOAI \| 27.649 \| 0.76 \| < .001” |  |
-| E1_tab4 | supporting | Table 4, col IRIS (n = 91) \| NOAI (n = 96), row Exercise Performance (%) | Group means | 96 | 29.85 | 36.17 | 91 | 57.5 | 37.36 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “Exercise Performance (%) \| AN \| 29.69 \| .179 \| < .001 \| 71.84 (39.65) \| 57.50 (37.36) \| 29.85 (36.17)” |  |
+| E1_1 | main | Table 5, col Mean difference, row IRIS vs. NOAI | Tukey HSD post-hoc test | 96 | 29.85 | 36.17 | 91 | 57.5 | 37.36 |  | 27.649 | 27.649 | mean_difference | percentage_points |  |  | 0.001 | < .001 |  |  | p. 12 ✓ “IRIS vs. NOAI 27.649 0.76 < .001” |  |
+| E1_2 | supporting | Table 5, col Effect size (𝑑), row IRIS vs. NOAI | Cohen's d from post-hoc test | 96 | 29.85 | 36.17 | 91 | 57.5 | 37.36 |  | 0.76 | 0.76 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 12 ✓ “IRIS vs. NOAI 27.649 0.76 < .001” |  |
 
-*Why E1_tab5 is the main estimate:* Post-hoc pairwise comparisons table provides the direct statistical tests for the differences.
+*Why E1_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E2 — In T1, T2 versus C1 on O_EP, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_tab5 | main | Table 5, col Mean difference, row GPT vs. NOAI | Tukey HSD post-hoc test |  |  |  |  |  |  |  | 41.988 | 41.988 | mean_difference | percentage points |  |  |  | < .001 |  |  | p. 12 ✓ “GPT vs. NOAI \| 41.988 \| 1.10 \| < .001” |  |
-| E2_tab4 | supporting | Table 4, col GPT (n = 88) \| NOAI (n = 96), row Exercise Performance (%) | Group means | 96 | 29.85 | 36.17 | 88 | 71.84 | 39.65 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “Exercise Performance (%) \| AN \| 29.69 \| .179 \| < .001 \| 71.84 (39.65) \| 57.50 (37.36) \| 29.85 (36.17)” | p. 15 ✓ “Both AI-assisted groups (IRIS and GPT) achieved substantially higher exercise performance than the NOAI group, with GPT users reaching 71.84 % compared to 29.85 % for NOAI users, yet this performance advantage did not translate into superior learning.” |
-| E2_text | supporting | text | Ratio of means |  |  |  |  |  |  |  | 2.4 | 2.4 | ratio |  |  |  |  |  |  |  | p. 18 ✓ “The findings demonstrate that generative AI tools can improve exercise performance—with the ChatGPT Group achieving scores 2.4 times higher than the No-AI control group—while showing no significant differences in conceptual understanding.” |  |
-
-*Why E2_tab5 is the main estimate:* Post-hoc pairwise comparison
-
-### E3 — In T1, T2 versus C2 on O_EP, for full sample
+### E2 — In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Exercise Performance.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_tab5 | main | Table 5, col Mean difference, row GPT vs. IRIS | Tukey HSD post-hoc test |  |  |  |  |  |  |  | 14.339 | 14.339 | mean_difference | percentage points |  |  |  | .031 |  |  | p. 12 ✓ “GPT vs. IRIS \| 14.339 \| 0.38 \| .031” |  |
-| E3_tab4 | supporting | Table 4, col GPT (n = 88) \| IRIS (n = 91), row Exercise Performance (%) | Group means | 91 | 57.5 | 37.36 | 88 | 71.84 | 39.65 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “Exercise Performance (%) \| AN \| 29.69 \| .179 \| < .001 \| 71.84 (39.65) \| 57.50 (37.36) \| 29.85 (36.17)” |  |
+| E2_1 | main | Table 5, col Mean difference, row GPT vs. NOAI | Tukey HSD post-hoc test | 96 | 29.85 | 36.17 | 88 | 71.84 | 39.65 |  | 41.988 | 41.988 | mean_difference | percentage_points |  |  | 0.001 | < .001 |  |  | p. 12 ✓ “GPT vs. NOAI 41.988 1.10 < .001” | p. 15 ✓ “Both AI-assisted groups (IRIS and GPT) achieved substantially higher exercise performance than the NOAI group, with GPT users reaching 71.84 % compared to 29.85 % for NOAI users...” |
+| E2_2 | supporting | Table 5, col Effect size (𝑑), row GPT vs. NOAI | Cohen's d from post-hoc test | 96 | 29.85 | 36.17 | 88 | 71.84 | 39.65 |  | 1.10 | 1.1 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 12 ✓ “GPT vs. NOAI 41.988 1.10 < .001” |  |
+| E2_3 | robustness | text | Ratio of means | 96 | 29.85 | 36.17 | 88 | 71.84 | 39.65 |  | 2.4 | 2.4 | ratio | ratio |  |  |  |  |  |  | p. 18 ✓ “The findings demonstrate that generative AI tools can improve exercise performance—with the ChatGPT Group achieving scores 2.4 times higher than the No-AI control group...” |  |
 
-*Why E3_tab5 is the main estimate:* Post-hoc pairwise comparison
+*Why E2_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E4 — In T1, T1 versus C1 on O_ED, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_tab4 | main | Table 4, col IRIS (n = 91) \| NOAI (n = 96), row Exercise Duration (min) | Group means | 96 | 91.28 | 10.55 | 91 | 90.93 | 8.69 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “Exercise Duration (min) \| W-AN \| 1.97 \| .022 \| .142 \| 88.16 (12.22) \| 90.93 (8.69) \| 91.28 (10.55)” |  |
-
-*Why E4_tab4 is the main estimate:* Only estimate available
-
-### E5 — In T1, T2 versus C1 on O_ED, for full sample
+### E3 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Exercise Performance.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_tab4 | main | Table 4, col GPT (n = 88) \| NOAI (n = 96), row Exercise Duration (min) | Group means | 96 | 91.28 | 10.55 | 88 | 88.16 | 12.22 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “Exercise Duration (min) \| W-AN \| 1.97 \| .022 \| .142 \| 88.16 (12.22) \| 90.93 (8.69) \| 91.28 (10.55)” |  |
+| E3_1 | main | Table 5, col Mean difference, row GPT vs. IRIS | Tukey HSD post-hoc test | 91 | 57.5 | 37.36 | 88 | 71.84 | 39.65 |  | 14.339 | 14.339 | mean_difference | percentage_points |  |  | 0.031 | .031 |  |  | p. 12 ✓ “GPT vs. IRIS 14.339 0.38 .031” |  |
+| E3_2 | supporting | Table 5, col Effect size (𝑑), row GPT vs. IRIS | Cohen's d from post-hoc test | 91 | 57.5 | 37.36 | 88 | 71.84 | 39.65 |  | 0.38 | 0.38 | standardized_difference | SDs |  |  | 0.031 | .031 |  |  | p. 12 ✓ “GPT vs. IRIS 14.339 0.38 .031” |  |
 
-*Why E5_tab4 is the main estimate:* Only estimate available
+*Why E3_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E6 — In T1, T1 versus C1 on O_FR, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_tab8 | main | Table 8, panel FR, col Mean difference, row IRIS vs. NOAI | Games-Howell post-hoc test |  |  |  |  |  |  |  | −0.885 | -0.885 | mean_difference |  |  |  |  | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI \| G-H \| −0.885 \| −0.81 \| < .001” |  |
-| E6_tab7 | supporting | Table 7, panel Affective Factors, col IRIS (n = 91) \| NOAI (n = 96), row Frustration | Group means | 96 | 4.09 | 1.0 | 91 | 3.21 | 1.18 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Frustration \| W-AN \| 23.41 \| .054 \| < .001 \| 3.13 (1.21) \| 3.21 (1.18) \| 4.09 (1.00)” |  |
-
-*Why E6_tab8 is the main estimate:* Post-hoc pairwise comparison
-
-### E7 — In T1, T2 versus C1 on O_FR, for full sample
+### E4 — In Divide and Conquer programming exercise, Iris group versus No-AI control group on Exercise Duration.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_tab8 | main | Table 8, panel FR, col Mean difference, row GPT vs. NOAI | Games-Howell post-hoc test |  |  |  |  |  |  |  | −0.969 | -0.969 | mean_difference |  |  |  |  | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI \| G-H \| −0.969 \| −0.87 \| < .001” |  |
-| E7_tab7 | supporting | Table 7, panel Affective Factors, col GPT (n = 88) \| NOAI (n = 96), row Frustration | Group means | 96 | 4.09 | 1.0 | 88 | 3.13 | 1.21 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Frustration \| W-AN \| 23.41 \| .054 \| < .001 \| 3.13 (1.21) \| 3.21 (1.18) \| 4.09 (1.00)” |  |
+| E4_1 | main | Table 4, col IRIS (n = 91), row Exercise Duration (min) | Welch's ANOVA descriptives | 96 | 91.28 | 10.55 | 91 | 90.93 | 8.69 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “Exercise Duration (min) W-AN 1.97 .022 .142 88.16 (12.22) 90.93 (8.69) 91.28 (10.55)” |  |
 
-*Why E7_tab8 is the main estimate:* Post-hoc pairwise comparison
+*Why E4_1 is the main estimate:* Main text table reporting means without a pairwise effect size.
 
-### E8 — In T1, T2 versus C2 on O_FR, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_tab8 | main | Table 8, panel FR, col Mean difference, row GPT vs. IRIS | Games-Howell post-hoc test |  |  |  |  |  |  |  | −0.084 | -0.084 | mean_difference |  |  |  |  | .886 |  |  | p. 13 ✓ “GPT vs. IRIS \| G-H \| −0.084 \| −0.07 \| .886” |  |
-| E8_tab7 | supporting | Table 7, panel Affective Factors, col GPT (n = 88) \| IRIS (n = 91), row Frustration | Group means | 91 | 3.21 | 1.18 | 88 | 3.13 | 1.21 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Frustration \| W-AN \| 23.41 \| .054 \| < .001 \| 3.13 (1.21) \| 3.21 (1.18) \| 4.09 (1.00)” |  |
-
-*Why E8_tab8 is the main estimate:* Post-hoc pairwise comparison
-
-### E9 — In T1, T1 versus C1 on O_IM, for full sample
+### E5 — In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Exercise Duration.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_tab8 | main | Table 8, panel IM, col Mean difference, row IRIS vs. NOAI | Tukey HSD post-hoc test |  |  |  |  |  |  |  | 0.395 | 0.395 | mean_difference |  |  |  |  | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI \| TK \| 0.395 \| 0.55 \| < .001” |  |
-| E9_tab7 | supporting | Table 7, panel Affective Factors, col IRIS (n = 91) \| NOAI (n = 96), row Intrinsic Motivation | Group means | 96 | 2.42 | 0.74 | 91 | 2.82 | 0.7 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Intrinsic Motivation \| AN \| 7.54 \| .053 \| < .001 \| 2.64 (0.65) \| 2.82 (0.70) \| 2.42 (0.74)” |  |
+| E5_1 | main | Table 4, col GPT (n = 88), row Exercise Duration (min) | Welch's ANOVA descriptives | 96 | 91.28 | 10.55 | 88 | 88.16 | 12.22 |  |  |  |  |  |  |  |  |  |  |  | p. 12 ✓ “Exercise Duration (min) W-AN 1.97 .022 .142 88.16 (12.22) 90.93 (8.69) 91.28 (10.55)” |  |
 
-*Why E9_tab8 is the main estimate:* Post-hoc pairwise comparison
+*Why E5_1 is the main estimate:* Main text table reporting means without a pairwise effect size.
 
-### E10 — In T1, T2 versus C1 on O_IM, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_tab8 | main | Table 8, panel IM, col Mean difference, row GPT vs. NOAI | Tukey HSD post-hoc test |  |  |  |  |  |  |  | 0.225 | 0.225 | mean_difference |  |  |  |  | .076 |  |  | p. 13 ✓ “GPT vs. NOAI \| TK \| 0.225 \| 0.32 \| .076” |  |
-| E10_tab7 | supporting | Table 7, panel Affective Factors, col GPT (n = 88) \| NOAI (n = 96), row Intrinsic Motivation | Group means | 96 | 2.42 | 0.74 | 88 | 2.64 | 0.65 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Intrinsic Motivation \| AN \| 7.54 \| .053 \| < .001 \| 2.64 (0.65) \| 2.82 (0.70) \| 2.42 (0.74)” |  |
-
-*Why E10_tab8 is the main estimate:* Post-hoc pairwise comparison
-
-### E11 — In T1, T2 versus C2 on O_IM, for full sample
+### E6 — In Divide and Conquer programming exercise, Iris group versus No-AI control group on Frustration.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_tab8 | main | Table 8, panel IM, col Mean difference, row GPT vs. IRIS | Tukey HSD post-hoc test |  |  |  |  |  |  |  | −0.170 | -0.17 | mean_difference |  |  |  |  | .234 |  |  | p. 13 ✓ “GPT vs. IRIS \| TK \| −0.170 \| −0.25 \| .234” |  |
-| E11_tab7 | supporting | Table 7, panel Affective Factors, col GPT (n = 88) \| IRIS (n = 91), row Intrinsic Motivation | Group means | 91 | 2.82 | 0.7 | 88 | 2.64 | 0.65 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Intrinsic Motivation \| AN \| 7.54 \| .053 \| < .001 \| 2.64 (0.65) \| 2.82 (0.70) \| 2.42 (0.74)” |  |
+| E6_1 | main | Table 8, panel FR, col Mean difference, row IRIS vs. NOAI | Games-Howell post-hoc test | 96 | 4.09 | 1.0 | 91 | 3.21 | 1.18 |  | −0.885 | -0.885 | mean_difference | points |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI G-H −0.885 −0.81 < .001” |  |
+| E6_2 | supporting | Table 8, panel FR, col Effect size (𝑑), row IRIS vs. NOAI | Cohen's d from post-hoc test | 96 | 4.09 | 1.0 | 91 | 3.21 | 1.18 |  | −0.81 | -0.81 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI G-H −0.885 −0.81 < .001” |  |
 
-*Why E11_tab8 is the main estimate:* Post-hoc pairwise comparison
+*Why E6_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E12 — In T1, T1 versus C1 on O_ICL, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_tab7 | main | Table 7, panel Cognitive Load, col IRIS (n = 91) \| NOAI (n = 96), row Intrinsic | Group means | 96 | 3.81 | 0.76 | 91 | 3.59 | 0.84 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Intrinsic \| AN \| 2.55 \| .018 \| .080 \| 3.81 (0.74) \| 3.59 (0.84) \| 3.81 (0.76)” |  |
-
-*Why E12_tab7 is the main estimate:* Only estimate available for ICL
-
-### E13 — In T1, T2 versus C1 on O_ICL, for full sample
+### E7 — In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Frustration.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_tab7 | main | Table 7, panel Cognitive Load, col GPT (n = 88) \| NOAI (n = 96), row Intrinsic | Group means | 96 | 3.81 | 0.76 | 88 | 3.81 | 0.74 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Intrinsic \| AN \| 2.55 \| .018 \| .080 \| 3.81 (0.74) \| 3.59 (0.84) \| 3.81 (0.76)” |  |
+| E7_1 | main | Table 8, panel FR, col Mean difference, row GPT vs. NOAI | Games-Howell post-hoc test | 96 | 4.09 | 1.0 | 88 | 3.13 | 1.21 |  | −0.969 | -0.969 | mean_difference | points |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI G-H −0.969 −0.87 < .001” |  |
+| E7_2 | supporting | Table 8, panel FR, col Effect size (𝑑), row GPT vs. NOAI | Cohen's d from post-hoc test | 96 | 4.09 | 1.0 | 88 | 3.13 | 1.21 |  | −0.87 | -0.87 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI G-H −0.969 −0.87 < .001” |  |
 
-*Why E13_tab7 is the main estimate:* Only estimate available for ICL
+*Why E7_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E14 — In T1, T1 versus C1 on O_GCL, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_tab8 | main | Table 8, panel GCL, col Mean difference, row IRIS vs. NOAI | Games-Howell post-hoc test |  |  |  |  |  |  |  | −0.452 | -0.452 | mean_difference |  |  |  |  | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI \| G-H \| −0.452 \| −0.56 \| < .001” |  |
-| E14_tab7 | supporting | Table 7, panel Cognitive Load, col IRIS (n = 91) \| NOAI (n = 96), row Germane | Group means | 96 | 4.28 | 0.69 | 91 | 3.83 | 0.91 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Germane \| W-AN \| 16.08 \| .026 \| < .001 \| 3.56 (1.12) \| 3.83 (0.91) \| 4.28 (0.69)” |  |
-
-*Why E14_tab8 is the main estimate:* Post-hoc pairwise comparison
-
-### E15 — In T1, T2 versus C1 on O_GCL, for full sample
+### E8 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Frustration.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_tab8 | main | Table 8, panel GCL, col Mean difference, row GPT vs. NOAI | Games-Howell post-hoc test |  |  |  |  |  |  |  | −0.719 | -0.719 | mean_difference |  |  |  |  | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI \| G-H \| −0.719 \| −0.77 \| < .001” |  |
-| E15_tab7 | supporting | Table 7, panel Cognitive Load, col GPT (n = 88) \| NOAI (n = 96), row Germane | Group means | 96 | 4.28 | 0.69 | 88 | 3.56 | 1.12 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Germane \| W-AN \| 16.08 \| .026 \| < .001 \| 3.56 (1.12) \| 3.83 (0.91) \| 4.28 (0.69)” |  |
+| E8_1 | main | Table 8, panel FR, col Mean difference, row GPT vs. IRIS | Games-Howell post-hoc test | 91 | 3.21 | 1.18 | 88 | 3.13 | 1.21 |  | −0.084 | -0.084 | mean_difference | points |  |  | 0.886 | .886 |  |  | p. 13 ✓ “GPT vs. IRIS G-H −0.084 −0.07 .886” |  |
+| E8_2 | supporting | Table 8, panel FR, col Effect size (𝑑), row GPT vs. IRIS | Cohen's d from post-hoc test | 91 | 3.21 | 1.18 | 88 | 3.13 | 1.21 |  | −0.07 | -0.07 | standardized_difference | SDs |  |  | 0.886 | .886 |  |  | p. 13 ✓ “GPT vs. IRIS G-H −0.084 −0.07 .886” |  |
 
-*Why E15_tab8 is the main estimate:* Post-hoc pairwise comparison
+*Why E8_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E16 — In T1, T2 versus C2 on O_GCL, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_tab8 | main | Table 8, panel GCL, col Mean difference, row GPT vs. IRIS | Games-Howell post-hoc test |  |  |  |  |  |  |  | −0.267 | -0.267 | mean_difference |  |  |  |  | .191 |  |  | p. 13 ✓ “GPT vs. IRIS \| G-H \| −0.267 \| −0.26 \| .191” |  |
-| E16_tab7 | supporting | Table 7, panel Cognitive Load, col GPT (n = 88) \| IRIS (n = 91), row Germane | Group means | 91 | 3.83 | 0.91 | 88 | 3.56 | 1.12 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Germane \| W-AN \| 16.08 \| .026 \| < .001 \| 3.56 (1.12) \| 3.83 (0.91) \| 4.28 (0.69)” |  |
-
-*Why E16_tab8 is the main estimate:* Post-hoc pairwise comparison
-
-### E17 — In T1, T1 versus C1 on O_ECL, for full sample
+### E9 — In Divide and Conquer programming exercise, Iris group versus No-AI control group on Intrinsic Motivation.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_tab8 | main | Table 8, panel ECL, col Mean difference, row IRIS vs. NOAI | Tukey HSD post-hoc test |  |  |  |  |  |  |  | −0.553 | -0.553 | mean_difference |  |  |  |  | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI \| TK \| −0.553 \| −0.70 \| < .001” |  |
-| E17_tab7 | supporting | Table 7, panel Cognitive Load, col IRIS (n = 91) \| NOAI (n = 96), row Extraneous | Group means | 96 | 3.86 | 0.74 | 91 | 3.31 | 0.85 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Extraneous \| AN \| 19.24 \| .124 \| < .001 \| 3.13 (0.92) \| 3.31 (0.85) \| 3.86 (0.74)” |  |
+| E9_1 | main | Table 8, panel IM, col Mean difference, row IRIS vs. NOAI | Tukey HSD post-hoc test | 96 | 2.42 | 0.74 | 91 | 2.82 | 0.7 |  | 0.395 | 0.395 | mean_difference | points |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI TK 0.395 0.55 < .001” |  |
+| E9_2 | supporting | Table 8, panel IM, col Effect size (𝑑), row IRIS vs. NOAI | Cohen's d from post-hoc test | 96 | 2.42 | 0.74 | 91 | 2.82 | 0.7 |  | 0.55 | 0.55 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI TK 0.395 0.55 < .001” |  |
 
-*Why E17_tab8 is the main estimate:* Post-hoc pairwise comparison
+*Why E9_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E18 — In T1, T2 versus C1 on O_ECL, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_tab8 | main | Table 8, panel ECL, col Mean difference, row GPT vs. NOAI | Tukey HSD post-hoc test |  |  |  |  |  |  |  | −0.729 | -0.729 | mean_difference |  |  |  |  | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI \| TK \| −0.729 \| −0.87 \| < .001” |  |
-| E18_tab7 | supporting | Table 7, panel Cognitive Load, col GPT (n = 88) \| NOAI (n = 96), row Extraneous | Group means | 96 | 3.86 | 0.74 | 88 | 3.13 | 0.92 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Extraneous \| AN \| 19.24 \| .124 \| < .001 \| 3.13 (0.92) \| 3.31 (0.85) \| 3.86 (0.74)” |  |
-
-*Why E18_tab8 is the main estimate:* Post-hoc pairwise comparison
-
-### E19 — In T1, T2 versus C2 on O_ECL, for full sample
+### E10 — In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Intrinsic Motivation.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_tab8 | main | Table 8, panel ECL, col Mean difference, row GPT vs. IRIS | Tukey HSD post-hoc test |  |  |  |  |  |  |  | −0.175 | -0.175 | mean_difference |  |  |  |  | .342 |  |  | p. 13 ✓ “GPT vs. IRIS \| TK \| −0.175 \| −0.20 \| .342” |  |
-| E19_tab7 | supporting | Table 7, panel Cognitive Load, col GPT (n = 88) \| IRIS (n = 91), row Extraneous | Group means | 91 | 3.31 | 0.85 | 88 | 3.13 | 0.92 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Extraneous \| AN \| 19.24 \| .124 \| < .001 \| 3.13 (0.92) \| 3.31 (0.85) \| 3.86 (0.74)” |  |
+| E10_1 | main | Table 8, panel IM, col Mean difference, row GPT vs. NOAI | Tukey HSD post-hoc test | 96 | 2.42 | 0.74 | 88 | 2.64 | 0.65 |  | 0.225 | 0.225 | mean_difference | points |  |  | 0.076 | .076 |  |  | p. 13 ✓ “GPT vs. NOAI TK 0.225 0.32 .076” |  |
+| E10_2 | supporting | Table 8, panel IM, col Effect size (𝑑), row GPT vs. NOAI | Cohen's d from post-hoc test | 96 | 2.42 | 0.74 | 88 | 2.64 | 0.65 |  | 0.32 | 0.32 | standardized_difference | SDs |  |  | 0.076 | .076 |  |  | p. 13 ✓ “GPT vs. NOAI TK 0.225 0.32 .076” |  |
 
-*Why E19_tab8 is the main estimate:* Post-hoc pairwise comparison
+*Why E10_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E20 — In T1, T2 versus C2 on O_AI_EXP, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_tab9 | main | Table 9, panel General AI Perceptions, col Cohen's d, row Overall AI experience | Independent samples t-test | 91 | 2.4 | 1.02 | 88 | 2.1 | 1.04 |  | −0.29 | -0.29 | standardized_difference |  |  |  |  | .059 | −1.90 |  | p. 14 ✓ “Overall AI experience \| −1.90 \| −0.29 \| .059 \| 2.10 (1.04) \| 2.40 (1.02)” |  |
-
-*Why E20_tab9 is the main estimate:* Only estimate available
-
-### E21 — In T1, T2 versus C2 on O_AI_EASE, for full sample
+### E11 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Intrinsic Motivation.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_tab9 | main | Table 9, panel General AI Perceptions, col Cohen's d, row AI was easy to use | Independent samples t-test | 91 | 3.97 | 0.95 | 88 | 4.36 | 0.82 |  | 0.45 | 0.45 | standardized_difference |  |  |  |  | .003 | 3.00 |  | p. 14 ✓ “AI was easy to use \| 3.00 \| 0.45 \| .003 \| 4.36 (0.82) \| 3.97 (0.95)” |  |
+| E11_1 | main | Table 8, panel IM, col Mean difference, row GPT vs. IRIS | Tukey HSD post-hoc test | 91 | 2.82 | 0.7 | 88 | 2.64 | 0.65 |  | −0.170 | -0.17 | mean_difference | points |  |  | 0.234 | .234 |  |  | p. 13 ✓ “GPT vs. IRIS TK −0.170 −0.25 .234” |  |
+| E11_2 | supporting | Table 8, panel IM, col Effect size (𝑑), row GPT vs. IRIS | Cohen's d from post-hoc test | 91 | 2.82 | 0.7 | 88 | 2.64 | 0.65 |  | −0.25 | -0.25 | standardized_difference | SDs |  |  | 0.234 | .234 |  |  | p. 13 ✓ “GPT vs. IRIS TK −0.170 −0.25 .234” |  |
 
-*Why E21_tab9 is the main estimate:* Only estimate available
+*Why E11_1 is the main estimate:* Main table providing pairwise mean difference.
 
-### E22 — In T1, T2 versus C2 on O_AI_TRAD, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_tab9 | main | Table 9, panel General AI Perceptions, col Cohen's d, row More effective than traditional | Independent samples t-test | 91 | 3.6 | 1.1 | 88 | 3.85 | 1.15 |  | 0.22 | 0.22 | standardized_difference |  |  |  |  | .143 | 1.47 |  | p. 14 ✓ “More effective than traditional \| 1.47 \| 0.22 \| .143 \| 3.85 (1.15) \| 3.60 (1.10)” |  |
-
-*Why E22_tab9 is the main estimate:* Only estimate available
-
-### E23 — In T1, T2 versus C2 on O_AI_FEEDBACK, for full sample
+### E12 — In Divide and Conquer programming exercise, Iris group versus No-AI control group on Intrinsic Cognitive Load.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_tab9 | main | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Feedback was helpful | Independent samples t-test | 91 | 3.54 | 1.03 | 88 | 3.98 | 0.96 |  | 0.44 | 0.44 | standardized_difference |  |  |  |  | .004 | 2.96 |  | p. 14 ✓ “Feedback was helpful \| 2.96 \| 0.44 \| .004 \| 3.98 (0.96) \| 3.54 (1.03)” |  |
+| E12_1 | main | Table 7, panel Cognitive Load, col IRIS (n = 91), row Intrinsic | ANOVA descriptives | 96 | 3.81 | 0.76 | 91 | 3.59 | 0.84 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Intrinsic AN 2.55 .018 .080 3.81 (0.74) 3.59 (0.84) 3.81 (0.76)” |  |
 
-*Why E23_tab9 is the main estimate:* Only estimate available
+*Why E12_1 is the main estimate:* Main text table reporting means without a pairwise effect size.
 
-### E24 — In T1, T2 versus C2 on O_AI_QUERY, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_tab9 | main | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row AI understood queries | Independent samples t-test | 91 | 3.56 | 0.9 | 88 | 3.9 | 0.86 |  | 0.38 | 0.38 | standardized_difference |  |  |  |  | .011 | 2.57 |  | p. 14 ✓ “AI understood queries \| 2.57 \| 0.38 \| .011 \| 3.90 (0.86) \| 3.56 (0.90)” |  |
-
-*Why E24_tab9 is the main estimate:* Only estimate available
-
-### E25 — In T1, T2 versus C2 on O_AI_RESOLVE, for full sample
+### E13 — In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Intrinsic Cognitive Load.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_tab9 | main | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Helped resolve exercise issues | Independent samples t-test | 91 | 3.49 | 1.0 | 88 | 4.08 | 0.83 |  | 0.63 | 0.63 | standardized_difference |  |  |  |  | < .001 | 4.25 |  | p. 14 ✓ “Helped resolve exercise issues \| 4.25 \| 0.63 \| < .001 \| 4.08 (0.83) \| 3.49 (1.00)” |  |
+| E13_1 | main | Table 7, panel Cognitive Load, col GPT (n = 88), row Intrinsic | ANOVA descriptives | 96 | 3.81 | 0.76 | 88 | 3.81 | 0.74 |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “Intrinsic AN 2.55 .018 .080 3.81 (0.74) 3.59 (0.84) 3.81 (0.76)” |  |
 
-*Why E25_tab9 is the main estimate:* Only estimate available
+*Why E13_1 is the main estimate:* Main text table reporting means without a pairwise effect size.
 
-### E26 — In T1, T2 versus C2 on O_AI_CONCEPT, for full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_tab9 | main | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Improved concept understanding | Independent samples t-test | 91 | 3.37 | 0.93 | 88 | 3.86 | 1.05 |  | 0.49 | 0.49 | standardized_difference |  |  |  |  | .001 | 3.30 |  | p. 14 ✓ “Improved concept understanding \| 3.30 \| 0.49 \| .001 \| 3.86 (1.05) \| 3.37 (0.93)” |  |
-
-*Why E26_tab9 is the main estimate:* Only estimate available
-
-### E27 — In T1, T2 versus C2 on O_AI_GENHELP, for full sample
+### E14 — In Divide and Conquer programming exercise, Iris group versus No-AI control group on Germane Cognitive Load.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_tab9 | main | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row General helpfulness | Independent samples t-test | 91 | 3.6 | 0.93 | 88 | 3.75 | 1.14 |  | 0.14 | 0.14 | standardized_difference |  |  |  |  | .351 | 0.94 |  | p. 14 ✓ “General helpfulness \| 0.94 \| 0.14 \| .351 \| 3.75 (1.14) \| 3.60 (0.93)” |  |
+| E14_1 | main | Table 8, panel GCL, col Mean difference, row IRIS vs. NOAI | Games-Howell post-hoc test | 96 | 4.28 | 0.69 | 91 | 3.83 | 0.91 |  | −0.452 | -0.452 | mean_difference | points |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI G-H −0.452 −0.56 < .001” |  |
+| E14_2 | supporting | Table 8, panel GCL, col Effect size (𝑑), row IRIS vs. NOAI | Cohen's d from post-hoc test | 96 | 4.28 | 0.69 | 91 | 3.83 | 0.91 |  | −0.56 | -0.56 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI G-H −0.452 −0.56 < .001” |  |
 
-*Why E27_tab9 is the main estimate:* Only estimate available
+*Why E14_1 is the main estimate:* Main table providing pairwise mean difference.
+
+### E15 — In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Germane Cognitive Load.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_1 | main | Table 8, panel GCL, col Mean difference, row GPT vs. NOAI | Games-Howell post-hoc test | 96 | 4.28 | 0.69 | 88 | 3.56 | 1.12 |  | −0.719 | -0.719 | mean_difference | points |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI G-H −0.719 −0.77 < .001” |  |
+| E15_2 | supporting | Table 8, panel GCL, col Effect size (𝑑), row GPT vs. NOAI | Cohen's d from post-hoc test | 96 | 4.28 | 0.69 | 88 | 3.56 | 1.12 |  | −0.77 | -0.77 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI G-H −0.719 −0.77 < .001” |  |
+
+*Why E15_1 is the main estimate:* Main table providing pairwise mean difference.
+
+### E16 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Germane Cognitive Load.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_1 | main | Table 8, panel GCL, col Mean difference, row GPT vs. IRIS | Games-Howell post-hoc test | 91 | 3.83 | 0.91 | 88 | 3.56 | 1.12 |  | −0.267 | -0.267 | mean_difference | points |  |  | 0.191 | .191 |  |  | p. 13 ✓ “GPT vs. IRIS G-H −0.267 −0.26 .191” |  |
+| E16_2 | supporting | Table 8, panel GCL, col Effect size (𝑑), row GPT vs. IRIS | Cohen's d from post-hoc test | 91 | 3.83 | 0.91 | 88 | 3.56 | 1.12 |  | −0.26 | -0.26 | standardized_difference | SDs |  |  | 0.191 | .191 |  |  | p. 13 ✓ “GPT vs. IRIS G-H −0.267 −0.26 .191” |  |
+
+*Why E16_1 is the main estimate:* Main table providing pairwise mean difference.
+
+### E17 — In Divide and Conquer programming exercise, Iris group versus No-AI control group on Extraneous Cognitive Load.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_1 | main | Table 8, panel ECL, col Mean difference, row IRIS vs. NOAI | Tukey HSD post-hoc test | 96 | 3.86 | 0.74 | 91 | 3.31 | 0.85 |  | −0.553 | -0.553 | mean_difference | points |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI TK −0.553 −0.70 < .001” |  |
+| E17_2 | supporting | Table 8, panel ECL, col Effect size (𝑑), row IRIS vs. NOAI | Cohen's d from post-hoc test | 96 | 3.86 | 0.74 | 91 | 3.31 | 0.85 |  | −0.70 | -0.7 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “IRIS vs. NOAI TK −0.553 −0.70 < .001” |  |
+
+*Why E17_1 is the main estimate:* Main table providing pairwise mean difference.
+
+### E18 — In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Extraneous Cognitive Load.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_1 | main | Table 8, panel ECL, col Mean difference, row GPT vs. NOAI | Tukey HSD post-hoc test | 96 | 3.86 | 0.74 | 88 | 3.13 | 0.92 |  | −0.729 | -0.729 | mean_difference | points |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI TK −0.729 −0.87 < .001” |  |
+| E18_2 | supporting | Table 8, panel ECL, col Effect size (𝑑), row GPT vs. NOAI | Cohen's d from post-hoc test | 96 | 3.86 | 0.74 | 88 | 3.13 | 0.92 |  | −0.87 | -0.87 | standardized_difference | SDs |  |  | 0.001 | < .001 |  |  | p. 13 ✓ “GPT vs. NOAI TK −0.729 −0.87 < .001” |  |
+
+*Why E18_1 is the main estimate:* Main table providing pairwise mean difference.
+
+### E19 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Extraneous Cognitive Load.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_1 | main | Table 8, panel ECL, col Mean difference, row GPT vs. IRIS | Tukey HSD post-hoc test | 91 | 3.31 | 0.85 | 88 | 3.13 | 0.92 |  | −0.175 | -0.175 | mean_difference | points |  |  | 0.342 | .342 |  |  | p. 13 ✓ “GPT vs. IRIS TK −0.175 −0.20 .342” |  |
+| E19_2 | supporting | Table 8, panel ECL, col Effect size (𝑑), row GPT vs. IRIS | Cohen's d from post-hoc test | 91 | 3.31 | 0.85 | 88 | 3.13 | 0.92 |  | −0.20 | -0.2 | standardized_difference | SDs |  |  | 0.342 | .342 |  |  | p. 13 ✓ “GPT vs. IRIS TK −0.175 −0.20 .342” |  |
+
+*Why E19_1 is the main estimate:* Main table providing pairwise mean difference.
+
+### E20 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Overall AI experience.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E20_1 | main | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row Overall AI experience | Welch's t-test | 91 | 2.4 | 1.02 | 88 | 2.1 | 1.04 |  | −0.29 | -0.29 | standardized_difference | SDs |  |  | 0.059 | .059 | −1.90 |  | p. 14 ✓ “Overall AI experience −1.90 −0.29 .059 2.10 (1.04) 2.40 (1.02)” |  |
+
+*Why E20_1 is the main estimate:* Main table reporting standardized difference.
+
+### E21 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Ease of use.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E21_1 | main | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row AI was easy to use | Welch's t-test | 91 | 3.97 | 0.95 | 88 | 4.36 | 0.82 |  | 0.45 | 0.45 | standardized_difference | SDs |  |  | 0.003 | .003 | 3.00 |  | p. 14 ✓ “AI was easy to use 3.00 0.45 .003 4.36 (0.82) 3.97 (0.95)” |  |
+
+*Why E21_1 is the main estimate:* Main table reporting standardized difference.
+
+### E22 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on More effective than traditional.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E22_1 | main | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row More effective than traditional | Welch's t-test | 91 | 3.6 | 1.1 | 88 | 3.85 | 1.15 |  | 0.22 | 0.22 | standardized_difference | SDs |  |  | 0.143 | .143 | 1.47 |  | p. 14 ✓ “More effective than traditional 1.47 0.22 .143 3.85 (1.15) 3.60 (1.10)” |  |
+
+*Why E22_1 is the main estimate:* Main table reporting standardized difference.
+
+### E23 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Feedback was helpful.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_1 | main | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Feedback was helpful | Welch's t-test | 91 | 3.54 | 1.03 | 88 | 3.98 | 0.96 |  | 0.44 | 0.44 | standardized_difference | SDs |  |  | 0.004 | .004 | 2.96 |  | p. 14 ✓ “Feedback was helpful 2.96 0.44 .004 3.98 (0.96) 3.54 (1.03)” |  |
+
+*Why E23_1 is the main estimate:* Main table reporting standardized difference.
+
+### E24 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on AI understood queries.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_1 | main | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row AI understood queries | Welch's t-test | 91 | 3.56 | 0.9 | 88 | 3.9 | 0.86 |  | 0.38 | 0.38 | standardized_difference | SDs |  |  | 0.011 | .011 | 2.57 |  | p. 14 ✓ “AI understood queries 2.57 0.38 .011 3.90 (0.86) 3.56 (0.90)” |  |
+
+*Why E24_1 is the main estimate:* Main table reporting standardized difference.
+
+### E25 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Helped resolve exercise issues.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_1 | main | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Helped resolve exercise issues | Welch's t-test | 91 | 3.49 | 1.0 | 88 | 4.08 | 0.83 |  | 0.63 | 0.63 | standardized_difference | SDs |  |  | 0.001 | < .001 | 4.25 |  | p. 14 ✓ “Helped resolve exercise issues 4.25 0.63 < .001 4.08 (0.83) 3.49 (1.00)” |  |
+
+*Why E25_1 is the main estimate:* Main table reporting standardized difference.
+
+### E26 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Improved concept understanding.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E26_1 | main | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Improved concept understanding | Welch's t-test | 91 | 3.37 | 0.93 | 88 | 3.86 | 1.05 |  | 0.49 | 0.49 | standardized_difference | SDs |  |  | 0.001 | .001 | 3.30 |  | p. 14 ✓ “Improved concept understanding 3.30 0.49 .001 3.86 (1.05) 3.37 (0.93)” |  |
+
+*Why E26_1 is the main estimate:* Main table reporting standardized difference.
+
+### E27 — In Divide and Conquer programming exercise, ChatGPT group versus Iris group on General helpfulness.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E27_1 | main | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row General helpfulness | Welch's t-test | 91 | 3.6 | 0.93 | 88 | 3.75 | 1.14 |  | 0.14 | 0.14 | standardized_difference | SDs |  |  | 0.351 | .351 | 0.94 |  | p. 14 ✓ “General helpfulness 0.94 0.14 .351 3.75 (1.14) 3.60 (0.93)” |  |
+
+*Why E27_1 is the main estimate:* Main table reporting standardized difference.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 4, row 'Code Comprehension': Effect of AI on Code Comprehension post-test
-- Table 6, Entire table: Effect of AI on Knowledge Assessment pre-test, post-test, and gain
+- Table 4, row Code Comprehension: Effect on Code Comprehension
+- Table 6, rows T1, T2, Gain: Effect on Knowledge Assessment scores
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 7 ✓) |
+| scale | "micro" (p. 2 ✓) |
 | research_design | "lab_rct" (p. 2 ✓) |
 | identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "across_person" (p. 7 ✓) |
 | unit_of_analysis | "individual" (p. 7 ✓) |
-| data_source | ["experimental_data"] (p. 2 ✓) |
+| data_source | ["experimental_data"] (p. 6 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 275 (p. 10 ✓) |
+| sample_size | 275 (p. 2 ✓) |
 | preregistered | "not_stated" |
-| incentivized | "no" (p. 9 ✓) |
+| preregistration_id | null |
+| also_reported_in | null |
+| incentivized | "yes" (p. 9 ✓) |
 | focus_topic | "other" [proposed: learning] (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper conducts a lab-based RCT in a university tutorial group context, comparing no AI, an agentic AI tutor (Iris), and ChatGPT for completing a programming exercise." |
+| study_notes | "The study evaluates an educational AI tutor (Iris) vs ChatGPT vs no AI for university management students taking an introductory CS course." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Divide and Conquer concurrent programming exercise" |
+| task_name | "Divide and Conquer programming exercise" |
 | task_label | "programming" (p. 7 ✓) |
 | soc_major_group | "15" (p. 7 ✓) |
 | task_structure | "closed" (p. 8 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "The primary task evaluates programming performance on an auto-graded concurrent Java exercise. Learning was measured subsequently without AI tools." |
+| task_notes | null |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "NOAI" |
+| arm_label | "No-AI control group" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 7 ✓) |
+| control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "students enrolled in a CS1 course at the TUM" (p. 2 ✓) |
 | sample_population_type | "students" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["Germany"] (p. 1 ✓) |
 | n_arm | 96 (p. 11 ✓) |
-| arm_description | "Traditional web resources such as StackOverflow, Google, or YouTube. Explicitly prohibited from using any AI tools." (p. 7 ✓) |
-| arm_notes | "Reference group restricted to traditional resources." |
+| arm_description | "traditional web resources" (p. 6 ✓) |
+| arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 7 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "IRIS (Reference)" |
-| is_baseline | true |
-| control_type | "other_ai" (p. 7 ✓) |
-| sample_population | "students enrolled in a CS1 course at the TUM" (p. 2 ✓) |
-| sample_population_type | "students" (p. 2 ✓) |
-| sample_expertise | "novice" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
-| countries | ["Germany"] (p. 1 ✓) |
-| n_arm | 91 (p. 11 ✓) |
-| arm_description | "Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0." (p. 7 ✓) |
-| arm_notes | "Scaffolded AI tutor acts as the secondary baseline compared to unrestricted GPT." |
-| ai_model | "Iris... based on OpenAI’s GPT-4.0" (p. 7 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | true (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "IRIS" |
+| arm_label | "Iris group" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
+| control_type | null (p. 6 ✓) |
 | sample_population | "students enrolled in a CS1 course at the TUM" (p. 2 ✓) |
 | sample_population_type | "students" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["Germany"] (p. 1 ✓) |
 | n_arm | 91 (p. 11 ✓) |
-| arm_description | "Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0." (p. 7 ✓) |
-| arm_notes | "Treatment arm for scaffolded AI compared to the No AI baseline." |
-| ai_model | "Iris... based on OpenAI’s GPT-4.0" (p. 7 ✓) |
+| arm_description | "scaffolded AI support" (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "OpenAI’s GPT-4.0" (p. 7 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
-| is_agentic | true (p. 6 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
+| is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
 **Arm T2**
@@ -622,131 +604,226 @@ Boxplots without specific printed text numbers estimating values in the figure.
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "GPT" |
+| arm_label | "ChatGPT group" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
+| control_type | null (p. 6 ✓) |
 | sample_population | "students enrolled in a CS1 course at the TUM" (p. 2 ✓) |
 | sample_population_type | "students" (p. 2 ✓) |
 | sample_expertise | "novice" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 2 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["Germany"] (p. 1 ✓) |
 | n_arm | 88 (p. 11 ✓) |
-| arm_description | "Unrestricted AI assistance via ChatGPT based on OpenAI's GPT-4.0, which follows all requests including full solutions, without access to course context." (p. 7 ✓) |
-| arm_notes | "Unrestricted AI access condition." |
-| ai_model | "ChatGPT within Artemis based on OpenAI’s GPT-4.0" (p. 7 ✓) |
+| arm_description | "unrestricted AI assistance" (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | "OpenAI’s GPT-4.0" (p. 7 ✓) |
 | ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_use_required | "optional" (p. 7 ✓) |
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 4 arm(s), 63 result row(s) (20 reference-arm rows, 47 marked main). Quotes found: 169/169.
+1 task(s), 3 arm(s), 63 result row(s) (20 reference-arm rows, 47 marked main). Quotes found: 159/159.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Exercise Performance | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Exercise Performance | full sample |  | main | ✓ |  |  |  | 27.649 |  | < .001 | Table 5, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Exercise Performance | full sample |  | supporting |  | 91 | 57.5 | 37.36 |  |  |  | Table 4, col IRIS (n = 91) \| NOAI (n = 96), row Exercise Performance (%) |
-| T1 | T2 | C | Exercise Performance | full sample |  | main | ✓ |  |  |  | 41.988 |  | < .001 | Table 5, col Mean difference, row GPT vs. NOAI |
-| T1 | T2 | C | Exercise Performance | full sample |  | supporting |  | 88 | 71.84 | 39.65 |  |  |  | Table 4, col GPT (n = 88) \| NOAI (n = 96), row Exercise Performance (%) |
-| T1 | T2 | C | Exercise Performance | full sample |  | supporting |  |  |  |  | 2.4 |  |  | text |
-| T1 | C2 |  | Exercise Performance | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Exercise Performance | full sample |  | main | ✓ |  |  |  | 14.339 |  | .031 | Table 5, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Exercise Performance | full sample |  | supporting |  | 88 | 71.84 | 39.65 |  |  |  | Table 4, col GPT (n = 88) \| IRIS (n = 91), row Exercise Performance (%) |
-| T1 | C |  | Exercise Duration | full sample |  | reference | ✓ | 96 | 91.28 | 10.55 |  |  |  | Table 4, col IRIS (n = 91) \| NOAI (n = 96), row Exercise Duration (min) |
-| T1 | T1 | C | Exercise Duration | full sample |  | main | ✓ | 91 | 90.93 | 8.69 |  |  |  | Table 4, col IRIS (n = 91) \| NOAI (n = 96), row Exercise Duration (min) |
-| T1 | T2 | C | Exercise Duration | full sample |  | main | ✓ | 88 | 88.16 | 12.22 |  |  |  | Table 4, col GPT (n = 88) \| NOAI (n = 96), row Exercise Duration (min) |
-| T1 | C |  | Frustration level | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel FR, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Frustration level | full sample |  | main | ✓ |  |  |  | −0.885 |  | < .001 | Table 8, panel FR, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Frustration level | full sample |  | supporting |  | 91 | 3.21 | 1.18 |  |  |  | Table 7, panel Affective Factors, col IRIS (n = 91) \| NOAI (n = 96), row Frustration |
-| T1 | T2 | C | Frustration level | full sample |  | main | ✓ |  |  |  | −0.969 |  | < .001 | Table 8, panel FR, col Mean difference, row GPT vs. NOAI |
-| T1 | T2 | C | Frustration level | full sample |  | supporting |  | 88 | 3.13 | 1.21 |  |  |  | Table 7, panel Affective Factors, col GPT (n = 88) \| NOAI (n = 96), row Frustration |
-| T1 | C2 |  | Frustration level | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel FR, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Frustration level | full sample |  | main | ✓ |  |  |  | −0.084 |  | .886 | Table 8, panel FR, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Frustration level | full sample |  | supporting |  | 88 | 3.13 | 1.21 |  |  |  | Table 7, panel Affective Factors, col GPT (n = 88) \| IRIS (n = 91), row Frustration |
-| T1 | C |  | Intrinsic Motivation | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel IM, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Intrinsic Motivation | full sample |  | main | ✓ |  |  |  | 0.395 |  | < .001 | Table 8, panel IM, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Intrinsic Motivation | full sample |  | supporting |  | 91 | 2.82 | 0.7 |  |  |  | Table 7, panel Affective Factors, col IRIS (n = 91) \| NOAI (n = 96), row Intrinsic Motivation |
-| T1 | T2 | C | Intrinsic Motivation | full sample |  | main | ✓ |  |  |  | 0.225 |  | .076 | Table 8, panel IM, col Mean difference, row GPT vs. NOAI |
-| T1 | T2 | C | Intrinsic Motivation | full sample |  | supporting |  | 88 | 2.64 | 0.65 |  |  |  | Table 7, panel Affective Factors, col GPT (n = 88) \| NOAI (n = 96), row Intrinsic Motivation |
-| T1 | C2 |  | Intrinsic Motivation | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel IM, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Intrinsic Motivation | full sample |  | main | ✓ |  |  |  | −0.170 |  | .234 | Table 8, panel IM, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Intrinsic Motivation | full sample |  | supporting |  | 88 | 2.64 | 0.65 |  |  |  | Table 7, panel Affective Factors, col GPT (n = 88) \| IRIS (n = 91), row Intrinsic Motivation |
-| T1 | C |  | Intrinsic Cognitive Load | full sample |  | reference | ✓ | 96 | 3.81 | 0.76 |  |  |  | Table 7, panel Cognitive Load, col IRIS (n = 91) \| NOAI (n = 96), row Intrinsic |
-| T1 | T1 | C | Intrinsic Cognitive Load | full sample |  | main | ✓ | 91 | 3.59 | 0.84 |  |  |  | Table 7, panel Cognitive Load, col IRIS (n = 91) \| NOAI (n = 96), row Intrinsic |
-| T1 | T2 | C | Intrinsic Cognitive Load | full sample |  | main | ✓ | 88 | 3.81 | 0.74 |  |  |  | Table 7, panel Cognitive Load, col GPT (n = 88) \| NOAI (n = 96), row Intrinsic |
-| T1 | C |  | Germane Cognitive Load | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel GCL, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Germane Cognitive Load | full sample |  | main | ✓ |  |  |  | −0.452 |  | < .001 | Table 8, panel GCL, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Germane Cognitive Load | full sample |  | supporting |  | 91 | 3.83 | 0.91 |  |  |  | Table 7, panel Cognitive Load, col IRIS (n = 91) \| NOAI (n = 96), row Germane |
-| T1 | T2 | C | Germane Cognitive Load | full sample |  | main | ✓ |  |  |  | −0.719 |  | < .001 | Table 8, panel GCL, col Mean difference, row GPT vs. NOAI |
-| T1 | T2 | C | Germane Cognitive Load | full sample |  | supporting |  | 88 | 3.56 | 1.12 |  |  |  | Table 7, panel Cognitive Load, col GPT (n = 88) \| NOAI (n = 96), row Germane |
-| T1 | C2 |  | Germane Cognitive Load | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel GCL, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Germane Cognitive Load | full sample |  | main | ✓ |  |  |  | −0.267 |  | .191 | Table 8, panel GCL, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Germane Cognitive Load | full sample |  | supporting |  | 88 | 3.56 | 1.12 |  |  |  | Table 7, panel Cognitive Load, col GPT (n = 88) \| IRIS (n = 91), row Germane |
-| T1 | C |  | Extraneous Cognitive Load | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel ECL, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Extraneous Cognitive Load | full sample |  | main | ✓ |  |  |  | −0.553 |  | < .001 | Table 8, panel ECL, col Mean difference, row IRIS vs. NOAI |
-| T1 | T1 | C | Extraneous Cognitive Load | full sample |  | supporting |  | 91 | 3.31 | 0.85 |  |  |  | Table 7, panel Cognitive Load, col IRIS (n = 91) \| NOAI (n = 96), row Extraneous |
-| T1 | T2 | C | Extraneous Cognitive Load | full sample |  | main | ✓ |  |  |  | −0.729 |  | < .001 | Table 8, panel ECL, col Mean difference, row GPT vs. NOAI |
-| T1 | T2 | C | Extraneous Cognitive Load | full sample |  | supporting |  | 88 | 3.13 | 0.92 |  |  |  | Table 7, panel Cognitive Load, col GPT (n = 88) \| NOAI (n = 96), row Extraneous |
-| T1 | C2 |  | Extraneous Cognitive Load | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel ECL, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Extraneous Cognitive Load | full sample |  | main | ✓ |  |  |  | −0.175 |  | .342 | Table 8, panel ECL, col Mean difference, row GPT vs. IRIS |
-| T1 | T2 | C2 | Extraneous Cognitive Load | full sample |  | supporting |  | 88 | 3.13 | 0.92 |  |  |  | Table 7, panel Cognitive Load, col GPT (n = 88) \| IRIS (n = 91), row Extraneous |
-| T1 | C2 |  | Overall AI experience | full sample |  | reference | ✓ | 91 | 2.4 | 1.02 |  |  |  | Table 9, panel General AI Perceptions, col Cohen's d, row Overall AI experience |
-| T1 | T2 | C2 | Overall AI experience | full sample |  | main | ✓ | 88 | 2.1 | 1.04 | −0.29 |  | .059 | Table 9, panel General AI Perceptions, col Cohen's d, row Overall AI experience |
-| T1 | C2 |  | AI was easy to use | full sample |  | reference | ✓ | 91 | 3.97 | 0.95 |  |  |  | Table 9, panel General AI Perceptions, col Cohen's d, row AI was easy to use |
-| T1 | T2 | C2 | AI was easy to use | full sample |  | main | ✓ | 88 | 4.36 | 0.82 | 0.45 |  | .003 | Table 9, panel General AI Perceptions, col Cohen's d, row AI was easy to use |
-| T1 | C2 |  | More effective than traditional | full sample |  | reference | ✓ | 91 | 3.6 | 1.1 |  |  |  | Table 9, panel General AI Perceptions, col Cohen's d, row More effective than traditional |
-| T1 | T2 | C2 | More effective than traditional | full sample |  | main | ✓ | 88 | 3.85 | 1.15 | 0.22 |  | .143 | Table 9, panel General AI Perceptions, col Cohen's d, row More effective than traditional |
-| T1 | C2 |  | Feedback was helpful | full sample |  | reference | ✓ | 91 | 3.54 | 1.03 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Feedback was helpful |
-| T1 | T2 | C2 | Feedback was helpful | full sample |  | main | ✓ | 88 | 3.98 | 0.96 | 0.44 |  | .004 | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Feedback was helpful |
-| T1 | C2 |  | AI understood queries | full sample |  | reference | ✓ | 91 | 3.56 | 0.9 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row AI understood queries |
-| T1 | T2 | C2 | AI understood queries | full sample |  | main | ✓ | 88 | 3.9 | 0.86 | 0.38 |  | .011 | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row AI understood queries |
-| T1 | C2 |  | Helped resolve exercise issues | full sample |  | reference | ✓ | 91 | 3.49 | 1.0 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Helped resolve exercise issues |
-| T1 | T2 | C2 | Helped resolve exercise issues | full sample |  | main | ✓ | 88 | 4.08 | 0.83 | 0.63 |  | < .001 | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Helped resolve exercise issues |
-| T1 | C2 |  | Improved concept understanding | full sample |  | reference | ✓ | 91 | 3.37 | 0.93 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Improved concept understanding |
-| T1 | T2 | C2 | Improved concept understanding | full sample |  | main | ✓ | 88 | 3.86 | 1.05 | 0.49 |  | .001 | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row Improved concept understanding |
-| T1 | C2 |  | General helpfulness | full sample |  | reference | ✓ | 91 | 3.6 | 0.93 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row General helpfulness |
-| T1 | T2 | C2 | General helpfulness | full sample |  | main | ✓ | 88 | 3.75 | 1.14 | 0.14 |  | .351 | Table 9, panel AI Helpfulness & Impact, col Cohen's d, row General helpfulness |
+| T1 | C |  | Exercise Performance | full sample |  | reference | ✓ | 96 | 29.85 | 36.17 |  |  |  | Table 5, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Exercise Performance | full sample |  | main | ✓ | 91 | 57.5 | 37.36 | 27.649 |  | < .001 | Table 5, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Exercise Performance | full sample |  | supporting |  | 91 | 57.5 | 37.36 | 0.76 |  | < .001 | Table 5, col Effect size (𝑑), row IRIS vs. NOAI |
+| T1 | T2 | C | Exercise Performance | full sample |  | main | ✓ | 88 | 71.84 | 39.65 | 41.988 |  | < .001 | Table 5, col Mean difference, row GPT vs. NOAI |
+| T1 | T2 | C | Exercise Performance | full sample |  | supporting |  | 88 | 71.84 | 39.65 | 1.10 |  | < .001 | Table 5, col Effect size (𝑑), row GPT vs. NOAI |
+| T1 | T2 | C | Exercise Performance | full sample |  | robustness |  | 88 | 71.84 | 39.65 | 2.4 |  |  | text |
+| T1 | T1 |  | Exercise Performance | full sample |  | reference | ✓ | 91 | 57.5 | 37.36 |  |  |  | Table 5, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Exercise Performance | full sample |  | main | ✓ | 88 | 71.84 | 39.65 | 14.339 |  | 0.031 | Table 5, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Exercise Performance | full sample |  | supporting |  | 88 | 71.84 | 39.65 | 0.38 |  | 0.031 | Table 5, col Effect size (𝑑), row GPT vs. IRIS |
+| T1 | C |  | Exercise Duration | full sample |  | reference | ✓ | 96 | 91.28 | 10.55 |  |  |  | Table 4, col IRIS (n = 91), row Exercise Duration (min) |
+| T1 | T1 | C | Exercise Duration | full sample |  | main | ✓ | 91 | 90.93 | 8.69 |  |  |  | Table 4, col IRIS (n = 91), row Exercise Duration (min) |
+| T1 | T2 | C | Exercise Duration | full sample |  | main | ✓ | 88 | 88.16 | 12.22 |  |  |  | Table 4, col GPT (n = 88), row Exercise Duration (min) |
+| T1 | C |  | Frustration | full sample |  | reference | ✓ | 96 | 4.09 | 1.0 |  |  |  | Table 8, panel FR, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Frustration | full sample |  | main | ✓ | 91 | 3.21 | 1.18 | −0.885 |  | < .001 | Table 8, panel FR, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Frustration | full sample |  | supporting |  | 91 | 3.21 | 1.18 | −0.81 |  | < .001 | Table 8, panel FR, col Effect size (𝑑), row IRIS vs. NOAI |
+| T1 | T2 | C | Frustration | full sample |  | main | ✓ | 88 | 3.13 | 1.21 | −0.969 |  | < .001 | Table 8, panel FR, col Mean difference, row GPT vs. NOAI |
+| T1 | T2 | C | Frustration | full sample |  | supporting |  | 88 | 3.13 | 1.21 | −0.87 |  | < .001 | Table 8, panel FR, col Effect size (𝑑), row GPT vs. NOAI |
+| T1 | T1 |  | Frustration | full sample |  | reference | ✓ | 91 | 3.21 | 1.18 |  |  |  | Table 8, panel FR, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Frustration | full sample |  | main | ✓ | 88 | 3.13 | 1.21 | −0.084 |  | 0.886 | Table 8, panel FR, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Frustration | full sample |  | supporting |  | 88 | 3.13 | 1.21 | −0.07 |  | 0.886 | Table 8, panel FR, col Effect size (𝑑), row GPT vs. IRIS |
+| T1 | C |  | Intrinsic Motivation | full sample |  | reference | ✓ | 96 | 2.42 | 0.74 |  |  |  | Table 8, panel IM, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Intrinsic Motivation | full sample |  | main | ✓ | 91 | 2.82 | 0.7 | 0.395 |  | < .001 | Table 8, panel IM, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Intrinsic Motivation | full sample |  | supporting |  | 91 | 2.82 | 0.7 | 0.55 |  | < .001 | Table 8, panel IM, col Effect size (𝑑), row IRIS vs. NOAI |
+| T1 | T2 | C | Intrinsic Motivation | full sample |  | main | ✓ | 88 | 2.64 | 0.65 | 0.225 |  | 0.076 | Table 8, panel IM, col Mean difference, row GPT vs. NOAI |
+| T1 | T2 | C | Intrinsic Motivation | full sample |  | supporting |  | 88 | 2.64 | 0.65 | 0.32 |  | 0.076 | Table 8, panel IM, col Effect size (𝑑), row GPT vs. NOAI |
+| T1 | T1 |  | Intrinsic Motivation | full sample |  | reference | ✓ | 91 | 2.82 | 0.7 |  |  |  | Table 8, panel IM, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Intrinsic Motivation | full sample |  | main | ✓ | 88 | 2.64 | 0.65 | −0.170 |  | 0.234 | Table 8, panel IM, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Intrinsic Motivation | full sample |  | supporting |  | 88 | 2.64 | 0.65 | −0.25 |  | 0.234 | Table 8, panel IM, col Effect size (𝑑), row GPT vs. IRIS |
+| T1 | C |  | Intrinsic Cognitive Load | full sample |  | reference | ✓ | 96 | 3.81 | 0.76 |  |  |  | Table 7, panel Cognitive Load, col IRIS (n = 91), row Intrinsic |
+| T1 | T1 | C | Intrinsic Cognitive Load | full sample |  | main | ✓ | 91 | 3.59 | 0.84 |  |  |  | Table 7, panel Cognitive Load, col IRIS (n = 91), row Intrinsic |
+| T1 | T2 | C | Intrinsic Cognitive Load | full sample |  | main | ✓ | 88 | 3.81 | 0.74 |  |  |  | Table 7, panel Cognitive Load, col GPT (n = 88), row Intrinsic |
+| T1 | C |  | Germane Cognitive Load | full sample |  | reference | ✓ | 96 | 4.28 | 0.69 |  |  |  | Table 8, panel GCL, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Germane Cognitive Load | full sample |  | main | ✓ | 91 | 3.83 | 0.91 | −0.452 |  | < .001 | Table 8, panel GCL, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Germane Cognitive Load | full sample |  | supporting |  | 91 | 3.83 | 0.91 | −0.56 |  | < .001 | Table 8, panel GCL, col Effect size (𝑑), row IRIS vs. NOAI |
+| T1 | T2 | C | Germane Cognitive Load | full sample |  | main | ✓ | 88 | 3.56 | 1.12 | −0.719 |  | < .001 | Table 8, panel GCL, col Mean difference, row GPT vs. NOAI |
+| T1 | T2 | C | Germane Cognitive Load | full sample |  | supporting |  | 88 | 3.56 | 1.12 | −0.77 |  | < .001 | Table 8, panel GCL, col Effect size (𝑑), row GPT vs. NOAI |
+| T1 | T1 |  | Germane Cognitive Load | full sample |  | reference | ✓ | 91 | 3.83 | 0.91 |  |  |  | Table 8, panel GCL, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Germane Cognitive Load | full sample |  | main | ✓ | 88 | 3.56 | 1.12 | −0.267 |  | 0.191 | Table 8, panel GCL, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Germane Cognitive Load | full sample |  | supporting |  | 88 | 3.56 | 1.12 | −0.26 |  | 0.191 | Table 8, panel GCL, col Effect size (𝑑), row GPT vs. IRIS |
+| T1 | C |  | Extraneous Cognitive Load | full sample |  | reference | ✓ | 96 | 3.86 | 0.74 |  |  |  | Table 8, panel ECL, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Extraneous Cognitive Load | full sample |  | main | ✓ | 91 | 3.31 | 0.85 | −0.553 |  | < .001 | Table 8, panel ECL, col Mean difference, row IRIS vs. NOAI |
+| T1 | T1 | C | Extraneous Cognitive Load | full sample |  | supporting |  | 91 | 3.31 | 0.85 | −0.70 |  | < .001 | Table 8, panel ECL, col Effect size (𝑑), row IRIS vs. NOAI |
+| T1 | T2 | C | Extraneous Cognitive Load | full sample |  | main | ✓ | 88 | 3.13 | 0.92 | −0.729 |  | < .001 | Table 8, panel ECL, col Mean difference, row GPT vs. NOAI |
+| T1 | T2 | C | Extraneous Cognitive Load | full sample |  | supporting |  | 88 | 3.13 | 0.92 | −0.87 |  | < .001 | Table 8, panel ECL, col Effect size (𝑑), row GPT vs. NOAI |
+| T1 | T1 |  | Extraneous Cognitive Load | full sample |  | reference | ✓ | 91 | 3.31 | 0.85 |  |  |  | Table 8, panel ECL, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Extraneous Cognitive Load | full sample |  | main | ✓ | 88 | 3.13 | 0.92 | −0.175 |  | 0.342 | Table 8, panel ECL, col Mean difference, row GPT vs. IRIS |
+| T1 | T2 | T1 | Extraneous Cognitive Load | full sample |  | supporting |  | 88 | 3.13 | 0.92 | −0.20 |  | 0.342 | Table 8, panel ECL, col Effect size (𝑑), row GPT vs. IRIS |
+| T1 | T1 |  | Overall AI experience | full sample |  | reference | ✓ | 91 | 2.4 | 1.02 |  |  |  | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row Overall AI experience |
+| T1 | T2 | T1 | Overall AI experience | full sample |  | main | ✓ | 88 | 2.1 | 1.04 | −0.29 |  | 0.059 | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row Overall AI experience |
+| T1 | T1 |  | Ease of use | full sample |  | reference | ✓ | 91 | 3.97 | 0.95 |  |  |  | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row AI was easy to use |
+| T1 | T2 | T1 | Ease of use | full sample |  | main | ✓ | 88 | 4.36 | 0.82 | 0.45 |  | 0.003 | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row AI was easy to use |
+| T1 | T1 |  | More effective than traditional | full sample |  | reference | ✓ | 91 | 3.6 | 1.1 |  |  |  | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row More effective than traditional |
+| T1 | T2 | T1 | More effective than traditional | full sample |  | main | ✓ | 88 | 3.85 | 1.15 | 0.22 |  | 0.143 | Table 9, panel General AI Perceptions, col Cohen’s 𝑑, row More effective than traditional |
+| T1 | T1 |  | Feedback was helpful | full sample |  | reference | ✓ | 91 | 3.54 | 1.03 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Feedback was helpful |
+| T1 | T2 | T1 | Feedback was helpful | full sample |  | main | ✓ | 88 | 3.98 | 0.96 | 0.44 |  | 0.004 | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Feedback was helpful |
+| T1 | T1 |  | AI understood queries | full sample |  | reference | ✓ | 91 | 3.56 | 0.9 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row AI understood queries |
+| T1 | T2 | T1 | AI understood queries | full sample |  | main | ✓ | 88 | 3.9 | 0.86 | 0.38 |  | 0.011 | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row AI understood queries |
+| T1 | T1 |  | Helped resolve exercise issues | full sample |  | reference | ✓ | 91 | 3.49 | 1.0 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Helped resolve exercise issues |
+| T1 | T2 | T1 | Helped resolve exercise issues | full sample |  | main | ✓ | 88 | 4.08 | 0.83 | 0.63 |  | < .001 | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Helped resolve exercise issues |
+| T1 | T1 |  | Improved concept understanding | full sample |  | reference | ✓ | 91 | 3.37 | 0.93 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Improved concept understanding |
+| T1 | T2 | T1 | Improved concept understanding | full sample |  | main | ✓ | 88 | 3.86 | 1.05 | 0.49 |  | 0.001 | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row Improved concept understanding |
+| T1 | T1 |  | General helpfulness | full sample |  | reference | ✓ | 91 | 3.6 | 0.93 |  |  |  | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row General helpfulness |
+| T1 | T2 | T1 | General helpfulness | full sample |  | main | ✓ | 88 | 3.75 | 1.14 | 0.14 |  | 0.351 | Table 9, panel AI Helpfulness & Impact, col Cohen’s 𝑑, row General helpfulness |
 
-### Checks: 18 failing, 98 warnings
+### Checks: 84 failing, 239 warnings
 
-- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 366 exceeds sample_size 275
-- **fail** `estimates[E9_tab8]` source_cell_mismatch: effect 0.395 is not printed in the cited cell “−0.885” (Table 8, row “IRIS vs. NOAI”, column “Mean difference”)
-- **fail** `estimates[E10_tab8]` source_cell_mismatch: effect 0.225 is not printed in the cited cell “−0.969” (Table 8, row “GPT vs. NOAI”, column “Mean difference”)
-- **fail** `estimates[E11_tab8]` source_cell_mismatch: effect -0.17 is not printed in the cited cell “−0.084” (Table 8, row “GPT vs. IRIS”, column “Mean difference”)
-- **fail** `estimates[E14_tab8]` source_cell_mismatch: effect -0.452 is not printed in the cited cell “−0.885” (Table 8, row “IRIS vs. NOAI”, column “Mean difference”)
-- **fail** `estimates[E15_tab8]` source_cell_mismatch: effect -0.719 is not printed in the cited cell “−0.969” (Table 8, row “GPT vs. NOAI”, column “Mean difference”)
-- **fail** `estimates[E16_tab8]` source_cell_mismatch: effect -0.267 is not printed in the cited cell “−0.084” (Table 8, row “GPT vs. IRIS”, column “Mean difference”)
-- **fail** `estimates[E17_tab8]` source_cell_mismatch: effect -0.553 is not printed in the cited cell “−0.885” (Table 8, row “IRIS vs. NOAI”, column “Mean difference”)
-- **fail** `estimates[E18_tab8]` source_cell_mismatch: effect -0.729 is not printed in the cited cell “−0.969” (Table 8, row “GPT vs. NOAI”, column “Mean difference”)
-- **fail** `estimates[E19_tab8]` source_cell_mismatch: effect -0.175 is not printed in the cited cell “−0.084” (Table 8, row “GPT vs. IRIS”, column “Mean difference”)
-- **fail** `estimates[E2_tab4]` duplicate_source_cell: 2 estimates cite the same cell (Table 4, row 0, column 5): E2_tab4, E3_tab4
-- **fail** `estimates[E6_tab8]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 3, column 2): E6_tab8, E9_tab8, E14_tab8, E17_tab8
-- **fail** `estimates[E7_tab8]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 2, column 2): E7_tab8, E10_tab8, E15_tab8, E18_tab8
-- **fail** `estimates[E7_tab7]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 1, column 5): E7_tab7, E8_tab7
-- **fail** `estimates[E8_tab8]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 1, column 2): E8_tab8, E11_tab8, E16_tab8, E19_tab8
-- **fail** `estimates[E10_tab7]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 2, column 5): E10_tab7, E11_tab7
-- **fail** `estimates[E15_tab7]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 5, column 5): E15_tab7, E16_tab7
-- **fail** `estimates[E18_tab7]` duplicate_source_cell: 2 estimates cite the same cell (Table 7, row 6, column 5): E18_tab7, E19_tab7
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 57.5 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:sd` number_not_in_quote: sd = 37.36 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 57.5 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:sd` number_not_in_quote: sd = 37.36 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 39.65 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 71.84 does not appear in its quote
+- **fail** `tasks[0].results[4].stats:sd` number_not_in_quote: sd = 39.65 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 71.84 does not appear in its quote
+- **fail** `tasks[0].results[5].stats:sd` number_not_in_quote: sd = 39.65 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:mean` number_not_in_quote: mean = 71.84 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:sd` number_not_in_quote: sd = 39.65 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:mean` number_not_in_quote: mean = 71.84 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:sd` number_not_in_quote: sd = 39.65 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 3.21 does not appear in its quote
+- **fail** `tasks[0].results[13].stats:sd` number_not_in_quote: sd = 1.18 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 3.21 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:sd` number_not_in_quote: sd = 1.18 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:sd` number_not_in_quote: sd = 1.21 does not appear in its quote
+- **fail** `tasks[0].results[16].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[16].stats:sd` number_not_in_quote: sd = 1.21 does not appear in its quote
+- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[18].stats:sd` number_not_in_quote: sd = 1.21 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:sd` number_not_in_quote: sd = 1.21 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 2.82 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:sd` number_not_in_quote: sd = 0.7 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 2.82 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:sd` number_not_in_quote: sd = 0.7 does not appear in its quote
+- **fail** `tasks[0].results[23].stats:mean` number_not_in_quote: mean = 2.64 does not appear in its quote
+- **fail** `tasks[0].results[23].stats:sd` number_not_in_quote: sd = 0.65 does not appear in its quote
+- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 2.64 does not appear in its quote
+- **fail** `tasks[0].results[24].stats:sd` number_not_in_quote: sd = 0.65 does not appear in its quote
+- **fail** `tasks[0].results[26].stats:mean` number_not_in_quote: mean = 2.64 does not appear in its quote
+- **fail** `tasks[0].results[26].stats:sd` number_not_in_quote: sd = 0.65 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:mean` number_not_in_quote: mean = 2.64 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:sd` number_not_in_quote: sd = 0.65 does not appear in its quote
+- **fail** `tasks[0].results[32].stats:mean` number_not_in_quote: mean = 3.83 does not appear in its quote
+- **fail** `tasks[0].results[32].stats:sd` number_not_in_quote: sd = 0.91 does not appear in its quote
+- **fail** `tasks[0].results[33].stats:mean` number_not_in_quote: mean = 3.83 does not appear in its quote
+- **fail** `tasks[0].results[33].stats:sd` number_not_in_quote: sd = 0.91 does not appear in its quote
+- **fail** `tasks[0].results[34].stats:mean` number_not_in_quote: mean = 3.56 does not appear in its quote
+- **fail** `tasks[0].results[34].stats:sd` number_not_in_quote: sd = 1.12 does not appear in its quote
+- **fail** `tasks[0].results[35].stats:mean` number_not_in_quote: mean = 3.56 does not appear in its quote
+- **fail** `tasks[0].results[35].stats:sd` number_not_in_quote: sd = 1.12 does not appear in its quote
+- **fail** `tasks[0].results[37].stats:mean` number_not_in_quote: mean = 3.56 does not appear in its quote
+- **fail** `tasks[0].results[37].stats:sd` number_not_in_quote: sd = 1.12 does not appear in its quote
+- **fail** `tasks[0].results[38].stats:mean` number_not_in_quote: mean = 3.56 does not appear in its quote
+- **fail** `tasks[0].results[38].stats:sd` number_not_in_quote: sd = 1.12 does not appear in its quote
+- **fail** `tasks[0].results[40].stats:mean` number_not_in_quote: mean = 3.31 does not appear in its quote
+- **fail** `tasks[0].results[40].stats:sd` number_not_in_quote: sd = 0.85 does not appear in its quote
+- **fail** `tasks[0].results[41].stats:mean` number_not_in_quote: mean = 3.31 does not appear in its quote
+- **fail** `tasks[0].results[41].stats:sd` number_not_in_quote: sd = 0.85 does not appear in its quote
+- **fail** `tasks[0].results[42].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[42].stats:sd` number_not_in_quote: sd = 0.92 does not appear in its quote
+- **fail** `tasks[0].results[43].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[43].stats:sd` number_not_in_quote: sd = 0.92 does not appear in its quote
+- **fail** `tasks[0].results[45].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[45].stats:sd` number_not_in_quote: sd = 0.92 does not appear in its quote
+- **fail** `tasks[0].results[46].stats:mean` number_not_in_quote: mean = 3.13 does not appear in its quote
+- **fail** `tasks[0].results[46].stats:sd` number_not_in_quote: sd = 0.92 does not appear in its quote
+- **fail** `estimates[E9_1]` source_cell_mismatch: effect 0.395 is not printed in the cited cell “−0.885” (Table 8, row “IRIS vs. NOAI”, column “Mean difference”)
+- **fail** `estimates[E9_2]` source_cell_mismatch: effect 0.55 is not printed in the cited cell “−0.81” (Table 8, row “IRIS vs. NOAI”, column “Effect size (𝑑)”)
+- **fail** `estimates[E10_1]` source_cell_mismatch: effect 0.225 is not printed in the cited cell “−0.969” (Table 8, row “GPT vs. NOAI”, column “Mean difference”)
+- **fail** `estimates[E10_2]` source_cell_mismatch: effect 0.32 is not printed in the cited cell “−0.87” (Table 8, row “GPT vs. NOAI”, column “Effect size (𝑑)”)
+- **fail** `estimates[E11_1]` source_cell_mismatch: effect -0.17 is not printed in the cited cell “−0.084” (Table 8, row “GPT vs. IRIS”, column “Mean difference”)
+- **fail** `estimates[E11_2]` source_cell_mismatch: effect -0.25 is not printed in the cited cell “−0.07” (Table 8, row “GPT vs. IRIS”, column “Effect size (𝑑)”)
+- **fail** `estimates[E14_1]` source_cell_mismatch: effect -0.452 is not printed in the cited cell “−0.885” (Table 8, row “IRIS vs. NOAI”, column “Mean difference”)
+- **fail** `estimates[E14_2]` source_cell_mismatch: effect -0.56 is not printed in the cited cell “−0.81” (Table 8, row “IRIS vs. NOAI”, column “Effect size (𝑑)”)
+- **fail** `estimates[E15_1]` source_cell_mismatch: effect -0.719 is not printed in the cited cell “−0.969” (Table 8, row “GPT vs. NOAI”, column “Mean difference”)
+- **fail** `estimates[E15_2]` source_cell_mismatch: effect -0.77 is not printed in the cited cell “−0.87” (Table 8, row “GPT vs. NOAI”, column “Effect size (𝑑)”)
+- **fail** `estimates[E16_1]` source_cell_mismatch: effect -0.267 is not printed in the cited cell “−0.084” (Table 8, row “GPT vs. IRIS”, column “Mean difference”)
+- **fail** `estimates[E16_2]` source_cell_mismatch: effect -0.26 is not printed in the cited cell “−0.07” (Table 8, row “GPT vs. IRIS”, column “Effect size (𝑑)”)
+- **fail** `estimates[E17_1]` source_cell_mismatch: effect -0.553 is not printed in the cited cell “−0.885” (Table 8, row “IRIS vs. NOAI”, column “Mean difference”)
+- **fail** `estimates[E17_2]` source_cell_mismatch: effect -0.7 is not printed in the cited cell “−0.81” (Table 8, row “IRIS vs. NOAI”, column “Effect size (𝑑)”)
+- **fail** `estimates[E18_1]` source_cell_mismatch: effect -0.729 is not printed in the cited cell “−0.969” (Table 8, row “GPT vs. NOAI”, column “Mean difference”)
+- **fail** `estimates[E19_1]` source_cell_mismatch: effect -0.175 is not printed in the cited cell “−0.084” (Table 8, row “GPT vs. IRIS”, column “Mean difference”)
+- **fail** `estimates[E19_2]` source_cell_mismatch: effect -0.2 is not printed in the cited cell “−0.07” (Table 8, row “GPT vs. IRIS”, column “Effect size (𝑑)”)
+- **fail** `estimates[E6_1]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 3, column 2): E6_1, E9_1, E14_1, E17_1
+- **fail** `estimates[E6_2]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 3, column 3): E6_2, E9_2, E14_2, E17_2
+- **fail** `estimates[E7_1]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 2, column 2): E7_1, E10_1, E15_1, E18_1
+- **fail** `estimates[E7_2]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 2, column 3): E7_2, E10_2, E15_2, E18_2
+- **fail** `estimates[E8_1]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 1, column 2): E8_1, E11_1, E16_1, E19_1
+- **fail** `estimates[E8_2]` duplicate_source_cell: 4 estimates cite the same cell (Table 8, row 1, column 3): E8_2, E11_2, E16_2, E19_2
+- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
+- **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].stats:n` n_not_in_quote: n = 88 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[6].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
 - **warn** `tasks[0].results[14].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[16].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[19].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
 - **warn** `tasks[0].results[22].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[24].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[27].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[28].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
 - **warn** `tasks[0].results[29].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
 - **warn** `tasks[0].results[30].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[35].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[38].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
 - **warn** `tasks[0].results[41].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[43].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[46].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[47].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
 - **warn** `tasks[0].results[48].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
@@ -762,32 +839,4 @@ Boxplots without specific printed text numbers estimating values in the figure.
 - **warn** `tasks[0].results[58].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
 - **warn** `tasks[0].results[59].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
 - **warn** `tasks[0].results[60].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
-- **warn** `tasks[0].results[61].stats:n` number_on_page_not_in_quote: n = 91 is on the cited page but not in the quote
-- **warn** `tasks[0].results[62].stats:n` number_on_page_not_in_quote: n = 88 is on the cited page but not in the quote
-- **info** `exhibits[Table 4].panels[0].rows[2]` exhibit_row_unreferenced: row “Code Comprehension” of Table 4 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “Test” of Table 4 is never cited although the panel is in use
-- **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “Test Statistic (𝐹)” of Table 4 is never cited although the panel is in use
-- **warn** `exhibits[Table 4].panels[0].header[3]` exhibit_column_unreferenced: column “Effect Size (𝜂2 𝑔)” of Table 4 is never cited although the panel is in use
-- **warn** `exhibits[Table 4].panels[0].header[4]` exhibit_column_unreferenced: column “𝑝-value” of Table 4 is never cited although the panel is in use
-- **warn** `exhibits[Table 4].panels[0].header[7]` exhibit_column_unreferenced: column “NOAI (n = 96)” of Table 4 is never cited although the panel is in use
-- **warn** `exhibits[Table 5].panels[0].header[2]` exhibit_column_unreferenced: column “Effect size (𝑑)” of Table 5 is never cited although the panel is in use
-- **warn** `exhibits[Table 5].panels[0].header[3]` exhibit_column_unreferenced: column “𝑝-value” of Table 5 is never cited although the panel is in use
-- **warn** `exhibits[Table 7].panels[0].header[1]` exhibit_column_unreferenced: column “Test” of Table 7 is never cited although the panel is in use
-- **warn** `exhibits[Table 7].panels[0].header[2]` exhibit_column_unreferenced: column “Test Statistic (𝐹)” of Table 7 is never cited although the panel is in use
-- **warn** `exhibits[Table 7].panels[0].header[3]` exhibit_column_unreferenced: column “Effect size (𝜂2 𝑔)” of Table 7 is never cited although the panel is in use
-- **warn** `exhibits[Table 7].panels[0].header[4]` exhibit_column_unreferenced: column “𝑝-value” of Table 7 is never cited although the panel is in use
-- **warn** `exhibits[Table 7].panels[0].header[7]` exhibit_column_unreferenced: column “NOAI (n = 96)” of Table 7 is never cited although the panel is in use
-- **warn** `exhibits[Table 8].panels[0].rows[7]` exhibit_row_unreferenced: row “IRIS vs. NOAI” of Table 8 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 8].panels[0].rows[11]` exhibit_row_unreferenced: row “IRIS vs. NOAI” of Table 8 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 8].panels[0].header[1]` exhibit_column_unreferenced: column “Test” of Table 8 is never cited although the panel is in use
-- **warn** `exhibits[Table 8].panels[0].header[3]` exhibit_column_unreferenced: column “Effect size (𝑑)” of Table 8 is never cited although the panel is in use
-- **warn** `exhibits[Table 8].panels[0].header[4]` exhibit_column_unreferenced: column “𝑝-value” of Table 8 is never cited although the panel is in use
-- **warn** `exhibits[Table 9].panels[0].header[1]` exhibit_column_unreferenced: column “Statistic (𝑡)” of Table 9 is never cited although the panel is in use
-- **warn** `exhibits[Table 9].panels[0].header[3]` exhibit_column_unreferenced: column “𝑝-value” of Table 9 is never cited although the panel is in use
-- **warn** `exhibits[Table 9].panels[0].header[4]` exhibit_column_unreferenced: column “ChatGPT (n = 88)” of Table 9 is never cited although the panel is in use
-- **warn** `exhibits[Table 9].panels[0].header[5]` exhibit_column_unreferenced: column “Iris (n = 91)” of Table 9 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_GENHELP
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_TRAD
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_RESOLVE
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_EXP
 - …

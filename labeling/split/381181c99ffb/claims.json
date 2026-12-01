@@ -2,15 +2,15 @@
  "record_id": "381181c99ffb",
  "title": "AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice",
  "status": "done",
- "at": "2026-11-17 12:37",
+ "at": "2026-11-30 23:25",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 26695,
-  "output_tokens": 951,
-  "thinking_tokens": 11674
+  "input_tokens": 40502,
+  "output_tokens": 1173,
+  "thinking_tokens": 12267
  },
- "cost": 0.20489,
+ "cost": 0.242284,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -118,15 +118,8 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_1",
-    "est_5",
-    "est_9",
-    "est_11",
-    "est_2",
-    "est_6",
-    "est_12",
-    "est_97",
-    "est_98"
+    "E_T_V_O1_pooled_main",
+    "E_T_o_O1_pooled_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -136,7 +129,7 @@
      "value": 4.0,
      "from": "I37",
      "found": "rounded",
-     "in": "est_1",
+     "in": "E_T_V_O1_pooled_main",
      "field": "mean_ref"
     },
     {
@@ -152,7 +145,7 @@
      "value": 4.0,
      "from": "I38",
      "found": "rounded",
-     "in": "est_1",
+     "in": "E_T_V_O1_pooled_main",
      "field": "mean_ref"
     }
    ],
@@ -178,15 +171,18 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_73",
-    "est_75",
-    "est_76",
-    "est_77",
-    "est_78",
-    "est_81",
-    "est_82",
-    "est_83",
-    "est_84"
+    "E_T1_V_O9_main",
+    "E_T1_o_O9_main",
+    "E_T2_V_O9_main",
+    "E_T2_o_O9_main",
+    "E_T3_V_O9_1",
+    "E_T3_o_O9_1",
+    "E_T4_V_O9_1",
+    "E_T4_o_O9_1",
+    "E_T5_V_O9_main",
+    "E_T5_o_O9_main",
+    "E_T6_V_O9_main",
+    "E_T6_o_O9_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -195,15 +191,15 @@
      "number": "4",
      "value": 4.0,
      "from": "I38",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "rounded",
+     "in": "E_T4_o_O9_1",
+     "field": "quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/1",
-   "flag": null
+   "numbers_found": "1/1",
+   "flag": "every stated number printed, but not called exact"
   },
   {
    "id": "A7",
@@ -227,28 +223,29 @@
    "intro_has_number": false,
    "note": "The introduction restates the productivity finding generally as speed improvements but omits the specific percentages and task count.",
    "estimate_ids": [
-    "est_85",
-    "est_87",
-    "est_88",
-    "est_89",
-    "est_90",
-    "est_91",
-    "est_92",
-    "est_93",
-    "est_94",
-    "est_95",
-    "est_96"
+    "E_T1_V_O11_pct",
+    "E_T1_o_O11_pct",
+    "E_T2_V_O11_pct",
+    "E_T2_o_O11_pct",
+    "E_T3_V_O11_2",
+    "E_T3_o_O11_2",
+    "E_T4_V_O11_2",
+    "E_T4_o_O11_2",
+    "E_T5_V_O11_supp",
+    "E_T5_o_O11_supp",
+    "E_T6_V_O11_supp",
+    "E_T6_o_O11_pct"
    ],
    "coverage": "partial",
-   "why": "The record shows significant improvements in five out of six tasks, but it prints the productivity effects in absolute index values (score per time fraction), not as the 50% and 130% percentage gains stated in the claim, which are computed relative to the reference means.",
+   "why": "The record prints percentage changes like 48.8% and 131.4% rather than exactly 50% and 130%. It also lacks an explicit count of 'five' out of 'six' tasks.",
    "number_checks": [
     {
      "number": "six",
      "value": 6.0,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_87",
-     "field": "se"
+     "found": "rounded",
+     "in": "E_T1_o_O11_pct",
+     "field": "quote"
     },
     {
      "number": "50%",
@@ -299,14 +296,13 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_5",
-    "est_6",
-    "est_11",
-    "est_12",
-    "est_17",
-    "est_29",
-    "est_30",
-    "est_36"
+    "E_T3_V_O1_main",
+    "E_T3_o_O1_main",
+    "E_T6_V_O1_main",
+    "E_T6_o_O1_main",
+    "E_T3_V_O2_main",
+    "E_T3_o_O3_main",
+    "E_T6_o_O3_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -316,7 +312,7 @@
      "value": 1.0,
      "from": "I43",
      "found": "exact",
-     "in": "est_5",
+     "in": "E_T3_V_O1_main",
      "field": "effect_reported"
     },
     {
@@ -324,7 +320,7 @@
      "value": 2.0,
      "from": "I47",
      "found": "rounded",
-     "in": "est_11",
+     "in": "E_T6_V_O1_main",
      "field": "sd_ref"
     }
    ],
@@ -365,10 +361,10 @@
    "intro_has_number": true,
    "note": "Mixes findings with an implication.",
    "estimate_ids": [
-    "est_102"
+    "E_T_o_O3_pooled_main"
    ],
    "coverage": "partial",
-   "why": "The record prints no numeric estimates for the number of hallucinations to match the 3 and 11 stated in the introduction, as the corresponding figure does not print numbers.",
+   "why": "The record supports the improvement in analytical depth for o1-preview, but lacks any estimates for the aggregate hallucination counts (3 and 11) stated in the introduction.",
    "number_checks": [
     {
      "number": "3",
@@ -391,7 +387,7 @@
      "value": 2.0,
      "from": "I54",
      "found": "rounded",
-     "in": "est_102",
+     "in": "E_T_o_O3_pooled_main",
      "field": "sd_ref"
     }
    ],
@@ -854,188 +850,196 @@
   }
  ],
  "estimates_claimed": {
-  "est_1": [
+  "E_T_V_O1_pooled_main": [
    "A5"
   ],
-  "est_5": [
-   "A5",
-   "A8"
-  ],
-  "est_9": [
+  "E_T_o_O1_pooled_main": [
    "A5"
   ],
-  "est_11": [
-   "A5",
+  "E_T1_V_O9_main": [
+   "A6"
+  ],
+  "E_T1_o_O9_main": [
+   "A6"
+  ],
+  "E_T2_V_O9_main": [
+   "A6"
+  ],
+  "E_T2_o_O9_main": [
+   "A6"
+  ],
+  "E_T3_V_O9_1": [
+   "A6"
+  ],
+  "E_T3_o_O9_1": [
+   "A6"
+  ],
+  "E_T4_V_O9_1": [
+   "A6"
+  ],
+  "E_T4_o_O9_1": [
+   "A6"
+  ],
+  "E_T5_V_O9_main": [
+   "A6"
+  ],
+  "E_T5_o_O9_main": [
+   "A6"
+  ],
+  "E_T6_V_O9_main": [
+   "A6"
+  ],
+  "E_T6_o_O9_main": [
+   "A6"
+  ],
+  "E_T1_V_O11_pct": [
+   "A7"
+  ],
+  "E_T1_o_O11_pct": [
+   "A7"
+  ],
+  "E_T2_V_O11_pct": [
+   "A7"
+  ],
+  "E_T2_o_O11_pct": [
+   "A7"
+  ],
+  "E_T3_V_O11_2": [
+   "A7"
+  ],
+  "E_T3_o_O11_2": [
+   "A7"
+  ],
+  "E_T4_V_O11_2": [
+   "A7"
+  ],
+  "E_T4_o_O11_2": [
+   "A7"
+  ],
+  "E_T5_V_O11_supp": [
+   "A7"
+  ],
+  "E_T5_o_O11_supp": [
+   "A7"
+  ],
+  "E_T6_V_O11_supp": [
+   "A7"
+  ],
+  "E_T6_o_O11_pct": [
+   "A7"
+  ],
+  "E_T3_V_O1_main": [
    "A8"
   ],
-  "est_2": [
-   "A5"
-  ],
-  "est_6": [
-   "A5",
+  "E_T3_o_O1_main": [
    "A8"
   ],
-  "est_12": [
-   "A5",
+  "E_T6_V_O1_main": [
    "A8"
   ],
-  "est_97": [
-   "A5"
-  ],
-  "est_98": [
-   "A5"
-  ],
-  "est_73": [
-   "A6"
-  ],
-  "est_75": [
-   "A6"
-  ],
-  "est_76": [
-   "A6"
-  ],
-  "est_77": [
-   "A6"
-  ],
-  "est_78": [
-   "A6"
-  ],
-  "est_81": [
-   "A6"
-  ],
-  "est_82": [
-   "A6"
-  ],
-  "est_83": [
-   "A6"
-  ],
-  "est_84": [
-   "A6"
-  ],
-  "est_85": [
-   "A7"
-  ],
-  "est_87": [
-   "A7"
-  ],
-  "est_88": [
-   "A7"
-  ],
-  "est_89": [
-   "A7"
-  ],
-  "est_90": [
-   "A7"
-  ],
-  "est_91": [
-   "A7"
-  ],
-  "est_92": [
-   "A7"
-  ],
-  "est_93": [
-   "A7"
-  ],
-  "est_94": [
-   "A7"
-  ],
-  "est_95": [
-   "A7"
-  ],
-  "est_96": [
-   "A7"
-  ],
-  "est_17": [
+  "E_T6_o_O1_main": [
    "A8"
   ],
-  "est_29": [
+  "E_T3_V_O2_main": [
    "A8"
   ],
-  "est_30": [
+  "E_T3_o_O3_main": [
    "A8"
   ],
-  "est_36": [
+  "E_T6_o_O3_main": [
    "A8"
   ],
-  "est_102": [
+  "E_T_o_O3_pooled_main": [
    "A9"
   ]
  },
  "main_unclaimed": [
-  "est_3",
-  "est_4",
-  "est_7",
-  "est_8",
-  "est_10",
-  "est_13",
-  "est_14",
-  "est_15",
-  "est_16",
-  "est_18",
-  "est_19",
-  "est_20",
-  "est_21",
-  "est_22",
-  "est_23",
-  "est_24",
-  "est_25",
-  "est_26",
-  "est_27",
-  "est_28",
-  "est_31",
-  "est_32",
-  "est_33",
-  "est_34",
-  "est_35",
-  "est_37",
-  "est_38",
-  "est_39",
-  "est_40",
-  "est_41",
-  "est_42",
-  "est_43",
-  "est_44",
-  "est_45",
-  "est_46",
-  "est_47",
-  "est_48",
-  "est_49",
-  "est_50",
-  "est_51",
-  "est_52",
-  "est_53",
-  "est_54",
-  "est_55",
-  "est_56",
-  "est_57",
-  "est_58",
-  "est_59",
-  "est_60",
-  "est_61",
-  "est_62",
-  "est_63",
-  "est_64",
-  "est_65",
-  "est_66",
-  "est_67",
-  "est_68",
-  "est_69",
-  "est_70",
-  "est_71",
-  "est_72",
-  "est_74",
-  "est_79",
-  "est_80",
-  "est_86",
-  "est_99",
-  "est_100",
-  "est_101",
-  "est_103",
-  "est_104",
-  "est_105",
-  "est_106",
-  "est_107",
-  "est_108"
+  "E_T_V_O2_pooled_main",
+  "E_T_o_O2_pooled_main",
+  "E_T_V_O3_pooled_main",
+  "E_T_V_O4_pooled_main",
+  "E_T_o_O4_pooled_main",
+  "E_T_V_O5_pooled_main",
+  "E_T_o_O5_pooled_main",
+  "E_T_V_O6_pooled_main",
+  "E_T_o_O6_pooled_main",
+  "E_T1_V_O1_main",
+  "E_T1_o_O1_main",
+  "E_T1_V_O2_main",
+  "E_T1_o_O2_main",
+  "E_T1_V_O3_main",
+  "E_T1_o_O3_main",
+  "E_T1_V_O4_main",
+  "E_T1_o_O4_main",
+  "E_T1_V_O5_main",
+  "E_T1_o_O5_main",
+  "E_T1_V_O6_main",
+  "E_T1_o_O6_main",
+  "E_T1_V_O11_main",
+  "E_T1_o_O11_main",
+  "E_T2_V_O1_main",
+  "E_T2_o_O1_main",
+  "E_T2_V_O2_main",
+  "E_T2_o_O2_main",
+  "E_T2_V_O3_main",
+  "E_T2_o_O3_main",
+  "E_T2_V_O4_main",
+  "E_T2_o_O4_main",
+  "E_T2_V_O5_main",
+  "E_T2_o_O5_main",
+  "E_T2_V_O6_main",
+  "E_T2_o_O6_main",
+  "E_T2_V_O11_main",
+  "E_T2_o_O11_main",
+  "E_T3_o_O2_main",
+  "E_T3_V_O3_main",
+  "E_T3_V_O4_main",
+  "E_T3_o_O4_main",
+  "E_T3_V_O5_main",
+  "E_T3_o_O5_main",
+  "E_T3_V_O6_1",
+  "E_T3_o_O6_1",
+  "E_T3_V_O11_1",
+  "E_T3_o_O11_1",
+  "E_T4_V_O1_2",
+  "E_T4_o_O1_2",
+  "E_T4_V_O2_1",
+  "E_T4_o_O2_1",
+  "E_T4_V_O3_1",
+  "E_T4_o_O3_1",
+  "E_T4_V_O4_1",
+  "E_T4_o_O4_1",
+  "E_T4_V_O5_1",
+  "E_T4_o_O5_1",
+  "E_T4_V_O6_1",
+  "E_T4_o_O6_1",
+  "E_T4_V_O11_1",
+  "E_T4_o_O11_1",
+  "E_T5_V_O1_2",
+  "E_T5_o_O1_2",
+  "E_T5_V_O2_1",
+  "E_T5_o_O2_1",
+  "E_T5_V_O3_main",
+  "E_T5_o_O3_main",
+  "E_T5_V_O4_main",
+  "E_T5_o_O4_main",
+  "E_T5_V_O5_main",
+  "E_T5_o_O5_main",
+  "E_T5_V_O6_main",
+  "E_T5_o_O6_main",
+  "E_T5_V_O11_main",
+  "E_T5_o_O11_main",
+  "E_T6_V_O2_main",
+  "E_T6_o_O2_main",
+  "E_T6_V_O3_main",
+  "E_T6_V_O4_main",
+  "E_T6_o_O4_main",
+  "E_T6_V_O5_main",
+  "E_T6_o_O5_main",
+  "E_T6_V_O6_main",
+  "E_T6_o_O6_main",
+  "E_T6_V_O11_main",
+  "E_T6_o_O11_main"
  ],
  "counts": {
   "sentences": 9,
@@ -1049,6 +1053,6 @@
   "partial": 2,
   "none": 0,
   "numbers_stated": 12,
-  "numbers_found": 6
+  "numbers_found": 7
  }
 }

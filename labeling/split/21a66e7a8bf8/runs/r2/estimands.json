@@ -1,266 +1,229 @@
 {
  "tasks": [
   {
-   "quote": "Participants were asked to generate creative ideas using an established task, namely, the Alternative Uses Test (AUT)",
+   "quote": "Participants were asked to generate creative ideas using an established task, namely, the Alternative Uses Test (AUT) [31], which involves repurposing existing objects (i.e., finding new applications for car sensors).",
    "page": 3,
    "task_id": "T1",
    "name": "Alternative Uses Test (AUT)",
-   "description": "Participants repurposed existing features of cars for entirely new uses beyond their original purpose.",
-   "sample": "U.K. participants recruited via Prolific",
+   "description": "Participants generate a creative way to repurpose existing features of cars for entirely new uses beyond their original purpose in vehicles.",
+   "sample": "N = 486 participants from the U.K. recruited via Prolific",
    "check": "page"
   },
   {
-   "quote": "we adapted the product ideation task from Girotra et al. [28], asking participants to generate a product idea for a physical good that is targeted for university students in the United Kingdom",
+   "quote": "Specifically, we adapted the product ideation task from Girotra et al. [28], asking participants to generate a product idea for a physical good that is targeted for university students in the United Kingdom, with a retail price of less than GBP 40.",
    "page": 10,
    "task_id": "T2",
-   "name": "Product Ideation",
-   "description": "Participants generated a product idea for a physical good targeted at U.K. university students, with a retail price under GBP 40.",
-   "sample": "Participants recruited via Prolific",
+   "name": "Product ideation",
+   "description": "Participants generate a product idea for a physical good targeted for university students in the United Kingdom with a retail price of less than GBP 40.",
+   "sample": "N = 640 participants recruited via Prolific",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "a control group without any LLM support.",
-   "page": 3,
+   "quote": "Control (C): Participants generated and refined their idea without any LLM support.",
+   "page": 7,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Control (Study 1)",
+   "label": "Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No LLM assistance",
-   "sample": "Participants in the control group",
+   "treatment": "Generated and refined idea without any LLM support",
+   "sample": "Participants",
    "n": 99,
-   "n_quote": "C Control 99",
+   "n_quote": "C Control 99 2.68",
    "n_page": 12,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "Participants in both the model-led and human-led conditions first generated an initial idea without any LLM assistance.",
+   "quote": "Model-led LLM (M): Participants provided an initial idea (max. 10 words). ... A one-shot prompt was used to enhance originality and usefulness, after which participants could refine the model’s output before submitting.",
    "page": 6,
    "arm_id": "C2",
    "task_ids": [
     "T1"
    ],
-   "label": "Initial Idea (Question-mode)",
+   "label": "Model-led LLM",
    "is_reference": true,
-   "control_type": "no_ai_prior",
-   "treatment": "No LLM assistance prior to treatment",
-   "sample": "Participants assigned to Question-mode",
-   "n": 96,
-   "n_quote": "Q Question Mode 96",
+   "control_type": "other_ai",
+   "treatment": "Model generated ideas via a one-shot prompt to enhance originality and usefulness",
+   "sample": "Participants",
+   "n": 101,
+   "n_quote": "M Model-Led 101 3.11",
    "n_page": 12,
-   "check": "page",
+   "check": "fragments",
    "n_check": "page"
   },
   {
-   "quote": "Participants in both the model-led and human-led conditions first generated an initial idea without any LLM assistance.",
-   "page": 6,
+   "quote": "Question-mode (Q): The LLM generated three alternative ideas in the first phase ... After participants selected one idea, the model asked targeted questions in the second phase to develop the idea further.",
+   "page": 7,
    "arm_id": "C3",
    "task_ids": [
     "T1"
    ],
-   "label": "Initial Idea (Suggestion-mode)",
+   "label": "Question-mode",
    "is_reference": true,
-   "control_type": "no_ai_prior",
-   "treatment": "No LLM assistance prior to treatment",
-   "sample": "Participants assigned to Suggestion-mode",
-   "n": 95,
-   "n_quote": "S Suggestion Mode 95",
+   "control_type": "other_ai",
+   "treatment": "LLM generated three alternative ideas using analogical reasoning, then asked targeted questions to develop the selected idea",
+   "sample": "Participants",
+   "n": 96,
+   "n_quote": "Q Question Mode 96 2.96",
    "n_page": 12,
-   "check": "page",
+   "check": "fragments",
    "n_check": "page"
   },
   {
-   "quote": "Participants in both the model-led and human-led conditions first generated an initial idea without any LLM assistance.",
+   "quote": "Suggestion-mode (S): The LLM generated three alternative ideas in the first phase and three elaboration suggestions in the second phase. Participants refined the idea independently.",
    "page": 6,
    "arm_id": "C4",
    "task_ids": [
     "T1"
    ],
-   "label": "Initial Idea (Model-led)",
+   "label": "Suggestion-mode",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "LLM generated three alternative ideas and three elaboration suggestions",
+   "sample": "Participants",
+   "n": 95,
+   "n_quote": "S Suggestion Mode 95 2.78",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Vanilla LLM (V): Same chat interface as in the question-mode, but without additional system prompts or intervention logic.",
+   "page": 7,
+   "arm_id": "C5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Vanilla LLM",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "LLM provided with no specific system prompt or intervention logic",
+   "sample": "Participants",
+   "n": 95,
+   "n_quote": "V Vanilla 95 2.70",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants in both the model-led and human-led conditions first generated an initial idea without any LLM assistance.",
+   "page": 6,
+   "arm_id": "C6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Initial ideas",
    "is_reference": true,
    "control_type": "no_ai_prior",
-   "treatment": "No LLM assistance prior to treatment",
-   "sample": "Participants assigned to Model-led",
-   "n": 101,
-   "n_quote": "M Model-Led 101",
-   "n_page": 12,
-   "check": "page",
-   "n_check": "page"
+   "treatment": "Initial idea generation without LLM assistance",
+   "sample": "Participants assigned to AI conditions",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
   },
   {
-   "quote": "a human-led question-mode, where the LLM asked reflective questions that should trigger human thinking",
-   "page": 3,
-   "arm_id": "T1",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Question-mode (Study 1)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM asked reflective questions for idea elaboration",
-   "sample": "Participants in the question-mode group",
-   "n": 96,
-   "n_quote": "Q Question Mode 96",
-   "n_page": 12,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "a human-led suggestion-mode, where the LLM provided tips to refine the idea",
-   "page": 3,
-   "arm_id": "T2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Suggestion-mode (Study 1)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM provided specific suggestions to refine the idea",
-   "sample": "Participants in the suggestion-mode group",
-   "n": 95,
-   "n_quote": "S Suggestion Mode 95",
-   "n_page": 12,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "a model-led mode in which LLMs proactively refined participants’ ideas",
-   "page": 3,
-   "arm_id": "T3",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Model-led (Study 1)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM generated a refined idea from a one-shot prompt",
-   "sample": "Participants in the model-led group",
-   "n": 101,
-   "n_quote": "M Model-Led 101",
-   "n_page": 12,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "a vanilla LLM, with the default behavior of the LLM that was left unchanged",
-   "page": 3,
-   "arm_id": "T4",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Vanilla LLM (Study 1)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM with default chat behavior",
-   "sample": "Participants in the vanilla group",
-   "n": 95,
-   "n_quote": "V Vanilla 95",
-   "n_page": 12,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "Our final sample in the validation study consisted of 𝑁 = 640 participants across six conditions.",
-   "page": 11,
-   "arm_id": "C5",
+   "quote": "Control No AI assistance provided. Participants work independently on the creativity task without any chatbot interaction.",
+   "page": 19,
+   "arm_id": "C7",
    "task_ids": [
     "T2"
    ],
    "label": "Control (Study 2)",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No LLM assistance",
-   "sample": "Participants in the validation study control group",
+   "treatment": "No AI assistance provided",
+   "sample": "Participants",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Our final sample in the validation study consisted of 𝑁 = 640 participants across six conditions.",
+   "quote": "Model-led (one-shot) System Prompt: “<Your task> Your task is to take the user’s input and write an idea by the following criteria",
+   "page": 20,
+   "arm_id": "C8",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Model-led one-shot",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Model rewrites initial idea via a one-shot prompt",
+   "sample": "Participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We also implemented an additional model-led iterative condition. This condition mirrored the multi-step structure used in the suggestion-mode and question-mode",
    "page": 11,
-   "arm_id": "T5",
+   "arm_id": "C9",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Model-led iterative",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Model provided suggestions in the exploration stage and elaboration stage automatically",
+   "sample": "Participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Feedback (Question-mode) Exploration Phase: “<Your task:> You act as a creative thought partner. The user has shared an idea and your goal is to help the user explore unexpected and novel ideas",
+   "page": 20,
+   "arm_id": "C10",
    "task_ids": [
     "T2"
    ],
    "label": "Question-mode (Study 2)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM asked questions as feedback",
-   "sample": "Participants in the validation study question-mode group",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "LLM acts as a creative thought partner and asks reflective questions",
+   "sample": "Participants",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Our final sample in the validation study consisted of 𝑁 = 640 participants across six conditions.",
-   "page": 11,
-   "arm_id": "T6",
+   "quote": "Suggestion-mode Exploration Phase: “You are an expert in facilitating creative idea development through suggestions. The user has shared an idea for the task",
+   "page": 20,
+   "arm_id": "C11",
    "task_ids": [
     "T2"
    ],
    "label": "Suggestion-mode (Study 2)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM provided suggestions to refine product idea",
-   "sample": "Participants in the validation study suggestion-mode group",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "LLM provides specific suggestions for alternative creative ideas",
+   "sample": "Participants",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Our final sample in the validation study consisted of 𝑁 = 640 participants across six conditions.",
-   "page": 11,
-   "arm_id": "T7",
-   "task_ids": [
-    "T2"
-   ],
-   "label": "Model-led one-shot (Study 2)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM proactively refined product idea in one shot",
-   "sample": "Participants in the validation study model-led one-shot group",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "We also implemented an additional model-led iterative condition.",
-   "page": 11,
-   "arm_id": "T8",
-   "task_ids": [
-    "T2"
-   ],
-   "label": "Model-led iterative (Study 2)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM proactively refined ideas in multiple steps",
-   "sample": "Participants in the validation study model-led iterative group",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "Our final sample in the validation study consisted of 𝑁 = 640 participants across six conditions.",
-   "page": 11,
-   "arm_id": "T9",
+   "quote": "participants interacting with both human-led modes showed significantly higher perceived ownership compared to those interacting with model-led and vanilla modes.",
+   "page": 13,
+   "arm_id": "C12",
    "task_ids": [
     "T2"
    ],
    "label": "Vanilla LLM (Study 2)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "LLM with default chat behavior",
-   "sample": "Participants in the validation study vanilla group",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Vanilla LLM mode",
+   "sample": "Participants",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -271,11 +234,11 @@
   {
    "quote": "For each idea, we averaged the originality and usefulness ratings across all raters to obtain a single idea quality score.",
    "page": 7,
-   "outcome_id": "O_IQ",
+   "outcome_id": "out_quality",
    "measure": "Idea quality",
-   "unit": "scale",
+   "unit": "1-7 scale",
    "direction": "up",
-   "how_measured": "Graded by domain experts (Study 1) or student raters (Study 2) combining originality and usefulness on a 7-point scale.",
+   "how_measured": "Four domain experts rated all ideas independently on an originality and usefulness scale",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
@@ -285,30 +248,30 @@
    "check": "page"
   },
   {
-   "quote": "measured per-idea diversity as the cosine distance to the leave-one-out centroid (mean of all other embeddings) within the same experimental condition.",
+   "quote": "We generated embeddings with OpenAI’s text-embedding-3-large model and ... measured per-idea diversity as the cosine distance to the leave-one-out centroid",
    "page": 7,
-   "outcome_id": "O_ID",
+   "outcome_id": "out_diversity",
    "measure": "Idea diversity",
    "unit": "cosine distance",
    "direction": "up",
-   "how_measured": "Computed using text embeddings (cosine distance to the centroid of all other ideas in the condition).",
+   "how_measured": "Cosine distance to the leave-one-out centroid of all other embeddings within the same experimental condition",
    "finding_type": "performance_dispersion",
    "measure_kind": "dispersion",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page",
+   "check": "fragments",
    "finding_type_model": "output_diversity"
   },
   {
    "quote": "We measured perceived idea ownership with five items adapted from Qin et al. [66]. Participants indicate their ratings on a 7-point Likert scale",
    "page": 7,
-   "outcome_id": "O_PIO",
+   "outcome_id": "out_ownership",
    "measure": "Perceived idea ownership",
-   "unit": "scale",
+   "unit": "1-7 scale",
    "direction": "up",
-   "how_measured": "Self-reported by participants via a 5-item questionnaire on a 7-point Likert scale.",
+   "how_measured": "Self-reported on a 7-point Likert scale based on five items",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -320,437 +283,351 @@
   {
    "quote": "To measure perceived cognitive workload, we adapted two items from the NASA-TLX [32], namely, perceived mental demand and effort.",
    "page": 7,
-   "outcome_id": "O_PCW",
+   "outcome_id": "out_workload",
    "measure": "Perceived cognitive workload",
-   "unit": "scale",
+   "unit": "0-100 scale",
    "direction": "down",
-   "how_measured": "Self-reported on a 0-100 slider scale.",
+   "how_measured": "Self-reported on a 0-100 slider scale based on two items from NASA-TLX",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "we added a single intention-to-buy item to the rating instrument [28].",
-   "page": 11,
-   "outcome_id": "O_PI",
-   "measure": "Purchase intent",
-   "unit": "scale",
-   "direction": "up",
-   "how_measured": "Rated by student evaluators on a 1-7 scale.",
-   "finding_type": "productivity_quality",
-   "measure_kind": "rating",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Attribution of creative thinking was assessed with the question “Who did more of the creative thinking required to develop the idea?”",
-   "page": 28,
-   "outcome_id": "O_ACT",
-   "measure": "Attribution of creative thinking",
-   "unit": "scale",
-   "direction": "neutral",
-   "how_measured": "Self-reported rating where 0 = Human and 100 = AI.",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "we derived a five-level ordinal scale of elaboration depth, ranging from Level 1 (AI-led echo, no new input) to Level 5",
-   "page": 7,
-   "outcome_id": "O_ED",
-   "measure": "Elaboration depth",
-   "unit": "scale",
-   "direction": "up",
-   "how_measured": "Qualitatively coded into a 5-level ordinal scale based on chat logs.",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "elaboration_depth",
    "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Participants interacting with the question-mode (H1a: 𝑡 (481) = 2.49, 𝑝 = .020, 𝑑 = 0.36) and the model-led mode... produced significantly higher quality ideas compared to the control",
+   "quote": "Participants interacting with the question-mode (H1a: ... ) and the model-led mode (H1c: ...) produced significantly higher quality ideas compared to the control condition without support.",
    "page": 8,
-   "estimand_id": "E_S1_IQ_Q",
+   "estimand_id": "est_q_vs_c_qual",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "C3",
    "vs_arm_id": "C",
-   "outcome_id": "O_IQ",
+   "outcome_id": "out_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
-    "Figure 3",
-    "Table 14"
+    "Table 14",
+    "Figure 3"
    ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Control (Study 1) on Idea quality.",
+   "statement": "In Alternative Uses Test (AUT), Question-mode versus Control on idea quality",
    "check": "fragments"
   },
   {
-   "quote": "participants interacting with the suggestion-mode LLM (H1b: 𝑡 (481) = 0.91, 𝑝 = .366, 𝑑 = 0.13) and the vanilla LLM... did not produce significantly higher quality ideas compared to the control",
+   "quote": "In contrast, participants interacting with the suggestion-mode LLM (H1b: ...) and the vanilla LLM (H1d: ...) did not produce significantly higher quality ideas compared to the control condition without support.",
    "page": 8,
-   "estimand_id": "E_S1_IQ_S",
+   "estimand_id": "est_s_vs_c_qual",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "C4",
    "vs_arm_id": "C",
-   "outcome_id": "O_IQ",
+   "outcome_id": "out_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
-    "Figure 3",
-    "Table 14"
+    "Table 14",
+    "Figure 3"
    ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Control (Study 1) on Idea quality.",
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Control on idea quality",
    "check": "fragments"
   },
   {
-   "quote": "the model-led mode (H1c: 𝑡 (481) = 3.86, 𝑝 < .001, 𝑑 = 0.55) produced significantly higher quality ideas compared to the control condition without support.",
+   "quote": "Participants interacting with the question-mode (H1a: ... ) and the model-led mode (H1c: ...) produced significantly higher quality ideas compared to the control condition without support.",
    "page": 8,
-   "estimand_id": "E_S1_IQ_M",
+   "estimand_id": "est_m_vs_c_qual",
    "task_id": "T1",
-   "arm_id": "T3",
+   "arm_id": "C2",
    "vs_arm_id": "C",
-   "outcome_id": "O_IQ",
+   "outcome_id": "out_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
-    "Figure 3",
-    "Table 14"
+    "Table 14",
+    "Figure 3"
    ],
-   "statement": "In Alternative Uses Test (AUT), Model-led (Study 1) versus Control (Study 1) on Idea quality.",
-   "check": "page"
+   "statement": "In Alternative Uses Test (AUT), Model-led LLM versus Control on idea quality",
+   "check": "fragments"
   },
   {
-   "quote": "and the vanilla LLM (H1d: 𝑡 (481) = 0.13, 𝑝 = .449, 𝑑 = 0.02) did not produce significantly higher quality ideas compared to the control condition",
+   "quote": "In contrast, participants interacting with the suggestion-mode LLM (H1b: ...) and the vanilla LLM (H1d: ...) did not produce significantly higher quality ideas compared to the control condition without support.",
    "page": 8,
-   "estimand_id": "E_S1_IQ_V",
+   "estimand_id": "est_v_vs_c_qual",
    "task_id": "T1",
-   "arm_id": "T4",
+   "arm_id": "C5",
    "vs_arm_id": "C",
-   "outcome_id": "O_IQ",
+   "outcome_id": "out_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
-    "Figure 3",
-    "Table 14"
+    "Table 14",
+    "Figure 3"
    ],
-   "statement": "In Alternative Uses Test (AUT), Vanilla LLM (Study 1) versus Control (Study 1) on Idea quality.",
-   "check": "page"
+   "statement": "In Alternative Uses Test (AUT), Vanilla LLM versus Control on idea quality",
+   "check": "fragments"
   },
   {
-   "quote": "participants using the question-mode LLM showed significantly higher diversity compared to the model-led LLM (H2a: 𝑡 (481) = 5.33, 𝑝 < .001, 𝑑 = 0.76).",
+   "quote": "As expected, participants using the question-mode LLM showed significantly higher diversity compared to the model-led LLM (H2a: ...).",
    "page": 8,
-   "estimand_id": "E_S1_ID_QvM",
+   "estimand_id": "est_q_vs_m_div",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T3",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 15"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Model-led (Study 1) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "no significant differences in diversity were found between participants using the question-mode LLM and the vanilla LLM (H2b: 𝑡 (481) = 0.02, 𝑝 = .983, 𝑑 = 0.003).",
-   "page": 8,
-   "estimand_id": "E_S1_ID_QvV",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T4",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 15"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Vanilla LLM (Study 1) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "suggestion-mode did not enhance idea diversity, as it showed no significant advantage over either the model-led (H3a: 𝑡 (481) = 1.87, 𝑝 = .093, 𝑑 = 0.29)",
-   "page": 8,
-   "estimand_id": "E_S1_ID_SvM",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T3",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 15"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Model-led (Study 1) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "or the vanilla LLM (H3b: 𝑡 (481) = −3.37, 𝑝 = .999, 𝑑 = −0.49).",
-   "page": 8,
-   "estimand_id": "E_S1_ID_SvV",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T4",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 15"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Vanilla LLM (Study 1) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "Participants using the question-mode LLM showed significantly higher perceived idea ownership than those interacting with a model-led LLM (H4a: 𝑡 (481) = 3.97, 𝑝 < .001)",
-   "page": 8,
-   "estimand_id": "E_S1_PIO_QvM",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T3",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 16"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Model-led (Study 1) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "and than those using a vanilla LLM (H4b: 𝑡 (481) = 4.15, 𝑝 < .001, 𝑑 = 0.60).",
-   "page": 8,
-   "estimand_id": "E_S1_PIO_QvV",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T4",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 16"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Vanilla LLM (Study 1) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "Participants using the suggestion-mode LLM did not differ significantly from the model-led LLM (H5a: 𝑡 (481) = 1.22, 𝑝 = .151, 𝑑 = 0.18)",
-   "page": 8,
-   "estimand_id": "E_S1_PIO_SvM",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T3",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 16"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Model-led (Study 1) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "or from the vanilla LLM (H5b: 𝑡 (481) = 1.44, 𝑝 = .151, 𝑑 = 0.21).",
-   "page": 8,
-   "estimand_id": "E_S1_PIO_SvV",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T4",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 3",
-    "Figure 3",
-    "Table 16"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Vanilla LLM (Study 1) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM (𝑡 (481) = 6.04, 𝑝 < .001, 𝑑 = 0.86)",
-   "page": 8,
-   "estimand_id": "E_S1_PCW_QvM",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T3",
-   "outcome_id": "O_PCW",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 10",
-    "Figure 4"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Model-led (Study 1) on Perceived cognitive workload.",
-   "check": "page"
-  },
-  {
-   "quote": "or the vanilla LLM (𝑡 (481) = 3.13, 𝑝 = .004, 𝑑 = 0.45).",
-   "page": 8,
-   "estimand_id": "E_S1_PCW_QvV",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "T4",
-   "outcome_id": "O_PCW",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 10",
-    "Figure 4"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Vanilla LLM (Study 1) on Perceived cognitive workload.",
-   "check": "page"
-  },
-  {
-   "quote": "yielded significantly higher workload compared to both model-led (𝑡 (481) = 5.47, 𝑝 < .001, 𝑑 = 0.78)",
-   "page": 8,
-   "estimand_id": "E_S1_PCW_SvM",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T3",
-   "outcome_id": "O_PCW",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 10",
-    "Figure 4"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Model-led (Study 1) on Perceived cognitive workload.",
-   "check": "page"
-  },
-  {
-   "quote": "and vanilla LLM (𝑡 (481) = 2.58, 𝑝 = .010, 𝑑 = 0.37).",
-   "page": 8,
-   "estimand_id": "E_S1_PCW_SvV",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "T4",
-   "outcome_id": "O_PCW",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 10",
-    "Figure 4"
-   ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Vanilla LLM (Study 1) on Perceived cognitive workload.",
-   "check": "page"
-  },
-  {
-   "quote": "We used linear mixed-effects with planned contrasts of estimated marginal means to analyze changes in idea diversity.",
-   "page": 9,
-   "estimand_id": "E_S1_ID_PrePost_Q",
-   "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "C3",
    "vs_arm_id": "C2",
-   "outcome_id": "O_ID",
+   "outcome_id": "out_diversity",
    "subgroup": "full sample",
-   "horizon": "refined idea",
-   "contrast_type": "pre_vs_post",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 12",
-    "Table 13",
-    "Figure 5",
-    "Figure 6"
+    "Table 3",
+    "Table 15",
+    "Figure 3"
    ],
-   "statement": "In Alternative Uses Test (AUT), Question-mode (Study 1) versus Initial Idea (Question-mode) on Idea diversity, at refined idea.",
-   "check": "not_found"
+   "statement": "In Alternative Uses Test (AUT), Question-mode versus Model-led LLM on idea diversity",
+   "check": "page"
   },
   {
-   "quote": "We used linear mixed-effects with planned contrasts of estimated marginal means to analyze changes in idea diversity.",
-   "page": 9,
-   "estimand_id": "E_S1_ID_PrePost_M",
+   "quote": "However, no significant differences in diversity were found between participants using the question-mode LLM and the vanilla LLM (H2b: ...).",
+   "page": 8,
+   "estimand_id": "est_q_vs_v_div",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_ID",
+   "arm_id": "C3",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_diversity",
    "subgroup": "full sample",
-   "horizon": "refined idea",
-   "contrast_type": "pre_vs_post",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 12",
-    "Table 13",
-    "Figure 5",
-    "Figure 6"
+    "Table 3",
+    "Table 15",
+    "Figure 3"
    ],
-   "statement": "In Alternative Uses Test (AUT), Model-led (Study 1) versus Initial Idea (Model-led) on Idea diversity, at refined idea.",
-   "check": "not_found"
+   "statement": "In Alternative Uses Test (AUT), Question-mode versus Vanilla LLM on idea diversity",
+   "check": "page"
   },
   {
-   "quote": "We used linear mixed-effects with planned contrasts of estimated marginal means to analyze changes in idea diversity.",
-   "page": 9,
-   "estimand_id": "E_S1_ID_PrePost_S",
+   "quote": "Contrary to expectations, the suggestion-mode did not enhance idea diversity, as it showed no significant advantage over either the model-led (H3a: ...) or the vanilla LLM",
+   "page": 8,
+   "estimand_id": "est_s_vs_m_div",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 15",
+    "Figure 3"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Model-led LLM on idea diversity",
+   "check": "fragments"
+  },
+  {
+   "quote": "Contrary to expectations, the suggestion-mode did not enhance idea diversity, as it showed no significant advantage over either the model-led (H3a: ...) or the vanilla LLM (H3b: ...).",
+   "page": 8,
+   "estimand_id": "est_s_vs_v_div",
+   "task_id": "T1",
+   "arm_id": "C4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 15",
+    "Figure 3"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Vanilla LLM on idea diversity",
+   "check": "fragments"
+  },
+  {
+   "quote": "Participants using the question-mode LLM showed significantly higher perceived idea ownership than those interacting with a model-led LLM (H4a: ...)",
+   "page": 8,
+   "estimand_id": "est_q_vs_m_own",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 16",
+    "Figure 3"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Question-mode versus Model-led LLM on perceived idea ownership",
+   "check": "page"
+  },
+  {
+   "quote": "Participants using the question-mode LLM showed significantly higher perceived idea ownership than those interacting with a model-led LLM (H4a: ...) and than those using a vanilla LLM (H4b: ...).",
+   "page": 8,
+   "estimand_id": "est_q_vs_v_own",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 16",
+    "Figure 3"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Question-mode versus Vanilla LLM on perceived idea ownership",
+   "check": "fragments"
+  },
+  {
+   "quote": "Participants using the suggestion-mode LLM did not differ significantly from the model-led LLM (H5a: ...)",
+   "page": 8,
+   "estimand_id": "est_s_vs_m_own",
+   "task_id": "T1",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 16",
+    "Figure 3"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Model-led LLM on perceived idea ownership",
+   "check": "page"
+  },
+  {
+   "quote": "Participants using the suggestion-mode LLM did not differ significantly from the model-led LLM (H5a: ...) or from the vanilla LLM (H5b: ...).",
+   "page": 8,
+   "estimand_id": "est_s_vs_v_own",
+   "task_id": "T1",
+   "arm_id": "C4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 16",
+    "Figure 3"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Vanilla LLM on perceived idea ownership",
+   "check": "fragments"
+  },
+  {
+   "quote": "Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM (... ) or the vanilla LLM",
+   "page": 8,
+   "estimand_id": "est_m_vs_q_wl",
+   "task_id": "T1",
+   "arm_id": "C2",
    "vs_arm_id": "C3",
-   "outcome_id": "O_ID",
+   "outcome_id": "out_workload",
    "subgroup": "full sample",
-   "horizon": "refined idea",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10",
+    "Figure 4",
+    "Figure 7"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Model-led LLM versus Question-mode on perceived cognitive workload",
+   "check": "fragments"
+  },
+  {
+   "quote": "Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM (... ) or the vanilla LLM (... ).",
+   "page": 8,
+   "estimand_id": "est_m_vs_v_wl",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_workload",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10",
+    "Figure 4",
+    "Figure 7"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Model-led LLM versus Vanilla LLM on perceived cognitive workload",
+   "check": "fragments"
+  },
+  {
+   "quote": "A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led",
+   "page": 8,
+   "estimand_id": "est_s_vs_q_wl",
+   "task_id": "T1",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_workload",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10",
+    "Figure 4",
+    "Figure 7"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Question-mode on perceived cognitive workload",
+   "check": "page"
+  },
+  {
+   "quote": "A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led (... ) and vanilla LLM",
+   "page": 8,
+   "estimand_id": "est_s_vs_v_wl",
+   "task_id": "T1",
+   "arm_id": "C4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_workload",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10",
+    "Figure 4",
+    "Figure 7"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Vanilla LLM on perceived cognitive workload",
+   "check": "fragments"
+  },
+  {
+   "quote": "Whereas for the model-led (Δ = −0.09... ) and suggestion-mode condition (Δ = −0.03... ), diversity decreased significantly, diversity significantly increased for the question-mode (Δ = 0.07... ).",
+   "page": 9,
+   "estimand_id": "est_q_pre_post",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
    "contrast_type": "pre_vs_post",
    "contrast_type_proposed": null,
    "exhibits": [
@@ -759,36 +636,59 @@
     "Figure 5",
     "Figure 6"
    ],
-   "statement": "In Alternative Uses Test (AUT), Suggestion-mode (Study 1) versus Initial Idea (Suggestion-mode) on Idea diversity, at refined idea.",
-   "check": "not_found"
-  },
-  {
-   "quote": "participants interacting with a question-mode (H1a: 𝑧 = 5.59, 𝑝 < .001, 𝑑 = 0.49) and model-led (one-shot)... produced an idea with higher rated idea quality",
-   "page": 13,
-   "estimand_id": "E_S2_IQ_Q",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_IQ",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 17"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Control (Study 2) on Idea quality.",
+   "statement": "In Alternative Uses Test (AUT), Question-mode versus Initial ideas on idea diversity",
    "check": "fragments"
   },
   {
-   "quote": "Summary of hypothesis tests (Study 2).",
-   "page": 12,
-   "estimand_id": "E_S2_IQ_S",
+   "quote": "Whereas for the model-led (Δ = −0.09, 95% CI [−0.11, −0.07], 𝑡(295) = −9.80, 𝑝 < .001)",
+   "page": 9,
+   "estimand_id": "est_m_pre_post",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12",
+    "Table 13",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Model-led LLM versus Initial ideas on idea diversity",
+   "check": "page"
+  },
+  {
+   "quote": "and suggestion-mode condition (Δ = −0.03, 95% CI [−0.04, −0.01], 𝑡(295) = −2.67, 𝑝 = .006), diversity decreased significantly",
+   "page": 9,
+   "estimand_id": "est_s_pre_post",
+   "task_id": "T1",
+   "arm_id": "C4",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12",
+    "Table 13",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Alternative Uses Test (AUT), Suggestion-mode versus Initial ideas on idea diversity",
+   "check": "page"
+  },
+  {
+   "quote": "As in the initial study, participants interacting with a question-mode (H1a: ... ) and model-led (one-shot) interaction mode (H1c: ... ) produced an idea with higher rated idea quality compared to participants without LLM support.",
+   "page": 13,
+   "estimand_id": "est_q_vs_c_qual_t2",
    "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_IQ",
+   "arm_id": "C10",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -797,455 +697,314 @@
     "Table 4",
     "Table 17"
    ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Control (Study 2) on Idea quality.",
-   "check": "page"
-  },
-  {
-   "quote": "and model-led (one-shot) interaction mode (H1c: 𝑧 = 6.38, 𝑝 < .001, 𝑑 = 0.50) produced an idea with higher rated idea quality compared to participants without LLM",
-   "page": 13,
-   "estimand_id": "E_S2_IQ_M",
-   "task_id": "T2",
-   "arm_id": "T7",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_IQ",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 17"
-   ],
-   "statement": "In Product Ideation, Model-led one-shot (Study 2) versus Control (Study 2) on Idea quality.",
-   "check": "page"
-  },
-  {
-   "quote": "Participants in the added model-led condition with an iterative approach also produced ideas with higher quality compared to participants in the control condition (H1d: 𝑧 = 4.48",
-   "page": 13,
-   "estimand_id": "E_S2_IQ_MI",
-   "task_id": "T2",
-   "arm_id": "T8",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_IQ",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 17"
-   ],
-   "statement": "In Product Ideation, Model-led iterative (Study 2) versus Control (Study 2) on Idea quality.",
-   "check": "page"
-  },
-  {
-   "quote": "Summary of hypothesis tests (Study 2).",
-   "page": 12,
-   "estimand_id": "E_S2_IQ_V",
-   "task_id": "T2",
-   "arm_id": "T9",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_IQ",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 17"
-   ],
-   "statement": "In Product Ideation, Vanilla LLM (Study 2) versus Control (Study 2) on Idea quality.",
-   "check": "page"
-  },
-  {
-   "quote": "participants in the question-mode condition again produced ideas with higher diversity compared to participants in the model-led (one-shot) condition (H2a: 𝑡 (634) = 3.01, 𝑝 = .006, 𝑑 = 0.39).",
-   "page": 13,
-   "estimand_id": "E_S2_ID_QvM",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 18"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Model-led one-shot (Study 2) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "participants interacting with the question-mode did not produce ideas with higher diversity compared to participants in the iterative model-led condition (H2b: 𝑡 (634) = 1.01",
-   "page": 13,
-   "estimand_id": "E_S2_ID_QvMI",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T8",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 18"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Model-led iterative (Study 2) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "Summary of hypothesis tests (Study 2).",
-   "page": 12,
-   "estimand_id": "E_S2_ID_QvV",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T9",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 18"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Vanilla LLM (Study 2) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "participants in the suggestion-mode also produced ideas with higher diversity compared to participants in both model-led conditions (H3a: 𝑡 (634) = 8.00, 𝑝 < .001",
-   "page": 13,
-   "estimand_id": "E_S2_ID_SvM",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 18"
-   ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Model-led one-shot (Study 2) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "H3b: 𝑡 (634) = 5.54, 𝑝 < .001, 𝑑 = 0.79 for iterative).",
-   "page": 13,
-   "estimand_id": "E_S2_ID_SvMI",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T8",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 18"
-   ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Model-led iterative (Study 2) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "Summary of hypothesis tests (Study 2).",
-   "page": 12,
-   "estimand_id": "E_S2_ID_SvV",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T9",
-   "outcome_id": "O_ID",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 18"
-   ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Vanilla LLM (Study 2) on Idea diversity.",
-   "check": "page"
-  },
-  {
-   "quote": "Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: 𝑡 (634) = 3.76, 𝑝 < .001, 𝑑 = 0.49)",
-   "page": 13,
-   "estimand_id": "E_S2_PIO_QvM",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 19"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Model-led one-shot (Study 2) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "and iterative (H4b: 𝑡 (634) = 9.32, 𝑝 < .001, 𝑑 = 1.33) approaches.",
-   "page": 13,
-   "estimand_id": "E_S2_PIO_QvMI",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T8",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 19"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Model-led iterative (Study 2) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "Summary of hypothesis tests (Study 2).",
-   "page": 12,
-   "estimand_id": "E_S2_PIO_QvV",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T9",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 19"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Vanilla LLM (Study 2) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "though the difference with the model-led one-shot approach was marginally non-significant (H5a: 𝑡 (634) = 1.58, 𝑝 = .058, 𝑑 = 0.20).",
-   "page": 13,
-   "estimand_id": "E_S2_PIO_SvM",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 19"
-   ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Model-led one-shot (Study 2) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "participants interacting with the suggestion-mode LLM showed higher ownership than those using the model-led iterative approach (H5b: 𝑡 (634) = 7.36, 𝑝 < .001, 𝑑 = 1.05)",
-   "page": 13,
-   "estimand_id": "E_S2_PIO_SvMI",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T8",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 19"
-   ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Model-led iterative (Study 2) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "Summary of hypothesis tests (Study 2).",
-   "page": 12,
-   "estimand_id": "E_S2_PIO_SvV",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T9",
-   "outcome_id": "O_PIO",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table 4",
-    "Table 19"
-   ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Vanilla LLM (Study 2) on Perceived idea ownership.",
-   "check": "page"
-  },
-  {
-   "quote": "Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent",
-   "page": 13,
-   "estimand_id": "E_S2_PI_Q",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_PI",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Control (Study 2) on Purchase intent.",
-   "check": "page"
-  },
-  {
-   "quote": "while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53), with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla... and control... falling in between.",
-   "page": 13,
-   "estimand_id": "E_S2_PI_S",
-   "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_PI",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8"
-   ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Control (Study 2) on Purchase intent.",
+   "statement": "In Product ideation, Question-mode (Study 2) versus Control (Study 2) on idea quality",
    "check": "fragments"
   },
   {
-   "quote": "with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.",
-   "page": 13,
-   "estimand_id": "E_S2_PI_M",
+   "quote": "Table 4: Summary of hypothesis tests (Study 2). ... Idea quality; H1a; H1b; H1c; H1d; H1e",
+   "page": 12,
+   "estimand_id": "est_s_vs_c_qual_t2",
    "task_id": "T2",
-   "arm_id": "T7",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_PI",
+   "arm_id": "C11",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 8"
+    "Table 4",
+    "Table 17"
    ],
-   "statement": "In Product Ideation, Model-led one-shot (Study 2) versus Control (Study 2) on Purchase intent.",
-   "check": "page"
+   "statement": "In Product ideation, Suggestion-mode (Study 2) versus Control (Study 2) on idea quality",
+   "check": "table_cells"
   },
   {
-   "quote": "and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest",
+   "quote": "and model-led (one-shot) interaction mode (H1c: ... ) produced an idea with higher rated idea quality compared to participants without LLM support.",
    "page": 13,
-   "estimand_id": "E_S2_PI_MI",
+   "estimand_id": "est_m1_vs_c_qual_t2",
    "task_id": "T2",
-   "arm_id": "T8",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_PI",
+   "arm_id": "C8",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_quality",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 8"
+    "Table 4",
+    "Table 17"
    ],
-   "statement": "In Product Ideation, Model-led iterative (Study 2) versus Control (Study 2) on Purchase intent.",
-   "check": "page"
-  },
-  {
-   "quote": "with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.",
-   "page": 13,
-   "estimand_id": "E_S2_PI_V",
-   "task_id": "T2",
-   "arm_id": "T9",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_PI",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8"
-   ],
-   "statement": "In Product Ideation, Vanilla LLM (Study 2) versus Control (Study 2) on Purchase intent.",
-   "check": "page"
-  },
-  {
-   "quote": "The perceived cognitive workload showed similar patterns to the initial study, with human-led conditions... showing higher values compared to the model-led conditions",
-   "page": 28,
-   "estimand_id": "E_S2_PCW_QvM",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_PCW",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 9"
-   ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Model-led one-shot (Study 2) on Perceived cognitive workload.",
+   "statement": "In Product ideation, Model-led one-shot versus Control (Study 2) on idea quality",
    "check": "fragments"
   },
   {
-   "quote": "The perceived cognitive workload showed similar patterns to the initial study, with human-led conditions... showing higher values compared to the model-led conditions",
-   "page": 28,
-   "estimand_id": "E_S2_PCW_SvM",
+   "quote": "Participants in the added model-led condition with an iterative approach also produced ideas with higher quality compared to participants in the control condition (H1d: ... )",
+   "page": 13,
+   "estimand_id": "est_mi_vs_c_qual_t2",
    "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_PCW",
+   "arm_id": "C9",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 17"
+   ],
+   "statement": "In Product ideation, Model-led iterative versus Control (Study 2) on idea quality",
+   "check": "page"
+  },
+  {
+   "quote": "Summary of hypothesis tests (Study 2). ... Idea quality; H1a; H1b; H1c; H1d; H1e",
+   "page": 12,
+   "estimand_id": "est_v_vs_c_qual_t2",
+   "task_id": "T2",
+   "arm_id": "C12",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 17"
+   ],
+   "statement": "In Product ideation, Vanilla LLM (Study 2) versus Control (Study 2) on idea quality",
+   "check": "table_cells"
+  },
+  {
+   "quote": "For idea diversity, participants in the question-mode condition again produced ideas with higher diversity compared to participants in the model-led (one-shot) condition (H2a: ...).",
+   "page": 13,
+   "estimand_id": "est_q_vs_m1_div_t2",
+   "task_id": "T2",
+   "arm_id": "C10",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_diversity",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 9"
+    "Table 4",
+    "Table 18"
    ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Model-led one-shot (Study 2) on Perceived cognitive workload.",
+   "statement": "In Product ideation, Question-mode (Study 2) versus Model-led one-shot on idea diversity",
+   "check": "page"
+  },
+  {
+   "quote": "Contrary to our expectations, participants interacting with the question-mode did not produce ideas with higher diversity compared to participants in the iterative model-led condition (H2b: ...).",
+   "page": 13,
+   "estimand_id": "est_q_vs_mi_div_t2",
+   "task_id": "T2",
+   "arm_id": "C10",
+   "vs_arm_id": "C9",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 18"
+   ],
+   "statement": "In Product ideation, Question-mode (Study 2) versus Model-led iterative on idea diversity",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Summary of hypothesis tests (Study 2). ... Idea diversity; H2a; H2b; H2c; H3a; H3b; H3c",
+   "page": 12,
+   "estimand_id": "est_q_vs_v_div_t2",
+   "task_id": "T2",
+   "arm_id": "C10",
+   "vs_arm_id": "C12",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 18"
+   ],
+   "statement": "In Product ideation, Question-mode (Study 2) versus Vanilla LLM (Study 2) on idea diversity",
+   "check": "table_cells"
+  },
+  {
+   "quote": "In contrast to the initial experiment, participants in the suggestion-mode also produced ideas with higher diversity compared to participants in both model-led conditions",
+   "page": 13,
+   "estimand_id": "est_s_vs_m1_div_t2",
+   "task_id": "T2",
+   "arm_id": "C11",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 18"
+   ],
+   "statement": "In Product ideation, Suggestion-mode (Study 2) versus Model-led one-shot on idea diversity",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the suggestion-mode also produced ideas with higher diversity compared to participants in both model-led conditions",
+   "page": 13,
+   "estimand_id": "est_s_vs_mi_div_t2",
+   "task_id": "T2",
+   "arm_id": "C11",
+   "vs_arm_id": "C9",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 18"
+   ],
+   "statement": "In Product ideation, Suggestion-mode (Study 2) versus Model-led iterative on idea diversity",
+   "check": "page"
+  },
+  {
+   "quote": "Summary of hypothesis tests (Study 2). ... Idea diversity; H2a; H2b; H2c; H3a; H3b; H3c",
+   "page": 12,
+   "estimand_id": "est_s_vs_v_div_t2",
+   "task_id": "T2",
+   "arm_id": "C11",
+   "vs_arm_id": "C12",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 18"
+   ],
+   "statement": "In Product ideation, Suggestion-mode (Study 2) versus Vanilla LLM (Study 2) on idea diversity",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: ...) and iterative (H4b: ...) approaches.",
+   "page": 13,
+   "estimand_id": "est_q_vs_m1_own_t2",
+   "task_id": "T2",
+   "arm_id": "C10",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 19"
+   ],
+   "statement": "In Product ideation, Question-mode (Study 2) versus Model-led one-shot on perceived idea ownership",
    "check": "fragments"
   },
   {
-   "quote": "aligning with perceived contribution (human vs. AI) except for the model-led one-shot condition (𝑀 = 39.98, 𝑆𝐷 = 25.72) which showed similar perceived AI contribution",
-   "page": 28,
-   "estimand_id": "E_S2_ACT_QvM",
+   "quote": "Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: ...) and iterative (H4b: ...) approaches.",
+   "page": 13,
+   "estimand_id": "est_q_vs_mi_own_t2",
    "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_ACT",
+   "arm_id": "C10",
+   "vs_arm_id": "C9",
+   "outcome_id": "out_ownership",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 9"
+    "Table 4",
+    "Table 19"
    ],
-   "statement": "In Product Ideation, Question-mode (Study 2) versus Model-led one-shot (Study 2) on Attribution of creative thinking.",
+   "statement": "In Product ideation, Question-mode (Study 2) versus Model-led iterative on perceived idea ownership",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 4: Summary of hypothesis tests (Study 2). ... Perceived idea ownership; H4a; H4b; H4c; H5a; H5b; H5c",
+   "page": 12,
+   "estimand_id": "est_q_vs_v_own_t2",
+   "task_id": "T2",
+   "arm_id": "C10",
+   "vs_arm_id": "C12",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 19"
+   ],
+   "statement": "In Product ideation, Question-mode (Study 2) versus Vanilla LLM (Study 2) on perceived idea ownership",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Similarly, participants interacting with the suggestion-mode LLM showed higher ownership than those using the model-led iterative approach (H5b: ...), though the difference with the model-led one-shot approach was marginally non-significant (H5a: ...).",
+   "page": 13,
+   "estimand_id": "est_s_vs_m1_own_t2",
+   "task_id": "T2",
+   "arm_id": "C11",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 19"
+   ],
+   "statement": "In Product ideation, Suggestion-mode (Study 2) versus Model-led one-shot on perceived idea ownership",
+   "check": "fragments"
+  },
+  {
+   "quote": "Similarly, participants interacting with the suggestion-mode LLM showed higher ownership than those using the model-led iterative approach (H5b: ...)",
+   "page": 13,
+   "estimand_id": "est_s_vs_mi_own_t2",
+   "task_id": "T2",
+   "arm_id": "C11",
+   "vs_arm_id": "C9",
+   "outcome_id": "out_ownership",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 19"
+   ],
+   "statement": "In Product ideation, Suggestion-mode (Study 2) versus Model-led iterative on perceived idea ownership",
    "check": "page"
   },
   {
-   "quote": "aligning with perceived contribution (human vs. AI) except for the model-led one-shot condition (𝑀 = 39.98, 𝑆𝐷 = 25.72) which showed similar perceived AI contribution",
-   "page": 28,
-   "estimand_id": "E_S2_ACT_SvM",
+   "quote": "Summary of hypothesis tests (Study 2). ... Perceived idea ownership; H4a; H4b; H4c; H5a; H5b; H5c",
+   "page": 12,
+   "estimand_id": "est_s_vs_v_own_t2",
    "task_id": "T2",
-   "arm_id": "T6",
-   "vs_arm_id": "T7",
-   "outcome_id": "O_ACT",
+   "arm_id": "C11",
+   "vs_arm_id": "C12",
+   "outcome_id": "out_ownership",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 9"
+    "Table 4",
+    "Table 19"
    ],
-   "statement": "In Product Ideation, Suggestion-mode (Study 2) versus Model-led one-shot (Study 2) on Attribution of creative thinking.",
-   "check": "page"
+   "statement": "In Product ideation, Suggestion-mode (Study 2) versus Vanilla LLM (Study 2) on perceived idea ownership",
+   "check": "table_cells"
   }
- ]
+ ],
+ "subgroups": [],
+ "horizons": []
 }

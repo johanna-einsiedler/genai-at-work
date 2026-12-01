@@ -1,39 +1,37 @@
 {
  "tasks": [
   {
-   "quote": "In the frst experiment, we examined a standard sentiment analysis task [1, 40, 53]. We recruited 400 participants from Prolifc to judge the sentiment of movie reviews",
+   "quote": "In the frst experiment, we examined a standard sentiment analysis task.",
    "page": 2,
    "task_id": "T1",
-   "name": "Sentiment Analysis Task",
-   "description": "Participants judge the sentiment of movie reviews, predicting whether the reviewer's rating is high or low over 20 rounds.",
-   "sample": "400 U.S. workers from Prolific",
-   "model_quote": "In the first experiment, we examined a standard sentiment analysis task [1, 40, 53]. We recruited 400 participants from Prolific to judge the sentiment of movie reviews",
-   "check": "snapped"
+   "name": "Sentiment Analysis",
+   "description": "Participants judge whether the sentiment of movie reviews is positive or negative.",
+   "sample": "400 participants from Prolific",
+   "check": "page"
   },
   {
-   "quote": "In our second experiment, we developed a geography-guessing task adapted from the popular game Geoguessr1 , in which participants guessed the continent where a photo was taken",
+   "quote": "In our second experiment, we developed a geography-guessing task adapted from the popular game Geoguessr, in which participants guessed the continent where a photo was taken.",
    "page": 2,
    "task_id": "T2",
-   "name": "Geography Guessing Task",
-   "description": "Participants guess the continent where a Google Street View photo was taken over 20 rounds.",
-   "sample": "400 U.S. workers from Prolific",
-   "model_quote": "In our second experiment, we developed a geography-guessing task adapted from the popular game Geoguessr, in which participants guessed the continent where a photo was taken.",
-   "check": "snapped"
+   "name": "Geography Guessing",
+   "description": "Participants guess the continent from which a given photo originates.",
+   "sample": "400 participants from Prolific",
+   "check": "near_page"
   }
  ],
  "arms": [
   {
-   "quote": "Participants were randomly assigned to one of four conditions: • No AI (Control Group): Participants received no AI assistance.",
+   "quote": "No AI (Control Group): Participants received no AI assistance.",
    "page": 3,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "No AI (Control Group)",
+   "label": "No AI",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Participants received no AI assistance.",
-   "sample": "U.S. workers on Prolific",
+   "treatment": "No AI assistance",
+   "sample": "US workers on Prolific",
    "n": 100,
    "n_quote": "We rounded this number up and recruited 100 participants per group.",
    "n_page": 4,
@@ -41,35 +39,17 @@
    "n_check": "page"
   },
   {
-   "quote": "• Unexplained AI: Participants received AI recommendations without explanations.",
-   "page": 3,
-   "arm_id": "T1",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "Unexplained AI",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Participants received AI recommendations without explanations.",
-   "sample": "U.S. workers on Prolific",
-   "n": 100,
-   "n_quote": "We rounded this number up and recruited 100 participants per group.",
-   "n_page": 4,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "• Sparse Explanation: Participants received AI recommendations with sparse explanations.",
+   "quote": "Unexplained AI: Participants received AI recommendations without explanations.",
    "page": 3,
    "arm_id": "C2",
    "task_ids": [
     "T1"
    ],
-   "label": "Sparse Explanation",
+   "label": "Unexplained AI",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Participants received AI recommendations with sparse feature-based explanations.",
-   "sample": "U.S. workers on Prolific",
+   "treatment": "AI recommendations without explanations",
+   "sample": "US workers on Prolific",
    "n": 100,
    "n_quote": "We rounded this number up and recruited 100 participants per group.",
    "n_page": 4,
@@ -77,7 +57,25 @@
    "n_check": "page"
   },
   {
-   "quote": "• Dense Explanation: Participants received AI recommendations with dense explanations.",
+   "quote": "Sparse Explanation: Participants received AI recommendations with sparse explanations.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Sparse Explanation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI recommendations with sparse LIME explanations",
+   "sample": "US workers on Prolific",
+   "n": 100,
+   "n_quote": "We rounded this number up and recruited 100 participants per group.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Dense Explanation: Participants received AI recommendations with dense explanations.",
    "page": 3,
    "arm_id": "T2",
    "task_ids": [
@@ -86,8 +84,8 @@
    "label": "Dense Explanation",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Participants received AI recommendations with dense feature-based explanations.",
-   "sample": "U.S. workers on Prolific",
+   "treatment": "AI recommendations with dense LIME explanations",
+   "sample": "US workers on Prolific",
    "n": 100,
    "n_quote": "We rounded this number up and recruited 100 participants per group.",
    "n_page": 4,
@@ -95,17 +93,17 @@
    "n_check": "page"
   },
   {
-   "quote": "Participants were randomly assigned to one of four conditions: • No AI (Control Group): Participants received no AI assistance.",
+   "quote": "No AI (Control Group): Participants received no AI assistance.",
    "page": 7,
    "arm_id": "C3",
    "task_ids": [
     "T2"
    ],
-   "label": "No AI (Control Group)",
+   "label": "No AI",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Participants received no AI assistance.",
-   "sample": "U.S. workers on Prolific",
+   "treatment": "No AI assistance",
+   "sample": "US workers on Prolific",
    "n": 100,
    "n_quote": "with 100 participants assigned to each of the four groups.",
    "n_page": 8,
@@ -113,7 +111,7 @@
    "n_check": "page"
   },
   {
-   "quote": "• Unexplained AI: Participants received AI recommendations without explanations.",
+   "quote": "Unexplained AI: Participants received AI recommendations without explanations.",
    "page": 7,
    "arm_id": "C4",
    "task_ids": [
@@ -122,8 +120,8 @@
    "label": "Unexplained AI",
    "is_reference": true,
    "control_type": "other_ai",
-   "treatment": "Participants received AI recommendations without explanations.",
-   "sample": "U.S. workers on Prolific",
+   "treatment": "AI recommendations without explanations",
+   "sample": "US workers on Prolific",
    "n": 100,
    "n_quote": "with 100 participants assigned to each of the four groups.",
    "n_page": 8,
@@ -131,7 +129,7 @@
    "n_check": "page"
   },
   {
-   "quote": "• Text-Based Explanation: Participants received AI recommendations with text-based explanations.",
+   "quote": "Text-Based Explanation: Participants received AI recommendations with text-based explanations.",
    "page": 7,
    "arm_id": "T3",
    "task_ids": [
@@ -140,8 +138,8 @@
    "label": "Text-Based Explanation",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Participants received AI recommendations with text-based explanations.",
-   "sample": "U.S. workers on Prolific",
+   "treatment": "AI recommendations with textual explanations",
+   "sample": "US workers on Prolific",
    "n": 100,
    "n_quote": "with 100 participants assigned to each of the four groups.",
    "n_page": 8,
@@ -149,103 +147,84 @@
    "n_check": "page"
   },
   {
-   "quote": "• Visual-Based Explanation: Participants received AI recommendations with visual-based explanations.",
+   "quote": "Visual-Based Explanation: Participants received AI recommendations with visual-based explanations.",
    "page": 7,
-   "arm_id": "C5",
+   "arm_id": "T4",
    "task_ids": [
     "T2"
    ],
    "label": "Visual-Based Explanation",
-   "is_reference": true,
-   "control_type": "other_ai",
-   "treatment": "Participants received AI recommendations with visual-based explanations.",
-   "sample": "U.S. workers on Prolific",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI recommendations with visual explanations (blue circles)",
+   "sample": "US workers on Prolific",
    "n": 100,
    "n_quote": "with 100 participants assigned to each of the four groups.",
    "n_page": 8,
    "check": "page",
    "n_check": "page"
-  },
-  {
-   "quote": "The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance",
-   "page": 9,
-   "arm_id": "C6",
-   "task_ids": [
-    "T2"
-   ],
-   "label": "AI Alone",
-   "is_reference": true,
-   "control_type": "ai_alone",
-   "treatment": "The AI model predicting without a human.",
-   "sample": "AI output",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "model_quote": "The AI alone achieved 70% accuracy, significantly outperforming users with no AI assistance",
-   "check": "snapped"
   }
  ],
  "outcomes": [
   {
-   "quote": "examine whether user characteristics moderate the efectiveness of AI explanations on task performance",
-   "page": 5,
-   "outcome_id": "O_Acc1",
-   "measure": "Task Accuracy",
-   "unit": "percentage",
+   "quote": "predict whether the associated rating is positive or negative",
+   "page": 3,
+   "outcome_id": "out1",
+   "measure": "Accuracy",
+   "unit": "proportion",
    "direction": "up",
-   "how_measured": "compared to ground truth",
+   "how_measured": "Predicting positive or negative sentiment correctly",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "model_quote": "we examine whether user characteristics moderate the effectiveness of AI explanations on task performance.",
-   "check": "snapped"
+   "check": "other_page"
   },
   {
-   "quote": "we conduct a multiple linear regression for each participant characteristic that includes explanation type, characteristic score, an interaction term",
-   "page": 8,
-   "outcome_id": "O_Acc2",
-   "measure": "Task Accuracy",
-   "unit": "percentage",
+   "quote": "asked to guess what continent the photo was taken in.",
+   "page": 7,
+   "outcome_id": "out2",
+   "measure": "Accuracy",
+   "unit": "proportion",
    "direction": "up",
-   "how_measured": "compared to ground truth",
+   "how_measured": "Guessing the correct continent",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "worker",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "For subjective trust, we asked participants at the end of the experiment to rate their trust in the AI using a 5-point Likert scale",
+   "quote": "measured the ratio of participant answers aligning with the AI assistance.",
    "page": 17,
-   "outcome_id": "O_Trust",
-   "measure": "Subjective Trust",
-   "unit": "5-point Likert scale",
-   "direction": "up",
-   "how_measured": "self-report questionnaire",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "For reliance, we measured the ratio of participant answers aligning with the AI assistance.",
-   "page": 17,
-   "outcome_id": "O_Reliance",
+   "outcome_id": "out3",
    "measure": "Reliance",
-   "unit": "ratio",
+   "unit": "proportion",
    "direction": "neutral",
-   "how_measured": "ratio of participant answers aligning with the AI assistance",
+   "how_measured": "Ratio of answers matching the AI prediction",
    "finding_type": "adoption_usage",
    "measure_kind": null,
    "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "rate their trust in the AI using a 5-point Likert scale",
+   "page": 17,
+   "outcome_id": "out4",
+   "measure": "Subjective trust",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported trust on a 1 to 5 scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
@@ -254,90 +233,743 @@
  ],
  "estimands": [
   {
-   "quote": "We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
+   "quote": "Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.",
    "page": 5,
-   "estimand_id": "E1",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3"
-   ],
-   "statement": "In Task 1, Unexplained AI versus No AI on Task Accuracy, for Full sample",
-   "model_quote": "We first examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
-   "check": "snapped"
-  },
-  {
-   "quote": "We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
-   "page": 5,
-   "estimand_id": "E2",
+   "estimand_id": "est1",
    "task_id": "T1",
    "arm_id": "C2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Full sample",
+   "outcome_id": "out1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Task 1, Sparse Explanation versus No AI on Task Accuracy, for Full sample",
-   "model_quote": "We first examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
-   "check": "snapped"
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy.",
+   "check": "page"
   },
   {
-   "quote": "We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
+   "quote": "Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.",
    "page": 5,
-   "estimand_id": "E3",
+   "estimand_id": "est2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.",
+   "page": 5,
+   "estimand_id": "est3",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Full sample",
+   "outcome_id": "out1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Task 1, Dense Explanation versus No AI on Task Accuracy, for Full sample",
-   "model_quote": "We first examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
-   "check": "snapped"
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy.",
+   "check": "page"
   },
   {
-   "quote": "We frst examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
+   "quote": "Results by explanation density for the sentiment analysis task without diferentiating based on user characteristics.",
    "page": 5,
-   "estimand_id": "E4",
+   "estimand_id": "est4",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Full sample",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 3"
    ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Full sample",
-   "model_quote": "We first examine the overall performance across the four experimental conditions. As shown in Figure 3, at the group level, user performance is at a comparable level",
-   "check": "snapped"
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy.",
+   "check": "page"
   },
   {
-   "quote": "Table 1: H1A: Openness and AI Explanation Modalities’ Efect on Accuracy",
-   "page": 5,
-   "estimand_id": "E5",
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est5",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est7",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Openness (Continuous)",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est9",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est13",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Openness.",
+   "page": 15,
+   "estimand_id": "est16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 9"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est17",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est21",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est25",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est27",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by NFC score.",
+   "page": 15,
+   "estimand_id": "est28",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 10"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est29",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est31",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est32",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est33",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est35",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est36",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est37",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Unexplained AI versus No AI on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Sparse Explanation versus No AI on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est39",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus No AI on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the sentiment analysis task, broken down by Experience score.",
+   "page": 15,
+   "estimand_id": "est40",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 11"
+   ],
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Multiple Linear Regression Extended Results for Openness (m3) in the sentiment analysis task.",
+   "page": 14,
+   "estimand_id": "est41",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "by Openness score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -345,79 +977,18 @@
     "Table 1",
     "Table 7"
    ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Openness (Continuous)",
-   "model_quote": "Table 1 (p. 5): H1A: Openness and AI Explanation Modalities’ Efect on Accuracy",
-   "check": "snapped"
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by Openness score.",
+   "check": "page"
   },
   {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E6",
+   "quote": "Multiple Linear Regression Extended Results for NFC (1003) in the sentiment analysis task.",
+   "page": 14,
+   "estimand_id": "est42",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Low Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 9"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low Openness",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E7",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 9"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium Openness",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E8",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "High Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 9"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High Openness",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "Table 2: H1B: Need for Cognition and AI Explanation Modalities’ Efect on Accuracy",
-   "page": 5,
-   "estimand_id": "E9",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "NFC (Continuous)",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "by NFC score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -425,79 +996,18 @@
     "Table 2",
     "Table 8"
    ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for NFC (Continuous)",
-   "model_quote": "Table 2 (p. 5): H1B: Need for Cognition and AI Explanation Modalities’ Efect on Accuracy",
-   "check": "snapped"
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by NFC score.",
+   "check": "page"
   },
   {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E10",
+   "quote": "Multiple Linear Regression Extended Results for Experience (m1) in the sentiment analysis task.",
+   "page": 14,
+   "estimand_id": "est43",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Low NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 10"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low NFC",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E11",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Medium NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 10"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium NFC",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E12",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "High NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 10"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High NFC",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "Table 3: H1C: Experience and AI Explanation Modalities’ Efect on Accuracy",
-   "page": 5,
-   "estimand_id": "E13",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Experience (Continuous)",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "by Experience score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -505,246 +1015,765 @@
     "Table 3",
     "Table 9"
    ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Experience (Continuous)",
-   "model_quote": "Table 3 (p. 5): H1C: Experience and AI Explanation Modalities’ Efect on Accuracy",
-   "check": "snapped"
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for by Experience score.",
+   "check": "page"
   },
   {
-   "quote": "we conducted an exploratory analysis treating experience as a binary variable. When grouping participants into two categories",
-   "page": 6,
-   "estimand_id": "E14",
+   "quote": "Multiple Linear Regression Extended Results for Experience (m1_high) in the sentiment analysis task",
+   "page": 14,
+   "estimand_id": "est44",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "High vs Not High Experience",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1",
+   "subgroup": "High experience vs not-high experience",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 10"
    ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High vs Not High Experience",
+   "statement": "In Sentiment Analysis, Dense Explanation versus Sparse Explanation on Accuracy, for High experience vs not-high experience.",
    "check": "page"
   },
   {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E15",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Low Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 11"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Low Experience",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "Medium Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 11"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for Medium Experience",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "To more efectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "page": 5,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_Acc1",
-   "subgroup": "High Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 4",
-    "Figure 11"
-   ],
-   "statement": "In Task 1, Dense Explanation versus Sparse Explanation on Task Accuracy, for High Experience",
-   "model_quote": "To more effectively visualize our data, we also group participants into low, medium, and high \"score groups\" based on score tercile",
-   "check": "snapped"
-  },
-  {
-   "quote": "We examine the overall performance across the four experimental conditions. As shown in Figure 7",
+   "quote": "Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.",
    "page": 8,
-   "estimand_id": "E18",
+   "estimand_id": "est45",
    "task_id": "T2",
    "arm_id": "C4",
    "vs_arm_id": "C3",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
+   "outcome_id": "out2",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 7"
    ],
-   "statement": "In Task 2, Unexplained AI versus No AI on Task Accuracy, for Full sample",
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy.",
    "check": "page"
   },
   {
-   "quote": "We examine the overall performance across the four experimental conditions. As shown in Figure 7",
+   "quote": "Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.",
    "page": 8,
-   "estimand_id": "E19",
+   "estimand_id": "est46",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C3",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
+   "outcome_id": "out2",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 7"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus No AI on Task Accuracy, for Full sample",
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy.",
    "check": "page"
   },
   {
-   "quote": "We examine the overall performance across the four experimental conditions. As shown in Figure 7",
+   "quote": "Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.",
    "page": 8,
-   "estimand_id": "E20",
+   "estimand_id": "est47",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C3",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
+   "outcome_id": "out2",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 7"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus No AI on Task Accuracy, for Full sample",
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy.",
    "check": "page"
   },
   {
-   "quote": "We examine the overall performance across the four experimental conditions. As shown in Figure 7",
+   "quote": "Results by explanation format for the geography-guessing task without diferentiating based on user characteristics.",
    "page": 8,
-   "estimand_id": "E21",
+   "estimand_id": "est48",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 7"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Full sample",
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy.",
    "check": "page"
   },
   {
-   "quote": "The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance",
-   "page": 9,
-   "estimand_id": "E22",
-   "task_id": "T2",
-   "arm_id": "C3",
-   "vs_arm_id": "C6",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "human_ai_vs_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 7"
-   ],
-   "statement": "In Task 2, No AI versus AI Alone on Task Accuracy, for Full sample",
-   "model_quote": "The AI alone achieved 70% accuracy, significantly outperforming users with no AI assistance",
-   "check": "snapped",
-   "contrast_type_model": "vs_benchmark"
-  },
-  {
-   "quote": "The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance",
-   "page": 9,
-   "estimand_id": "E23",
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est49",
    "task_id": "T2",
    "arm_id": "C4",
-   "vs_arm_id": "C6",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low openness",
    "horizon": null,
-   "contrast_type": "human_ai_vs_ai",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 7"
+    "Figure 12"
    ],
-   "statement": "In Task 2, Unexplained AI versus AI Alone on Task Accuracy, for Full sample",
-   "model_quote": "The AI alone achieved 70% accuracy, significantly outperforming users with no AI assistance",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low openness.",
+   "check": "page"
   },
   {
-   "quote": "The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance",
-   "page": 9,
-   "estimand_id": "E24",
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est50",
    "task_id": "T2",
    "arm_id": "T3",
-   "vs_arm_id": "C6",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low openness",
    "horizon": null,
-   "contrast_type": "human_ai_vs_ai",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 7"
+    "Figure 12"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus AI Alone on Task Accuracy, for Full sample",
-   "model_quote": "The AI alone achieved 70% accuracy, significantly outperforming users with no AI assistance",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low openness.",
+   "check": "page"
   },
   {
-   "quote": "The AI alone achieved 70% accuracy, signifcantly outperforming users with no AI assistance",
-   "page": 9,
-   "estimand_id": "E25",
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est51",
    "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C6",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Full sample",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low openness",
    "horizon": null,
-   "contrast_type": "human_ai_vs_ai",
+   "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 7"
+    "Figure 12"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus AI Alone on Task Accuracy, for Full sample",
-   "model_quote": "The AI alone achieved 70% accuracy, significantly outperforming users with no AI assistance",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low openness.",
+   "check": "page"
   },
   {
-   "quote": "Table 4: H1A: Openness and AI Explanation Modalities’ Efect on Accuracy",
-   "page": 9,
-   "estimand_id": "E26",
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est52",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est53",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est54",
    "task_id": "T2",
    "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Openness (Continuous)",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est55",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est56",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est57",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est58",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est59",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
+   "page": 16,
+   "estimand_id": "est60",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 12"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est61",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est62",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est63",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est64",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est65",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est66",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est67",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est68",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est69",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est70",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est71",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
+   "page": 16,
+   "estimand_id": "est72",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 13"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est73",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est74",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est75",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est76",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est77",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est78",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est79",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est80",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est81",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Unexplained AI versus No AI on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est82",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus No AI on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est83",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "out2",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus No AI on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
+   "page": 16,
+   "estimand_id": "est84",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8",
+    "Figure 14"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Multiple Linear Regression Extended Results for Openness in the geography-guessing task.",
+   "page": 14,
+   "estimand_id": "est85",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "by Openness score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -752,79 +1781,18 @@
     "Table 4",
     "Table 11"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Openness (Continuous)",
-   "model_quote": "Table 4 (p. 9): H1A: Openness and AI Explanation Modalities’ Efect on Accuracy",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by Openness score.",
+   "check": "page"
   },
   {
-   "quote": "Figure 12: Results for all four experimental groups in the geography-guessing task, broken down by Openness",
-   "page": 16,
-   "estimand_id": "E27",
+   "quote": "Multiple Linear Regression Extended Results for NFC in the geography-guessing task.",
+   "page": 14,
+   "estimand_id": "est86",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Low Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 12"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low Openness",
-   "model_quote": "Figure 12 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 12: Results for all four experimental groups in the geography-guessing task, broken down by Openness",
-   "page": 16,
-   "estimand_id": "E28",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 12"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium Openness",
-   "model_quote": "Figure 12 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 12: Results for all four experimental groups in the geography-guessing task, broken down by Openness",
-   "page": 16,
-   "estimand_id": "E29",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "High Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 12"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High Openness",
-   "model_quote": "Figure 12 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by Openness.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Table 5: H1B: Need for Cognition and AI Explanation Modalities’ Efect on Accuracy",
-   "page": 9,
-   "estimand_id": "E30",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "NFC (Continuous)",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "by NFC score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -832,79 +1800,18 @@
     "Table 5",
     "Table 12"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for NFC (Continuous)",
-   "model_quote": "Table 5 (p. 9): H1B: Need for Cognition and AI Explanation Modalities’ Efect on Accuracy",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by NFC score.",
+   "check": "page"
   },
   {
-   "quote": "Figure 13: Results for all four experimental groups in the geography-guessing task, broken down by NFC score",
-   "page": 16,
-   "estimand_id": "E31",
+   "quote": "Multiple Linear Regression Extended Results for Experience in the geography-guessing task.",
+   "page": 14,
+   "estimand_id": "est87",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Low NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 13"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low NFC",
-   "model_quote": "Figure 13 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 13: Results for all four experimental groups in the geography-guessing task, broken down by NFC score",
-   "page": 16,
-   "estimand_id": "E32",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Medium NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 13"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium NFC",
-   "model_quote": "Figure 13 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 13: Results for all four experimental groups in the geography-guessing task, broken down by NFC score",
-   "page": 16,
-   "estimand_id": "E33",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "High NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 13"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High NFC",
-   "model_quote": "Figure 13 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by NFC score.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Table 4: H1A: Openness and AI Explanation Modalities’ Efect on Accuracy",
-   "page": 9,
-   "estimand_id": "E34",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Experience (Continuous)",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "by Experience score",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
@@ -912,694 +1819,36 @@
     "Table 6",
     "Table 13"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Experience (Continuous)",
-   "model_quote": "Table 6 (p. 9): H1C: Experience and AI Explanation Modalities’ Efect on Accuracy",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for by Experience score.",
+   "check": "page"
   },
   {
-   "quote": "we conducted an exploratory analysis, similar to Experiment 1, by dividing users into high-experience (top tercile) and not-high-experience groups",
-   "page": 9,
-   "estimand_id": "E35",
+   "quote": "Multiple Linear Regression Extended Results for Experience in the geography-guessing task with thresholding",
+   "page": 15,
+   "estimand_id": "est88",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "High vs Not High Experience",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out2",
+   "subgroup": "High experience vs not-high experience",
    "horizon": null,
    "contrast_type": "interaction",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 14"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High vs Not High Experience",
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Accuracy, for High experience vs not-high experience.",
    "check": "page"
   },
   {
-   "quote": "Figure 14: Results for all four experimental groups in the geography-guessing task, broken down by Experience score",
-   "page": 16,
-   "estimand_id": "E36",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Low Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 14"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Low Experience",
-   "model_quote": "Figure 14 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 14: Results for all four experimental groups in the geography-guessing task, broken down by Experience score",
-   "page": 16,
-   "estimand_id": "E37",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "Medium Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 14"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for Medium Experience",
-   "model_quote": "Figure 14 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 14: Results for all four experimental groups in the geography-guessing task, broken down by Experience score",
-   "page": 16,
-   "estimand_id": "E38",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Acc2",
-   "subgroup": "High Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 8",
-    "Figure 14"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Task Accuracy, for High Experience",
-   "model_quote": "Figure 14 (p. 16): Results for all four experimental groups in the geography-guessing task, broken down by Experience score.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type",
-   "page": 18,
-   "estimand_id": "E39",
+   "quote": "Participant reliance by AI explanation type.",
+   "page": 17,
+   "estimand_id": "est89",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 17"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Full sample",
-   "model_quote": "Figure 17 (p. 18): Subjective trust in the AI by explanation type.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type",
-   "page": 18,
-   "estimand_id": "E40",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 17"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Full sample",
-   "model_quote": "Figure 17 (p. 18): Subjective trust in the AI by explanation type.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type",
-   "page": 18,
-   "estimand_id": "E41",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 17"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Full sample",
-   "model_quote": "Figure 17 (p. 18): Subjective trust in the AI by explanation type.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E42",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E43",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E44",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E45",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E46",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E47",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E48",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "High Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E49",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "High Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 18: Subjective trust in the AI by explanation type and Openness level",
-   "page": 18,
-   "estimand_id": "E50",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "High Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 18"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High Openness",
-   "model_quote": "Figure 18 (p. 18): Subjective trust in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E51",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E52",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E53",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E54",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E55",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E56",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E57",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "High NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E58",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "High NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 20: Subjective trust in the AI by explanation type and NFC level",
-   "page": 18,
-   "estimand_id": "E59",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "High NFC",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 20"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High NFC",
-   "model_quote": "Figure 20 (p. 18): Subjective trust in the AI by explanation type and NFC level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E60",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Low Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E61",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Low Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E62",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "Low Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Low Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E63",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E64",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for Medium Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E65",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "Medium Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for Medium Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E66",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "High Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Subjective Trust, for High Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E67",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Trust",
-   "subgroup": "High Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Subjective Trust, for High Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 19: Subjective trust in the AI by explanation type and Experience level",
-   "page": 18,
-   "estimand_id": "E68",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Trust",
-   "subgroup": "High Experience",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 16",
-    "Figure 19"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Subjective Trust, for High Experience",
-   "model_quote": "Figure 19 (p. 18): Subjective trust in the AI by explanation type and Experience level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 21: Reliance in the AI by explanation type",
-   "page": 19,
-   "estimand_id": "E69",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Full sample",
+   "outcome_id": "out3",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
@@ -1607,19 +1856,18 @@
     "Figure 15",
     "Figure 21"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Full sample",
-   "model_quote": "Figure 21 (p. 19): Reliance in the AI by explanation type.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance.",
+   "check": "page"
   },
   {
-   "quote": "Figure 21: Reliance in the AI by explanation type",
-   "page": 19,
-   "estimand_id": "E70",
+   "quote": "Participant reliance by AI explanation type.",
+   "page": 17,
+   "estimand_id": "est90",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Full sample",
+   "outcome_id": "out3",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
@@ -1627,19 +1875,18 @@
     "Figure 15",
     "Figure 21"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Full sample",
-   "model_quote": "Figure 21 (p. 19): Reliance in the AI by explanation type.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance.",
+   "check": "page"
   },
   {
-   "quote": "Figure 21: Reliance in the AI by explanation type",
-   "page": 19,
-   "estimand_id": "E71",
+   "quote": "Participant reliance by AI explanation type.",
+   "page": 17,
+   "estimand_id": "est91",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Full sample",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
@@ -1647,189 +1894,188 @@
     "Figure 15",
     "Figure 21"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Full sample",
-   "model_quote": "Figure 21 (p. 19): Reliance in the AI by explanation type.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance.",
+   "check": "page"
   },
   {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
    "page": 19,
-   "estimand_id": "E72",
+   "estimand_id": "est92",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Low Openness",
+   "outcome_id": "out3",
+   "subgroup": "Low openness",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 22"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
    "check": "snapped"
   },
   {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
    "page": 19,
-   "estimand_id": "E73",
+   "estimand_id": "est93",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Low Openness",
+   "outcome_id": "out3",
+   "subgroup": "Low openness",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 22"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
    "check": "snapped"
   },
   {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
    "page": 19,
-   "estimand_id": "E74",
+   "estimand_id": "est94",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Low Openness",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
+   "subgroup": "Low openness",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 22"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
    "check": "snapped"
   },
   {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
    "page": 19,
-   "estimand_id": "E75",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 22"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
-   "page": 19,
-   "estimand_id": "E76",
-   "task_id": "T2",
-   "arm_id": "C5",
-   "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 22"
-   ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
-   "page": 19,
-   "estimand_id": "E77",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Medium Openness",
-   "horizon": null,
-   "contrast_type": "ai_variant",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 22"
-   ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
-   "check": "snapped"
-  },
-  {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
-   "page": 19,
-   "estimand_id": "E78",
+   "estimand_id": "est95",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "High Openness",
+   "outcome_id": "out3",
+   "subgroup": "Medium openness",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 22"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
    "check": "snapped"
   },
   {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
    "page": 19,
-   "estimand_id": "E79",
+   "estimand_id": "est96",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "High Openness",
+   "outcome_id": "out3",
+   "subgroup": "Medium openness",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 22"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
    "check": "snapped"
   },
   {
-   "quote": "Figure 22: Reliance in the AI by explanation type and Openals given unexplained",
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
    "page": 19,
-   "estimand_id": "E80",
+   "estimand_id": "est97",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 22"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
+   "page": 19,
+   "estimand_id": "est98",
    "task_id": "T2",
    "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
-   "subgroup": "High Openness",
+   "vs_arm_id": "C4",
+   "outcome_id": "out3",
+   "subgroup": "High openness",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 22"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High Openness",
-   "model_quote": "Figure 22 (p. 19): Reliance in the AI by explanation type and Openness level.",
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
    "check": "snapped"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
    "page": 19,
-   "estimand_id": "E81",
+   "estimand_id": "est99",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out3",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 22"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Reliance in the AI by explanation type and Openals given unexplained",
+   "page": 19,
+   "estimand_id": "est100",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 22"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High openness.",
+   "model_quote": "Reliance in the AI by explanation type and Openness level.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Reliance in the AI by explanation type and NFC level.",
+   "page": 19,
+   "estimand_id": "est101",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
+   "outcome_id": "out3",
    "subgroup": "Low NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1837,18 +2083,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E82",
+   "estimand_id": "est102",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
+   "outcome_id": "out3",
    "subgroup": "Low NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1856,18 +2101,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E83",
+   "estimand_id": "est103",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
    "subgroup": "Low NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1875,18 +2119,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E84",
+   "estimand_id": "est104",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
+   "outcome_id": "out3",
    "subgroup": "Medium NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1894,18 +2137,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E85",
+   "estimand_id": "est105",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
+   "outcome_id": "out3",
    "subgroup": "Medium NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1913,18 +2155,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E86",
+   "estimand_id": "est106",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
    "subgroup": "Medium NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1932,18 +2173,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E87",
+   "estimand_id": "est107",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
+   "outcome_id": "out3",
    "subgroup": "High NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1951,18 +2191,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E88",
+   "estimand_id": "est108",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
+   "outcome_id": "out3",
    "subgroup": "High NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1970,18 +2209,17 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 24: Reliance in the AI by explanation type and NFC level",
+   "quote": "Reliance in the AI by explanation type and NFC level.",
    "page": 19,
-   "estimand_id": "E89",
+   "estimand_id": "est109",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
    "subgroup": "High NFC",
    "horizon": null,
    "contrast_type": "ai_variant",
@@ -1989,180 +2227,909 @@
    "exhibits": [
     "Figure 24"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High NFC",
-   "model_quote": "Figure 24 (p. 19): Reliance in the AI by explanation type and NFC level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High NFC.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E90",
+   "estimand_id": "est110",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Low Experience",
+   "outcome_id": "out3",
+   "subgroup": "Low experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Low Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Low experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E91",
+   "estimand_id": "est111",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Low Experience",
+   "outcome_id": "out3",
+   "subgroup": "Low experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Low Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Low experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E92",
+   "estimand_id": "est112",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Low Experience",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
+   "subgroup": "Low experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Low Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Low experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E93",
+   "estimand_id": "est113",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Medium Experience",
+   "outcome_id": "out3",
+   "subgroup": "Medium experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for Medium Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for Medium experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E94",
+   "estimand_id": "est114",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Medium Experience",
+   "outcome_id": "out3",
+   "subgroup": "Medium experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for Medium experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E95",
+   "estimand_id": "est115",
    "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
-   "subgroup": "Medium Experience",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
+   "subgroup": "Medium experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for Medium Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for Medium experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E96",
+   "estimand_id": "est116",
    "task_id": "T2",
    "arm_id": "T3",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "High Experience",
+   "outcome_id": "out3",
+   "subgroup": "High experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Unexplained AI on Reliance, for High Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Reliance, for High experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E97",
+   "estimand_id": "est117",
    "task_id": "T2",
-   "arm_id": "C5",
+   "arm_id": "T4",
    "vs_arm_id": "C4",
-   "outcome_id": "O_Reliance",
-   "subgroup": "High Experience",
+   "outcome_id": "out3",
+   "subgroup": "High experience",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
     "Figure 23"
    ],
-   "statement": "In Task 2, Visual-Based Explanation versus Unexplained AI on Reliance, for High Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Reliance, for High experience.",
+   "check": "page"
   },
   {
-   "quote": "Figure 23: Reliance in the AI by explanation type and Experience level",
+   "quote": "Reliance in the AI by explanation type and Experience level.",
    "page": 19,
-   "estimand_id": "E98",
+   "estimand_id": "est118",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out3",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 23"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Reliance, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type.",
+   "page": 18,
+   "estimand_id": "est119",
    "task_id": "T2",
    "arm_id": "T3",
-   "vs_arm_id": "C5",
-   "outcome_id": "O_Reliance",
-   "subgroup": "High Experience",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_variant",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 23"
+    "Figure 17"
    ],
-   "statement": "In Task 2, Text-Based Explanation versus Visual-Based Explanation on Reliance, for High Experience",
-   "model_quote": "Figure 23 (p. 19): Reliance in the AI by explanation type and Experience level.",
-   "check": "snapped"
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type.",
+   "page": 18,
+   "estimand_id": "est120",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 17"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type.",
+   "page": 18,
+   "estimand_id": "est121",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 17"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est122",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est123",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est124",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "Low openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est125",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est126",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est127",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "Medium openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est128",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est129",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Openness level.",
+   "page": 18,
+   "estimand_id": "est130",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "High openness",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 18"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High openness.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est131",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est132",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est133",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "Low NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est134",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est135",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est136",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "Medium NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est137",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est138",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and NFC level.",
+   "page": 18,
+   "estimand_id": "est139",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "High NFC",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 20"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High NFC.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est140",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est141",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est142",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "Low experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Low experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est143",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est144",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est145",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "Medium experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for Medium experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est146",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Text-Based Explanation versus Unexplained AI on Subjective trust, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est147",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out4",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Unexplained AI on Subjective trust, for High experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Subjective trust in the AI by explanation type and Experience level.",
+   "page": 18,
+   "estimand_id": "est148",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "out4",
+   "subgroup": "High experience",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 16",
+    "Figure 19"
+   ],
+   "statement": "In Geography Guessing, Visual-Based Explanation versus Text-Based Explanation on Subjective trust, for High experience.",
+   "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "Low openness",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Bottom tercile of openness score",
+   "ordered_by": "Openness",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "Medium openness",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Middle tercile of openness score",
+   "ordered_by": "Openness",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "High openness",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Top tercile of openness score",
+   "ordered_by": "Openness",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "Low NFC",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Bottom tercile of NFC score",
+   "ordered_by": "NFC",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "Medium NFC",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Middle tercile of NFC score",
+   "ordered_by": "NFC",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "High NFC",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Top tercile of NFC score",
+   "ordered_by": "NFC",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "Low experience",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Bottom tercile of domain experience score",
+   "ordered_by": "Experience",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "Medium experience",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Middle tercile of domain experience score",
+   "ordered_by": "Experience",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "group participants into low, medium, and high \"score groups\" based on score tercile of their characteristics compared to the overall population",
+   "page": 5,
+   "label": "High experience",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Top tercile of domain experience score",
+   "ordered_by": "Experience",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "perform a multiple linear regression that includes explanation type, the relevant participant characteristic, their interaction term",
+   "page": 5,
+   "label": "by Openness score",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Continuous openness score",
+   "ordered_by": "Openness",
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "perform a multiple linear regression that includes explanation type, the relevant participant characteristic, their interaction term",
+   "page": 5,
+   "label": "by NFC score",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Continuous NFC score",
+   "ordered_by": "NFC",
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "perform a multiple linear regression that includes explanation type, the relevant participant characteristic, their interaction term",
+   "page": 5,
+   "label": "by Experience score",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Continuous domain experience score",
+   "ordered_by": "Experience",
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "When grouping participants into two categories—high-experience (top tercile) and not-high-experience",
+   "page": 6,
+   "label": "High experience vs not-high experience",
+   "task_ids": [
+    "task1",
+    "task2"
+   ],
+   "definition": "Top tercile vs bottom two terciles of domain experience",
+   "ordered_by": "Experience",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

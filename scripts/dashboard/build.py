@@ -244,6 +244,8 @@ def main() -> int:
         print(f"  studies.json: {k} papers' study fields")
         from .peer_reviewed import add as add_peer_reviewed            # where each study appeared (peer reviewed or not), a study field of the page
         print(f"  studies.json: peer review {add_peer_reviewed(out)}")
+        from .descriptions import add as add_descriptions              # the tooltips' task and outcome descriptions, from pass 2
+        print("  descriptions.json: %d tasks, %d outcomes (%d papers without a pass-2 file)" % add_descriptions(out))
         sub = ROOT / "labeling" / "taxonomy" / "subgroups.json"                 # the subgroup taxonomy (scripts/extraction/subgroups.py), read by the page
         if sub.exists():
             shutil.copyfile(sub, out / "subgroups.json")

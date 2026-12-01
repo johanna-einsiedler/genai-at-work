@@ -60,7 +60,12 @@ usage_total = defaultdict(int)
 
 
 def call(key, system, user, schema, max_tokens=16000):
-    ans = cached_call(cache, client, key, system, user, schema, model=MODEL, max_tokens=max_tokens)
+    try:
+        ans = cached_call(cache, client, key, system, user, schema, model=MODEL, max_tokens=max_tokens)
+    except RuntimeError as e:                                     # the model's thinking counts against the cap: one more try with twice the room
+        if "truncated" not in str(e):
+            raise
+        ans = cached_call(cache, client, key, system, user, schema, model=MODEL, max_tokens=min(60000, 2 * max_tokens))
     u = (cache.get(key) or {}).get("usage") or {}
     for k in ("input_tokens", "output_tokens", "thinking_tokens"):
         usage_total[k] += u.get(k) or 0
@@ -155,6 +160,8 @@ print(f"body in {len(chunks)} chunks; task evidence: " + ", ".join(f"{k}: {len(v
 
 # ------------------------------------------------------------------ layer 1b: the units' attributes, the appendix
 de = json.loads((folder / "design.json").read_text())
+# an estimand may name an arm the arm list lacks (the record flags it arm_unknown / vs_arm_unknown): its id stands for its label
+arm_label = lambda a: (arms.get(a) or {}).get("label") or str(a)
 val = lambda x: x.get("value") if isinstance(x, dict) and "value" in x else x
 arm_attr = {}
 for t in de.get("tasks") or []:
@@ -222,7 +229,7 @@ for u in units.values():
                        "estimand_types": sorted({str(by_est[eid].get("estimand_type")) for eid in u["estimands"]}),
                        "contrast_types": sorted({str(by_est[eid].get("contrast_type")) for eid in u["estimands"]}),
                        "cluster_levels": sorted({str(ests[x].get("cluster_level")) for x in u["estimates"] if ests[x].get("cluster_level")}),
-                       "arms": [{"arm_id": a, "label": arms[a]["label"], "is_reference": bool(arms[a].get("is_reference")), **(arm_attr.get(a) or {})} for a in treat]}
+                       "arms": [{"arm_id": a, "label": arm_label(a), "is_reference": bool((arms.get(a) or {}).get("is_reference")), **(arm_attr.get(a) or {})} for a in treat]}
 print(f"unit attributes: " + "; ".join(f"{u['id']} {u['attributes']['level']}" + (f" ({u['attributes']['unit_size']})" if u['attributes']['unit_size'] else "") for u in units.values())
       + f" | appendix in the PDF: {appendix['in_pdf']}, pointers: {len(pointers)}", flush=True)
 
@@ -277,7 +284,7 @@ several units, each unit's statement is different and says only its own part.
 """
 units_text = "\n".join(
     f"- {u['id']}: task {u['task']} ({tasks[u['task']]['name']}), {FT_LABEL.get(u['category'], u['category'])}; arms compared: "
-    + ", ".join(f"{a} ({arms[a]['label']}) vs {b} ({arms[b]['label']})" for a, b in u["arm_pairs"]) + "; "
+    + ", ".join(f"{a} ({arm_label(a)}) vs {b} ({arm_label(b)})" for a, b in u["arm_pairs"]) + "; "
     + "measures: " + "; ".join(f"{o} {outs[o]['measure']}" + (f" [{KIND_LABEL.get(outs[o].get('measure_kind'), outs[o].get('measure_kind'))}]" if outs[o].get("measure_kind") else "") for o in u["outcomes"])
     for u in units.values())
 user2 = (f"Title: {title}\n\n# The abstract's result sentences\n\n" + "\n".join(f"{s['id']}: {s['text']}" for s in abstract_results)

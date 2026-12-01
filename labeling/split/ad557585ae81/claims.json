@@ -2,15 +2,15 @@
  "record_id": "ad557585ae81",
  "title": "Cognitive offloading and the speedup illusion in human-AI interaction",
  "status": "done",
- "at": "2026-11-17 13:03",
+ "at": "2026-11-30 23:29",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 3564,
-  "output_tokens": 696,
-  "thinking_tokens": 3585
+  "input_tokens": 11068,
+  "output_tokens": 835,
+  "thinking_tokens": 4322
  },
- "cost": 0.0585,
+ "cost": 0.08402,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -102,9 +102,14 @@
    ],
    "intro_has_number": false,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record lacks estimates for participants' predictions, which were not listed as outcomes, and lacks numerical estimates supporting the claim that actual completion times did not differ.",
+   "estimate_ids": [
+    "est_t1_ai_time_main",
+    "est_t2_effort_main",
+    "est_t3_ai_actual_pred_main",
+    "est_t3_indep_actual_pred_main"
+   ],
+   "coverage": "partial",
+   "why": "The record contains estimates showing that participants predicted AI to be faster, accurately predicted independent times, underestimated AI times, and reported lower subjective effort with AI. However, it lacks an overall estimate comparing actual completion times between the AI and independent groups, as well as estimates across task difficulty.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -123,7 +128,7 @@
    "note": "Not mentioned in the introduction.",
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record contains no arms or estimates related to imagining help from another human participant.",
+   "why": "The record lacks estimates comparing predicted completion times for human assistance against independent completion or AI assistance.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -151,17 +156,20 @@
    ],
    "intro_has_number": true,
    "note": null,
-   "estimate_ids": [],
-   "coverage": "none",
-   "why": "The record explicitly excludes outcomes from the separate prediction sample, meaning there are no estimates for the participants' forecasts.",
+   "estimate_ids": [
+    "est_t3_ai_actual_pred_main",
+    "est_t3_indep_actual_pred_main"
+   ],
+   "coverage": "partial",
+   "why": "The record contains overall estimates showing accurate forecasts of independent completion times and significant underestimation of AI-assisted times, but it lacks the estimates to show this holds across task difficulty or on easy tasks.",
    "number_checks": [
     {
      "number": "1",
      "value": 1.0,
      "from": "I23",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_t3_ai_actual_pred_main",
+     "field": "quote"
     },
     {
      "number": "83204",
@@ -174,7 +182,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "0/2",
+   "numbers_found": "1/2",
    "flag": null
   },
   {
@@ -194,10 +202,10 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_E5_1"
+    "est_t2_effort_main"
    ],
    "coverage": "partial",
-   "why": "The record supports the reduction in subjective effort with AI, but lacks a numerical estimate showing equivalent completion times (the only completion time estimate, for difficult tasks, shows a significant difference).",
+   "why": "The record contains the estimate showing lower subjective effort with AI assistance, but it lacks an overall estimate showing equivalent actual completion times between the AI and independent conditions.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -348,12 +356,32 @@
   }
  ],
  "estimates_claimed": {
-  "est_E5_1": [
+  "est_t1_ai_time_main": [
+   "A4"
+  ],
+  "est_t2_effort_main": [
+   "A4",
    "A7"
+  ],
+  "est_t3_ai_actual_pred_main": [
+   "A4",
+   "A6"
+  ],
+  "est_t3_indep_actual_pred_main": [
+   "A4",
+   "A6"
   ]
  },
  "main_unclaimed": [
-  "est_E2_1"
+  "est_t1_ai_human_pref_main",
+  "est_t1_nfc3_main",
+  "est_t1_nfc4_main",
+  "est_t1_logic_main",
+  "est_t2_ai_diff_main",
+  "est_t2_logic_main",
+  "est_t2_copy_effort_main",
+  "est_t3_indep_actual_pred_C2_main",
+  "est_t3_indep_actual_pred_C4_main"
  ],
  "counts": {
   "sentences": 8,
@@ -364,9 +392,9 @@
   "restated": 3,
   "exact": 0,
   "consistent": 0,
-  "partial": 1,
-  "none": 3,
+  "partial": 3,
+  "none": 1,
   "numbers_stated": 2,
-  "numbers_found": 0
+  "numbers_found": 1
  }
 }

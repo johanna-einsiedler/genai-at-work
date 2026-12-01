@@ -1,12 +1,12 @@
 {
  "tasks": [
   {
-   "quote": "In this experiment’s hidden profile task, groups were tasked with selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event",
+   "quote": "In this experiment’s hidden profile task, groups were tasked with selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event akin to the Olympics.",
    "page": 6,
    "task_id": "T1",
-   "name": "Hidden profile task",
-   "description": "Groups of 5 decision makers discussed in a chat interface for 10 minutes to select one of three fictional cities to host a sporting event, with information asymmetrically distributed.",
-   "sample": "281 groups of 5 decision makers recruited from Prolific",
+   "name": "Hidden Profile Task",
+   "description": "Groups of 5 decision makers complete a hidden profile task to select a fictional city to host a sporting event, with asymmetric information distribution, communicating via a chat interface for 10 minutes.",
+   "sample": "1,475 participants recruited from Prolific into 281 groups",
    "check": "page"
   }
  ],
@@ -21,8 +21,8 @@
    "label": "None",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No facilitation",
-   "sample": "Groups of 5 decision makers",
+   "treatment": "No facilitation ('None'), in which a group completed the task without any facilitative support.",
+   "sample": "Groups of five decision makers",
    "n": 70,
    "n_quote": "No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.",
    "n_page": 5,
@@ -30,7 +30,7 @@
    "n_check": "page"
   },
   {
-   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information",
+   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting",
    "page": 5,
    "arm_id": "C2",
    "task_ids": [
@@ -39,10 +39,10 @@
    "label": "Message",
    "is_reference": true,
    "control_type": "placebo_tool",
-   "treatment": "A one-time message presented at the beginning of the discussion",
-   "sample": "Groups of 5 decision makers",
+   "treatment": "A one-time message ('Message'), in which the group was shown a message encouraging everyone to share relevant information at the beginning of deliberation.",
+   "sample": "Groups of five decision makers",
    "n": 71,
-   "n_quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying",
+   "n_quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message",
    "n_page": 5,
    "check": "page",
    "n_check": "page"
@@ -57,8 +57,8 @@
    "label": "Human",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Human facilitation",
-   "sample": "Groups of 5 decision makers plus 1 human facilitator",
+   "treatment": "Human facilitation ('Human'), in which a sixth human participant was added to the group to act as a facilitator without access to private task information.",
+   "sample": "Groups of five decision makers (and a sixth participant acting as facilitator)",
    "n": 70,
    "n_quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
    "n_page": 5,
@@ -75,8 +75,8 @@
    "label": "LLM",
    "is_reference": false,
    "control_type": null,
-   "treatment": "LLM facilitation (GPT-4o)",
-   "sample": "Groups of 5 decision makers",
+   "treatment": "LLM facilitation ('LLM'), in which an LLM (GPT-4o) acted as a facilitator, sending a message to the group every 90 seconds and responding when addressed.",
+   "sample": "Groups of five decision makers",
    "n": 70,
    "n_quote": "LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.",
    "n_page": 5,
@@ -86,13 +86,13 @@
  ],
  "outcomes": [
   {
-   "quote": "our pre-registered primary outcome is the volume of information covered within each group, operationalized as the total number of distinct facts mentioned",
+   "quote": "To answer RQ1, our pre-registered primary outcome is the volume of information covered within each group, operationalized as the total number of distinct facts mentioned during the group’s discussion",
    "page": 7,
    "outcome_id": "O1",
-   "measure": "Total number of facts surfaced by a group",
-   "unit": "count",
+   "measure": "Total number of distinct facts mentioned",
+   "unit": "facts",
    "direction": "up",
-   "how_measured": "GPT-4o annotation of messages",
+   "how_measured": "each message sent by participants is annotated by GPT-4o to identify all directly or indirectly mentioned facts",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -102,29 +102,29 @@
    "check": "page"
   },
   {
-   "quote": "Discussion density, defined as the ratio of facts surfaced to the number of messages sent in the discussion",
+   "quote": "Discussion density, defined as the ratio of facts surfaced to the number of messages sent in the discussion (excluding facilitator messages), allows us to differentiate between an increase in fact sharing driven by longer conversations",
    "page": 8,
    "outcome_id": "O2",
-   "measure": "Discussion fact density",
-   "unit": "ratio",
+   "measure": "Discussion density (facts surfaced per message)",
+   "unit": "facts per message",
    "direction": "up",
-   "how_measured": "facts surfaced divided by number of messages",
-   "finding_type": "productivity_quality",
-   "measure_kind": "other",
+   "how_measured": "the ratio of facts surfaced to the number of messages sent in the discussion (excluding facilitator messages)",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
    "outcome_class": "performance",
-   "measured_on": "output",
+   "measured_on": "worker",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "density",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we measure the Gini coefficient of the facts surfaced for each of the three options within a group",
+   "quote": "To understand the impact of facilitation on option exploration, we measure the Gini coefficient of the facts surfaced for each of the three options within a group",
    "page": 8,
    "outcome_id": "O3",
-   "measure": "Gini coefficient of covered information across options",
-   "unit": "index",
+   "measure": "Gini coefficient of covered facts across options",
+   "unit": "Gini coefficient",
    "direction": "down",
-   "how_measured": "calculated from facts surfaced for each option",
+   "how_measured": "the Gini coefficient of the facts surfaced for each of the three options within a group",
    "finding_type": "performance_dispersion",
    "measure_kind": "dispersion",
    "outcome_class": "performance",
@@ -134,221 +134,221 @@
    "check": "page"
   },
   {
-   "quote": "we detect no significant difference in the average number of overall messages sent by the group members",
+   "quote": "we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments",
    "page": 11,
    "outcome_id": "O4",
-   "measure": "Number of overall messages sent by group members",
-   "unit": "count",
+   "measure": "Overall messages sent by the group members",
+   "unit": "messages",
    "direction": "neutral",
-   "how_measured": "system log",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
+   "how_measured": "the average number of overall messages sent by the group members (excluding the facilitators)",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
    "measured_on": "worker",
-   "finding_type_proposed": "communication volume",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "measuring the minimum and maximum number of new facts added to the discussion by an individual group member.",
-   "page": 8,
+   "quote": "LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation",
+   "page": 12,
    "outcome_id": "O5",
-   "measure": "Minimum number of new facts added by an individual group member",
-   "unit": "count",
+   "measure": "Minimum number of new facts shared by any group member",
+   "unit": "facts",
    "direction": "up",
-   "how_measured": "GPT-4o annotation of messages",
+   "how_measured": "measuring the minimum number of new facts added to the discussion by an individual group member",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "page"
   },
   {
-   "quote": "measuring the minimum and maximum number of new facts added to the discussion by an individual group member.",
-   "page": 8,
+   "quote": "but not the maximum number of new facts shared by an individual (as illustrated in Figures 4A and 4B, respectively).",
+   "page": 12,
    "outcome_id": "O6",
-   "measure": "Maximum number of new facts added by an individual group member",
-   "unit": "count",
+   "measure": "Maximum number of new facts shared by an individual group member",
+   "unit": "facts",
    "direction": "up",
-   "how_measured": "GPT-4o annotation of messages",
+   "how_measured": "measuring the maximum number of new facts added to the discussion by an individual group member",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "page"
   },
   {
-   "quote": "whether a group achieves full participation, which we define as whether every member has surfaced at least one new fact",
+   "quote": "A distinct but related measure is whether a group achieves full participation, which we define as whether every member has surfaced at least one new fact not previously mentioned in the discussion.",
    "page": 9,
    "outcome_id": "O7",
    "measure": "Group achieved full participation",
-   "unit": "binary",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "whether every member surfaced at least one new fact",
+   "how_measured": "whether every member has surfaced at least one new fact not previously mentioned in the discussion",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "participation rate",
+   "finding_type_proposed": "participation",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "contrast this normative decision to the actual decision made by the group, defined as the option reported to be the group’s decision",
+   "quote": "We contrast this normative decision to the actual decision made by the group, defined as the option reported to be the group’s decision by a majority of its members, excluding human facilitators.",
    "page": 9,
    "outcome_id": "O8",
-   "measure": "Actual decision made by the group",
-   "unit": "proportion selecting Eldoron",
+   "measure": "Eldoron (the optimal choice) was chosen by the group",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "option reported to be the group's decision by a majority of members",
-   "finding_type": "productivity_quality",
-   "measure_kind": "pass_rate",
-   "outcome_class": "performance",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "define an option’s “normative score” ... and use these scores to find the decision the group would make under a unit-weight linear model",
-   "page": 9,
-   "outcome_id": "O9",
-   "measure": "Decision the group would make under UWLM",
-   "unit": "proportion selecting Eldoron",
-   "direction": "up",
-   "how_measured": "calculated normative score based on facts surfaced",
+   "how_measured": "the option reported to be the group's decision by a majority of its members",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "The TLX measures perceptions of a workload along six dimensions: mental demand (A), physical demand (B), temporal demand (C)",
+   "quote": "and use these scores to find the decision the group would make under a unit-weight linear model of decision making.",
    "page": 9,
-   "outcome_id": "O10",
-   "measure": "Mental demand",
-   "unit": "1-7 scale",
-   "direction": "down",
-   "how_measured": "NASA TLX survey",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
+   "outcome_id": "O9",
+   "measure": "Eldoron would have been chosen under UWLM",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "the decision the group would make under a unit-weight linear model of decision making based on surfaced facts",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "elsewhere"
+   "check": "page"
   },
   {
-   "quote": "The TLX measures perceptions of a workload along six dimensions: mental demand (A), physical demand (B), temporal demand (C)",
+   "quote": "Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments",
+   "page": 13,
+   "outcome_id": "O10",
+   "measure": "Proportion of groups who would have chosen Eldoron under UWLM but did not",
+   "unit": "probability",
+   "direction": "down",
+   "how_measured": "the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Subjective task experience is measured through the NASA Task Load Index [24], a 6-item instrument capturing perceived workload across mental, physical, and temporal demand, as well as performance, effort, and frustration.",
    "page": 9,
    "outcome_id": "O11",
-   "measure": "Physical demand",
-   "unit": "1-7 scale",
+   "measure": "Mental demand (NASA TLX)",
+   "unit": "rating",
    "direction": "down",
-   "how_measured": "NASA TLX survey",
+   "how_measured": "discrete scale of 1 (“very little”) to 7 (“very much”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "elsewhere"
+   "check": "page"
   },
   {
-   "quote": "The TLX measures perceptions of a workload along six dimensions: mental demand (A), physical demand (B), temporal demand (C)",
-   "page": 9,
+   "quote": "The TLX measures perceptions of a workload along six dimensions: mental demand (A), physical demand (B), temporal demand (C), performance (D), effort (E), and frustration (F).",
+   "page": 14,
    "outcome_id": "O12",
-   "measure": "Temporal demand",
-   "unit": "1-7 scale",
+   "measure": "Physical demand (NASA TLX)",
+   "unit": "rating",
    "direction": "down",
-   "how_measured": "NASA TLX survey",
+   "how_measured": "discrete scale of 1 (“very little”) to 7 (“very much”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "elsewhere"
+   "check": "page"
   },
   {
-   "quote": "The TLX measures perceptions of a workload along six dimensions... performance (D), effort (E), and frustration (F).",
-   "page": 9,
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation",
+   "page": 14,
    "outcome_id": "O13",
-   "measure": "Performance",
-   "unit": "1-7 scale",
-   "direction": "up",
-   "how_measured": "NASA TLX survey",
+   "measure": "Temporal demand (NASA TLX)",
+   "unit": "rating",
+   "direction": "down",
+   "how_measured": "discrete scale of 1 (“very little”) to 7 (“very much”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "near_page"
   },
   {
-   "quote": "The TLX measures perceptions of a workload along six dimensions... performance (D), effort (E), and frustration (F).",
-   "page": 9,
+   "quote": "and high levels of perceived success in the task assigned to them (Figure 5D).",
+   "page": 14,
    "outcome_id": "O14",
-   "measure": "Effort",
-   "unit": "1-7 scale",
-   "direction": "down",
-   "how_measured": "NASA TLX survey",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "fragments"
-  },
-  {
-   "quote": "The TLX measures perceptions of a workload along six dimensions... performance (D), effort (E), and frustration (F).",
-   "page": 9,
-   "outcome_id": "O15",
-   "measure": "Frustration",
-   "unit": "1-7 scale",
-   "direction": "down",
-   "how_measured": "NASA TLX survey",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "fragments"
-  },
-  {
-   "quote": "four 5-point Likert scale questions intended to capture... participation and inclusion (“I feel that I was able to contribute to the group discussion”)",
-   "page": 9,
-   "outcome_id": "O16",
-   "measure": "Perceived personal contribution",
-   "unit": "1-5 scale",
+   "measure": "Performance (NASA TLX)",
+   "unit": "rating",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "discrete scale of 1 (“very little”) to 7 (“very much”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "page"
   },
   {
-   "quote": "agency (“I feel that I was able to influence the group’s decision”)",
+   "quote": "Participants individually answered each question on a discrete scale of 1 (“very little”) to 7 (“very much”).",
+   "page": 14,
+   "outcome_id": "O15",
+   "measure": "Effort (NASA TLX)",
+   "unit": "rating",
+   "direction": "down",
+   "how_measured": "discrete scale of 1 (“very little”) to 7 (“very much”)",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Responses were averaged within each group, and each scatter marker represents a single group.",
+   "page": 14,
+   "outcome_id": "O16",
+   "measure": "Frustration (NASA TLX)",
+   "unit": "rating",
+   "direction": "down",
+   "how_measured": "discrete scale of 1 (“very little”) to 7 (“very much”)",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participation and inclusion (“I feel that I was able to contribute to the group discussion”), agency (“I feel that I was able to influence the group’s decision”)",
    "page": 10,
    "outcome_id": "O17",
-   "measure": "Perceived individual influence",
-   "unit": "1-5 scale",
+   "measure": "Perceived ability to contribute to the group discussion",
+   "unit": "rating",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -358,13 +358,13 @@
    "check": "page"
   },
   {
-   "quote": "productivity (“The group’s discussion felt productive”)",
+   "quote": "productivity (“The group’s discussion felt productive”), and structure (“The group had a structured way of collecting and summarizing information to reach a decision”).",
    "page": 10,
    "outcome_id": "O18",
-   "measure": "Perceived productivity",
-   "unit": "1-5 scale",
+   "measure": "Perceived ability to influence the group's decision",
+   "unit": "rating",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -374,13 +374,13 @@
    "check": "page"
   },
   {
-   "quote": "structure (“The group had a structured way of collecting and summarizing information to reach a decision”).",
-   "page": 10,
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
    "outcome_id": "O19",
-   "measure": "Perceived structure",
-   "unit": "1-5 scale",
+   "measure": "Perceived productivity of the group's discussion",
+   "unit": "rating",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -390,13 +390,13 @@
    "check": "page"
   },
   {
-   "quote": "measure group cohesion, by asking a binary question of whether the participant would hypothetically prefer to repeat the task with the same group",
-   "page": 10,
+   "quote": "Participants were individually asked to evaluate their group (A-D) and facilitator (E-H) by rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”).",
+   "page": 15,
    "outcome_id": "O20",
-   "measure": "Group cohesion",
-   "unit": "binary",
+   "measure": "Perceived structure of the group",
+   "unit": "rating",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -406,13 +406,13 @@
    "check": "page"
   },
   {
-   "quote": "evaluate the performance of the facilitator, along dimensions of information elicitation (“The facilitator encouraged the group to share information”)",
+   "quote": "The final item of the group evaluation intended to measure group cohesion, by asking a binary question of whether the participant would hypothetically prefer to repeat the task with the same group or a new, random group.",
    "page": 10,
    "outcome_id": "O21",
-   "measure": "Facilitator encouraged sharing",
-   "unit": "1-5 scale",
+   "measure": "Group cohesion",
+   "unit": "probability",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -422,29 +422,29 @@
    "check": "page"
   },
   {
-   "quote": "information synthesis (“The facilitator helped the group summarize the information shared to reach a decision”)",
+   "quote": "information elicitation (“The facilitator encouraged the group to share information”), information synthesis (“The facilitator helped the group summarize the information shared to reach a decision”)",
    "page": 10,
    "outcome_id": "O22",
-   "measure": "Facilitator helped summarize",
-   "unit": "1-5 scale",
+   "measure": "Facilitator encouraged the group to share information",
+   "unit": "rating",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "near_page"
   },
   {
-   "quote": "task focus (“The facilitator was able to keep the group focused on the task”)",
+   "quote": "task focus (“The facilitator was able to keep the group focused on the task”), and distraction and process interruption (“The facilitator was distracting”).",
    "page": 10,
    "outcome_id": "O23",
-   "measure": "Facilitator kept group focused",
-   "unit": "1-5 scale",
+   "measure": "Facilitator helped the group summarize the information shared",
+   "unit": "rating",
    "direction": "up",
-   "how_measured": "post-task survey",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -454,13 +454,13 @@
    "check": "page"
   },
   {
-   "quote": "distraction and process interruption (“The facilitator was distracting”).",
-   "page": 10,
+   "quote": "In both the “Human” and “LLM” conditions, facilitators were rated positively for their ability to elicit information, summarize the discussion, and keep the group on task (Figure 6E-G, respectively).",
+   "page": 14,
    "outcome_id": "O24",
-   "measure": "Facilitator was distracting",
-   "unit": "1-5 scale",
-   "direction": "down",
-   "how_measured": "post-task survey",
+   "measure": "Facilitator was able to keep the group focused on the task",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -470,27 +470,107 @@
    "check": "page"
   },
   {
-   "quote": "The facilitator evaluation concludes by asking... “If you were to repeat the task, which type of facilitation would you prefer?”",
-   "page": 10,
+   "quote": "Both facilitators were rated as generally non-distracting (Figure 6H), but the LLM was rated as more distracting",
+   "page": 16,
    "outcome_id": "O25",
-   "measure": "Preference for future facilitation",
-   "unit": "categorical",
-   "direction": "neutral",
-   "how_measured": "post-task survey",
+   "measure": "Facilitator was distracting",
+   "unit": "rating",
+   "direction": "down",
+   "how_measured": "rating their agreement with each statement on a discrete scale of 1 (“strongly disagree”) to 5 (“strongly agree”)",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "fragments"
+   "check": "page"
+  },
+  {
+   "quote": "The facilitator evaluation concludes by asking “You completed the task with [no, a human, an AI] facilitator. If you were to repeat the task, which type of facilitation would you prefer?”",
+   "page": 10,
+   "outcome_id": "O26",
+   "measure": "Preferred facilitation type if task were to be repeated",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Participants individually reported their preferred facilitation type if they were to hypothetically repeat the task",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages",
+   "page": 11,
+   "outcome_id": "O27",
+   "measure": "Number of messages sent by the facilitator",
+   "unit": "messages",
+   "direction": "neutral",
+   "how_measured": "human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words.",
+   "page": 11,
+   "outcome_id": "O28",
+   "measure": "Length of the facilitator's messages",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "message length",
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared",
+   "page": 12,
+   "outcome_id": "O29",
+   "measure": "Proportion of facilitator messages that directly addressed a group member",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "interaction style",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the LLM facilitator directly addressed a group member at least once in every group it interacted with, yet only 77% of human facilitators ever did so.",
+   "page": 12,
+   "outcome_id": "O30",
+   "measure": "Facilitator directly addressed a group member at least once",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "the LLM facilitator directly addressed a group member at least once in every group it interacted with, yet only 77% of human facilitators ever did so.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "interaction style",
+   "measure_kind_proposed": null,
+   "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”",
+   "quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions",
    "page": 11,
-   "estimand_id": "E1",
+   "estimand_id": "E_O1_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -500,15 +580,16 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 3"
+    "Figure 3A"
    ],
-   "statement": "In T1, T1 versus C1 on O1, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Total number of distinct facts mentioned, for full sample.",
+   "model_quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: ... for \"None\"",
+   "check": "snapped"
   },
   {
-   "quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”; and Δ= 2.47, t(138) = 3.38, p < 0.001",
+   "quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: ... for \"Message\"",
    "page": 11,
-   "estimand_id": "E2",
+   "estimand_id": "E_O1_C2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -518,15 +599,15 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 3"
+    "Figure 3A"
    ],
-   "statement": "In T1, T1 versus C2 on O1, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs Message on Total number of distinct facts mentioned, for full sample.",
+   "check": "fragments"
   },
   {
-   "quote": "and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.",
+   "quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: ... for \"Human\".",
    "page": 11,
-   "estimand_id": "E3",
+   "estimand_id": "E_O1_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -536,15 +617,15 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 3"
+    "Figure 3A"
    ],
-   "statement": "In T1, T1 versus C3 on O1, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs Human on Total number of distinct facts mentioned, for full sample.",
+   "check": "fragments"
   },
   {
-   "quote": "LLM-facilitated discussions were more information dense than unfacilitated discussions on average, where density is defined as the ratio of covered facts to the number of non-facilitator messages",
+   "quote": "LLM-facilitated discussions were more information dense than unfacilitated discussions on average ... (t(138) = 3.17)",
    "page": 11,
-   "estimand_id": "E4",
+   "estimand_id": "E_O2_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -554,15 +635,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 3"
+    "Figure 3B"
    ],
-   "statement": "In T1, T1 versus C1 on O2, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Discussion density (facts surfaced per message), for full sample.",
+   "check": "near_page"
   },
   {
-   "quote": "decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
+   "quote": "(B) shows the density of facts in a conversation (# facts surfaced / # messages, excluding facilitator messages). ... Scatter markers each represent a single group.",
+   "page": 12,
+   "estimand_id": "E_O2_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Discussion density (facts surfaced per message), for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "(B) shows the density of facts in a conversation (# facts surfaced / # messages, excluding facilitator messages). ... Scatter markers each represent a single group.",
+   "page": 12,
+   "estimand_id": "E_O2_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Discussion density (facts surfaced per message), for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "decrease in the average Gini coefficient of covered facts for each city ... in groups with no facilitation (t(138) = -2.42)",
    "page": 11,
-   "estimand_id": "E5",
+   "estimand_id": "E_O3_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -572,15 +689,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 3"
+    "Figure 3C"
    ],
-   "statement": "In T1, T1 versus C1 on O3, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Gini coefficient of covered facts across options, for full sample.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "(C) shows the Gini coefficient of each group’s covered information across each of the three options. Error bars indicate 95% confidence intervals",
+   "page": 12,
+   "estimand_id": "E_O3_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3C"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Gini coefficient of covered facts across options, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "(C) shows the Gini coefficient of each group’s covered information across each of the three options. Error bars indicate 95% confidence intervals",
+   "page": 12,
+   "estimand_id": "E_O3_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3C"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Gini coefficient of covered facts across options, for full sample.",
    "check": "page"
   },
   {
    "quote": "we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments (F(3,277) = 0.46, p = 0.71)",
    "page": 11,
-   "estimand_id": "E6",
+   "estimand_id": "E_O4_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -590,13 +743,45 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C1 on O4, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Overall messages sent by the group members, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments (F(3,277) = 0.46, p = 0.71)",
+   "page": 11,
+   "estimand_id": "E_O4_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Message on Overall messages sent by the group members, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments (F(3,277) = 0.46, p = 0.71)",
+   "page": 11,
+   "estimand_id": "E_O4_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Overall messages sent by the group members, for full sample.",
    "check": "page"
   },
   {
    "quote": "LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation",
    "page": 12,
-   "estimand_id": "E7",
+   "estimand_id": "E_O5_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -606,15 +791,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 4"
+    "Figure 4A"
    ],
-   "statement": "In T1, T1 versus C1 on O5, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Minimum number of new facts shared by any group member, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals",
+   "page": 13,
+   "estimand_id": "E_O5_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4A"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Minimum number of new facts shared by any group member, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals",
+   "page": 13,
+   "estimand_id": "E_O5_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4A"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Minimum number of new facts shared by any group member, for full sample.",
    "check": "page"
   },
   {
    "quote": "When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared",
    "page": 12,
-   "estimand_id": "E8",
+   "estimand_id": "E_O5_C1_sub",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -624,13 +845,45 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C1 on O5, for groups in which all members contribute at least one fact",
+   "statement": "In Hidden Profile Task, LLM vs None on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact.",
    "check": "page"
   },
   {
-   "quote": "LLM facilitation increased the minimum number of new facts ... but not the maximum number of new facts shared by an individual",
+   "quote": "When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared",
    "page": 12,
-   "estimand_id": "E9",
+   "estimand_id": "E_O5_C2_sub",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "groups in which all members contribute at least one fact",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Message on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact.",
+   "check": "page"
+  },
+  {
+   "quote": "When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared",
+   "page": 12,
+   "estimand_id": "E_O5_C3_sub",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O5",
+   "subgroup": "groups in which all members contribute at least one fact",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Minimum number of new facts shared by any group member, for groups in which all members contribute at least one fact.",
+   "check": "page"
+  },
+  {
+   "quote": "but not the maximum number of new facts shared by an individual (as illustrated in Figures 4A and 4B, respectively).",
+   "page": 12,
+   "estimand_id": "E_O6_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -640,15 +893,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 4"
+    "Figure 4B"
    ],
-   "statement": "In T1, T1 versus C1 on O6, for full sample",
-   "check": "fragments"
+   "statement": "In Hidden Profile Task, LLM vs None on Maximum number of new facts shared by an individual group member, for full sample.",
+   "check": "page"
   },
   {
-   "quote": "while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute",
+   "quote": "(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals",
    "page": 13,
-   "estimand_id": "E10",
+   "estimand_id": "E_O6_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Maximum number of new facts shared by an individual group member, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "(A) and (B) show the minimum and maximum number of distinct facts surfaced by any individual group member, respectively. Error bars indicate 95% confidence intervals",
+   "page": 13,
+   "estimand_id": "E_O6_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Maximum number of new facts shared by an individual group member, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "While only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups",
+   "page": 13,
+   "estimand_id": "E_O7_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -658,13 +947,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C1 on O7, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Group achieved full participation, for full sample.",
    "check": "page"
   },
   {
-   "quote": "while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute",
+   "quote": "While only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups",
    "page": 13,
-   "estimand_id": "E11",
+   "estimand_id": "E_O7_C2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -674,13 +963,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C2 on O7, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Message on Group achieved full participation, for full sample.",
    "check": "page"
   },
   {
-   "quote": "while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute",
+   "quote": "While only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups",
    "page": 13,
-   "estimand_id": "E12",
+   "estimand_id": "E_O7_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -690,13 +979,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C3 on O7, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Human on Group achieved full participation, for full sample.",
    "check": "page"
   },
   {
    "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
    "page": 13,
-   "estimand_id": "E13",
+   "estimand_id": "E_O8_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -706,13 +995,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C1 on O8, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Eldoron (the optimal choice) was chosen by the group, for full sample.",
    "check": "page"
   },
   {
    "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
    "page": 13,
-   "estimand_id": "E14",
+   "estimand_id": "E_O8_C2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -722,13 +1011,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C2 on O8, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Message on Eldoron (the optimal choice) was chosen by the group, for full sample.",
    "check": "page"
   },
   {
    "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
    "page": 13,
-   "estimand_id": "E15",
+   "estimand_id": "E_O8_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -738,13 +1027,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C3 on O8, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Human on Eldoron (the optimal choice) was chosen by the group, for full sample.",
    "check": "page"
   },
   {
    "quote": "Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
    "page": 13,
-   "estimand_id": "E16",
+   "estimand_id": "E_O9_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -754,13 +1043,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C1 on O9, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Eldoron would have been chosen under UWLM, for full sample.",
    "check": "page"
   },
   {
    "quote": "Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
    "page": 13,
-   "estimand_id": "E17",
+   "estimand_id": "E_O9_C2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C2",
@@ -770,13 +1059,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C2 on O9, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Message on Eldoron would have been chosen under UWLM, for full sample.",
    "check": "page"
   },
   {
    "quote": "Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
    "page": 13,
-   "estimand_id": "E18",
+   "estimand_id": "E_O9_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -786,13 +1075,13 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In T1, T1 versus C3 on O9, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Human on Eldoron would have been chosen under UWLM, for full sample.",
    "check": "page"
   },
   {
-   "quote": "group-level mean responses (averaging across members within each group) indicate that sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions",
-   "page": 14,
-   "estimand_id": "E19",
+   "quote": "Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments (chi2(3, N=281) = 7.52, p = 0.057).",
+   "page": 13,
+   "estimand_id": "E_O10_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -801,16 +1090,46 @@
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 5"
-   ],
-   "statement": "In T1, T1 versus C1 on O10, for full sample",
-   "check": "page"
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs None on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample.",
+   "check": "near_page"
   },
   {
-   "quote": "group-level mean responses (averaging across members within each group) indicate that sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions",
+   "quote": "Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments (chi2(3, N=281) = 7.52, p = 0.057).",
+   "page": 13,
+   "estimand_id": "E_O10_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Message on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Similarly, the proportion of groups who would have chosen Eldoron under UWLM but did not actually do so does not vary significantly across treatments (chi2(3, N=281) = 7.52, p = 0.057).",
+   "page": 13,
+   "estimand_id": "E_O10_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Proportion of groups who would have chosen Eldoron under UWLM but did not, for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
    "page": 14,
-   "estimand_id": "E20",
+   "estimand_id": "E_O11_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -820,15 +1139,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 5"
+    "Figure 5A"
    ],
-   "statement": "In T1, T1 versus C1 on O11, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Mental demand (NASA TLX), for full sample.",
+   "check": "near_page"
   },
   {
-   "quote": "group-level mean responses (averaging across members within each group) indicate that sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions",
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
    "page": 14,
-   "estimand_id": "E21",
+   "estimand_id": "E_O11_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5A"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Mental demand (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O11_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5A"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Mental demand (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O12_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -838,15 +1193,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 5"
+    "Figure 5B"
    ],
-   "statement": "In T1, T1 versus C1 on O12, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Physical demand (NASA TLX), for full sample.",
+   "check": "near_page"
   },
   {
-   "quote": "group-level mean responses (averaging across members within each group) indicate that sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions",
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
    "page": 14,
-   "estimand_id": "E22",
+   "estimand_id": "E_O12_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Physical demand (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O12_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Physical demand (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O13_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -856,15 +1247,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 5"
+    "Figure 5C"
    ],
-   "statement": "In T1, T1 versus C1 on O13, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Temporal demand (NASA TLX), for full sample.",
+   "check": "near_page"
   },
   {
-   "quote": "group-level mean responses (averaging across members within each group) indicate that sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions",
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
    "page": 14,
-   "estimand_id": "E23",
+   "estimand_id": "E_O13_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5C"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Temporal demand (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O13_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5C"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Temporal demand (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O14_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -874,15 +1301,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 5"
+    "Figure 5D"
    ],
-   "statement": "In T1, T1 versus C1 on O14, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Performance (NASA TLX), for full sample.",
+   "check": "near_page"
   },
   {
-   "quote": "group-level mean responses (averaging across members within each group) indicate that sentiment towards the task within groups was generally positive and indistinguishable across experimental conditions",
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
    "page": 14,
-   "estimand_id": "E24",
+   "estimand_id": "E_O14_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5D"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Performance (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O14_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5D"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Performance (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O15_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -892,15 +1355,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 5"
+    "Figure 5E"
    ],
-   "statement": "In T1, T1 versus C1 on O15, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Effort (NASA TLX), for full sample.",
+   "check": "near_page"
   },
   {
-   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
    "page": 14,
-   "estimand_id": "E25",
+   "estimand_id": "E_O15_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5E"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Effort (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O15_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5E"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Effort (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O16_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -910,15 +1409,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 5F"
    ],
-   "statement": "In T1, T1 versus C1 on O16, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs None on Frustration (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O16_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5F"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Frustration (NASA TLX), for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants reported generally low levels of mental, physical, and temporal demand, as well as effort and irritation (Figure 5A-C, E-F respectively), and high levels of perceived success",
+   "page": 14,
+   "estimand_id": "E_O16_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5F"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Frustration (NASA TLX), for full sample.",
+   "check": "near_page"
   },
   {
    "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
    "page": 14,
-   "estimand_id": "E26",
+   "estimand_id": "E_O17_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -928,15 +1463,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 6A"
    ],
-   "statement": "In T1, T1 versus C1 on O17, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Perceived ability to contribute to the group discussion, for full sample.",
    "check": "page"
   },
   {
    "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
    "page": 14,
-   "estimand_id": "E27",
+   "estimand_id": "E_O17_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6A"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Perceived ability to contribute to the group discussion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O17_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6A"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Perceived ability to contribute to the group discussion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O18_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -946,15 +1517,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 6B"
    ],
-   "statement": "In T1, T1 versus C1 on O18, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Perceived ability to influence the group's decision, for full sample.",
    "check": "page"
   },
   {
    "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
    "page": 14,
-   "estimand_id": "E28",
+   "estimand_id": "E_O18_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Perceived ability to influence the group's decision, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O18_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6B"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Perceived ability to influence the group's decision, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O19_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -964,15 +1571,51 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 6C"
    ],
-   "statement": "In T1, T1 versus C1 on O19, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Perceived productivity of the group's discussion, for full sample.",
    "check": "page"
   },
   {
-   "quote": "Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group... ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions",
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
    "page": 14,
-   "estimand_id": "E29",
+   "estimand_id": "E_O19_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6C"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Perceived productivity of the group's discussion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O19_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6C"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Perceived productivity of the group's discussion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O20_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -981,14 +1624,84 @@
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [],
-   "statement": "In T1, T1 versus C1 on O20, for full sample",
-   "check": "fragments"
+   "exhibits": [
+    "Figure 6D"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs None on Perceived structure of the group, for full sample.",
+   "check": "page"
   },
   {
-   "quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
-   "page": 16,
-   "estimand_id": "E30",
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O20_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6D"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Perceived structure of the group, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, groups reported high levels of perceived personal contribution, individual influence over the decision, productivity, and structure (Figure 6A-D, respectively), with no statistically meaningful differences between conditions.",
+   "page": 14,
+   "estimand_id": "E_O20_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6D"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Perceived structure of the group, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group—ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions (F(3,277) = 0.21, p = 0.89).",
+   "page": 14,
+   "estimand_id": "E_O21_C1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs None on Group cohesion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group—ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions (F(3,277) = 0.21, p = 0.89).",
+   "page": 14,
+   "estimand_id": "E_O21_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Message on Group cohesion, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Group cohesion—the mean proportion of group members who said they would want to repeat the task with the same group, as opposed to a random group—ranged from 77% in the “Message” condition to 80% in the “Human” condition, with insignificant differences between conditions (F(3,277) = 0.21, p = 0.89).",
+   "page": 14,
+   "estimand_id": "E_O21_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -997,16 +1710,14 @@
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "In T1, T1 versus C3 on O21, for full sample",
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Group cohesion, for full sample.",
    "check": "page"
   },
   {
-   "quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001) and summarization",
+   "quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
    "page": 16,
-   "estimand_id": "E31",
+   "estimand_id": "E_O22_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -1016,15 +1727,15 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 6E"
    ],
-   "statement": "In T1, T1 versus C3 on O22, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Human on Facilitator encouraged the group to share information, for full sample.",
    "check": "page"
   },
   {
-   "quote": "In both the “Human” and “LLM” conditions, facilitators were rated positively for their ability to elicit information, summarize the discussion, and keep the group on task",
-   "page": 14,
-   "estimand_id": "E32",
+   "quote": "The mean group rating of LLM facilitators was higher for both elicitation ... and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)",
+   "page": 16,
+   "estimand_id": "E_O23_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -1034,15 +1745,15 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 6F"
    ],
-   "statement": "In T1, T1 versus C3 on O23, for full sample",
-   "check": "page"
+   "statement": "In Hidden Profile Task, LLM vs Human on Facilitator helped the group summarize the information shared, for full sample.",
+   "check": "fragments"
   },
   {
-   "quote": "Both facilitators were rated as generally non-distracting (Figure 6H), but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)",
-   "page": 16,
-   "estimand_id": "E33",
+   "quote": "In both the “Human” and “LLM” conditions, facilitators were rated positively for their ability to elicit information, summarize the discussion, and keep the group on task (Figure 6E-G, respectively).",
+   "page": 14,
+   "estimand_id": "E_O24_C3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C3",
@@ -1052,19 +1763,37 @@
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 6G"
    ],
-   "statement": "In T1, T1 versus C3 on O24, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs Human on Facilitator was able to keep the group focused on the task, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Both facilitators were rated as generally non-distracting (Figure 6H), but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)",
+   "page": 16,
+   "estimand_id": "E_O25_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O25",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6H"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Facilitator was distracting, for full sample.",
    "check": "page"
   },
   {
    "quote": "Overall, participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7), suggesting that preferences may be shaped by direct experience.",
    "page": 16,
-   "estimand_id": "E34",
+   "estimand_id": "E_O26_C1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O25",
+   "outcome_id": "O26",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1072,8 +1801,123 @@
    "exhibits": [
     "Figure 7"
    ],
-   "statement": "In T1, T1 versus C1 on O25, for full sample",
+   "statement": "In Hidden Profile Task, LLM vs None on Preferred facilitation type if task were to be repeated, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7), suggesting that preferences may be shaped by direct experience.",
+   "page": 16,
+   "estimand_id": "E_O26_C2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O26",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Message on Preferred facilitation type if task were to be repeated, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, participants tended to prefer the facilitation style (or lack thereof) they experienced (Figure 7), suggesting that preferences may be shaped by direct experience.",
+   "page": 16,
+   "estimand_id": "E_O26_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O26",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Hidden Profile Task, LLM vs Human on Preferred facilitation type if task were to be repeated, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+   "page": 11,
+   "estimand_id": "E_O27_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O27",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Number of messages sent by the facilitator, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM facilitator message containing 79 words.",
+   "page": 12,
+   "estimand_id": "E_O28_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O28",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Length of the facilitator's messages, for full sample.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared",
+   "page": 12,
+   "estimand_id": "E_O29_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O29",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Proportion of facilitator messages that directly addressed a group member, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "the LLM facilitator directly addressed a group member at least once in every group it interacted with, yet only 77% of human facilitators ever did so.",
+   "page": 12,
+   "estimand_id": "E_O30_C3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O30",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Hidden Profile Task, LLM vs Human on Facilitator directly addressed a group member at least once, for full sample.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [
+  {
+   "quote": "When restricting to groups in which all members contribute at least one fact, we do not observe differences between treatments in the minimum number of facts shared",
+   "page": 12,
+   "label": "groups in which all members contribute at least one fact",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Groups in which all members contribute at least one new fact during the discussion",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
 }

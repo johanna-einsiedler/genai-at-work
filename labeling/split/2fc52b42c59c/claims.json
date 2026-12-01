@@ -1,0 +1,842 @@
+{
+ "record_id": "2fc52b42c59c",
+ "title": "AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate",
+ "status": "done",
+ "at": "2026-11-30 23:42",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 20746,
+  "output_tokens": 1316,
+  "thinking_tokens": 10235
+ },
+ "cost": 0.180104,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   6,
+   37
+  ],
+  "text": "—Enterprises increasingly mandate the use of AI coding tools and set ambitious productivity targets, yet there is little longitudinal evidence on whether such productivity targets have been reached, how, and at what cost. In this paper, we present a quantitative case study of a documented enterprise “2×” mandate: in June 2025, the CTO of a mid-sized, AI-forward software company set the goal of doubling merged pull requests (PRs) per engineer with AI. Using a panel of 802 developers and 196,212 PRs (January 2024–April 2026), we estimate the effect of AI adoption by comparing each developer’s PR throughput after they started using AI tools with their throughput before adoption (i.e., astaggered difference-in-differencesdesign). We find that the company eventually reached the target, but only in the tenth month and not in the way the mandate implied: PR throughput barely changed at the mandate date, increased by about 12% when each developer started using AI, and then kept increasing as developers accumulated use. The target was not met merely by working longer or splitting work: extra working days account for at most one-fifth of the throughput increase, and the added PRs became larger and skewed toward features and bug fixes rather than routine changes. The gain is similar across seniority levels and larger in repositories created since 2022. The cost of AI adoption fell on code review, where load per reviewer doubled and automated review exceeded human review in coverage within months of the mandate. We interpret these results as strong evidence that the adoption and sustained usage of AI raises PR throughput in an enterprise setting, with two caveats: throughput is only a proxy for productivity, and the exact size of the effect remains uncertain due to a lack of truly randomized assignment in our setting. Our results have implications for organizations under AI transformations and researchers studying the impact of AI on software development productivity."
+ },
+ "intro": {
+  "lines": [
+   38,
+   239
+  ],
+  "pages": [
+   1,
+   3
+  ],
+  "how": "heading: III. METHODS",
+  "chars": 11425
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "—Enterprises increasingly mandate the use of AI coding tools and set ambitious productivity targets, yet there is little longitudinal evidence on whether such productivity targets have been reached, how, and at what cost.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "In this paper, we present a quantitative case study of a documented enterprise “2×” mandate: in June 2025, the CTO of a mid-sized, AI-forward software company set the goal of doubling merged pull requests (PRs) per engineer with AI.",
+   "kind": "method",
+   "numbers": [
+    "2×",
+    "2025",
+    "doubling"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Using a panel of 802 developers and 196,212 PRs (January 2024–April 2026), we estimate the effect of AI adoption by comparing each developer’s PR throughput after they started using AI tools with their throughput before adoption (i.e., astaggered difference-in-differencesdesign).",
+   "kind": "method",
+   "numbers": [
+    "802",
+    "196,212",
+    "2024",
+    "2026"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "We find that the company eventually reached the target, but only in the tenth month and not in the way the mandate implied: PR throughput barely changed at the mandate date, increased by about 12% when each developer started using AI, and then kept increasing as developers accumulated use.",
+   "kind": "result",
+   "numbers": [
+    "12%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I24",
+     "page": 2,
+     "text": "Our findings show that the company reached its target, but slowly and not in the way the announcement implied (RQ1)."
+    },
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "Per-capita PR throughput approached2×only in April 2026, ten months after the announcement, and the change tied to the mandate date itself is small."
+    },
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "Instead, the gain follows each developer’s own AI adoption: PR throughput rises by about 12% when a developer starts using AI and then keeps increasing with accumulated use, reaching1.5×at observed usage under strict calendar-month controls and2×only after roughly nine months’ usage."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "e1_rob11",
+    "e72_table2",
+    "e7_main",
+    "e82_text"
+   ],
+   "coverage": "partial",
+   "why": "The record contains the adoption jump (e1_rob11), the effect of accumulated use (e72_table2), and the long-term increase towards the 2x target (e82_text, e7_main). However, it does not print exactly \"12%\" (it prints 0.143 log points for the adoption jump) and does not explicitly evaluate the 10th month (it gives 9 months and April 2026).",
+   "number_checks": [
+    {
+     "number": "12%",
+     "value": 12.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "ten",
+     "value": 10.0,
+     "from": "I25",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "12%",
+     "value": 12.0,
+     "from": "I26",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "nine",
+     "value": 9.0,
+     "from": "I26",
+     "found": "exact",
+     "in": "e82_text",
+     "field": "quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/4",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The target was not met merely by working longer or splitting work: extra working days account for at most one-fifth of the throughput increase, and the added PRs became larger and skewed toward features and bug fixes rather than routine changes.",
+   "kind": "result",
+   "numbers": [
+    "one-fifth"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "Developers did not reach the target merely by working longer or splitting work into more PRs."
+    },
+    {
+     "id": "I28",
+     "page": 2,
+     "text": "The added PRs are larger and contain proportionally more features and bug fixes, and at most a fifth of the gain comes from developers working more days."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "e38_main",
+    "e52_table9_mo_fe",
+    "e53_table9_mo_fe",
+    "e54_table9_mo_fe",
+    "e56_table9_mo_fe",
+    "e62_table10_mo_fe"
+   ],
+   "coverage": "partial",
+   "why": "The record supports the increase in working days (e62), PR size (e38), and the skew toward features (e52) and bug fixes (e53) over maintenance (e54) and other PRs (e56). However, the \"one-fifth\" is a computed proportion comparing the effect of extra days to the total throughput increase, which is not printed as a standalone numerical estimate.",
+   "number_checks": [
+    {
+     "number": "one",
+     "value": 1.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "e38_main",
+     "field": "quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/1",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "The gain is similar across seniority levels and larger in repositories created since 2022.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "The gain is broadly shared but uneven (RQ2): it is statistically indistinguishable across seniority levels, largest in proportional terms for managers, concentrated in newer repositories, barely present in legacy ones, and not separable across the three frontier-model generations."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "e8_main",
+    "e9_main",
+    "e10_main",
+    "e11_main",
+    "e12_main",
+    "e13_main",
+    "e14_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "three",
+     "value": 3.0,
+     "from": "I32",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The cost of AI adoption fell on code review, where load per reviewer doubled and automated review exceeded human review in coverage within months of the mandate.",
+   "kind": "result",
+   "numbers": [
+    "doubled"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Finally, the added volume came at a cost to code review (RQ3)."
+    },
+    {
+     "id": "I34",
+     "page": 2,
+     "text": "As AI-authored PRs increased, review demand exceeded review capacity."
+    },
+    {
+     "id": "I35",
+     "page": 2,
+     "text": "Each reviewer handled about twice as many PRs, automated review exceeded human review in coverage soon after the mandate, and the human review that remained was increasingly approval without comment."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "e3_main",
+    "e18_main",
+    "e19_main",
+    "e21_main",
+    "e28_main"
+   ],
+   "coverage": "partial",
+   "why": "The record estimates increased review times and lead times (e3, e18, e19) as well as human review coverage (e21, e28). However, it lacks numerical estimates for review load per reviewer (estimands e76 and e78 are empty in the record), so it cannot back the claim that load \"doubled\", and it does not print the absolute coverage levels to show automated review exceeding human review.",
+   "number_checks": [
+    {
+     "number": "doubled",
+     "value": 2.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "twice",
+     "value": 2.0,
+     "from": "I35",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "We interpret these results as strong evidence that the adoption and sustained usage of AI raises PR throughput in an enterprise setting, with two caveats: throughput is only a proxy for productivity, and the exact size of the effect remains uncertain due to a lack of truly randomized assignment in our setting.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "However, the rollout was not randomized: developers chose when to adopt and how heavily to use AI."
+    },
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "We therefore interpret the within-developer comparisons, and the way the gain increases with usage, as strong evidence that adopting and continuing to use AI drives the gain, but we cannot pin down the exact size of the causal effect."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "e1_main",
+    "e72_table2"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Our results have implications for organizations under AI transformations and researchers studying the impact of AI on software development productivity.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "I. INTRODUCTION Enterprises are adopting AI coding tools across entire engineering organizations: in 2026, over 70% of developers reported using AI daily [1], and Google’s 2025 DORA report put adoption at 90% [2]."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Increasingly, company leaders also mandate adoption."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "For example, Shopify made effective AI use “a fundamental expectation” of every employee [3], and Coinbase dismissed engineers who did not adopt the tools [4]."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "In this paper, we usemandateas a shorthand for this range of top-down commitments to AI-driven productivity, from a stated expectation to enforced adoption, without implying the strictest form in any given case."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "These mandates rely on the large payoffs that industry leaders publicly promise, but the credible evidence is far more modest."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "Controlled experiments report speedups of 21–56% on isolated tasks [5–7]; the largest field study of experienced Hao He is now at Microsoft; work done while at Carnegie Mellon. open-source developers found a 19%slowdown[8]; a publicsector study did not find a significant change [9]; and the within-engineer study closest to ours found roughly 40% more pull requests (PRs) in developers’ heaviest-usage weeks [10]."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Whether a doubling is attainable at all is therefore an open question."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "More importantly, these point-in-time estimates provide little evidence on the question an organization faces once it has set a target: what it takes, and how long, to reach it."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "Prior qualitative work supplies possible mechanisms, such as the “productivity pressure paradox” in which a mandate imposed without enablement undermines its own goal [11], without explicitly tracing the quantitative outcomes across a rollout."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "A public target also creates a well-known risk: once a measure becomes a target, it ceases to be a good measure [12]."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "The number an organization reports after a mandate may therefore no longer mean what it meant before."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Answering these questions requires a documented mandate and years of telemetry from an identifiable company, a combination rarely available to researchers."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "In this paper, we study one such case: a mid-sized B2B software company with an R&D organization of several hundred engineers (Section III, company anonymized per our research agreement)."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "The company is close to an ideal scenario for an AI mandate: it is AI-forward and pays for commercial AI coding tools with no per-seat or token limits."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "If the gains that proponents promise appear anywhere, they should appear here."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "In June 2025, its CTO publicly announced a “2×mandate” to double engineering productivity through AI adoption within twelve months, naming merged PRs per engineer per month as the progress metric."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "This public commitment gives us a date, a magnitude, a deadline, and a named metric."
+  },
+  {
+   "id": "I18",
+   "page": 1,
+   "text": "Our study window also spans the Opus 4.5 and 4.6 model generations, which were regarded at the time as a step change in agentic coding capability (on vendor benchmarks, in independent evaluations, and in practitioner reviews [13–18]), but whose organizational effects have not been studied longitudinally."
+  },
+  {
+   "id": "I19",
+   "page": 1,
+   "text": "The company granted us research access to its internal AItool usage telemetry and PR history, from which we build a panel of 802 developers and 196,212 PRs from January 2024 to April 2026."
+  },
+  {
+   "id": "I20",
+   "page": 1,
+   "text": "Following a longitudinal case study design [19], we estimate the effect of AI adoption by comparing each developer’s monthly PR throughput after they start using AI tools with their own throughput before, relative to colleagues whose AI use did not change in the same months."
+  },
+  {
+   "id": "I21",
+   "page": 1,
+   "text": "Developers started using AI at different times, so this is astaggered difference-in-differencesdesign [20, 21], which we previously arXiv:2607.01904v3 [cs.SE] 10 Nov 2026"
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "used to study the adoption of Cursor in open source [22]."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Specifically, we ask the following research questions: •RQ1 (Throughput):How much and how fast did PR throughput rise after the mandate, and what produced the gain? •RQ2 (Heterogeneity):Is the gain uniform across developers, the codebase, and model generations? •RQ3 (Review and Quality):How did the organization absorb the added throughput, and at what cost to code review and quality?"
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "Our findings show that the company reached its target, but slowly and not in the way the announcement implied (RQ1)."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Per-capita PR throughput approached2×only in April 2026, ten months after the announcement, and the change tied to the mandate date itself is small."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "Instead, the gain follows each developer’s own AI adoption: PR throughput rises by about 12% when a developer starts using AI and then keeps increasing with accumulated use, reaching1.5×at observed usage under strict calendar-month controls and2×only after roughly nine months’ usage."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "Developers did not reach the target merely by working longer or splitting work into more PRs."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "The added PRs are larger and contain proportionally more features and bug fixes, and at most a fifth of the gain comes from developers working more days."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "To the best of our knowledge, this is among the largest within-developer gains reported from a field deployment of AI coding tools."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "However, the rollout was not randomized: developers chose when to adopt and how heavily to use AI."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "We therefore interpret the within-developer comparisons, and the way the gain increases with usage, as strong evidence that adopting and continuing to use AI drives the gain, but we cannot pin down the exact size of the causal effect."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "The gain is broadly shared but uneven (RQ2): it is statistically indistinguishable across seniority levels, largest in proportional terms for managers, concentrated in newer repositories, barely present in legacy ones, and not separable across the three frontier-model generations."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "Finally, the added volume came at a cost to code review (RQ3)."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "As AI-authored PRs increased, review demand exceeded review capacity."
+  },
+  {
+   "id": "I35",
+   "page": 2,
+   "text": "Each reviewer handled about twice as many PRs, automated review exceeded human review in coverage soon after the mandate, and the human review that remained was increasingly approval without comment."
+  },
+  {
+   "id": "I36",
+   "page": 2,
+   "text": "Revert rates and postmerge fixes stayed flat, so the merged-PR count that defined success recorded the speedup, but not this shift in who reviews the code."
+  },
+  {
+   "id": "I37",
+   "page": 2,
+   "text": "In summary, this paper contributes a longitudinal, instrumented case study of a documented enterprise AI mandate."
+  },
+  {
+   "id": "I38",
+   "page": 2,
+   "text": "It provides within-developer evidence on how long reaching the target took, what produced the gain, who gained, and what it cost in code review."
+  },
+  {
+   "id": "I39",
+   "page": 2,
+   "text": "For organizations that set such targets, our case shows that the gain arrived ten months after the mandate, through each developer’s accumulated use and not from the mandate itself, and at the cost of moving code review from humans onto automation."
+  },
+  {
+   "id": "I40",
+   "page": 2,
+   "text": "RELATEDWORK Our study builds on two lines of research: empirical evidence on the effects of AI coding tools on productivity, quality, and code review (§II-A), and the literature on what those effects depend on, in particular developers’ accumulated experience with the tools (§II-B)."
+  },
+  {
+   "id": "I41",
+   "page": 2,
+   "text": "A. Empirical Evidence on AI Coding Tools Most studies of AI coding tools measure velocity or throughput, which is only one dimension of developer productivity [23], and their results disagree."
+  },
+  {
+   "id": "I42",
+   "page": 2,
+   "text": "Early in-IDE code completion tools showed modest or no measurable effects despite positive developer perceptions [24, 25]."
+  },
+  {
+   "id": "I43",
+   "page": 2,
+   "text": "In randomized trials, developers then completed tasks 21–56% faster [5–7], and observational studies added evidence of coordination overhead and a shift of effort toward core coding activities [26, 27]."
+  },
+  {
+   "id": "I44",
+   "page": 2,
+   "text": "More recent evidence is less optimistic: experienced opensource developers were 19%slowerwith AI [8], and gains went mostly to experienced developers [28]."
+  },
+  {
+   "id": "I45",
+   "page": 2,
+   "text": "Meanwhile, AI coding tools now include autonomous agents that author entire PRs [29–31]."
+  },
+  {
+   "id": "I46",
+   "page": 2,
+   "text": "Overall, these estimates are point-in-time and of mixed sign, and none of them follows an organization through a rollout."
+  },
+  {
+   "id": "I47",
+   "page": 2,
+   "text": "A second line of work compares throughput gains with their effects on code quality and review, again with mixed results."
+  },
+  {
+   "id": "I48",
+   "page": 2,
+   "text": "AI-generated code shows a persistent velocity–quality tradeoff [22], introduces technical debt [32], and weakens code ownership and developer understanding [33], which Storey [34] describes ascognitiveandintentdebt."
+  },
+  {
+   "id": "I49",
+   "page": 2,
+   "text": "Agentauthored code also churns more [35], and the added output concentrates maintenance on a shrinking pool of experienced reviewers [36]."
+  },
+  {
+   "id": "I50",
+   "page": 2,
+   "text": "In contrast, a controlled experiment did not find any maintainability penalty when later developers evolved AI-co-developed code [37]."
+  },
+  {
+   "id": "I51",
+   "page": 2,
+   "text": "Code review is both a knowledgetransfer and a defect-detection mechanism [38, 39], and it is cognitively demanding [40, 41], so more PRs mean more load on reviewers."
+  },
+  {
+   "id": "I52",
+   "page": 2,
+   "text": "Agent-authored PRs merge faster but are accepted less often and draw more analytic, less social discussion [42–44], and recent work studies why agentic contributions are rejected and how humans and agents split review work [45–49]."
+  },
+  {
+   "id": "I53",
+   "page": 2,
+   "text": "Our study therefore examines where the added work goes after a mandate, especially in code review."
+  },
+  {
+   "id": "I54",
+   "page": 2,
+   "text": "Two studies are closest to ours."
+  },
+  {
+   "id": "I55",
+   "page": 2,
+   "text": "He et al. [22] use the same staggered difference-in-differences design to study the adoption of Cursor in open-source projects, and Heilman et al. [10] relate weekly AI usage to output within each of 16,223 Microsoft engineers, finding roughly 40% more PRs in an engineer’s heaviest-usage weeks."
+  },
+  {
+   "id": "I56",
+   "page": 2,
+   "text": "Our study differs from these and other field studies in two ways."
+  },
+  {
+   "id": "I57",
+   "page": 2,
+   "text": "First, we follow the same developers for 28 months, from before most of them used AI, through a company-wide mandate, to the point where AI tools author most of their code, whereas prior field studies observe a fixed model over a shorter window."
+  },
+  {
+   "id": "I58",
+   "page": 2,
+   "text": "Second, we date each developer’s adoption and intensity of AI use from tool telemetry, so our within-developer comparisons rest on recorded use rather than on self-reports or inferred labels."
+  },
+  {
+   "id": "I59",
+   "page": 3,
+   "text": "B. Complementary Investments and the Productivity Paradox The wide variation in returns across developers and over time points to a second literature, which indicates that the payoff from a general-purpose technology depends on complementary investments."
+  },
+  {
+   "id": "I60",
+   "page": 3,
+   "text": "For example, the large IT investments of the 1970s to 1990s increased productivity only alongside reorganized workflows, new skills, and decentralized decision making [50, 51]."
+  },
+  {
+   "id": "I61",
+   "page": 3,
+   "text": "Importantly, automation replaces some tasks but increases demand for complementary, judgment-intensive ones [52]."
+  },
+  {
+   "id": "I62",
+   "page": 3,
+   "text": "The same pattern appears with AI: gains concentrate among less-experienced workers in writing and customer support [53, 54], but performance drops on tasks beyond the model’s “jagged frontier” [55]."
+  },
+  {
+   "id": "I63",
+   "page": 3,
+   "text": "In coding, the ability to evaluate, debug, and check AI output remains concentrated among experienced developers, and access to AI widens that gap [56]."
+  },
+  {
+   "id": "I64",
+   "page": 3,
+   "text": "Sustained reliance on AI can also erode these skills [57]."
+  },
+  {
+   "id": "I65",
+   "page": 3,
+   "text": "Qualitative studies find that frequent users treat the tool as a collaborator and invest in learning it: Miller et al. [11] describe a “productivity pressure paradox” in which a mandate that raises expectations without granting time to build skill undermines the gains it seeks."
+  },
+  {
+   "id": "I66",
+   "page": 3,
+   "text": "Because this evidence is mostly qualitative or from other domains, it remains an open question whether developers’ gains grow with their accumulated use of AI tools."
+  },
+  {
+   "id": "I67",
+   "page": 3,
+   "text": "Our study tests this quantitatively by separating, within each developer, the one-time jump at adoption from the gain that grows with accumulated use of the tools."
+  }
+ ],
+ "estimates_claimed": {
+  "e1_rob11": [
+   "A4"
+  ],
+  "e72_table2": [
+   "A4",
+   "A8"
+  ],
+  "e7_main": [
+   "A4"
+  ],
+  "e82_text": [
+   "A4"
+  ],
+  "e38_main": [
+   "A5"
+  ],
+  "e52_table9_mo_fe": [
+   "A5"
+  ],
+  "e53_table9_mo_fe": [
+   "A5"
+  ],
+  "e54_table9_mo_fe": [
+   "A5"
+  ],
+  "e56_table9_mo_fe": [
+   "A5"
+  ],
+  "e62_table10_mo_fe": [
+   "A5"
+  ],
+  "e8_main": [
+   "A6"
+  ],
+  "e9_main": [
+   "A6"
+  ],
+  "e10_main": [
+   "A6"
+  ],
+  "e11_main": [
+   "A6"
+  ],
+  "e12_main": [
+   "A6"
+  ],
+  "e13_main": [
+   "A6"
+  ],
+  "e14_main": [
+   "A6"
+  ],
+  "e3_main": [
+   "A7"
+  ],
+  "e18_main": [
+   "A7"
+  ],
+  "e19_main": [
+   "A7"
+  ],
+  "e21_main": [
+   "A7"
+  ],
+  "e28_main": [
+   "A7"
+  ],
+  "e1_main": [
+   "A8"
+  ]
+ },
+ "main_unclaimed": [
+  "e2_main",
+  "e4_main",
+  "e5_main",
+  "e6_main",
+  "e15_main",
+  "e16_main",
+  "e17_main",
+  "e20_main",
+  "e22_main",
+  "e23_main",
+  "e24_main",
+  "e25_main",
+  "e26_main",
+  "e27_main",
+  "e29_main",
+  "e30_main",
+  "e31_main",
+  "e32_main",
+  "e35_main",
+  "e36_main",
+  "e37_main",
+  "e39_main",
+  "e40_main",
+  "e41_main",
+  "e42_main",
+  "e44_table8_apr26",
+  "e45_table8_apr26",
+  "e46_table8_apr26",
+  "e47_table8_apr26",
+  "e48_table8_apr26",
+  "e49_table8_apr26",
+  "e50_table8_apr26",
+  "e51_table8_apr26",
+  "e55_table9_mo_fe",
+  "e57_table9_apr26",
+  "e58_table9_apr26",
+  "e59_table9_apr26",
+  "e60_table9_apr26",
+  "e61_table9_apr26",
+  "e63_table10_mo_fe",
+  "e64_table10_mo_fe",
+  "e65_table10_mo_fe",
+  "e66_table10_mo_fe",
+  "e67_table10_apr26",
+  "e68_table10_apr26",
+  "e69_table10_apr26",
+  "e70_table10_apr26",
+  "e71_table10_apr26",
+  "e80_text",
+  "e81_text",
+  "e83_text",
+  "e85_text"
+ ],
+ "counts": {
+  "sentences": 9,
+  "results": 5,
+  "with_number": 3,
+  "without_number": 2,
+  "intro_gives_number": 1,
+  "restated": 5,
+  "exact": 0,
+  "consistent": 2,
+  "partial": 3,
+  "none": 0,
+  "numbers_stated": 8,
+  "numbers_found": 2
+ }
+}

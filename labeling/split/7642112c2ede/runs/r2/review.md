@@ -1,6 +1,6 @@
 # Split extraction, a trial — how has the rise of Chatgpt impacted Github users? - analysing organisational user activity (7642112c2ede)
 
-Four passes run 2026-11-17 05:34 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 151,677 input and 64,849 output tokens, about $1.08. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:30 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 48,877 input and 9,541 output tokens, about $0.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,54 +8,54 @@ Four passes run 2026-11-17 05:34 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Difference-in-differences analysis of GitHub user activity around the ChatGPT ban | Analyzing the impact of the ChatGPT ban in Italy on GitHub user activity, including collaboration, code quality, and coding efficiency, using a Difference-in-Differences model with German users as the concurrent control group. | Italian and German GitHub users contributing to Python repositories | p. 29 ✓ “In the following analysis, the effect of the introduction of ChatGPT on GitHub is analyzed by means of a quasi-experimental approach, the Difference-in-Differences (DID) analysis.” |
+| T1 | GitHub User Activity Analysis | Analysis of GitHub user activity (commits, pull requests, issues) from Italian and German developers on Python repositories. | Italian and German GitHub users contributing to Python repositories. | p. 59 ✓ “A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_after | Italian developers during the ChatGPT ban | No access to ChatGPT due to Italy's ban | Italian GitHub users contributing to Python repositories | 10520 | p. 59 ✓ “A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)” | p. 22 ✓ “Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact” |
-| T1 | T1 |  |  | Italian developers before the ChatGPT ban | Access to ChatGPT | Italian GitHub users contributing to Python repositories | 10520 | p. 59 ✓ “A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)” | p. 34 ✓ “For the purpose of this study the timeframe which will be examined is defined for before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59)” |
+| C | T1 | yes | no_ai_after | Italian users during the ChatGPT ban | Restricted access to ChatGPT (ChatGPT ban) | Italian software developers |  |  | p. 30 ✓ “the post-treatment period, i.e. during the ban of ChatGPT in Italy.” |
+| T1 | T1 |  |  | Users with access to ChatGPT | Access to ChatGPT | German users and Italian users before the ban |  |  | p. 29 ✓ “a group of users unaffected by the ban to which the effects in Italy can be compared to. Germany was selected to be the control group” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Collaboration activity | log collaboration activity-level | up | behaviour |  | behaviour | worker | daily GitHub collaboration events (log-transformed) | p. 30 ✓ “For RQ1 for example, it would be the log-transformed collaboration activity-level, defined by its entity (user) and time period.” |
-| O2 | Code quality | log error commits | down | performance | error_count | productivity_quality | output | daily GitHub log error commits | p. 45 ✓ “positive change in the parameter, which implies that more errors have been made after the ban, meaning that the code quality decreased” |
-| O3 | Code efficiency | log total efficiency events | down | performance | output_count | productivity_time | worker | sum of different event types, including IssueEvents, log-transformed | p. 45 ✓ “With an increase of the total events, we can assume that code efficiency decreased during the ban, if we consider that l_totalEvents is measured by the sum of different event types” |
+| O1 | collaboration activity-level | log-transformed count | neutral | behaviour |  | other | worker | log-transformed daily collaboration events on GitHub | p. 30 ✓ “For RQ1 for example, it would be the log-transformed collaboration activity-level, defined by its entity (user) and time period.” |
+| O2 | error-related commits | log-transformed count | down | performance | error_count | productivity_quality | worker | log-transformed daily error commits on GitHub | p. 56 ✓ “The number of error-related commits increased by 20.06% (p < 0.001) after restricting access to ChatGPT, implying a significant decrease in code quality.” |
+| O3 | total efficiency events | log-transformed count | down | performance | output_count | productivity_time | worker | sum of different event types on GitHub | p. 45 ✓ “With an increase of the total events, we can assume that code efficiency decreased during the ban, if we consider that l_totalEvents is measured by the sum of different event types” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  |  | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Full sample. | p. 60 ✓ “We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.” |
-| E2 | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  |  | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Full sample. | p. 60 ✓ “We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.” |
-| E3 | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  |  | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Full sample. | p. 60 ✓ “We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.” |
-| E4 | T1 | T1 vs C | O1 | Individual users |  | ai_vs_no_ai |  | Table 3 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Individual users. | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
-| E5 | T1 | T1 vs C | O2 | Individual users |  | ai_vs_no_ai |  | Table 3 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Individual users. | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
-| E6 | T1 | T1 vs C | O3 | Individual users |  | ai_vs_no_ai |  | Table 3 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Individual users. | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
-| E7 | T1 | T1 vs C | O1 | Organization users |  | ai_vs_no_ai |  | Table 3 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users. | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
-| E8 | T1 | T1 vs C | O2 | Organization users |  | ai_vs_no_ai |  | Table 3 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users. | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
-| E9 | T1 | T1 vs C | O3 | Organization users |  | ai_vs_no_ai |  | Table 3 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users. | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
-| E10 | T1 | T1 vs C | O1 | Organization users | daily occasions | ai_vs_no_ai |  | Figure 8 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users, at daily occasions. | p. 46 ✓ “The following graphs show the results for the three dependent variables analyzed in this section:” |
-| E11 | T1 | T1 vs C | O2 | Organization users | daily occasions | ai_vs_no_ai |  | Figure 9 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users, at daily occasions. | p. 46 ✓ “The following graphs show the results for the three dependent variables analyzed in this section:” |
-| E12 | T1 | T1 vs C | O3 | Organization users | daily occasions | ai_vs_no_ai |  | Figure 10 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users, at daily occasions. | p. 46 ✓ “The following graphs show the results for the three dependent variables analyzed in this section:” |
-| E13 | T1 | T1 vs C | O1 | Weekends & Holidays |  | ai_vs_no_ai |  | Table 4 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Weekends & Holidays. | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
-| E14 | T1 | T1 vs C | O2 | Weekends & Holidays |  | ai_vs_no_ai |  | Table 4 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Weekends & Holidays. | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
-| E15 | T1 | T1 vs C | O3 | Weekends & Holidays |  | ai_vs_no_ai |  | Table 4 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Weekends & Holidays. | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
-| E16 | T1 | T1 vs C | O1 | Business days |  | ai_vs_no_ai |  | Table 4 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Business days. | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
-| E17 | T1 | T1 vs C | O2 | Business days |  | ai_vs_no_ai |  | Table 4 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Business days. | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
-| E18 | T1 | T1 vs C | O3 | Business days |  | ai_vs_no_ai |  | Table 4 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Business days. | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
-| E19 | T1 | T1 vs C | O1 | Business days | daily occasions | ai_vs_no_ai |  | Figure 11 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Business days, at daily occasions. | p. 49 ✓ “To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions” |
-| E20 | T1 | T1 vs C | O2 | Business days | daily occasions | ai_vs_no_ai |  | Figure 12 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Business days, at daily occasions. | p. 49 ✓ “To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions” |
-| E21 | T1 | T1 vs C | O3 | Business days | daily occasions | ai_vs_no_ai |  | Figure 13 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Business days, at daily occasions. | p. 49 ✓ “To verify whether the shown coefficient values and significance do present causal effects now that we have eliminated a big part of the previously demonstrated heterogeneity, we run three dynamic DID regressions” |
-| E22 | T1 | T1 vs C | O1 | Organization users on Business days |  | ai_vs_no_ai |  | Table 5 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users on Business days. | p. 51 ✓ “As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.” |
-| E23 | T1 | T1 vs C | O2 | Organization users on Business days |  | ai_vs_no_ai |  | Table 5 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users on Business days. | p. 51 ✓ “As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.” |
-| E24 | T1 | T1 vs C | O3 | Organization users on Business days |  | ai_vs_no_ai |  | Table 5 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users on Business days. | p. 51 ✓ “As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.” |
-| E25 | T1 | T1 vs C | O1 | Organization users on Business days | daily occasions | ai_vs_no_ai |  | Figure 14 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users on Business days, at daily occasions. | p. 52 ✓ “Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.” |
-| E26 | T1 | T1 vs C | O2 | Organization users on Business days | daily occasions | ai_vs_no_ai |  | Figure 14 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users on Business days, at daily occasions. | p. 52 ✓ “Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.” |
-| E27 | T1 | T1 vs C | O3 | Organization users on Business days | daily occasions | ai_vs_no_ai |  | Figure 14 | In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users on Business days, at daily occasions. | p. 52 ✓ “Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.” |
+| E1 | T1 | C vs T1 | O1 | full sample |  | ai_vs_no_ai |  |  | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level | p. 60 ✓ “We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.” |
+| E2 | T1 | C vs T1 | O2 | full sample |  | ai_vs_no_ai |  |  | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits | p. 60 ✓ “We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.” |
+| E3 | T1 | C vs T1 | O3 | full sample |  | ai_vs_no_ai |  |  | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events | p. 60 ✓ “We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.” |
+| E4 | T1 | C vs T1 | O1 | Individual Users |  | ai_vs_no_ai |  | Table 3 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Individual Users | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
+| E5 | T1 | C vs T1 | O2 | Individual Users |  | ai_vs_no_ai |  | Table 3 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Individual Users | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
+| E6 | T1 | C vs T1 | O3 | Individual Users |  | ai_vs_no_ai |  | Table 3 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Individual Users | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
+| E7 | T1 | C vs T1 | O1 | Organizations |  | ai_vs_no_ai |  | Table 3 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organizations | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
+| E8 | T1 | C vs T1 | O2 | Organizations |  | ai_vs_no_ai |  | Table 3 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organizations | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
+| E9 | T1 | C vs T1 | O3 | Organizations |  | ai_vs_no_ai |  | Table 3 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organizations | p. 44 ✓ “The results of the six regressions ran for this analysis can be observed below in Table 3 showing an apparent disparity between the two groups.” |
+| E10 | T1 | C vs T1 | O1 | Organizations | daily | ai_vs_no_ai |  | Figure 8 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organizations, at daily | p. 46 ✓ “The following graphs show the results for the three dependent variables analyzed in this section:” |
+| E11 | T1 | C vs T1 | O2 | Organizations | daily | ai_vs_no_ai |  | Figure 9 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organizations, at daily | p. 46 ✓ “The following graphs show the results for the three dependent variables analyzed in this section:” |
+| E12 | T1 | C vs T1 | O3 | Organizations | daily | ai_vs_no_ai |  | Figure 10 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organizations, at daily | p. 46 ✓ “The following graphs show the results for the three dependent variables analyzed in this section:” |
+| E13 | T1 | C vs T1 | O1 | Weekends & Holidays |  | ai_vs_no_ai |  | Table 4 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Weekends & Holidays | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
+| E14 | T1 | C vs T1 | O2 | Weekends & Holidays |  | ai_vs_no_ai |  | Table 4 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Weekends & Holidays | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
+| E15 | T1 | C vs T1 | O3 | Weekends & Holidays |  | ai_vs_no_ai |  | Table 4 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Weekends & Holidays | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
+| E16 | T1 | C vs T1 | O1 | Business days |  | ai_vs_no_ai |  | Table 4 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Business days | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
+| E17 | T1 | C vs T1 | O2 | Business days |  | ai_vs_no_ai |  | Table 4 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Business days | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
+| E18 | T1 | C vs T1 | O3 | Business days |  | ai_vs_no_ai |  | Table 4 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Business days | p. 48 ✓ “Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.” |
+| E19 | T1 | C vs T1 | O1 | Business days | daily | ai_vs_no_ai |  | Figure 11 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Business days, at daily | p. 49 ✓ “we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.” |
+| E20 | T1 | C vs T1 | O2 | Business days | daily | ai_vs_no_ai |  | Figure 12 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Business days, at daily | p. 49 ✓ “we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.” |
+| E21 | T1 | C vs T1 | O3 | Business days | daily | ai_vs_no_ai |  | Figure 13 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Business days, at daily | p. 49 ✓ “we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.” |
+| E22 | T1 | C vs T1 | O1 | Organization Users on Business days |  | ai_vs_no_ai |  | Table 5 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organization Users on Business days | p. 51 ✓ “With this narrow subset, we aim to isolate only the significant groups of all results obtained until this point, as shown in Table 5.” |
+| E23 | T1 | C vs T1 | O2 | Organization Users on Business days |  | ai_vs_no_ai |  | Table 5 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organization Users on Business days | p. 51 ✓ “With this narrow subset, we aim to isolate only the significant groups of all results obtained until this point, as shown in Table 5.” |
+| E24 | T1 | C vs T1 | O3 | Organization Users on Business days |  | ai_vs_no_ai |  | Table 5 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organization Users on Business days | p. 51 ✓ “With this narrow subset, we aim to isolate only the significant groups of all results obtained until this point, as shown in Table 5.” |
+| E25 | T1 | C vs T1 | O1 | Organization Users on Business days | daily | ai_vs_no_ai |  | Figure 14 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organization Users on Business days, at daily | p. 52 ✓ “Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.” |
+| E26 | T1 | C vs T1 | O2 | Organization Users on Business days | daily | ai_vs_no_ai |  | Figure 14 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organization Users on Business days, at daily | p. 52 ✓ “Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.” |
+| E27 | T1 | C vs T1 | O3 | Organization Users on Business days | daily | ai_vs_no_ai |  | Figure 14 | In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organization Users on Business days, at daily | p. 52 ✓ “Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.” |
 
 ## b. The exhibits as printed
 
@@ -86,23 +86,23 @@ Cells found on the page: 16/16 (table_cells).
 
 Cells found on the page: 27/27 (table_cells).
 
-|  | Organizations & Individuals | Organizations | Individuals |
-|---|---|---|---|
-| Collaboration | 57,520 | 28,512 | 29,008 |
-| All Days Code Quality | 32,287 | 13,429 | 18,858 |
-| Code Efficiency | 40,328 | 16,210 | 24,118 |
-| Collaboration | 42,486 | 22,095 | 20,391 |
-| Business days Code Quality | 24,190 | 10,842 | 13,348 |
-| Code Efficiency | 30,330 | 12,966 | 17,364 |
-| Collaboration | 15,034 | 6,417 | 8,617 |
-| Weekend & Holidays Code Quality | 8,097 | 2,587 | 5,510 |
-| Code Efficiency | 9,998 | 3,244 | 6,754 |
+|  |  | Organizations & Individuals | Organizations | Individuals |
+|---|---|---|---|---|
+|  | Collaboration | 57,520 | 28,512 | 29,008 |
+| All Days | Code Quality | 32,287 | 13,429 | 18,858 |
+|  | Code Efficiency | 40,328 | 16,210 | 24,118 |
+|  | Collaboration | 42,486 | 22,095 | 20,391 |
+| Business days | Code Quality | 24,190 | 10,842 | 13,348 |
+|  | Code Efficiency | 30,330 | 12,966 | 17,364 |
+|  | Collaboration | 15,034 | 6,417 | 8,617 |
+| Weekend & Holidays | Code Quality | 8,097 | 2,587 | 5,510 |
+|  | Code Efficiency | 9,998 | 3,244 | 6,754 |
 
 ### Table 3 (p. 44) — Estimated impact of treatment for individual or organization-related users
 
 Cells found on the page: 32/32 (table_cells).
 
-| Dependent Variable | l_collab (1) | l_error (2) | l_totalEvents (3) | l_collab (4) | l_error (5) | l_totalEvents (6) |
+| Dependent Variable | Individual Users (1) l_collab | Individual Users (2) l_error | Individual Users (3) l_totalEvents | Organizations (4) l_collab | Organizations (5) l_error | Organizations (6) l_totalEvents |
 |---|---|---|---|---|---|---|
 | Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** |
 | Italy_x_After_ban (SE) | (0.0363) | (0.0459) | (0.0253) | (0.0443) | (0.0591) | (0.0320) |
@@ -119,7 +119,7 @@ Cells found on the page: 32/32 (table_cells).
 
 Cells found on the page: 32/32 (table_cells).
 
-| Dependent Variable | l_collab (1) | l_error (2) | l_totalEvents (3) | l_collab (4) | l_error (5) | l_totalEvents (6) |
+| Dependent Variable | Weekends (1) l_collab | Weekends (2) l_error | Weekends (3) l_totalEvents | Business days (4) l_collab | Business days (5) l_error | Business days (6) l_totalEvents |
 |---|---|---|---|---|---|---|
 | Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |
 | Italy_x_After_ban (SE) | (0.0724) | (0.1042) | (0.0379) | (0.0309) | (0.0411) | (0.0261) |
@@ -135,7 +135,7 @@ Cells found on the page: 32/32 (table_cells).
 
 Cells found on the page: 16/16 (table_cells).
 
-| Dependent Variable | l_collab (1) | l_error (2) | l_totalEvents (3) |
+| Dependent Variable | Organization Users on Business days (1) l_collab | Organization Users on Business days (2) l_error | Organization Users on Business days (3) l_totalEvents |
 |---|---|---|---|
 | Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** |
 | Italy_x_After_ban (SE) | -0.0507 | -0.0685 | -0.0404 |
@@ -147,408 +147,405 @@ Cells found on the page: 16/16 (table_cells).
 
 *Notes:* Estimated impact of treatment for organization users during business days, on collaboration (l_collab), code quality (l_error) and code efficiency (l_totalEvents). Robust standard errors are clustered on the user level, p-values are shown in parentheses. Significance levels denoted by: *p<0.1; **p<0.05; ***p<0.01.
 
-### Figure 1 (p. 9) — Figure 1: Seven Stages of System Development Life Cycle (Kukhnavets 2019)
+### Figure 1 (p. 9) — Seven Stages of System Development Life Cycle
 
-A conceptual diagram of the system development life cycle without reported numerical effect estimates.
+Diagram showing the stages of system development. No text numbers to extract.
 
-### Figure 2 (p. 15) — Figure 2: ChatGPT training steps and inner workings (Ray 2023)
+### Figure 2 (p. 15) — ChatGPT training steps and inner workings
 
-A diagram displaying ChatGPT training steps and inner workings.
+Diagram showing ChatGPT training steps. No text numbers to extract.
 
-### Figure 3 (p. 19) — Figure 3: Example of ChatGPT and generative AI's applications in the Software Development Life Cycle (Cheng 2023)
+### Figure 3 (p. 19) — Example of ChatGPT and generative AI's applications in the Software Development Life Cycle
 
-An informational visual showing generative AI applications.
+Diagram illustrating applications in software development. No text numbers to extract.
 
-### Figure 4 (p. 24) — Figure 4: Example of a GitHub repository user-interface (Operating systems 2017)
+### Figure 4 (p. 24) — Example of a GitHub repository user-interface
 
-A screenshot showing an example of a GitHub repository user-interface.
+Screenshot of GitHub interface. No effect or arm descriptive text numbers to extract.
 
-### Figure 5 (p. 27) — Figure 5: Example of a ForkEvent and PullRequestEvent workflow (Daityari 2016)
+### Figure 5 (p. 27) — Example of a ForkEvent and PullRequestEvent workflow
 
-A workflow diagram without printed numbers.
+Diagram showing a workflow. No text numbers to extract.
 
-### Figure 6 (p. 36) — Figure 6: REST vs GraphQL
+### Figure 6 (p. 36) — REST vs GraphQL
 
-A comparison diagram displaying REST versus GraphQL concepts.
+Diagram comparing REST and GraphQL. No text numbers to extract.
 
-### Figure 7 (p. 39) — Figure 7: Server Architecture hosting Jupyter and PySpark
+### Figure 7 (p. 39) — Server Architecture hosting Jupyter and PySpark
 
-A diagram describing the server architecture configuration.
+Diagram of server architecture. No text numbers to extract.
 
-### Figure 8 (p. 46) — Figure 8: DID Coefficients over time for l_collab : Black dots represent DID regression coefficients for daily GitHub collaboration pre and post-ChatGPT ban. Vertical bars indicate 95% confidence intervals, clustered at the user level. The timeline reflects days relative to the ban's start, with day -1 (31/03/23) as the omitted reference.
+### Figure 8 (p. 46) — DID Coefficients over time for l_collab
 
-A plot depicting DID regression coefficients for daily GitHub collaboration. No explicit numbers are transcribed from its axes or annotations in the text layer.
+Graph showing regression coefficients over time. No transcribed labels to extract.
 
-### Figure 9 (p. 47) — Figure 9: DID Coefficients over time for l_error : Black dots represent DID regression coefficients for daily GitHub log error commits pre and post-ChatGPT ban. Vertical bars indicate 95% confidence intervals, clustered at the user level. The timeline reflects days relative to the ban's start, with day -1 (31/03/23) as the omitted reference.
+### Figure 9 (p. 47) — DID Coefficients over time for l_error
 
-A plot showing DID regression coefficients for daily GitHub log error commits.
+Graph showing regression coefficients over time. No transcribed labels to extract.
 
-### Figure 10 (p. 47) — Figure 10: DID Coefficients over time for l_totalEvents : Black dots represent DID regression coefficients for daily GitHub log total efficiency events pre and post -ChatGPT ban. Vertical bars indicate 95% confidence intervals, clustered at the user level. The timeline reflects days relative to the ban's start, with day -1 (31/03/23) as the omitted reference.
+### Figure 10 (p. 47) — DID Coefficients over time for l_totalEvents
 
-A plot displaying DID regression coefficients for daily GitHub log total efficiency events.
+Graph showing regression coefficients over time. No transcribed labels to extract.
 
-### Figure 11 (p. 49) — Figure 11: DID Coefficients over time for l_collab : Black dots represent DID regression coefficients for daily GitHub collaboration pre and post -ChatGPT ban. Vertical bars indicate 95% confidence intervals clustered at the user level. The timeline reflects days relative to the ban's start, with day -1 (31/03/23) as the omitted reference.
+### Figure 11 (p. 49) — DID Coefficients over time for l_collab
 
-A plot demonstrating DID regression coefficients for daily GitHub collaboration during business days/weekends.
+Graph showing regression coefficients over time. No transcribed labels to extract.
 
-### Figure 12 (p. 50) — Figure 12: DID Coefficients over time for l_error : Black dots represent DID regression coefficients for daily GitHub log error commits pre and post -ChatGPT ban. Vertical bars indicate 95% confidence intervals, clustered at the user level. The timeline reflects days relative to the ban's start, with day -1 (31/03/23) as the omitted reference.
+### Figure 12 (p. 50) — DID Coefficients over time for l_error
 
-A plot illustrating DID regression coefficients for daily GitHub log error commits focusing on business days/weekends.
+Graph showing regression coefficients over time. No transcribed labels to extract.
 
-### Figure 13 (p. 51) — Figure 13: DID Coefficients over time for l_totalEvents : Black dots represent DID regression coefficients for daily GitHub log total efficiency events pre and post -ChatGPT ban. Vertical bars indicate 95% confidence intervals, clustered at the user level. The timeline reflects days relative to the ban's start, with day -1 (31/03/23) as the omitted reference.
+### Figure 13 (p. 51) — DID Coefficients over time for l_totalEvents
 
-A plot of DID regression coefficients for daily GitHub log total efficiency events for business days/weekends.
+Graph showing regression coefficients over time. No transcribed labels to extract.
 
-### Figure 14 (p. 53) — Figure 14: DID Coefficients over time for l_collab, l_error  and l_totalEvents: Black dots represent DID regression coefficients for daily GitHub collaboration pre - and post-ChatGPT ban. Vertical bars indicate 95% confidence intervals, clustered at the user level. The timeline reflects days relative to the ban's start, with day -1 (31/03/23) as the omitted reference.
+### Figure 14 (p. 53) — DID Coefficients over time for l_collab, l_error and l_totalEvents
 
-A composite plot representing DID regression coefficients for multiple variables for organization users on business days.
+Graph showing regression coefficients over time. No transcribed labels to extract.
 
 ### Numbers stated in the text
 
-- p. 7 ✓ “This thesis therefore applies a Difference in Difference analysis, leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024 to measure how the restricted access to the Chatbot affected Italian developers (Privacy Laws & Business 2023).” — Duration and dates of the ChatGPT ban in Italy
-- p. 14 ✓ “Despite its 117 million parameters, relatively small compared to later versions, GPT -1 showcased good performances across language -related tasks.” — Parameter size of GPT-1 model
-- p. 14 ✓ “GPT-2 marked a significant leap with 1.5 billion parameters, distinguishing itself as one of the largest language models upon release.” — Parameter size of GPT-2 model
-- p. 14 ✓ “GPT-3 pushed the envelope in size and capability, boasting 175 billion parameters.” — Parameter size of GPT-3 model
-- p. 34 ✓ “For the purpose of this study the timeframe which will be examined is defined for before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59) and during the ban ( 01/04/2023 00:00 – 14/04/2023 23:59).” — Timeframe of the data sample collected for the study
-- p. 35 ✓ “Subsequently, these repositories can be used to filter the full dataframe, resulting in a total of 41,080 events ( 654,271 without checking for primary language ).” — Sample size of filtered events with Python repositories
-- p. 35 ✓ “Since this represents less than 0.1% (1.5%) of the initial dataset (43,225,558 total), it is necessary to evaluate the second approach – using the GitHub API.” — Percentage and total sample size of the initial dataset
-- p. 35 ✓ “The GitHub API’s repository languages endpoint presents a challenge due to its 5,000 requests per hour limit (GitHub, n.d.).” — API request limit rate
-- p. 35 ✓ “Considering the 5,280,182 unique repositories, retrieving this data would take about 44 days.” — Number of unique repositories and estimated data retrieval time
-- p. 37 ✓ “This approach yields 497,539 unique Python repositories, culminating in a total of 4,521,431 total events within the final dataframe.” — Sample size of Python repositories and total events fetched using GraphQL
-- p. 37 ✓ “This represents approximately 10% of the initial dataset, offering an 8.5% increase in data coverage compared to the BigQuery method.” — Proportion of initial dataset captured and coverage increase
-- p. 37 ✓ “Considering the voluminous nature of the GitHub Archive dataset, which averages around 1.5 GiB per day of metadata, we focused on a total of 28 days – 14 days before and after the benchmark event, which is the day ChatGPT was banned in Italy – on the 1 st of April 2023 .” — Dataset size per day and length of the sample period
-- p. 38 ✓ “The research operations were conducted within a containerized instance allocated with 32 cores, 128 GiB RAM, and 256 GiB of disk space.” — Compute resource specifications allocated for processing
-- p. 45 ✓ “Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947), Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017 and Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).” — Statistical significance and effect size on organizational collaboration, code quality, and efficiency
-- p. 45 ✓ “For Model ( 5), for example, the value 𝛽1 means that a unit change in Italy_X_After_ban, in this case, the fact that an Italian user that belongs to an organization is within the period of the ChatGPT ban, coincides with an 18.5% change in l_error or in code quality.” — Percentage change in code quality (error commits) for organizational users
-- p. 45 ✓ “Similarly, a one -unit change in the interaction term would result in collaboration l_collab and code efficiency l_totalEvents showing growths of 7.4% and 11.39% for Italian organization users after the ChatGPT ban, respectively.” — Percentage changes in collaboration and efficiency levels for Italian organization users
-- p. 48 ✓ “Regarding (iii), however, our hypothesis was proven wrong, with the ChatGPT ban increasing coding efficiency as shown by an 11.39% positive variation in l_totalEvents.” — Positive percentage variation in coding efficiency
-- p. 49 ✓ “Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338), Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364 and Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).” — Significance levels and estimated effect sizes for collaboration, code quality, and efficiency during business days
-- p. 52 ✓ “Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).” — Estimated percentage increase in organizational collaboration on business days
-- p. 52 ✓ “Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).” — Effect size coefficient on code quality for organizational users during business days
-- p. 52 ✓ “Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.” — Effect size on coding efficiency for organizational users during business days
-- p. 56 ✓ “On business days, coding errors increased by 8.59%, with this increase being statistically significant at the 5% level (𝑝 < 0.05).” — Percentage increase in coding errors across all users on business days
-- p. 56 ✓ “The number of error-related commits increased by 20.06% (𝑝 < 0.001) after restricting access to ChatGPT, implying a significant decrease in code quality.” — Percentage increase in error-related commits for organization-affiliated users on business days
-- p. 57 ✓ “For organizations, the ban of ChatGPT in Italy is associated with a statistically significant increase in GitHub actions of approximately 12.12% (𝑝 < 0.001).” — Percentage increase in GitHub actions representing efficiency decrease for organizations
-- p. 57 ✓ “Furthermore, for the subsample containing only organisation-affiliated users on business days, we find a statistically significant increase in the number of GitHub actions of roughly 13.39% following the ban (𝑝 < 0.001), also indicating a reduction in coding efficiency.” — Percentage increase in GitHub actions for organization-affiliated users on business days
-- p. 59 ✓ “The study employed a DID analysis, more precisely a two -way fixed effects model, to analyze the impact of Italy's ChatGPT ban on GitHub activity over a four-week period from 17/03/2023 to 14/04/2023.” — Analyzed timeframe of the four-week period
-- p. 59 ✓ “A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect, controlling for entity and time fixed effects.” — Total count of commits and distinct individual users in the final dataset
-- p. 60 ✓ “On average, users affiliated with organisations show a 12.12% (𝑝 < 0.001) increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT, while for individual users no significant effect is found.” — Average percentage increase in GitHub events for organization-affiliated users
-- p. 60 ✓ “Similarly, regarding development activity on business days, we find an 8.91% (𝑝 < 0.01) increase in coding errors after the introduction of the ban, indicating a decrease in code quality, as opposed to no significant effect for weekends and public holidays.” — Estimated percentage increase in coding errors specifically during business days
-- p. 60 ✓ “Finally, for a subgroup of only organization -affiliated software developers which are active on business days, we find a statistically significant increase in coding errors (20.6%, 𝑝 < 0.001) and GitHub actions (13.39%, 𝑝 < 0.001) for Italian software developers after the” — Effect sizes on coding errors and GitHub actions for organization-affiliated developers active on business days
-- p. 62 ✓ “Especially adding to existing work by Kreitmeir and Raschky (2023) , who find that the output of Italian developers on GitHub decreased by around 50% in the first two business days after the ban but recovered after that, we expanded the analysis to further areas of interest.” — Percentage decrease in output reported by previous related literature
+- p. 35 ✓ “This approach yields a total of 5,372 Python repositories.” — Number of Python repositories found using BigQuery
+- p. 35 ✓ “Subsequently, these repositories can be used to filter the full dataframe, resulting in a total of 41,080 events ( 654,271 without checking for primary language ).” — Total events after filtering by BigQuery python repositories
+- p. 35 ✓ “Since this represents less than 0.1% (1.5%) of the initial dataset (43,225,558 total), it is necessary to evaluate the second approach – using the GitHub API.” — Percentage of initial dataset represented and total initial dataset size
+- p. 35 ✓ “Considering the 5,280,182 unique repositories, retrieving this data would take about 44 days.” — Time required to retrieve data for all unique repositories
+- p. 37 ✓ “This approach yields 497,539 unique Python repositories, culminating in a total of 4,521,431 total events within the final dataframe.” — Number of unique Python repositories and total events using GraphQL
+- p. 37 ✓ “This represents approximately 10% of the initial dataset, offering an 8.5% increase in data coverage compared to the BigQuery method.” — Percentage of initial dataset and increase in data coverage
+- p. 37 ✓ “Considering the voluminous nature of the GitHub Archive dataset, which averages around 1.5 GiB per day of metadata, we focused on a total of 28 days – 14 days before and after the benchmark event, which is the day ChatGPT was banned in Italy – on the 1 st of April 2023 .” — Average metadata size per day and timeframe of the analysis
+- p. 37 ✓ “This amounted to approximately 45 GiB of raw data.” — Total amount of raw data processed
+- p. 38 ✓ “The research operations were conducted within a containerized instance allocated with 32 cores, 128 GiB RAM, and 256 GiB of disk space.” — Server resources allocated for research operations
+- p. 43 ✓ “Therefore, the two public holidays, Good Friday (07/04/2023) and Easter Monday (10/04/2023), are also omitted, reducing the entire sample of 28 days to 18 days for weekdays = 1.” — Reduction of the entire sample for weekdays analysis
+- p. 44 ✓ “Interestingly, none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.” — P-values for the Italy_X_After_ban coefficient for individual users
+- p. 45 ✓ “Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947), Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017 and Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).” — Coefficient and p-value for the effect of the ban on collaboration, code quality, and efficiency for organizations
+- p. 45 ✓ “For Model ( 5), for example, the value 𝛽1 means that a unit change in Italy_X_After_ban, in this case, the fact that an Italian user that belongs to an organization is within the period of the ChatGPT ban, coincides with an 18.5% change in l_error or in code quality.” — Interpretation of the coefficient for code quality among organizational users
+- p. 45 ✓ “Similarly, a one -unit change in the interaction term would result in collaboration l_collab and code efficiency l_totalEvents showing growths of 7.4% and 11.39% for Italian organization users after the ChatGPT ban, respectively.” — Interpretation of the coefficients for collaboration and code efficiency among organizational users
+- p. 46 ✓ “Most coefficients before the ChatGPT ban stands distant to zero, with only three coefficients having this value on their represented confidence interval values, indicating that there are exogenous differences not explained by the model that does not allow us to isolate the ChatGPT ban effect.” — Description of model coefficient results prior to the ban for the l_collab variable
+- p. 48 ✓ “Regarding (iii), however, our hypothesis was proven wrong, with the ChatGPT ban increasing coding efficiency as shown by an 11.39% positive variation in l_totalEvents.” — Effect of the ban on coding efficiency
+- p. 49 ✓ “Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338), Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364 and Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).” — Coefficients and p-values for the effect of the ban on business days only
+- p. 50 ✓ “Regarding the l_error variable, however, all coefficients before the ban are insignificant and cross the zero line apart from one day −5 before the ban, which could be attributed to outlier effects that, as seen, did not happen again.” — Significance of coefficients before the ban for the l_error variable
+- p. 51 ✓ “For l_totalEvents, we cannot comfortably confirm parallel trends, as there are two significant coefficients before the ban, and they show a repeating pattern.” — Number of significant coefficients before the ban for the l_totalEvents variable
+- p. 52 ✓ “Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).” — Coefficient and p-value for the effect of the ban on collaboration for organization users on business days
+- p. 52 ✓ “Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).” — Coefficient and p-value for the effect of the ban on code quality for organization users on business days
+- p. 52 ✓ “Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.” — Coefficient and p-value for the effect of the ban on total events for organization users on business days
+- p. 56 ✓ “On business days, coding errors increased by 8.59%, with this increase being statistically significant at the 5% level (𝑝 < 0.05).” — Effect of the ban on coding errors during business days
+- p. 56 ✓ “The number of error-related commits increased by 20.06% (𝑝 < 0.001) after restricting access to ChatGPT, implying a significant decrease in code quality.” — Effect of the ban on error-related commits for organization users on business days
+- p. 57 ✓ “For organizations, the ban of ChatGPT in Italy is associated with a statistically significant increase in GitHub actions of approximately 12.12% (𝑝 < 0.001).” — Effect of the ban on GitHub actions for organizational users
+- p. 57 ✓ “Furthermore, for the subsample containing only organisation-affiliated users on business days, we find a statistically significant increase in the number of GitHub actions of roughly 13.39% following the ban (𝑝 < 0.001), also indicating a reduction in coding efficiency.” — Effect of the ban on GitHub actions for organizational users on business days
+- p. 59 ✓ “A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect, controlling for entity and time fixed effects.” — Total number of commits and individual users in the dataset
+- p. 60 ✓ “On average, users affiliated with organisations show a 12.12% (𝑝 < 0.001) increase in GitHub events, implying a decrease in coding efficiency after the ban of ChatGPT, while for individual users no significant effect is found.” — Effect of the ban on GitHub events for users affiliated with organizations
+- p. 60 ✓ “Similarly, regarding development activity on business days, we find an 8.91% (𝑝 < 0.01) increase in coding errors after the introduction of the ban, indicating a decrease in code quality, as opposed to no significant effect for weekends and public holidays.” — Effect of the ban on coding errors during business days
+- p. 60 ✓ “RQ6: Finally, for a subgroup of only organization -affiliated software developers which are active on business days, we find a statistically significant increase in coding errors (20.6%, 𝑝 < 0.001) and GitHub actions (13.39%, 𝑝 < 0.001) for Italian software developers after the” — Effect of the ban on coding errors and GitHub actions for organization-affiliated users on business days
+- p. 62 ✓ “Especially adding to existing work by Kreitmeir and Raschky (2023) , who find that the output of Italian developers on GitHub decreased by around 50% in the first two business days after the ban but recovered after that, we expanded the analysis to further areas of interest.” — Previous finding on the output decrease of Italian developers after the ban
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Full sample.
+### E1 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level
 
 *No estimate mapped.*
 
-### E2 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Full sample.
+### E2 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits
 
 *No estimate mapped.*
 
-### E3 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Full sample.
+### E3 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events
 
 *No estimate mapped.*
 
-### E4 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Individual users.
+### E4 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Individual Users
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_1 | main | Table 3, col l_collab (1), row Italy_x_After_ban | Two-way fixed effects model for Individual users |  |  |  |  |  |  | 29008 | 0.052 | 0.052 | difference_in_differences | log points | 0.0363 |  | 0.1522 |  |  | user level | p. 44 ✓ “\| Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139*** \|” | p. 44 ✓ “none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.” |
+| E4_T3_C1 | main | Table 3, col Individual Users (1) l_collab, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 29008 | 0.052 | 0.052 | difference_in_differences | log points | 0.0363 |  | 0.1522 |  |  | user | p. 44 ✓ “Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139***” | p. 44 ✓ “Interestingly, none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.” |
 
-*Why E4_1 is the main estimate:* Main estimate for the Individual users subgroup reported in Table 3.
+*Why E4_T3_C1 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E5 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Individual users.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_1 | main | Table 3, col l_error (2), row Italy_x_After_ban | Two-way fixed effects model for Individual users |  |  |  |  |  |  | 18858 | 0.0512 | 0.0512 | difference_in_differences | log points | 0.0459 |  | 0.2649 |  |  | user level | p. 44 ✓ “\| Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139*** \|” | p. 44 ✓ “none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.” |
-
-*Why E5_1 is the main estimate:* Main estimate for the Individual users subgroup reported in Table 3.
-
-### E6 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Individual users.
+### E5 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Individual Users
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_1 | main | Table 3, col l_totalEvents (3), row Italy_x_After_ban | Two-way fixed effects model for Individual users |  |  |  |  |  |  | 24118 | 0.0385 | 0.0385 | difference_in_differences | log points | 0.0253 |  | 0.1331 |  |  | user level | p. 44 ✓ “\| Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139*** \|” | p. 44 ✓ “none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.” |
+| E5_T3_C2 | main | Table 3, col Individual Users (2) l_error, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 18858 | 0.0512 | 0.0512 | difference_in_differences | log points | 0.0459 |  | 0.2649 |  |  | user | p. 44 ✓ “Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139***” | p. 44 ✓ “Interestingly, none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.” |
 
-*Why E6_1 is the main estimate:* Main estimate for the Individual users subgroup reported in Table 3.
+*Why E5_T3_C2 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E7 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_1 | main | Table 3, col l_collab (4), row Italy_x_After_ban | Two-way fixed effects model for Organization users |  |  |  |  |  |  | 28512 | 0.0740* | 0.074 | difference_in_differences | log points | 0.0443 |  | 0.0947 |  |  | user level | p. 44 ✓ “\| Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139*** \|” | p. 45 ✓ “Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)” |
-
-*Why E7_1 is the main estimate:* Main estimate for the Organization users subgroup reported in Table 3.
-
-### E8 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users.
+### E6 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Individual Users
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_1 | main | Table 3, col l_error (5), row Italy_x_After_ban | Two-way fixed effects model for Organization users |  |  |  |  |  |  | 13429 | 0.1850*** | 0.185 | difference_in_differences | log points | 0.0591 |  | 0.0017 |  |  | user level | p. 44 ✓ “\| Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139*** \|” | p. 45 ✓ “Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017” |
+| E6_T3_C3 | main | Table 3, col Individual Users (3) l_totalEvents, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 24118 | 0.0385 | 0.0385 | difference_in_differences | log points | 0.0253 |  | 0.1331 |  |  | user | p. 44 ✓ “Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139***” | p. 44 ✓ “Interestingly, none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.” |
 
-*Why E8_1 is the main estimate:* Main estimate for the Organization users subgroup reported in Table 3.
+*Why E6_T3_C3 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E9 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users.
+### E7 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organizations
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_1 | main | Table 3, col l_totalEvents (6), row Italy_x_After_ban | Two-way fixed effects model for Organization users |  |  |  |  |  |  | 16210 | 0.1139*** | 0.1139 | difference_in_differences | log points | 0.032 |  | 0.0004 |  |  | user level | p. 44 ✓ “\| Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139*** \|” | p. 45 ✓ “Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).” |
+| E7_T3_C4 | main | Table 3, col Organizations (4) l_collab, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 28512 | 0.0740* | 0.074 | difference_in_differences | log points | 0.0443 |  | 0.0947 | * |  | user | p. 44 ✓ “Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139***” | p. 45 ✓ “Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)” |
 
-*Why E9_1 is the main estimate:* Main estimate for the Organization users subgroup reported in Table 3.
+*Why E7_T3_C4 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E10 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users, at daily occasions.
+### E8 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organizations
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E8_T3_C5 | main | Table 3, col Organizations (5) l_error, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 13429 | 0.1850*** | 0.185 | difference_in_differences | log points | 0.0591 |  | 0.0017 | *** |  | user | p. 44 ✓ “Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139***” | p. 45 ✓ “Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017” |
+
+*Why E8_T3_C5 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
+
+### E9 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organizations
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E9_T3_C6 | main | Table 3, col Organizations (6) l_totalEvents, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 16210 | 0.1139*** | 0.1139 | difference_in_differences | log points | 0.032 |  | 0.0004 | *** |  | user | p. 44 ✓ “Italy_x_After_ban \| 0.052 \| 0.0512 \| 0.0385 \| 0.0740* \| 0.1850*** \| 0.1139***” | p. 45 ✓ “Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).” |
+
+*Why E9_T3_C6 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
+
+### E10 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organizations, at daily
 
 *No estimate mapped.*
 
-### E11 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users, at daily occasions.
+### E11 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organizations, at daily
 
 *No estimate mapped.*
 
-### E12 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users, at daily occasions.
+### E12 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organizations, at daily
 
 *No estimate mapped.*
 
-### E13 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Weekends & Holidays.
+### E13 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Weekends & Holidays
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_1 | main | Table 4, col l_collab (1), row Italy_x_After_ban | Two-way fixed effects model for Weekends and Holidays |  |  |  |  |  |  | 15034 | 0.0671 | 0.0671 | difference_in_differences | log points | 0.0724 |  |  |  |  | user level | p. 48 ✓ “\| Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703*** \|” |  |
+| E13_T4_C1 | main | Table 4, col Weekends (1) l_collab, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 15034 | 0.0671 | 0.0671 | difference_in_differences | log points | 0.0724 |  |  |  |  | user | p. 48 ✓ “Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703***” |  |
 
-*Why E13_1 is the main estimate:* Main estimate for the Weekends and Holidays subgroup reported in Table 4.
+*Why E13_T4_C1 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E14 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Weekends & Holidays.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_1 | main | Table 4, col l_error (2), row Italy_x_After_ban | Two-way fixed effects model for Weekends and Holidays |  |  |  |  |  |  | 8097 | 0.1009 | 0.1009 | difference_in_differences | log points | 0.1042 |  |  |  |  | user level | p. 48 ✓ “\| Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703*** \|” |  |
-
-*Why E14_1 is the main estimate:* Main estimate for the Weekends and Holidays subgroup reported in Table 4.
-
-### E15 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Weekends & Holidays.
+### E14 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Weekends & Holidays
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_1 | main | Table 4, col l_totalEvents (3), row Italy_x_After_ban | Two-way fixed effects model for Weekends and Holidays |  |  |  |  |  |  | 9988 | 0.0322 | 0.0322 | difference_in_differences | log points | 0.0379 |  |  |  |  | user level | p. 48 ✓ “\| Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703*** \|” |  |
+| E14_T4_C2 | main | Table 4, col Weekends (2) l_error, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 8097 | 0.1009 | 0.1009 | difference_in_differences | log points | 0.1042 |  |  |  |  | user | p. 48 ✓ “Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703***” |  |
 
-*Why E15_1 is the main estimate:* Main estimate for the Weekends and Holidays subgroup reported in Table 4.
+*Why E14_T4_C2 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E16 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Business days.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_1 | main | Table 4, col l_collab (4), row Italy_x_After_ban | Two-way fixed effects model for Business days |  |  |  |  |  |  | 42486 | 0.0656** | 0.0656 | difference_in_differences | log points | 0.0309 |  | 0.0338 |  |  | user level | p. 48 ✓ “\| Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703*** \|” | p. 49 ✓ “Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)” |
-
-*Why E16_1 is the main estimate:* Main estimate for the Business days subgroup reported in Table 4.
-
-### E17 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Business days.
+### E15 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Weekends & Holidays
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_1 | main | Table 4, col l_error (5), row Italy_x_After_ban | Two-way fixed effects model for Business days |  |  |  |  |  |  | 24190 | 0.0859** | 0.0859 | difference_in_differences | log points | 0.0411 |  | 0.0364 |  |  | user level | p. 48 ✓ “\| Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703*** \|” | p. 49 ✓ “Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364” |
+| E15_T4_C3 | main | Table 4, col Weekends (3) l_totalEvents, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 9988 | 0.0322 | 0.0322 | difference_in_differences | log points | 0.0379 |  |  |  |  | user | p. 48 ✓ “Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703***” |  |
 
-*Why E17_1 is the main estimate:* Main estimate for the Business days subgroup reported in Table 4.
+*Why E15_T4_C3 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E18 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Business days.
+### E16 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Business days
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_1 | main | Table 4, col l_totalEvents (6), row Italy_x_After_ban | Two-way fixed effects model for Business days |  |  |  |  |  |  | 30330 | 0.0703*** | 0.0703 | difference_in_differences | log points | 0.0261 |  | 0.0072 |  |  | user level | p. 48 ✓ “\| Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703*** \|” | p. 49 ✓ “Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).” |
+| E16_T4_C4 | main | Table 4, col Business days (4) l_collab, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 42486 | 0.0656** | 0.0656 | difference_in_differences | log points | 0.0309 |  | 0.0338 | ** |  | user | p. 48 ✓ “Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703***” | p. 49 ✓ “Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)” |
 
-*Why E18_1 is the main estimate:* Main estimate for the Business days subgroup reported in Table 4.
+*Why E16_T4_C4 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E19 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Business days, at daily occasions.
+### E17 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Business days
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_T4_C5 | main | Table 4, col Business days (5) l_error, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 24190 | 0.0859** | 0.0859 | difference_in_differences | log points | 0.0411 |  | 0.0364 | ** |  | user | p. 48 ✓ “Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703***” | p. 49 ✓ “Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364” |
+
+*Why E17_T4_C5 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
+
+### E18 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Business days
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_T4_C6 | main | Table 4, col Business days (6) l_totalEvents, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  | 30330 | 0.0703*** | 0.0703 | difference_in_differences | log points | 0.0261 |  | 0.0072 | *** |  | user | p. 48 ✓ “Italy_x_After_ban \| 0.0671 \| 0.1009 \| 0.0322 \| 0.0656** \| 0.0859** \| 0.0703***” | p. 49 ✓ “Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).” |
+
+*Why E18_T4_C6 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
+
+### E19 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Business days, at daily
 
 *No estimate mapped.*
 
-### E20 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Business days, at daily occasions.
+### E20 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Business days, at daily
 
 *No estimate mapped.*
 
-### E21 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Business days, at daily occasions.
+### E21 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Business days, at daily
 
 *No estimate mapped.*
 
-### E22 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users on Business days.
+### E22 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organization Users on Business days
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_1 | main | Table 5, col l_collab (1), row Italy_x_After_ban | Two-way fixed effects model for Organization users on Business days |  |  |  |  |  |  |  | 0.0882* | 0.0882 | difference_in_differences | log points | -0.0507 |  | 0.0817 |  |  | user level | p. 52 ✓ “\| Italy_x_After_ban \| 0.0882* \| 0.1830*** \| 0.1252*** \|” | p. 52 ✓ “Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).” |
+| E22_T5_C1 | main | Table 5, col Organization Users on Business days (1) l_collab, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  |  | 0.0882* | 0.0882 | difference_in_differences | log points | -0.0507 |  | 0.0817 | * |  | user | p. 52 ✓ “Italy_x_After_ban \| 0.0882* \| 0.1830*** \| 0.1252***” | p. 52 ✓ “Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).” |
 
-*Why E22_1 is the main estimate:* Main estimate for the Organization users on Business days subgroup reported in Table 5.
+*Why E22_T5_C1 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E23 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users on Business days.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_1 | main | Table 5, col l_error (2), row Italy_x_After_ban | Two-way fixed effects model for Organization users on Business days |  |  |  |  |  |  |  | 0.1830*** | 0.183 | difference_in_differences | log points | -0.0685 |  | 0.0076 |  |  | user level | p. 52 ✓ “\| Italy_x_After_ban \| 0.0882* \| 0.1830*** \| 0.1252*** \|” | p. 52 ✓ “Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).” |
-
-*Why E23_1 is the main estimate:* Main estimate for the Organization users on Business days subgroup reported in Table 5.
-
-### E24 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users on Business days.
+### E23 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organization Users on Business days
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_1 | main | Table 5, col l_totalEvents (3), row Italy_x_After_ban | Two-way fixed effects model for Organization users on Business days |  |  |  |  |  |  |  | 0.1252*** | 0.1252 | difference_in_differences | log points | -0.0404 |  | 0.0019 |  |  | user level | p. 52 ✓ “\| Italy_x_After_ban \| 0.0882* \| 0.1830*** \| 0.1252*** \|” | p. 52 ✓ “Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.” |
+| E23_T5_C2 | main | Table 5, col Organization Users on Business days (2) l_error, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  |  | 0.1830*** | 0.183 | difference_in_differences | log points | -0.0685 |  | 0.0076 | *** |  | user | p. 52 ✓ “Italy_x_After_ban \| 0.0882* \| 0.1830*** \| 0.1252***” | p. 52 ✓ “Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).” |
 
-*Why E24_1 is the main estimate:* Main estimate for the Organization users on Business days subgroup reported in Table 5.
+*Why E23_T5_C2 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
 
-### E25 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Collaboration activity, for Organization users on Business days, at daily occasions.
+### E24 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organization Users on Business days
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_T5_C3 | main | Table 5, col Organization Users on Business days (3) l_totalEvents, row Italy_x_After_ban | Difference-in-differences, log-transformed outcome, with user and time fixed effects |  |  |  |  |  |  |  | 0.1252*** | 0.1252 | difference_in_differences | log points | -0.0404 |  | 0.0019 | *** |  | user | p. 52 ✓ “Italy_x_After_ban \| 0.0882* \| 0.1830*** \| 0.1252***” | p. 52 ✓ “Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.” |
+
+*Why E24_T5_C3 is the main estimate:* It is the only estimate of this estimand, presented in the main text.
+
+### E25 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organization Users on Business days, at daily
 
 *No estimate mapped.*
 
-### E26 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code quality, for Organization users on Business days, at daily occasions.
+### E26 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organization Users on Business days, at daily
 
 *No estimate mapped.*
 
-### E27 — In Difference-in-differences analysis of GitHub user activity around the ChatGPT ban, Italian developers before the ChatGPT ban versus Italian developers during the ChatGPT ban on Code efficiency, for Organization users on Business days, at daily occasions.
+### E27 — In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organization Users on Business days, at daily
 
 *No estimate mapped.*
 
 ### Estimands without a number
 
-- E1: The paper discusses performing full-sample tests but does not present the numerical estimates for them.
-- E2: The paper discusses performing full-sample tests but does not present the numerical estimates for them.
-- E3: The paper discusses performing full-sample tests but does not present the numerical estimates for them.
-- E10: Figure 8 is a plot of coefficients without explicitly printed numerical values.
-- E11: Figure 9 is a plot of coefficients without explicitly printed numerical values.
-- E12: Figure 10 is a plot of coefficients without explicitly printed numerical values.
-- E19: Figure 11 is a plot of coefficients without explicitly printed numerical values.
-- E20: Figure 12 is a plot of coefficients without explicitly printed numerical values.
-- E21: Figure 13 is a plot of coefficients without explicitly printed numerical values.
-- E25: Figure 14 is a plot of coefficients without explicitly printed numerical values.
-- E26: Figure 14 is a plot of coefficients without explicitly printed numerical values.
-- E27: Figure 14 is a plot of coefficients without explicitly printed numerical values.
+- E1: The text describes the comparison on the full sample (e.g., in the Overall Results Discussion) but prints no numerical effect estimates for it.
+- E2: The text describes the comparison on the full sample but prints no numerical effect estimates for it.
+- E3: The text describes the comparison on the full sample but prints no numerical effect estimates for it.
+- E10: Figure 8 plots daily DID coefficients but prints no numeric labels for them.
+- E11: Figure 9 plots daily DID coefficients but prints no numeric labels for them.
+- E12: Figure 10 plots daily DID coefficients but prints no numeric labels for them.
+- E19: Figure 11 plots daily DID coefficients but prints no numeric labels for them.
+- E20: Figure 12 plots daily DID coefficients but prints no numeric labels for them.
+- E21: Figure 13 plots daily DID coefficients but prints no numeric labels for them.
+- E25: Figure 14 plots daily DID coefficients but prints no numeric labels for them.
+- E26: Figure 14 plots daily DID coefficients but prints no numeric labels for them.
+- E27: Figure 14 plots daily DID coefficients but prints no numeric labels for them.
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 8 ✓) |
-| research_design | "natural_experiment" (p. 7 ✓) |
-| identification_strategy | "difference_in_differences" (p. 28 ✓) |
+| scale | "micro" (p. 30 ✓) |
+| research_design | "natural_experiment" (p. 28 ✓) |
+| identification_strategy | "difference_in_differences" (p. 29 ✓) |
 | experimental_design | "within_person" (p. 30 ✓) |
 | unit_of_analysis | "individual" (p. 30 ✓) |
 | data_source | ["online_platform_data"] (p. 27 ✓) |
-| period_start_year | 2023 (p. 34 ✓) |
+| period_start_year | 2023 (p. 59 ✓) |
 | period_start_month | 3 |
-| period_end_year | 2023 (p. 34 ✓) |
+| period_end_year | 2023 (p. 59 ✓) |
 | period_end_month | 4 |
 | sample_size | 10520 (p. 59 ✓) |
-| preregistered | "not_stated" |
-| incentivized | "no" (p. 23 ✓) |
-| focus_topic | "productivity" (p. 7 ✓) |
-| focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 8 ✓) |
-| study_notes | "The study analyzes GitHub user activity before and during the ChatGPT ban in Italy, comparing Italian developers to German developers as a control group using a Difference-in-Differences model." |
+| preregistered | "not_stated" (p. 59 ✓) |
+| preregistration_id | null (p. 59 ✓) |
+| also_reported_in | null (p. 59 ✓) |
+| incentivized | "no" (p. 40 ✓) |
+| focus_topic | "productivity" (p. 59 ✓) |
+| focus_topic_secondary | [] (p. 59 ✓) |
+| focus_dimension | ["supply"] (p. 59 ✓) |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Difference-in-differences analysis of GitHub user activity around the ChatGPT ban" |
-| task_label | "programming" (p. 23 ✓) |
-| soc_major_group | "15" (p. 29 ✓) |
-| task_structure | "open_ended" (p. 24 ✓) |
+| task_name | "Analysis of GitHub user activity" |
+| task_label | "programming" (p. 59 ✓) |
+| soc_major_group | "15" (p. 59 ✓) |
+| task_structure | "open_ended" (p. 59 ✓) |
 | task_embodiment | "remote" (p. 23 ✓) |
-| task_notes | "The study observes natural GitHub commits and events." |
+| task_notes | "Analysis based on tracking Python developers' GitHub commits, looking at code efficiency, code quality, and collaboration." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Italian developers during the ChatGPT ban" |
+| arm_label | "Italian users during the ChatGPT ban" |
 | is_baseline | true |
-| control_type | "no_ai_after" (p. 22 ✓) |
+| control_type | "no_ai_after" (p. 30 ✓) |
 | sample_population | "Italian developers (Treatment group)" (p. 59 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 40 ✓) |
+| sample_population_type | "general_population" (p. 40 ✓) |
 | sample_expertise | "not_stated" (p. 40 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 61 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 40 ✓) |
 | countries | ["Italy"] (p. 59 ✓) |
-| n_arm | 10520 (p. 59 ✓) |
-| arm_description | "No access to ChatGPT due to Italy's ban" (p. 22 ✓) |
-| arm_notes | "German developers are also used as a control group to estimate the effect via Difference-in-Differences." |
-| ai_model | null |
-| ai_role | "none" |
-| is_agentic | null |
-| ai_measure | null |
+| n_arm | null (p. 30 ✓) |
+| arm_description | "Restricted access to ChatGPT (ChatGPT ban)" (p. 30 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 22 ✓) |
+| ai_role | "none" (p. 22 ✓) |
+| ai_use_required | null (p. 22 ✓) |
+| is_agentic | null (p. 22 ✓) |
+| ai_measure | null (p. 22 ✓) |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Italian developers before the ChatGPT ban" |
+| arm_label | "Users with access to ChatGPT" |
 | is_baseline | false |
-| control_type | null (p. 34 ✓) |
-| sample_population | "Italian developers (Treatment group)" (p. 59 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 40 ✓) |
+| control_type | null (p. 29 ✓) |
+| sample_population | "German ones (Control group) and Italian developers before the ban" (p. 59 ✓) |
+| sample_population_type | "general_population" (p. 40 ✓) |
 | sample_expertise | "not_stated" (p. 40 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 61 ✓) |
-| countries | ["Italy"] (p. 59 ✓) |
-| n_arm | 10520 (p. 59 ✓) |
-| arm_description | "Access to ChatGPT" (p. 34 ✓) |
-| arm_notes | "This group had access to ChatGPT prior to the regulatory ban in Italy." |
-| ai_model | "ChatGPT" (p. 59 ✓) |
-| ai_role | "open_ended_assistance" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 40 ✓) |
+| countries | ["Germany", "Italy"] (p. 59 ✓) |
+| n_arm | null (p. 29 ✓) |
+| arm_description | "Access to ChatGPT" (p. 29 ✓) |
+| arm_notes | null |
+| ai_model | "ChatGPT" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 16 ✓) |
+| ai_use_required | "optional" (p. 16 ✓) |
 | is_agentic | false (p. 16 ✓) |
-| ai_measure | "adoption" (p. 28 ✓) |
+| ai_measure | "adoption" (p. 7 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 30 result row(s) (15 reference-arm rows, 30 marked main). Quotes found: 85/85.
+1 task(s), 2 arm(s), 30 result row(s) (15 reference-arm rows, 30 marked main). Quotes found: 95/95.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Collaboration activity | Individual users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col l_collab (1), row Italy_x_After_ban |
-| T1 | T1 | C | Collaboration activity | Individual users |  | main | ✓ |  |  |  | 0.052 | 0.0363 | 0.1522 | Table 3, col l_collab (1), row Italy_x_After_ban |
-| T1 | C |  | Code quality | Individual users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col l_error (2), row Italy_x_After_ban |
-| T1 | T1 | C | Code quality | Individual users |  | main | ✓ |  |  |  | 0.0512 | 0.0459 | 0.2649 | Table 3, col l_error (2), row Italy_x_After_ban |
-| T1 | C |  | Code efficiency | Individual users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col l_totalEvents (3), row Italy_x_After_ban |
-| T1 | T1 | C | Code efficiency | Individual users |  | main | ✓ |  |  |  | 0.0385 | 0.0253 | 0.1331 | Table 3, col l_totalEvents (3), row Italy_x_After_ban |
-| T1 | C |  | Collaboration activity | Organization users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col l_collab (4), row Italy_x_After_ban |
-| T1 | T1 | C | Collaboration activity | Organization users |  | main | ✓ |  |  |  | 0.0740* | 0.0443 | 0.0947 | Table 3, col l_collab (4), row Italy_x_After_ban |
-| T1 | C |  | Code quality | Organization users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col l_error (5), row Italy_x_After_ban |
-| T1 | T1 | C | Code quality | Organization users |  | main | ✓ |  |  |  | 0.1850*** | 0.0591 | 0.0017 | Table 3, col l_error (5), row Italy_x_After_ban |
-| T1 | C |  | Code efficiency | Organization users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col l_totalEvents (6), row Italy_x_After_ban |
-| T1 | T1 | C | Code efficiency | Organization users |  | main | ✓ |  |  |  | 0.1139*** | 0.032 | 0.0004 | Table 3, col l_totalEvents (6), row Italy_x_After_ban |
-| T1 | C |  | Collaboration activity | Weekends & Holidays |  | reference | ✓ |  |  |  |  |  |  | Table 4, col l_collab (1), row Italy_x_After_ban |
-| T1 | T1 | C | Collaboration activity | Weekends & Holidays |  | main | ✓ |  |  |  | 0.0671 | 0.0724 |  | Table 4, col l_collab (1), row Italy_x_After_ban |
-| T1 | C |  | Code quality | Weekends & Holidays |  | reference | ✓ |  |  |  |  |  |  | Table 4, col l_error (2), row Italy_x_After_ban |
-| T1 | T1 | C | Code quality | Weekends & Holidays |  | main | ✓ |  |  |  | 0.1009 | 0.1042 |  | Table 4, col l_error (2), row Italy_x_After_ban |
-| T1 | C |  | Code efficiency | Weekends & Holidays |  | reference | ✓ |  |  |  |  |  |  | Table 4, col l_totalEvents (3), row Italy_x_After_ban |
-| T1 | T1 | C | Code efficiency | Weekends & Holidays |  | main | ✓ |  |  |  | 0.0322 | 0.0379 |  | Table 4, col l_totalEvents (3), row Italy_x_After_ban |
-| T1 | C |  | Collaboration activity | Business days |  | reference | ✓ |  |  |  |  |  |  | Table 4, col l_collab (4), row Italy_x_After_ban |
-| T1 | T1 | C | Collaboration activity | Business days |  | main | ✓ |  |  |  | 0.0656** | 0.0309 | 0.0338 | Table 4, col l_collab (4), row Italy_x_After_ban |
-| T1 | C |  | Code quality | Business days |  | reference | ✓ |  |  |  |  |  |  | Table 4, col l_error (5), row Italy_x_After_ban |
-| T1 | T1 | C | Code quality | Business days |  | main | ✓ |  |  |  | 0.0859** | 0.0411 | 0.0364 | Table 4, col l_error (5), row Italy_x_After_ban |
-| T1 | C |  | Code efficiency | Business days |  | reference | ✓ |  |  |  |  |  |  | Table 4, col l_totalEvents (6), row Italy_x_After_ban |
-| T1 | T1 | C | Code efficiency | Business days |  | main | ✓ |  |  |  | 0.0703*** | 0.0261 | 0.0072 | Table 4, col l_totalEvents (6), row Italy_x_After_ban |
-| T1 | C |  | Collaboration activity | Organization users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col l_collab (1), row Italy_x_After_ban |
-| T1 | T1 | C | Collaboration activity | Organization users on Business days |  | main | ✓ |  |  |  | 0.0882* | -0.0507 | 0.0817 | Table 5, col l_collab (1), row Italy_x_After_ban |
-| T1 | C |  | Code quality | Organization users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col l_error (2), row Italy_x_After_ban |
-| T1 | T1 | C | Code quality | Organization users on Business days |  | main | ✓ |  |  |  | 0.1830*** | -0.0685 | 0.0076 | Table 5, col l_error (2), row Italy_x_After_ban |
-| T1 | C |  | Code efficiency | Organization users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col l_totalEvents (3), row Italy_x_After_ban |
-| T1 | T1 | C | Code efficiency | Organization users on Business days |  | main | ✓ |  |  |  | 0.1252*** | -0.0404 | 0.0019 | Table 5, col l_totalEvents (3), row Italy_x_After_ban |
+| T1 | T1 |  | collaboration activity-level | Individual Users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Individual Users (1) l_collab, row Italy_x_After_ban |
+| T1 | C | T1 | collaboration activity-level | Individual Users |  | main | ✓ |  |  |  | 0.052 | 0.0363 | 0.1522 | Table 3, col Individual Users (1) l_collab, row Italy_x_After_ban |
+| T1 | T1 |  | error-related commits | Individual Users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Individual Users (2) l_error, row Italy_x_After_ban |
+| T1 | C | T1 | error-related commits | Individual Users |  | main | ✓ |  |  |  | 0.0512 | 0.0459 | 0.2649 | Table 3, col Individual Users (2) l_error, row Italy_x_After_ban |
+| T1 | T1 |  | total efficiency events | Individual Users |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Individual Users (3) l_totalEvents, row Italy_x_After_ban |
+| T1 | C | T1 | total efficiency events | Individual Users |  | main | ✓ |  |  |  | 0.0385 | 0.0253 | 0.1331 | Table 3, col Individual Users (3) l_totalEvents, row Italy_x_After_ban |
+| T1 | T1 |  | collaboration activity-level | Organizations |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Organizations (4) l_collab, row Italy_x_After_ban |
+| T1 | C | T1 | collaboration activity-level | Organizations |  | main | ✓ |  |  |  | 0.0740* | 0.0443 | * | Table 3, col Organizations (4) l_collab, row Italy_x_After_ban |
+| T1 | T1 |  | error-related commits | Organizations |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Organizations (5) l_error, row Italy_x_After_ban |
+| T1 | C | T1 | error-related commits | Organizations |  | main | ✓ |  |  |  | 0.1850*** | 0.0591 | *** | Table 3, col Organizations (5) l_error, row Italy_x_After_ban |
+| T1 | T1 |  | total efficiency events | Organizations |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Organizations (6) l_totalEvents, row Italy_x_After_ban |
+| T1 | C | T1 | total efficiency events | Organizations |  | main | ✓ |  |  |  | 0.1139*** | 0.032 | *** | Table 3, col Organizations (6) l_totalEvents, row Italy_x_After_ban |
+| T1 | T1 |  | collaboration activity-level | Weekends & Holidays |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Weekends (1) l_collab, row Italy_x_After_ban |
+| T1 | C | T1 | collaboration activity-level | Weekends & Holidays |  | main | ✓ |  |  |  | 0.0671 | 0.0724 |  | Table 4, col Weekends (1) l_collab, row Italy_x_After_ban |
+| T1 | T1 |  | error-related commits | Weekends & Holidays |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Weekends (2) l_error, row Italy_x_After_ban |
+| T1 | C | T1 | error-related commits | Weekends & Holidays |  | main | ✓ |  |  |  | 0.1009 | 0.1042 |  | Table 4, col Weekends (2) l_error, row Italy_x_After_ban |
+| T1 | T1 |  | total efficiency events | Weekends & Holidays |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Weekends (3) l_totalEvents, row Italy_x_After_ban |
+| T1 | C | T1 | total efficiency events | Weekends & Holidays |  | main | ✓ |  |  |  | 0.0322 | 0.0379 |  | Table 4, col Weekends (3) l_totalEvents, row Italy_x_After_ban |
+| T1 | T1 |  | collaboration activity-level | Business days |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Business days (4) l_collab, row Italy_x_After_ban |
+| T1 | C | T1 | collaboration activity-level | Business days |  | main | ✓ |  |  |  | 0.0656** | 0.0309 | ** | Table 4, col Business days (4) l_collab, row Italy_x_After_ban |
+| T1 | T1 |  | error-related commits | Business days |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Business days (5) l_error, row Italy_x_After_ban |
+| T1 | C | T1 | error-related commits | Business days |  | main | ✓ |  |  |  | 0.0859** | 0.0411 | ** | Table 4, col Business days (5) l_error, row Italy_x_After_ban |
+| T1 | T1 |  | total efficiency events | Business days |  | reference | ✓ |  |  |  |  |  |  | Table 4, col Business days (6) l_totalEvents, row Italy_x_After_ban |
+| T1 | C | T1 | total efficiency events | Business days |  | main | ✓ |  |  |  | 0.0703*** | 0.0261 | *** | Table 4, col Business days (6) l_totalEvents, row Italy_x_After_ban |
+| T1 | T1 |  | collaboration activity-level | Organization Users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Organization Users on Business days (1) l_collab, row Italy_x_After_ban |
+| T1 | C | T1 | collaboration activity-level | Organization Users on Business days |  | main | ✓ |  |  |  | 0.0882* | -0.0507 | * | Table 5, col Organization Users on Business days (1) l_collab, row Italy_x_After_ban |
+| T1 | T1 |  | error-related commits | Organization Users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Organization Users on Business days (2) l_error, row Italy_x_After_ban |
+| T1 | C | T1 | error-related commits | Organization Users on Business days |  | main | ✓ |  |  |  | 0.1830*** | -0.0685 | *** | Table 5, col Organization Users on Business days (2) l_error, row Italy_x_After_ban |
+| T1 | T1 |  | total efficiency events | Organization Users on Business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Organization Users on Business days (3) l_totalEvents, row Italy_x_After_ban |
+| T1 | C | T1 | total efficiency events | Organization Users on Business days |  | main | ✓ |  |  |  | 0.1252*** | -0.0404 | *** | Table 5, col Organization Users on Business days (3) l_totalEvents, row Italy_x_After_ban |
 
-### Checks: 10 failing, 39 warnings
+### Checks: 3 failing, 42 warnings
 
-- **fail** `tasks[0].results[0].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[1].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[6].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[7].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[12].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[13].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[18].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[19].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[24].finding_type` not_in_options: 'behaviour' is not a category of finding_type
-- **fail** `tasks[0].results[25].finding_type` not_in_options: 'behaviour' is not a category of finding_type
+- **fail** `tasks[0].results[25].se` se_nonpositive: se = -0.0507
+- **fail** `tasks[0].results[27].se` se_nonpositive: se = -0.0685
+- **fail** `tasks[0].results[29].se` se_nonpositive: se = -0.0404
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 29008 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.0363 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 18858 is on the cited page but not in the quote
@@ -576,15 +573,18 @@ A composite plot representing DID regression coefficients for multiple variables
 - **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = -0.0507 is on the cited page but not in the quote
 - **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = -0.0685 is on the cited page but not in the quote
 - **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = -0.0404 is on the cited page but not in the quote
-- **warn** `estimates[E4_1]` number_not_in_source_row: p_value = 0.1522 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E5_1]` number_not_in_source_row: p_value = 0.2649 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E6_1]` number_not_in_source_row: p_value = 0.1331 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E7_1]` number_not_in_source_row: p_value = 0.0947 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E8_1]` number_not_in_source_row: p_value = 0.0017 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E9_1]` number_not_in_source_row: p_value = 0.0004 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E16_1]` number_not_in_source_row: p_value = 0.0338 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E17_1]` number_not_in_source_row: p_value = 0.0364 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E18_1]` number_not_in_source_row: p_value = 0.0072 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E22_1]` number_not_in_source_row: p_value = 0.0817 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E23_1]` number_not_in_source_row: p_value = 0.0076 is not in the cited row “Italy_x_After_ban” nor its SE row
-- **warn** `estimates[E24_1]` number_not_in_source_row: p_value = 0.0019 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E4_T3_C1]` number_not_in_source_row: p_value = 0.1522 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E5_T3_C2]` number_not_in_source_row: p_value = 0.2649 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E6_T3_C3]` number_not_in_source_row: p_value = 0.1331 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E7_T3_C4]` number_not_in_source_row: p_value = 0.0947 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E8_T3_C5]` number_not_in_source_row: p_value = 0.0017 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E9_T3_C6]` number_not_in_source_row: p_value = 0.0004 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E16_T4_C4]` number_not_in_source_row: p_value = 0.0338 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E17_T4_C5]` number_not_in_source_row: p_value = 0.0364 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E18_T4_C6]` number_not_in_source_row: p_value = 0.0072 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E22_T5_C1]` number_not_in_source_row: p_value = 0.0817 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E23_T5_C2]` number_not_in_source_row: p_value = 0.0076 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **warn** `estimates[E24_T5_C3]` number_not_in_source_row: p_value = 0.0019 is not in the cited row “Italy_x_After_ban” nor its SE row
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2

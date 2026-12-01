@@ -2,14 +2,14 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "explore the impact of introducing AI assistants on physician performance",
-   "page": 6,
+   "quote": "This study examines the impact of AI assistants on physician consultation volume.",
+   "page": 2,
    "_check": "page"
   },
   "research_design": {
    "value": "natural_experiment",
-   "quote": "We employed a difference-in-differences (DID) model to construct a quasi-natural experiment.",
-   "page": 3,
+   "quote": "The introduction of AI assistants to a subset of physicians creates a natural DID setting to examine their impact",
+   "page": 10,
    "proposed": null,
    "_check": "page"
   },
@@ -22,16 +22,16 @@
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "We collected 11 months of longitudinal data on 2,926 physicians in the control group (without AI assistants) and 742 physicians in the treatment group",
-   "page": 3,
-   "_check": "page"
+   "quote": "2,926 physicians in the control group (without AI assistants) and 742 physicians in the treatment group",
+   "page": 8,
+   "_check": "elsewhere"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "The dependent variable Con Vol i,t represents the monthly consultation volume of a physician",
-   "page": 8,
+   "quote": "This study is among the first to provide causal evidence on the impact of physician-specific AI assistants on individual performance",
+   "page": 3,
    "proposed": null,
-   "_check": "page"
+   "_check": "near_page"
   },
   "data_source": {
    "value": [
@@ -57,33 +57,45 @@
   },
   "period_end_month": 6,
   "sample_size": {
-   "value": 4810,
-   "quote": "we collected data from 4,810 physicians across three high-risk specialties",
-   "page": 11,
+   "value": 3668,
+   "quote": "We collected data from 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
+   "page": 8,
    "_check": "page"
   },
   "preregistered": {
    "value": "not_stated",
+   "quote": "not_stated",
+   "page": 1,
+   "_check": "not_found"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
    "quote": "",
    "page": 1
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "",
-   "page": 1
+   "quote": "not_stated",
+   "page": 1,
+   "_check": "not_found"
   },
   "focus_topic": {
-   "value": "productivity",
-   "quote": "this study examines the impact of AI assistants on physician consultation volume.",
+   "value": "substitute_complement",
+   "quote": "Their introduction may generate both promotion and substitution effects on physician performance",
    "page": 2,
    "proposed": null,
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [
-    "substitute_complement"
+    "productivity"
    ],
-   "quote": "Their introduction may generate both promotion and substitution effects on physician performance",
+   "quote": "This study examines the impact of AI assistants on physician consultation volume.",
    "page": 2,
    "proposed": null,
    "_check": "page"
@@ -92,27 +104,26 @@
    "value": [
     "supply"
    ],
-   "quote": "examines the impact of AI assistants on physician consultation volume",
+   "quote": "This study examines the impact of AI assistants on physician consultation volume.",
    "page": 2,
-   "model_quote": "examine the impact of AI assistants on physician consultation volume.",
-   "_check": "snapped"
+   "_check": "page"
   },
-  "study_notes": "The study analyzes a natural rollout of AI assistants on an online healthcare platform. The primary sample covers high-risk specialties, and an expanded sample includes both high and low-risk specialties.",
+  "study_notes": "The study's main sample size is 3668, with a robustness check later using an expanded sample of 4810.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Research design and identification strategy are clearly stated as a DID model over a natural platform rollout."
+    "notes": "The research design, time periods, and data source are explicitly stated."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Providing online medical consultations",
+   "task_name": "Medical consultations on OHP",
    "task_label": {
-    "value": "advising_recommending",
-    "quote": "provide medical advice based on physicians’ similar historical cases",
-    "page": 2,
+    "value": "analytical_problem_solving",
+    "quote": "AI assistants can independently understand patient inquiries, process symptoms, and provide preliminary recommendations based on physicians’ personal knowledge bases.",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
@@ -124,50 +135,49 @@
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "synthesizes this retrieved medical expertise with patient-specific context to generate responses.",
-    "page": 7,
+    "quote": "consultation volume has been widely adopted as the primary measure of physician performance",
+    "page": 2,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "AI assistants in online healthcare settings",
-    "page": 2,
-    "_check": "other_page"
+    "quote": "online healthcare platforms (OHPs)",
+    "page": 1,
+    "_check": "page"
    },
    "knowledge_education": {
-    "value": "Requires extensive medical knowledge as it involves specialized physicians providing medical advice in fields like cardiology and oncology.",
-    "quote": "medical professionals in diagnosing diseases, enabling early detection, and optimizing treatment protocols",
-    "page": 1,
+    "value": "Medical degree and specialization in specific high-risk disease areas.",
+    "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+    "page": 8,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "The goal is to answer patient inquiries and provide medical advice; the path involves understanding symptoms, retrieving relevant medical knowledge, and reasoning to formulate a response.",
-    "quote": "first analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base",
-    "page": 7,
-    "_check": "fragments"
+    "value": "Providing preliminary and formal medical advice and consultations based on patient inquiries and symptoms.",
+    "quote": "process symptoms, and provide preliminary recommendations based on physicians’ personal knowledge bases.",
+    "page": 5,
+    "_check": "page"
    },
    "interdependence": {
-    "value": "The task involves interacting with patients, responding to their specific inquiries, which is generally a standalone consultation process per patient.",
-    "quote": "The emergence of AI assistants has transformed the traditional dyadic physician-patient interaction into a triadic collaboration",
-    "page": 2,
+    "value": "Consultations are independent tasks responding to specific patients.",
+    "quote": "patient inquiries in a cardiology consultation",
+    "page": 7,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Physicians rely on their expertise, historical case records, and patient-provided unstructured symptom descriptions.",
-    "quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ Internet Research",
+    "value": "The physician's personal knowledge base, historical consultation records, and platform profile features.",
+    "quote": "trained exclusively on an individual physician’s medical data.",
     "page": 1,
-    "model_quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ online profiles",
-    "_check": "snapped"
+    "_check": "page"
    },
-   "task_notes": "Physicians' consultation volume is tracked. AI assistants answer questions directly, and the impact on the physician's formal consultation volume is measured.",
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control group (Primary sample)",
+     "arm_label": "Control group",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "physicians in the control group (without AI assistants)",
+      "quote": "2,926 physicians in the control group (without AI assistants)",
       "page": 3,
       "proposed": null
      },
@@ -192,8 +202,8 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "a subset of physicians’ profiles, with deployment determined by the platform",
-      "page": 7,
+      "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+      "page": 8,
       "_check": "page"
      },
      "countries": {
@@ -218,35 +228,40 @@
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 3
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "without AI assistants",
+      "quote": "physicians in the control group (without AI assistants)",
       "page": 3,
       "proposed": null,
       "_check": "page"
      },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
      "is_agentic": {
       "value": null,
       "quote": "",
-      "page": 3
+      "page": 1
      },
      "ai_measure": {
       "value": null,
       "quote": "",
-      "page": 3
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Control arm clearly defined with exact sample size."
+       "notes": "Directly stated in text."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Treatment group (Primary sample)",
+     "arm_label": "Treatment group",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -275,8 +290,8 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "a subset of physicians’ profiles, with deployment determined by the platform",
-      "page": 7,
+      "quote": "physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
+      "page": 8,
       "_check": "page"
      },
      "countries": {
@@ -293,40 +308,311 @@
       "page": 3
      },
      "arm_description": {
-      "value": "equipped with AI assistants following the introduction of the feature",
-      "quote": "equipped with AI assistants following the introduction of the feature",
-      "page": 8
+      "value": "physicians in the treatment group (with AI assistants)",
+      "quote": "physicians in the treatment group (with AI assistants)",
+      "page": 3
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "AI assistants, advanced conversational agents built on large language models (LLMs)",
-      "quote": "AI assistants, advanced conversational agents built on large language models (LLMs)",
-      "page": 1,
+      "value": "LLM-based architecture",
+      "quote": "Built on an LLM-based architecture, these AI assistants are physician-specific agents",
+      "page": 6,
       "_check": "page"
      },
      "ai_role": {
-      "value": "other",
-      "quote": "these AI assistants are physician-specific agents",
-      "page": 6,
-      "proposed": "autonomous agent engaging patients on physician's behalf",
+      "value": "ai_acts_human_oversees",
+      "quote": "AI assistants on the platform can automatically answer questions.",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "deployment determined by the platform and implemented with physicians’ consent.",
+      "page": 7,
       "_check": "page"
      },
      "is_agentic": {
       "value": true,
-      "quote": "first analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base... Finally, the AI assistant synthesizes this retrieved medical expertise",
+      "quote": "AI assistants on the platform can automatically answer questions.",
       "page": 7,
-      "_check": "fragments"
+      "_check": "page"
      },
      "ai_measure": {
       "value": "adoption",
-      "quote": "deployment determined by the platform and implemented with physicians’ consent",
+      "quote": "deployment determined by the platform and implemented with physicians’ consent.",
       "page": 7,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment arm characteristics and sample size clearly stated."
+       "notes": "Treatment group is clearly defined."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "LA-PSM Control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "physicians who had AI assistants after June 2025 as the new control group (1,524 physicians)",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "physicians who had AI assistants after June 2025",
+      "quote": "physicians who had AI assistants after June 2025",
+      "page": 12,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "physicians who had AI assistants after June 2025",
+      "page": 12,
+      "proposed": null,
+      "_check": "table_cells"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "physicians who had AI assistants after June 2025",
+      "page": 12,
+      "_check": "table_cells"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "physicians who had AI assistants after June 2025",
+      "page": 12,
+      "_check": "table_cells"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "a leading OHP in China",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1524,
+      "quote": "physicians who had AI assistants after June 2025 as the new control group (1,524 physicians)",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "physicians who had AI assistants after June 2025 as the new control group",
+      "quote": "physicians who had AI assistants after June 2025 as the new control group",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "AI assistants after June 2025 as the new control group",
+      "page": 13,
+      "proposed": null,
+      "model_quote": "physicians who had AI assistants after June 2025 as the new control group",
+      "_check": "snapped"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Directly stated in text."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Fake treatment group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "half of the control physicians",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "a leading OHP in China",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "randomly assigned half of the control physicians to a fake treatment group",
+      "quote": "randomly assigned half of the control physicians to a fake treatment group",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "assigned half of the control physicians to a fake treatment group",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact N for the fake group is not provided."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "Fake control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "half of the control physicians",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "a leading OHP in China",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "half of the control physicians",
+      "quote": "half of the control physicians",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "half of the control physicians",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact N for the fake group is not provided."
       }
      }
     }
@@ -334,104 +620,102 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task and context are well described."
+     "notes": "The task details are well explained in the paper."
     },
     "complexity": {
      "level": "high",
-     "notes": "Nature of the medical consultation task allows clear descriptive coding of complexity dimensions."
+     "notes": "Sufficient details regarding task complexity are provided."
     }
    }
   },
   {
    "task_id": "T2",
-   "task_name": "Providing online medical consultations (expanded sample)",
+   "task_name": "Medical consultations on OHP (expanded sample)",
    "task_label": {
-    "value": "advising_recommending",
-    "quote": "provide medical advice based on physicians’ similar historical cases",
-    "page": 2,
+    "value": "analytical_problem_solving",
+    "quote": "AI assistants can independently understand patient inquiries, process symptoms, and provide preliminary recommendations based on physicians’ personal knowledge bases.",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "physicians across three high-risk specialties",
+    "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
     "page": 11,
-    "model_quote": "physicians across three high-risk and three low-risk specialties",
-    "_check": "snapped"
+    "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "synthesizes this retrieved medical expertise with patient-specific context to generate responses.",
-    "page": 7,
+    "quote": "consultation volume has been widely adopted as the primary measure of physician performance",
+    "page": 2,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "AI assistants in online healthcare settings",
-    "page": 2,
-    "_check": "other_page"
+    "quote": "online healthcare platforms (OHPs)",
+    "page": 1,
+    "_check": "page"
    },
    "knowledge_education": {
-    "value": "Requires extensive medical knowledge as it involves specialized physicians providing medical advice across high-risk and low-risk specialties.",
-    "quote": "medical professionals in diagnosing diseases, enabling early detection, and optimizing treatment protocols",
-    "page": 1,
+    "value": "Medical degree and specialization in the expanded set of high and low risk diseases.",
+    "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+    "page": 11,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "The goal is to answer patient inquiries and provide medical advice; the path involves understanding symptoms, retrieving relevant medical knowledge, and reasoning to formulate a response.",
-    "quote": "first analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base",
-    "page": 7,
-    "_check": "fragments"
+    "value": "Providing medical consultations and answering patient inquiries.",
+    "quote": "process symptoms, and provide preliminary recommendations based on physicians’ personal knowledge bases.",
+    "page": 5,
+    "_check": "page"
    },
    "interdependence": {
-    "value": "The task involves interacting with patients, responding to their specific inquiries, which is generally a standalone consultation process per patient.",
-    "quote": "The emergence of AI assistants has transformed the traditional dyadic physician-patient interaction into a triadic collaboration",
-    "page": 2,
+    "value": "Consultations are independent tasks for individual patients.",
+    "quote": "patient inquiries in a cardiology consultation",
+    "page": 7,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Physicians rely on their expertise, historical case records, and patient-provided unstructured symptom descriptions.",
-    "quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ Internet Research",
+    "value": "The physician's personal knowledge base and historical consultation records.",
+    "quote": "trained exclusively on an individual physician’s medical data.",
     "page": 1,
-    "model_quote": "trained exclusively on an individual physician’s medical data. Embedded within physicians’ online profiles",
-    "_check": "snapped"
+    "_check": "page"
    },
-   "task_notes": "Physicians' consultation volume is tracked across an expanded set of disease specialties.",
+   "task_notes": "This refers to the expanded sample robustness check.",
    "arms": [
     {
      "arm_id": "C2",
-     "arm_label": "Control group (Expanded sample)",
+     "arm_label": "Control group (expanded sample)",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "4,810 physicians across three high-risk specialties ... and three low-risk specialties ... 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians across three high-risk and three low-risk specialties",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "value": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
-      "_check": "fragments"
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
       "proposed": null,
-      "_check": "fragments"
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
-      "_check": "fragments"
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
-      "_check": "fragments"
+      "_check": "page"
      },
      "countries": {
       "value": [
@@ -442,79 +726,84 @@
       "_check": "page"
      },
      "n_arm": {
-      "value": 3034,
-      "quote": "4,810 physicians across three high-risk specialties ... and three low-risk specialties ... 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
-      "page": 11
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "arm_description": {
-      "value": "Did not receive an AI assistant",
-      "quote": "4,810 physicians across three high-risk specialties ... and three low-risk specialties ... 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+      "value": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 11
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "4,810 physicians across three high-risk specialties ... and three low-risk specialties ... 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
       "proposed": null,
-      "_check": "fragments"
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "is_agentic": {
       "value": null,
       "quote": "",
-      "page": 11
+      "page": 1
      },
      "ai_measure": {
       "value": null,
       "quote": "",
-      "page": 11
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "medium",
-       "notes": "Sample size inferred through deduction from reported total and treatment group counts."
+       "notes": "Exact arm N is not directly provided in the text for the expanded control group, though inferable."
       }
      }
     },
     {
      "arm_id": "T2",
-     "arm_label": "Treatment group (Expanded sample)",
+     "arm_label": "Treatment group (expanded sample)",
      "is_baseline": false,
      "control_type": {
       "value": null,
       "quote": "",
-      "page": 11,
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians across three high-risk and three low-risk specialties",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "value": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties (gynecological diseases, anemia, and tuberculosis)",
       "page": 11,
-      "_check": "fragments"
+      "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
       "proposed": null,
-      "_check": "fragments"
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
-      "_check": "fragments"
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "physicians across three high-risk specialties ... and three low-risk specialties",
+      "quote": "physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties",
       "page": 11,
-      "_check": "fragments"
+      "_check": "page"
      },
      "countries": {
       "value": [
@@ -525,45 +814,51 @@
       "_check": "page"
      },
      "n_arm": {
-      "value": 1776,
-      "quote": "685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
-      "page": 11
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "arm_description": {
-      "value": "received the AI assistant feature",
-      "quote": "685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+      "value": "received the AI assistant feature and constituted the treatment group",
+      "quote": "received the AI assistant feature and constituted the treatment group",
       "page": 11
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "AI assistant feature",
-      "quote": "AI assistant feature",
-      "page": 11,
+      "value": "LLM-based architecture",
+      "quote": "Built on an LLM-based architecture, these AI assistants are physician-specific agents",
+      "page": 6,
       "_check": "page"
      },
      "ai_role": {
-      "value": "other",
-      "quote": "these AI assistants are physician-specific agents",
-      "page": 6,
-      "proposed": "autonomous agent engaging patients on physician's behalf",
+      "value": "ai_acts_human_oversees",
+      "quote": "AI assistants on the platform can automatically answer questions.",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "deployment determined by the platform and implemented with physicians’ consent.",
+      "page": 7,
       "_check": "page"
      },
      "is_agentic": {
       "value": true,
-      "quote": "first analyzes patient inquiries... extracting disease information from unstructured text inputs. Subsequently, the AI assistant searches the physician’s personal knowledge base... Finally, the AI assistant synthesizes this retrieved medical expertise",
+      "quote": "AI assistants on the platform can automatically answer questions.",
       "page": 7,
-      "_check": "fragments"
+      "_check": "page"
      },
      "ai_measure": {
       "value": "adoption",
-      "quote": "deployment determined by the platform and implemented with physicians’ consent",
+      "quote": "deployment determined by the platform and implemented with physicians’ consent.",
       "page": 7,
       "_check": "page"
      },
      "confidence": {
       "arm": {
-       "level": "high",
-       "notes": "Treatment arm for the expanded sample is explicitly defined in the text."
+       "level": "medium",
+       "notes": "Exact arm N is not directly provided as a single number in the text for the expanded treatment group."
       }
      }
     }
@@ -571,11 +866,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Expanded sample task matches primary task structure closely."
+     "notes": "The task details are well explained in the paper."
     },
     "complexity": {
      "level": "high",
-     "notes": "Consistent with primary task."
+     "notes": "Sufficient details regarding task complexity are provided."
     }
    }
   }

@@ -3,31 +3,6 @@
  "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
  "units": [
   {
-   "kind": "employment_hiring",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
-   "candidates": 1,
-   "headline": "E9_1",
-   "rule": "claim",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → intro/conclusion give one number",
-    "named": 1,
-    "in_record": 1,
-    "in_tier": 1
-   },
-   "outcome": "O9",
-   "measure": "Employment rate",
-   "horizon": null
-  },
-  {
    "kind": "productivity_quality",
    "task": "T1",
    "arm": "T1",
@@ -44,12 +19,12 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 4,
+    "named": 1,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O2",
-   "measure": "Translation quality",
+   "outcome": "O1_quality",
+   "measure": "translation quality",
    "horizon": "After one semester"
   },
   {
@@ -57,8 +32,8 @@
    "task": "T1",
    "arm": "T1",
    "vs_arm": "C",
-   "candidates": 2,
-   "headline": "E3_1",
+   "candidates": 1,
+   "headline": "E1_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -69,21 +44,71 @@
    "excluded": [],
    "plan": {
     "branch": "one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O1_speed",
+   "measure": "translation speed",
+   "horizon": "After one semester"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T2",
+   "arm": "T2",
+   "vs_arm": "C2",
+   "candidates": 2,
+   "headline": "E4_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no claim in the abstract or the discussion → results lead",
     "named": 2,
     "in_record": 2,
     "in_tier": 2
    },
-   "outcome": "O3",
-   "measure": "Task efficiency",
+   "outcome": "O2_accuracy",
+   "measure": "specialized terminology accuracy",
+   "horizon": "After 20 hours of training"
+  },
+  {
+   "kind": "productivity_quality",
+   "task": "T3",
+   "arm": "T3",
+   "vs_arm": "C3",
+   "candidates": 1,
+   "headline": "E5_1",
+   "rule": "order",
+   "tier": {
+    "composite": false,
+    "full_sample": true,
+    "itt": true
+   },
+   "composite": null,
+   "excluded": [],
+   "plan": {
+    "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+    "named": 1,
+    "in_record": 1,
+    "in_tier": 1
+   },
+   "outcome": "O3_pass_rate",
+   "measure": "pass rate for CATTI and equivalent vocational qualification exams",
    "horizon": null
   },
   {
    "kind": "wages_earnings",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C",
+   "task": "T4",
+   "arm": "T4",
+   "vs_arm": "C4",
    "candidates": 1,
-   "headline": "E10_1",
+   "headline": "E7_1",
    "rule": "claim",
    "tier": {
     "composite": false,
@@ -98,17 +123,17 @@
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O10",
-   "measure": "Starting salary",
-   "horizon": null
+   "outcome": "O4_salary",
+   "measure": "starting salaries",
+   "horizon": "Six months after graduation"
   },
   {
-   "kind": "productivity_quality",
-   "task": "T1",
-   "arm": "T1",
-   "vs_arm": "C2",
+   "kind": "productivity_time",
+   "task": "T5",
+   "arm": "T5",
+   "vs_arm": "C5",
    "candidates": 1,
-   "headline": "E5_1",
+   "headline": "E8_1",
    "rule": "order",
    "tier": {
     "composite": false,
@@ -118,48 +143,23 @@
    "composite": null,
    "excluded": [],
    "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 4,
+    "branch": "no claim in the abstract or the discussion → results lead",
+    "named": 1,
     "in_record": 1,
     "in_tier": 1
    },
-   "outcome": "O5",
-   "measure": "Pass rate for CATTI and equivalent vocational qualification exams",
+   "outcome": "O5_efficiency",
+   "measure": "task efficiency",
    "horizon": null
-  },
-  {
-   "kind": "productivity_quality",
-   "task": "T1",
-   "arm": "T2",
-   "vs_arm": "C3",
-   "candidates": 2,
-   "headline": "E6_1",
-   "rule": "order",
-   "tier": {
-    "composite": false,
-    "full_sample": true,
-    "itt": true
-   },
-   "composite": null,
-   "excluded": [],
-   "plan": {
-    "branch": "one claim, not numeric → no number about it anywhere → results lead",
-    "named": 4,
-    "in_record": 2,
-    "in_tier": 2
-   },
-   "outcome": "O6",
-   "measure": "On-the-spot problem-solving ability",
-   "horizon": "After approximately 20 hours of VR-based training"
   }
  ],
  "headlines": [
-  "E9_1",
   "E2_1",
-  "E3_1",
-  "E10_1",
+  "E1_1",
+  "E4_1",
   "E5_1",
-  "E6_1"
+  "E7_1",
+  "E8_1"
  ],
  "excluded": [],
  "ai_alone_units": []

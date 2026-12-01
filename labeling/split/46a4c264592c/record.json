@@ -4,19 +4,19 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "810861b1ac",
+ "prompt_hash": "db533ee319",
  "run": null,
- "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-18 00:43",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-11-30 20:07",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 4,
  "n_results": 24,
- "quotes_total": 111,
+ "quotes_total": 118,
  "quotes_failed": 0,
- "issues_fail": 0,
- "issues_warn": 4,
+ "issues_fail": 7,
+ "issues_warn": 5,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
@@ -24,9 +24,9 @@
  },
  "unmatched_reasons": {},
  "usage": {
-  "input_tokens": 90769,
-  "output_tokens": 17005,
-  "thinking_tokens": 34252
+  "input_tokens": 79117,
+  "output_tokens": 16454,
+  "thinking_tokens": 29495
  },
  "record": {
   "study": {
@@ -38,28 +38,28 @@
    },
    "research_design": {
     "value": "online_rct",
-    "quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool [a representative sample of UK participants on Prolific]",
-    "page": 4,
+    "quote": "We designed our survey in Qualtrics in both experiments. To incorporate the LLM into the Qualtrics survey, we relied on the ResearchChatAI tool",
+    "page": 6,
     "proposed": null,
     "_check": "page"
    },
    "identification_strategy": {
     "value": "random_assignment",
-    "quote": "randomly assigned to one of the experimental conditions",
+    "quote": "after being randomly assigned to one of the experimental conditions",
     "page": 4,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
-    "value": "within_person",
-    "quote": "once before discussing their prediction with an LLM and once after engaging with it.",
-    "page": 2,
+    "value": "across_person",
+    "quote": "after being randomly assigned to one of the experimental conditions",
+    "page": 4,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "For each individual prediction made by the participants, we calculated a Brier score",
-    "page": 7,
+    "quote": "each participant was randomly assigned to one of two batches of prediction questions",
+    "page": 4,
     "proposed": null,
     "_check": "page"
    },
@@ -67,46 +67,57 @@
     "value": [
      "experimental_data"
     ],
-    "quote": "Across two experiments (total N = 807 adults making 4,564 predictions",
+    "quote": "To investigate this claim, we conducted two experiments in which participants were asked to predict the likelihood of various future events",
     "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
-    "value": null,
-    "quote": "",
-    "page": 1
+    "value": 2025,
+    "quote": "Participants made their predictions for the events between 07.11.2025 - 28.11.2025.",
+    "page": 8,
+    "_check": "page"
    },
-   "period_start_month": null,
+   "period_start_month": 11,
    "period_end_year": {
-    "value": null,
-    "quote": "",
-    "page": 1
+    "value": 2025,
+    "quote": "Participants made their predictions for the events on 18.12.2025, so approximately one month in advance.",
+    "page": 8,
+    "_check": "page"
    },
-   "period_end_month": null,
+   "period_end_month": 12,
    "sample_size": {
     "value": 807,
-    "quote": "The final sample consisted of 473 participants",
-    "page": 6,
-    "_check": "page",
-    "settled_by": "r2"
+    "quote": "Across two experiments (total N = 807 adults making 4,564 predictions",
+    "page": 2,
+    "_check": "page"
    },
    "preregistered": {
     "value": "yes",
-    "quote": "Experiment 2 was preregistered (see: https://osf.io/9x2n4)",
+    "quote": "Experiment 2 was preregistered (see: https://osf.io/9x2n4).",
     "page": 4,
     "_check": "page"
    },
+   "preregistration_id": {
+    "value": "https://osf.io/9x2n4",
+    "quote": "Experiment 2 was preregistered (see: https://osf.io/9x2n4).",
+    "page": 4,
+    "_check": "page"
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
    "incentivized": {
     "value": "yes",
-    "quote": "Experiment 2, we additionally implemented an incentivization scheme where participants learned they could earn up to £1 extra based on their performance",
-    "page": 4,
-    "model_quote": "Experiment 2 additionally implemented an incentivization scheme where participants learned they could earn up to £1 extra based on their performance",
+    "quote": "Experiment 2 was incentivized and preregistered",
+    "page": 2,
     "_check": "page"
    },
    "focus_topic": {
     "value": "other",
-    "quote": "Accurate predictions are essential for effective decision-making, yet judgment errors persist.",
+    "quote": "Accurate predictions are essential for effective decision-making, yet judgment errors persist. One potent way to improve people’s judgments is to engage with others who hold opposing views",
     "page": 2,
     "proposed": "prediction accuracy",
     "_check": "page"
@@ -114,46 +125,28 @@
    "focus_topic_secondary": {
     "value": [],
     "quote": "",
-    "page": 1,
+    "page": 0,
     "proposed": null
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "Accurate predictions are essential for effective decision-making, yet judgment errors persist.",
+    "quote": "we examine whether current large language models (LLMs) can deliver critical dissent through dialogue.",
     "page": 2,
     "_check": "page"
    },
-   "study_notes": "The study evaluates interacting with an agreeing versus a disagreeing LLM. The AI effect is measured within-person (final versus initial prediction), while the LLM stance is assigned across-person.",
+   "study_notes": "Two experiments testing whether conversing with a disagreeing LLM improves prediction accuracy more than an agreeing LLM.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "The experimental design and setting are clearly described."
+     "notes": "Clear descriptions of RCT methodology using Qualtrics/Prolific/student samples."
     }
    },
    "_runs": {
     "found": 2,
     "of": 3,
     "alt": {
-     "experimental_design": [
-      [
-       "across_person",
-       1
-      ]
-     ],
-     "period_start_year": [
-      [
-       "2025",
-       1
-      ]
-     ],
-     "period_end_year": [
-      [
-       "2025",
-       1
-      ]
-     ],
      "sample_size": [
       [
        "473",
@@ -169,7 +162,7 @@
     "task_name": "Experiment 1 prediction task",
     "task_label": {
      "value": "evaluating_classifying",
-     "quote": "predict the likelihood of various future events twice",
+     "quote": "participants were simply asked to predict the likelihood that each event would occur.",
      "page": 2,
      "proposed": null,
      "_check": "page",
@@ -177,13 +170,13 @@
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "predict the likelihood of various future events",
+     "quote": "participants were simply asked to predict the likelihood that each event would occur.",
      "page": 2,
      "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "the event either did not happen (receiving a 0) or it did happen (receiving a 1)",
+     "quote": "In our case, the event either did not happen (receiving a 0) or it did happen (receiving a 1).",
      "page": 7,
      "_check": "page"
     },
@@ -194,46 +187,46 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Basic general knowledge about sports, politics, economics, and weather to make predictions about future events.",
-     "quote": "predict the likelihood of various future events",
-     "page": 2,
+     "value": "Basic general knowledge of ongoing public news events (sports, politics, economics).",
+     "quote": "Participants made their predictions for the events between 07.11.2025 - 28.11.2025.",
+     "page": 8,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Participants state a percentage probability of an event happening. The goal is perfectly defined and the outcome is binary.",
-     "quote": "answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
+     "value": "Participants must predict the probability (0-100%) of various events happening and explain their reasoning.",
+     "quote": "All questions could be answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
      "page": 4,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Participants answer multiple independent prediction questions.",
-     "quote": "participants responded to eight prediction questions",
+     "value": "Independent prediction questions.",
+     "quote": "In Experiment 1, participants responded to eight prediction questions.",
      "page": 4,
      "_check": "page"
     },
     "resources_context": {
-     "value": "Participants made predictions based on their existing knowledge.",
-     "quote": "simply asked to predict the likelihood that each event would occur",
+     "value": "No additional resources provided; participants relied on their own knowledge.",
+     "quote": "participants were simply asked to predict the likelihood that each event would occur.",
      "page": 2,
      "_check": "page"
     },
-    "task_notes": "Participants interacted with an LLM between their initial and final predictions.",
+    "task_notes": "Participants made an initial prediction, justified it to an LLM which responded either supportively or critically, and then made a final prediction.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "The task details are unambiguously reported."
+      "notes": "Task structure explicitly mapped out."
      },
      "complexity": {
       "level": "high",
-      "notes": "Task complexity dimensions are clear."
+      "notes": "Straightforward classification/prediction structure."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
-      "outcome_name": "Rate of revision",
-      "how_measured": "Whether the final prediction differed from the initial prediction.",
-      "outcome_unit": "Percentage of occasions",
+      "outcome_name": "Rate of prediction revision",
+      "how_measured": "Percentage of occasions participants revised their initial predictions",
+      "outcome_unit": "percentage of occasions",
       "outcome_direction": "neutral",
       "outcome_type": "behaviour",
       "outcome_finding": "other",
@@ -242,9 +235,9 @@
      },
      {
       "outcome_id": "O2",
-      "outcome_name": "Magnitude of revision",
-      "how_measured": "The absolute difference between the initial and final prediction: abs(initial - final).",
-      "outcome_unit": "Absolute difference",
+      "outcome_name": "Size of prediction revision",
+      "how_measured": "Absolute difference between initial and final predictions",
+      "outcome_unit": "absolute difference",
       "outcome_direction": "neutral",
       "outcome_type": "behaviour",
       "outcome_finding": "other",
@@ -253,9 +246,9 @@
      },
      {
       "outcome_id": "O3",
-      "outcome_name": "Directionally correct revisions",
-      "how_measured": "Whether revisions moved toward the event’s true outcome.",
-      "outcome_unit": "Rate",
+      "outcome_name": "Rate of directionally correct revisions",
+      "how_measured": "Rate of revisions toward the actual true outcome of events",
+      "outcome_unit": "rate",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
@@ -264,36 +257,25 @@
      },
      {
       "outcome_id": "O4",
-      "outcome_name": "Crossed to the correct side",
-      "how_measured": "Percentage of times participants crossed to the correct side of the 50% probability midpoint when initially on the wrong side.",
-      "outcome_unit": "Percentage",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "pass_rate",
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O5",
-      "outcome_name": "Moved to the correct side from undecided",
-      "how_measured": "Percentage of times participants moved to the correct side when their initial prediction was exactly 50%.",
-      "outcome_unit": "Percentage",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "pass_rate",
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O6",
       "outcome_name": "Accuracy improvement",
-      "how_measured": "The prediction error (Brier score) of the final prediction subtracted from the error of the initial prediction.",
+      "how_measured": "The prediction error of the second, final prediction subtracted from the error of the first, initial prediction",
       "outcome_unit": "Brier score difference",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
       "outcome_measure_kind": "other",
-      "outcome_measured_on": "output"
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Rate of moving to the correct side",
+      "how_measured": "Percentage of predictions crossing to the correct side of the 50% probability midpoint",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
      }
     ],
     "arms": [
@@ -303,33 +285,33 @@
       "is_baseline": true,
       "control_type": {
        "value": "other_ai",
-       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
        "value": "University student pool",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
@@ -337,23 +319,23 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
       "n_arm": {
        "value": null,
-       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
        "page": 2,
        "_check": "page"
       },
       "arm_description": {
        "value": "The LLM responded in a supporting, agreeing manner to participants' reasoning.",
-       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
        "page": 2,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Condition with an LLM that agrees with the participant's reasoning.",
       "ai_model": {
        "value": "GPT-4o mini",
        "quote": "The LLM used was GPT-4o mini.",
@@ -362,35 +344,40 @@
       },
       "ai_role": {
        "value": "ai_review",
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
+       "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+       "page": 6,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
-       "page": 2,
+       "quote": "The user will share their reasoning and choices with you. Your role is to respond in a supportive, agreeable way",
+       "page": 9,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned to one of the experimental conditions",
+       "quote": "after being randomly assigned to one of the experimental conditions",
        "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm variables are clearly stated."
+        "notes": "Arm clearly defined as experimental AI access."
        }
       },
       "_runs": {
        "found": 3,
        "of": 3,
        "alt": {}
-      },
-      "ai_use_required": null
+      }
      },
      {
       "arm_id": "T1",
@@ -398,33 +385,33 @@
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "or in a critical, disagreeing manner.",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
        "value": "University student pool",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
@@ -432,23 +419,23 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "recruited 363 [501] participants from the University student pool",
+       "quote": "participants from the University student pool",
        "page": 4,
        "_check": "page"
       },
       "n_arm": {
        "value": null,
-       "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "or in a critical, disagreeing manner.",
        "page": 2,
        "_check": "page"
       },
       "arm_description": {
        "value": "The LLM responded in a critical, disagreeing manner to participants' reasoning.",
-       "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "or in a critical, disagreeing manner.",
        "page": 2,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Condition with an LLM that disagrees with the participant's reasoning.",
       "ai_model": {
        "value": "GPT-4o mini",
        "quote": "The LLM used was GPT-4o mini.",
@@ -457,52 +444,57 @@
       },
       "ai_role": {
        "value": "ai_review",
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
+       "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+       "page": 6,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
-       "page": 2,
+       "quote": "The user will share their reasoning and choices with you. Your role is to respond in a critical, disagreeing way",
+       "page": 9,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned to one of the experimental conditions",
+       "quote": "after being randomly assigned to one of the experimental conditions",
        "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm variables are clearly stated."
+        "notes": "Treatment arm clearly defined."
        }
       },
       "_runs": {
        "found": 3,
        "of": 3,
        "alt": {}
-      },
-      "ai_use_required": "required"
+      }
      }
     ],
     "results": [
      {
-      "measure": "Rate of revision",
-      "measure_unit": "Percentage of occasions",
+      "measure": "Rate of prediction revision",
+      "measure_unit": "percentage of occasions",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_behavior"
+       "proposed": "revision rate"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -510,7 +502,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "E1_main",
+      "estimate": "est_1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -547,7 +539,7 @@
       "stats_page": 3,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E1_main",
+      "estimate_id": "est_1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -557,19 +549,19 @@
       ]
      },
      {
-      "measure": "Rate of revision",
-      "measure_unit": "Percentage of occasions",
+      "measure": "Rate of prediction revision",
+      "measure_unit": "percentage of occasions",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_behavior"
+       "proposed": "revision rate"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -577,7 +569,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "E1_main",
+      "estimate": "est_1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -602,7 +594,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": 0.13,
       "ci_high": 1.02,
@@ -611,12 +603,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome.",
       "stats_quote": "In Experiment 1, participants revised their predictions on 57.4% of occasions in the disagreeing LMM condition versus 47.2% in the agreeing condition (β = 0.57, 95% CrI [0.13, 1.02]).",
       "stats_page": 3,
       "effect_quote": "In Experiment 1, participants revised their predictions on 57.4% of occasions in the disagreeing LMM condition versus 47.2% in the agreeing condition (β = 0.57, 95% CrI [0.13, 1.02]).",
       "effect_page": 3,
-      "estimate_id": "E1_main",
+      "estimate_id": "est_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -631,19 +625,19 @@
       }
      },
      {
-      "measure": "Magnitude of revision",
-      "measure_unit": "Absolute difference",
+      "measure": "Size of prediction revision",
+      "measure_unit": "absolute difference",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_magnitude"
+       "proposed": "revision size"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -651,7 +645,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "E3_main",
+      "estimate": "est_3",
       "estimand_id": "E3",
       "confidence": {
        "results": {
@@ -684,28 +678,28 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E3_main",
+      "estimate_id": "est_3",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Magnitude of revision",
-      "measure_unit": "Absolute difference",
+      "measure": "Size of prediction revision",
+      "measure_unit": "absolute difference",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_magnitude"
+       "proposed": "revision size"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -713,7 +707,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "E3_main",
+      "estimate": "est_3",
       "estimand_id": "E3",
       "confidence": {
        "results": {
@@ -738,7 +732,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": 0.84,
       "ci_high": 4.28,
@@ -747,12 +741,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome.",
       "stats_quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
       "stats_page": 3,
       "effect_quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
       "effect_page": 3,
-      "estimate_id": "E3_main",
+      "estimate_id": "est_3",
       "role": "main",
       "_quote_parts": [
        [
@@ -767,8 +763,8 @@
       }
      },
      {
-      "measure": "Directionally correct revisions",
-      "measure_unit": "Rate",
+      "measure": "Rate of directionally correct revisions",
+      "measure_unit": "rate",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -779,7 +775,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -787,7 +783,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O3",
-      "estimate": "E5_main",
+      "estimate": "est_5",
       "estimand_id": "E5",
       "confidence": {
        "results": {
@@ -820,17 +816,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E5_main",
+      "estimate_id": "est_5",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Directionally correct revisions",
-      "measure_unit": "Rate",
+      "measure": "Rate of directionally correct revisions",
+      "measure_unit": "rate",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -841,7 +837,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -849,7 +845,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O3",
-      "estimate": "E5_main",
+      "estimate": "est_5",
       "estimand_id": "E5",
       "confidence": {
        "results": {
@@ -860,7 +856,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "ai_variant",
+       "value": "interaction",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -871,10 +867,10 @@
       "effect_reported": "2.60",
       "effect_value": 2.6,
       "effect_type": {
-       "value": "interaction",
+       "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": 1.58,
       "ci_high": 3.68,
@@ -883,12 +879,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": "accuracy improves only when those revisions move toward the event’s true outcome, particularly when initial predictions are inaccurate.",
+      "_placement_page": 3,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome. — regressor: interaction",
       "stats_quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
       "stats_page": 3,
       "effect_quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
       "effect_page": 3,
-      "estimate_id": "E5_main",
+      "estimate_id": "est_5",
       "role": "main",
       "_quote_parts": [
        [
@@ -903,8 +901,8 @@
       }
      },
      {
-      "measure": "Crossed to the correct side",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -915,15 +913,15 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initial predictions on wrong side",
+      "subgroup": "initial predictions on the wrong side of the 50% midpoint",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O4",
-      "estimate": "E7_main",
+      "outcome": "O5",
+      "estimate": "est_7",
       "estimand_id": "E7",
       "confidence": {
        "results": {
@@ -960,7 +958,7 @@
       "stats_page": 3,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E7_main",
+      "estimate_id": "est_7",
       "role": "reference",
       "_quote_parts": [
        [
@@ -970,8 +968,8 @@
       ]
      },
      {
-      "measure": "Crossed to the correct side",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -982,15 +980,15 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initial predictions on wrong side",
+      "subgroup": "initial predictions on the wrong side of the 50% midpoint",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O4",
-      "estimate": "E7_main",
+      "outcome": "O5",
+      "estimate": "est_7",
       "estimand_id": "E7",
       "confidence": {
        "results": {
@@ -1024,12 +1022,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": "This pattern also appears when initial predictions were on the wrong side of the scale’s 50% probability midpoint (e.g., assigning a 30% chance to an event that ultimately occurred).",
+      "_placement_page": 3,
+      "result_notes": "main: Descriptive percentage comparison — Main text result for this outcome.",
       "stats_quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
       "stats_page": 3,
       "effect_quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
       "effect_page": 3,
-      "estimate_id": "E7_main",
+      "estimate_id": "est_7",
       "role": "main",
       "_quote_parts": [
        [
@@ -1044,8 +1044,8 @@
       }
      },
      {
-      "measure": "Moved to the correct side from undecided",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1056,7 +1056,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initially undecided beliefs (50%)",
+      "subgroup": "initially expressed undecided beliefs",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1064,7 +1064,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O5",
-      "estimate": "E9_main",
+      "estimate": "est_9",
       "estimand_id": "E9",
       "confidence": {
        "results": {
@@ -1101,7 +1101,7 @@
       "stats_page": 3,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E9_main",
+      "estimate_id": "est_9",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1111,8 +1111,8 @@
       ]
      },
      {
-      "measure": "Moved to the correct side from undecided",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1123,7 +1123,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initially undecided beliefs (50%)",
+      "subgroup": "initially expressed undecided beliefs",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1131,7 +1131,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O5",
-      "estimate": "E9_main",
+      "estimate": "est_9",
       "estimand_id": "E9",
       "confidence": {
        "results": {
@@ -1165,12 +1165,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive percentage comparison — Main text result for this outcome.",
       "stats_quote": "A similar pattern emerged when participants initially expressed undecided beliefs in their predictions (i.e., 50% chance predictions): they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
       "stats_page": 3,
       "effect_quote": "A similar pattern emerged when participants initially expressed undecided beliefs in their predictions (i.e., 50% chance predictions): they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
       "effect_page": 3,
-      "estimate_id": "E9_main",
+      "estimate_id": "est_9",
       "role": "main",
       "_quote_parts": [
        [
@@ -1194,18 +1196,18 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": "accuracy_improvement"
+       "proposed": "accuracy improvement"
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
-      "measured_on": "output",
+      "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O6",
-      "estimate": "E11_main",
+      "outcome": "O4",
+      "estimate": "est_11",
       "estimand_id": "E11",
       "confidence": {
        "results": {
@@ -1238,11 +1240,11 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E11_main",
+      "estimate_id": "est_11",
       "role": "reference",
       "_quote_parts": []
      },
@@ -1256,18 +1258,18 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": "accuracy_improvement"
+       "proposed": "accuracy improvement"
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
-      "measured_on": "output",
+      "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O6",
-      "estimate": "E11_main",
+      "outcome": "O4",
+      "estimate": "est_11",
       "estimand_id": "E11",
       "confidence": {
        "results": {
@@ -1278,7 +1280,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "ai_variant",
+       "value": "interaction",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1289,10 +1291,10 @@
       "effect_reported": "0.05",
       "effect_value": 0.05,
       "effect_type": {
-       "value": "interaction",
+       "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": 0.03,
       "ci_high": 0.06,
@@ -1301,12 +1303,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": "whether revisions translated into greater accuracy improvements as a function of the (in)accuracy of participants’ initial predictions.",
+      "_placement_page": 3,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome. — regressor: interaction",
       "stats_quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
       "stats_page": 3,
       "effect_quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
       "effect_page": 3,
-      "estimate_id": "E11_main",
+      "estimate_id": "est_11",
       "role": "main",
       "_quote_parts": [
        [
@@ -1326,7 +1330,7 @@
      "of": 3,
      "alt": {}
     },
-    "task_label_d": "forecasting",
+    "task_label_d": "evaluating_classifying",
     "entry_type": {
      "value": "single_task",
      "source": "task card",
@@ -1348,7 +1352,7 @@
     "task_name": "Experiment 2 prediction task",
     "task_label": {
      "value": "evaluating_classifying",
-     "quote": "predict the likelihood of various future events twice",
+     "quote": "participants were simply asked to predict the likelihood that each event would occur.",
      "page": 2,
      "proposed": null,
      "_check": "page",
@@ -1356,13 +1360,13 @@
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "predict the likelihood of various future events",
+     "quote": "participants were simply asked to predict the likelihood that each event would occur.",
      "page": 2,
      "_check": "page"
     },
     "task_structure": {
      "value": "closed",
-     "quote": "the event either did not happen (receiving a 0) or it did happen (receiving a 1)",
+     "quote": "In our case, the event either did not happen (receiving a 0) or it did happen (receiving a 1).",
      "page": 7,
      "_check": "page"
     },
@@ -1373,46 +1377,46 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Basic general knowledge to make predictions about future events.",
-     "quote": "predict the likelihood of various future events",
-     "page": 2,
+     "value": "Basic general knowledge of ongoing public news events (sports, politics, economics).",
+     "quote": "Participants made their predictions for the events on 18.12.2025",
+     "page": 8,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Participants state a percentage probability of an event happening.",
-     "quote": "answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
+     "value": "Participants must predict the probability (0-100%) of various events happening and explain their reasoning.",
+     "quote": "All questions could be answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
      "page": 4,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Participants answer multiple independent prediction questions.",
-     "quote": "each batch including four unique questions",
+     "value": "Independent prediction questions.",
+     "quote": "each participant was randomly assigned to one of two batches of prediction questions",
      "page": 4,
      "_check": "page"
     },
     "resources_context": {
-     "value": "Participants made predictions based on their existing knowledge.",
-     "quote": "simply asked to predict the likelihood that each event would occur",
+     "value": "No additional resources provided; participants relied on their own knowledge.",
+     "quote": "participants were simply asked to predict the likelihood that each event would occur.",
      "page": 2,
      "_check": "page"
     },
-    "task_notes": "Participants interacted with an LLM between their initial and final predictions.",
+    "task_notes": "Experiment 2 used a batched subset approach on a crowd-sourced participant sample.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task and participant setup are clearly stated."
+      "notes": "Task structure explicitly mapped out."
      },
      "complexity": {
       "level": "high",
-      "notes": "Task complexity elements are clear."
+      "notes": "Straightforward classification/prediction structure."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
-      "outcome_name": "Rate of revision",
-      "how_measured": "Whether the final prediction differed from the initial prediction.",
-      "outcome_unit": "Percentage of occasions",
+      "outcome_name": "Rate of prediction revision",
+      "how_measured": "Percentage of occasions participants revised their initial predictions",
+      "outcome_unit": "percentage of occasions",
       "outcome_direction": "neutral",
       "outcome_type": "behaviour",
       "outcome_finding": "other",
@@ -1421,9 +1425,9 @@
      },
      {
       "outcome_id": "O2",
-      "outcome_name": "Magnitude of revision",
-      "how_measured": "The absolute difference between the initial and final prediction: abs(initial - final).",
-      "outcome_unit": "Absolute difference",
+      "outcome_name": "Size of prediction revision",
+      "how_measured": "Absolute difference between initial and final predictions",
+      "outcome_unit": "absolute difference",
       "outcome_direction": "neutral",
       "outcome_type": "behaviour",
       "outcome_finding": "other",
@@ -1432,9 +1436,9 @@
      },
      {
       "outcome_id": "O3",
-      "outcome_name": "Directionally correct revisions",
-      "how_measured": "Whether revisions moved toward the event’s true outcome.",
-      "outcome_unit": "Rate",
+      "outcome_name": "Rate of directionally correct revisions",
+      "how_measured": "Rate of revisions toward the actual true outcome of events",
+      "outcome_unit": "rate",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
@@ -1443,36 +1447,25 @@
      },
      {
       "outcome_id": "O4",
-      "outcome_name": "Crossed to the correct side",
-      "how_measured": "Percentage of times participants crossed to the correct side of the 50% probability midpoint when initially on the wrong side.",
-      "outcome_unit": "Percentage",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "pass_rate",
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O5",
-      "outcome_name": "Moved to the correct side from undecided",
-      "how_measured": "Percentage of times participants moved to the correct side when their initial prediction was exactly 50%.",
-      "outcome_unit": "Percentage",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "pass_rate",
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O6",
       "outcome_name": "Accuracy improvement",
-      "how_measured": "The prediction error (Brier score) of the final prediction subtracted from the error of the initial prediction.",
+      "how_measured": "The prediction error of the second, final prediction subtracted from the error of the first, initial prediction",
       "outcome_unit": "Brier score difference",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
       "outcome_measure_kind": "other",
-      "outcome_measured_on": "output"
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Rate of moving to the correct side",
+      "how_measured": "Percentage of predictions crossing to the correct side of the 50% probability midpoint",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
      }
     ],
     "arms": [
@@ -1482,13 +1475,13 @@
       "is_baseline": true,
       "control_type": {
        "value": "other_ai",
-       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "representative sample of UK participants on Prolific",
+       "value": "a representative sample of UK participants on Prolific",
        "quote": "a representative sample of UK participants on Prolific",
        "page": 4,
        "_check": "page"
@@ -1522,17 +1515,17 @@
       },
       "n_arm": {
        "value": null,
-       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
        "page": 2,
        "_check": "page"
       },
       "arm_description": {
        "value": "The LLM responded in a supporting, agreeing manner to participants' reasoning.",
-       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
        "page": 2,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Condition with an LLM that agrees with the participant's reasoning.",
       "ai_model": {
        "value": "GPT-4o mini",
        "quote": "The LLM used was GPT-4o mini.",
@@ -1541,35 +1534,40 @@
       },
       "ai_role": {
        "value": "ai_review",
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
+       "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+       "page": 6,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
-       "page": 2,
+       "quote": "The user will share their reasoning and choices with you. Your role is to respond in a supportive, agreeable way",
+       "page": 9,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned to one of the experimental conditions",
+       "quote": "after being randomly assigned to one of the experimental conditions",
        "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm details are explicitly stated."
+        "notes": "Arm clearly defined."
        }
       },
       "_runs": {
        "found": 3,
        "of": 3,
        "alt": {}
-      },
-      "ai_use_required": null
+      }
      },
      {
       "arm_id": "T1",
@@ -1577,13 +1575,13 @@
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "or in a critical, disagreeing manner.",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "representative sample of UK participants on Prolific",
+       "value": "a representative sample of UK participants on Prolific",
        "quote": "a representative sample of UK participants on Prolific",
        "page": 4,
        "_check": "page"
@@ -1617,17 +1615,17 @@
       },
       "n_arm": {
        "value": null,
-       "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "or in a critical, disagreeing manner.",
        "page": 2,
        "_check": "page"
       },
       "arm_description": {
        "value": "The LLM responded in a critical, disagreeing manner to participants' reasoning.",
-       "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+       "quote": "or in a critical, disagreeing manner.",
        "page": 2,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "Condition with an LLM that disagrees with the participant's reasoning.",
       "ai_model": {
        "value": "GPT-4o mini",
        "quote": "The LLM used was GPT-4o mini.",
@@ -1636,52 +1634,57 @@
       },
       "ai_role": {
        "value": "ai_review",
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
+       "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
        "page": 2,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+       "page": 6,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "discussed each prediction with an LLM, explaining the reasoning",
-       "page": 2,
+       "quote": "The user will share their reasoning and choices with you. Your role is to respond in a critical, disagreeing way",
+       "page": 9,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned to one of the experimental conditions",
+       "quote": "after being randomly assigned to one of the experimental conditions",
        "page": 4,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Arm details are explicitly stated."
+        "notes": "Treatment arm clearly defined."
        }
       },
       "_runs": {
        "found": 3,
        "of": 3,
        "alt": {}
-      },
-      "ai_use_required": "required"
+      }
      }
     ],
     "results": [
      {
-      "measure": "Rate of revision",
-      "measure_unit": "Percentage of occasions",
+      "measure": "Rate of prediction revision",
+      "measure_unit": "percentage of occasions",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_behavior"
+       "proposed": "revision rate"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1689,7 +1692,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "E2_main",
+      "estimate": "est_2",
       "estimand_id": "E2",
       "confidence": {
        "results": {
@@ -1726,7 +1729,7 @@
       "stats_page": 3,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E2_main",
+      "estimate_id": "est_2",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1736,19 +1739,19 @@
       ]
      },
      {
-      "measure": "Rate of revision",
-      "measure_unit": "Percentage of occasions",
+      "measure": "Rate of prediction revision",
+      "measure_unit": "percentage of occasions",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_behavior"
+       "proposed": "revision rate"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1756,7 +1759,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "E2_main",
+      "estimate": "est_2",
       "estimand_id": "E2",
       "confidence": {
        "results": {
@@ -1781,7 +1784,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": -0.07,
       "ci_high": 0.7,
@@ -1790,12 +1793,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome.",
       "stats_quote": "In Experiment 2, the same pattern emerged (40.4% vs. 34.9%), although the estimate was smaller and more uncertain (β=0.32, 95%CrI [-0.07,0.70]).",
       "stats_page": 3,
       "effect_quote": "In Experiment 2, the same pattern emerged (40.4% vs. 34.9%), although the estimate was smaller and more uncertain (β=0.32, 95%CrI [-0.07,0.70]).",
       "effect_page": 3,
-      "estimate_id": "E2_main",
+      "estimate_id": "est_2",
       "role": "main",
       "_quote_parts": [
        [
@@ -1810,19 +1815,19 @@
       }
      },
      {
-      "measure": "Magnitude of revision",
-      "measure_unit": "Absolute difference",
+      "measure": "Size of prediction revision",
+      "measure_unit": "absolute difference",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_magnitude"
+       "proposed": "revision size"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1830,7 +1835,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "E4_main",
+      "estimate": "est_4",
       "estimand_id": "E4",
       "confidence": {
        "results": {
@@ -1863,28 +1868,28 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E4_main",
+      "estimate_id": "est_4",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Magnitude of revision",
-      "measure_unit": "Absolute difference",
+      "measure": "Size of prediction revision",
+      "measure_unit": "absolute difference",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "revision_magnitude"
+       "proposed": "revision size"
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
       "direction": "neutral",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1892,7 +1897,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "E4_main",
+      "estimate": "est_4",
       "estimand_id": "E4",
       "confidence": {
        "results": {
@@ -1917,7 +1922,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": 0.65,
       "ci_high": 3.28,
@@ -1926,12 +1931,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome.",
       "stats_quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
       "stats_page": 3,
       "effect_quote": "Participants also made much larger revisions after interacting with a disagreeing LLM in both experiments (Exp. 1: β=2.57, 95%CrI [0.84,4.28]; Exp. 2: β=1.99, 95% CrI [0.65,3.28]).",
       "effect_page": 3,
-      "estimate_id": "E4_main",
+      "estimate_id": "est_4",
       "role": "main",
       "_quote_parts": [
        [
@@ -1946,8 +1953,8 @@
       }
      },
      {
-      "measure": "Directionally correct revisions",
-      "measure_unit": "Rate",
+      "measure": "Rate of directionally correct revisions",
+      "measure_unit": "rate",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1958,7 +1965,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1966,7 +1973,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O3",
-      "estimate": "E6_main",
+      "estimate": "est_6",
       "estimand_id": "E6",
       "confidence": {
        "results": {
@@ -1999,17 +2006,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E6_main",
+      "estimate_id": "est_6",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Directionally correct revisions",
-      "measure_unit": "Rate",
+      "measure": "Rate of directionally correct revisions",
+      "measure_unit": "rate",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -2020,7 +2027,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -2028,7 +2035,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O3",
-      "estimate": "E6_main",
+      "estimate": "est_6",
       "estimand_id": "E6",
       "confidence": {
        "results": {
@@ -2039,7 +2046,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "ai_variant",
+       "value": "interaction",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -2050,10 +2057,10 @@
       "effect_reported": "1.96",
       "effect_value": 1.96,
       "effect_type": {
-       "value": "interaction",
+       "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": 0.94,
       "ci_high": 3.09,
@@ -2062,12 +2069,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": "accuracy improves only when those revisions move toward the event’s true outcome, particularly when initial predictions are inaccurate.",
+      "_placement_page": 3,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome. — regressor: interaction",
       "stats_quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
       "stats_page": 3,
       "effect_quote": "We found strong evidence in both experiments for this pattern (Exp. 1: β = 2.60, 95% CrI [1.58, 3.68]; Exp. 2: β = 1.96, 95% CrI [0.94, 3.09]).",
       "effect_page": 3,
-      "estimate_id": "E6_main",
+      "estimate_id": "est_6",
       "role": "main",
       "_quote_parts": [
        [
@@ -2082,8 +2091,8 @@
       }
      },
      {
-      "measure": "Crossed to the correct side",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -2094,15 +2103,15 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initial predictions on wrong side",
+      "subgroup": "initial predictions on the wrong side of the 50% midpoint",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O4",
-      "estimate": "E8_main",
+      "outcome": "O5",
+      "estimate": "est_8",
       "estimand_id": "E8",
       "confidence": {
        "results": {
@@ -2139,7 +2148,7 @@
       "stats_page": 3,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E8_main",
+      "estimate_id": "est_8",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2149,8 +2158,8 @@
       ]
      },
      {
-      "measure": "Crossed to the correct side",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -2161,15 +2170,15 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initial predictions on wrong side",
+      "subgroup": "initial predictions on the wrong side of the 50% midpoint",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O4",
-      "estimate": "E8_main",
+      "outcome": "O5",
+      "estimate": "est_8",
       "estimand_id": "E8",
       "confidence": {
        "results": {
@@ -2203,12 +2212,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": "This pattern also appears when initial predictions were on the wrong side of the scale’s 50% probability midpoint (e.g., assigning a 30% chance to an event that ultimately occurred).",
+      "_placement_page": 3,
+      "result_notes": "main: Descriptive percentage comparison — Main text result for this outcome.",
       "stats_quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
       "stats_page": 3,
       "effect_quote": "In such cases, participants crossed to the correct side more often after conversing with a disagreeing LLM (Exp. 1: 19.6% vs. 9.5%; Exp. 2: 7.1% vs. 2.3%).",
       "effect_page": 3,
-      "estimate_id": "E8_main",
+      "estimate_id": "est_8",
       "role": "main",
       "_quote_parts": [
        [
@@ -2223,8 +2234,8 @@
       }
      },
      {
-      "measure": "Moved to the correct side from undecided",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -2235,7 +2246,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initially undecided beliefs (50%)",
+      "subgroup": "initially expressed undecided beliefs",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -2243,7 +2254,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O5",
-      "estimate": "E10_main",
+      "estimate": "est_10",
       "estimand_id": "E10",
       "confidence": {
        "results": {
@@ -2280,7 +2291,7 @@
       "stats_page": 3,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E10_main",
+      "estimate_id": "est_10",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2290,8 +2301,8 @@
       ]
      },
      {
-      "measure": "Moved to the correct side from undecided",
-      "measure_unit": "Percentage",
+      "measure": "Rate of moving to the correct side",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -2302,7 +2313,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "initially undecided beliefs (50%)",
+      "subgroup": "initially expressed undecided beliefs",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -2310,7 +2321,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O5",
-      "estimate": "E10_main",
+      "estimate": "est_10",
       "estimand_id": "E10",
       "confidence": {
        "results": {
@@ -2344,12 +2355,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive percentage comparison — Main text result for this outcome.",
       "stats_quote": "A similar pattern emerged when participants initially expressed undecided beliefs in their predictions (i.e., 50% chance predictions): they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
       "stats_page": 3,
       "effect_quote": "A similar pattern emerged when participants initially expressed undecided beliefs in their predictions (i.e., 50% chance predictions): they moved to the correct side more often after discussing it with a disagreeing LLM (Exp. 1: 24.0% vs. 19.5%; Exp. 2: 19.6% vs. 14.9%).",
       "effect_page": 3,
-      "estimate_id": "E10_main",
+      "estimate_id": "est_10",
       "role": "main",
       "_quote_parts": [
        [
@@ -2373,18 +2386,18 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": "accuracy_improvement"
+       "proposed": "accuracy improvement"
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
-      "measured_on": "output",
+      "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O6",
-      "estimate": "E12_main",
+      "outcome": "O4",
+      "estimate": "est_12",
       "estimand_id": "E12",
       "confidence": {
        "results": {
@@ -2417,11 +2430,11 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+      "stats_quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
       "stats_page": 2,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E12_main",
+      "estimate_id": "est_12",
       "role": "reference",
       "_quote_parts": []
      },
@@ -2435,18 +2448,18 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": "accuracy_improvement"
+       "proposed": "accuracy improvement"
       },
       "direction": "up",
-      "subgroup": "by initial prediction error",
+      "subgroup": "more inaccurate vs less inaccurate initial predictions",
       "horizon": null,
-      "measured_on": "output",
+      "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O6",
-      "estimate": "E12_main",
+      "outcome": "O4",
+      "estimate": "est_12",
       "estimand_id": "E12",
       "confidence": {
        "results": {
@@ -2457,7 +2470,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "ai_variant",
+       "value": "interaction",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -2468,10 +2481,10 @@
       "effect_reported": "0.11",
       "effect_value": 0.11,
       "effect_type": {
-       "value": "interaction",
+       "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "β",
       "se": null,
       "ci_low": 0.06,
       "ci_high": 0.16,
@@ -2480,12 +2493,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bayesian multilevel mixed-effects model — Main result reported in the text.",
+      "_placement_quote": "whether revisions translated into greater accuracy improvements as a function of the (in)accuracy of participants’ initial predictions.",
+      "_placement_page": 3,
+      "result_notes": "main: Bayesian multilevel mixed-effects model — Main text result for this outcome. — regressor: interaction",
       "stats_quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
       "stats_page": 3,
       "effect_quote": "In both experiments, the results provided strong evidence for the interaction (Exp. 1: β=0.05, 95% CrI [0.03,0.06]; Exp. 2: β=0.11, 95% CrI [0.06,0.16]).",
       "effect_page": 3,
-      "estimate_id": "E12_main",
+      "estimate_id": "est_12",
       "role": "main",
       "_quote_parts": [
        [
@@ -2505,7 +2520,7 @@
      "of": 3,
      "alt": {}
     },
-    "task_label_d": "forecasting",
+    "task_label_d": "evaluating_classifying",
     "entry_type": {
      "value": "single_task",
      "source": "task card",
@@ -2526,32 +2541,7 @@
   "_runs": {
    "found": 2,
    "of": 2,
-   "alt": {
-    "experimental_design": [
-     [
-      "across_person",
-      1
-     ]
-    ],
-    "period_start_year": [
-     [
-      2025,
-      1
-     ]
-    ],
-    "period_end_year": [
-     [
-      2025,
-      1
-     ]
-    ],
-    "sample_size": [
-     [
-      807,
-      1
-     ]
-    ]
-   }
+   "alt": {}
   }
  },
  "quotes": [
@@ -2563,79 +2553,97 @@
   },
   {
    "path": "study.research_design",
-   "quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool [a representative sample of UK participants on Prolific]",
-   "page": 4,
+   "quote": "We designed our survey in Qualtrics in both experiments. To incorporate the LLM into the Qualtrics survey, we relied on the ResearchChatAI tool",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "randomly assigned to one of the experimental conditions",
+   "quote": "after being randomly assigned to one of the experimental conditions",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "once before discussing their prediction with an LLM and once after engaging with it.",
-   "page": 2,
+   "quote": "after being randomly assigned to one of the experimental conditions",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "For each individual prediction made by the participants, we calculated a Brier score",
-   "page": 7,
+   "quote": "each participant was randomly assigned to one of two batches of prediction questions",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "study.data_source",
+   "quote": "To investigate this claim, we conducted two experiments in which participants were asked to predict the likelihood of various future events",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "Participants made their predictions for the events between 07.11.2025 - 28.11.2025.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "Participants made their predictions for the events on 18.12.2025, so approximately one month in advance.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
    "quote": "Across two experiments (total N = 807 adults making 4,564 predictions",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "study.sample_size",
-   "quote": "The final sample consisted of 473 participants",
-   "page": 6,
+   "path": "study.preregistered",
+   "quote": "Experiment 2 was preregistered (see: https://osf.io/9x2n4).",
+   "page": 4,
    "check": "page"
   },
   {
-   "path": "study.preregistered",
-   "quote": "Experiment 2 was preregistered (see: https://osf.io/9x2n4)",
+   "path": "study.preregistration_id",
+   "quote": "Experiment 2 was preregistered (see: https://osf.io/9x2n4).",
    "page": 4,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Experiment 2, we additionally implemented an incentivization scheme where participants learned they could earn up to £1 extra based on their performance",
-   "page": 4,
+   "quote": "Experiment 2 was incentivized and preregistered",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "Accurate predictions are essential for effective decision-making, yet judgment errors persist.",
+   "quote": "Accurate predictions are essential for effective decision-making, yet judgment errors persist. One potent way to improve people’s judgments is to engage with others who hold opposing views",
    "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "Accurate predictions are essential for effective decision-making, yet judgment errors persist.",
+   "quote": "we examine whether current large language models (LLMs) can deliver critical dissent through dialogue.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "predict the likelihood of various future events twice",
+   "quote": "participants were simply asked to predict the likelihood that each event would occur.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "predict the likelihood of various future events",
+   "quote": "participants were simply asked to predict the likelihood that each event would occur.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "the event either did not happen (receiving a 0) or it did happen (receiving a 1)",
+   "quote": "In our case, the event either did not happen (receiving a 0) or it did happen (receiving a 1).",
    "page": 7,
    "check": "page"
   },
@@ -2647,73 +2655,73 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "predict the likelihood of various future events",
-   "page": 2,
+   "quote": "Participants made their predictions for the events between 07.11.2025 - 28.11.2025.",
+   "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
+   "quote": "All questions could be answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "participants responded to eight prediction questions",
+   "quote": "In Experiment 1, participants responded to eight prediction questions.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "simply asked to predict the likelihood that each event would occur",
+   "quote": "participants were simply asked to predict the likelihood that each event would occur.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -2725,67 +2733,73 @@
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
+   "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
    "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_use_required",
+   "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
-   "page": 2,
+   "quote": "The user will share their reasoning and choices with you. Your role is to respond in a supportive, agreeable way",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
-   "quote": "randomly assigned to one of the experimental conditions",
+   "quote": "after being randomly assigned to one of the experimental conditions",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "or in a critical, disagreeing manner.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "For Experiment 1 [Experiment 2] we recruited 363 [501] participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "recruited 363 [501] participants from the University student pool",
+   "quote": "participants from the University student pool",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "or in a critical, disagreeing manner.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].arm_description",
-   "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "or in a critical, disagreeing manner.",
    "page": 2,
    "check": "page"
   },
@@ -2797,37 +2811,43 @@
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
+   "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
    "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
-   "page": 2,
+   "quote": "The user will share their reasoning and choices with you. Your role is to respond in a critical, disagreeing way",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "randomly assigned to one of the experimental conditions",
+   "quote": "after being randomly assigned to one of the experimental conditions",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[1].task_label",
-   "quote": "predict the likelihood of various future events twice",
+   "quote": "participants were simply asked to predict the likelihood that each event would occur.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[1].soc_major_group",
-   "quote": "predict the likelihood of various future events",
+   "quote": "participants were simply asked to predict the likelihood that each event would occur.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[1].task_structure",
-   "quote": "the event either did not happen (receiving a 0) or it did happen (receiving a 1)",
+   "quote": "In our case, the event either did not happen (receiving a 0) or it did happen (receiving a 1).",
    "page": 7,
    "check": "page"
   },
@@ -2839,31 +2859,31 @@
   },
   {
    "path": "tasks[1].knowledge_education",
-   "quote": "predict the likelihood of various future events",
-   "page": 2,
+   "quote": "Participants made their predictions for the events on 18.12.2025",
+   "page": 8,
    "check": "page"
   },
   {
    "path": "tasks[1].goal_path_specification",
-   "quote": "answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
+   "quote": "All questions could be answered on a 0% (event is certainly not going to happen) to 100% (event will certainly happen) scale",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[1].interdependence",
-   "quote": "each batch including four unique questions",
+   "quote": "each participant was randomly assigned to one of two batches of prediction questions",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[1].resources_context",
-   "quote": "simply asked to predict the likelihood that each event would occur",
+   "quote": "participants were simply asked to predict the likelihood that each event would occur.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].control_type",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -2899,13 +2919,13 @@
   },
   {
    "path": "tasks[1].arms[0].n_arm",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].arm_description",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -2917,25 +2937,31 @@
   },
   {
    "path": "tasks[1].arms[0].ai_role",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
+   "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
    "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_use_required",
+   "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
-   "page": 2,
+   "quote": "The user will share their reasoning and choices with you. Your role is to respond in a supportive, agreeable way",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
-   "quote": "randomly assigned to one of the experimental conditions",
+   "quote": "after being randomly assigned to one of the experimental conditions",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].control_type",
-   "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "or in a critical, disagreeing manner.",
    "page": 2,
    "check": "page"
   },
@@ -2971,13 +2997,13 @@
   },
   {
    "path": "tasks[1].arms[1].n_arm",
-   "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "or in a critical, disagreeing manner.",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].arm_description",
-   "quote": "Crucially, we manipulated how the LLM responded during these discussions: either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "or in a critical, disagreeing manner.",
    "page": 2,
    "check": "page"
   },
@@ -2989,19 +3015,25 @@
   },
   {
    "path": "tasks[1].arms[1].ai_role",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
+   "quote": "participants discussed each prediction with an LLM, explaining the reasoning underlying their prediction.",
    "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_use_required",
+   "quote": "Participants were requested to exchange at least two messages with the LLM although this was not enforced; for a specific question they could thus also not interact with the LLM at all.",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].is_agentic",
-   "quote": "discussed each prediction with an LLM, explaining the reasoning",
-   "page": 2,
+   "quote": "The user will share their reasoning and choices with you. Your role is to respond in a critical, disagreeing way",
+   "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[1].arms[1].ai_measure",
-   "quote": "randomly assigned to one of the experimental conditions",
+   "quote": "after being randomly assigned to one of the experimental conditions",
    "page": 4,
    "check": "page"
   },
@@ -3025,7 +3057,7 @@
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -3043,7 +3075,7 @@
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -3097,7 +3129,7 @@
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -3133,7 +3165,7 @@
   },
   {
    "path": "tasks[1].results[2].stats",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -3151,7 +3183,7 @@
   },
   {
    "path": "tasks[1].results[4].stats",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -3205,7 +3237,7 @@
   },
   {
    "path": "tasks[1].results[10].stats",
-   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning or in a critical, disagreeing manner.",
+   "quote": "either the LLM responded in a supporting, agreeing manner to participants’ reasoning",
    "page": 2,
    "check": "page"
   },
@@ -3224,46 +3256,88 @@
  ],
  "issues": [
   {
+   "path": "study.period_start_year",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "period_start_year = 2025 does not appear in its quote"
+  },
+  {
+   "path": "study.period_end_year",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "period_end_year = 2025 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[3].effect:ci_low",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "ci_low = 0.84 does not appear in its quote"
+  },
+  {
    "path": "tasks[0].results[3].effect:ci_high",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "ci_high = 4.28 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:ci_low",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
-   "message": "ci_high = 4.28 is on the cited page but not in the quote"
+   "message": "ci_low = 0.03 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:ci_high",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_high = 0.06 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[1].effect:ci_low",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "ci_low = -0.07 is on the cited page but not in the quote"
   },
   {
    "path": "tasks[1].results[1].effect:ci_high",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "ci_high = 0.7 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[3].effect:ci_low",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
-   "message": "ci_high = 0.7 is on the cited page but not in the quote"
+   "message": "ci_low = 0.65 is on the cited page but not in the quote"
   },
   {
    "path": "tasks[1].results[3].effect:ci_high",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "ci_high = 3.28 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[11].effect:ci_low",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
-   "message": "ci_high = 3.28 is on the cited page but not in the quote"
+   "message": "ci_low = 0.06 is on the cited page but not in the quote"
   },
   {
    "path": "tasks[1].results[11].effect:ci_high",
-   "code": "number_on_page_not_in_quote",
-   "severity": "warn",
-   "message": "ci_high = 0.16 is on the cited page but not in the quote"
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "ci_high = 0.16 does not appear in its quote"
   },
   {
    "severity": "info",
-   "path": "study.experimental_design",
-   "code": "runs_settled",
-   "message": "'within_person' by 2 of 3 readings; also across_person (1)"
+   "path": "estimates[est_9]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
   },
   {
    "severity": "info",
-   "path": "study.period_start_year",
-   "code": "runs_settled",
-   "message": "None by 2 of 3 readings; also 2025 (1)"
-  },
-  {
-   "severity": "info",
-   "path": "study.period_end_year",
-   "code": "runs_settled",
-   "message": "None by 2 of 3 readings; also 2025 (1)"
+   "path": "estimates[est_10]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
   },
   {
    "severity": "info",
@@ -3279,8 +3353,8 @@
   "tasks_matched": 2,
   "arms_primary": 2,
   "arms_matched": 2,
-  "outcomes_primary": 6,
-  "outcomes_matched": 6,
+  "outcomes_primary": 5,
+  "outcomes_matched": 5,
   "estimands_both": 12,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
@@ -3295,7 +3369,7 @@
   "estimands_run_only_missed": 0,
   "design_agreement": {
    "study": [
-    10,
+    14,
     14
    ],
    "tasks": [
@@ -3312,8 +3386,8 @@
     "r2",
     "r3"
    ],
-   "agree": 50,
-   "settled": 4
+   "agree": 53,
+   "settled": 1
   }
  }
 }

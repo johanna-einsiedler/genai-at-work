@@ -4,15 +4,15 @@
   "tasks_primary": 1,
   "tasks_run": 1,
   "tasks_matched": 1,
-  "arms_primary": 5,
-  "arms_matched": 5,
-  "outcomes_primary": 18,
-  "outcomes_matched": 18,
-  "estimands_both": 73,
+  "arms_primary": 6,
+  "arms_matched": 6,
+  "outcomes_primary": 23,
+  "outcomes_matched": 23,
+  "estimands_both": 89,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
-  "estimates_primary": 43,
-  "estimates_stable": 43,
+  "estimates_primary": 98,
+  "estimates_stable": 98,
   "estimates_differ": 0,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
@@ -27,15 +27,15 @@
     4
    ],
    "arms": [
-    37,
-    40
+    48,
+    48
    ]
   },
   "share_unstable_estimates": 0.0,
   "estimands_model_paired": 0,
   "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 57,
+   "agree": 65,
    "settled": 1
   }
  },
@@ -47,6 +47,7 @@
    "C": "C",
    "C2": "C2",
    "C3": "C3",
+   "C4": "C4",
    "T1": "T1",
    "T2": "T2"
   },
@@ -68,343 +69,694 @@
    "O15": "O15",
    "O16": "O16",
    "O17": "O17",
-   "O18": "O18"
+   "O18": "O18",
+   "O19": "O19",
+   "O20": "O20",
+   "O21": "O21",
+   "O22": "O22",
+   "O23": "O23"
   },
   "estimands": {
-   "E27": "E27",
-   "E36": "E36",
-   "E21": "E21",
-   "E47": "E47",
-   "E52": "E52",
-   "E72": "E72",
-   "E23": "E23",
    "E35": "E35",
-   "E29": "E29",
-   "E38": "E38",
-   "E34": "E34",
-   "E46": "E46",
-   "E28": "E28",
-   "E37": "E37",
-   "E22": "E22",
-   "E48": "E48",
-   "E50": "E50",
-   "E4": "E4",
-   "E5": "E5",
-   "E49": "E49",
-   "E1": "E1",
-   "E10": "E10",
-   "E60": "E60",
-   "E71": "E71",
-   "E24": "E24",
-   "E7": "E7",
-   "E12": "E12",
-   "E63": "E63",
-   "E18": "E18",
-   "E26": "E26",
-   "E3": "E3",
-   "E62": "E62",
-   "E2": "E2",
-   "E11": "E11",
-   "E61": "E61",
-   "E9": "E9",
-   "E65": "E65",
-   "E20": "E20",
-   "E45": "E45",
-   "E25": "E25",
-   "E57": "E57",
-   "E6": "E6",
-   "E54": "E54",
-   "E8": "E8",
-   "E13": "E13",
-   "E64": "E64",
-   "E19": "E19",
-   "E33": "E33",
-   "E59": "E59",
-   "E66": "E66",
-   "E69": "E69",
-   "E14": "E14",
-   "E56": "E56",
-   "E39": "E39",
-   "E73": "E73",
-   "E58": "E58",
-   "E42": "E42",
-   "E55": "E55",
-   "E16": "E16",
-   "E30": "E30",
-   "E70": "E70",
-   "E67": "E67",
-   "E41": "E41",
-   "E15": "E15",
-   "E51": "E51",
-   "E44": "E44",
-   "E68": "E68",
-   "E32": "E32",
-   "E40": "E40",
    "E43": "E43",
-   "E53": "E53",
+   "E48": "E48",
+   "E55": "E55",
+   "E58": "E58",
+   "E62": "E62",
+   "E23": "E23",
+   "E41": "E41",
+   "E21": "E21",
+   "E51": "E51",
+   "E3": "E3",
    "E17": "E17",
-   "E31": "E31"
+   "E70": "E70",
+   "E22": "E22",
+   "E83": "E83",
+   "E67": "E67",
+   "E10": "E10",
+   "E33": "E33",
+   "E19": "E19",
+   "E26": "E26",
+   "E28": "E28",
+   "E30": "E30",
+   "E49": "E49",
+   "E73": "E73",
+   "E79": "E79",
+   "E77": "E77",
+   "E60": "E60",
+   "E85": "E85",
+   "E47": "E47",
+   "E39": "E39",
+   "E86": "E86",
+   "E88": "E88",
+   "E1": "E1",
+   "E11": "E11",
+   "E13": "E13",
+   "E15": "E15",
+   "E52": "E52",
+   "E38": "E38",
+   "E65": "E65",
+   "E81": "E81",
+   "E7": "E7",
+   "E9": "E9",
+   "E84": "E84",
+   "E8": "E8",
+   "E45": "E45",
+   "E87": "E87",
+   "E75": "E75",
+   "E44": "E44",
+   "E2": "E2",
+   "E12": "E12",
+   "E14": "E14",
+   "E16": "E16",
+   "E59": "E59",
+   "E56": "E56",
+   "E40": "E40",
+   "E4": "E4",
+   "E61": "E61",
+   "E36": "E36",
+   "E63": "E63",
+   "E71": "E71",
+   "E82": "E82",
+   "E5": "E5",
+   "E68": "E68",
+   "E20": "E20",
+   "E31": "E31",
+   "E34": "E34",
+   "E42": "E42",
+   "E50": "E50",
+   "E46": "E46",
+   "E57": "E57",
+   "E74": "E74",
+   "E6": "E6",
+   "E76": "E76",
+   "E80": "E80",
+   "E24": "E24",
+   "E89": "E89",
+   "E37": "E37",
+   "E54": "E54",
+   "E64": "E64",
+   "E72": "E72",
+   "E69": "E69",
+   "E53": "E53",
+   "E18": "E18",
+   "E25": "E25",
+   "E27": "E27",
+   "E29": "E29",
+   "E78": "E78",
+   "E66": "E66",
+   "E32": "E32"
   },
   "estimands_only_primary": [],
   "estimands_only_run": []
  },
  "estimates": {
-  "est_E1_main": {
+  "E1_T3_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E1_main",
+   "run_estimate": "E1_T3_C2",
    "other_estimand": false
   },
-  "est_E2_main": {
+  "E1_T3_C1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E2_main",
+   "run_estimate": "E1_T3_C1",
    "other_estimand": false
   },
-  "est_E3_main": {
+  "E1_T3_C3": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E3_main",
+   "run_estimate": "E1_T3_C3",
    "other_estimand": false
   },
-  "est_E7_main": {
+  "E1_text_SD": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E7_main",
+   "run_estimate": "E1_text_SD",
    "other_estimand": false
   },
-  "est_E8_main": {
+  "E1_T2_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E8_main",
+   "run_estimate": "E1_T2_raw",
    "other_estimand": false
   },
-  "est_E9_main": {
+  "E2_T3_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E9_main",
+   "run_estimate": "E2_T3_C2",
    "other_estimand": false
   },
-  "est_E10_main": {
+  "E2_text_SD": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E10_main",
+   "run_estimate": "E2_text_SD",
    "other_estimand": false
   },
-  "est_E11_main": {
+  "E2_T2_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E11_main",
+   "run_estimate": "E2_T2_raw",
    "other_estimand": false
   },
-  "est_E12_main": {
+  "E3_T3_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E12_main",
+   "run_estimate": "E3_T3_C2",
    "other_estimand": false
   },
-  "est_E13_main": {
+  "E3_text_SD": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E13_main",
+   "run_estimate": "E3_text_SD",
    "other_estimand": false
   },
-  "est_E18_main": {
+  "E3_T2_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E18_main",
+   "run_estimate": "E3_T2_raw",
    "other_estimand": false
   },
-  "est_E19_main": {
+  "E4_text": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E19_main",
+   "run_estimate": "E4_text",
    "other_estimand": false
   },
-  "est_E20_main": {
+  "E5_text": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E20_main",
+   "run_estimate": "E5_text",
    "other_estimand": false
   },
-  "est_E21_main": {
+  "E6_text": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E21_main",
+   "run_estimate": "E6_text",
    "other_estimand": false
   },
-  "est_E23_main": {
+  "E7_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E23_main",
+   "run_estimate": "E7_here",
    "other_estimand": false
   },
-  "est_E24_main": {
+  "E7_skill": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E24_main",
+   "run_estimate": "E7_skill",
    "other_estimand": false
   },
-  "est_E26_main": {
+  "E8_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E26_main",
+   "run_estimate": "E8_here",
    "other_estimand": false
   },
-  "est_E29_main": {
+  "E8_skill": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E29_main",
+   "run_estimate": "E8_skill",
    "other_estimand": false
   },
-  "est_E30_main": {
+  "E9_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E30_main",
+   "run_estimate": "E9_here",
    "other_estimand": false
   },
-  "est_E31_main": {
+  "E9_skill": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E31_main",
+   "run_estimate": "E9_skill",
    "other_estimand": false
   },
-  "est_E33_main": {
+  "E10_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E33_main",
+   "run_estimate": "E10_here",
    "other_estimand": false
   },
-  "est_E34_main": {
+  "E10_skill": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E34_main",
+   "run_estimate": "E10_skill",
    "other_estimand": false
   },
-  "est_E37_main": {
+  "E11_T4_C1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E37_main",
+   "run_estimate": "E11_T4_C1",
    "other_estimand": false
   },
-  "est_E40_main": {
+  "E12_T4_C1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E40_main",
+   "run_estimate": "E12_T4_C1",
    "other_estimand": false
   },
-  "est_E42_main": {
+  "E13_T4_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E42_main",
+   "run_estimate": "E13_T4_C2",
    "other_estimand": false
   },
-  "est_E43_main": {
+  "E14_T4_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E43_main",
+   "run_estimate": "E14_T4_C2",
    "other_estimand": false
   },
-  "est_E44_main": {
+  "E15_TD3_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E44_main",
+   "run_estimate": "E15_TD3_C2",
    "other_estimand": false
   },
-  "est_E46_main": {
+  "E16_TD3_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E46_main",
+   "run_estimate": "E16_TD3_C2",
    "other_estimand": false
   },
-  "est_E47_main": {
+  "E17_TD3_C2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E47_main",
+   "run_estimate": "E17_TD3_C2",
    "other_estimand": false
   },
-  "est_E48_main": {
+  "E18_T3_C5": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E48_main",
+   "run_estimate": "E18_T3_C5",
    "other_estimand": false
   },
-  "est_E53_main": {
+  "E18_T2_raw": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E53_main",
+   "run_estimate": "E18_T2_raw",
    "other_estimand": false
   },
-  "est_E54_main": {
+  "E19_T3_C5": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E54_main",
+   "run_estimate": "E19_T3_C5",
    "other_estimand": false
   },
-  "est_E55_main": {
+  "E20_T3_C5": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E55_main",
+   "run_estimate": "E20_T3_C5",
    "other_estimand": false
   },
-  "est_E56_main": {
+  "E21_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E56_main",
+   "run_estimate": "E21_here",
    "other_estimand": false
   },
-  "est_E57_main": {
+  "E21_skill": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E57_main",
+   "run_estimate": "E21_skill",
    "other_estimand": false
   },
-  "est_E58_main": {
+  "E22_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E58_main",
+   "run_estimate": "E22_here",
    "other_estimand": false
   },
-  "est_E59_main": {
+  "E23_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E59_main",
+   "run_estimate": "E23_here",
    "other_estimand": false
   },
-  "est_E60_main": {
+  "E24_here": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E60_main",
+   "run_estimate": "E24_here",
    "other_estimand": false
   },
-  "est_E61_main": {
+  "E25_T4_C3": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E61_main",
+   "run_estimate": "E25_T4_C3",
    "other_estimand": false
   },
-  "est_E62_main": {
+  "E26_T4_C3": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E62_main",
+   "run_estimate": "E26_T4_C3",
    "other_estimand": false
   },
-  "est_E63_main": {
+  "E27_T4_C4": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E63_main",
+   "run_estimate": "E27_T4_C4",
    "other_estimand": false
   },
-  "est_E64_main": {
+  "E28_T4_C4": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E64_main",
+   "run_estimate": "E28_T4_C4",
    "other_estimand": false
   },
-  "est_E65_main": {
+  "E29_TD3_C4": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E65_main",
+   "run_estimate": "E29_TD3_C4",
+   "other_estimand": false
+  },
+  "E30_TD3_C4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E30_TD3_C4",
+   "other_estimand": false
+  },
+  "E31_TD3_C4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E31_TD3_C4",
+   "other_estimand": false
+  },
+  "E32_here": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E32_here",
+   "other_estimand": false
+  },
+  "E32_skill": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E32_skill",
+   "other_estimand": false
+  },
+  "E33_here": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E33_here",
+   "other_estimand": false
+  },
+  "E34_here": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E34_here",
+   "other_estimand": false
+  },
+  "E35_here": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E35_here",
+   "other_estimand": false
+  },
+  "E36_T6_C2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E36_T6_C2",
+   "other_estimand": false
+  },
+  "E36_T6_C1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E36_T6_C1",
+   "other_estimand": false
+  },
+  "E37_T6_C2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E37_T6_C2",
+   "other_estimand": false
+  },
+  "E38_T6_C2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E38_T6_C2",
+   "other_estimand": false
+  },
+  "E39_text_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E39_text_raw",
+   "other_estimand": false
+  },
+  "E39_text_SD": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E39_text_SD",
+   "other_estimand": false
+  },
+  "E41_text_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E41_text_raw",
+   "other_estimand": false
+  },
+  "E41_text_SD": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E41_text_SD",
+   "other_estimand": false
+  },
+  "E42_text_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E42_text_raw",
+   "other_estimand": false
+  },
+  "E42_text_SD": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E42_text_SD",
+   "other_estimand": false
+  },
+  "E44_text_raw": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E44_text_raw",
+   "other_estimand": false
+  },
+  "E44_text_SD": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E44_text_SD",
+   "other_estimand": false
+  },
+  "E47_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E47_1",
+   "other_estimand": false
+  },
+  "E47_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E47_2",
+   "other_estimand": false
+  },
+  "E48_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E48_1",
+   "other_estimand": false
+  },
+  "E48_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E48_2",
+   "other_estimand": false
+  },
+  "E49_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E49_1",
+   "other_estimand": false
+  },
+  "E49_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E49_2",
+   "other_estimand": false
+  },
+  "E51_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E51_1",
+   "other_estimand": false
+  },
+  "E51_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E51_2",
+   "other_estimand": false
+  },
+  "E52_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E52_1",
+   "other_estimand": false
+  },
+  "E52_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E52_2",
+   "other_estimand": false
+  },
+  "E54_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E54_1",
+   "other_estimand": false
+  },
+  "E55_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E55_1",
+   "other_estimand": false
+  },
+  "E55_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E55_2",
+   "other_estimand": false
+  },
+  "E57_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E57_1",
+   "other_estimand": false
+  },
+  "E58_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E58_1",
+   "other_estimand": false
+  },
+  "E58_2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E58_2",
+   "other_estimand": false
+  },
+  "E60_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E60_1",
+   "other_estimand": false
+  },
+  "E61_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E61_1",
+   "other_estimand": false
+  },
+  "E62_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E62_1",
+   "other_estimand": false
+  },
+  "E64_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E64_1",
+   "other_estimand": false
+  },
+  "E65_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E65_1",
+   "other_estimand": false
+  },
+  "E66_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E66_1",
+   "other_estimand": false
+  },
+  "E71_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E71_1",
+   "other_estimand": false
+  },
+  "E75_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E75_1",
+   "other_estimand": false
+  },
+  "E77_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E77_1",
+   "other_estimand": false
+  },
+  "E78_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E78_1",
+   "other_estimand": false
+  },
+  "E79_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E79_1",
+   "other_estimand": false
+  },
+  "E80_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E80_1",
+   "other_estimand": false
+  },
+  "E81_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E81_1",
+   "other_estimand": false
+  },
+  "E82_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E82_1",
+   "other_estimand": false
+  },
+  "E83_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E83_1",
+   "other_estimand": false
+  },
+  "E84_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E84_1",
+   "other_estimand": false
+  },
+  "E85_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E85_1",
+   "other_estimand": false
+  },
+  "E86_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E86_1",
+   "other_estimand": false
+  },
+  "E87_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E87_1",
+   "other_estimand": false
+  },
+  "E88_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E88_1",
    "other_estimand": false
   }
  },
@@ -484,8 +836,8 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "ideation",
-     "ideation"
+     "thinking_creatively",
+     "thinking_creatively"
     ],
     "soc_major_group": [
      "27",
@@ -536,6 +888,40 @@
      null
     ]
    },
+   "T1/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "ChatGPT 3.5",
+     "ChatGPT 3.5"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
    "T1/C2": {
     "control_type": [
      "no_ai_concurrent",
@@ -570,74 +956,6 @@
      null
     ]
    },
-   "T1/C3": {
-    "control_type": [
-     "ai_alone",
-     "ai_alone"
-    ],
-    "sample_population_type": [
-     "other",
-     "other"
-    ],
-    "sample_expertise": [
-     "not_applicable",
-     "not_applicable"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "ChatGPT 3.5",
-     "ChatGPT 3.5 via poe.com"
-    ],
-    "ai_role": [
-     "ai_only",
-     "ai_only"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T1/T1": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "students",
-     "students"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "ChatGPT 3.5",
-     "ChatGPT 3.5 via poe.com"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
    "T1/T2": {
     "control_type": [
      null,
@@ -657,7 +975,7 @@
     ],
     "ai_model": [
      "ChatGPT 3.5",
-     "ChatGPT 3.5 via poe.com"
+     "ChatGPT 3.5"
     ],
     "ai_role": [
      "open_ended_assistance",
@@ -671,6 +989,74 @@
      "experimental_access",
      "experimental_access"
     ]
+   },
+   "T1/C3": {
+    "control_type": [
+     "ai_alone",
+     "ai_alone"
+    ],
+    "sample_population_type": [
+     "ai_alone",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "ChatGPT 3.5",
+     "ChatGPT 3.5"
+    ],
+    "ai_role": [
+     "ai_only",
+     "ai_only"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/C4": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
+    ],
+    "sample_population_type": [
+     "students",
+     "students"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
    }
   }
  },
@@ -679,7 +1065,7 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 57,
+  "agree": 65,
   "settled": 1
  }
 }

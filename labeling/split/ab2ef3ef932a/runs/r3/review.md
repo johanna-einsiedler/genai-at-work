@@ -1,6 +1,6 @@
 # Split extraction, a trial — Human + AI in Accounting: Early Evidence from the Field (ab2ef3ef932a)
 
-Four passes run 2026-11-17 12:14 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 51,184 input and 27,020 output tokens, about $0.43. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:35 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 54,736 input and 27,901 output tokens, about $0.44. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,118 +8,106 @@ Four passes run 2026-11-17 12:14 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Survey on GenAI Adoption and Perceptions | Repeated weekly surveys of professional accountants to measure self-reported productivity and time allocation across different tasks depending on their intensity of GenAI usage. | 268 external accountants and 9 internal accountants | p. 8 ✓ “Our sample consists of 268 external accountants recruited through Prolific and Connect, and 9 internal accountants employed by the Partner Firm.” |
-| T2 | Partner Firm Internal Accountant Productivity | Observation of internal accountants' client capacity and time allocation to auto-categorization over time using product analytics. | Internal accountants at the Partner Firm | p. 19 ✓ “Table 4 presents within-firm evidence on how these outcomes evolved over time vis-à-vis meaningful productivity gains among the Partner Firm’s internal accountants.” |
-| T3 | SME Client Financial Reporting | Measurement of financial reporting quality (chart of accounts granularity and reporting timeliness) for SME clients before and after adopting the GenAI accounting platform. | 79 US private SME clients | p. 18 ✓ “The data span January 2023 through March 2025 and cover 79 firms across ten two-digit GICS industries.” |
-| T4 | Transaction-Level Human-AI Interaction | Analysis of whether accountants revise AI-generated transaction categorizations based on the AI's reported confidence score and their own professional experience. | Approximately 200,000 transaction-level records | p. 18 ✓ “The data include approximately 200,000 transaction-level records with AI-generated categorizations, confidence scores, and subsequent human revisions.” |
-| T5 | Task-Level AI Utilization | Analysis of the extent to which accountants utilize the AI for specific tasks (categorization, bank transactions, accruals) and how this varies with experience and over time. | Client-month observations of AI task utilization | p. 28 ✓ “In the platform, GenAI utilization is observed at the task level, including transaction categorization, prepaid-expense recognition, and accrued-expense recognition” |
-| T6 | Framed Field Experiment | Accountants were randomly assigned to classify transactions with or without AI-generated category recommendations to assess accuracy, duration, and efficiency. | 99 professional accountants | p. 30 ✓ “We recruited 99 professional accountants via the survey provider Connect following prior studies (e.g., Noy and Zhang [2023]) and randomly assigned them to complete transaction-classification tasks with or without AI assistance” |
+| T1 | Survey of professional accountants | Professional accountants completed surveys about their labor productivity (clients and hours) and time allocation across different accounting tasks. | professional accountants | p. 10 ✓ “The November 2024 wave included an initial survey capturing AI exposure, experience, education, and demographics; three weekly surveys measuring task allocation and workflow changes” |
+| T2 | Internal accountants' productivity and task allocation over time | Internal accountants at the Partner Firm completed their regular end-to-end accounting workflows over a 15-month period. | internal accountants employed by the Partner Firm | p. 19 ✓ “Table 4 presents within-firm evidence on how these outcomes evolved over time vis-à-vis meaningful productivity gains among the Partner Firm’s internal accountants.” |
+| T3 | Financial reporting quality | Financial reporting quality for SME clients was observed before and after their adoption of the Partner Firm's AI system. | US private firms served by boutique accounting teams | p. 22 ✓ “We construct two measures of financial reporting quality. The first is the number of unique accounts in a client’s general ledger... The second is reporting timeliness” |
+| T4 | Transaction-level human intervention | Accountants reviewed and finalized AI-generated transaction categorizations, with interventions recorded alongside AI confidence scores. | accountants in the Partner Firm | p. 18 ✓ “The data include approximately 200,000 transaction-level records with AI-generated categorizations, confidence scores, and subsequent human revisions.” |
+| T5 | AI utilization over time | SME client accountants engaged with specific accounting platform modules over time. | SME clients of the Partner Firm | p. 29 ✓ “Finally, we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.” |
+| T6 | Framed field experiment of transaction categorization | Accountants classified a standardized set of 43 anonymized transactions into a chart of accounts, with or without AI-generated category recommendations. | professional accountants recruited through Connect | p. 31 ✓ “All participants classified the same set of 43 anonymized transactions, comprising 34 credit card transactions and 9 bank transactions, mapped into a standardized chart of accounts with 153 categories.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | other | Lower GenAI usage | Lower reported intensity of GenAI usage in accounting tasks | Survey respondents |  |  | p. 13 ✓ “Usage of AI in ACCTi,t ranges from 0 to 1 and captures GenAI usage intensity.” |
-| T1 | T1 |  |  | Higher GenAI usage | Higher reported intensity of GenAI usage in accounting tasks | Survey respondents |  |  | p. 13 ✓ “Usage of AI in ACCTi,t ranges from 0 to 1 and captures GenAI usage intensity.” |
-| C2 | T2 | yes | no_ai_prior | Earlier time period | Earlier period in the platform's deployment with less AI integration/experience | Internal accountants |  |  | p. 19 ✓ “Because the regressor is a month trend rather than a direct adoption indicator, these estimates should be interpreted as documenting increasing client capacity over the period” |
-| T2 | T2 |  |  | Later time period | Later period in the platform's deployment with more AI integration/experience | Internal accountants |  |  | p. 19 ✓ “Because the regressor is a month trend rather than a direct adoption indicator, these estimates should be interpreted as documenting increasing client capacity over the period” |
-| C3 | T3 | yes | no_ai_prior | Pre-AI Adoption | Months before the client started using the Partner Firm's AI system | 79 US private SME clients |  |  | p. 21 ✓ “The key treatment variable, Post AI in FR, equals 1 starting with the month in which a client first uses the Partner Firm’s system and remains 1 thereafter.” |
-| T3 | T3 |  |  | Post-AI Adoption | Months after the client started using the Partner Firm's AI system | 79 US private SME clients |  |  | p. 21 ✓ “The key treatment variable, Post AI in FR, equals 1 starting with the month in which a client first uses the Partner Firm’s system and remains 1 thereafter.” |
-| C4 | T4 | yes | other | Low AI Confidence | AI-generated category recommendation with a lower internal confidence score | Transaction-level records |  |  | p. 27 ✓ “We estimate the probability that an accountant revises an AI-generated categorization as a function of the confidence score” |
-| T4 | T4 |  |  | High AI Confidence | AI-generated category recommendation with a higher internal confidence score | Transaction-level records |  |  | p. 27 ✓ “We estimate the probability that an accountant revises an AI-generated categorization as a function of the confidence score” |
-| C5 | T5 | yes | other | Less Experienced | GenAI platform use by accountants with less experience | Accountants |  |  | p. 28 ✓ “we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.” |
-| T5 | T5 |  |  | More Experienced | GenAI platform use by accountants with more experience | Accountants |  |  | p. 28 ✓ “we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.” |
-| C6 | T5 | yes | other | Non-CPA | GenAI platform use by non-CPA accountants | Accountants |  |  | p. 28 ✓ “we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.” |
-| T6 | T5 |  |  | CPA | GenAI platform use by CPA accountants | Accountants |  |  | p. 28 ✓ “we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.” |
-| C7 | T5 | yes | other | Earlier time period | GenAI platform use in earlier months | Accountants |  |  | p. 29 ✓ “we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.” |
-| T7 | T5 |  |  | Later time period | GenAI platform use in later months | Accountants |  |  | p. 29 ✓ “we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.” |
-| C8 | T6 | yes | no_ai_concurrent | Manual Control | completed the tasks manually without automation | Professional accountants | 47 | p. 30 ✓ “while participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one” | p. 30 ✓ “Participants in the treatment group (52 accountants) received AIgenerated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one” |
-| T8 | T6 |  |  | AI-Assisted | received AI-generated category recommendations | Professional accountants | 52 | p. 30 ✓ “Participants in the treatment group (52 accountants) received AI-generated category recommendations” | p. 30 ✓ “Participants in the treatment group (52 accountants) received AIgenerated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one” |
-| C9 | T6 | yes | other | Majority AI Suggestion | AI suggestion is the majority category across participants | Transactions classified by treated participants |  |  | p. 32 ✓ “Table 11 tests whether participants are more likely to select a minority category when the AI presents that minority suggestion.” |
-| T9 | T6 |  |  | Minority AI Suggestion | AI suggestion is a minority category across participants | Transactions classified by treated participants |  |  | p. 32 ✓ “Table 11 tests whether participants are more likely to select a minority category when the AI presents that minority suggestion.” |
+| C | T1 | yes | other | Lower GenAI usage | Lower or no use of GenAI reported in the survey | professional accountants |  |  | p. 10 ✓ “Usage of AI in ACCT varies widely, ranging from no use to intensive use” |
+| T1 | T1 |  |  | Higher GenAI usage | Higher intensity of GenAI usage reported in the survey | professional accountants |  |  | p. 10 ✓ “Usage of AI in ACCT varies widely, ranging from no use to intensive use” |
+| C2 | T2 | yes | other | Earlier time periods | Earlier months in the observation period | internal accountants employed by the Partner Firm |  |  | p. 19 ✓ “Table 4 presents within-firm evidence on how these outcomes evolved over time” |
+| T2 | T2 |  |  | Later time periods | Later months in the observation period as the workflow matured | internal accountants employed by the Partner Firm |  |  | p. 19 ✓ “Columns 1 and 2 show a positive linear time trend in the average number of weekly clients per internal accountant.” |
+| C3 | T3 | yes | no_ai_prior | Before AI adoption | Before utilizing the GenAI accounting platform | SME clients of the Partner Firm |  |  | p. 23 ✓ “Post AI in FR f,t is an indicator equal to one if firm f utilizes GenAI in time t.” |
+| T3 | T3 |  |  | After AI adoption | Utilization of the GenAI accounting platform | SME clients of the Partner Firm |  |  | p. 23 ✓ “Post AI in FR f,t is an indicator equal to one if firm f utilizes GenAI in time t.” |
+| C4 | T4 | yes | other | Lower AI confidence score | AI-generated recommendation with a lower confidence score | transactions processed by accountants |  |  | p. 26 ✓ “For each suggested transaction, the Partner Firm’s platform generates a confidence score ranging from zero to one.” |
+| T4 | T4 |  |  | Higher AI confidence score | AI-generated recommendation with a higher confidence score | transactions processed by accountants |  |  | p. 26 ✓ “This score reflects the model’s internal assessment of how likely the recommendation is correct” |
+| C5 | T5 | yes | other | Earlier months (AI Utilization) | Earlier months in the observation period | SME clients of the Partner Firm |  |  | p. 29 ✓ “Finally, we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.” |
+| T5 | T5 |  |  | Later months (AI Utilization) | Later months reflecting trend in GenAI utilization | SME clients of the Partner Firm |  |  | p. 29 ✓ “Table 8, Panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks” |
+| C6 | T6 | yes | no_ai_concurrent | Control group (No AI) | completed the tasks manually without automation | professional accountants | 47 | p. 30 ✓ “participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one” | p. 30 ✓ “participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one” |
+| T6 | T6 |  |  | Treatment group (AI-assisted) | received AI-generated category recommendations | professional accountants | 52 | p. 30 ✓ “Participants in the treatment group (52 accountants) received AI-generated category recommendations” | p. 30 ✓ “Participants in the treatment group (52 accountants) received AI-generated category recommendations” |
+| C7 | T6 | yes | other | Majority AI suggestion | AI provides the most frequently suggested (majority) category | transactions processed by the treatment group |  |  | p. 32 ✓ “We exploit this across-participant variation by defining the most frequently suggested category for a given transaction as the “majority” suggestion” |
+| T7 | T6 |  |  | Minority AI suggestion | AI provides a minority (less accurate) category suggestion | transactions processed by the treatment group |  |  | p. 32 ✓ “all other suggested categories as “minority” suggestions.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Total Clients | number | up | performance | output_count | productivity_time | worker | Self-reported total clients managed | p. 13 ✓ “GenAI usage is positively associated with productivity: accountants with higher GenAI usage support more weekly clients and log more billable hours” |
-| O2 | Weekly Clients | number | up | performance | output_count | productivity_time | worker | Self-reported weekly clients served or observed in product analytics | p. 13 ✓ “GenAI usage is positively associated with productivity: accountants with higher GenAI usage support more weekly clients and log more billable hours” |
-| O3 | Billable Hours | hours | up | performance | duration | productivity_time | worker | Self-reported billable hours | p. 13 ✓ “GenAI usage is positively associated with productivity: accountants with higher GenAI usage support more weekly clients and log more billable hours” |
-| O4 | Non-billable Hours | hours | down | performance | duration | productivity_time | worker | Self-reported non-billable hours | p. 15 ✓ “with no corresponding increase in non-billable hours, consistent with a shift from non-billable to billable work” |
-| O5 | Time allocated to Data Entry | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 16 ✓ “greater GenAI usage is associated with reduced time spent on routine data entry and increased time allocated to business communication and quality assurance.” |
-| O6 | Time allocated to Financial Reporting | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 16 ✓ “GenAI usage is also negatively associated with time allocated to financial reporting” |
-| O7 | Time allocated to Financial Analysis | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 16 ✓ “and financial analysis, and positively associated with quality assurance” |
-| O8 | Time allocated to Business Communication | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 16 ✓ “and increased time allocated to business communication and quality assurance.” |
-| O9 | Time allocated to Quality Assurance | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 16 ✓ “and increased time allocated to business communication and quality assurance.” |
-| O10 | Time allocated to Administrative Work | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 16 ✓ “positively associated with quality assurance, administrative work, and advisory services.” |
-| O11 | Time allocated to Advisory Services | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 16 ✓ “positively associated with quality assurance, administrative work, and advisory services.” |
-| O12 | Time allocated to Learning & Training | percentage of time | neutral | behaviour |  | other | worker | Self-reported weekly time allocation | p. 15 ✓ “Panel B reports regressions of time allocation shares (e.g., data entry, financial reporting, business communication, and quality assurance)” |
-| O13 | Weekly Clients (Field Data) | number | up | performance | output_count | productivity_time | worker | Observed client capacity among internal accountants | p. 19 ✓ “Columns 1 and 2 show a positive linear time trend in the average number of weekly clients per internal accountant.” |
-| O14 | Auto-Categorization Time Allocation | proportion of pageviews | neutral | behaviour |  | other | worker | Product analytics pageview logs | p. 19 ✓ “Columns 3 and 4 of table 4 examine labor allocation using product analytics’ pageview logs. Results show that the share of pageviews devoted to auto-categorization declines” |
-| O15 | Number of Unique Accounts | count | up | performance | other | productivity_quality | output | Count of distinct accounts used in the general ledger per firm-month | p. 22 ✓ “The first is the number of unique accounts in a client’s general ledger, which captures the granularity and complexity of financial reporting” |
-| O16 | Average Days to Record Transactions | days | down | performance | duration | productivity_time | output | Lag between transaction date and its entry in the ledger | p. 23 ✓ “The second is reporting timeliness, measured as the lag between a transaction date and its entry in the ledger” |
-| O17 | Category Change | indicator | neutral | behaviour |  | adoption_usage | worker | Indicator for whether the human accountant revised the AI's categorization | p. 27 ✓ “Category Change τ(f,t) is an indicator variable equal to 1 if a human accountant revised the categorization of the GenAI and 0 otherwise.” |
-| O18 | Auto-Categorization Overall Accuracy | share | up | performance | pass_rate | productivity_quality | worker | Share of AI-generated transaction categorizations finalized without revision | p. 28 ✓ “Column 1 reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations that are finalized without revision.” |
-| O19 | Software Utilization (Bank Transaction) | share | up | behaviour |  | adoption_usage | worker | Share of bank-transaction journal entries generated by AI | p. 28 ✓ “Column 2 reports bank-transaction utilization, defined as the share of bank-transaction journal entries in a client–month for which the AI generated the initial entry.” |
-| O20 | Prepaid Expense Utilization | share | up | behaviour |  | adoption_usage | worker | Share of prepaid-expense journal entries generated by AI | p. 28 ✓ “Column 3 reports prepaid-expense utilization, deﬁned as the share of prepaid-expense journal entries in a client–month for which the AI generated the initial 18 With a larger” |
-| O21 | Accrued Expense Utilization | share | up | behaviour |  | adoption_usage | worker | Share of accrued-expense journal entries generated by AI | p. 29 ✓ “we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.” |
-| O22 | Accuracy | proportion | up | performance | pass_rate | productivity_quality | worker | Proportion of transactions classified correctly | p. 31 ✓ “For each participant, we measure classification accuracy, completion time, and efficiency, defined as task duration divided by accuracy.” |
-| O23 | Duration | seconds | down | performance | duration | productivity_time | worker | Total time to complete the task set in seconds | p. 31 ✓ “For each participant, we measure classification accuracy, completion time, and efficiency, defined as task duration divided by accuracy.” |
-| O24 | Review time | seconds | down | performance | duration | productivity_time | worker | Time to review categorized transactions | p. 31 ✓ “Column 3 indicates that the review time increased by 173 seconds, although the increase is statistically insignificant.” |
-| O25 | Efficiency | seconds per correct classification | down | performance | other | productivity_time | worker | Duration divided by accuracy | p. 31 ✓ “efficiency, defined as task duration divided by accuracy.” |
-| O26 | Minority Chosen | indicator | neutral | behaviour |  | adoption_usage | worker | Indicator equal to one if the participant adopts a minority AI suggestion | p. 33 ✓ “The dependent variable is an indicator equal to one if the participant adopts a minority AI suggestion.” |
+| O1 | Total Clients | count | up | performance | output_count | productivity_time | worker | survey self-report | p. 35 ✓ “Number of total clients indicated in initial survey responses.” |
+| O2 | Weekly Clients | count | up | performance | output_count | productivity_time | worker | survey self-report | p. 35 ✓ “Number of clients an accountant reported worked on during a given week based on weekly survey responses” |
+| O3 | Billable Hours | hours | neutral | performance | duration | productivity_time | worker | survey self-report | p. 35 ✓ “Number of billable hours reported by an accountant during a given week” |
+| O4 | Non-billable Hours | hours | neutral | performance | duration | productivity_time | worker | survey self-report | p. 35 ✓ “Number of non-billable hours reported by an accountant during a given week” |
+| O5 | Data Entry | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O6 | Financial Reporting | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O7 | Financial Analysis | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O8 | Business Communication | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O9 | Quality Assurance | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O10 | Administrative Work | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O11 | Advisory Services | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O12 | Learning & Training | percentage points | neutral | behaviour |  | task_shift | worker | survey self-report | p. 16 ✓ “Taski,t denotes the percentage of time accountant i allocates to a given task in period t.” |
+| O13 | Weekly Clients (Field) | count | up | performance | output_count | productivity_time | worker | product analytics logs | p. 19 ✓ “the average number of weekly clients per internal accountant.” |
+| O14 | Auto-Categorization Time Allocation | percentage | neutral | behaviour |  | task_shift | worker | product analytics logs | p. 19 ✓ “the share of pageviews devoted to auto-categorization” |
+| O15 | # Unique Accounts | count | up | performance | other | productivity_quality | output | general ledger records | p. 22 ✓ “The first is the number of unique accounts in a client’s general ledger” |
+| O16 | Average Days to Record Transactions | days | down | performance | duration | productivity_time | output | general ledger records | p. 23 ✓ “The second is reporting timeliness, measured as the lag between a transaction date and its entry in the ledger” |
+| O17 | Category Change | probability | neutral | behaviour |  | other | worker | platform transaction records | p. 27 ✓ “indicator variable equal to 1 if a human accountant revised the categorization of the GenAI and 0 otherwise.” |
+| O18 | Prepaid-Expense Utilization | share | up | behaviour |  | adoption_usage | worker | platform transaction records | p. 28 ✓ “share of prepaid-expense journal entries in a client–month for which the AI generated the initial 18 With a larger” |
+| O19 | Accrued Expense Utilization | share | up | behaviour |  | adoption_usage | worker | platform transaction records | p. 38 ✓ “calculated as number of posted journals divided by total number of accrued journals” |
+| O20 | Accuracy | proportion | up | performance | pass_rate | productivity_quality | output | experiment grading key | p. 38 ✓ “proportion of selected account categories consistent with pre-specified categories supported by experienced accountants.” |
+| O21 | Duration | seconds | down | performance | duration | productivity_time | worker | embedded timer | p. 38 ✓ “Overall task completion duration in seconds.” |
+| O22 | Review | seconds | down | performance | duration | productivity_time | worker | embedded timer | p. 38 ✓ “Review time for a categorization task in seconds.” |
+| O23 | Efficiency | seconds per accuracy unit | down | performance | other | productivity_time | worker | derived measure | p. 38 ✓ “Efficiency metric defined as (task duration ÷ (accuracy × 100)), where lower values indicate more efficient performance.” |
+| O24 | Minority Chosen | probability | down | behaviour |  | other | worker | platform selection tracking | p. 33 ✓ “indicator equal to one if the participant adopts a minority AI suggestion.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O1, for Full sample. | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:” |
-| E2 | T1 | T1 vs C | O2 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O2, for Full sample. | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:” |
-| E3 | T1 | T1 vs C | O3 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O3, for Full sample. | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:” |
-| E4 | T1 | T1 vs C | O4 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O4, for Full sample. | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:” |
-| E5 | T1 | T1 vs C | O5 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O5, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E6 | T1 | T1 vs C | O6 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O6, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E7 | T1 | T1 vs C | O7 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O7, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E8 | T1 | T1 vs C | O8 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O8, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E9 | T1 | T1 vs C | O9 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O9, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E10 | T1 | T1 vs C | O10 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O10, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E11 | T1 | T1 vs C | O11 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O11, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E12 | T1 | T1 vs C | O12 | Full sample |  | association |  | Table 3 | In T1, T1 versus C1 on O12, for Full sample. | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
-| E13 | T2 | T2 vs C2 | O13 | Full sample |  | ai_vs_no_ai |  | Table 4 | In T2, T2 versus C2 on O13, for Full sample. | p. 19 ✓ “Table 4 presents within-firm evidence on how these outcomes evolved over time vis-à-vis meaningful productivity gains” |
-| E14 | T2 | T2 vs C2 | O14 | Full sample |  | ai_vs_no_ai |  | Table 4 | In T2, T2 versus C2 on O14, for Full sample. | p. 19 ✓ “Table 4 presents within-firm evidence on how these outcomes evolved over time vis-à-vis meaningful productivity gains” |
-| E15 | T3 | T3 vs C3 | O15 | Full sample | Average post-adoption | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O15, for Full sample, at Average post-adoption. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E16 | T3 | T3 vs C3 | O15 | Full sample | Month t+1 | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O15, for Full sample, at Month t+1. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E17 | T3 | T3 vs C3 | O15 | Full sample | Month t+2 | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O15, for Full sample, at Month t+2. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E18 | T3 | T3 vs C3 | O15 | Full sample | Month t+3 | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O15, for Full sample, at Month t+3. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E19 | T3 | T3 vs C3 | O15 | Full sample | Month t+4 and beyond | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O15, for Full sample, at Month t+4 and beyond. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E20 | T3 | T3 vs C3 | O16 | Full sample | Average post-adoption | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O16, for Full sample, at Average post-adoption. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E21 | T3 | T3 vs C3 | O16 | Full sample | Month t+1 | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O16, for Full sample, at Month t+1. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E22 | T3 | T3 vs C3 | O16 | Full sample | Month t+2 | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O16, for Full sample, at Month t+2. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E23 | T3 | T3 vs C3 | O16 | Full sample | Month t+3 | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O16, for Full sample, at Month t+3. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E24 | T3 | T3 vs C3 | O16 | Full sample | Month t+4 and beyond | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O16, for Full sample, at Month t+4 and beyond. | p. 23 ✓ “Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.” |
-| E25 | T3 | T3 vs C3 | O15 | Early-Stage Funding firms | Average post-adoption | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O15, for Early-Stage Funding firms, at Average post-adoption. | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
-| E26 | T3 | T3 vs C3 | O15 | Late-Stage Funding firms | Average post-adoption | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O15, for Late-Stage Funding firms, at Average post-adoption. | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
-| E27 | T3 | T3 vs C3 | O16 | Early-Stage Funding firms | Average post-adoption | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O16, for Early-Stage Funding firms, at Average post-adoption. | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
-| E28 | T3 | T3 vs C3 | O16 | Late-Stage Funding firms | Average post-adoption | pre_vs_post |  | Table 6 | In T3, T3 versus C3 on O16, for Late-Stage Funding firms, at Average post-adoption. | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
-| E29 | T4 | T4 vs C4 | O17 | Full sample |  | ai_variant |  | Table 7 | In T4, T4 versus C4 on O17, for Full sample. | p. 27 ✓ “Table 7, panel B, shows a strong negative relationship between the confidence score and the probability of human revision.” |
-| E30 | T4 | T4 vs C4 | O17 | Accountants with more vs less experience |  | interaction |  | Table 7 | In T4, T4 versus C4 on O17, for Accountants with more vs less experience. | p. 28 ✓ “Table 7, panel C, shows that experience significantly moderates intervention behavior.” |
-| E31 | T5 | T5 vs C5 | O18 | Full sample |  | other |  | Table 8 | In T5, T5 versus C5 on O18, for Full sample. | p. 28 ✓ “Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations” |
-| E32 | T5 | T5 vs C5 | O19 | Full sample |  | other |  | Table 8 | In T5, T5 versus C5 on O19, for Full sample. | p. 28 ✓ “Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations” |
-| E33 | T5 | T5 vs C5 | O20 | Full sample |  | other |  | Table 8 | In T5, T5 versus C5 on O20, for Full sample. | p. 28 ✓ “Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations” |
-| E34 | T5 | T6 vs C6 | O18 | Full sample |  | other |  | Table 8 | In T5, T6 versus C6 on O18, for Full sample. | p. 28 ✓ “Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations” |
-| E35 | T5 | T6 vs C6 | O19 | Full sample |  | other |  | Table 8 | In T5, T6 versus C6 on O19, for Full sample. | p. 28 ✓ “Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations” |
-| E36 | T5 | T6 vs C6 | O20 | Full sample |  | other |  | Table 8 | In T5, T6 versus C6 on O20, for Full sample. | p. 28 ✓ “Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations” |
-| E37 | T5 | T7 vs C7 | O20 | Full sample |  | other |  | Table 8 | In T5, T7 versus C7 on O20, for Full sample. | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense” |
-| E38 | T5 | T7 vs C7 | O21 | Full sample |  | other |  | Table 8 | In T5, T7 versus C7 on O21, for Full sample. | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense” |
-| E39 | T5 | T7 vs C7 | O20 | More vs less experienced accountants |  | interaction |  | Table 8 | In T5, T7 versus C7 on O20, for More vs less experienced accountants. | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense” |
-| E40 | T5 | T7 vs C7 | O21 | More vs less experienced accountants |  | interaction |  | Table 8 | In T5, T7 versus C7 on O21, for More vs less experienced accountants. | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense” |
-| E41 | T5 | T7 vs C7 | O20 | CPA vs non-CPA accountants |  | interaction |  | Table 8 | In T5, T7 versus C7 on O20, for CPA vs non-CPA accountants. | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense” |
-| E42 | T5 | T7 vs C7 | O21 | CPA vs non-CPA accountants |  | interaction |  | Table 8 | In T5, T7 versus C7 on O21, for CPA vs non-CPA accountants. | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense” |
-| E43 | T6 | T8 vs C8 | O22 | Full sample |  | ai_vs_no_ai |  | Table 10 | In T6, T8 versus C8 on O22, for Full sample. | p. 31 ✓ “Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group” |
-| E44 | T6 | T8 vs C8 | O23 | Full sample |  | ai_vs_no_ai |  | Table 10 | In T6, T8 versus C8 on O23, for Full sample. | p. 31 ✓ “Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group” |
-| E45 | T6 | T8 vs C8 | O24 | Full sample |  | ai_vs_no_ai |  | Table 10 | In T6, T8 versus C8 on O24, for Full sample. | p. 31 ✓ “Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group” |
-| E46 | T6 | T8 vs C8 | O25 | Full sample |  | ai_vs_no_ai |  | Table 10 | In T6, T8 versus C8 on O25, for Full sample. | p. 31 ✓ “Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group” |
-| E47 | T6 | T9 vs C9 | O26 | Full sample |  | ai_variant |  | Table 11 | In T6, T9 versus C9 on O26, for Full sample. | p. 32 ✓ “Table 11 tests whether participants are more likely to select a minority category when the AI presents that minority suggestion.” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Total Clients | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity” |
+| E2 | T1 | T1 vs C | O2 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Weekly Clients | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity” |
+| E3 | T1 | T1 vs C | O3 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Billable Hours | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity” |
+| E4 | T1 | T1 vs C | O4 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Non-billable Hours | p. 13 ✓ “Table 3, panel A, reports the results. GenAI usage is positively associated with productivity” |
+| E5 | T1 | T1 vs C | O5 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Data Entry | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry” |
+| E6 | T1 | T1 vs C | O6 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Financial Reporting | p. 16 ✓ “GenAI usage is also negatively associated with time allocated to financial reporting and financial analysis” |
+| E7 | T1 | T1 vs C | O7 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Financial Analysis | p. 16 ✓ “GenAI usage is also negatively associated with time allocated to financial reporting and financial analysis” |
+| E8 | T1 | T1 vs C | O8 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Business Communication | p. 16 ✓ “Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry and increased time allocated to business communication” |
+| E9 | T1 | T1 vs C | O9 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Quality Assurance | p. 16 ✓ “and positively associated with quality assurance, administrative work, and advisory services.” |
+| E10 | T1 | T1 vs C | O10 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Administrative Work | p. 16 ✓ “and positively associated with quality assurance, administrative work, and advisory services.” |
+| E11 | T1 | T1 vs C | O11 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Advisory Services | p. 16 ✓ “and positively associated with quality assurance, administrative work, and advisory services.” |
+| E12 | T1 | T1 vs C | O12 | full sample |  | association |  | Table 3 | In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Learning & Training | p. 15 ✓ “Panel B reports regressions of time allocation shares” |
+| E13 | T2 | T2 vs C2 | O13 | full sample |  | pre_vs_post |  | Table 4 | In Internal accountants' productivity and task allocation over time, Later time periods versus Earlier time periods on Weekly Clients (Field) | p. 19 ✓ “Columns 1 and 2 show a positive linear time trend in the average number of weekly clients per internal accountant.” |
+| E14 | T2 | T2 vs C2 | O14 | full sample |  | pre_vs_post |  | Table 4 | In Internal accountants' productivity and task allocation over time, Later time periods versus Earlier time periods on Auto-Categorization Time Allocation | p. 19 ✓ “Columns 3 and 4 of table 4 examine labor allocation using product analytics’ pageview logs.” |
+| E15 | T3 | T3 vs C3 | O15 | full sample |  | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts | p. 23 ✓ “We find that adoption of GenAI is associated with an increase of approximately 0.9 additional unique accounts per firm-month” |
+| E16 | T3 | T3 vs C3 | O15 | full sample | month 1 (t+1) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 1 (t+1) | p. 23 ✓ “This pattern is consistent with more granular chart-of-accounts structures following adoption and persists across post-adoption months” |
+| E17 | T3 | T3 vs C3 | O15 | full sample | month 2 (t+2) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 2 (t+2) | p. 23 ✓ “This pattern is consistent with more granular chart-of-accounts structures following adoption and persists across post-adoption months” |
+| E18 | T3 | T3 vs C3 | O15 | full sample | month 3 (t+3) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 3 (t+3) | p. 23 ✓ “This pattern is consistent with more granular chart-of-accounts structures following adoption and persists across post-adoption months” |
+| E19 | T3 | T3 vs C3 | O15 | full sample | month 4 and beyond (t+4) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 4 and beyond (t+4) | p. 23 ✓ “This pattern is consistent with more granular chart-of-accounts structures following adoption and persists across post-adoption months” |
+| E20 | T3 | T3 vs C3 | O16 | full sample |  | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions | p. 23 ✓ “Table 6, panel A, shows that GenAI adoption reduces this lag by approximately 7.5 days” |
+| E21 | T3 | T3 vs C3 | O16 | full sample | month 1 (t+1) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 1 (t+1) | p. 23 ✓ “indicating that the timeliness gains are persistent rather than driven by short-run adoption dynamics.” |
+| E22 | T3 | T3 vs C3 | O16 | full sample | month 2 (t+2) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 2 (t+2) | p. 23 ✓ “indicating that the timeliness gains are persistent rather than driven by short-run adoption dynamics.” |
+| E23 | T3 | T3 vs C3 | O16 | full sample | month 3 (t+3) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 3 (t+3) | p. 23 ✓ “indicating that the timeliness gains are persistent rather than driven by short-run adoption dynamics.” |
+| E24 | T3 | T3 vs C3 | O16 | full sample | month 4 and beyond (t+4) | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 4 and beyond (t+4) | p. 23 ✓ “indicating that the timeliness gains are persistent rather than driven by short-run adoption dynamics.” |
+| E25 | T3 | T3 vs C3 | O15 | early-stage funding |  | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, for early-stage funding | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
+| E26 | T3 | T3 vs C3 | O16 | early-stage funding |  | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, for early-stage funding | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
+| E27 | T3 | T3 vs C3 | O15 | late-stage funding |  | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, for late-stage funding | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
+| E28 | T3 | T3 vs C3 | O16 | late-stage funding |  | pre_vs_post |  | Table 6 | In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, for late-stage funding | p. 26 ✓ “Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs” |
+| E29 | T4 | T4 vs C4 | O17 | full sample |  | dose |  | Table 7 | In Transaction-level human intervention, Higher AI confidence score versus Lower AI confidence score on Category Change | p. 27 ✓ “Table 7, panel B, shows a strong negative relationship between the confidence score and the probability of human revision.” |
+| E30 | T4 | T4 vs C4 | O17 | higher experience vs lower experience |  | interaction |  | Table 7 | In Transaction-level human intervention, Higher AI confidence score versus Lower AI confidence score on Category Change, for higher experience vs lower experience | p. 28 ✓ “Table 7, panel C, shows that experience significantly moderates intervention behavior.” |
+| E31 | T5 | T5 vs C5 | O18 | full sample |  | pre_vs_post |  | Table 8 | In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Prepaid-Expense Utilization | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense” |
+| E32 | T5 | T5 vs C5 | O19 | full sample |  | pre_vs_post |  | Table 8 | In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Accrued Expense Utilization | p. 29 ✓ “Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense and accrued-expense recognition.” |
+| E33 | T5 | T5 vs C5 | O18 | higher experience vs lower experience |  | interaction |  | Table 8 | In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Prepaid-Expense Utilization, for higher experience vs lower experience | p. 29 ✓ “We find small effects of the interaction between experience and CPA status on this time trend to AI utilization” |
+| E34 | T5 | T5 vs C5 | O19 | higher experience vs lower experience |  | interaction |  | Table 8 | In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Accrued Expense Utilization, for higher experience vs lower experience | p. 29 ✓ “We find small effects of the interaction between experience and CPA status on this time trend to AI utilization” |
+| E35 | T5 | T5 vs C5 | O18 | CPA vs non-CPA |  | interaction |  | Table 8 | In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Prepaid-Expense Utilization, for CPA vs non-CPA | p. 29 ✓ “We find small effects of the interaction between experience and CPA status on this time trend to AI utilization” |
+| E36 | T5 | T5 vs C5 | O19 | CPA vs non-CPA |  | interaction |  | Table 8 | In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Accrued Expense Utilization, for CPA vs non-CPA | p. 29 ✓ “We find small effects of the interaction between experience and CPA status on this time trend to AI utilization” |
+| E37 | T6 | T6 vs C6 | O20 | full sample |  | ai_vs_no_ai |  | Table 10 | In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Accuracy | p. 31 ✓ “Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group” |
+| E38 | T6 | T6 vs C6 | O21 | full sample |  | ai_vs_no_ai |  | Table 10 | In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Duration | p. 31 ✓ “We find no statistically significant average effect on completion time.” |
+| E39 | T6 | T6 vs C6 | O22 | full sample |  | ai_vs_no_ai |  | Table 10 | In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Review | p. 31 ✓ “Column 3 indicates that the review time increased by 173 seconds, although the increase is statistically insignificant.” |
+| E40 | T6 | T6 vs C6 | O23 | full sample |  | ai_vs_no_ai |  | Table 10 | In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Efficiency | p. 32 ✓ “However, column 4 shows that, when efficiency is measured as seconds per correct classification, AI-assisted participants complete the task more efficiently” |
+| E41 | T6 | T7 vs C7 | O24 | full sample |  | ai_variant |  | Table 11 | In Framed field experiment of transaction categorization, Minority AI suggestion versus Majority AI suggestion on Minority Chosen | p. 32 ✓ “Table 11 tests whether participants are more likely to select a minority category when the AI presents that minority suggestion.” |
 
 ## b. The exhibits as printed
 
@@ -551,7 +539,7 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 - p. 18 ✓ “The data span January 2023 through March 2025 and cover 79 firms across ten two-digit GICS industries.” — Field data time span and firm sample size.
 - p. 18 ✓ “The data include approximately 200,000 transaction-level records with AI-generated categorizations, confidence scores, and subsequent human revisions.” — Number of transaction-level records in the field data.
 - p. 19 ✓ “Results show that the share of pageviews devoted to auto-categorization declines over time, by 2.6-2.8 percentage points per month.” — Monthly decline in pageviews devoted to auto-categorization.
-- p. 20 ✓ “line, internal accountants devoted roughly 31% of their time to bookkeeping, 13% to ﬁxed assets, 18% to working capital accruals, 15% to closingbook analysis, and 23% to other tasks” — Baseline time allocation percentages for internal accountants.
+- p. 20 ✓ “At baseline, internal accountants devoted roughly 31% of their time to bookkeeping, 13% to fixed assets, 18% to working capital accruals, 15% to closing-book analysis, and 23% to other tasks.” — Baseline time allocation percentages for internal accountants.
 - p. 22 ✓ “This concern is reflected in the survey evidence: 62% of accountants report reservations about the quality of financial reporting that relies on GenAI (table 2, panel C).” — Percentage of accountants with reservations about financial reporting quality using GenAI.
 - p. 23 ✓ “The median firm employs 10 people, with information technology, financials, and industrials representing the largest sectors.” — Median number of employees at firms in the sample.
 - p. 23 ✓ “In 60% of firm-months, accountants used the GenAI platform, providing sufficient within-firm variation to examine reporting outcomes.” — Percentage of firm-months with GenAI platform usage.
@@ -562,7 +550,7 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 - p. 27 ✓ “When the confidence score is 1, revisions are rare, whereas a decline in confidence score from 1.0 to 0.7 is associated with an approximately 10 percentage point increase in the likelihood of override.” — Increase in human override likelihood from a decline in AI confidence score.
 - p. 29 ✓ “A one standard deviation increase in accounting experience (i.e., two years among sample accountants in table 8) is associated with a 6% increase in AI use for transaction categorization and a 3% decrease in its use for accruals.” — Effect of increased accounting experience on AI usage for categorizations and accruals.
 - p. 30 ✓ “We recruited 99 professional accountants via the survey provider Connect following prior studies (e.g., Noy and Zhang [2023]) and randomly assigned them to complete transaction-classification tasks with or without AI assistance provided by the Partner Firm's platform.” — Number of accountants recruited for the framed field experiment.
-- p. 30 ✓ “Participants in the treatment group (52 accountants) received AIgenerated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one” — Sample size in the treatment and control arms for the experiment.
+- p. 30 ✓ “Participants in the treatment group (52 accountants) received AI-generated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automation.” — Sample size in the treatment and control arms for the experiment.
 - p. 31 ✓ “All participants classified the same set of 43 anonymized transactions, comprising 34 credit card transactions and 9 bank transactions, mapped into a standardized chart of accounts with 153 categories.” — Number of transactions and categories used in the classification task experiment.
 - p. 31 ✓ “Compensation included a $20 base payment and up to a $20 performance-based bonus, prorated at $20/43 per correct classification.” — Experiment compensation structure and amounts.
 - p. 31 ✓ “On average, participants have 8.6 years of accounting experience, 15.8 years of education, and 30% hold a CPA.” — Participant demographics in the field experiment.
@@ -575,424 +563,387 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In T1, T1 versus C1 on O1, for Full sample.
+### E1 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Total Clients
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | main | Table 3, panel Panel A: Accounting labor productivity, col (1) T otal Clients, row U s a g e o f A I i n A C C T | Poisson pseudo-maximum-likelihood (PPML) regression on log scale with week fixed effects |  |  |  |  |  |  | 425 | - 0.022 | -0.022 | regression_coefficient | log points | 0.37 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.022” |  |
+| est_1 | main | Table 3, panel Panel A: Accounting labor productivity, col (1) T otal Clients, row U s a g e o f A I i n A C C T | PPML regression with week fixed effects |  | 45.235 |  |  |  |  | 425 | -0.022 | -0.022 | regression_coefficient | log points | 0.37 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.022 \| 0.589 ** \| 0.227*** \| - 0.241 \|” |  |
 
-*Why est_1 is the main estimate:* Primary specification reported in the main text table.
+*Why est_1 is the main estimate:* Primary specification reported in the main text.
 
-### E2 — In T1, T1 versus C1 on O2, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2 | main | Table 3, panel Panel A: Accounting labor productivity, col (2) Weekly Clients, row U s a g e o f A I i n A C C T | Poisson pseudo-maximum-likelihood (PPML) regression on log scale with week fixed effects |  |  |  |  |  |  | 1038 | 0.589 ** | 0.589 | regression_coefficient | log points | 0.244 |  |  | ** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.589 **” |  |
-
-*Why est_2 is the main estimate:* Primary specification reported in the main text table.
-
-### E3 — In T1, T1 versus C1 on O3, for Full sample.
+### E2 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Weekly Clients
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3 | main | Table 3, panel Panel A: Accounting labor productivity, col (3) Billable Hours, row U s a g e o f A I i n A C C T | Poisson pseudo-maximum-likelihood (PPML) regression on log scale with week fixed effects |  |  |  |  |  |  | 1038 | 0.227*** | 0.227 | regression_coefficient | log points | 0.083 |  |  | *** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.227***” |  |
+| est_2 | main | Table 3, panel Panel A: Accounting labor productivity, col (2) Weekly Clients, row U s a g e o f A I i n A C C T | PPML regression with week fixed effects |  | 8.247 |  |  |  |  | 1038 | 0.589** | 0.589 | regression_coefficient | log points | 0.244 |  |  | ** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.022 \| 0.589 ** \| 0.227*** \| - 0.241 \|” |  |
 
-*Why est_3 is the main estimate:* Primary specification reported in the main text table.
+*Why est_2 is the main estimate:* Primary specification reported in the main text.
 
-### E4 — In T1, T1 versus C1 on O4, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_4 | main | Table 3, panel Panel A: Accounting labor productivity, col (4) Non-billable Hours, row U s a g e o f A I i n A C C T | Poisson pseudo-maximum-likelihood (PPML) regression on log scale with week fixed effects |  |  |  |  |  |  | 1038 | - 0.241 | -0.241 | regression_coefficient | log points | 0.206 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.241” |  |
-
-*Why est_4 is the main estimate:* Primary specification reported in the main text table.
-
-### E5 — In T1, T1 versus C1 on O5, for Full sample.
+### E3 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Billable Hours
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_5 | main | Table 3, panel Panel B: Accounting labor allocation, col (1) Data Entry, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | - 0.087*** | -0.087 | regression_coefficient | proportion | 0.028 |  |  | *** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.087***” | p. 16 ✓ “For example, moving from the lowest to the highest observed level of GenAI usage is associated with an 8.7 percentage point reduction in the share of time spent on data entry.” |
+| est_3 | main | Table 3, panel Panel A: Accounting labor productivity, col (3) Billable Hours, row U s a g e o f A I i n A C C T | PPML regression with week fixed effects |  | 33.646 |  |  |  |  | 1038 | 0.227*** | 0.227 | regression_coefficient | log points | 0.083 |  |  | *** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.022 \| 0.589 ** \| 0.227*** \| - 0.241 \|” |  |
 
-*Why est_5 is the main estimate:* Primary specification reported in the main text table.
+*Why est_3 is the main estimate:* Primary specification reported in the main text.
 
-### E6 — In T1, T1 versus C1 on O6, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6 | main | Table 3, panel Panel B: Accounting labor allocation, col (2) Financial Reporting, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | - 0.066** | -0.066 | regression_coefficient | proportion | 0.028 |  |  | ** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.066**” |  |
-
-*Why est_6 is the main estimate:* Primary specification reported in the main text table.
-
-### E7 — In T1, T1 versus C1 on O7, for Full sample.
+### E4 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Non-billable Hours
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_7 | main | Table 3, panel Panel B: Accounting labor allocation, col (3) Financial Analysis, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | - 0.032 | -0.032 | regression_coefficient | proportion | 0.021 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.032” |  |
+| est_4 | main | Table 3, panel Panel A: Accounting labor productivity, col (4) Non-billable Hours, row U s a g e o f A I i n A C C T | PPML regression with week fixed effects |  | 9.071 |  |  |  |  | 1038 | -0.241 | -0.241 | regression_coefficient | log points | 0.206 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.022 \| 0.589 ** \| 0.227*** \| - 0.241 \|” |  |
 
-*Why est_7 is the main estimate:* Primary specification reported in the main text table.
+*Why est_4 is the main estimate:* Primary specification reported in the main text.
 
-### E8 — In T1, T1 versus C1 on O8, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_8 | main | Table 3, panel Panel B: Accounting labor allocation, col (4) Business Communication, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | 0.060 ** | 0.06 | regression_coefficient | proportion | 0.017 |  |  | ** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.060 **” | p. 16 ✓ “Consistent with this interpretation, moving from the lowest to the highest observed level of GenAI usage is associated with a 6.0 percentage point increase in the share of time allocated to business communication.” |
-
-*Why est_8 is the main estimate:* Primary specification reported in the main text table.
-
-### E9 — In T1, T1 versus C1 on O9, for Full sample.
+### E5 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Data Entry
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_9 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (5) Quality Assurance, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | 0.027** | 0.027 | regression_coefficient | proportion | 0.013 |  |  | ** |  | Accountants | p. 15 ✓ “U s a g e o f A I i n A C C T \| 0.027**” |  |
+| est_5 | main | Table 3, panel Panel B: Accounting labor allocation, col (1) Data Entry, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.168 |  |  |  |  | 1038 | -0.087*** | -0.087 | regression_coefficient | share | 0.028 |  |  | *** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.087*** \| - 0.066** \| - 0.032 \| 0.060 ** \|” | p. 16 ✓ “For example, moving from the lowest to the highest observed level of GenAI usage is associated with an 8.7 percentage point reduction in the share of time spent on data entry.” |
 
-*Why est_9 is the main estimate:* Primary specification reported in the main text table.
+*Why est_5 is the main estimate:* Primary specification reported in the main text.
 
-### E10 — In T1, T1 versus C1 on O10, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_10 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (6) Administrative Work, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | 0.044*** | 0.044 | regression_coefficient | proportion | 0.016 |  |  | *** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.044***” |  |
-
-*Why est_10 is the main estimate:* Primary specification reported in the main text table.
-
-### E11 — In T1, T1 versus C1 on O11, for Full sample.
+### E6 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Financial Reporting
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_11 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (7) Advisory Services, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | 0.032* | 0.032 | regression_coefficient | proportion | 0.017 |  |  | * |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.032*” |  |
+| est_6 | main | Table 3, panel Panel B: Accounting labor allocation, col (2) Financial Reporting, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.172 |  |  |  |  | 1038 | -0.066** | -0.066 | regression_coefficient | share | 0.028 |  |  | ** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.087*** \| - 0.066** \| - 0.032 \| 0.060 ** \|” |  |
 
-*Why est_11 is the main estimate:* Primary specification reported in the main text table.
+*Why est_6 is the main estimate:* Primary specification reported in the main text.
 
-### E12 — In T1, T1 versus C1 on O12, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_12 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (8) Learning & Training, row U s a g e o f A I i n A C C T | OLS regression of time allocation shares with week fixed effects |  |  |  |  |  |  | 1038 | 0.012 | 0.012 | regression_coefficient | proportion | 0.019 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.012” |  |
-
-*Why est_12 is the main estimate:* Primary specification reported in the main text table.
-
-### E13 — In T2, T2 versus C2 on O13, for Full sample.
+### E7 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Financial Analysis
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_13 | supporting | Table 4, col (1) Weekly Clients, row τ | OLS regression on linear time trend without fixed effects |  |  |  |  |  |  | 525 | 0.043** | 0.043 | regression_coefficient | count | 0.018 |  |  | ** |  | Accountants | p. 15 ✗ “τ \| 0.043**” |  |
-| est_14 | main | Table 4, col (2) Weekly Clients, row τ | OLS regression on linear time trend with accountant fixed effects |  |  |  |  |  |  | 525 | 0.039* | 0.039 | regression_coefficient | count | 0.02 |  |  | * |  | Accountants | p. 15 ✗ “τ \| 0.039*” |  |
+| est_7 | main | Table 3, panel Panel B: Accounting labor allocation, col (3) Financial Analysis, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.154 |  |  |  |  | 1038 | -0.032 | -0.032 | regression_coefficient | share | 0.021 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.087*** \| - 0.066** \| - 0.032 \| 0.060 ** \|” |  |
 
-*Why est_14 is the main estimate:* Includes preferred accountant fixed effects.
+*Why est_7 is the main estimate:* Primary specification reported in the main text.
 
-### E14 — In T2, T2 versus C2 on O14, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_15 | supporting | Table 4, col (3) Auto-Categorization Time Allocation, row τ | OLS regression on linear time trend without fixed effects |  |  |  |  |  |  | 1031 | - 2.829*** | -2.829 | regression_coefficient | percentage points | 0.194 |  |  | *** |  | Client | p. 15 ✗ “τ \| - 2.829***” |  |
-| est_16 | main | Table 4, col (4) Auto-Categorization Time Allocation, row τ | OLS regression on linear time trend with client fixed effects |  |  |  |  |  |  | 1031 | - 2.612*** | -2.612 | regression_coefficient | percentage points | 0.208 |  |  | *** |  | Client | p. 15 ✗ “τ \| - 2.612***” | p. 19 ✓ “Results show that the share of pageviews devoted to auto-categorization declines over time, by 2.6-2.8 percentage points per month.” |
-
-*Why est_16 is the main estimate:* Includes preferred client fixed effects.
-
-### E15 — In T3, T3 versus C3 on O15, for Full sample, at Average post-adoption.
+### E8 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Business Communication
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_17 | main | Table 6, panel Panel A. Financial reporting quality, col (1) # Unique Accounts, row Post AI in FR | OLS regression with client and month fixed effects |  |  |  |  |  |  | 1105 | 0.855* | 0.855 | regression_coefficient | count | 0.49 |  |  | * |  | Client | p. 21 ✓ “Post AI in FR \| 0.855*” | p. 23 ✓ “We find that adoption of GenAI is associated with an increase of approximately 0.9 additional unique accounts per firm-month, or about a 12% increase relative to the sample mean of 7.4 accounts.” |
+| est_8 | main | Table 3, panel Panel B: Accounting labor allocation, col (4) Business Communication, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.075 |  |  |  |  | 1038 | 0.060** | 0.06 | regression_coefficient | share | 0.017 |  |  | ** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| - 0.087*** \| - 0.066** \| - 0.032 \| 0.060 ** \|” | p. 16 ✓ “Consistent with this interpretation, moving from the lowest to the highest observed level of GenAI usage is associated with a 6.0 percentage point increase in the share of time allocated to business communication.” |
 
-*Why est_17 is the main estimate:* Primary estimate of the average post-adoption effect on this outcome.
+*Why est_8 is the main estimate:* Primary specification reported in the main text.
 
-### E16 — In T3, T3 versus C3 on O15, for Full sample, at Month t+1.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_18 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +1 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | 0.669 | 0.669 | regression_coefficient | count | 0.415 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +1 \| 0.669” |  |
-
-*Why est_18 is the main estimate:* Primary estimate of the effect at month t+1.
-
-### E17 — In T3, T3 versus C3 on O15, for Full sample, at Month t+2.
+### E9 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Quality Assurance
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_19 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +2 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | 0.475 | 0.475 | regression_coefficient | count | 0.431 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +2 \| 0.475” |  |
+| est_9 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (5) Quality Assurance, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.098 |  |  |  |  | 1038 | 0.027** | 0.027 | regression_coefficient | share | 0.013 |  |  | ** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.027** \| 0.044*** \| 0.032* \| 0.012 \|” |  |
 
-*Why est_19 is the main estimate:* Primary estimate of the effect at month t+2.
+*Why est_9 is the main estimate:* Primary specification reported in the main text.
 
-### E18 — In T3, T3 versus C3 on O15, for Full sample, at Month t+3.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_20 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +3 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | 0.525 | 0.525 | regression_coefficient | count | 0.421 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +3 \| 0.525” |  |
-
-*Why est_20 is the main estimate:* Primary estimate of the effect at month t+3.
-
-### E19 — In T3, T3 versus C3 on O15, for Full sample, at Month t+4 and beyond.
+### E10 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Administrative Work
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_21 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +4 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | 0.685 | 0.685 | regression_coefficient | count | 0.492 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +4 \| 0.685” |  |
+| est_10 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (6) Administrative Work, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.057 |  |  |  |  | 1038 | 0.044*** | 0.044 | regression_coefficient | share | 0.016 |  |  | *** |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.027** \| 0.044*** \| 0.032* \| 0.012 \|” |  |
 
-*Why est_21 is the main estimate:* Primary estimate of the effect at month t+4 and beyond.
+*Why est_10 is the main estimate:* Primary specification reported in the main text.
 
-### E20 — In T3, T3 versus C3 on O16, for Full sample, at Average post-adoption.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_22 | main | Table 6, panel Panel A. Financial reporting quality, col (2) Average Days to Record Transactions, row Post AI in FR | OLS regression with client and month fixed effects |  |  |  |  |  |  | 1105 | - 7.519*** | -7.519 | regression_coefficient | days | 2.511 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR \| - 7.519***” | p. 23 ✓ “Table 6, panel A, shows that GenAI adoption reduces this lag by approximately 7.5 days, effectively enabling firms to close their books immediately after the end of the reporting period...” |
-
-*Why est_22 is the main estimate:* Primary estimate of the average post-adoption effect on this outcome.
-
-### E21 — In T3, T3 versus C3 on O16, for Full sample, at Month t+1.
+### E11 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Advisory Services
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_23 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +1 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | - 8.879*** | -8.879 | regression_coefficient | days | 2.238 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR t +1 \| - 8.879***” |  |
+| est_11 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (7) Advisory Services, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.13 |  |  |  |  | 1038 | 0.032* | 0.032 | regression_coefficient | share | 0.017 |  |  | * |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.027** \| 0.044*** \| 0.032* \| 0.012 \|” |  |
 
-*Why est_23 is the main estimate:* Primary estimate of the effect at month t+1.
+*Why est_11 is the main estimate:* Primary specification reported in the main text.
 
-### E22 — In T3, T3 versus C3 on O16, for Full sample, at Month t+2.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_24 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +2 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | - 7.465*** | -7.465 | regression_coefficient | days | 2.281 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR t +2 \| - 7.465***” |  |
-
-*Why est_24 is the main estimate:* Primary estimate of the effect at month t+2.
-
-### E23 — In T3, T3 versus C3 on O16, for Full sample, at Month t+3.
+### E12 — In Survey of professional accountants, Higher GenAI usage versus Lower GenAI usage on Learning & Training
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_25 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +3 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | - 5.680** | -5.68 | regression_coefficient | days | 2.195 |  |  | ** |  | Client | p. 21 ✓ “Post AI in FR t +3 \| - 5.680**” |  |
+| est_12 | main | Table 3, panel Panel B: Accounting labor allocation (continued), col (8) Learning & Training, row U s a g e o f A I i n A C C T | OLS regression, dependent variable as share, coefficient in percentage points |  | 0.125 |  |  |  |  | 1038 | 0.012 | 0.012 | regression_coefficient | share | 0.019 |  |  |  |  | Accountants | p. 14 ✓ “U s a g e o f A I i n A C C T \| 0.027** \| 0.044*** \| 0.032* \| 0.012 \|” |  |
 
-*Why est_25 is the main estimate:* Primary estimate of the effect at month t+3.
+*Why est_12 is the main estimate:* Primary specification reported in the main text.
 
-### E24 — In T3, T3 versus C3 on O16, for Full sample, at Month t+4 and beyond.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_26 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +4 | OLS regression with client and month fixed effects evaluating dynamic impacts |  |  |  |  |  |  | 1105 | - 5.300* | -5.3 | regression_coefficient | days | 3.094 |  |  | * |  | Client | p. 21 ✓ “Post AI in FR t +4 \| - 5.300*” |  |
-
-*Why est_26 is the main estimate:* Primary estimate of the effect at month t+4 and beyond.
-
-### E25 — In T3, T3 versus C3 on O15, for Early-Stage Funding firms, at Average post-adoption.
+### E13 — In Internal accountants' productivity and task allocation over time, Later time periods versus Earlier time periods on Weekly Clients (Field)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_27 | main | Table 6, panel Panel B. Cross-sectional analysis, col (1) Early-Stage Funding: # Unique Accounts, row Post AI in FR | OLS regression with client and month fixed effects evaluated on Early-Stage subsample |  |  |  |  |  |  | 357 | - 0.407 | -0.407 | regression_coefficient | count | 0.681 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR \| - 0.407” |  |
+| est_13 | main | Table 4, col (2) Weekly Clients, row τ | OLS regression with linear time trend and accountant fixed effects |  |  |  |  |  |  | 525 | 0.039* | 0.039 | regression_coefficient | count | 0.02 |  |  | * |  | Accountants | p. 15 ✓ “τ \| 0.043** \| 0.039* \| - 2.829*** \| - 2.612*** \|” |  |
+| est_14 | supporting | Table 4, col (1) Weekly Clients, row τ | OLS regression with linear time trend, no fixed effects |  |  |  |  |  |  | 525 | 0.043** | 0.043 | regression_coefficient | count | 0.018 |  |  | ** |  | Accountants | p. 15 ✓ “τ \| 0.043** \| 0.039* \| - 2.829*** \| - 2.612*** \|” |  |
 
-*Why est_27 is the main estimate:* Primary cross-sectional specification for Early-Stage firms.
+*Why est_13 is the main estimate:* Includes accountant fixed effects as noted in the text.
 
-### E26 — In T3, T3 versus C3 on O15, for Late-Stage Funding firms, at Average post-adoption.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_28 | main | Table 6, panel Panel B. Cross-sectional analysis, col (3) Late-Stage Funding: # Unique Accounts, row Post AI in FR | OLS regression with client and month fixed effects evaluated on Late-Stage subsample |  |  |  |  |  |  | 510 | 1.059*** | 1.059 | regression_coefficient | count | 0.373 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR \| 1.059***” |  |
-
-*Why est_28 is the main estimate:* Primary cross-sectional specification for Late-Stage firms.
-
-### E27 — In T3, T3 versus C3 on O16, for Early-Stage Funding firms, at Average post-adoption.
+### E14 — In Internal accountants' productivity and task allocation over time, Later time periods versus Earlier time periods on Auto-Categorization Time Allocation
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_29 | main | Table 6, panel Panel B. Cross-sectional analysis, col (2) Early-Stage Funding: Average Days to Record Transactions, row Post AI in FR | OLS regression with client and month fixed effects evaluated on Early-Stage subsample |  |  |  |  |  |  | 357 | - 7.418* | -7.418 | regression_coefficient | days | 3.876 |  |  | * |  | Client | p. 21 ✓ “Post AI in FR \| - 7.418*” |  |
+| est_15 | main | Table 4, col (4) Auto-Categorization Time Allocation, row τ | OLS regression with linear time trend and client fixed effects |  |  |  |  |  |  | 1031 | -2.612*** | -2.612 | regression_coefficient | percentage points | 0.208 |  |  | *** |  | Client | p. 15 ✓ “τ \| 0.043** \| 0.039* \| - 2.829*** \| - 2.612*** \|” | p. 19 ✓ “Results show that the share of pageviews devoted to auto-categorization declines over time, by 2.6-2.8 percentage points per month.” |
+| est_16 | supporting | Table 4, col (3) Auto-Categorization Time Allocation, row τ | OLS regression with linear time trend, no fixed effects |  |  |  |  |  |  | 1031 | -2.829*** | -2.829 | regression_coefficient | percentage points | 0.194 |  |  | *** |  | Client | p. 15 ✓ “τ \| 0.043** \| 0.039* \| - 2.829*** \| - 2.612*** \|” |  |
 
-*Why est_29 is the main estimate:* Primary cross-sectional specification for Early-Stage firms.
+*Why est_15 is the main estimate:* Includes client fixed effects.
 
-### E28 — In T3, T3 versus C3 on O16, for Late-Stage Funding firms, at Average post-adoption.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_30 | main | Table 6, panel Panel B. Cross-sectional analysis, col (4) Late-Stage Funding: Average Days to Record Transactions, row Post AI in FR | OLS regression with client and month fixed effects evaluated on Late-Stage subsample |  |  |  |  |  |  | 510 | - 12.110*** | -12.11 | regression_coefficient | days | 3.159 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR \| - 12.110***” |  |
-
-*Why est_30 is the main estimate:* Primary cross-sectional specification for Late-Stage firms.
-
-### E29 — In T4, T4 versus C4 on O17, for Full sample.
+### E15 — In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_31 | supporting | Table 7, panel Panel B: Conﬁdence score and human intervention, col (1) Category Change, row Conﬁdence Score | OLS regression at transaction level without fixed effects |  |  |  |  |  |  | 16567 | - 0.342*** | -0.342 | regression_coefficient | proportion | 0.108 |  |  | *** |  | Client | p. 24 ✓ “Conﬁdence Score \| - 0.342***” |  |
-| est_32 | supporting | Table 7, panel Panel B: Conﬁdence score and human intervention, col (2) Category Change, row Conﬁdence Score | OLS regression at transaction level with separate Client and Month fixed effects |  |  |  |  |  |  | 16567 | - 0.362*** | -0.362 | regression_coefficient | proportion | 0.106 |  |  | *** |  | Client | p. 24 ✓ “Conﬁdence Score \| - 0.362***” |  |
-| est_33 | main | Table 7, panel Panel B: Conﬁdence score and human intervention, col (3) Category Change, row Conﬁdence Score | OLS regression at transaction level with Client x Month interaction fixed effects |  |  |  |  |  |  | 16567 | - 0.368*** | -0.368 | regression_coefficient | proportion | 0.114 |  |  | *** |  | Client | p. 24 ✓ “Conﬁdence Score \| - 0.368***” |  |
+| est_17 | main | Table 6, panel Panel A. Financial reporting quality, col (1) # Unique Accounts, row Post AI in FR | OLS regression with client and month fixed effects |  | 7.392 |  |  |  |  | 1105 | 0.855* | 0.855 | regression_coefficient | count | 0.49 |  |  | * |  | Client | p. 21 ✓ “Post AI in FR \| 0.855* \| - 7.519*** \|  \|  \|” | p. 23 ✓ “We find that adoption of GenAI is associated with an increase of approximately 0.9 additional unique accounts per firm-month...” |
 
-*Why est_33 is the main estimate:* Preferred specification adding client x month interaction fixed effects.
+*Why est_17 is the main estimate:* Primary estimate of the pooled post-adoption effect on unique accounts.
 
-### E30 — In T4, T4 versus C4 on O17, for Accountants with more vs less experience.
+### E16 — In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 1 (t+1)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_34 | supporting | Table 7, panel Panel C: Cross-sectional analysis, col (1) Category Change, row Experience x Conﬁdence Score | OLS regression at transaction level without fixed effects |  |  |  |  |  |  | 16456 | - 0.047*** | -0.047 | interaction | proportion | 0.016 |  |  | *** |  | Client | p. 24 ✓ “Experience x Conﬁdence Score \| - 0.047***” |  |
-| est_35 | supporting | Table 7, panel Panel C: Cross-sectional analysis, col (2) Category Change, row Experience x Conﬁdence Score | OLS regression at transaction level with separate Client and Month fixed effects |  |  |  |  |  |  | 16456 | - 0.053*** | -0.053 | interaction | proportion | 0.016 |  |  | *** |  | Client | p. 24 ✓ “Experience x Conﬁdence Score \| - 0.053***” |  |
-| est_36 | main | Table 7, panel Panel C: Cross-sectional analysis, col (3) Category Change, row Experience x Conﬁdence Score | OLS regression at transaction level with Client x Month interaction fixed effects |  |  |  |  |  |  | 16456 | - 0.054*** | -0.054 | interaction | proportion | 0.017 |  |  | *** |  | Client | p. 24 ✓ “Experience x Conﬁdence Score \| - 0.054***” |  |
+| est_18 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +1 | OLS regression with dynamic post-adoption indicators |  | 7.392 |  |  |  |  | 1105 | 0.669 | 0.669 | regression_coefficient | count | 0.415 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +1” |  |
 
-*Why est_36 is the main estimate:* Preferred specification adding client x month interaction fixed effects.
+*Why est_18 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E31 — In T5, T5 versus C5 on O18, for Full sample.
+### E17 — In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 2 (t+2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_37 | main | Table 8, panel Panel A: AI utilization and accountant characteristics, col (1) Auto-Categorization Overall Accuracy, row Experience | OLS regression of AI utilization on characteristics without fixed effects |  |  |  |  |  |  | 749 | 0.032** | 0.032 | regression_coefficient | proportion | 0.011 |  |  | ** |  | Accountant | p. 25 ✓ “Experience \| 0.032**” |  |
+| est_19 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +2 | OLS regression with dynamic post-adoption indicators |  | 7.392 |  |  |  |  | 1105 | 0.475 | 0.475 | regression_coefficient | count | 0.431 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +2” |  |
 
-*Why est_37 is the main estimate:* Primary estimate reported in the main text table.
+*Why est_19 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E32 — In T5, T5 versus C5 on O19, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_38 | main | Table 8, panel Panel A: AI utilization and accountant characteristics, col (2) Software Utilization (Bank Transaction), row Experience | OLS regression of AI utilization on characteristics without fixed effects |  |  |  |  |  |  | 352 | 0.024*** | 0.024 | regression_coefficient | proportion | 0.004 |  |  | *** |  | Accountant | p. 25 ✓ “Experience \| 0.024***” |  |
-
-*Why est_38 is the main estimate:* Primary estimate reported in the main text table.
-
-### E33 — In T5, T5 versus C5 on O20, for Full sample.
+### E18 — In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 3 (t+3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_39 | main | Table 8, panel Panel A: AI utilization and accountant characteristics, col (3) Prepaid Expense Utilization, row Experience | OLS regression of AI utilization on characteristics without fixed effects |  |  |  |  |  |  | 511 | - 0.015** | -0.015 | regression_coefficient | proportion | 0.006 |  |  | ** |  | Accountant | p. 25 ✓ “Experience \| - 0.015**” |  |
+| est_20 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +3 | OLS regression with dynamic post-adoption indicators |  | 7.392 |  |  |  |  | 1105 | 0.525 | 0.525 | regression_coefficient | count | 0.421 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +3” |  |
 
-*Why est_39 is the main estimate:* Primary estimate reported in the main text table.
+*Why est_20 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E34 — In T5, T6 versus C6 on O18, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_40 | main | Table 8, panel Panel A: AI utilization and accountant characteristics, col (1) Auto-Categorization Overall Accuracy, row CPA | OLS regression of AI utilization on characteristics without fixed effects |  |  |  |  |  |  | 749 | - 0.073* | -0.073 | regression_coefficient | proportion | 0.035 |  |  | * |  | Accountant | p. 25 ✗ “CPA \| - 0.073*” |  |
-
-*Why est_40 is the main estimate:* Primary estimate reported in the main text table.
-
-### E35 — In T5, T6 versus C6 on O19, for Full sample.
+### E19 — In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, at month 4 and beyond (t+4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_41 | main | Table 8, panel Panel A: AI utilization and accountant characteristics, col (2) Software Utilization (Bank Transaction), row CPA | OLS regression of AI utilization on characteristics without fixed effects |  |  |  |  |  |  | 352 | - 0.032 | -0.032 | regression_coefficient | proportion | 0.048 |  |  |  |  | Accountant | p. 25 ✗ “CPA \| - 0.032” |  |
+| est_21 | main | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +4 | OLS regression with dynamic post-adoption indicators |  | 7.392 |  |  |  |  | 1105 | 0.685 | 0.685 | regression_coefficient | count | 0.492 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR t +4” |  |
 
-*Why est_41 is the main estimate:* Primary estimate reported in the main text table.
+*Why est_21 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E36 — In T5, T6 versus C6 on O20, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_42 | main | Table 8, panel Panel A: AI utilization and accountant characteristics, col (3) Prepaid Expense Utilization, row CPA | OLS regression of AI utilization on characteristics without fixed effects |  |  |  |  |  |  | 511 | - 0.029 | -0.029 | regression_coefficient | proportion | 0.057 |  |  |  |  | Accountant | p. 25 ✗ “CPA \| - 0.029” |  |
-
-*Why est_42 is the main estimate:* Primary estimate reported in the main text table.
-
-### E37 — In T5, T7 versus C7 on O20, for Full sample.
+### E20 — In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_43 | main | Table 8, panel Panel B: AI utilization over time, col (1) Prepaid-Expense Utilization, row τ | OLS regression of utilization on time trend with client fixed effects |  |  |  |  |  |  | 511 | 0.045*** | 0.045 | regression_coefficient | proportion | 0.005 |  |  | *** |  | Accountant | p. 25 ✗ “τ \| 0.045***” |  |
-| est_44 | supporting | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ | OLS regression of utilization on time trend and interactions with client fixed effects |  |  |  |  |  |  | 511 | 0.068*** | 0.068 | regression_coefficient | proportion | 0.012 |  |  | *** |  | Accountant | p. 25 ✗ “τ \| 0.068***” |  |
+| est_22 | main | Table 6, panel Panel A. Financial reporting quality, col (2) Average Days to Record Transactions, row Post AI in FR | OLS regression with client and month fixed effects |  | 7.638 |  |  |  |  | 1105 | -7.519*** | -7.519 | regression_coefficient | days | 2.511 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR \| 0.855* \| - 7.519*** \|  \|  \|” | p. 23 ✓ “Table 6, panel A, shows that GenAI adoption reduces this lag by approximately 7.5 days...” |
 
-*Why est_43 is the main estimate:* Preferred specification for unconditional average time trend.
+*Why est_22 is the main estimate:* Primary estimate of the pooled post-adoption effect on recording days.
 
-### E38 — In T5, T7 versus C7 on O21, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_45 | main | Table 8, panel Panel B: AI utilization over time, col (2) Accrued Expense Utilization, row τ | OLS regression of utilization on time trend with client fixed effects |  |  |  |  |  |  | 175 | 0.045** | 0.045 | regression_coefficient | proportion | 0.014 |  |  | ** |  | Accountant | p. 25 ✗ “τ \| 0.045**” |  |
-| est_46 | supporting | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ | OLS regression of utilization on time trend and interactions with client fixed effects |  |  |  |  |  |  | 175 | 0.060*** | 0.06 | regression_coefficient | proportion | 0.012 |  |  | *** |  | Accountant | p. 25 ✗ “τ \| 0.060***” |  |
-
-*Why est_45 is the main estimate:* Preferred specification for unconditional average time trend.
-
-### E39 — In T5, T7 versus C7 on O20, for More vs less experienced accountants.
+### E21 — In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 1 (t+1)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_47 | main | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x Experience | OLS regression of utilization on time trend and interactions with client fixed effects |  |  |  |  |  |  | 511 | - 0.002** | -0.002 | interaction | proportion | 0.001 |  |  | ** |  | Accountant | p. 25 ✓ “τ x Experience \| - 0.002**” |  |
+| est_23 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +1 | OLS regression with dynamic post-adoption indicators |  | 7.638 |  |  |  |  | 1105 | -8.879*** | -8.879 | regression_coefficient | days | 2.238 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR t +1” |  |
 
-*Why est_47 is the main estimate:* Primary estimate of the interaction effect.
+*Why est_23 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E40 — In T5, T7 versus C7 on O21, for More vs less experienced accountants.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_48 | main | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x Experience | OLS regression of utilization on time trend and interactions with client fixed effects |  |  |  |  |  |  | 175 | - 0.004 | -0.004 | interaction | proportion | 0.002 |  |  |  |  | Accountant | p. 25 ✓ “τ x Experience \| - 0.004” |  |
-
-*Why est_48 is the main estimate:* Primary estimate of the interaction effect.
-
-### E41 — In T5, T7 versus C7 on O20, for CPA vs non-CPA accountants.
+### E22 — In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 2 (t+2)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_49 | main | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x CPA | OLS regression of utilization on time trend and interactions with client fixed effects |  |  |  |  |  |  | 511 | - 0.003 | -0.003 | interaction | proportion | 0.008 |  |  |  |  | Accountant | p. 25 ✓ “τ x CPA \| - 0.003” |  |
+| est_24 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +2 | OLS regression with dynamic post-adoption indicators |  | 7.638 |  |  |  |  | 1105 | -7.465*** | -7.465 | regression_coefficient | days | 2.281 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR t +2” |  |
 
-*Why est_49 is the main estimate:* Primary estimate of the interaction effect.
+*Why est_24 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E42 — In T5, T7 versus C7 on O21, for CPA vs non-CPA accountants.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_50 | main | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x CPA | OLS regression of utilization on time trend and interactions with client fixed effects |  |  |  |  |  |  | 175 | 0.024 | 0.024 | interaction | proportion | 0.029 |  |  |  |  | Accountant | p. 25 ✓ “τ x CPA \| 0.024” |  |
-
-*Why est_50 is the main estimate:* Primary estimate of the interaction effect.
-
-### E43 — In T6, T8 versus C8 on O22, for Full sample.
+### E23 — In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 3 (t+3)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_51 | main | Table 10, col (1) Accuracy, row AI in Platform | OLS regression with controls for covariates |  |  |  |  |  |  | 99 | 0.175*** | 0.175 | regression_coefficient | proportion | 0.024 |  |  | *** |  |  | p. 32 ✓ “AI in Platform \| 0.175***” | p. 31 ✓ “Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group, an economically large effect relative to the baseline mean of 74.7%.” |
+| est_25 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +3 | OLS regression with dynamic post-adoption indicators |  | 7.638 |  |  |  |  | 1105 | -5.680** | -5.68 | regression_coefficient | days | 2.195 |  |  | ** |  | Client | p. 21 ✓ “Post AI in FR t +3” |  |
 
-*Why est_51 is the main estimate:* Primary specification reported in the main text table for the experiment.
+*Why est_25 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E44 — In T6, T8 versus C8 on O23, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_52 | main | Table 10, col (2) Duration, row AI in Platform | OLS regression with controls for covariates |  |  |  |  |  |  | 99 | 92.36 | 92.36 | regression_coefficient | seconds | 320.3 |  |  |  |  |  | p. 32 ✓ “AI in Platform \| 92.36” |  |
-
-*Why est_52 is the main estimate:* Primary specification reported in the main text table for the experiment.
-
-### E45 — In T6, T8 versus C8 on O24, for Full sample.
+### E24 — In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, at month 4 and beyond (t+4)
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_53 | main | Table 10, col (3) Review, row AI in Platform | OLS regression with controls for covariates |  |  |  |  |  |  | 99 | 172.8 | 172.8 | regression_coefficient | seconds | 109.6 |  |  |  |  |  | p. 32 ✓ “AI in Platform \| 172.8” | p. 31 ✓ “Column 3 indicates that the review time increased by 173 seconds, although the increase is statistically insignificant.” |
+| est_26 | main | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +4 | OLS regression with dynamic post-adoption indicators |  | 7.638 |  |  |  |  | 1105 | -5.300* | -5.3 | regression_coefficient | days | 3.094 |  |  | * |  | Client | p. 21 ✓ “Post AI in FR t +4” |  |
 
-*Why est_53 is the main estimate:* Primary specification reported in the main text table for the experiment.
+*Why est_26 is the main estimate:* Horizon-specific estimate reported in the main table.
 
-### E46 — In T6, T8 versus C8 on O25, for Full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_54 | main | Table 10, col (4) Efﬁciency, row AI in Platform | OLS regression with controls for covariates |  |  |  |  |  |  | 99 | - 10.20** | -10.2 | regression_coefficient | seconds per correct classification | 5.073 |  |  | ** |  |  | p. 32 ✓ “AI in Platform \| - 10.20**” | p. 31 ✓ “However, column 4 shows that, when efficiency is measured as seconds per correct classification, AI-assisted participants complete the task more efficiently, requiring approximately 10.2 fewer seconds per correct transaction-equivalent to saving roughly 13 minutes to reach a 75% accuracy benchmark.” |
-
-*Why est_54 is the main estimate:* Primary specification reported in the main text table for the experiment.
-
-### E47 — In T6, T9 versus C9 on O26, for Full sample.
+### E25 — In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, for early-stage funding
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_55 | supporting | Table 11, col (1) Minority Chosen, row Minority | OLS regression at transaction level without fixed effects |  |  |  |  |  |  | 2113 | 0.750*** | 0.75 | regression_coefficient | proportion | 0.0324 |  |  | *** |  | Accountant | p. 33 ✓ “Minority \| 0.750***” |  |
-| est_56 | main | Table 11, col (2) Minority Chosen, row Minority | OLS regression at transaction level with transaction fixed effects |  |  |  |  |  |  | 2113 | 0.611*** | 0.611 | regression_coefficient | proportion | 0.0491 |  |  | *** |  | Accountant | p. 33 ✓ “Minority \| 0.611***” |  |
+| est_27 | main | Table 6, panel Panel B. Cross-sectional analysis, col (1) Early-Stage Funding: # Unique Accounts, row Post AI in FR | OLS regression with client and month fixed effects |  | 7.392 |  |  |  |  | 357 | -0.407 | -0.407 | regression_coefficient | count | 0.681 |  |  |  |  | Client | p. 21 ✓ “Post AI in FR \| - 0.407 \| - 7.418* \| 1.059*** \| - 12.110*** \|” |  |
 
-*Why est_56 is the main estimate:* Preferred specification adding transaction fixed effects.
+*Why est_27 is the main estimate:* Primary estimate for the early-stage subgroup.
+
+### E26 — In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, for early-stage funding
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_28 | main | Table 6, panel Panel B. Cross-sectional analysis, col (2) Early-Stage Funding: Average Days to Record Transactions, row Post AI in FR | OLS regression with client and month fixed effects |  | 7.638 |  |  |  |  | 357 | -7.418* | -7.418 | regression_coefficient | days | 3.876 |  |  | * |  | Client | p. 21 ✓ “Post AI in FR \| - 0.407 \| - 7.418* \| 1.059*** \| - 12.110*** \|” |  |
+
+*Why est_28 is the main estimate:* Primary estimate for the early-stage subgroup.
+
+### E27 — In Financial reporting quality, After AI adoption versus Before AI adoption on # Unique Accounts, for late-stage funding
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_29 | main | Table 6, panel Panel B. Cross-sectional analysis, col (3) Late-Stage Funding: # Unique Accounts, row Post AI in FR | OLS regression with client and month fixed effects |  | 7.392 |  |  |  |  | 510 | 1.059*** | 1.059 | regression_coefficient | count | 0.373 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR \| - 0.407 \| - 7.418* \| 1.059*** \| - 12.110*** \|” |  |
+
+*Why est_29 is the main estimate:* Primary estimate for the late-stage subgroup.
+
+### E28 — In Financial reporting quality, After AI adoption versus Before AI adoption on Average Days to Record Transactions, for late-stage funding
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_30 | main | Table 6, panel Panel B. Cross-sectional analysis, col (4) Late-Stage Funding: Average Days to Record Transactions, row Post AI in FR | OLS regression with client and month fixed effects |  | 7.638 |  |  |  |  | 510 | -12.110*** | -12.11 | regression_coefficient | days | 3.159 |  |  | *** |  | Client | p. 21 ✓ “Post AI in FR \| - 0.407 \| - 7.418* \| 1.059*** \| - 12.110*** \|” |  |
+
+*Why est_30 is the main estimate:* Primary estimate for the late-stage subgroup.
+
+### E29 — In Transaction-level human intervention, Higher AI confidence score versus Lower AI confidence score on Category Change
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_31 | main | Table 7, panel Panel B: Conﬁdence score and human intervention, col (3) Category Change, row Conﬁdence Score | OLS regression with client by month fixed effects |  |  |  |  |  |  | 16567 | -0.368*** | -0.368 | regression_coefficient | probability | 0.114 |  |  | *** |  | Client | p. 24 ✓ “Conﬁdence Score \| - 0.342*** \| - 0.362*** \| - 0.368*** \|” |  |
+| est_32 | supporting | Table 7, panel Panel B: Conﬁdence score and human intervention, col (1) Category Change, row Conﬁdence Score | OLS regression, no fixed effects |  |  |  |  |  |  | 16567 | -0.342*** | -0.342 | regression_coefficient | probability | 0.108 |  |  | *** |  | Client | p. 24 ✓ “Conﬁdence Score \| - 0.342*** \| - 0.362*** \| - 0.368*** \|” |  |
+| est_33 | supporting | Table 7, panel Panel B: Conﬁdence score and human intervention, col (2) Category Change, row Conﬁdence Score | OLS regression with client and month fixed effects |  |  |  |  |  |  | 16567 | -0.362*** | -0.362 | regression_coefficient | probability | 0.106 |  |  | *** |  | Client | p. 24 ✓ “Conﬁdence Score \| - 0.342*** \| - 0.362*** \| - 0.368*** \|” |  |
+
+*Why est_31 is the main estimate:* Includes full set of fixed effects (Client x Month).
+
+### E30 — In Transaction-level human intervention, Higher AI confidence score versus Lower AI confidence score on Category Change, for higher experience vs lower experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_34 | main | Table 7, panel Panel C: Cross-sectional analysis, col (3) Category Change, row Experience x Conﬁdence Score | OLS regression with interaction term and Client x Month fixed effects |  |  |  |  |  |  | 16456 | -0.054*** | -0.054 | regression_coefficient | probability | 0.017 |  |  | *** |  | Client | p. 24 ✓ “Experience x Conﬁdence Score \| - 0.047*** \| - 0.053*** \| - 0.054*** \|” |  |
+| est_35 | supporting | Table 7, panel Panel C: Cross-sectional analysis, col (1) Category Change, row Experience x Conﬁdence Score | OLS regression with interaction term, no fixed effects |  |  |  |  |  |  | 16456 | -0.047*** | -0.047 | regression_coefficient | probability | 0.016 |  |  | *** |  | Client | p. 24 ✓ “Experience x Conﬁdence Score \| - 0.047*** \| - 0.053*** \| - 0.054*** \|” |  |
+| est_36 | supporting | Table 7, panel Panel C: Cross-sectional analysis, col (2) Category Change, row Experience x Conﬁdence Score | OLS regression with interaction term and client and month fixed effects |  |  |  |  |  |  | 16456 | -0.053*** | -0.053 | regression_coefficient | probability | 0.016 |  |  | *** |  | Client | p. 24 ✓ “Experience x Conﬁdence Score \| - 0.047*** \| - 0.053*** \| - 0.054*** \|” |  |
+
+*Why est_34 is the main estimate:* Includes full set of fixed effects.
+
+### E31 — In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Prepaid-Expense Utilization
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_37 | main | Table 8, panel Panel B: AI utilization over time, col (1) Prepaid-Expense Utilization, row τ | OLS regression with linear time trend and client fixed effects |  |  |  |  |  |  | 511 | 0.045*** | 0.045 | regression_coefficient | share | 0.005 |  |  | *** |  | Accountant | p. 25 ✓ “τ \| 0.045*** \| 0.045** \| 0.068*** \| 0.060*** \|” |  |
+| est_38 | supporting | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ | OLS regression with interactions for experience and CPA |  |  |  |  |  |  | 511 | 0.068*** | 0.068 | regression_coefficient | share | 0.012 |  |  | *** |  | Accountant | p. 25 ✓ “τ \| 0.045*** \| 0.045** \| 0.068*** \| 0.060*** \|” |  |
+
+*Why est_37 is the main estimate:* Base specification without interaction terms.
+
+### E32 — In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Accrued Expense Utilization
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_39 | main | Table 8, panel Panel B: AI utilization over time, col (2) Accrued Expense Utilization, row τ | OLS regression with linear time trend and client fixed effects |  |  |  |  |  |  | 175 | 0.045** | 0.045 | regression_coefficient | share | 0.014 |  |  | ** |  | Accountant | p. 25 ✓ “τ \| 0.045*** \| 0.045** \| 0.068*** \| 0.060*** \|” |  |
+| est_40 | supporting | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ | OLS regression with interactions for experience and CPA |  |  |  |  |  |  | 175 | 0.060*** | 0.06 | regression_coefficient | share | 0.012 |  |  | *** |  | Accountant | p. 25 ✓ “τ \| 0.045*** \| 0.045** \| 0.068*** \| 0.060*** \|” |  |
+
+*Why est_39 is the main estimate:* Base specification without interaction terms.
+
+### E33 — In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Prepaid-Expense Utilization, for higher experience vs lower experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_41 | main | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x Experience | OLS regression with interaction terms |  |  |  |  |  |  | 511 | -0.002** | -0.002 | regression_coefficient | share | 0.001 |  |  | ** |  | Accountant | p. 25 ✓ “τ x Experience \|  \|  \| - 0.002** \| - 0.004 \|” |  |
+
+*Why est_41 is the main estimate:* Interaction estimate for experience subgroup.
+
+### E34 — In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Accrued Expense Utilization, for higher experience vs lower experience
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_42 | main | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x Experience | OLS regression with interaction terms |  |  |  |  |  |  | 175 | -0.004 | -0.004 | regression_coefficient | share | 0.002 |  |  |  |  | Accountant | p. 25 ✓ “τ x Experience \|  \|  \| - 0.002** \| - 0.004 \|” |  |
+
+*Why est_42 is the main estimate:* Interaction estimate for experience subgroup.
+
+### E35 — In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Prepaid-Expense Utilization, for CPA vs non-CPA
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_43 | main | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x CPA | OLS regression with interaction terms |  |  |  |  |  |  | 511 | -0.003 | -0.003 | regression_coefficient | share | 0.008 |  |  |  |  | Accountant | p. 25 ✓ “τ x CPA \|  \|  \| - 0.003 \| 0.024 \|” |  |
+
+*Why est_43 is the main estimate:* Interaction estimate for CPA subgroup.
+
+### E36 — In AI utilization over time, Later months (AI Utilization) versus Earlier months (AI Utilization) on Accrued Expense Utilization, for CPA vs non-CPA
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_44 | main | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x CPA | OLS regression with interaction terms |  |  |  |  |  |  | 175 | 0.024 | 0.024 | regression_coefficient | share | 0.029 |  |  |  |  | Accountant | p. 25 ✓ “τ x CPA \|  \|  \| - 0.003 \| 0.024 \|” |  |
+
+*Why est_44 is the main estimate:* Interaction estimate for CPA subgroup.
+
+### E37 — In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Accuracy
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_45 | main | Table 10, col (1) Accuracy, row AI in Platform | OLS regression controlling for baseline characteristics with robust standard errors |  | 0.747 |  |  |  |  | 99 | 0.175*** | 0.175 | regression_coefficient | proportion | 0.024 |  |  | *** |  |  | p. 32 ✓ “AI in Platform \| 0.175*** \| 92.36 \| 172.8 \| - 10.20** \|” | p. 31 ✓ “Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group...” |
+
+*Why est_45 is the main estimate:* Primary intention-to-treat estimate from the framed field experiment.
+
+### E38 — In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Duration
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_46 | main | Table 10, col (2) Duration, row AI in Platform | OLS regression controlling for baseline characteristics with robust standard errors |  | 2685.0 |  |  |  |  | 99 | 92.36 | 92.36 | regression_coefficient | seconds | 320.3 |  |  |  |  |  | p. 32 ✓ “AI in Platform \| 0.175*** \| 92.36 \| 172.8 \| - 10.20** \|” |  |
+
+*Why est_46 is the main estimate:* Primary intention-to-treat estimate for duration.
+
+### E39 — In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Review
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_47 | main | Table 10, col (3) Review, row AI in Platform | OLS regression controlling for baseline characteristics with robust standard errors |  | 712.121 |  |  |  |  | 99 | 172.8 | 172.8 | regression_coefficient | seconds | 109.6 |  |  |  |  |  | p. 32 ✓ “AI in Platform \| 0.175*** \| 92.36 \| 172.8 \| - 10.20** \|” |  |
+
+*Why est_47 is the main estimate:* Primary intention-to-treat estimate for review time.
+
+### E40 — In Framed field experiment of transaction categorization, Treatment group (AI-assisted) versus Control group (No AI) on Efficiency
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_48 | main | Table 10, col (4) Efﬁciency, row AI in Platform | OLS regression controlling for baseline characteristics with robust standard errors |  | 37.996 |  |  |  |  | 99 | -10.20** | -10.2 | regression_coefficient | seconds per accuracy unit | 5.073 |  |  | ** |  |  | p. 32 ✓ “AI in Platform \| 0.175*** \| 92.36 \| 172.8 \| - 10.20** \|” | p. 31 ✓ “However, column 4 shows that, when efficiency is measured as seconds per correct classification, AI-assisted participants complete the task more efficiently, requiring approximately 10.2 fewer seconds per correct transaction” |
+
+*Why est_48 is the main estimate:* Primary intention-to-treat estimate for efficiency.
+
+### E41 — In Framed field experiment of transaction categorization, Minority AI suggestion versus Majority AI suggestion on Minority Chosen
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_49 | main | Table 11, col (2) Minority Chosen, row Minority | OLS regression with transaction fixed effects |  |  |  |  |  |  | 2113 | 0.611*** | 0.611 | regression_coefficient | probability | 0.0491 |  |  | *** |  | Accountant | p. 33 ✓ “Minority \| 0.750*** \| 0.611*** \|” |  |
+| est_50 | supporting | Table 11, col (1) Minority Chosen, row Minority | OLS regression, no fixed effects |  |  |  |  |  |  | 2113 | 0.750*** | 0.75 | regression_coefficient | probability | 0.0324 |  |  | *** |  | Accountant | p. 33 ✓ “Minority \| 0.750*** \| 0.611*** \|” |  |
+
+*Why est_49 is the main estimate:* Includes transaction fixed effects.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- Table 8, Panel A, column 1, row Experience: Association between accountant experience and auto-categorization overall accuracy
+- Table 8, Panel A, column 1, row CPA: Association between accountant CPA status and auto-categorization overall accuracy
+- Table 8, Panel A, column 2, row Experience: Association between accountant experience and bank transaction software utilization
+- Table 8, Panel A, column 2, row CPA: Association between accountant CPA status and bank transaction software utilization
+- Table 8, Panel A, column 3, row Experience: Association between accountant experience and prepaid expense utilization
+- Table 8, Panel A, column 3, row CPA: Association between accountant CPA status and prepaid expense utilization
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 2 ✗) |
-| research_design | "observational" (p. 3 ✓) |
-| identification_strategy | "regression_adjustment" (p. 11 ✓) |
-| experimental_design | "within_person" (p. 18 ✓) |
-| unit_of_analysis | "individual" (p. 2 ✓) |
+| scale | "micro" (p. 2 ✓) |
+| research_design | "online_rct" (p. 30 ✓) |
+| identification_strategy | "random_assignment" (p. 30 ✓) |
+| experimental_design | "across_person" (p. 30 ✓) |
+| unit_of_analysis | "individual" (p. 31 ✓) |
 | data_source | ["worker_household_survey", "private_admin_data", "experimental_data"] (p. 3 ✓) |
 | period_start_year | 2023 (p. 18 ✓) |
 | period_start_month | 1 |
 | period_end_year | 2025 (p. 18 ✓) |
 | period_end_month | 3 |
-| sample_size | 277 (p. 8 ✓) |
+| sample_size | 99 (p. 30 ✓) |
 | preregistered | "yes" (p. 1 ✓) |
+| preregistration_id | "AEARCTR-0014740" (p. 1 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 31 ✓) |
-| focus_topic | "productivity" (p. 2 ✗) |
-| focus_topic_secondary | ["substitute_complement"] (p. 2 ✓) |
-| focus_dimension | ["supply"] (p. 2 ✗) |
-| study_notes | "The paper uses a mixed-methods design encompassing surveys (T1), observational field data of product analytics and logs (T2-T5), and a framed field experiment (RCT, T6)." |
+| focus_topic | "productivity" (p. 7 ✓) |
+| focus_topic_secondary | ["substitute_complement"] (p. 8 ✓) |
+| focus_dimension | ["supply"] (p. 7 ✓) |
+| study_notes | "The paper combines a survey of 277 accountants, observational field data of 9 internal accountants and 79 firms, and an online framed field experiment with 99 accountants. The study design variables are coded based on the framed field experiment, which randomly assigns AI access." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "completing longitudinal surveys on GenAI adoption, productivity and time allocation" |
-| task_label | "other" [proposed: answering survey] (p. 10 ✓) |
-| soc_major_group | "13" (p. 9 ✓) |
+| task_name | "Survey of professional accountants" |
+| task_label | null (p. 8 ✓) |
+| soc_major_group | "not_applicable" (p. 8 ✓) |
 | task_structure | null (p. 8 ✓) |
-| task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Observational survey." |
+| task_embodiment | null (p. 8 ✓) |
+| task_notes | "This task represents a survey about AI usage, not a work task." |
 
 **Arm C**
 
@@ -1001,19 +952,20 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 | arm_id | "C" |
 | arm_label | "Lower GenAI usage" |
 | is_baseline | true |
-| control_type | "other" (p. 13 ✓) |
-| sample_population | "external accountants recruited through Prolific and Connect, and 9 internal accountants" (p. 8 ✓) |
+| control_type | "other" (p. 10 ✓) |
+| sample_population | "external accountants recruited through Prolific and Connect, and 9 internal accountants employed by the Partner Firm" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
 | sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
-| countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | null (p. 13 ✓) |
-| arm_description | "Lower reported intensity of GenAI usage in accounting tasks" (p. 13 ✓) |
+| countries | ["online, unspecified"] (p. 9 ✓) |
+| n_arm | null (p. 10 ✓) |
+| arm_description | "Lower or no use of GenAI reported in the survey" (p. 10 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 10 ✓) |
-| ai_role | "none" (p. 10 ✓) |
-| is_agentic | null (p. 10 ✓) |
-| ai_measure | null (p. 10 ✓) |
+| ai_model | null |
+| ai_role | null |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
@@ -1022,18 +974,19 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 | arm_id | "T1" |
 | arm_label | "Higher GenAI usage" |
 | is_baseline | false |
-| control_type | null (p. 13 ✓) |
-| sample_population | "external accountants recruited through Prolific and Connect, and 9 internal accountants" (p. 8 ✓) |
+| control_type | null (p. 10 ✓) |
+| sample_population | "external accountants recruited through Prolific and Connect, and 9 internal accountants employed by the Partner Firm" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 9 ✓) |
 | sample_expertise | "expert" (p. 9 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 9 ✓) |
-| countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | null (p. 13 ✓) |
-| arm_description | "Higher reported intensity of GenAI usage in accounting tasks" (p. 13 ✓) |
+| countries | ["online, unspecified"] (p. 9 ✓) |
+| n_arm | null (p. 10 ✓) |
+| arm_description | "Higher intensity of GenAI usage reported in the survey" (p. 10 ✓) |
 | arm_notes | null |
-| ai_model | "GenAI tools" (p. 13 ✓) |
-| ai_role | "open_ended_assistance" (p. 10 ✓) |
-| is_agentic | false (p. 10 ✓) |
+| ai_model | "GenAI tools" (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 13 ✓) |
+| ai_use_required | "optional" (p. 11 ✓) |
+| is_agentic | false (p. 11 ✓) |
 | ai_measure | "observed_usage" (p. 10 ✓) |
 
 ### Task T2
@@ -1041,516 +994,444 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "end-to-end accounting workflow" |
-| task_label | "other" [proposed: bookkeeping and accounting] (p. 17 ✓) |
-| soc_major_group | "13" (p. 17 ✓) |
-| task_structure | "open_ended" (p. 18 ✓) |
-| task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | "Field data tracking time allocation." |
+| task_name | "End-to-end accounting workflows" |
+| task_label | null (p. 17 ✓) |
+| soc_major_group | "13" (p. 8 ✓) |
+| task_structure | null (p. 17 ✓) |
+| task_embodiment | "remote" (p. 9 ✓) |
+| task_notes | "Observational field data of internal accountants' work over time." |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Earlier time period" |
+| arm_label | "Earlier time periods" |
 | is_baseline | true |
-| control_type | "no_ai_prior" (p. 19 ✓) |
+| control_type | "other" (p. 19 ✓) |
 | sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
+| sample_expertise | "expert" (p. 17 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 18 ✓) |
+| countries | ["United States"] (p. 18 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Earlier period in the platform's deployment with less AI integration/experience" (p. 19 ✓) |
+| arm_description | "Earlier months in the observation period" (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 19 ✓) |
-| ai_role | "none" (p. 19 ✓) |
-| is_agentic | null (p. 19 ✓) |
-| ai_measure | null (p. 19 ✓) |
+| ai_model | "Partner Firm's GenAI technology" (p. 18 ✓) |
+| ai_role | "human_review" (p. 18 ✓) |
+| ai_use_required | "required" (p. 18 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "observed_usage" (p. 19 ✓) |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Later time period" |
+| arm_label | "Later time periods" |
 | is_baseline | false |
 | control_type | null (p. 19 ✓) |
 | sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
+| sample_expertise | "expert" (p. 17 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 18 ✓) |
+| countries | ["United States"] (p. 18 ✓) |
 | n_arm | null (p. 19 ✓) |
-| arm_description | "Later period in the platform's deployment with more AI integration/experience" (p. 19 ✓) |
+| arm_description | "Later months in the observation period as the workflow matured" (p. 19 ✓) |
 | arm_notes | null |
-| ai_model | "Partner Firm's GenAI-enabled accounting platform" (p. 3 ✓) |
-| ai_role | "ai_advice" (p. 18 ✓) |
+| ai_model | "Partner Firm's GenAI technology" (p. 18 ✓) |
+| ai_role | "human_review" (p. 18 ✓) |
+| ai_use_required | "required" (p. 18 ✓) |
 | is_agentic | false (p. 18 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
+| ai_measure | "observed_usage" (p. 19 ✓) |
 
 ### Task T3
 
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "SME client financial reporting" |
-| task_label | "other" [proposed: financial reporting] (p. 21 ✓) |
-| soc_major_group | "13" (p. 3 ✓) |
-| task_structure | "open_ended" (p. 22 ✓) |
-| task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "Firm-level outcomes." |
+| task_name | "Financial reporting for SME clients" |
+| task_label | null (p. 23 ✓) |
+| soc_major_group | "13" (p. 18 ✓) |
+| task_structure | null (p. 23 ✓) |
+| task_embodiment | "remote" (p. 17 ✓) |
+| task_notes | "Measures firm-month level financial reporting quality (unique accounts, recording lag) before and after AI adoption." |
 
 **Arm C3**
 
 | field | value |
 |---|---|
 | arm_id | "C3" |
-| arm_label | "Pre-AI Adoption" |
+| arm_label | "Before AI adoption" |
 | is_baseline | true |
-| control_type | "no_ai_prior" (p. 21 ✓) |
-| sample_population | "US private companies" (p. 18 ✓) |
+| control_type | "no_ai_prior" (p. 23 ✓) |
+| sample_population | "US private firms served by boutique accounting teams" (p. 18 ✓) |
 | sample_population_type | "recipients" (p. 18 ✓) |
-| sample_expertise | "not_applicable" (p. 18 ✓) |
+| sample_expertise | "expert" (p. 18 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["US"] (p. 18 ✓) |
-| n_arm | null (p. 21 ✓) |
-| arm_description | "Months before the client started using the Partner Firm's AI system" (p. 21 ✓) |
+| countries | ["United States"] (p. 18 ✓) |
+| n_arm | null (p. 23 ✓) |
+| arm_description | "Before utilizing the GenAI accounting platform" (p. 23 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 21 ✓) |
-| ai_role | "none" (p. 21 ✓) |
-| is_agentic | null (p. 21 ✓) |
-| ai_measure | null (p. 21 ✓) |
+| ai_model | null |
+| ai_role | "none" (p. 23 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T3**
 
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "Post-AI Adoption" |
+| arm_label | "After AI adoption" |
 | is_baseline | false |
-| control_type | null (p. 21 ✓) |
-| sample_population | "US private companies" (p. 18 ✓) |
+| control_type | null (p. 23 ✓) |
+| sample_population | "US private firms served by boutique accounting teams" (p. 18 ✓) |
 | sample_population_type | "recipients" (p. 18 ✓) |
-| sample_expertise | "not_applicable" (p. 18 ✓) |
+| sample_expertise | "expert" (p. 18 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 18 ✓) |
-| countries | ["US"] (p. 18 ✓) |
-| n_arm | null (p. 21 ✓) |
-| arm_description | "Months after the client started using the Partner Firm's AI system" (p. 21 ✓) |
+| countries | ["United States"] (p. 18 ✓) |
+| n_arm | null (p. 23 ✓) |
+| arm_description | "Utilization of the GenAI accounting platform" (p. 23 ✓) |
 | arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 21 ✓) |
-| ai_role | "ai_advice" (p. 18 ✓) |
+| ai_model | "Partner Firm's GenAI technology" (p. 18 ✓) |
+| ai_role | "human_review" (p. 18 ✓) |
+| ai_use_required | "required" (p. 18 ✓) |
 | is_agentic | false (p. 18 ✓) |
-| ai_measure | "adoption" (p. 21 ✓) |
+| ai_measure | "adoption" (p. 23 ✓) |
 
 ### Task T4
 
 | field | value |
 |---|---|
 | task_id | "T4" |
-| task_name | "transaction categorization and review" |
-| task_label | "classification_detection" (p. 18 ✓) |
-| soc_major_group | "13" (p. 8 ✓) |
-| task_structure | "closed" (p. 2 ✗) |
-| task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | "Examining overrides." |
+| task_name | "Review of AI-generated transaction categorizations" |
+| task_label | "evaluating_classifying" (p. 3 ✗) |
+| soc_major_group | "13" (p. 3 ✓) |
+| task_structure | "closed" (p. 37 ✗) |
+| task_embodiment | "remote" (p. 26 ✓) |
+| task_notes | "Analysis of how often accountants override the AI, based on its confidence score." |
 
 **Arm C4**
 
 | field | value |
 |---|---|
 | arm_id | "C4" |
-| arm_label | "Low AI Confidence" |
+| arm_label | "Lower AI confidence score" |
 | is_baseline | true |
-| control_type | "other" (p. 27 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
+| control_type | "other" (p. 26 ✓) |
+| sample_population | "internal accountants at the Partner Firm" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
+| sample_expertise | "expert" (p. 26 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
-| n_arm | null (p. 27 ✓) |
-| arm_description | "AI-generated category recommendation with a lower internal confidence score" (p. 27 ✓) |
+| countries | ["United States"] (p. 18 ✓) |
+| n_arm | null (p. 26 ✓) |
+| arm_description | "AI-generated recommendation with a lower confidence score" (p. 26 ✓) |
 | arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 26 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
+| ai_model | "Partner Firm's platform" (p. 26 ✓) |
+| ai_role | "human_review" (p. 3 ✗) |
+| ai_use_required | "required" (p. 18 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "observed_usage" (p. 27 ✓) |
 
 **Arm T4**
 
 | field | value |
 |---|---|
 | arm_id | "T4" |
-| arm_label | "High AI Confidence" |
+| arm_label | "Higher AI confidence score" |
 | is_baseline | false |
-| control_type | null (p. 27 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
+| control_type | null (p. 26 ✓) |
+| sample_population | "internal accountants at the Partner Firm" (p. 8 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
+| sample_expertise | "expert" (p. 26 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
-| n_arm | null (p. 27 ✓) |
-| arm_description | "AI-generated category recommendation with a higher internal confidence score" (p. 27 ✓) |
+| countries | ["United States"] (p. 18 ✓) |
+| n_arm | null (p. 26 ✓) |
+| arm_description | "AI-generated recommendation with a higher confidence score" (p. 26 ✓) |
 | arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 26 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
+| ai_model | "Partner Firm's platform" (p. 26 ✓) |
+| ai_role | "human_review" (p. 3 ✗) |
+| ai_use_required | "required" (p. 18 ✓) |
+| is_agentic | false (p. 18 ✓) |
+| ai_measure | "observed_usage" (p. 27 ✓) |
 
 ### Task T5
 
 | field | value |
 |---|---|
 | task_id | "T5" |
-| task_name | "task-level utilization of AI for transaction and accrual accounting" |
-| task_label | "other" [proposed: accounting tasks] (p. 28 ✓) |
-| soc_major_group | "13" (p. 8 ✓) |
-| task_structure | "closed" (p. 28 ✓) |
+| task_name | "Accounting for accruals (prepaid and accrued expenses)" |
+| task_label | "analytical_problem_solving" (p. 29 ✓) |
+| soc_major_group | "13" (p. 29 ✓) |
+| task_structure | "closed" (p. 37 ✓) |
 | task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | "Observing utilization rates across tasks." |
+| task_notes | "Analysis of the share of accrual journal entries initially generated by the AI." |
 
 **Arm C5**
 
 | field | value |
 |---|---|
 | arm_id | "C5" |
-| arm_label | "Less Experienced" |
+| arm_label | "Earlier months (AI Utilization)" |
 | is_baseline | true |
-| control_type | "other" (p. 28 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
-| n_arm | null (p. 28 ✓) |
-| arm_description | "GenAI platform use by accountants with less experience" (p. 28 ✓) |
+| control_type | "other" (p. 29 ✓) |
+| sample_population | "SME clients of the Partner Firm" (p. 25 ✓) |
+| sample_population_type | "recipients" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 29 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✗) |
+| countries | ["United States"] (p. 18 ✓) |
+| n_arm | null (p. 29 ✓) |
+| arm_description | "Earlier months in the observation period" (p. 29 ✓) |
 | arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 25 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
+| ai_model | "Partner Firm's platform" (p. 37 ✓) |
+| ai_role | "human_review" (p. 25 ✓) |
+| ai_use_required | "optional" (p. 29 ✓) |
+| is_agentic | false (p. 25 ✓) |
+| ai_measure | "observed_usage" (p. 29 ✓) |
 
 **Arm T5**
 
 | field | value |
 |---|---|
 | arm_id | "T5" |
-| arm_label | "More Experienced" |
-| is_baseline | false |
-| control_type | null (p. 28 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
-| n_arm | null (p. 28 ✓) |
-| arm_description | "GenAI platform use by accountants with more experience" (p. 28 ✓) |
-| arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 25 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
-
-**Arm C6**
-
-| field | value |
-|---|---|
-| arm_id | "C6" |
-| arm_label | "Non-CPA" |
-| is_baseline | true |
-| control_type | "other" (p. 28 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
-| n_arm | null (p. 28 ✓) |
-| arm_description | "GenAI platform use by non-CPA accountants" (p. 28 ✓) |
-| arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 25 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
-
-**Arm T6**
-
-| field | value |
-|---|---|
-| arm_id | "T6" |
-| arm_label | "CPA" |
-| is_baseline | false |
-| control_type | null (p. 28 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
-| n_arm | null (p. 28 ✓) |
-| arm_description | "GenAI platform use by CPA accountants" (p. 28 ✓) |
-| arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 25 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
-
-**Arm C7**
-
-| field | value |
-|---|---|
-| arm_id | "C7" |
-| arm_label | "Earlier time period" |
-| is_baseline | true |
-| control_type | "other" (p. 29 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
-| n_arm | null (p. 29 ✓) |
-| arm_description | "GenAI platform use in earlier months" (p. 29 ✓) |
-| arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 25 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
-
-**Arm T7**
-
-| field | value |
-|---|---|
-| arm_id | "T7" |
-| arm_label | "Later time period" |
+| arm_label | "Later months (AI Utilization)" |
 | is_baseline | false |
 | control_type | null (p. 29 ✓) |
-| sample_population | "internal accountants employed by the Partner Firm" (p. 8 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 8 ✓) |
-| sample_expertise | "expert" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 8 ✓) |
-| countries | ["US"] (p. 8 ✓) |
+| sample_population | "SME clients of the Partner Firm" (p. 25 ✓) |
+| sample_population_type | "recipients" (p. 3 ✓) |
+| sample_expertise | "expert" (p. 29 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 3 ✗) |
+| countries | ["United States"] (p. 18 ✓) |
 | n_arm | null (p. 29 ✓) |
-| arm_description | "GenAI platform use in later months" (p. 29 ✓) |
+| arm_description | "Later months reflecting trend in GenAI utilization" (p. 29 ✓) |
 | arm_notes | null |
-| ai_model | "Partner Firm's AI system" (p. 25 ✓) |
-| ai_role | "ai_advice" (p. 30 ✓) |
-| is_agentic | false (p. 30 ✓) |
-| ai_measure | "observed_usage" (p. 18 ✓) |
+| ai_model | "Partner Firm's platform" (p. 37 ✓) |
+| ai_role | "human_review" (p. 25 ✓) |
+| ai_use_required | "optional" (p. 29 ✓) |
+| is_agentic | false (p. 25 ✓) |
+| ai_measure | "observed_usage" (p. 29 ✓) |
 
 ### Task T6
 
 | field | value |
 |---|---|
 | task_id | "T6" |
-| task_name | "transaction classification" |
-| task_label | "classification_detection" (p. 29 ✓) |
+| task_name | "Transaction categorization experiment" |
+| task_label | "evaluating_classifying" (p. 31 ✓) |
 | soc_major_group | "13" (p. 30 ✓) |
 | task_structure | "closed" (p. 31 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | "Framed field experiment RCT." |
+| task_notes | "Framed field experiment on Prolific/Connect." |
 
-**Arm C8**
+**Arm C6**
 
 | field | value |
 |---|---|
-| arm_id | "C8" |
-| arm_label | "Manual Control" |
+| arm_id | "C6" |
+| arm_label | "Control group (No AI)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 30 ✓) |
-| sample_population | "professional accountants" (p. 30 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 30 ✓) |
+| sample_population | "professional accountants recruited via the survey provider Connect" (p. 30 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 30 ✓) |
 | sample_expertise | "expert" (p. 30 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 30 ✓) |
-| countries | ["online, unspecified"] (p. 9 ✓) |
+| countries | ["online, unspecified"] (p. 30 ✓) |
 | n_arm | 47 (p. 30 ✓) |
 | arm_description | "completed the tasks manually without automation" (p. 30 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 30 ✓) |
+| ai_model | null |
 | ai_role | "none" (p. 30 ✓) |
-| is_agentic | null (p. 30 ✓) |
-| ai_measure | null (p. 30 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
 
-**Arm T8**
+**Arm T6**
 
 | field | value |
 |---|---|
-| arm_id | "T8" |
-| arm_label | "AI-Assisted" |
+| arm_id | "T6" |
+| arm_label | "Treatment group (AI-assisted)" |
 | is_baseline | false |
 | control_type | null (p. 30 ✓) |
-| sample_population | "professional accountants" (p. 30 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 30 ✓) |
+| sample_population | "professional accountants recruited via the survey provider Connect" (p. 30 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 30 ✓) |
 | sample_expertise | "expert" (p. 30 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 30 ✓) |
-| countries | ["online, unspecified"] (p. 9 ✓) |
+| countries | ["online, unspecified"] (p. 30 ✓) |
 | n_arm | 52 (p. 30 ✓) |
 | arm_description | "received AI-generated category recommendations" (p. 30 ✓) |
 | arm_notes | null |
 | ai_model | "Partner Firm's platform" (p. 30 ✓) |
 | ai_role | "ai_advice" (p. 30 ✓) |
+| ai_use_required | "required" (p. 30 ✓) |
 | is_agentic | false (p. 30 ✓) |
 | ai_measure | "experimental_access" (p. 30 ✓) |
 
-**Arm C9**
+**Arm C7**
 
 | field | value |
 |---|---|
-| arm_id | "C9" |
-| arm_label | "Majority AI Suggestion" |
+| arm_id | "C7" |
+| arm_label | "Majority AI suggestion" |
 | is_baseline | true |
 | control_type | "other" (p. 32 ✓) |
-| sample_population | "professional accountants" (p. 30 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 30 ✓) |
+| sample_population | "professional accountants recruited via the survey provider Connect" (p. 30 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 30 ✓) |
 | sample_expertise | "expert" (p. 30 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 30 ✓) |
-| countries | ["online, unspecified"] (p. 9 ✓) |
+| countries | ["online, unspecified"] (p. 30 ✓) |
 | n_arm | null (p. 32 ✓) |
-| arm_description | "AI suggestion is the majority category across participants" (p. 32 ✓) |
+| arm_description | "AI provides the most frequently suggested (majority) category" (p. 32 ✓) |
 | arm_notes | null |
 | ai_model | "Partner Firm's platform" (p. 30 ✓) |
 | ai_role | "ai_advice" (p. 30 ✓) |
+| ai_use_required | "required" (p. 30 ✓) |
 | is_agentic | false (p. 30 ✓) |
 | ai_measure | "experimental_access" (p. 30 ✓) |
 
-**Arm T9**
+**Arm T7**
 
 | field | value |
 |---|---|
-| arm_id | "T9" |
-| arm_label | "Minority AI Suggestion" |
+| arm_id | "T7" |
+| arm_label | "Minority AI suggestion" |
 | is_baseline | false |
 | control_type | null (p. 32 ✓) |
-| sample_population | "professional accountants" (p. 30 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 30 ✓) |
+| sample_population | "professional accountants recruited via the survey provider Connect" (p. 30 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 30 ✓) |
 | sample_expertise | "expert" (p. 30 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 30 ✓) |
-| countries | ["online, unspecified"] (p. 9 ✓) |
+| countries | ["online, unspecified"] (p. 30 ✓) |
 | n_arm | null (p. 32 ✓) |
-| arm_description | "AI suggestion is a minority category across participants" (p. 32 ✓) |
+| arm_description | "AI provides a minority (less accurate) category suggestion" (p. 32 ✓) |
 | arm_notes | null |
 | ai_model | "Partner Firm's platform" (p. 30 ✓) |
 | ai_role | "ai_advice" (p. 30 ✓) |
+| ai_use_required | "required" (p. 30 ✓) |
 | is_agentic | false (p. 30 ✓) |
 | ai_measure | "experimental_access" (p. 30 ✓) |
 
 ## The assembled record and its checks
 
-6 task(s), 18 arm(s), 103 result row(s) (47 reference-arm rows, 94 marked main). Quotes found: 433/437.
+6 task(s), 14 arm(s), 91 result row(s) (41 reference-arm rows, 82 marked main). Quotes found: 365/373.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Total Clients | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (1) T otal Clients, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Total Clients | Full sample |  | main | ✓ |  |  |  | - 0.022 | 0.37 |  | Table 3, panel Panel A: Accounting labor productivity, col (1) T otal Clients, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Weekly Clients | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (2) Weekly Clients, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Weekly Clients | Full sample |  | main | ✓ |  |  |  | 0.589 ** | 0.244 | ** | Table 3, panel Panel A: Accounting labor productivity, col (2) Weekly Clients, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Billable Hours | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (3) Billable Hours, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Billable Hours | Full sample |  | main | ✓ |  |  |  | 0.227*** | 0.083 | *** | Table 3, panel Panel A: Accounting labor productivity, col (3) Billable Hours, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Non-billable Hours | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (4) Non-billable Hours, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Non-billable Hours | Full sample |  | main | ✓ |  |  |  | - 0.241 | 0.206 |  | Table 3, panel Panel A: Accounting labor productivity, col (4) Non-billable Hours, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Data Entry | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (1) Data Entry, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Data Entry | Full sample |  | main | ✓ |  |  |  | - 0.087*** | 0.028 | *** | Table 3, panel Panel B: Accounting labor allocation, col (1) Data Entry, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Financial Reporting | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (2) Financial Reporting, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Financial Reporting | Full sample |  | main | ✓ |  |  |  | - 0.066** | 0.028 | ** | Table 3, panel Panel B: Accounting labor allocation, col (2) Financial Reporting, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Financial Analysis | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (3) Financial Analysis, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Financial Analysis | Full sample |  | main | ✓ |  |  |  | - 0.032 | 0.021 |  | Table 3, panel Panel B: Accounting labor allocation, col (3) Financial Analysis, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Business Communication | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (4) Business Communication, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Business Communication | Full sample |  | main | ✓ |  |  |  | 0.060 ** | 0.017 | ** | Table 3, panel Panel B: Accounting labor allocation, col (4) Business Communication, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Quality Assurance | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (5) Quality Assurance, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Quality Assurance | Full sample |  | main | ✓ |  |  |  | 0.027** | 0.013 | ** | Table 3, panel Panel B: Accounting labor allocation (continued), col (5) Quality Assurance, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Administrative Work | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (6) Administrative Work, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Administrative Work | Full sample |  | main | ✓ |  |  |  | 0.044*** | 0.016 | *** | Table 3, panel Panel B: Accounting labor allocation (continued), col (6) Administrative Work, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Advisory Services | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (7) Advisory Services, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Advisory Services | Full sample |  | main | ✓ |  |  |  | 0.032* | 0.017 | * | Table 3, panel Panel B: Accounting labor allocation (continued), col (7) Advisory Services, row U s a g e o f A I i n A C C T |
-| T1 | C |  | Time allocated to Learning & Training | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (8) Learning & Training, row U s a g e o f A I i n A C C T |
-| T1 | T1 | C | Time allocated to Learning & Training | Full sample |  | main | ✓ |  |  |  | 0.012 | 0.019 |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (8) Learning & Training, row U s a g e o f A I i n A C C T |
-| T2 | T2 | C2 | Weekly Clients (Field Data) | Full sample |  | supporting |  |  |  |  | 0.043** | 0.018 | ** | Table 4, col (1) Weekly Clients, row τ |
-| T2 | C2 |  | Weekly Clients (Field Data) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2) Weekly Clients, row τ |
-| T2 | T2 | C2 | Weekly Clients (Field Data) | Full sample |  | main | ✓ |  |  |  | 0.039* | 0.02 | * | Table 4, col (2) Weekly Clients, row τ |
-| T2 | T2 | C2 | Auto-Categorization Time Allocation | Full sample |  | supporting |  |  |  |  | - 2.829*** | 0.194 | *** | Table 4, col (3) Auto-Categorization Time Allocation, row τ |
-| T2 | C2 |  | Auto-Categorization Time Allocation | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (4) Auto-Categorization Time Allocation, row τ |
-| T2 | T2 | C2 | Auto-Categorization Time Allocation | Full sample |  | main | ✓ |  |  |  | - 2.612*** | 0.208 | *** | Table 4, col (4) Auto-Categorization Time Allocation, row τ |
-| T3 | C3 |  | Number of Unique Accounts | Full sample | Average post-adoption | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (1) # Unique Accounts, row Post AI in FR |
-| T3 | T3 | C3 | Number of Unique Accounts | Full sample | Average post-adoption | main | ✓ |  |  |  | 0.855* | 0.49 | * | Table 6, panel Panel A. Financial reporting quality, col (1) # Unique Accounts, row Post AI in FR |
-| T3 | C3 |  | Number of Unique Accounts | Full sample | Month t+1 | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +1 |
-| T3 | T3 | C3 | Number of Unique Accounts | Full sample | Month t+1 | main | ✓ |  |  |  | 0.669 | 0.415 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +1 |
-| T3 | C3 |  | Number of Unique Accounts | Full sample | Month t+2 | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +2 |
-| T3 | T3 | C3 | Number of Unique Accounts | Full sample | Month t+2 | main | ✓ |  |  |  | 0.475 | 0.431 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +2 |
-| T3 | C3 |  | Number of Unique Accounts | Full sample | Month t+3 | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +3 |
-| T3 | T3 | C3 | Number of Unique Accounts | Full sample | Month t+3 | main | ✓ |  |  |  | 0.525 | 0.421 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +3 |
-| T3 | C3 |  | Number of Unique Accounts | Full sample | Month t+4 and beyond | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +4 |
-| T3 | T3 | C3 | Number of Unique Accounts | Full sample | Month t+4 and beyond | main | ✓ |  |  |  | 0.685 | 0.492 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +4 |
-| T3 | C3 |  | Average Days to Record Transactions | Full sample | Average post-adoption | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (2) Average Days to Record Transactions, row Post AI in FR |
-| T3 | T3 | C3 | Average Days to Record Transactions | Full sample | Average post-adoption | main | ✓ |  |  |  | - 7.519*** | 2.511 | *** | Table 6, panel Panel A. Financial reporting quality, col (2) Average Days to Record Transactions, row Post AI in FR |
-| T3 | C3 |  | Average Days to Record Transactions | Full sample | Month t+1 | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +1 |
-| T3 | T3 | C3 | Average Days to Record Transactions | Full sample | Month t+1 | main | ✓ |  |  |  | - 8.879*** | 2.238 | *** | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +1 |
-| T3 | C3 |  | Average Days to Record Transactions | Full sample | Month t+2 | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +2 |
-| T3 | T3 | C3 | Average Days to Record Transactions | Full sample | Month t+2 | main | ✓ |  |  |  | - 7.465*** | 2.281 | *** | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +2 |
-| T3 | C3 |  | Average Days to Record Transactions | Full sample | Month t+3 | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +3 |
-| T3 | T3 | C3 | Average Days to Record Transactions | Full sample | Month t+3 | main | ✓ |  |  |  | - 5.680** | 2.195 | ** | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +3 |
-| T3 | C3 |  | Average Days to Record Transactions | Full sample | Month t+4 and beyond | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +4 |
-| T3 | T3 | C3 | Average Days to Record Transactions | Full sample | Month t+4 and beyond | main | ✓ |  |  |  | - 5.300* | 3.094 | * | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +4 |
-| T3 | C3 |  | Number of Unique Accounts | Early-Stage Funding firms | Average post-adoption | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (1) Early-Stage Funding: # Unique Accounts, row Post AI in FR |
-| T3 | T3 | C3 | Number of Unique Accounts | Early-Stage Funding firms | Average post-adoption | main | ✓ |  |  |  | - 0.407 | 0.681 |  | Table 6, panel Panel B. Cross-sectional analysis, col (1) Early-Stage Funding: # Unique Accounts, row Post AI in FR |
-| T3 | C3 |  | Number of Unique Accounts | Late-Stage Funding firms | Average post-adoption | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (3) Late-Stage Funding: # Unique Accounts, row Post AI in FR |
-| T3 | T3 | C3 | Number of Unique Accounts | Late-Stage Funding firms | Average post-adoption | main | ✓ |  |  |  | 1.059*** | 0.373 | *** | Table 6, panel Panel B. Cross-sectional analysis, col (3) Late-Stage Funding: # Unique Accounts, row Post AI in FR |
-| T3 | C3 |  | Average Days to Record Transactions | Early-Stage Funding firms | Average post-adoption | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (2) Early-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
-| T3 | T3 | C3 | Average Days to Record Transactions | Early-Stage Funding firms | Average post-adoption | main | ✓ |  |  |  | - 7.418* | 3.876 | * | Table 6, panel Panel B. Cross-sectional analysis, col (2) Early-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
-| T3 | C3 |  | Average Days to Record Transactions | Late-Stage Funding firms | Average post-adoption | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (4) Late-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
-| T3 | T3 | C3 | Average Days to Record Transactions | Late-Stage Funding firms | Average post-adoption | main | ✓ |  |  |  | - 12.110*** | 3.159 | *** | Table 6, panel Panel B. Cross-sectional analysis, col (4) Late-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
-| T4 | T4 | C4 | Category Change | Full sample |  | supporting |  |  |  |  | - 0.342*** | 0.108 | *** | Table 7, panel Panel B: Conﬁdence score and human intervention, col (1) Category Change, row Conﬁdence Score |
-| T4 | T4 | C4 | Category Change | Full sample |  | supporting |  |  |  |  | - 0.362*** | 0.106 | *** | Table 7, panel Panel B: Conﬁdence score and human intervention, col (2) Category Change, row Conﬁdence Score |
-| T4 | C4 |  | Category Change | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, panel Panel B: Conﬁdence score and human intervention, col (3) Category Change, row Conﬁdence Score |
-| T4 | T4 | C4 | Category Change | Full sample |  | main | ✓ |  |  |  | - 0.368*** | 0.114 | *** | Table 7, panel Panel B: Conﬁdence score and human intervention, col (3) Category Change, row Conﬁdence Score |
-| T4 | T4 | C4 | Category Change | Accountants with more vs less experience |  | supporting |  |  |  |  | - 0.047*** | 0.016 | *** | Table 7, panel Panel C: Cross-sectional analysis, col (1) Category Change, row Experience x Conﬁdence Score |
-| T4 | T4 | C4 | Category Change | Accountants with more vs less experience |  | supporting |  |  |  |  | - 0.053*** | 0.016 | *** | Table 7, panel Panel C: Cross-sectional analysis, col (2) Category Change, row Experience x Conﬁdence Score |
-| T4 | C4 |  | Category Change | Accountants with more vs less experience |  | reference | ✓ |  |  |  |  |  |  | Table 7, panel Panel C: Cross-sectional analysis, col (3) Category Change, row Experience x Conﬁdence Score |
-| T4 | T4 | C4 | Category Change | Accountants with more vs less experience |  | main | ✓ |  |  |  | - 0.054*** | 0.017 | *** | Table 7, panel Panel C: Cross-sectional analysis, col (3) Category Change, row Experience x Conﬁdence Score |
-| T5 | C5 |  | Auto-Categorization Overall Accuracy | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (1) Auto-Categorization Overall Accuracy, row Experience |
-| T5 | T5 | C5 | Auto-Categorization Overall Accuracy | Full sample |  | main | ✓ |  |  |  | 0.032** | 0.011 | ** | Table 8, panel Panel A: AI utilization and accountant characteristics, col (1) Auto-Categorization Overall Accuracy, row Experience |
-| T5 | C5 |  | Software Utilization (Bank Transaction) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (2) Software Utilization (Bank Transaction), row Experience |
-| T5 | T5 | C5 | Software Utilization (Bank Transaction) | Full sample |  | main | ✓ |  |  |  | 0.024*** | 0.004 | *** | Table 8, panel Panel A: AI utilization and accountant characteristics, col (2) Software Utilization (Bank Transaction), row Experience |
-| T5 | C5 |  | Prepaid Expense Utilization | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (3) Prepaid Expense Utilization, row Experience |
-| T5 | T5 | C5 | Prepaid Expense Utilization | Full sample |  | main | ✓ |  |  |  | - 0.015** | 0.006 | ** | Table 8, panel Panel A: AI utilization and accountant characteristics, col (3) Prepaid Expense Utilization, row Experience |
-| T5 | C6 |  | Auto-Categorization Overall Accuracy | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (1) Auto-Categorization Overall Accuracy, row CPA |
-| T5 | T6 | C6 | Auto-Categorization Overall Accuracy | Full sample |  | main | ✓ |  |  |  | - 0.073* | 0.035 | * | Table 8, panel Panel A: AI utilization and accountant characteristics, col (1) Auto-Categorization Overall Accuracy, row CPA |
-| T5 | C6 |  | Software Utilization (Bank Transaction) | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (2) Software Utilization (Bank Transaction), row CPA |
-| T5 | T6 | C6 | Software Utilization (Bank Transaction) | Full sample |  | main | ✓ |  |  |  | - 0.032 | 0.048 |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (2) Software Utilization (Bank Transaction), row CPA |
-| T5 | C6 |  | Prepaid Expense Utilization | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (3) Prepaid Expense Utilization, row CPA |
-| T5 | T6 | C6 | Prepaid Expense Utilization | Full sample |  | main | ✓ |  |  |  | - 0.029 | 0.057 |  | Table 8, panel Panel A: AI utilization and accountant characteristics, col (3) Prepaid Expense Utilization, row CPA |
-| T5 | C7 |  | Prepaid Expense Utilization | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (1) Prepaid-Expense Utilization, row τ |
-| T5 | T7 | C7 | Prepaid Expense Utilization | Full sample |  | main | ✓ |  |  |  | 0.045*** | 0.005 | *** | Table 8, panel Panel B: AI utilization over time, col (1) Prepaid-Expense Utilization, row τ |
-| T5 | T7 | C7 | Prepaid Expense Utilization | Full sample |  | supporting |  |  |  |  | 0.068*** | 0.012 | *** | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ |
-| T5 | C7 |  | Accrued Expense Utilization | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (2) Accrued Expense Utilization, row τ |
-| T5 | T7 | C7 | Accrued Expense Utilization | Full sample |  | main | ✓ |  |  |  | 0.045** | 0.014 | ** | Table 8, panel Panel B: AI utilization over time, col (2) Accrued Expense Utilization, row τ |
-| T5 | T7 | C7 | Accrued Expense Utilization | Full sample |  | supporting |  |  |  |  | 0.060*** | 0.012 | *** | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ |
-| T5 | C7 |  | Prepaid Expense Utilization | More vs less experienced accountants |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x Experience |
-| T5 | T7 | C7 | Prepaid Expense Utilization | More vs less experienced accountants |  | main | ✓ |  |  |  | - 0.002** | 0.001 | ** | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x Experience |
-| T5 | C7 |  | Accrued Expense Utilization | More vs less experienced accountants |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x Experience |
-| T5 | T7 | C7 | Accrued Expense Utilization | More vs less experienced accountants |  | main | ✓ |  |  |  | - 0.004 | 0.002 |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x Experience |
-| T5 | C7 |  | Prepaid Expense Utilization | CPA vs non-CPA accountants |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x CPA |
-| T5 | T7 | C7 | Prepaid Expense Utilization | CPA vs non-CPA accountants |  | main | ✓ |  |  |  | - 0.003 | 0.008 |  | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x CPA |
-| T5 | C7 |  | Accrued Expense Utilization | CPA vs non-CPA accountants |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x CPA |
-| T5 | T7 | C7 | Accrued Expense Utilization | CPA vs non-CPA accountants |  | main | ✓ |  |  |  | 0.024 | 0.029 |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x CPA |
-| T6 | C8 |  | Accuracy | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (1) Accuracy, row AI in Platform |
-| T6 | T8 | C8 | Accuracy | Full sample |  | main | ✓ |  |  |  | 0.175*** | 0.024 | *** | Table 10, col (1) Accuracy, row AI in Platform |
-| T6 | C8 |  | Duration | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (2) Duration, row AI in Platform |
-| T6 | T8 | C8 | Duration | Full sample |  | main | ✓ |  |  |  | 92.36 | 320.3 |  | Table 10, col (2) Duration, row AI in Platform |
-| T6 | C8 |  | Review time | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (3) Review, row AI in Platform |
-| T6 | T8 | C8 | Review time | Full sample |  | main | ✓ |  |  |  | 172.8 | 109.6 |  | Table 10, col (3) Review, row AI in Platform |
-| T6 | C8 |  | Efficiency | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (4) Efﬁciency, row AI in Platform |
-| T6 | T8 | C8 | Efficiency | Full sample |  | main | ✓ |  |  |  | - 10.20** | 5.073 | ** | Table 10, col (4) Efﬁciency, row AI in Platform |
-| T6 | T9 | C9 | Minority Chosen | Full sample |  | supporting |  |  |  |  | 0.750*** | 0.0324 | *** | Table 11, col (1) Minority Chosen, row Minority |
-| T6 | C9 |  | Minority Chosen | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (2) Minority Chosen, row Minority |
-| T6 | T9 | C9 | Minority Chosen | Full sample |  | main | ✓ |  |  |  | 0.611*** | 0.0491 | *** | Table 11, col (2) Minority Chosen, row Minority |
+| T1 | C |  | Total Clients | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (1) T otal Clients, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Total Clients | full sample |  | main | ✓ |  |  |  | -0.022 | 0.37 |  | Table 3, panel Panel A: Accounting labor productivity, col (1) T otal Clients, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Weekly Clients | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (2) Weekly Clients, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Weekly Clients | full sample |  | main | ✓ |  |  |  | 0.589** | 0.244 | ** | Table 3, panel Panel A: Accounting labor productivity, col (2) Weekly Clients, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Billable Hours | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (3) Billable Hours, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Billable Hours | full sample |  | main | ✓ |  |  |  | 0.227*** | 0.083 | *** | Table 3, panel Panel A: Accounting labor productivity, col (3) Billable Hours, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Non-billable Hours | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel A: Accounting labor productivity, col (4) Non-billable Hours, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Non-billable Hours | full sample |  | main | ✓ |  |  |  | -0.241 | 0.206 |  | Table 3, panel Panel A: Accounting labor productivity, col (4) Non-billable Hours, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Data Entry | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (1) Data Entry, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Data Entry | full sample |  | main | ✓ |  |  |  | -0.087*** | 0.028 | *** | Table 3, panel Panel B: Accounting labor allocation, col (1) Data Entry, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Financial Reporting | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (2) Financial Reporting, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Financial Reporting | full sample |  | main | ✓ |  |  |  | -0.066** | 0.028 | ** | Table 3, panel Panel B: Accounting labor allocation, col (2) Financial Reporting, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Financial Analysis | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (3) Financial Analysis, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Financial Analysis | full sample |  | main | ✓ |  |  |  | -0.032 | 0.021 |  | Table 3, panel Panel B: Accounting labor allocation, col (3) Financial Analysis, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Business Communication | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation, col (4) Business Communication, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Business Communication | full sample |  | main | ✓ |  |  |  | 0.060** | 0.017 | ** | Table 3, panel Panel B: Accounting labor allocation, col (4) Business Communication, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Quality Assurance | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (5) Quality Assurance, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Quality Assurance | full sample |  | main | ✓ |  |  |  | 0.027** | 0.013 | ** | Table 3, panel Panel B: Accounting labor allocation (continued), col (5) Quality Assurance, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Administrative Work | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (6) Administrative Work, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Administrative Work | full sample |  | main | ✓ |  |  |  | 0.044*** | 0.016 | *** | Table 3, panel Panel B: Accounting labor allocation (continued), col (6) Administrative Work, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Advisory Services | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (7) Advisory Services, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Advisory Services | full sample |  | main | ✓ |  |  |  | 0.032* | 0.017 | * | Table 3, panel Panel B: Accounting labor allocation (continued), col (7) Advisory Services, row U s a g e o f A I i n A C C T |
+| T1 | C |  | Learning & Training | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (8) Learning & Training, row U s a g e o f A I i n A C C T |
+| T1 | T1 | C | Learning & Training | full sample |  | main | ✓ |  |  |  | 0.012 | 0.019 |  | Table 3, panel Panel B: Accounting labor allocation (continued), col (8) Learning & Training, row U s a g e o f A I i n A C C T |
+| T2 | C2 |  | Weekly Clients (Field) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2) Weekly Clients, row τ |
+| T2 | T2 | C2 | Weekly Clients (Field) | full sample |  | main | ✓ |  |  |  | 0.039* | 0.02 | * | Table 4, col (2) Weekly Clients, row τ |
+| T2 | T2 | C2 | Weekly Clients (Field) | full sample |  | supporting |  |  |  |  | 0.043** | 0.018 | ** | Table 4, col (1) Weekly Clients, row τ |
+| T2 | C2 |  | Auto-Categorization Time Allocation | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (4) Auto-Categorization Time Allocation, row τ |
+| T2 | T2 | C2 | Auto-Categorization Time Allocation | full sample |  | main | ✓ |  |  |  | -2.612*** | 0.208 | *** | Table 4, col (4) Auto-Categorization Time Allocation, row τ |
+| T2 | T2 | C2 | Auto-Categorization Time Allocation | full sample |  | supporting |  |  |  |  | -2.829*** | 0.194 | *** | Table 4, col (3) Auto-Categorization Time Allocation, row τ |
+| T3 | C3 |  | # Unique Accounts | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (1) # Unique Accounts, row Post AI in FR |
+| T3 | T3 | C3 | # Unique Accounts | full sample |  | main | ✓ |  |  |  | 0.855* | 0.49 | * | Table 6, panel Panel A. Financial reporting quality, col (1) # Unique Accounts, row Post AI in FR |
+| T3 | C3 |  | # Unique Accounts | full sample | month 1 (t+1) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +1 |
+| T3 | T3 | C3 | # Unique Accounts | full sample | month 1 (t+1) | main | ✓ |  |  |  | 0.669 | 0.415 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +1 |
+| T3 | C3 |  | # Unique Accounts | full sample | month 2 (t+2) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +2 |
+| T3 | T3 | C3 | # Unique Accounts | full sample | month 2 (t+2) | main | ✓ |  |  |  | 0.475 | 0.431 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +2 |
+| T3 | C3 |  | # Unique Accounts | full sample | month 3 (t+3) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +3 |
+| T3 | T3 | C3 | # Unique Accounts | full sample | month 3 (t+3) | main | ✓ |  |  |  | 0.525 | 0.421 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +3 |
+| T3 | C3 |  | # Unique Accounts | full sample | month 4 and beyond (t+4) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +4 |
+| T3 | T3 | C3 | # Unique Accounts | full sample | month 4 and beyond (t+4) | main | ✓ |  |  |  | 0.685 | 0.492 |  | Table 6, panel Panel A. Financial reporting quality, col (3) # Unique Accounts, row Post AI in FR t +4 |
+| T3 | C3 |  | Average Days to Record Transactions | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (2) Average Days to Record Transactions, row Post AI in FR |
+| T3 | T3 | C3 | Average Days to Record Transactions | full sample |  | main | ✓ |  |  |  | -7.519*** | 2.511 | *** | Table 6, panel Panel A. Financial reporting quality, col (2) Average Days to Record Transactions, row Post AI in FR |
+| T3 | C3 |  | Average Days to Record Transactions | full sample | month 1 (t+1) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +1 |
+| T3 | T3 | C3 | Average Days to Record Transactions | full sample | month 1 (t+1) | main | ✓ |  |  |  | -8.879*** | 2.238 | *** | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +1 |
+| T3 | C3 |  | Average Days to Record Transactions | full sample | month 2 (t+2) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +2 |
+| T3 | T3 | C3 | Average Days to Record Transactions | full sample | month 2 (t+2) | main | ✓ |  |  |  | -7.465*** | 2.281 | *** | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +2 |
+| T3 | C3 |  | Average Days to Record Transactions | full sample | month 3 (t+3) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +3 |
+| T3 | T3 | C3 | Average Days to Record Transactions | full sample | month 3 (t+3) | main | ✓ |  |  |  | -5.680** | 2.195 | ** | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +3 |
+| T3 | C3 |  | Average Days to Record Transactions | full sample | month 4 and beyond (t+4) | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +4 |
+| T3 | T3 | C3 | Average Days to Record Transactions | full sample | month 4 and beyond (t+4) | main | ✓ |  |  |  | -5.300* | 3.094 | * | Table 6, panel Panel A. Financial reporting quality, col (4) Average Days to Record Transactions, row Post AI in FR t +4 |
+| T3 | C3 |  | # Unique Accounts | early-stage funding |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (1) Early-Stage Funding: # Unique Accounts, row Post AI in FR |
+| T3 | T3 | C3 | # Unique Accounts | early-stage funding |  | main | ✓ |  |  |  | -0.407 | 0.681 |  | Table 6, panel Panel B. Cross-sectional analysis, col (1) Early-Stage Funding: # Unique Accounts, row Post AI in FR |
+| T3 | C3 |  | Average Days to Record Transactions | early-stage funding |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (2) Early-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
+| T3 | T3 | C3 | Average Days to Record Transactions | early-stage funding |  | main | ✓ |  |  |  | -7.418* | 3.876 | * | Table 6, panel Panel B. Cross-sectional analysis, col (2) Early-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
+| T3 | C3 |  | # Unique Accounts | late-stage funding |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (3) Late-Stage Funding: # Unique Accounts, row Post AI in FR |
+| T3 | T3 | C3 | # Unique Accounts | late-stage funding |  | main | ✓ |  |  |  | 1.059*** | 0.373 | *** | Table 6, panel Panel B. Cross-sectional analysis, col (3) Late-Stage Funding: # Unique Accounts, row Post AI in FR |
+| T3 | C3 |  | Average Days to Record Transactions | late-stage funding |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel B. Cross-sectional analysis, col (4) Late-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
+| T3 | T3 | C3 | Average Days to Record Transactions | late-stage funding |  | main | ✓ |  |  |  | -12.110*** | 3.159 | *** | Table 6, panel Panel B. Cross-sectional analysis, col (4) Late-Stage Funding: Average Days to Record Transactions, row Post AI in FR |
+| T4 | C4 |  | Category Change | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, panel Panel B: Conﬁdence score and human intervention, col (3) Category Change, row Conﬁdence Score |
+| T4 | T4 | C4 | Category Change | full sample |  | main | ✓ |  |  |  | -0.368*** | 0.114 | *** | Table 7, panel Panel B: Conﬁdence score and human intervention, col (3) Category Change, row Conﬁdence Score |
+| T4 | T4 | C4 | Category Change | full sample |  | supporting |  |  |  |  | -0.342*** | 0.108 | *** | Table 7, panel Panel B: Conﬁdence score and human intervention, col (1) Category Change, row Conﬁdence Score |
+| T4 | T4 | C4 | Category Change | full sample |  | supporting |  |  |  |  | -0.362*** | 0.106 | *** | Table 7, panel Panel B: Conﬁdence score and human intervention, col (2) Category Change, row Conﬁdence Score |
+| T4 | C4 |  | Category Change | higher experience vs lower experience |  | reference | ✓ |  |  |  |  |  |  | Table 7, panel Panel C: Cross-sectional analysis, col (3) Category Change, row Experience x Conﬁdence Score |
+| T4 | T4 | C4 | Category Change | higher experience vs lower experience |  | main | ✓ |  |  |  | -0.054*** | 0.017 | *** | Table 7, panel Panel C: Cross-sectional analysis, col (3) Category Change, row Experience x Conﬁdence Score |
+| T4 | T4 | C4 | Category Change | higher experience vs lower experience |  | supporting |  |  |  |  | -0.047*** | 0.016 | *** | Table 7, panel Panel C: Cross-sectional analysis, col (1) Category Change, row Experience x Conﬁdence Score |
+| T4 | T4 | C4 | Category Change | higher experience vs lower experience |  | supporting |  |  |  |  | -0.053*** | 0.016 | *** | Table 7, panel Panel C: Cross-sectional analysis, col (2) Category Change, row Experience x Conﬁdence Score |
+| T5 | C5 |  | Prepaid-Expense Utilization | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (1) Prepaid-Expense Utilization, row τ |
+| T5 | T5 | C5 | Prepaid-Expense Utilization | full sample |  | main | ✓ |  |  |  | 0.045*** | 0.005 | *** | Table 8, panel Panel B: AI utilization over time, col (1) Prepaid-Expense Utilization, row τ |
+| T5 | T5 | C5 | Prepaid-Expense Utilization | full sample |  | supporting |  |  |  |  | 0.068*** | 0.012 | *** | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ |
+| T5 | C5 |  | Accrued Expense Utilization | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (2) Accrued Expense Utilization, row τ |
+| T5 | T5 | C5 | Accrued Expense Utilization | full sample |  | main | ✓ |  |  |  | 0.045** | 0.014 | ** | Table 8, panel Panel B: AI utilization over time, col (2) Accrued Expense Utilization, row τ |
+| T5 | T5 | C5 | Accrued Expense Utilization | full sample |  | supporting |  |  |  |  | 0.060*** | 0.012 | *** | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ |
+| T5 | C5 |  | Prepaid-Expense Utilization | higher experience vs lower experience |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x Experience |
+| T5 | T5 | C5 | Prepaid-Expense Utilization | higher experience vs lower experience |  | main | ✓ |  |  |  | -0.002** | 0.001 | ** | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x Experience |
+| T5 | C5 |  | Accrued Expense Utilization | higher experience vs lower experience |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x Experience |
+| T5 | T5 | C5 | Accrued Expense Utilization | higher experience vs lower experience |  | main | ✓ |  |  |  | -0.004 | 0.002 |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x Experience |
+| T5 | C5 |  | Prepaid-Expense Utilization | CPA vs non-CPA |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x CPA |
+| T5 | T5 | C5 | Prepaid-Expense Utilization | CPA vs non-CPA |  | main | ✓ |  |  |  | -0.003 | 0.008 |  | Table 8, panel Panel B: AI utilization over time, col (3) Prepaid-Expense Utilization, row τ x CPA |
+| T5 | C5 |  | Accrued Expense Utilization | CPA vs non-CPA |  | reference | ✓ |  |  |  |  |  |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x CPA |
+| T5 | T5 | C5 | Accrued Expense Utilization | CPA vs non-CPA |  | main | ✓ |  |  |  | 0.024 | 0.029 |  | Table 8, panel Panel B: AI utilization over time, col (4) Accrued Expense Utilization, row τ x CPA |
+| T6 | C6 |  | Accuracy | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (1) Accuracy, row AI in Platform |
+| T6 | T6 | C6 | Accuracy | full sample |  | main | ✓ |  |  |  | 0.175*** | 0.024 | *** | Table 10, col (1) Accuracy, row AI in Platform |
+| T6 | C6 |  | Duration | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (2) Duration, row AI in Platform |
+| T6 | T6 | C6 | Duration | full sample |  | main | ✓ |  |  |  | 92.36 | 320.3 |  | Table 10, col (2) Duration, row AI in Platform |
+| T6 | C6 |  | Review | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (3) Review, row AI in Platform |
+| T6 | T6 | C6 | Review | full sample |  | main | ✓ |  |  |  | 172.8 | 109.6 |  | Table 10, col (3) Review, row AI in Platform |
+| T6 | C6 |  | Efficiency | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 10, col (4) Efﬁciency, row AI in Platform |
+| T6 | T6 | C6 | Efficiency | full sample |  | main | ✓ |  |  |  | -10.20** | 5.073 | ** | Table 10, col (4) Efﬁciency, row AI in Platform |
+| T6 | C7 |  | Minority Chosen | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 11, col (2) Minority Chosen, row Minority |
+| T6 | T7 | C7 | Minority Chosen | full sample |  | main | ✓ |  |  |  | 0.611*** | 0.0491 | *** | Table 11, col (2) Minority Chosen, row Minority |
+| T6 | T7 | C7 | Minority Chosen | full sample |  | supporting |  |  |  |  | 0.750*** | 0.0324 | *** | Table 11, col (1) Minority Chosen, row Minority |
 
-### Checks: 5 failing, 175 warnings
+### Checks: 17 failing, 228 warnings
 
-- **fail** `study.scale` quote_not_found: quote not found in the PDF text (p. 2): "This microlevel perspective is critical for understanding not just whether GenAI affects accounting, but how it does so "
-- **fail** `study.focus_topic` quote_not_found: quote not found in the PDF text (p. 2): "understanding not just whether GenAI affects accounting, but how it does so through changes in task allocation, producti"
-- **fail** `study.focus_dimension` quote_not_found: quote not found in the PDF text (p. 2): "understanding not just whether GenAI affects accounting, but how it does so through changes in task allocation, producti"
-- **fail** `tasks[3].task_structure` quote_not_found: quote not found in the PDF text (p. 2): "category recommendation with a lower internal confidence score"
-- **fail** `study.sample_size` number_not_in_quote: sample_size = 277 does not appear in its quote
+- **fail** `tasks[3].task_label` quote_not_found: quote not found in the PDF text (p. 3): "accountants reviewed and finalized AI-generated transaction categorizations"
+- **fail** `tasks[3].task_structure` quote_not_found: quote not found in the PDF text (p. 37): "accountants reviewed and finalized AI-generated transaction categorizations... final confirmed category"
+- **fail** `tasks[3].knowledge_education` quote_not_found: quote not found in the PDF text (p. 3): "accountants reviewed and finalized AI-generated transaction categorizations"
+- **fail** `tasks[3].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 37): "accountants reviewed and finalized AI-generated transaction categorizations... final confirmed category"
+- **fail** `tasks[3].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 3): "accountants reviewed and finalized AI-generated transaction categorizations"
+- **fail** `tasks[3].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 3): "accountants reviewed and finalized AI-generated transaction categorizations"
+- **fail** `tasks[4].arms[0].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 3): "SME clients of the Partner Firm"
+- **fail** `tasks[4].arms[1].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 3): "SME clients of the Partner Firm"
+- **fail** `tasks[0].results[9].effect:se` number_not_in_quote: se = 0.028 does not appear in its quote
+- **fail** `tasks[2].results[3].effect:effect_value` number_not_in_quote: effect_value = 0.669 does not appear in its quote
+- **fail** `tasks[2].results[5].effect:effect_value` number_not_in_quote: effect_value = 0.475 does not appear in its quote
+- **fail** `tasks[2].results[7].effect:effect_value` number_not_in_quote: effect_value = 0.525 does not appear in its quote
+- **fail** `tasks[2].results[9].effect:effect_value` number_not_in_quote: effect_value = 0.685 does not appear in its quote
+- **fail** `tasks[2].results[13].effect:effect_value` number_not_in_quote: effect_value = -8.879 does not appear in its quote
+- **fail** `tasks[2].results[15].effect:effect_value` number_not_in_quote: effect_value = -7.465 does not appear in its quote
+- **fail** `tasks[2].results[17].effect:effect_value` number_not_in_quote: effect_value = -5.68 does not appear in its quote
+- **fail** `tasks[2].results[19].effect:effect_value` number_not_in_quote: effect_value = -5.3 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 425 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.37 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 1038 is on the cited page but not in the quote
@@ -1560,7 +1441,6 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 - **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 1038 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.206 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 1038 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
 - **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 1038 is on the cited page but not in the quote
 - **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.028 is on the cited page but not in the quote
 - **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 1038 is on the cited page but not in the quote
@@ -1575,15 +1455,15 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 - **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.017 is on the cited page but not in the quote
 - **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 1038 is on the cited page but not in the quote
 - **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.019 is on the cited page but not in the quote
-- **warn** `tasks[1].results[0].effect:n_obs` number_on_page_not_in_quote: n_obs = 525 is on the cited page but not in the quote
-- **warn** `tasks[1].results[0].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 525 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
 - **warn** `tasks[1].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 525 is on the cited page but not in the quote
-- **warn** `tasks[1].results[2].effect:se` number_on_page_not_in_quote: se = 0.02 is on the cited page but not in the quote
-- **warn** `tasks[1].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 1031 is on the cited page but not in the quote
-- **warn** `tasks[1].results[3].effect:se` number_on_page_not_in_quote: se = 0.194 is on the cited page but not in the quote
-- **warn** `tasks[1].results[5].effect:n_obs` n_not_in_quote: n_obs = 1031 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[1].results[5].effect:se` number_on_page_not_in_quote: se = 0.208 is on the cited page but not in the quote
-- **warn** `tasks[2].results[1].effect:n_obs` n_not_in_quote: n_obs = 1105 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[1].results[2].effect:se` number_on_page_not_in_quote: se = 0.018 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 1031 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:se` number_on_page_not_in_quote: se = 0.208 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 1031 is on the cited page but not in the quote
+- **warn** `tasks[1].results[5].effect:se` number_on_page_not_in_quote: se = 0.194 is on the cited page but not in the quote
+- **warn** `tasks[2].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 1105 is on the cited page but not in the quote
 - **warn** `tasks[2].results[1].effect:se` number_on_page_not_in_quote: se = 0.49 is on the cited page but not in the quote
 - **warn** `tasks[2].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 1105 is on the cited page but not in the quote
 - **warn** `tasks[2].results[3].effect:se` number_on_page_not_in_quote: se = 0.415 is on the cited page but not in the quote
@@ -1593,7 +1473,7 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 - **warn** `tasks[2].results[7].effect:se` number_on_page_not_in_quote: se = 0.421 is on the cited page but not in the quote
 - **warn** `tasks[2].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 1105 is on the cited page but not in the quote
 - **warn** `tasks[2].results[9].effect:se` number_on_page_not_in_quote: se = 0.492 is on the cited page but not in the quote
-- **warn** `tasks[2].results[11].effect:n_obs` n_not_in_quote: n_obs = 1105 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[2].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 1105 is on the cited page but not in the quote
 - **warn** `tasks[2].results[11].effect:se` number_on_page_not_in_quote: se = 2.511 is on the cited page but not in the quote
 - **warn** `tasks[2].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 1105 is on the cited page but not in the quote
 - **warn** `tasks[2].results[13].effect:se` number_on_page_not_in_quote: se = 2.238 is on the cited page but not in the quote
@@ -1605,10 +1485,11 @@ Architecture diagram illustrating the workflow of the AI-enabled accounting syst
 - **warn** `tasks[2].results[19].effect:se` number_on_page_not_in_quote: se = 3.094 is on the cited page but not in the quote
 - **warn** `tasks[2].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 357 is on the cited page but not in the quote
 - **warn** `tasks[2].results[21].effect:se` number_on_page_not_in_quote: se = 0.681 is on the cited page but not in the quote
-- **warn** `tasks[2].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 510 is on the cited page but not in the quote
-- **warn** `tasks[2].results[23].effect:se` number_on_page_not_in_quote: se = 0.373 is on the cited page but not in the quote
-- **warn** `tasks[2].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 357 is on the cited page but not in the quote
-- **warn** `tasks[2].results[25].effect:se` number_on_page_not_in_quote: se = 3.876 is on the cited page but not in the quote
+- **warn** `tasks[2].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 357 is on the cited page but not in the quote
+- **warn** `tasks[2].results[23].effect:se` number_on_page_not_in_quote: se = 3.876 is on the cited page but not in the quote
+- **warn** `tasks[2].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 510 is on the cited page but not in the quote
+- **warn** `tasks[2].results[25].effect:se` number_on_page_not_in_quote: se = 0.373 is on the cited page but not in the quote
 - **warn** `tasks[2].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 510 is on the cited page but not in the quote
 - **warn** `tasks[2].results[27].effect:se` number_on_page_not_in_quote: se = 3.159 is on the cited page but not in the quote
+- **warn** `tasks[3].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 16567 is on the cited page but not in the quote
 - …

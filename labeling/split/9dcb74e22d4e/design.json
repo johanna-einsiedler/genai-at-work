@@ -3,15 +3,15 @@
   "scale": {
    "value": "micro",
    "quote": "where post k is created by individual i on day t",
-   "page": 10,
-   "_check": "page"
+   "page": 11,
+   "_check": "other_page"
   },
   "research_design": {
    "value": "natural_experiment",
-   "quote": "we leverage the natural-occurring experiment when Stack Overflow, one of the most popular online Q&A platforms, announced the restriction",
+   "quote": "we leverage the natural-occurring experiment when Stack Overflow... announced the restriction",
    "page": 2,
    "proposed": null,
-   "_check": "page"
+   "_check": "fragments"
   },
   "identification_strategy": {
    "value": "difference_in_differences",
@@ -21,21 +21,22 @@
    "_check": "page"
   },
   "experimental_design": {
-   "value": "across_person",
-   "quote": "posts on Stack Overflow correspond to a treatment group and those on the AskProgramming subreddit correspond to a control group",
-   "page": 12,
-   "_check": "page"
+   "value": "within_person",
+   "quote": "αi controls for individual fixed effects taking care of time-invariant unobservable characteristics",
+   "page": 13,
+   "_check": "other_page"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "where post k is created by individual i on day t. ... αi controls for individual fixed effects",
+   "quote": "where post k is created by individual i on day t",
    "page": 11,
    "proposed": null,
-   "_check": "fragments"
+   "_check": "other_page"
   },
   "data_source": {
    "value": [
-    "online_platform_data"
+    "online_platform_data",
+    "experimental_data"
    ],
    "quote": "We collect data from Stack Overflow and the AskProgramming community on Reddit",
    "page": 2,
@@ -44,15 +45,15 @@
   },
   "period_start_year": {
    "value": 2022,
-   "quote": "from October 1, 2022, to March 5, 2023",
-   "page": 2,
+   "quote": "we collected data from October 1, 2022, to March 5, 2023",
+   "page": 9,
    "_check": "page"
   },
   "period_start_month": 10,
   "period_end_year": {
    "value": 2023,
-   "quote": "from October 1, 2022, to March 5, 2023",
-   "page": 2,
+   "quote": "we collected data from October 1, 2022, to March 5, 2023",
+   "page": 9,
    "_check": "page"
   },
   "period_end_month": 3,
@@ -64,134 +65,140 @@
   },
   "preregistered": {
    "value": "not_stated",
-   "quote": "Unraveling the Impact: An Empirical Investigation of ChatGPT’s Exclusion from Stack Overflow",
-   "page": 1,
-   "_check": "page"
+   "quote": "",
+   "page": 0
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "Unraveling the Impact: An Empirical Investigation of ChatGPT’s Exclusion from Stack Overflow",
-   "page": 1,
-   "_check": "page"
+   "quote": "",
+   "page": 0
   },
   "focus_topic": {
    "value": "other",
    "quote": "What are the implications of a policy to restrict the use of ChatGPT on Q&A platforms?",
    "page": 2,
-   "proposed": "user-generated content quality and volume",
+   "proposed": "user content generation behavior",
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [],
-   "quote": "What are the implications of a policy to restrict the use of ChatGPT on Q&A platforms?",
-   "page": 2,
-   "proposed": null,
-   "_check": "page"
+   "quote": "",
+   "page": 0,
+   "proposed": null
   },
   "focus_dimension": {
    "value": [
     "supply"
    ],
-   "quote": "our study demonstrates that implementing a restriction on ChatGPT usage indeed impacts the content-generation behavior of Stack Overflow users",
-   "page": 3,
+   "quote": "What are the implications of a policy to restrict the use of ChatGPT on Q&A platforms?",
+   "page": 2,
    "_check": "page"
   },
-  "study_notes": "The exact number of unique users is not explicitly stated in the paper; total user-week observations are provided instead.",
+  "study_notes": "The exact number of individual human users analyzed in the main study is not stated, only total platform user counts and post-level observation counts are provided, so sample_size is set to -1.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Research design and details are explicitly stated."
+    "notes": "Research design, unit, data sources, and estimation strategy are clearly described."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Posting programming questions and answers",
+   "task_name": "asking and answering programming questions on Q&A platforms",
    "task_label": {
-    "value": "programming",
-    "quote": "Users can ask questions, provide answers, and engage in discussions on various programming topics.",
+    "value": "analytical_problem_solving",
+    "quote": "seeking solutions to coding and software development challenges",
     "page": 8,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "designed for programmers and developers.",
+    "quote": "seeking solutions to coding and software development challenges",
     "page": 8,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "assess the perceived quality of content by the respective user communities",
-    "page": 3,
-    "_check": "page"
+    "quote": "assess the perceived quality of content from the perspective of other platform users",
+    "page": 10,
+    "_check": "other_page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "online community and Q&A platform",
-    "page": 8,
+    "quote": "online question-and-answer (Q&A) platform",
+    "page": 2,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Programming knowledge, specific language or framework details.",
-    "quote": "Users can ask questions, provide answers, and engage in discussions on various programming topics.",
-    "page": 8,
+    "value": "Users need knowledge in programming languages, frameworks, algorithms, best practices, and debugging to answer the coding problems effectively.",
+    "quote": "various programming languages, frameworks, algorithms, best practices, debugging, and other related topics",
+    "page": 9,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "The goal is to answer a specific programming question, but the path is open.",
-    "quote": "Users can ask questions, provide answers, and engage in discussions on various programming topics.",
-    "page": 8,
+    "value": "The goal is to provide a helpful answer to another user's technical question to earn upvotes and improve perceived knowledge.",
+    "quote": "offer their insights, expertise, and suggestions to help answer these questions",
+    "page": 9,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Each answer is independent of others.",
-    "quote": "who offer their insights, expertise, and suggestions to help answer these questions",
-    "page": 9,
-    "model_quote": "users... offer their insights, expertise, and suggestions to help answer these questions.",
-    "_check": "page"
+    "value": "The task consists of independent responses submitted to a forum thread, followed by delayed feedback from other users via the upvote system.",
+    "quote": "users to express their evaluation of the usefulness of answers by upvoting or downvoting them",
+    "page": 10,
+    "_check": "other_page"
    },
    "resources_context": {
-    "value": "Access to the internet, programming documentation.",
-    "quote": "valuable resource for individuals seeking solutions to coding and software development challenges.",
-    "page": 8,
+    "value": "Users access the online Q&A platform and read the question posed by another user to contextualize their answer.",
+    "quote": "individuals can ask programming and software development questions",
+    "page": 9,
     "_check": "page"
    },
-   "task_notes": "Task involves posting questions and answers on Stack Overflow and AskProgramming subreddit.",
+   "task_notes": "Stack Overflow restricted ChatGPT, whereas the AskProgramming subreddit did not.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Stack Overflow (AI restricted)",
+     "arm_label": "Stack Overflow",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_after",
-      "quote": "Stack Overflow platform after the ChatGPT restriction",
-      "page": 11,
+      "quote": "Stack Overflow decided to prohibit ChatGPT-generated content on its platform",
+      "page": 8,
       "proposed": null
      },
      "sample_population": {
-      "value": "programmers and developers",
-      "quote": "popular online community and Q&A platform designed for programmers and developers",
+      "value": "users of Stack Overflow",
+      "quote": "users of Stack Overflow",
       "page": 8,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "The community consists of programmers, developers, and enthusiasts who offer their insights",
-      "page": 9,
+      "quote": "programmers and developers",
+      "page": 8,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "The community consists of programmers, developers, and enthusiasts who offer their insights",
+      "quote": "programmers, developers, and enthusiasts",
       "page": 9,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "popular online community and Q&A platform",
+      "quote": "online community and Q&A platform",
       "page": 8,
       "_check": "page"
      },
@@ -205,130 +212,138 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "Observations 541,897",
-      "page": 10
+      "quote": "",
+      "page": 0
      },
      "arm_description": {
-      "value": "Stack Overflow platform after the ChatGPT restriction",
-      "quote": "Stack Overflow platform after the ChatGPT restriction",
-      "page": 11
+      "value": "Stack Overflow implemented a restriction on the use of ChatGPT on its platform.",
+      "quote": "Stack Overflow decided to prohibit ChatGPT-generated content on its platform",
+      "page": 8
      },
-     "arm_notes": "The control group represents the same platform (Stack Overflow) but during the period when AI use was banned/restricted.",
+     "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "Stack Overflow platform after the ChatGPT restriction",
-      "page": 11,
-      "_check": "other_page"
+      "quote": "",
+      "page": 0
      },
      "ai_role": {
       "value": "none",
-      "quote": "Stack Overflow platform after the ChatGPT restriction",
-      "page": 11,
+      "quote": "Stack Overflow decided to prohibit ChatGPT-generated content on its platform",
+      "page": 8,
       "proposed": null,
-      "_check": "other_page"
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
      },
      "is_agentic": {
       "value": null,
-      "quote": "Stack Overflow platform after the ChatGPT restriction",
-      "page": 11,
-      "_check": "other_page"
+      "quote": "",
+      "page": 0
      },
      "ai_measure": {
       "value": null,
-      "quote": "Stack Overflow platform after the ChatGPT restriction",
-      "page": 11,
-      "_check": "other_page"
+      "quote": "",
+      "page": 0
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as the Stack Overflow platform post-restriction."
+       "notes": "Arm properties are clear."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "AskProgramming subreddit (AI allowed)",
+     "arm_label": "AskProgramming subreddit",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction",
-      "page": 2,
+      "quote": "",
+      "page": 0,
       "proposed": null
      },
      "sample_population": {
       "value": "AskProgramming community on Reddit",
-      "quote": "AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction",
-      "page": 2,
-      "_check": "page"
+      "quote": "AskProgramming community on Reddit",
+      "page": 8,
+      "_check": "other_page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "community consists of programmers, developers, and enthusiasts",
+      "quote": "programmers, developers, and enthusiasts",
       "page": 9,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "community consists of programmers, developers, and enthusiasts",
+      "quote": "programmers, developers, and enthusiasts",
       "page": 9,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
       "quote": "AskProgramming community on Reddit",
-      "page": 2,
-      "_check": "page"
+      "page": 8,
+      "_check": "other_page"
      },
      "countries": {
       "value": [
        "online, unspecified"
       ],
       "quote": "AskProgramming community on Reddit",
-      "page": 2,
-      "_check": "page"
+      "page": 8,
+      "_check": "other_page"
      },
      "n_arm": {
       "value": null,
-      "quote": "Observations 541,897",
-      "page": 10
+      "quote": "",
+      "page": 0
      },
      "arm_description": {
-      "value": "AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction",
-      "quote": "AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction",
-      "page": 2
+      "value": "A comparable platform that did not restrict the use of ChatGPT.",
+      "quote": "the use of ChatGPT to generate questions or answers was not restricted",
+      "page": 9
      },
-     "arm_notes": "Represents users on Reddit where there was no restriction on ChatGPT use.",
+     "arm_notes": null,
      "ai_model": {
       "value": "ChatGPT",
-      "quote": "unrestricted ChatGPT availability",
-      "page": 3,
+      "quote": "the use of ChatGPT to generate questions or answers was not restricted",
+      "page": 9,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "users on the platform may utilize LLMs to answer questions",
-      "page": 2,
+      "quote": "the use of ChatGPT to generate questions or answers was not restricted",
+      "page": 9,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "the use of ChatGPT to generate questions or answers was not restricted",
+      "page": 9,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "users on the platform may utilize LLMs to answer questions",
-      "page": 2,
+      "quote": "the use of ChatGPT to generate questions or answers was not restricted",
+      "page": 9,
       "_check": "page"
      },
      "ai_measure": {
       "value": "adoption",
-      "quote": "unrestricted ChatGPT availability",
-      "page": 3,
+      "quote": "the use of ChatGPT to generate questions or answers was not restricted",
+      "page": 9,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as the Reddit community with AI access allowed."
+       "notes": "Arm conditions accurately reflect the natural observational setting."
       }
      }
     }
@@ -336,67 +351,67 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "The primary task of posting programming questions and answers is well detailed."
+     "notes": "The nature of the Q&A task is explicitly detailed."
     },
     "complexity": {
      "level": "high",
-     "notes": "Characteristics of the Q&A process are well known."
+     "notes": "Complexity fields accurately describe the Q&A platform structure and interactions."
     }
    }
   },
   {
    "task_id": "T2",
-   "task_name": "Posting and commenting on national subreddits",
+   "task_name": "posting and commenting on national subreddits",
    "task_label": {
-    "value": "writing",
-    "quote": "extract key metadata including timestamp, author username, net upvotes (score), and the full text content.",
+    "value": null,
+    "quote": "all publicly available posts and comments from two subreddits",
     "page": 22,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "not_applicable",
-    "quote": "subreddits are dedicated to national-level discussions",
+    "quote": "all publicly available posts and comments from two subreddits",
     "page": 22,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "compute measures of text complexity, positivity",
+    "quote": "net upvotes (score), and the full text content",
     "page": 22,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "publicly available posts and comments from two subreddits: r/Italy and r/France",
+    "quote": "all publicly available posts and comments from two subreddits",
     "page": 22,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "General knowledge, language proficiency.",
-    "quote": "subreddits are dedicated to national-level discussions",
+    "value": "No specific formal training is required; participants engage in general discussions pertaining to national interests.",
+    "quote": "dedicated to national-level discussions and share similar topical focus",
     "page": 22,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Open-ended discussion.",
-    "quote": "subreddits are dedicated to national-level discussions",
+    "value": "The goal is to participate in online conversations by posting and commenting without a single, pre-defined correct answer.",
+    "quote": "national-level discussions and share similar topical focus",
     "page": 22,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Posts and comments are relatively independent.",
-    "quote": "organic content, excluding posts removed by moderators or flagged for rule violations.",
+    "value": "Participants contribute individual posts and comments on the subreddit platforms and receive upvotes or replies.",
+    "quote": "net upvotes (score), and the full text content",
     "page": 22,
     "_check": "page"
    },
    "resources_context": {
-    "value": "No specific resources required.",
-    "quote": "subreddits are dedicated to national-level discussions",
+    "value": "Users utilize the Reddit platform features to post and interact.",
+    "quote": "all publicly available posts and comments from two subreddits",
     "page": 22,
     "_check": "page"
    },
-   "task_notes": "Comparing r/Italy with r/France around the ChatGPT ban.",
+   "task_notes": "A general discussion setting rather than a specialized Q&A task, used as an alternative natural experiment for robustness.",
    "arms": [
     {
      "arm_id": "C2",
@@ -410,13 +425,13 @@
      },
      "sample_population": {
       "value": "Italian users",
-      "quote": "Italian users were officially restricted from accessing ChatGPT",
+      "quote": "Italian users",
       "page": 22,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "general_population",
-      "quote": "national-level discussions and share similar topical focus",
+      "quote": "national-level discussions",
       "page": 22,
       "proposed": null,
       "_check": "page"
@@ -437,50 +452,52 @@
       "value": [
        "Italy"
       ],
-      "quote": "Italy implemented a nationwide restriction on ChatGPT",
-      "page": 21,
+      "quote": "Italian users",
+      "page": 22,
       "_check": "page"
      },
      "n_arm": {
       "value": null,
-      "quote": "Observations 877,220",
-      "page": 34
+      "quote": "",
+      "page": 0
      },
      "arm_description": {
-      "value": "nationwide restriction on ChatGPT in Italy",
-      "quote": "nationwide restriction on ChatGPT in Italy",
+      "value": "A nationwide ban on ChatGPT in Italy.",
+      "quote": "Italy implemented a nationwide restriction on ChatGPT",
       "page": 21
      },
-     "arm_notes": "The control group represents r/Italy where users faced a nationwide ChatGPT ban.",
+     "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "nationwide restriction on ChatGPT in Italy",
-      "page": 21,
-      "_check": "elsewhere"
+      "quote": "",
+      "page": 0
      },
      "ai_role": {
       "value": "none",
-      "quote": "nationwide restriction on ChatGPT in Italy",
+      "quote": "Italy implemented a nationwide restriction on ChatGPT",
       "page": 21,
       "proposed": null,
-      "_check": "elsewhere"
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
      },
      "is_agentic": {
       "value": null,
-      "quote": "nationwide restriction on ChatGPT in Italy",
-      "page": 21,
-      "_check": "elsewhere"
+      "quote": "",
+      "page": 0
      },
      "ai_measure": {
       "value": null,
-      "quote": "nationwide restriction on ChatGPT in Italy",
-      "page": 21,
-      "_check": "elsewhere"
+      "quote": "",
+      "page": 0
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Described explicitly as the context of Italy's ChatGPT ban."
+       "notes": "Properties are clearly stated."
       }
      }
     },
@@ -490,15 +507,15 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "comparable European contexts such as France",
-      "page": 22,
+      "quote": "",
+      "page": 0,
       "proposed": null
      },
      "sample_population": {
-      "value": "French users",
-      "quote": "comparable European contexts such as France",
+      "value": "r/France users",
+      "quote": "r/France",
       "page": 22,
-      "_check": "page"
+      "_check": "empty"
      },
      "sample_population_type": {
       "value": "general_population",
@@ -529,15 +546,15 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "Observations 877,220",
-      "page": 34
+      "quote": "",
+      "page": 0
      },
      "arm_description": {
-      "value": "no such restriction existed in other comparable European contexts such as France",
+      "value": "Unrestricted access to ChatGPT in France.",
       "quote": "no such restriction existed in other comparable European contexts such as France",
       "page": 22
      },
-     "arm_notes": "Represents the subreddit for France where no restriction applied.",
+     "arm_notes": null,
      "ai_model": {
       "value": "ChatGPT",
       "quote": "no such restriction existed in other comparable European contexts such as France",
@@ -549,6 +566,12 @@
       "quote": "no such restriction existed in other comparable European contexts such as France",
       "page": 22,
       "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "no such restriction existed in other comparable European contexts such as France",
+      "page": 22,
       "_check": "page"
      },
      "is_agentic": {
@@ -566,7 +589,7 @@
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as an unrestricted European context for comparison."
+       "notes": "Properties are clearly stated."
       }
      }
     }
@@ -574,100 +597,100 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task 2 details on Reddit behavior are clearly articulated."
+     "notes": "Task components properly capture general work/discussion."
     },
     "complexity": {
      "level": "high",
-     "notes": "Standard national subreddit interaction behavior."
+     "notes": "Descriptions correctly reflect the lack of strict structure in forum discussions."
     }
    }
   },
   {
    "task_id": "T3",
-   "task_name": "Answering a question on a Q&A forum in a scenario",
+   "task_name": "scenario-based experiment on Q&A forum behavior",
    "task_label": {
-    "value": "writing",
-    "quote": "imagine answering a question on the forum after the policy change",
-    "page": 35,
+    "value": null,
+    "quote": "A scenario-based experiment is a research method where participants are presented with a realistic scenario and asked how they would respond",
+    "page": 34,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "not_applicable",
-    "quote": "imagine answering a question on the forum",
+    "quote": "asked to imagine answering a question on the forum",
     "page": 35,
     "_check": "page"
    },
    "task_structure": {
-    "value": "open_ended",
-    "quote": "indicate how it would affect the effort they invest, the level of friendliness of their response, and the depth of knowledge",
+    "value": null,
+    "quote": "asked to imagine answering a question on the forum ... and indicate how it would affect the effort they invest",
     "page": 35,
-    "_check": "page"
+    "_check": "fragments"
    },
    "task_embodiment": {
-    "value": "remote",
-    "quote": "online Q&A forum",
+    "value": null,
+    "quote": "asked to imagine answering a question on the forum",
     "page": 35,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "General understanding of Q&A forums.",
-    "quote": "imagine answering a question on the forum after the policy change",
+    "value": "No actual task was performed. Participants solely read a scenario description and evaluated their own intended behavior.",
+    "quote": "asked to imagine answering a question on the forum",
     "page": 35,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Answer survey questions based on the scenario.",
-    "quote": "indicate how it would affect the effort they invest",
+    "value": "The objective was simply to answer questions on their subjective attitudes towards the hypothetical policy change.",
+    "quote": "indicate how it would affect the effort they invest, the level of friendliness of their response",
     "page": 35,
     "_check": "page"
    },
    "interdependence": {
-    "value": "None.",
-    "quote": "imagine answering a question on the forum",
+    "value": "Independent survey responses with no interactivity.",
+    "quote": "All questions used a 5-point Likert scale",
     "page": 35,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Just the provided scenario.",
-    "quote": "Consider the same forum in both situations",
+    "value": "Participants worked exclusively with the provided survey scenario.",
+    "quote": "Participants first read a scenario in which an online Q&A forum may either allow or prohibit the use of generative AI",
     "page": 35,
     "_check": "page"
    },
-   "task_notes": "Scenario-based experiment asking about behavioral intentions.",
+   "task_notes": "Participants imagined answering a question under allowed vs prohibited AI scenarios; no actual work product was generated.",
    "arms": [
     {
      "arm_id": "C3",
-     "arm_label": "AI restricted scenario",
+     "arm_label": "AI Prohibited Scenario",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_after",
-      "quote": "when the use of generative AI is allowed and 2) when it is not.",
+      "quote": "when the use of generative AI is not allowed",
       "page": 35,
       "proposed": null
      },
      "sample_population": {
       "value": "participants on Prolific",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "novice",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "_check": "page"
      },
@@ -681,79 +704,81 @@
      },
      "n_arm": {
       "value": 440,
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "440 participants on Prolific",
       "page": 35
      },
      "arm_description": {
-      "value": "after the forum prohibits the use of generative AI",
-      "quote": "after the forum prohibits the use of generative AI",
+      "value": "Participants imagined a scenario where generative AI was prohibited on the forum.",
+      "quote": "when the use of generative AI is not allowed",
       "page": 35
      },
-     "arm_notes": "Participants imagined a scenario where AI use was restricted on the forum.",
+     "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "after the forum prohibits the use of generative AI",
-      "page": 35,
-      "_check": "page"
+      "quote": "",
+      "page": 0
      },
      "ai_role": {
       "value": "none",
-      "quote": "after the forum prohibits the use of generative AI",
+      "quote": "when the use of generative AI is not allowed",
       "page": 35,
       "proposed": null,
-      "_check": "page"
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
      },
      "is_agentic": {
       "value": null,
-      "quote": "after the forum prohibits the use of generative AI",
-      "page": 35,
-      "_check": "page"
+      "quote": "",
+      "page": 0
      },
      "ai_measure": {
       "value": null,
-      "quote": "after the forum prohibits the use of generative AI",
-      "page": 35,
-      "_check": "page"
+      "quote": "",
+      "page": 0
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Experimental condition is clearly described."
+       "notes": "Properties are clearly stated."
       }
      }
     },
     {
      "arm_id": "T3",
-     "arm_label": "AI allowed scenario",
+     "arm_label": "AI Allowed Scenario",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "When using generative AI is allowed on this forum",
-      "page": 35,
+      "quote": "",
+      "page": 0,
       "proposed": null
      },
      "sample_population": {
       "value": "participants on Prolific",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "crowdworkers_online_panel",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "novice",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "participants on Prolific",
       "page": 35,
       "_check": "page"
      },
@@ -767,44 +792,50 @@
      },
      "n_arm": {
       "value": 440,
-      "quote": "We collected responses from 440 participants on Prolific.",
+      "quote": "440 participants on Prolific",
       "page": 35
      },
      "arm_description": {
-      "value": "When using generative AI is allowed on this forum",
-      "quote": "When using generative AI is allowed on this forum",
+      "value": "Participants imagined a scenario where generative AI was allowed on the forum.",
+      "quote": "when the use of generative AI is allowed",
       "page": 35
      },
-     "arm_notes": "Participants imagined a scenario where AI use was allowed.",
+     "arm_notes": null,
      "ai_model": {
       "value": "generative AI",
-      "quote": "When using generative AI is allowed on this forum",
+      "quote": "when the use of generative AI is allowed",
       "page": 35,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "use of generative AI tools for content generation",
+      "quote": "when the use of generative AI is allowed",
       "page": 35,
       "proposed": null,
       "_check": "page"
      },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "when the use of generative AI is allowed",
+      "page": 35,
+      "_check": "page"
+     },
      "is_agentic": {
       "value": false,
-      "quote": "use of generative AI tools for content generation",
+      "quote": "when the use of generative AI is allowed",
       "page": 35,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "imagine answering a question on the forum after the policy change",
+      "quote": "when the use of generative AI is allowed",
       "page": 35,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Experimental condition explicitly described."
+       "notes": "Properties are clearly stated."
       }
      }
     }
@@ -812,11 +843,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "The scenario-based experiment structure is straightforward."
+     "notes": "Clearly documented as a survey/scenario test with no real work outputs."
     },
     "complexity": {
      "level": "high",
-     "notes": "Characteristics clear for a scenario vignette survey."
+     "notes": "Clearly documented as a survey/scenario test."
     }
    }
   }

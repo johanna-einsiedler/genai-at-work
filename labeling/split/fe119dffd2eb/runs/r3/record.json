@@ -4,16 +4,16 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "810861b1ac",
+ "prompt_hash": "db533ee319",
  "run": "r3",
- "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 06:51",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-11-30 23:25",
  "rescored": false,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
- "n_results": 60,
- "quotes_total": 129,
+ "n_results": 57,
+ "quotes_total": 126,
  "quotes_failed": 0,
  "issues_fail": 0,
  "issues_warn": 4,
@@ -23,12 +23,13 @@
   "ratio": 1.0
  },
  "unmatched_reasons": {
-  "text_without_number": 2
+  "text_without_number": 2,
+  "transcription_gap": 1
  },
  "usage": {
-  "input_tokens": 32976,
-  "output_tokens": 2787,
-  "thinking_tokens": 5278
+  "input_tokens": 36715,
+  "output_tokens": 3113,
+  "thinking_tokens": 3813
  },
  "record": {
   "study": {
@@ -40,10 +41,10 @@
    },
    "research_design": {
     "value": "online_rct",
-    "quote": "We recruited our participants online, using Prolific.",
+    "quote": "We randomly assigned half of the participants to the treatment group... We recruited our participants online, using Prolific.",
     "page": 4,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "identification_strategy": {
     "value": "random_assignment",
@@ -60,8 +61,8 @@
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "We randomly assigned half of the participants to the treatment group",
-    "page": 5,
+    "quote": "In the first part of the study, 386 participants engaged with a real policy submitted for public comment in 2019",
+    "page": 4,
     "proposed": null,
     "_check": "page"
    },
@@ -77,13 +78,13 @@
    "period_start_year": {
     "value": null,
     "quote": "",
-    "page": 0
+    "page": 1
    },
    "period_start_month": null,
    "period_end_year": {
     "value": null,
     "quote": "",
-    "page": 0
+    "page": 1
    },
    "period_end_month": null,
    "sample_size": {
@@ -95,12 +96,22 @@
    "preregistered": {
     "value": "not_stated",
     "quote": "",
-    "page": 0
+    "page": 1
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 1
    },
    "incentivized": {
     "value": "not_stated",
     "quote": "",
-    "page": 0
+    "page": 1
    },
    "focus_topic": {
     "value": "inequality",
@@ -112,46 +123,45 @@
    "focus_topic_secondary": {
     "value": [],
     "quote": "",
-    "page": 0,
+    "page": 1,
     "proposed": null
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "probed how generative AI can assist citizens, especially those from underrepresented backgrounds, in discerning complex proposals and drafting comments in response",
-    "page": 5,
-    "model_quote": "explore how generative AI can assist citizens, especially those from underrepresented backgrounds, in discerning complex proposals and drafting comments in response.",
-    "_check": "snapped"
+    "quote": "How might LLMs close the representation gap between groups that have typically been well-represented in the public comment process and those who are typically on the sidelines?",
+    "page": 2,
+    "_check": "page"
    },
-   "study_notes": "Study evaluates whether AI assists citizens in drafting mock public comments, acting as a supply-side task. The 43 evaluators in Study 2 grade the comments.",
+   "study_notes": "The study consists of two phases: Study 1 is an experiment where participants draft public comments, and Study 2 is an evaluation phase where 'elite' proxies for policymakers grade the comments.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear online RCT description with sample sizes and explicit randomization."
+     "notes": "Clear description of the experimental design, sample size, and participant assignment."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Mock public comment drafting",
+    "task_name": "drafting a mock public comment",
     "task_label": {
-     "value": "writing",
-     "quote": "write a mock comment in response.",
-     "page": 2,
+     "value": "writing_editing",
+     "quote": "write a mock comment in response... an introduction... constructive argumentation... conclusion",
+     "page": 5,
      "proposed": null,
-     "_check": "page"
+     "_check": "fragments"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "Imagine you were writing to a federal agency about this proposed regulation.",
-     "page": 5,
+     "quote": "the process is often described as a hallmark of modern governance; it promises transparency, accountability, and an avenue for citizen input",
+     "page": 1,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "we asked our “elite” participants to rate the overall quality of the comments on a 1–4 scale.",
+     "quote": "asked our “elite” participants to rate the overall quality of the comments on a 1–4 scale.",
      "page": 6,
      "_check": "page"
     },
@@ -162,45 +172,45 @@
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "No domain knowledge was strictly required as ordinary citizens were recruited, though understanding complex policy jargon and regulatory processes is inherently difficult.",
-     "quote": "participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
+     "value": "Participants needed basic reading comprehension and the ability to process dense policy text, though they came from varying educational backgrounds.",
+     "quote": "tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
      "page": 2,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Participants were given instructions on what makes a strong comment based on a Brookings Institution guide, including introduction, argumentation, justification, consideration of trade-offs, and conclusion.",
+     "value": "Participants were provided with a rubric outlining what constitutes a strong comment, including an introduction, argumentation, reasoning based on evidence, consideration of trade-offs, and a conclusion.",
      "quote": "strong comments are “concise, logically sound, constructive, have no maximum or minimum length,” and typically feature the following",
      "page": 5,
      "_check": "page"
     },
     "interdependence": {
-     "value": "A single writing task to be done independently.",
-     "quote": "write a mock comment in response.",
+     "value": "The task involved independently producing a single cohesive written comment based on the provided text.",
+     "quote": "write a mock comment in response",
      "page": 2,
      "_check": "page"
     },
     "resources_context": {
-     "value": "Participants were provided with the 1-page Executive Summary of the 2019 Repeal of the Clean Power Plan.",
-     "quote": "the repeal proposal was just 64 pages and the Executive Summary was one page",
+     "value": "Participants were provided with the executive summary of the 2019 Repeal of the Clean Power Plan.",
+     "quote": "As our test case, we used the 2019 Repeal of the Clean Power Plan.",
      "page": 5,
      "_check": "page"
     },
-    "task_notes": "Participants read an executive summary and drafted a mock public comment.",
+    "task_notes": "Participants read the executive summary of an environmental policy proposal and drafted a mock public comment, which was then evaluated by human judges.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task correctly identified and labeled."
+      "notes": "The public comment drafting task is explicitly outlined."
      },
      "complexity": {
-      "level": "medium",
-      "notes": "Clear open-ended writing task without domain requirements."
+      "level": "high",
+      "notes": "Clear descriptions of the task instructions, rubric, and required context."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
-      "outcome_name": "Self-reported comprehension of the policy document",
-      "how_measured": "Survey question",
+      "outcome_name": "Self-reported understanding of the policy document",
+      "how_measured": "Participants self-reported how well they understood the policy document on a scale from 1 (Not well at all) to 5 (Extremely well).",
       "outcome_unit": "1-5 Likert scale",
       "outcome_direction": "up",
       "outcome_type": "subjective",
@@ -211,7 +221,7 @@
      {
       "outcome_id": "O2",
       "outcome_name": "Self-reported ease of writing a comment",
-      "how_measured": "Survey question",
+      "how_measured": "Participants self-reported how easy it was to write a comment on a scale from 1 to 5.",
       "outcome_unit": "1-5 Likert scale",
       "outcome_direction": "up",
       "outcome_type": "subjective",
@@ -221,20 +231,20 @@
      },
      {
       "outcome_id": "O3",
-      "outcome_name": "Inability to accurately summarize the proposed policy",
-      "how_measured": "Coding of open-ended responses",
-      "outcome_unit": "Share of participants",
+      "outcome_name": "Inaccurate or vague policy summary",
+      "how_measured": "Coded open-ended responses summarizing the main policies; classified as confused, vague, or incorrect.",
+      "outcome_unit": "Percentage of participants",
       "outcome_direction": "down",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
       "outcome_measure_kind": "error_count",
-      "outcome_measured_on": "worker"
+      "outcome_measured_on": "output"
      },
      {
-      "outcome_id": "O4",
-      "outcome_name": "Comprehension challenges: Too many/unclear acronyms/abbreviations",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
+      "outcome_id": "O4_1",
+      "outcome_name": "Reported comprehension challenge: Too many/unclear acronyms/abbreviations",
+      "how_measured": "Coded open-ended responses about challenges faced while reading the policy into categories.",
+      "outcome_unit": "Percentage of comments",
       "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -242,11 +252,110 @@
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O5",
-      "outcome_name": "Comprehension challenges: Length of policy",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
+      "outcome_id": "O4_2",
+      "outcome_name": "Reported comprehension challenge: Length of policy",
+      "how_measured": "Coded open-ended responses about challenges faced while reading the policy into categories.",
+      "outcome_unit": "Percentage of comments",
       "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4_3",
+      "outcome_name": "Reported comprehension challenge: Unfamiliarity of topic",
+      "how_measured": "Coded open-ended responses about challenges faced while reading the policy into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4_4",
+      "outcome_name": "Reported comprehension challenge: Jargon/legalese/verbiage",
+      "how_measured": "Coded open-ended responses about challenges faced while reading the policy into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4_5",
+      "outcome_name": "Reported comprehension challenge: Formatting",
+      "how_measured": "Coded open-ended responses about challenges faced while reading the policy into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4_6",
+      "outcome_name": "Reported comprehension challenge: No challenge",
+      "how_measured": "Coded open-ended responses about challenges faced while reading the policy into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5_1",
+      "outcome_name": "Reported writing challenge: Not understanding original policy/uninformed",
+      "how_measured": "Coded open-ended responses about challenges faced while writing the comment into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5_2",
+      "outcome_name": "Reported writing challenge: Trouble deciding opinion",
+      "how_measured": "Coded open-ended responses about challenges faced while writing the comment into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5_3",
+      "outcome_name": "Reported writing challenge: Trouble formulating opinion",
+      "how_measured": "Coded open-ended responses about challenges faced while writing the comment into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5_4",
+      "outcome_name": "Reported writing challenge: Finding evidence",
+      "how_measured": "Coded open-ended responses about challenges faced while writing the comment into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5_5",
+      "outcome_name": "Reported writing challenge: No challenges",
+      "how_measured": "Coded open-ended responses about challenges faced while writing the comment into categories.",
+      "outcome_unit": "Percentage of comments",
+      "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
       "outcome_measure_kind": null,
@@ -254,174 +363,75 @@
      },
      {
       "outcome_id": "O6",
-      "outcome_name": "Comprehension challenges: Unfamiliarity of topic",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
+      "outcome_name": "Overall quality of comments (Human evaluated)",
+      "how_measured": "Independent human evaluators rated the overall quality of comments using a rubric on a 1-4 scale.",
+      "outcome_unit": "1-4 Likert scale",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
      },
      {
-      "outcome_id": "O7",
-      "outcome_name": "Comprehension challenges: Jargon/legalese/verbiage",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
+      "outcome_id": "O7_1",
+      "outcome_name": "Comment quality: Introduction (Human evaluated)",
+      "how_measured": "Human evaluators rated whether the comment's introduction met the rubric's standard on a 1-5 scale.",
+      "outcome_unit": "1-5 Likert scale",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O7_2",
+      "outcome_name": "Comment quality: Argumentation (Human evaluated)",
+      "how_measured": "Human evaluators rated whether the comment's argumentation met the rubric's standard on a 1-5 scale.",
+      "outcome_unit": "1-5 Likert scale",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O7_3",
+      "outcome_name": "Comment quality: Reasoning based on evidence (Human evaluated)",
+      "how_measured": "Human evaluators rated whether the comment's reasoning based on evidence met the rubric's standard on a 1-5 scale.",
+      "outcome_unit": "1-5 Likert scale",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O7_4",
+      "outcome_name": "Comment quality: Acknowledgment of trade-offs (Human evaluated)",
+      "how_measured": "Human evaluators rated whether the comment's acknowledgment of trade-offs met the rubric's standard on a 1-5 scale.",
+      "outcome_unit": "1-5 Likert scale",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O7_5",
+      "outcome_name": "Comment quality: Conclusion (Human evaluated)",
+      "how_measured": "Human evaluators rated whether the comment's conclusion met the rubric's standard on a 1-5 scale.",
+      "outcome_unit": "1-5 Likert scale",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
      },
      {
       "outcome_id": "O8",
-      "outcome_name": "Comprehension challenges: Formatting",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O9",
-      "outcome_name": "Comprehension challenges: No challenge",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "up",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O10",
-      "outcome_name": "Writing challenges: Not understanding original policy/ uninformed",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O11",
-      "outcome_name": "Writing challenges: Trouble deciding opinion",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O12",
-      "outcome_name": "Writing challenges: Trouble formulating opinion",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O13",
-      "outcome_name": "Writing challenges: Finding evidence",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O14",
-      "outcome_name": "Writing challenges: No challenges",
-      "how_measured": "Coding of open-ended survey question",
-      "outcome_unit": "Frequency (% of comments)",
-      "outcome_direction": "up",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O15",
-      "outcome_name": "Overall comment quality (Human evaluators)",
-      "how_measured": "Rated by human evaluators on a standard rubric",
-      "outcome_unit": "1-4 scale",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "rating",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O16",
-      "outcome_name": "Comment introduction score",
-      "how_measured": "Rated by human evaluators",
-      "outcome_unit": "1-5 Likert scale",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "rating",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O17",
-      "outcome_name": "Comment argumentation score",
-      "how_measured": "Rated by human evaluators",
-      "outcome_unit": "1-5 Likert scale",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "rating",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O18",
-      "outcome_name": "Comment use of evidence score",
-      "how_measured": "Rated by human evaluators",
-      "outcome_unit": "1-5 Likert scale",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "rating",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O19",
-      "outcome_name": "Comment assessment of trade-offs score",
-      "how_measured": "Rated by human evaluators",
-      "outcome_unit": "1-5 Likert scale",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "rating",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O20",
-      "outcome_name": "Comment conclusions score",
-      "how_measured": "Rated by human evaluators",
-      "outcome_unit": "1-5 Likert scale",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "rating",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O21",
-      "outcome_name": "Overall comment quality (AI evaluator)",
-      "how_measured": "Rated by ChatGPT",
-      "outcome_unit": "1-4 scale",
+      "outcome_name": "Overall quality of comments (AI evaluated)",
+      "how_measured": "ChatGPT evaluated the overall quality of comments using the same rubric provided to human reviewers.",
+      "outcome_unit": "1-4 Likert scale",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
@@ -432,17 +442,17 @@
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Control group",
+      "arm_label": "Control (without AI)",
       "is_baseline": true,
       "control_type": {
        "value": "no_ai_concurrent",
-       "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+       "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "participants recruited online, using Prolific",
+       "value": "Participants recruited online via Prolific",
        "quote": "We recruited our participants online, using Prolific.",
        "page": 4,
        "_check": "page"
@@ -456,7 +466,7 @@
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants from a range of educational backgrounds",
+       "quote": "tasked participants from a range of educational backgrounds",
        "page": 2,
        "_check": "page"
       },
@@ -476,58 +486,64 @@
       },
       "n_arm": {
        "value": 193,
-       "quote": "half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+       "quote": "In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
        "page": 4,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Completed the reading and writing process without the aid of LLMs",
-       "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+       "value": "Completed the reading and writing task without access to generative AI tools.",
+       "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
        "page": 4,
        "_check": "page"
       },
-      "arm_notes": "Control condition with no AI access.",
+      "arm_notes": null,
       "ai_model": {
        "value": null,
        "quote": "",
-       "page": 0
+       "page": 1
       },
       "ai_role": {
        "value": "none",
+       "quote": "the control group was asked to submit a comment without the help of generative AI.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
        "quote": "",
-       "page": 0,
-       "proposed": null
+       "page": 1
       },
       "is_agentic": {
        "value": null,
        "quote": "",
-       "page": 0
+       "page": 1
       },
       "ai_measure": {
        "value": null,
        "quote": "",
-       "page": 0
+       "page": 1
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear description of control group."
+        "notes": "Clearly described control group parameters."
        }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Treatment group",
+      "arm_label": "Treatment (ChatGPT)",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "half of the participants (N = 193) having access to ChatGPT",
+       "quote": "Participants in the treatment group were instructed to use ChatGPT, a popular and publicly available LLM developed by OpenAI, to support the reading and writing process...",
        "page": 4,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "participants recruited online, using Prolific",
+       "value": "Participants recruited online via Prolific",
        "quote": "We recruited our participants online, using Prolific.",
        "page": 4,
        "_check": "page"
@@ -541,7 +557,7 @@
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants from a range of educational backgrounds",
+       "quote": "tasked participants from a range of educational backgrounds",
        "page": 2,
        "_check": "page"
       },
@@ -561,53 +577,59 @@
       },
       "n_arm": {
        "value": 193,
-       "quote": "half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+       "quote": "In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
        "page": 4,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Instructed to use ChatGPT to support the reading and writing process",
-       "quote": "half of the participants (N = 193) having access to ChatGPT",
+       "value": "Provided access to ChatGPT to support reading the policy and writing the comment.",
+       "quote": "Participants in the treatment group were instructed to use ChatGPT, a popular and publicly available LLM developed by OpenAI, to support the reading and writing process...",
        "page": 4,
        "_check": "page"
       },
       "arm_notes": null,
       "ai_model": {
        "value": "ChatGPT 3.5",
-       "quote": "How helpful was ChatGPT 3.5 in understanding the policy document?",
-       "page": 8,
+       "quote": "We selected ChatGPT 3.5 because it is free, well-known, and accessible",
+       "page": 4,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment",
+       "quote": "In addition to summarizing the document, you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "Copy and paste portions of the executive summary (page 2) into the “Message ChatGPT” box and ask it to provide you with a summary.",
+       "page": 5,
+       "_check": "page"
+      },
       "is_agentic": {
        "value": false,
-       "quote": "use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment",
+       "quote": "In addition to summarizing the document, you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
        "page": 5,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "provided access to ChatGPT",
+       "quote": "We randomly assigned half of the participants to the treatment group, provided access to ChatGPT",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment group well detailed."
+        "notes": "Treatment group parameters and AI tool usage are well-detailed."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Self-reported comprehension of the policy document",
+      "measure": "Self-reported understanding of the policy document",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "subjective",
       "finding_type": {
@@ -627,12 +649,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "est_E1_1",
+      "estimate": "E1_est1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from text"
+        "notes": "supporting; mapped from text"
        }
       },
       "arm": "C",
@@ -658,23 +680,23 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
-      "stats_quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+      "stats_quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
       "stats_page": 6,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E1_1",
+      "estimate_id": "E1_est1",
       "role": "reference",
       "_quote_parts": [
        [
-        "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+        "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
         6
        ]
       ]
      },
      {
-      "measure": "Self-reported comprehension of the policy document",
+      "measure": "Self-reported understanding of the policy document",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "subjective",
       "finding_type": {
@@ -694,12 +716,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "est_E1_1",
+      "estimate": "E1_est1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from text"
+        "notes": "supporting; mapped from text"
        }
       },
       "arm": "T1",
@@ -716,7 +738,7 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
       "effect_units": null,
@@ -725,25 +747,27 @@
       "ci_high": null,
       "p_value": 0.092,
       "p_reported": "0.092",
-      "is_main": true,
+      "is_main": false,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — It is the primary unadjusted group comparison reported first.",
-      "stats_quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Descriptive difference in means and Wilcoxon rank-sum test.",
+      "stats_quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
       "stats_page": 6,
-      "effect_quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+      "effect_quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
       "effect_page": 6,
-      "estimate_id": "est_E1_1",
-      "role": "main",
+      "estimate_id": "E1_est1",
+      "role": "supporting",
       "_quote_parts": [
        [
-        "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+        "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
         6
        ]
       ]
      },
      {
-      "measure": "Self-reported comprehension of the policy document",
+      "measure": "Self-reported understanding of the policy document",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "subjective",
       "finding_type": {
@@ -763,12 +787,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "est_E1_2",
+      "estimate": "E1_est2",
       "estimand_id": "E1",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "supporting; mapped from text"
+        "notes": "main; mapped from text"
        }
       },
       "arm": "T1",
@@ -788,22 +812,24 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "points",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.135,
       "p_reported": "0.135",
-      "is_main": false,
+      "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "supporting: Bivariate regression model",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Bivariate regression assessing the relationship between LLM access and comprehension. — The text explicitly presents this regression coefficient to assess the treatment effect.",
       "stats_quote": "Similarly, a bivariate regression model assessing the relationship between LLM access and self-reported understanding produced a coef ﬁcient of 0.155 (p = 0.135), further indicating that the treatment had no statistically signi ﬁcant effect on participants ’ self-reported comprehension.",
       "stats_page": 6,
       "effect_quote": "Similarly, a bivariate regression model assessing the relationship between LLM access and self-reported understanding produced a coef ﬁcient of 0.155 (p = 0.135), further indicating that the treatment had no statistically signi ﬁcant effect on participants ’ self-reported comprehension.",
       "effect_page": 6,
-      "estimate_id": "est_E1_2",
-      "role": "supporting",
+      "estimate_id": "E1_est2",
+      "role": "main",
       "_quote_parts": [
        [
         "Similarly, a bivariate regression model assessing the relationship between LLM access and self-reported understanding produced a coef ﬁcient of 0.155 (p = 0.135), further indicating that the treatment had no statistically signi ﬁcant effect on participants ’ self-reported comprehension.",
@@ -812,7 +838,7 @@
       ]
      },
      {
-      "measure": "Self-reported comprehension of the policy document",
+      "measure": "Self-reported understanding of the policy document",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "subjective",
       "finding_type": {
@@ -824,7 +850,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "High-educated",
+      "subgroup": "low education",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -832,144 +858,8 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "est_E2_1",
+      "estimate": "E2_est1",
       "estimand_id": "E2",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": 93,
-      "n_obs": null,
-      "mean": 2.51,
-      "sd": 0.97,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm",
-      "stats_quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
-      "stats_page": 6,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "est_E2_1",
-      "role": "reference",
-      "_quote_parts": [
-       [
-        "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
-        6
-       ]
-      ]
-     },
-     {
-      "measure": "Self-reported comprehension of the policy document",
-      "measure_unit": "1-5 Likert scale",
-      "outcome_class": "subjective",
-      "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "High-educated",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O1",
-      "estimate": "est_E2_1",
-      "estimand_id": "E2",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": 92,
-      "n_obs": null,
-      "mean": 2.79,
-      "sd": 0.97,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — Only estimate reported for this subgroup.",
-      "stats_quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
-      "stats_page": 6,
-      "effect_quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
-      "effect_page": 6,
-      "estimate_id": "est_E2_1",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
-        6
-       ]
-      ]
-     },
-     {
-      "measure": "Self-reported comprehension of the policy document",
-      "measure_unit": "1-5 Likert scale",
-      "outcome_class": "subjective",
-      "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "Low-educated",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O1",
-      "estimate": "est_E3_1",
-      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1005,7 +895,7 @@
       "stats_page": 6,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E3_1",
+      "estimate_id": "E2_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1015,7 +905,7 @@
       ]
      },
      {
-      "measure": "Self-reported comprehension of the policy document",
+      "measure": "Self-reported understanding of the policy document",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "subjective",
       "finding_type": {
@@ -1027,7 +917,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Low-educated",
+      "subgroup": "low education",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1035,8 +925,8 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "est_E3_1",
-      "estimand_id": "E3",
+      "estimate": "E2_est1",
+      "estimand_id": "E2",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1057,7 +947,7 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
       "effect_units": null,
@@ -1069,16 +959,156 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — Only estimate reported for this subgroup.",
+      "_placement_quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access",
+      "_placement_page": 6,
+      "result_notes": "main: Descriptive comparison of means for low-educated participants. — Sole descriptive estimate for the low education subgroup on this outcome.",
       "stats_quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
       "stats_page": 6,
       "effect_quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
       "effect_page": 6,
-      "estimate_id": "est_E3_1",
+      "estimate_id": "E2_est1",
       "role": "main",
       "_quote_parts": [
        [
         "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Self-reported understanding of the policy document",
+      "measure_unit": "1-5 Likert scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "high education",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E3_est1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 93,
+      "n_obs": null,
+      "mean": 2.51,
+      "sd": 0.97,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Self-reported understanding of the policy document",
+      "measure_unit": "1-5 Likert scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "high education",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E3_est1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 92,
+      "n_obs": null,
+      "mean": 2.79,
+      "sd": 0.97,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT",
+      "_placement_page": 6,
+      "result_notes": "main: Descriptive comparison of means for high-educated participants. — Sole descriptive estimate for the high education subgroup on this outcome.",
+      "stats_quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
+      "stats_page": 6,
+      "effect_quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
+      "effect_page": 6,
+      "estimate_id": "E3_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
         6
        ]
       ]
@@ -1104,12 +1134,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "est_E5_1",
+      "estimate": "E5_est1",
       "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from text"
+        "notes": "supporting; mapped from text"
        }
       },
       "arm": "C",
@@ -1135,13 +1165,13 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
       "stats_quote": "Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group, and a Wilcoxon rank-sum test yielded a p-value of 4.77 × 10−5***.",
       "stats_page": 7,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E5_1",
+      "estimate_id": "E5_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1171,12 +1201,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "est_E5_1",
+      "estimate": "E5_est1",
       "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from text"
+        "notes": "supporting; mapped from text"
        }
       },
       "arm": "T1",
@@ -1193,7 +1223,7 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
       "effect_units": null,
@@ -1202,16 +1232,18 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": "4.77 × 10−5***",
-      "is_main": true,
+      "is_main": false,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means with Wilcoxon test — Primary comparison of raw means reported first.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Descriptive difference in means and Wilcoxon rank-sum test.",
       "stats_quote": "Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group, and a Wilcoxon rank-sum test yielded a p-value of 4.77 × 10−5***.",
       "stats_page": 7,
       "effect_quote": "Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group, and a Wilcoxon rank-sum test yielded a p-value of 4.77 × 10−5***.",
       "effect_page": 7,
-      "estimate_id": "est_E5_1",
-      "role": "main",
+      "estimate_id": "E5_est1",
+      "role": "supporting",
       "_quote_parts": [
        [
         "Participants in the treatment group reported an average response of 3.13 (SD= 1.3, N = 193) compared to 2.60 (SD= 1.16, N = 193) in the control group, and a Wilcoxon rank-sum test yielded a p-value of 4.77 × 10−5***.",
@@ -1240,12 +1272,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "est_E5_2",
+      "estimate": "E5_est2",
       "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "supporting; mapped from text"
+        "notes": "main; mapped from text"
        }
       },
       "arm": "T1",
@@ -1265,22 +1297,24 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "points",
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "2.79× 10−5***",
-      "is_main": false,
+      "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "supporting: Bivariate linear regression",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Bivariate linear regression of ease of writing on treatment group assignment. — The text explicitly presents this bivariate linear regression coefficient for the effect.",
       "stats_quote": "A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatmentgroup assignment as the independent variable generated a coef ﬁcient of 0.53 ( p = 2.79× 10−5***), further demonstrating that ChatGPT access had a highly signiﬁcant positive effect on participants’ perceived ability to write comments.",
       "stats_page": 7,
       "effect_quote": "A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatmentgroup assignment as the independent variable generated a coef ﬁcient of 0.53 ( p = 2.79× 10−5***), further demonstrating that ChatGPT access had a highly signiﬁcant positive effect on participants’ perceived ability to write comments.",
       "effect_page": 7,
-      "estimate_id": "est_E5_2",
-      "role": "supporting",
+      "estimate_id": "E5_est2",
+      "role": "main",
       "_quote_parts": [
        [
         "A bivariate linear regression with self-reported ease of writing a comment as the dependent variable and treatmentgroup assignment as the independent variable generated a coef ﬁcient of 0.53 ( p = 2.79× 10−5***), further demonstrating that ChatGPT access had a highly signiﬁcant positive effect on participants’ perceived ability to write comments.",
@@ -1309,7 +1343,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "est_E5_3",
+      "estimate": "E5_est3",
       "estimand_id": "E5",
       "confidence": {
        "results": {
@@ -1334,7 +1368,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "points",
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -1343,16 +1377,18 @@
       "is_main": false,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "robustness: Regression controlling for education",
-      "stats_quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable...",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Linear regression adding educational achievement as a control.",
+      "stats_quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable and a coefﬁcient of 0.049 ( p = 0.153) for education, indicating that while LLM access strongly in ﬂuenced participants ’ self-reported ease of writing, educational attainment did not have a signi ﬁcant effect.",
       "stats_page": 7,
-      "effect_quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable...",
+      "effect_quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable and a coefﬁcient of 0.049 ( p = 0.153) for education, indicating that while LLM access strongly in ﬂuenced participants ’ self-reported ease of writing, educational attainment did not have a signi ﬁcant effect.",
       "effect_page": 7,
-      "estimate_id": "est_E5_3",
+      "estimate_id": "E5_est3",
       "role": "robustness",
       "_quote_parts": [
        [
-        "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable...",
+        "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable and a coefﬁcient of 0.049 ( p = 0.153) for education, indicating that while LLM access strongly in ﬂuenced participants ’ self-reported ease of writing, educational attainment did not have a signi ﬁcant effect.",
         7
        ]
       ]
@@ -1370,7 +1406,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "High-educated",
+      "subgroup": "low education",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1378,144 +1414,8 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "est_E6_1",
+      "estimate": "E6_est1",
       "estimand_id": "E6",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": 93,
-      "n_obs": null,
-      "mean": 2.62,
-      "sd": 1.11,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm",
-      "stats_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
-      "stats_page": 7,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "est_E6_1",
-      "role": "reference",
-      "_quote_parts": [
-       [
-        "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
-        7
-       ]
-      ]
-     },
-     {
-      "measure": "Self-reported ease of writing a comment",
-      "measure_unit": "1-5 Likert scale",
-      "outcome_class": "subjective",
-      "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "High-educated",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O2",
-      "estimate": "est_E6_1",
-      "estimand_id": "E6",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": 92,
-      "n_obs": null,
-      "mean": 3.25,
-      "sd": 1.27,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — Only estimate reported for this subgroup.",
-      "stats_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
-      "stats_page": 7,
-      "effect_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
-      "effect_page": 7,
-      "estimate_id": "est_E6_1",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
-        7
-       ]
-      ]
-     },
-     {
-      "measure": "Self-reported ease of writing a comment",
-      "measure_unit": "1-5 Likert scale",
-      "outcome_class": "subjective",
-      "finding_type": {
-       "value": "secondary_outcome",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "Low-educated",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O2",
-      "estimate": "est_E7_1",
-      "estimand_id": "E7",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1547,15 +1447,15 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+      "stats_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
       "stats_page": 7,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E7_1",
+      "estimate_id": "E6_est1",
       "role": "reference",
       "_quote_parts": [
        [
-        "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+        "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
         7
        ]
       ]
@@ -1573,7 +1473,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Low-educated",
+      "subgroup": "low education",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1581,8 +1481,8 @@
       "estimated": false,
       "source": "text",
       "outcome": "O2",
-      "estimate": "est_E7_1",
-      "estimand_id": "E7",
+      "estimate": "E6_est1",
+      "estimand_id": "E6",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1603,7 +1503,7 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
       "effect_units": null,
@@ -1615,23 +1515,163 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — Only estimate reported for this subgroup.",
-      "stats_quote": "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+      "_placement_quote": "while low-educated participants also experienced a notable boost",
+      "_placement_page": 7,
+      "result_notes": "main: Descriptive comparison of means for low-educated participants. — Sole descriptive estimate for the low education subgroup.",
+      "stats_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
       "stats_page": 7,
-      "effect_quote": "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+      "effect_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
       "effect_page": 7,
-      "estimate_id": "est_E7_1",
+      "estimate_id": "E6_est1",
       "role": "main",
       "_quote_parts": [
        [
-        "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+        "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
         7
        ]
       ]
      },
      {
-      "measure": "Inability to accurately summarize the proposed policy",
-      "measure_unit": "Share of participants",
+      "measure": "Self-reported ease of writing a comment",
+      "measure_unit": "1-5 Likert scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "high education",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E7_est1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 93,
+      "n_obs": null,
+      "mean": 2.62,
+      "sd": 1.11,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+      "stats_page": 7,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Self-reported ease of writing a comment",
+      "measure_unit": "1-5 Likert scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "high education",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E7_est1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 92,
+      "n_obs": null,
+      "mean": 3.25,
+      "sd": 1.27,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased",
+      "_placement_page": 7,
+      "result_notes": "main: Descriptive comparison of means for high-educated participants. — Sole descriptive estimate for the high education subgroup.",
+      "stats_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+      "stats_page": 7,
+      "effect_quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+      "effect_page": 7,
+      "estimate_id": "E7_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Inaccurate or vague policy summary",
+      "measure_unit": "Percentage of participants",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1644,13 +1684,13 @@
       "direction": "down",
       "subgroup": "full sample",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
       "outcome": "O3",
-      "estimate": "est_E8_1",
+      "estimate": "E8_est1",
       "estimand_id": "E8",
       "confidence": {
        "results": {
@@ -1687,7 +1727,7 @@
       "stats_page": 8,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E8_1",
+      "estimate_id": "E8_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1697,8 +1737,8 @@
       ]
      },
      {
-      "measure": "Inability to accurately summarize the proposed policy",
-      "measure_unit": "Share of participants",
+      "measure": "Inaccurate or vague policy summary",
+      "measure_unit": "Percentage of participants",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1711,13 +1751,13 @@
       "direction": "down",
       "subgroup": "full sample",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
       "outcome": "O3",
-      "estimate": "est_E8_1",
+      "estimate": "E8_est1",
       "estimand_id": "E8",
       "confidence": {
        "results": {
@@ -1739,10 +1779,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -1751,12 +1791,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of group percentages — Only estimate reported for this outcome.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive percentages for inaccurate or vague policy summary. — Sole descriptive estimate reporting the percentage of inaccurate summaries.",
       "stats_quote": "We coded responses that were confused ( “idk”), vague ( “clean power plan ” or “policy draft”) or incorrect ( “Air Heater and Duct Leakage Control”), ﬁnding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize the proposed policy they had read.",
       "stats_page": 8,
       "effect_quote": "We coded responses that were confused ( “idk”), vague ( “clean power plan ” or “policy draft”) or incorrect ( “Air Heater and Duct Leakage Control”), ﬁnding that 31.6% of comments submitted by the control group ( N = 61) and 21.2% of those submitted by participants in the treatment group ( N = 41) could not accurately summarize the proposed policy they had read.",
       "effect_page": 8,
-      "estimate_id": "est_E8_1",
+      "estimate_id": "E8_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -1766,8 +1808,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Too many/unclear acronyms/abbreviations",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Too many/unclear acronyms/abbreviations",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1784,9 +1826,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Too many/unclear acronyms/ abbreviations",
-      "outcome": "O4",
-      "estimate": "est_E9_1",
+      "source": "Table 1, row Too many/unclear acronyms/ abbreviations",
+      "outcome": "O4_1",
+      "estimate": "E9_est1",
       "estimand_id": "E9",
       "confidence": {
        "results": {
@@ -1823,7 +1865,7 @@
       "stats_page": 8,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E9_1",
+      "estimate_id": "E9_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1833,8 +1875,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Too many/unclear acronyms/abbreviations",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Too many/unclear acronyms/abbreviations",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1851,9 +1893,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Too many/unclear acronyms/ abbreviations",
-      "outcome": "O4",
-      "estimate": "est_E9_1",
+      "source": "Table 1, row Too many/unclear acronyms/ abbreviations",
+      "outcome": "O4_1",
+      "estimate": "E9_est1",
       "estimand_id": "E9",
       "confidence": {
        "results": {
@@ -1875,10 +1917,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -1887,12 +1929,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 1.",
       "stats_quote": "Too many/unclear acronyms/ abbreviations | 28 (14.5%) | 21 (10.8%)",
       "stats_page": 8,
       "effect_quote": "Too many/unclear acronyms/ abbreviations | 28 (14.5%) | 21 (10.8%)",
       "effect_page": 8,
-      "estimate_id": "est_E9_1",
+      "estimate_id": "E9_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -1902,8 +1946,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Length of policy",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Length of policy",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1920,9 +1964,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Length of policy",
-      "outcome": "O5",
-      "estimate": "est_E10_1",
+      "source": "Table 1, row Length of policy",
+      "outcome": "O4_2",
+      "estimate": "E10_est1",
       "estimand_id": "E10",
       "confidence": {
        "results": {
@@ -1959,7 +2003,7 @@
       "stats_page": 8,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E10_1",
+      "estimate_id": "E10_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1969,8 +2013,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Length of policy",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Length of policy",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1987,9 +2031,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Length of policy",
-      "outcome": "O5",
-      "estimate": "est_E10_1",
+      "source": "Table 1, row Length of policy",
+      "outcome": "O4_2",
+      "estimate": "E10_est1",
       "estimand_id": "E10",
       "confidence": {
        "results": {
@@ -2011,10 +2055,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2023,12 +2067,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 1.",
       "stats_quote": "Length of policy | 53 (27.4%) | 54 (27.9%)",
       "stats_page": 8,
       "effect_quote": "Length of policy | 53 (27.4%) | 54 (27.9%)",
       "effect_page": 8,
-      "estimate_id": "est_E10_1",
+      "estimate_id": "E10_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2038,8 +2084,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Unfamiliarity of topic",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Unfamiliarity of topic",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2056,9 +2102,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Unfamiliarity of topic",
-      "outcome": "O6",
-      "estimate": "est_E11_1",
+      "source": "Table 1, row Unfamiliarity of topic",
+      "outcome": "O4_3",
+      "estimate": "E11_est1",
       "estimand_id": "E11",
       "confidence": {
        "results": {
@@ -2095,7 +2141,7 @@
       "stats_page": 8,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E11_1",
+      "estimate_id": "E11_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2105,8 +2151,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Unfamiliarity of topic",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Unfamiliarity of topic",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2123,9 +2169,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Unfamiliarity of topic",
-      "outcome": "O6",
-      "estimate": "est_E11_1",
+      "source": "Table 1, row Unfamiliarity of topic",
+      "outcome": "O4_3",
+      "estimate": "E11_est1",
       "estimand_id": "E11",
       "confidence": {
        "results": {
@@ -2147,10 +2193,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2159,12 +2205,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 1.",
       "stats_quote": "Unfamiliarity of topic | 19 (9.8%) | 13 (6.7%)",
       "stats_page": 8,
       "effect_quote": "Unfamiliarity of topic | 19 (9.8%) | 13 (6.7%)",
       "effect_page": 8,
-      "estimate_id": "est_E11_1",
+      "estimate_id": "E11_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2174,8 +2222,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Jargon/legalese/verbiage",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Jargon/legalese/verbiage",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2192,9 +2240,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Jargon/legalese/verbiage",
-      "outcome": "O7",
-      "estimate": "est_E12_1",
+      "source": "Table 1, row Jargon/legalese/verbiage",
+      "outcome": "O4_4",
+      "estimate": "E12_est1",
       "estimand_id": "E12",
       "confidence": {
        "results": {
@@ -2231,7 +2279,7 @@
       "stats_page": 8,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E12_1",
+      "estimate_id": "E12_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2241,8 +2289,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Jargon/legalese/verbiage",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Jargon/legalese/verbiage",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2259,9 +2307,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Jargon/legalese/verbiage",
-      "outcome": "O7",
-      "estimate": "est_E12_1",
+      "source": "Table 1, row Jargon/legalese/verbiage",
+      "outcome": "O4_4",
+      "estimate": "E12_est1",
       "estimand_id": "E12",
       "confidence": {
        "results": {
@@ -2283,10 +2331,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2295,12 +2343,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 1.",
       "stats_quote": "Jargon/legalese/verbiage | 65 (33.6%) | 57 (29.5%)",
       "stats_page": 8,
       "effect_quote": "Jargon/legalese/verbiage | 65 (33.6%) | 57 (29.5%)",
       "effect_page": 8,
-      "estimate_id": "est_E12_1",
+      "estimate_id": "E12_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2310,8 +2360,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Formatting",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Formatting",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2328,9 +2378,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Formatting",
-      "outcome": "O8",
-      "estimate": "est_E13_1",
+      "source": "Table 1, row Formatting",
+      "outcome": "O4_5",
+      "estimate": "E13_est1",
       "estimand_id": "E13",
       "confidence": {
        "results": {
@@ -2367,7 +2417,7 @@
       "stats_page": 8,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E13_1",
+      "estimate_id": "E13_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2377,8 +2427,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: Formatting",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: Formatting",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2395,9 +2445,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row Formatting",
-      "outcome": "O8",
-      "estimate": "est_E13_1",
+      "source": "Table 1, row Formatting",
+      "outcome": "O4_5",
+      "estimate": "E13_est1",
       "estimand_id": "E13",
       "confidence": {
        "results": {
@@ -2419,10 +2469,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2431,12 +2481,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 1.",
       "stats_quote": "Formatting | 19 (9.8%) | 15 (7.7%)",
       "stats_page": 8,
       "effect_quote": "Formatting | 19 (9.8%) | 15 (7.7%)",
       "effect_page": 8,
-      "estimate_id": "est_E13_1",
+      "estimate_id": "E13_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2446,8 +2498,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: No challenge",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: No challenge",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2464,9 +2516,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row No challenge",
-      "outcome": "O9",
-      "estimate": "est_E14_1",
+      "source": "Table 1, row No challenge",
+      "outcome": "O4_6",
+      "estimate": "E14_est1",
       "estimand_id": "E14",
       "confidence": {
        "results": {
@@ -2503,7 +2555,7 @@
       "stats_page": 8,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E14_1",
+      "estimate_id": "E14_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2513,8 +2565,8 @@
       ]
      },
      {
-      "measure": "Comprehension challenges: No challenge",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported comprehension challenge: No challenge",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2531,9 +2583,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 1, col Treatment group Frequency (% of comments), row No challenge",
-      "outcome": "O9",
-      "estimate": "est_E14_1",
+      "source": "Table 1, row No challenge",
+      "outcome": "O4_6",
+      "estimate": "E14_est1",
       "estimand_id": "E14",
       "confidence": {
        "results": {
@@ -2555,10 +2607,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2567,12 +2619,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 1.",
       "stats_quote": "No challenge | 29 (15.02%) | 36 (18.6%)",
       "stats_page": 8,
       "effect_quote": "No challenge | 29 (15.02%) | 36 (18.6%)",
       "effect_page": 8,
-      "estimate_id": "est_E14_1",
+      "estimate_id": "E14_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2582,8 +2636,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Not understanding original policy/ uninformed",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Not understanding original policy/uninformed",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2600,9 +2654,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Not understanding original policy/ uninformed",
-      "outcome": "O10",
-      "estimate": "est_E15_1",
+      "source": "Table 2, row Not understanding original policy/ uninformed",
+      "outcome": "O5_1",
+      "estimate": "E15_est1",
       "estimand_id": "E15",
       "confidence": {
        "results": {
@@ -2639,7 +2693,7 @@
       "stats_page": 9,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E15_1",
+      "estimate_id": "E15_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2649,8 +2703,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Not understanding original policy/ uninformed",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Not understanding original policy/uninformed",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2667,9 +2721,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Not understanding original policy/ uninformed",
-      "outcome": "O10",
-      "estimate": "est_E15_1",
+      "source": "Table 2, row Not understanding original policy/ uninformed",
+      "outcome": "O5_1",
+      "estimate": "E15_est1",
       "estimand_id": "E15",
       "confidence": {
        "results": {
@@ -2691,10 +2745,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2703,12 +2757,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 2.",
       "stats_quote": "Not understanding original policy/ uninformed | 59 (30.5%) | 34 (17.6%)",
       "stats_page": 9,
       "effect_quote": "Not understanding original policy/ uninformed | 59 (30.5%) | 34 (17.6%)",
       "effect_page": 9,
-      "estimate_id": "est_E15_1",
+      "estimate_id": "E15_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2718,8 +2774,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Trouble deciding opinion",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Trouble deciding opinion",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2736,9 +2792,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Trouble deciding opinion",
-      "outcome": "O11",
-      "estimate": "est_E16_1",
+      "source": "Table 2, row Trouble deciding opinion",
+      "outcome": "O5_2",
+      "estimate": "E16_est1",
       "estimand_id": "E16",
       "confidence": {
        "results": {
@@ -2775,7 +2831,7 @@
       "stats_page": 9,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E16_1",
+      "estimate_id": "E16_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2785,8 +2841,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Trouble deciding opinion",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Trouble deciding opinion",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2803,9 +2859,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Trouble deciding opinion",
-      "outcome": "O11",
-      "estimate": "est_E16_1",
+      "source": "Table 2, row Trouble deciding opinion",
+      "outcome": "O5_2",
+      "estimate": "E16_est1",
       "estimand_id": "E16",
       "confidence": {
        "results": {
@@ -2827,10 +2883,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2839,12 +2895,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 2.",
       "stats_quote": "Trouble deciding opinion | 20 (10.3%) | 13 (6.7%)",
       "stats_page": 9,
       "effect_quote": "Trouble deciding opinion | 20 (10.3%) | 13 (6.7%)",
       "effect_page": 9,
-      "estimate_id": "est_E16_1",
+      "estimate_id": "E16_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2854,8 +2912,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Trouble formulating opinion",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Trouble formulating opinion",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2872,9 +2930,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Trouble formulating opinion",
-      "outcome": "O12",
-      "estimate": "est_E17_1",
+      "source": "Table 2, row Trouble formulating opinion",
+      "outcome": "O5_3",
+      "estimate": "E17_est1",
       "estimand_id": "E17",
       "confidence": {
        "results": {
@@ -2911,7 +2969,7 @@
       "stats_page": 9,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E17_1",
+      "estimate_id": "E17_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -2921,8 +2979,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Trouble formulating opinion",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Trouble formulating opinion",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2939,9 +2997,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Trouble formulating opinion",
-      "outcome": "O12",
-      "estimate": "est_E17_1",
+      "source": "Table 2, row Trouble formulating opinion",
+      "outcome": "O5_3",
+      "estimate": "E17_est1",
       "estimand_id": "E17",
       "confidence": {
        "results": {
@@ -2963,10 +3021,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -2975,12 +3033,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 2.",
       "stats_quote": "Trouble formulating opinion | 44 (22.7%) | 32 (16.5%)",
       "stats_page": 9,
       "effect_quote": "Trouble formulating opinion | 44 (22.7%) | 32 (16.5%)",
       "effect_page": 9,
-      "estimate_id": "est_E17_1",
+      "estimate_id": "E17_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2990,8 +3050,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Finding evidence",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Finding evidence",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -3008,9 +3068,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Finding evidence",
-      "outcome": "O13",
-      "estimate": "est_E18_1",
+      "source": "Table 2, row Finding evidence",
+      "outcome": "O5_4",
+      "estimate": "E18_est1",
       "estimand_id": "E18",
       "confidence": {
        "results": {
@@ -3047,7 +3107,7 @@
       "stats_page": 9,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E18_1",
+      "estimate_id": "E18_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -3057,8 +3117,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: Finding evidence",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: Finding evidence",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -3075,9 +3135,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row Finding evidence",
-      "outcome": "O13",
-      "estimate": "est_E18_1",
+      "source": "Table 2, row Finding evidence",
+      "outcome": "O5_4",
+      "estimate": "E18_est1",
       "estimand_id": "E18",
       "confidence": {
        "results": {
@@ -3099,10 +3159,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -3111,12 +3171,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 2.",
       "stats_quote": "Finding evidence | 7 (3.6%) | 3 (1.5%)",
       "stats_page": 9,
       "effect_quote": "Finding evidence | 7 (3.6%) | 3 (1.5%)",
       "effect_page": 9,
-      "estimate_id": "est_E18_1",
+      "estimate_id": "E18_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -3126,8 +3188,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: No challenges",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: No challenges",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -3144,9 +3206,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row No challenges",
-      "outcome": "O14",
-      "estimate": "est_E19_1",
+      "source": "Table 2, row No challenges",
+      "outcome": "O5_5",
+      "estimate": "E19_est1",
       "estimand_id": "E19",
       "confidence": {
        "results": {
@@ -3183,7 +3245,7 @@
       "stats_page": 9,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E19_1",
+      "estimate_id": "E19_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -3193,8 +3255,8 @@
       ]
      },
      {
-      "measure": "Writing challenges: No challenges",
-      "measure_unit": "Frequency (% of comments)",
+      "measure": "Reported writing challenge: No challenges",
+      "measure_unit": "Percentage of comments",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -3211,9 +3273,9 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 2, col Treatment group Frequency (% of comments), row No challenges",
-      "outcome": "O14",
-      "estimate": "est_E19_1",
+      "source": "Table 2, row No challenges",
+      "outcome": "O5_5",
+      "estimate": "E19_est1",
       "estimand_id": "E19",
       "confidence": {
        "results": {
@@ -3235,10 +3297,10 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -3247,12 +3309,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Group percentages — Only estimate reported for this outcome in the table.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw percentage of comments by group. — Sole percentage comparison for this category in Table 2.",
       "stats_quote": "No challenges | 53 (27.4%) | 83 (43%)",
       "stats_page": 9,
       "effect_quote": "No challenges | 53 (27.4%) | 83 (43%)",
       "effect_page": 9,
-      "estimate_id": "est_E19_1",
+      "estimate_id": "E19_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -3262,8 +3326,8 @@
       ]
      },
      {
-      "measure": "Overall comment quality (Human evaluators)",
-      "measure_unit": "1-4 scale",
+      "measure": "Overall quality of comments (Human evaluated)",
+      "measure_unit": "1-4 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -3281,8 +3345,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O15",
-      "estimate": "est_E20_1",
+      "outcome": "O6",
+      "estimate": "E20_est1",
       "estimand_id": "E20",
       "confidence": {
        "results": {
@@ -3315,17 +3379,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "the other half (N = 193) completing the same task without access to AI tools.",
+      "stats_quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E20_1",
+      "estimate_id": "E20_est1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Overall comment quality (Human evaluators)",
-      "measure_unit": "1-4 scale",
+      "measure": "Overall quality of comments (Human evaluated)",
+      "measure_unit": "1-4 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -3343,8 +3407,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O15",
-      "estimate": "est_E20_1",
+      "outcome": "O6",
+      "estimate": "E20_est1",
       "estimand_id": "E20",
       "confidence": {
        "results": {
@@ -3369,7 +3433,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "units",
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -3378,12 +3442,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Bivariate cumulative link mixed model — The primary effect estimate from the mixed model reported in the text.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Mixed model providing a precise estimate of impact on overall comment quality. — The text explicitly states this model provides a precise estimate of impact on quality.",
       "stats_quote": "Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT ’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.",
       "stats_page": 9,
       "effect_quote": "Unlike a simple comparison of averages, this model provides a more precise estimate of ChatGPT ’s impact, showing that access to the tool increases overall comment quality scores by approximately 1.37 units or 45.83% on average.",
       "effect_page": 9,
-      "estimate_id": "est_E20_1",
+      "estimate_id": "E20_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -3393,8 +3459,8 @@
       ]
      },
      {
-      "measure": "Overall comment quality (Human evaluators)",
-      "measure_unit": "1-4 scale",
+      "measure": "Overall quality of comments (Human evaluated)",
+      "measure_unit": "1-4 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -3405,152 +3471,16 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "more than a high school education",
+      "subgroup": "low education",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O15",
-      "estimate": "est_E21_1",
+      "outcome": "O6",
+      "estimate": "E21_est1",
       "estimand_id": "E21",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": 53,
-      "n_obs": null,
-      "mean": 2.0,
-      "sd": 1.17,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm",
-      "stats_quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
-      "stats_page": 9,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "est_E21_1",
-      "role": "reference",
-      "_quote_parts": [
-       [
-        "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
-        9
-       ]
-      ]
-     },
-     {
-      "measure": "Overall comment quality (Human evaluators)",
-      "measure_unit": "1-4 scale",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "rating",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "more than a high school education",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O15",
-      "estimate": "est_E21_1",
-      "estimand_id": "E21",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": 53,
-      "n_obs": null,
-      "mean": 2.88,
-      "sd": 1.08,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — Only estimate reported for this subgroup.",
-      "stats_quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
-      "stats_page": 9,
-      "effect_quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
-      "effect_page": 9,
-      "estimate_id": "est_E21_1",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
-        9
-       ]
-      ]
-     },
-     {
-      "measure": "Overall comment quality (Human evaluators)",
-      "measure_unit": "1-4 scale",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "rating",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "less than a high school education",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O15",
-      "estimate": "est_E22_1",
-      "estimand_id": "E22",
       "confidence": {
        "results": {
         "level": "medium",
@@ -3586,7 +3516,7 @@
       "stats_page": 9,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E22_1",
+      "estimate_id": "E21_est1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -3596,8 +3526,8 @@
       ]
      },
      {
-      "measure": "Overall comment quality (Human evaluators)",
-      "measure_unit": "1-4 scale",
+      "measure": "Overall quality of comments (Human evaluated)",
+      "measure_unit": "1-4 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -3608,16 +3538,16 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "less than a high school education",
+      "subgroup": "low education",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O15",
-      "estimate": "est_E22_1",
-      "estimand_id": "E22",
+      "outcome": "O6",
+      "estimate": "E21_est1",
+      "estimand_id": "E21",
       "confidence": {
        "results": {
         "level": "medium",
@@ -3638,7 +3568,7 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
+       "value": null,
        "proposed": null
       },
       "effect_units": null,
@@ -3650,12 +3580,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — Only estimate reported for this subgroup.",
+      "_placement_quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90",
+      "_placement_page": 9,
+      "result_notes": "main: Descriptive comparison of means for low-educated participants. — Sole descriptive estimate for the low education subgroup.",
       "stats_quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
       "stats_page": 9,
       "effect_quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
       "effect_page": 9,
-      "estimate_id": "est_E22_1",
+      "estimate_id": "E21_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -3665,7 +3597,145 @@
       ]
      },
      {
-      "measure": "Comment introduction score",
+      "measure": "Overall quality of comments (Human evaluated)",
+      "measure_unit": "1-4 Likert scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "high education",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E22_est1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 53,
+      "n_obs": null,
+      "mean": 2.0,
+      "sd": 1.17,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E22_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Overall quality of comments (Human evaluated)",
+      "measure_unit": "1-4 Likert scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "high education",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E22_est1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 53,
+      "n_obs": null,
+      "mean": 2.88,
+      "sd": 1.08,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00",
+      "_placement_page": 9,
+      "result_notes": "main: Descriptive comparison of means for high-educated participants. — Sole descriptive estimate for the high education subgroup.",
+      "stats_quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+      "stats_page": 9,
+      "effect_quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+      "effect_page": 9,
+      "estimate_id": "E22_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Comment quality: Introduction (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -3684,8 +3754,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O16",
-      "estimate": "est_E24_1",
+      "outcome": "O7_1",
+      "estimate": "E24_est1",
       "estimand_id": "E24",
       "confidence": {
        "results": {
@@ -3718,16 +3788,16 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "the other half (N = 193) completing the same task without access to AI tools.",
+      "stats_quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E24_1",
+      "estimate_id": "E24_est1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Comment introduction score",
+      "measure": "Comment quality: Introduction (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -3746,8 +3816,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O16",
-      "estimate": "est_E24_1",
+      "outcome": "O7_1",
+      "estimate": "E24_est1",
       "estimand_id": "E24",
       "confidence": {
        "results": {
@@ -3772,7 +3842,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "units",
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -3781,12 +3851,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Mixed model regression — Only estimate reported for this specific comment quality.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Regression coefficient for the effect on Introduction quality. — Sole estimate for this specific quality sub-dimension.",
       "stats_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "stats_page": 9,
       "effect_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "effect_page": 9,
-      "estimate_id": "est_E24_1",
+      "estimate_id": "E24_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -3796,7 +3868,7 @@
       ]
      },
      {
-      "measure": "Comment argumentation score",
+      "measure": "Comment quality: Argumentation (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -3815,8 +3887,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O17",
-      "estimate": "est_E25_1",
+      "outcome": "O7_2",
+      "estimate": "E25_est1",
       "estimand_id": "E25",
       "confidence": {
        "results": {
@@ -3849,16 +3921,16 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "the other half (N = 193) completing the same task without access to AI tools.",
+      "stats_quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E25_1",
+      "estimate_id": "E25_est1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Comment argumentation score",
+      "measure": "Comment quality: Argumentation (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -3877,8 +3949,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O17",
-      "estimate": "est_E25_1",
+      "outcome": "O7_2",
+      "estimate": "E25_est1",
       "estimand_id": "E25",
       "confidence": {
        "results": {
@@ -3903,7 +3975,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "units",
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -3912,12 +3984,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Mixed model regression — Only estimate reported for this specific comment quality.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Regression coefficient for the effect on Argumentation quality. — Sole estimate for this specific quality sub-dimension.",
       "stats_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "stats_page": 9,
       "effect_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "effect_page": 9,
-      "estimate_id": "est_E25_1",
+      "estimate_id": "E25_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -3927,7 +4001,7 @@
       ]
      },
      {
-      "measure": "Comment use of evidence score",
+      "measure": "Comment quality: Reasoning based on evidence (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -3946,8 +4020,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O18",
-      "estimate": "est_E26_1",
+      "outcome": "O7_3",
+      "estimate": "E26_est1",
       "estimand_id": "E26",
       "confidence": {
        "results": {
@@ -3980,16 +4054,16 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "the other half (N = 193) completing the same task without access to AI tools.",
+      "stats_quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E26_1",
+      "estimate_id": "E26_est1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Comment use of evidence score",
+      "measure": "Comment quality: Reasoning based on evidence (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -4008,8 +4082,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O18",
-      "estimate": "est_E26_1",
+      "outcome": "O7_3",
+      "estimate": "E26_est1",
       "estimand_id": "E26",
       "confidence": {
        "results": {
@@ -4034,7 +4108,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "units",
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -4043,12 +4117,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Mixed model regression — Only estimate reported for this specific comment quality.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Regression coefficient for the effect on Reasoning based on evidence quality. — Sole estimate for this specific quality sub-dimension.",
       "stats_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "stats_page": 9,
       "effect_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "effect_page": 9,
-      "estimate_id": "est_E26_1",
+      "estimate_id": "E26_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -4058,7 +4134,7 @@
       ]
      },
      {
-      "measure": "Comment assessment of trade-offs score",
+      "measure": "Comment quality: Acknowledgment of trade-offs (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -4077,8 +4153,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O19",
-      "estimate": "est_E27_1",
+      "outcome": "O7_4",
+      "estimate": "E27_est1",
       "estimand_id": "E27",
       "confidence": {
        "results": {
@@ -4111,16 +4187,16 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "the other half (N = 193) completing the same task without access to AI tools.",
+      "stats_quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E27_1",
+      "estimate_id": "E27_est1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Comment assessment of trade-offs score",
+      "measure": "Comment quality: Acknowledgment of trade-offs (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -4139,8 +4215,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O19",
-      "estimate": "est_E27_1",
+      "outcome": "O7_4",
+      "estimate": "E27_est1",
       "estimand_id": "E27",
       "confidence": {
        "results": {
@@ -4165,7 +4241,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "units",
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -4174,12 +4250,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Mixed model regression — Only estimate reported for this specific comment quality.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Regression coefficient for the effect on Acknowledgment of trade-offs quality. — Sole estimate for this specific quality sub-dimension.",
       "stats_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "stats_page": 9,
       "effect_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "effect_page": 9,
-      "estimate_id": "est_E27_1",
+      "estimate_id": "E27_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -4189,7 +4267,7 @@
       ]
      },
      {
-      "measure": "Comment conclusions score",
+      "measure": "Comment quality: Conclusion (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -4208,8 +4286,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O20",
-      "estimate": "est_E28_1",
+      "outcome": "O7_5",
+      "estimate": "E28_est1",
       "estimand_id": "E28",
       "confidence": {
        "results": {
@@ -4242,16 +4320,16 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "the other half (N = 193) completing the same task without access to AI tools.",
+      "stats_quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
       "stats_page": 4,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E28_1",
+      "estimate_id": "E28_est1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Comment conclusions score",
+      "measure": "Comment quality: Conclusion (Human evaluated)",
       "measure_unit": "1-5 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
@@ -4270,8 +4348,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O20",
-      "estimate": "est_E28_1",
+      "outcome": "O7_5",
+      "estimate": "E28_est1",
       "estimand_id": "E28",
       "confidence": {
        "results": {
@@ -4296,7 +4374,7 @@
        "value": "regression_coefficient",
        "proposed": null
       },
-      "effect_units": null,
+      "effect_units": "units",
       "se": null,
       "ci_low": null,
       "ci_high": null,
@@ -4305,12 +4383,14 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Mixed model regression — Only estimate reported for this specific comment quality.",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Regression coefficient for the effect on Conclusion quality. — Sole estimate for this specific quality sub-dimension.",
       "stats_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "stats_page": 9,
       "effect_quote": "On average, participants with access to ChatGPT received higher scores for their comments ’ introduction, argumentation, use of evidence, assessment of trade-offs, and conclusions by approximately 1.12, 1.25, 1.21, 1.44, and 1.34 units (p < 0.001), respectively.",
       "effect_page": 9,
-      "estimate_id": "est_E28_1",
+      "estimate_id": "E28_est1",
       "role": "main",
       "_quote_parts": [
        [
@@ -4320,8 +4400,8 @@
       ]
      },
      {
-      "measure": "Overall comment quality (AI evaluator)",
-      "measure_unit": "1-4 scale",
+      "measure": "Overall quality of comments (AI evaluated)",
+      "measure_unit": "1-4 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -4339,8 +4419,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O21",
-      "estimate": "est_E29_1",
+      "outcome": "O8",
+      "estimate": "E29_est1",
       "estimand_id": "E29",
       "confidence": {
        "results": {
@@ -4373,22 +4453,22 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
+      "stats_quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
       "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_E29_1",
+      "estimate_id": "E29_est1",
       "role": "reference",
       "_quote_parts": [
        [
-        "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
+        "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
         10
        ]
       ]
      },
      {
-      "measure": "Overall comment quality (AI evaluator)",
-      "measure_unit": "1-4 scale",
+      "measure": "Overall quality of comments (AI evaluated)",
+      "measure_unit": "1-4 Likert scale",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -4406,8 +4486,8 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O21",
-      "estimate": "est_E29_1",
+      "outcome": "O8",
+      "estimate": "E29_est1",
       "estimand_id": "E29",
       "confidence": {
        "results": {
@@ -4429,76 +4509,7 @@
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of raw means — The primary comparison of raw means for the AI evaluator.",
-      "stats_quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
-      "stats_page": 10,
-      "effect_quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
-      "effect_page": 10,
-      "estimate_id": "est_E29_1",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
-        10
-       ]
-      ]
-     },
-     {
-      "measure": "Overall comment quality (AI evaluator)",
-      "measure_unit": "1-4 scale",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "rating",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O21",
-      "estimate": "est_E29_2",
-      "estimand_id": "E29",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": "regression_coefficient",
+       "value": null,
        "proposed": null
       },
       "effect_units": null,
@@ -4507,150 +4518,21 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": "2.53 × 10−7***",
-      "is_main": false,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "supporting: Regression model",
-      "stats_quote": "As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***) whereas participant education had no signiﬁcant effect.",
-      "stats_page": 10,
-      "effect_quote": "As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***) whereas participant education had no signiﬁcant effect.",
-      "effect_page": 10,
-      "estimate_id": "est_E29_2",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***) whereas participant education had no signiﬁcant effect.",
-        10
-       ]
-      ]
-     },
-     {
-      "measure": "Overall comment quality (AI evaluator)",
-      "measure_unit": "1-4 scale",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "rating",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "interaction between commenter education and treatment",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O21",
-      "estimate": "est_E30_1",
-      "estimand_id": "E30",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "the other half (N = 193) completing the same task without access to AI tools.",
-      "stats_page": 4,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "est_E30_1",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Overall comment quality (AI evaluator)",
-      "measure_unit": "1-4 scale",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "rating",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "interaction between commenter education and treatment",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O21",
-      "estimate": "est_E30_1",
-      "estimand_id": "E30",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "interaction",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "−0.304",
-      "effect_value": -0.304,
-      "effect_type": {
-       "value": "interaction",
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": "0.018*",
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Interaction model — Only estimate reported for this interaction.",
-      "stats_quote": "Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coef ﬁcient of −0.304 ( p = 0.018*), suggesting that the positive effect of ChatGPT access on comment quality is signi ﬁcantly larger for Figure 2. Impact of AI on evaluator ratings. Note",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive comparison of means and test for significant predictor. — Sole descriptive estimate for AI evaluated overall quality.",
+      "stats_quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
       "stats_page": 10,
-      "effect_quote": "Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coef ﬁcient of −0.304 ( p = 0.018*), suggesting that the positive effect of ChatGPT access on comment quality is signi ﬁcantly larger for Figure 2. Impact of AI on evaluator ratings. Note",
+      "effect_quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
       "effect_page": 10,
-      "estimate_id": "est_E30_1",
+      "estimate_id": "E29_est1",
       "role": "main",
       "_quote_parts": [
        [
-        "Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coef ﬁcient of −0.304 ( p = 0.018*), suggesting that the positive effect of ChatGPT access on comment quality is signi ﬁcantly larger for Figure 2. Impact of AI on evaluator ratings. Note",
+        "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
         10
        ]
       ]
@@ -4668,9 +4550,9 @@
   },
   {
    "path": "study.research_design",
-   "quote": "We recruited our participants online, using Prolific.",
+   "quote": "We randomly assigned half of the participants to the treatment group... We recruited our participants online, using Prolific.",
    "page": 4,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "study.identification_strategy",
@@ -4686,8 +4568,8 @@
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "We randomly assigned half of the participants to the treatment group",
-   "page": 5,
+   "quote": "In the first part of the study, 386 participants engaged with a real policy submitted for public comment in 2019",
+   "page": 4,
    "check": "page"
   },
   {
@@ -4710,26 +4592,25 @@
   },
   {
    "path": "study.focus_dimension",
-   "quote": "probed how generative AI can assist citizens, especially those from underrepresented backgrounds, in discerning complex proposals and drafting comments in response",
-   "page": 5,
-   "check": "snapped",
-   "model_quote": "explore how generative AI can assist citizens, especially those from underrepresented backgrounds, in discerning complex proposals and drafting comments in response."
-  },
-  {
-   "path": "tasks[0].task_label",
-   "quote": "write a mock comment in response.",
+   "quote": "How might LLMs close the representation gap between groups that have typically been well-represented in the public comment process and those who are typically on the sidelines?",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[0].soc_major_group",
-   "quote": "Imagine you were writing to a federal agency about this proposed regulation.",
+   "path": "tasks[0].task_label",
+   "quote": "write a mock comment in response... an introduction... constructive argumentation... conclusion",
    "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "the process is often described as a hallmark of modern governance; it promises transparency, accountability, and an avenue for citizen input",
+   "page": 1,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "we asked our “elite” participants to rate the overall quality of the comments on a 1–4 scale.",
+   "quote": "asked our “elite” participants to rate the overall quality of the comments on a 1–4 scale.",
    "page": 6,
    "check": "page"
   },
@@ -4741,7 +4622,7 @@
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
+   "quote": "tasked participants from a range of educational backgrounds to read about a proposed environmental rule and write a mock comment in response.",
    "page": 2,
    "check": "page"
   },
@@ -4753,19 +4634,19 @@
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "write a mock comment in response.",
+   "quote": "write a mock comment in response",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "the repeal proposal was just 64 pages and the Executive Summary was one page",
+   "quote": "As our test case, we used the 2019 Repeal of the Clean Power Plan.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
@@ -4783,7 +4664,7 @@
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "participants from a range of educational backgrounds",
+   "quote": "tasked participants from a range of educational backgrounds",
    "page": 2,
    "check": "page"
   },
@@ -4801,19 +4682,25 @@
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "the control group was asked to submit a comment without the help of generative AI.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "half of the participants (N = 193) having access to ChatGPT",
+   "quote": "Participants in the treatment group were instructed to use ChatGPT, a popular and publicly available LLM developed by OpenAI, to support the reading and writing process...",
    "page": 4,
    "check": "page"
   },
@@ -4831,7 +4718,7 @@
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "participants from a range of educational backgrounds",
+   "quote": "tasked participants from a range of educational backgrounds",
    "page": 2,
    "check": "page"
   },
@@ -4849,55 +4736,61 @@
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "In the ﬁrst part of the study, 386 participants engaged with a real policy submitted for public comment in 2019, with half of the participants (N = 193) having access to ChatGPT, and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].arm_description",
-   "quote": "half of the participants (N = 193) having access to ChatGPT",
+   "quote": "Participants in the treatment group were instructed to use ChatGPT, a popular and publicly available LLM developed by OpenAI, to support the reading and writing process...",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "How helpful was ChatGPT 3.5 in understanding the policy document?",
-   "page": 8,
+   "quote": "We selected ChatGPT 3.5 because it is free, well-known, and accessible",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment",
+   "quote": "In addition to summarizing the document, you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "Copy and paste portions of the executive summary (page 2) into the “Message ChatGPT” box and ask it to provide you with a summary.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment",
+   "quote": "In addition to summarizing the document, you may also use the ChatGPT tool to ask follow-up questions about the policy and help you draft a comment.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "provided access to ChatGPT",
+   "quote": "We randomly assigned half of the participants to the treatment group, provided access to ChatGPT",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",
-   "quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+   "quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[1].stats",
-   "quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+   "quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher",
+   "quote": "Both groups felt that they understood the policy “slightly well, ” with participants in the treatment group (with access to ChatGPT) reporting an average score of 2.61 (SD = 1.01, N = 193), compared to 2.46 (SD = 1.02, N = 193) for those in the control group (without ChatGPT). While the treatment group reported slightly higher levels of understanding compared to the control group, this difference was not statistically signi ﬁcant; a Wilcoxon rank-sum test revealed a p-value of 0.092.",
    "page": 6,
    "check": "page"
   },
@@ -4915,39 +4808,39 @@
   },
   {
    "path": "tasks[0].results[3].stats",
-   "quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
+   "quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
    "page": 6,
-   "check": "page"
+   "check": "near_page"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
+   "quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
    "page": 6,
-   "check": "page"
+   "check": "near_page"
   },
   {
    "path": "tasks[0].results[4].effect",
+   "quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
+   "page": 6,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
    "quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
    "page": 6,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[5].stats",
-   "quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
-   "page": 6,
-   "check": "near_page"
-  },
-  {
    "path": "tasks[0].results[6].stats",
-   "quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
+   "quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
    "page": 6,
-   "check": "near_page"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[6].effect",
-   "quote": "Similarly, low-educated participants with access to ChatGPT also saw marginal increases in reported comprehension scores compared to participants without access, from 2.41 (SD = 1.06, N = 100) to 2.45 (SD = 1.03, N = 101).",
+   "quote": "High-educated participants who used AI reported slightly higher comprehension scores relative to those with the same educational background who did not have access to ChatGPT, with average comprehension scores of 2.79 (SD = 0.97, N = 92) and 2.51 (SD = 0.97, N = 93) out of 5, respectively.",
    "page": 6,
-   "check": "near_page"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[7].stats",
@@ -4981,49 +4874,49 @@
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable...",
+   "quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable and a coefﬁcient of 0.049 ( p = 0.153) for education, indicating that while LLM access strongly in ﬂuenced participants ’ self-reported ease of writing, educational attainment did not have a signi ﬁcant effect.",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].results[10].effect",
-   "quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable...",
+   "quote": "Adding educational achievement as a control yielded a coef ﬁcient of 0.53 (p-value = 2.3 × 10−5***) for the treatment variable and a coefﬁcient of 0.049 ( p = 0.153) for education, indicating that while LLM access strongly in ﬂuenced participants ’ self-reported ease of writing, educational attainment did not have a signi ﬁcant effect.",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].results[11].stats",
-   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].results[12].effect",
-   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI",
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].results[13].stats",
-   "quote": "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].results[14].stats",
-   "quote": "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
    "page": 7,
    "check": "page"
   },
   {
    "path": "tasks[0].results[14].effect",
-   "quote": "while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
+   "quote": "Broken down by education, we found that high-educated participants’ self-ranked ease of writing increased from 2.62 (SD = 1.11, N = 93) to 3.25 (SD = 1.27, N = 92) with AI, while low-educated participants also experienced a notable boost from 2.58 (SD = 1.21, N = 100) to 3.02 (SD = 1.33, N = 101).",
    "page": 7,
    "check": "page"
   },
@@ -5245,7 +5138,7 @@
   },
   {
    "path": "tasks[0].results[39].stats",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
@@ -5263,43 +5156,43 @@
   },
   {
    "path": "tasks[0].results[41].stats",
-   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].results[42].stats",
-   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].results[42].effect",
-   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
+   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].results[43].stats",
-   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
+   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].results[44].stats",
-   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
+   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].results[44].effect",
-   "quote": "Similarly, participants with less than a high school education without access to ChatGPT scored an average of 1.90 (SD = 1.09, N = 66), whereas those who did scored 2.69 (SD = 1.12, N = 69).",
+   "quote": "Participants with more than a high school education who did not use ChatGPT received an average score of 2.00 (SD = 1.17, N = 53), while those who did use ChatGPT scored signi ﬁcantly higher at 2.88 (SD = 1.08, N = 53).",
    "page": 9,
    "check": "page"
   },
   {
    "path": "tasks[0].results[45].stats",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
@@ -5317,7 +5210,7 @@
   },
   {
    "path": "tasks[0].results[47].stats",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
@@ -5335,7 +5228,7 @@
   },
   {
    "path": "tasks[0].results[49].stats",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
@@ -5353,7 +5246,7 @@
   },
   {
    "path": "tasks[0].results[51].stats",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
@@ -5371,7 +5264,7 @@
   },
   {
    "path": "tasks[0].results[53].stats",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
+   "quote": "...and the other half (N = 193) completing the same task without access to AI tools.",
    "page": 4,
    "check": "page"
   },
@@ -5389,65 +5282,35 @@
   },
   {
    "path": "tasks[0].results[55].stats",
-   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
+   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[56].stats",
-   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
+   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[56].effect",
-   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122).",
-   "page": 10,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[57].stats",
-   "quote": "As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***) whereas participant education had no signiﬁcant effect.",
-   "page": 10,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[57].effect",
-   "quote": "As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***) whereas participant education had no signiﬁcant effect.",
-   "page": 10,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[58].stats",
-   "quote": "the other half (N = 193) completing the same task without access to AI tools.",
-   "page": 4,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[59].stats",
-   "quote": "Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coef ﬁcient of −0.304 ( p = 0.018*), suggesting that the positive effect of ChatGPT access on comment quality is signi ﬁcantly larger for Figure 2. Impact of AI on evaluator ratings. Note",
-   "page": 10,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[59].effect",
-   "quote": "Additionally, interacting our treatment variable with an ordinal measure of commenter education yielded a coef ﬁcient of −0.304 ( p = 0.018*), suggesting that the positive effect of ChatGPT access on comment quality is signi ﬁcantly larger for Figure 2. Impact of AI on evaluator ratings. Note",
+   "quote": "Comments written without AI assistance received an average score of 2.40 (SD = 0.48, N = 119) while those written with ChatGPT scored an average of 2.83 (SD = 0.65, N = 122). As with the human evaluations, access to ChatGPT was a signi ﬁcant predictor of overall quality ( p = 2.53 × 10−7***)",
    "page": 10,
    "check": "page"
   }
  ],
  "issues": [
   {
-   "path": "tasks[0].results[1].effect:p_value",
-   "code": "number_on_page_not_in_quote",
-   "severity": "warn",
-   "message": "p_value = 0.092 is on the cited page but not in the quote"
-  },
-  {
    "severity": "warn",
    "path": "exhibits[Table 1].panels[0].header[1]",
    "code": "exhibit_column_unreferenced",
    "message": "column “Control group Frequency (% of comments)” of Table 1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Treatment group Frequency (% of comments)” of Table 1 is never cited although the panel is in use"
   },
   {
    "severity": "warn",
@@ -5457,9 +5320,45 @@
   },
   {
    "severity": "warn",
-   "path": "estimates[est_E5_3]",
-   "code": "duplicate_estimate",
-   "message": "same numbers as est_E5_2 under estimand E5"
+   "path": "exhibits[Table 2].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Treatment group Frequency (% of comments)” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E20_est1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E24_est1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E25_est1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E26_est1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E27_est1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E28_est1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
   }
  ]
 }

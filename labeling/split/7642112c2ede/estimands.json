@@ -4,42 +4,42 @@
    "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
    "page": 59,
    "task_id": "T1",
-   "name": "Software development activity on GitHub",
-   "description": "GitHub user activity, including collaboration events, error commits, and total events, comparing Italian and German developers to measure the impact of the ChatGPT ban.",
-   "sample": "Italian and German GitHub users",
+   "name": "GitHub User Activity Analysis",
+   "description": "Analysis of GitHub user activity (commits, pull requests, issues) from Italian and German developers on Python repositories.",
+   "sample": "Italian and German GitHub users contributing to Python repositories.",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
-   "page": 28,
+   "quote": "the post-treatment period, i.e. during the ban of ChatGPT in Italy.",
+   "page": 30,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Italian developers during the ban",
+   "label": "Italian users during the ChatGPT ban",
    "is_reference": true,
    "control_type": "no_ai_after",
-   "treatment": "No access to ChatGPT (banned)",
-   "sample": "Italian developers during the ChatGPT ban",
+   "treatment": "Restricted access to ChatGPT (ChatGPT ban)",
+   "sample": "Italian software developers",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
+   "quote": "a group of users unaffected by the ban to which the effects in Italy can be compared to. Germany was selected to be the control group",
    "page": 29,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "German developers and Italian developers pre-ban",
+   "label": "Users with access to ChatGPT",
    "is_reference": false,
    "control_type": null,
    "treatment": "Access to ChatGPT",
-   "sample": "German developers, and Italian developers before the ban",
+   "sample": "German users and Italian users before the ban",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -48,13 +48,13 @@
  ],
  "outcomes": [
   {
-   "quote": "Table 3: Estimated impact of treatment for individual or organization-related users on collaboration (l_collab), code quality (l_error) and Code Efficiency (l_totalEvents).",
-   "page": 44,
+   "quote": "For RQ1 for example, it would be the log-transformed collaboration activity-level, defined by its entity (user) and time period.",
+   "page": 30,
    "outcome_id": "O1",
-   "measure": "Collaboration activity (l_collab)",
-   "unit": "log actions",
-   "direction": "up",
-   "how_measured": "Log-transformed number of collaboration-related GitHub events",
+   "measure": "collaboration activity-level",
+   "unit": "log-transformed count",
+   "direction": "neutral",
+   "how_measured": "log-transformed daily collaboration events on GitHub",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
@@ -64,13 +64,13 @@
    "check": "page"
   },
   {
-   "quote": "Regarding code quality, we can conclude a positive change in the parameter, which implies that more errors have been made after the ban, meaning that the code quality decreased",
-   "page": 45,
+   "quote": "The number of error-related commits increased by 20.06% (p < 0.001) after restricting access to ChatGPT, implying a significant decrease in code quality.",
+   "page": 56,
    "outcome_id": "O2",
-   "measure": "Code quality (l_error)",
-   "unit": "log error commits",
+   "measure": "error-related commits",
+   "unit": "log-transformed count",
    "direction": "down",
-   "how_measured": "Log-transformed number of error-related commits",
+   "how_measured": "log-transformed daily error commits on GitHub",
    "finding_type": "productivity_quality",
    "measure_kind": "error_count",
    "outcome_class": "performance",
@@ -83,10 +83,10 @@
    "quote": "With an increase of the total events, we can assume that code efficiency decreased during the ban, if we consider that l_totalEvents is measured by the sum of different event types",
    "page": 45,
    "outcome_id": "O3",
-   "measure": "Coding efficiency (l_totalEvents)",
-   "unit": "log total events",
+   "measure": "total efficiency events",
+   "unit": "log-transformed count",
    "direction": "down",
-   "how_measured": "Log-transformed total number of events",
+   "how_measured": "sum of different event types on GitHub",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -98,51 +98,51 @@
  ],
  "estimands": [
   {
-   "quote": "RQ1 - RQ3: We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.",
+   "quote": "We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.",
    "page": 60,
    "estimand_id": "E1",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O1",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Collaboration activity (l_collab), for Full sample.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level",
    "check": "page"
   },
   {
-   "quote": "RQ1 - RQ3: We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.",
+   "quote": "We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.",
    "page": 60,
    "estimand_id": "E2",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O2",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Code quality (l_error), for Full sample.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits",
    "check": "page"
   },
   {
-   "quote": "RQ1 - RQ3: We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.",
+   "quote": "We do not find empirical evidence, that the introduction of ChatGPT significantly affects collaboration, code quality or coding efficiency among software developers in the full sample.",
    "page": 60,
    "estimand_id": "E3",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O3",
-   "subgroup": "Full sample",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Coding efficiency (l_totalEvents), for Full sample.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events",
    "check": "page"
   },
   {
@@ -150,17 +150,17 @@
    "page": 44,
    "estimand_id": "E4",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O1",
-   "subgroup": "Individual users",
+   "subgroup": "Individual Users",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Collaboration activity (l_collab), for Individual users.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Individual Users",
    "check": "page"
   },
   {
@@ -168,17 +168,17 @@
    "page": 44,
    "estimand_id": "E5",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O2",
-   "subgroup": "Individual users",
+   "subgroup": "Individual Users",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Code quality (l_error), for Individual users.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Individual Users",
    "check": "page"
   },
   {
@@ -186,17 +186,17 @@
    "page": 44,
    "estimand_id": "E6",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O3",
-   "subgroup": "Individual users",
+   "subgroup": "Individual Users",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Coding efficiency (l_totalEvents), for Individual users.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Individual Users",
    "check": "page"
   },
   {
@@ -204,18 +204,17 @@
    "page": 44,
    "estimand_id": "E7",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O1",
-   "subgroup": "Organization users",
+   "subgroup": "Organizations",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure 8"
+    "Table 3"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Collaboration activity (l_collab), for Organization users.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organizations",
    "check": "page"
   },
   {
@@ -223,18 +222,17 @@
    "page": 44,
    "estimand_id": "E8",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O2",
-   "subgroup": "Organization users",
+   "subgroup": "Organizations",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure 9"
+    "Table 3"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Code quality (l_error), for Organization users.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organizations",
    "check": "page"
   },
   {
@@ -242,72 +240,71 @@
    "page": 44,
    "estimand_id": "E9",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O3",
-   "subgroup": "Organization users",
+   "subgroup": "Organizations",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3",
-    "Figure 10"
+    "Table 3"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Coding efficiency (l_totalEvents), for Organization users.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organizations",
    "check": "page"
   },
   {
-   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
-   "page": 48,
+   "quote": "The following graphs show the results for the three dependent variables analyzed in this section:",
+   "page": 46,
    "estimand_id": "E10",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O1",
-   "subgroup": "Weekends and Holidays",
-   "horizon": null,
+   "subgroup": "Organizations",
+   "horizon": "daily",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Figure 8"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Collaboration activity (l_collab), for Weekends and Holidays.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organizations, at daily",
    "check": "page"
   },
   {
-   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
-   "page": 48,
+   "quote": "The following graphs show the results for the three dependent variables analyzed in this section:",
+   "page": 46,
    "estimand_id": "E11",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O2",
-   "subgroup": "Weekends and Holidays",
-   "horizon": null,
+   "subgroup": "Organizations",
+   "horizon": "daily",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Figure 9"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Code quality (l_error), for Weekends and Holidays.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organizations, at daily",
    "check": "page"
   },
   {
-   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
-   "page": 48,
+   "quote": "The following graphs show the results for the three dependent variables analyzed in this section:",
+   "page": 46,
    "estimand_id": "E12",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O3",
-   "subgroup": "Weekends and Holidays",
-   "horizon": null,
+   "subgroup": "Organizations",
+   "horizon": "daily",
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Figure 10"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Coding efficiency (l_totalEvents), for Weekends and Holidays.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organizations, at daily",
    "check": "page"
   },
   {
@@ -315,18 +312,17 @@
    "page": 48,
    "estimand_id": "E13",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O1",
-   "subgroup": "Business days",
+   "subgroup": "Weekends & Holidays",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 11"
+    "Table 4"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Collaboration activity (l_collab), for Business days.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Weekends & Holidays",
    "check": "page"
   },
   {
@@ -334,18 +330,17 @@
    "page": 48,
    "estimand_id": "E14",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O2",
-   "subgroup": "Business days",
+   "subgroup": "Weekends & Holidays",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
-    "Figure 12"
+    "Table 4"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Code quality (l_error), for Business days.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Weekends & Holidays",
    "check": "page"
   },
   {
@@ -353,76 +348,308 @@
    "page": 48,
    "estimand_id": "E15",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O3",
+   "subgroup": "Weekends & Holidays",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Weekends & Holidays",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Business days",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "Business days",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Business days",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents this section’s results based on the second approach to identifying professional software development projects by utilizing the weekday variable.",
+   "page": 48,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O3",
    "subgroup": "Business days",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4",
+    "Table 4"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Business days",
+   "check": "page"
+  },
+  {
+   "quote": "we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.",
+   "page": 49,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Business days",
+   "horizon": "daily",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Business days, at daily",
+   "check": "page"
+  },
+  {
+   "quote": "we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.",
+   "page": 49,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "Business days",
+   "horizon": "daily",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Business days, at daily",
+   "check": "page"
+  },
+  {
+   "quote": "we run three dynamic DID regressions utilizing the same models as introduced in the previous section, with results presented in Figure 11, Figure 12 and Figure 13.",
+   "page": 49,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O3",
+   "subgroup": "Business days",
+   "horizon": "daily",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
     "Figure 13"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Coding efficiency (l_totalEvents), for Business days.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Business days, at daily",
    "check": "page"
   },
   {
-   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "quote": "With this narrow subset, we aim to isolate only the significant groups of all results obtained until this point, as shown in Table 5.",
    "page": 51,
-   "estimand_id": "E16",
+   "estimand_id": "E22",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O1",
-   "subgroup": "Organization users on business days",
+   "subgroup": "Organization Users on Business days",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 5",
-    "Figure 14"
+    "Table 5"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Collaboration activity (l_collab), for Organization users on business days.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organization Users on Business days",
    "check": "page"
   },
   {
-   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "quote": "With this narrow subset, we aim to isolate only the significant groups of all results obtained until this point, as shown in Table 5.",
    "page": 51,
-   "estimand_id": "E17",
+   "estimand_id": "E23",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O2",
-   "subgroup": "Organization users on business days",
+   "subgroup": "Organization Users on Business days",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 5",
-    "Figure 14"
+    "Table 5"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Code quality (l_error), for Organization users on business days.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organization Users on Business days",
    "check": "page"
   },
   {
-   "quote": "As a last step in this subset analysis and based on the previous results, we will perform an analysis of the activity of organization-related users on business days only.",
+   "quote": "With this narrow subset, we aim to isolate only the significant groups of all results obtained until this point, as shown in Table 5.",
    "page": 51,
-   "estimand_id": "E18",
+   "estimand_id": "E24",
    "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
    "outcome_id": "O3",
-   "subgroup": "Organization users on business days",
+   "subgroup": "Organization Users on Business days",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 5",
+    "Table 5"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organization Users on Business days",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
     "Figure 14"
    ],
-   "statement": "In Software development activity on GitHub, Access to ChatGPT versus No access to ChatGPT on Coding efficiency (l_totalEvents), for Organization users on business days.",
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on collaboration activity-level, for Organization Users on Business days, at daily",
    "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on error-related commits, for Organization Users on Business days, at daily",
+   "check": "page"
+  },
+  {
+   "quote": "Looking at the final dynamic regression and thus causality tests results, one can observe in Figure 14.",
+   "page": 52,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "T1",
+   "outcome_id": "O3",
+   "subgroup": "Organization Users on Business days",
+   "horizon": "daily",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In GitHub User Activity Analysis, Italian users during the ChatGPT ban versus Users with access to ChatGPT on total efficiency events, for Organization Users on Business days, at daily",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "three of these were run on a specific subset with only individuals (1), (2), and (3), that do not belong to organizations",
+   "page": 44,
+   "label": "Individual Users",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "users who do not belong to organizations",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The variable org takes on the value 1 if the user triggered the action from an organizational account, and 0 otherwise.",
+   "page": 42,
+   "label": "Organizations",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "users that belong to an organization",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "This allows the division of the dataset into two subsets, one containing only weekends and public holidays and the other containing only business days.",
+   "page": 48,
+   "label": "Weekends & Holidays",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "weekends and public holidays",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The definition of the weekday variable is more straightforward. It takes on the value 1 for business days in Italy and Germany and 0 otherwise.",
+   "page": 43,
+   "label": "Business days",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "business days in Italy and Germany",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Here, we only consider commits made on business days of users that belong to an organization, hoping to acquire the most reliable results",
+   "page": 51,
+   "label": "Organization Users on Business days",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "commits made on business days of users that belong to an organization",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "incorporates a set of day-specific interaction terms between the treatment indicator for Italy and dummy variables representing each day within the study period.",
+   "page": 31,
+   "label": "daily",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "each day relative to the ban's imposition",
+   "check": "other_page"
   }
  ]
 }

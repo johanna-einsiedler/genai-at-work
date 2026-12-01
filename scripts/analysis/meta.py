@@ -513,7 +513,7 @@ def main() -> int:
         o = v.get("overall")
         print(f"{k}: {v['rows_on_scale']} rows on scale, {v['rows_with_variance']} with a variance from {v['studies_with_variance']} studies"
               + (f" | pooled {o['pct']:+.1f}% [{o['pct_low']:+.1f}, {o['pct_high']:+.1f}] (CR2, df {o['df']:.1f}); tau {o['tau']:.2f} omega {o['omega']:.2f}"
-                 f" | PET-PEESE ({v['pet_peese']['used']}) {v['pet_peese']['corrected_pct']:+.1f}%, Egger p {v['pet_peese']['egger_p']:.2f}"
+                 + (f" | PET-PEESE ({v['pet_peese']['used']}) {v['pet_peese']['corrected_pct']:+.1f}%, Egger p {v['pet_peese']['egger_p']:.2f}" if v.get("pet_peese") else " | no PET-PEESE")
                  + (f" | one per study {v['one_per_study']['pct']:+.1f}% [{v['one_per_study']['pct_low']:+.1f}, {v['one_per_study']['pct_high']:+.1f}]" if v.get("one_per_study") else "") if o else f" | {v.get('note')}")
               + f"\n    variance from {v['variance_from']}")
         for e_, x in (v.get("estimators") or {}).items():

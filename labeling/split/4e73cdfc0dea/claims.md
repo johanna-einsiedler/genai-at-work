@@ -1,6 +1,6 @@
 # The abstract's claims — The Impact of a GenAI Integration on First-Year Engineering Students' Programming Outcomes (4e73cdfc0dea)
 
-Two calls run 2026-11-17 12:43 with gemini-3.1-pro-preview, prompt version de773e57b5; 1,746 input and 767 output tokens, about $0.01. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (4,504 characters, ending at heading: II. LITERATURE REVIEW), 27 sentences.
+Two calls run 2026-11-30 23:25 with gemini-3.1-pro-preview, prompt version de773e57b5; 1,746 input and 767 output tokens, about $0.01. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (4,504 characters, ending at heading: II. LITERATURE REVIEW), 27 sentences.
 
 2 sentences, 0 results: 0 with a number, 0 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 0 consistent, 0 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 
@@ -13,7 +13,7 @@ Two calls run 2026-11-17 12:43 with gemini-3.1-pro-preview, prompt version de773
 
 ## Main estimates no claim rests on
 
-- est_E1: In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Functionality score. — None (text)
-- est_E2: In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Communication score. — None (text)
-- est_E3: In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Accuracy score. — None (text)
-- est_E4: In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on overall programming performance. — 0.047 (text)
+- E1_main: In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Functionality score. — None (text)
+- E2_main: In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Communication score. — None (text)
+- E3_main: In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Accuracy score. — None (text)
+- E4_main: In Vector Project, 2023 (with guided GenAI) versus 2022 (without GenAI) on Overall student performance. — 0.047 (text)

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """One headline estimate per unit — outcome kind × task × arm pair — of every record (the user's rule, 18 Nov 2026).
 
-Candidates are the unit's contrast rows. Out first: interaction coefficients and rows at a pre-treatment horizon.
+Candidates are the unit's contrast rows. Out first: interaction coefficients and rows at a pre-treatment horizon, and,
+where the unit holds a row that contrasts people with the AI and people without it (ai_vs_no_ai, pre_vs_post), the rows
+between the same two arms that do not (an association within the sample, a dose).
 Then tiers, best first: a composite or overall measure when a quality or time unit has one beside other measures
 (the components then leave the pooled models), the full sample before a subgroup, an intention-to-treat estimate
 before a usage-adjusted one. Within the best tier the abstract's claim decides when the headline plan
@@ -35,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SPLIT = ROOT / "labeling" / "split"
 PLANS = ROOT / "labeling" / "headline_plan"
 FULL = {"", "full sample", "all", "overall", "pooled", "whole sample", "entire sample", "all participants", "total", "none", "main sample", "everyone", "all workers", "all subjects"}
+ARM_CONTRAST = ("ai_vs_no_ai", "pre_vs_post")          # the contrasts that are the effect of the AI against working without it
 PRE = re.compile(r"\bpre[- ]?(treatment|period|test|intervention|deployment)|baseline period|before (the )?(treatment|ai|intervention)", re.I)
 APPENDIX = re.compile(r"appendix|\b[A-Z]\d{1,2}\b|supplement|online", re.I)
 COMPOSITE = re.compile(r"\b(composite|index|overall|aggregate|aggregated|combined|summary score|total score|global (score|rating)|average of|mean of|sum of)\b", re.I)
@@ -239,6 +242,11 @@ def units_of(rec, plan=None, left_out=None, overrides=None):
                      and not PRE.search(str(val(r.get("horizon")) or ""))]
             if not cands:
                 unit["rule"] = "no candidate (interaction or pre-treatment rows only)"; out.append(unit); continue
+            # where the unit holds a row that contrasts the two arms, a row that does not (an association within the sample, a
+            # dose, another comparison coded between the same arms) is no candidate: 3 units of 2 papers on 1 Dec 2026
+            contrasts = [r for r in cands if val(r.get("contrast_type")) in ARM_CONTRAST]
+            if contrasts and len(contrasts) < len(cands):
+                cands = contrasts
             comp = composites(cands, outcomes) if kind in COMPOSITE_KINDS else set()
             tier = lambda r: (0 if val(r.get("outcome")) in comp else 1 if comp else 0,
                               0 if (val(r.get("subgroup")) or "").strip().lower() in FULL else 1,

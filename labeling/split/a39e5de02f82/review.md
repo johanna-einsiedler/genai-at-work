@@ -1,6 +1,6 @@
 # Split extraction, a trial — Decision Making on Draft: Human-AI Collaboration in Supply Chains (a39e5de02f82)
 
-Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 138,804 input and 105,514 output tokens, about $1.54. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 117,423 input and 79,558 output tokens, about $1.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,85 +8,75 @@ Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Beer Game Study 1 | Participants played a 4-role supply chain simulation where upstream and downstream segments were randomly assigned to different free-form AI advisors. A post-game quiz on learning was administered but is excluded from outcomes as it is a post-treatment measure taken without the AI. | 189 undergraduate students (final dataset: 122 roles across 31 supply chains) | p. 8 ✓ “In our first study, we recruited 189 undergraduates from a business school program at a large public university.” |
-| T2 | Beer Game Study 2 | Participants played a 4-role supply chain simulation individually, with their entire supply chain randomly assigned to a recommendation environment. A post-game quiz was administered but is excluded from outcomes as a post-treatment measure. | 204 undergraduate students (final dataset: 202 roles across 51 supply chains) | p. 17 ✓ “We recruited 204 undergraduate students from a business school program at a large public university. Participants played individually through a custom Beer Game application” |
+| T1 | Beer Game Study 1 | Participants played the Beer Game in four-role supply chains and were randomly assigned by segment to receive free-form qualitative AI advice, quantitative AI advice, or no AI advice. Post-game quiz on learning was measured afterwards without AI. | 189 undergraduates from a business school program | p. 8 ✓ “In our first study, we recruited 189 undergraduates from a business school program at a large public university. Participants were split into groups of one to three and randomly assigned to a role within a supply chain.” |
+| T2 | Beer Game Study 2 | Participants played the Beer Game individually in a custom application where supply chains were randomly assigned to no recommendation, a standard algorithm recommendation, or a standard algorithm recommendation with a generative AI amendment. Post-game quiz on learning was measured afterwards without AI. | 204 undergraduate students from a business school program | p. 17 ✓ “We recruited 204 undergraduate students from a business school program at a large public university. Participants played individually through a custom Beer Game application developed for this project.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control | No AI advisor | Supply chain segments without AI |  |  | p. 8 ✓ “We study three experimental conditions: (1) the control condition, a role receives no AI advisor” |
-| T1 | T1 |  |  | Qualitative AI | Qualitative AI advisor providing directional guidance without an exact order quantity | Supply chain segments assigned to qualitative AI |  |  | p. 8 ✓ “Treatment 1, a role receives a qualitative AI advisor; and, (3) Treatment 2, a role receives a quantitative AI advisor. Treatment randomization occurs at the segment level” |
-| T2 | T1 |  |  | Quantitative AI | Quantitative AI advisor providing explicit numerical ordering guidance | Supply chain segments assigned to quantitative AI |  |  | p. 8 ✓ “Treatment 2, a role receives a quantitative AI advisor. Treatment randomization occurs at the segment level within each supply chain.” |
-| C2 | T2 | yes | no_ai_concurrent | Control | No recommendation | Supply chains in the control condition |  |  | p. 18 ✓ “In the control condition, participants received no order recommendation and submitted weekly orders using only their local game state.” |
-| C3 | T2 | yes | placebo_tool | Std. Algorithm | Standard algorithmic order suggestion (non-generative software rule) | Supply chains assigned to the standard algorithmic recommendation |  |  | p. 18 ✓ “In Treatment 1, participants received a standard algorithmic order suggestion based on a transparent adaptive base-stock rule.” |
-| T3 | T2 |  |  | Std. Algorithm with AI | Generative AI recommendation layered on top of the standard algorithmic recommendation | Supply chains assigned to the standard algorithmic suggestion and generative AI amendment |  |  | p. 18 ✓ “In Treatment 2, participants received both the standard algorithmic suggestion and an AI-adjusted suggestion.” |
+| C | T1 | yes | no_ai_concurrent | Control | no AI advisor | undergraduates assigned to control segments |  |  | p. 9 ✓ “Participants in control segments were instructed not to use external AI tools during gameplay and were closely monitored by proctors.” |
+| T1 | T1 |  |  | Qualitative AI | qualitative AI advisor providing directional guidance without an exact order quantity | undergraduates assigned to qualitative AI segments |  |  | p. 9 ✓ “the qualitative advisor offered only logical guidance for the ordering decision, with no explicit numerical order recommendation.” |
+| T2 | T1 |  |  | Quantitative AI | quantitative AI advisor providing explicit numerical ordering guidance | undergraduates assigned to quantitative AI segments |  |  | p. 9 ✓ “the quantitative advisor provided explicit numerical ordering guidance with a brief rationale.” |
+| C2 | T2 | yes | no_ai_concurrent | Control | no order recommendation | undergraduates in control supply chains |  |  | p. 18 ✓ “In the control condition, participants received no order recommendation and submitted weekly orders using only their local game state.” |
+| T3 | T2 |  |  | Std. Algorithm | standard algorithmic order suggestion based on an adaptive base-stock rule | undergraduates in Std. Algorithm supply chains |  |  | p. 18 ✓ “In Treatment 1, participants received a standard algorithmic order suggestion based on a transparent adaptive base-stock rule.” |
+| T4 | T2 |  |  | Std. Algorithm with AI | both the standard algorithmic suggestion and an AI-adjusted suggestion | undergraduates in Std. Algorithm with AI supply chains |  |  | p. 18 ✓ “In Treatment 2, participants received both the standard algorithmic suggestion and an AI-adjusted suggestion.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| S1_Cost | Weekly Cost | $ | down | performance | other | other | worker | calculated using the common Beer Game cost structure | p. 7 ✓ “Weekly cost is calculated using the common Beer Game cost structure described above, with holding costs for excess inventory and backorder costs for unmet demand.” |
-| S1_AVPO | Average Variance of Placed Orders (AVPO) | variance | down | performance | dispersion | performance_dispersion | worker | time-series variance of placed orders for a given role | p. 7 ✓ “Order volatility is measured using the average variance of orders placed (A VPO), calculated at the role level over the course of the game” |
-| S1_Order | Order Volume | cases | neutral | behaviour |  | other | worker | the order placed by the role during the week | p. 13 ✗ “We regress this order on three key state variables observed by the participant in that week: current downstream demand, current inventory or backorder position, and outstanding orders” |
-| S1_Resp_Inv | Responsiveness to Inventory/Backlog | coefficient | neutral | behaviour |  | other | worker | interaction between inventory/backlog and treatment condition | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_Resp_Out | Responsiveness to Outstanding Orders | coefficient | neutral | behaviour |  | other | worker | interaction between outstanding orders and treatment condition | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_Resp_Dem | Responsiveness to Downstream Demand | coefficient | neutral | behaviour |  | other | worker | interaction between downstream demand and treatment condition | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_Dev | Absolute Order Deviation from Benchmark | cases | down | performance | other | other | worker | absolute difference between the realized order and an adaptive base-stock target | p. 33 ✓ “We measure order deviation as the absolute difference between the realized order and this benchmark” |
-| S1_Help | Perceived Helpfulness | 1 to 5 scale | up | subjective |  | secondary_outcome | worker | participants rated the helpfulness of the advice on a 5-point scale | p. 8 ✓ “Participants who received advice also rated the helpfulness of the advice on a 5-point scale.” |
-| S2_Cost | Weekly Cost | $ | down | performance | other | other | worker | calculated using the common Beer Game cost structure | p. 20 ✓ “Weekly cost is computed using the same holding and backorder cost structure as in the main Beer Game environment.” |
-| S2_AVPO | Average Variance of Placed Orders (AVPO) | variance | down | performance | dispersion | performance_dispersion | worker | time-series variance of placed orders for a given role | p. 20 ✓ “Figure 4 plots ln(A V PO) by role and treatment condition. As in Study 1, order variance generally increases moving upstream” |
-| S2_Order | Order Volume | cases | neutral | behaviour |  | other | worker | the order placed by the role during the week | p. 22 ✓ “Following the Study 1 order-volume analysis, we regress weekly orders on inventory/backlog, outstanding orders, and downstream demand” |
-| S2_Resp_Inv | Responsiveness to Inventory/Backlog | coefficient | neutral | behaviour |  | other | worker | interaction between inventory/backlog and treatment condition | p. 22 ✗ “and then interact those behavioral drivers with the two recommendation-treatment indicators.” |
-| S2_Resp_Out | Responsiveness to Outstanding Orders | coefficient | neutral | behaviour |  | other | worker | interaction between outstanding orders and treatment condition | p. 22 ✗ “and then interact those behavioral drivers with the two recommendation-treatment indicators.” |
-| S2_Resp_Dem | Responsiveness to Downstream Demand | coefficient | neutral | behaviour |  | other | worker | interaction between downstream demand and treatment condition | p. 22 ✗ “and then interact those behavioral drivers with the two recommendation-treatment indicators.” |
-| S2_Dev | Standard Algorithm Deviation | cases | down | performance | other | other | worker | absolute distance between the participant's order and the displayed standard algorithmic recommendation | p. 20 ✓ “Standard algorithm deviation (StdAlgDeviation) is the absolute distance between the participant’s order and the displayed standard algorithmic recommendation” |
-| S2_Help | Perceived Helpfulness | 1 to 5 scale | up | subjective |  | secondary_outcome | worker | participants rated the helpfulness of the advice on a 5-point scale | p. 39 ✓ “We first examine participants’ helpfulness ratings of the displayed recommendations; see Table D6.” |
+| O1 | Weekly Cost | $ | down | performance | other | other | worker | calculated using holding costs for excess inventory and backorder costs for unmet demand | p. 7 ✓ “Weekly cost is calculated using the common Beer Game cost structure described above, with holding costs for excess inventory and backorder costs for unmet demand.” |
+| O2 | Average variance of orders placed (AVPO) | variance | down | performance | dispersion | performance_dispersion | worker | time-series variance of placed orders for a given role | p. 7 ✓ “Order volatility is measured using the average variance of orders placed (AVPO), calculated at the role level over the course of the game” |
+| O3 | Order Volume | units | neutral | performance | output_count | productivity_time (from the kind; the model said other) | worker | the order placed by the participant in that week | p. 13 ✓ “Let Order_ict denote the order placed by role i in chain c during week t.” |
+| O4 | Absolute Order Deviation | units | down | performance | other | productivity_quality | worker | absolute difference between the realized order and the adaptive base-stock benchmark | p. 33 ✓ “We measure order deviation as the absolute difference between the realized order and this benchmark: Deviation_ict = \|O_ict - O*_ict\|.” |
+| O5 | Helpfulness rating | 1-5 scale | up | subjective |  | secondary_outcome | worker | self-reported rating on a 5-point scale | p. 8 ✓ “Participants who received advice also rated the helpfulness of the advice on a 5-point scale.” |
+| O6 | Standard Algorithm Deviation | units | down | performance | other | productivity_quality | worker | absolute distance between the participant’s order and the displayed standard algorithmic recommendation | p. 20 ✓ “Standard algorithm deviation (StdAlgDeviation) is the absolute distance between the participant’s order and the displayed standard algorithmic recommendation” |
+| O7 | AI Amendment Weight | index (0 to 1) | neutral | behaviour |  | adoption_usage | worker | ratio measuring extent to which participants move from the standard algorithm recommendation toward the AI-amended recommendation | p. 20 ✓ “we define an AI amendment weight as AIWeight_ict = min{1, max{0, (O_ict - O^StdAlg_ict)/(O^AI_ict - O^StdAlg_ict)}}.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S1_E1 | T1 | T1 vs C | S1_Cost | Full sample |  | ai_vs_no_ai |  | Table 1 | In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for the full sample. | p. 10 ✓ “We first estimate a baseline specification without spillover terms to assess whether treated roles incur lower weekly costs than untreated roles.” |
-| S1_E2 | T1 | T2 vs C | S1_Cost | Full sample |  | ai_vs_no_ai |  | Table 1 | In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for the full sample. | p. 10 ✓ “We first estimate a baseline specification without spillover terms to assess whether treated roles incur lower weekly costs than untreated roles.” |
-| S1_E3 | T1 | T1 vs C | S1_Cost | L1 Qualitative Neighbors |  | ai_vs_no_ai |  | Table 1 | In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for L1 Qualitative Neighbors. | p. 10 ✓ “We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)” |
-| S1_E4 | T1 | T2 vs C | S1_Cost | L1 Quantitative Neighbors |  | ai_vs_no_ai |  | Table 1 | In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for L1 Quantitative Neighbors. | p. 10 ✓ “We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)” |
-| S1_E5 | T1 | T1 vs C | S1_Cost | L2 Qualitative Neighbors |  | ai_vs_no_ai |  | Table 1 | In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for L2 Qualitative Neighbors. | p. 10 ✓ “We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)” |
-| S1_E6 | T1 | T2 vs C | S1_Cost | L2 Quantitative Neighbors |  | ai_vs_no_ai |  | Table 1 | In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for L2 Quantitative Neighbors. | p. 10 ✓ “We then augment this model with measures of treatment spillover externalities, following the logic of Miguel and Kremer (2004)” |
-| S1_E7 | T1 | T1 vs C | S1_Cost | by AI Engagement |  | interaction |  | Table B4, Figure 3 | In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for by AI Engagement. | p. 15 ✓ “we estimate a variation of (1) that includes each role’s engagement with the AI assistant and its interaction with the qualitative- and quantitative-treatment indicators.” |
-| S1_E8 | T1 | T2 vs C | S1_Cost | by AI Engagement |  | interaction |  | Table B4, Figure 3 | In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for by AI Engagement. | p. 15 ✓ “we estimate a variation of (1) that includes each role’s engagement with the AI assistant and its interaction with the qualitative- and quantitative-treatment indicators.” |
-| S1_E9 | T1 | T1 vs C | S1_AVPO | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Beer Game Study 1, Qualitative AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample. | p. 10 ✓ “Figure 2 presents ln(A V PO) by role and chain treatment condition.” |
-| S1_E10 | T1 | T2 vs C | S1_AVPO | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Beer Game Study 1, Quantitative AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample. | p. 10 ✓ “Figure 2 presents ln(A V PO) by role and chain treatment condition.” |
-| S1_E11 | T1 | T1 vs C | S1_Order | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E12 | T1 | T2 vs C | S1_Order | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E13 | T1 | T1 vs C | S1_Resp_Inv | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Inventory/Backlog, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E14 | T1 | T2 vs C | S1_Resp_Inv | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Inventory/Backlog, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E15 | T1 | T1 vs C | S1_Resp_Out | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Outstanding Orders, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E16 | T1 | T2 vs C | S1_Resp_Out | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Outstanding Orders, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E17 | T1 | T1 vs C | S1_Resp_Dem | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Downstream Demand, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E18 | T1 | T2 vs C | S1_Resp_Dem | Full sample |  | ai_vs_no_ai |  | Table 2 | In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Downstream Demand, for the full sample. | p. 13 ✓ “The model in column (2) interacts these behavioral drivers with role-level treatment status to test whether AI advice changes those response patterns” |
-| S1_E19 | T1 | T1 vs C | S1_Dev | Full sample |  | ai_vs_no_ai |  | Table B1 | In Beer Game Study 1, Qualitative AI versus Control on Absolute Order Deviation from Benchmark, for the full sample. | p. 33 ✓ “Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications” |
-| S1_E20 | T1 | T2 vs C | S1_Dev | Full sample |  | ai_vs_no_ai |  | Table B1 | In Beer Game Study 1, Quantitative AI versus Control on Absolute Order Deviation from Benchmark, for the full sample. | p. 33 ✓ “Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications, whereas quantitative AI does not.” |
-| S1_E21 | T1 | T2 vs T1 | S1_Help | Full sample |  | ai_vs_ai |  | Table B2 | In Beer Game Study 1, Quantitative AI versus Qualitative AI on Perceived Helpfulness, for the full sample. | p. 34 ✓ “Table B2 shows that participants assigned to the quantitative AI condition rated the advisor as significantly more helpful than those assigned to the qualitative AI condition” |
-| S2_E1 | T2 | C3 vs C2 | S2_Cost | Full sample |  | ai_vs_no_ai |  | Table 3 | In Beer Game Study 2, Std. Algorithm versus Control on Weekly Cost, for the full sample. | p. 21 ✓ “We first estimate the role-week cost model from (1), replacing the Study 1 treatment indicators with indicators for Treatment 1 (Std. Algorithm) and Treatment 2” |
-| S2_E2 | T2 | T3 vs C2 | S2_Cost | Full sample |  | ai_vs_no_ai |  | Table 3 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Weekly Cost, for the full sample. | p. 21 ✓ “We first estimate the role-week cost model from (1), replacing the Study 1 treatment indicators with indicators for Treatment 1 (Std. Algorithm) and Treatment 2” |
-| S2_E3 | T2 | T3 vs C3 | S2_Cost | Full sample |  | ai_vs_no_ai |  | Table 3 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for the full sample. | p. 21 ✓ “The difference between Treatment 2 and Treatment 1 is also statistically significant: Treatment 2 lowers weekly cost by an additional 2.680” |
-| S2_E4 | T2 | T3 vs C3 | S2_Cost | Controlling for recommendation adherence |  | ai_vs_no_ai |  | Table 4 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for Controlling for recommendation adherence. | p. 21 ✓ “Table 4 restricts the sample to treated observations, where the standard algorithm recommendation was displayed.” |
-| S2_E5 | T2 | C3 vs C2 | S2_AVPO | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Beer Game Study 2, Std. Algorithm versus Control on Average Variance of Placed Orders (AVPO), for the full sample. | p. 20 ✓ “Figure 4 plots ln(A V PO) by role and treatment condition.” |
-| S2_E6 | T2 | T3 vs C2 | S2_AVPO | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample. | p. 20 ✓ “Figure 4 plots ln(A V PO) by role and treatment condition.” |
-| S2_E7 | T2 | T3 vs C3 | S2_AVPO | Full sample |  | ai_vs_no_ai |  | Figure 4 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Average Variance of Placed Orders (AVPO), for the full sample. | p. 20 ✓ “Figure 4 plots ln(A V PO) by role and treatment condition.” |
-| S2_E8 | T2 | C3 vs C2 | S2_Order | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E9 | T2 | T3 vs C2 | S2_Order | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E10 | T2 | C3 vs C2 | S2_Resp_Inv | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Inventory/Backlog, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E11 | T2 | T3 vs C2 | S2_Resp_Inv | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Inventory/Backlog, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E12 | T2 | C3 vs C2 | S2_Resp_Out | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Outstanding Orders, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E13 | T2 | T3 vs C2 | S2_Resp_Out | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Outstanding Orders, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E14 | T2 | C3 vs C2 | S2_Resp_Dem | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Downstream Demand, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E15 | T2 | T3 vs C2 | S2_Resp_Dem | Full sample |  | ai_vs_no_ai |  | Table 5 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Downstream Demand, for the full sample. | p. 23 ✓ “The model in column (2) estimates the interacted model using all conditions, with control as the omitted category.” |
-| S2_E16 | T2 | C3 vs C2 | S2_Dev | Full sample | Over time | ai_vs_no_ai |  | Figure 5 | In Beer Game Study 2, Std. Algorithm versus Control on Standard Algorithm Deviation, at Over time. | p. 23 ✓ “Figure 5 plots week-specific estimates of absolute distance from the standard algorithm recommendation.” |
-| S2_E17 | T2 | T3 vs C2 | S2_Dev | Full sample | Over time | ai_vs_no_ai |  | Figure 5 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Standard Algorithm Deviation, at Over time. | p. 23 ✓ “Figure 5 plots week-specific estimates of absolute distance from the standard algorithm recommendation.” |
-| S2_E18 | T2 | T3 vs C3 | S2_Dev | Full sample |  | ai_vs_no_ai |  | Table 6, Figure 5 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Standard Algorithm Deviation, for the full sample. | p. 26 ✓ “To do so, we focus only on observations where the benchmark recommendation was displayed, comparing Treatment 2 to Treatment 1” |
-| S2_E19 | T2 | T3 vs C3 | S2_Help | Full sample |  | ai_vs_no_ai |  | Table D6 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Perceived Helpfulness, for the full sample. | p. 39 ✓ “Columns (1) and (2) compare ratings of the standard algorithm recommendation across the two recommendation conditions.” |
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 1, Figure 3, Table B4 | In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for full sample. | p. 11 ✓ “In the baseline model in column (1), qualitative AI assistance is associated with significantly lower weekly costs relative to control” |
+| E2 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table 1, Figure 3, Table B4 | In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for full sample. | p. 11 ✓ “whereas quantitative AI assistance is associated with significantly higher weekly costs relative to control” |
+| E3 | T1 | C vs C | O1 | by L1 Qualitative Neighbors |  | association |  | Table 1 | In Beer Game Study 1, Control versus Control on Weekly Cost, for by L1 Qualitative Neighbors. | p. 11 ✓ “Having an immediately adjacent qualitative-treated neighbor increases weekly cost by 102.1” |
+| E4 | T1 | C vs C | O1 | by L1 Quantitative Neighbors |  | association |  | Table 1 | In Beer Game Study 1, Control versus Control on Weekly Cost, for by L1 Quantitative Neighbors. | p. 11 ✓ “while an immediately adjacent quantitative-treated neighbor increases weekly cost by 50.71” |
+| E5 | T1 | C vs C | O1 | by L2 Qualitative Neighbors |  | association |  | Table 1 | In Beer Game Study 1, Control versus Control on Weekly Cost, for by L2 Qualitative Neighbors. | p. 11 ✓ “The small and statistically insignificant coefficients on more distant treated neighbors suggest that these externalities attenuate” |
+| E6 | T1 | C vs C | O1 | by L2 Quantitative Neighbors |  | association |  | Table 1 | In Beer Game Study 1, Control versus Control on Weekly Cost, for by L2 Quantitative Neighbors. | p. 11 ✓ “The small and statistically insignificant coefficients on more distant treated neighbors suggest that these externalities attenuate” |
+| E7 | T1 | C vs C | O3 | by Inventory/Backlog |  | association |  | Table 2 | In Beer Game Study 1, Control versus Control on Order Volume, for by Inventory/Backlog. | p. 13 ✓ “The baseline model in column (1) estimates how participants in the control condition map locally available information into orders on average” |
+| E8 | T1 | C vs C | O3 | by Outstanding Orders |  | association |  | Table 2 | In Beer Game Study 1, Control versus Control on Order Volume, for by Outstanding Orders. | p. 13 ✓ “At the same time, the coefficient on outstanding orders is positive, highly significant” |
+| E9 | T1 | C vs C | O3 | by Downstream Demand |  | association |  | Table 2 | In Beer Game Study 1, Control versus Control on Order Volume, for by Downstream Demand. | p. 13 ✓ “while the coefficient on downstream demand is also small” |
+| E10 | T1 | T1 vs C | O3 | by Outstanding Orders |  | interaction |  | Table 2 | In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Outstanding Orders. | p. 13 ✓ “The interaction between outstanding orders and qualitative treatment is large and negative” |
+| E11 | T1 | T2 vs C | O3 | by Outstanding Orders |  | interaction |  | Table 2 | In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Outstanding Orders. | p. 13 ✓ “and the corresponding interaction for quantitative treatment is also negative” |
+| E12 | T1 | T1 vs C | O3 | by Downstream Demand |  | interaction |  | Table 2 | In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Downstream Demand. | p. 14 ✓ “In addition, the qualitative advisor substantially increases responsiveness to downstream demand: the interaction term is positive” |
+| E13 | T1 | T2 vs C | O3 | by Downstream Demand |  | interaction |  | Table 2 | In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Downstream Demand. | p. 14 ✓ “By contrast, the quantitative advisor shows a weaker and statistically insignificant change on this margin.” |
+| E14 | T1 | T1 vs C | O3 | by Inventory/Backlog |  | interaction |  | Table 2 | In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Inventory/Backlog. | p. 14 ✗ “The interaction between inventory/backlog and qualitative” |
+| E15 | T1 | T2 vs C | O3 | by Inventory/Backlog |  | interaction |  | Table 2 | In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Inventory/Backlog. | p. 14 ✗ “The interaction between inventory/backlog and quantitative” |
+| E16 | T1 | T1 vs C | O1 | by AI Engagement |  | interaction |  | Figure 3, Table B4 | In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for by AI Engagement. | p. 15 ✓ “We include fixed effects and spillover controls as in the main specification.” |
+| E17 | T1 | T2 vs C | O1 | by AI Engagement |  | interaction |  | Figure 3, Table B4 | In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for by AI Engagement. | p. 15 ✓ “Second, quantitative AI performs worse at low levels of engagement but improves as engagement increases” |
+| E18 | T2 | T3 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Table 3 | In Beer Game Study 2, Std. Algorithm versus Control on Weekly Cost, for full sample. | p. 21 ✓ “The standard algorithm recommendation reduces weekly cost by 5.954” |
+| E19 | T2 | T4 vs C2 | O1 | full sample |  | ai_vs_no_ai |  | Table 3 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Weekly Cost, for full sample. | p. 21 ✓ “while the standard-algorithm-plus-AI condition reduces weekly cost by 8.634” |
+| E20 | T2 | T4 vs T3 | O1 | full sample |  | ai_vs_ai |  | Table 3, Table 4 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for full sample. | p. 21 ✓ “Treatment 2 lowers weekly cost by an additional 2.680 relative to Treatment 1” |
+| E21 | T2 | T3 vs T3 | O1 | by StdAlgDeviation |  | association |  | Table 4 | In Beer Game Study 2, Std. Algorithm versus Std. Algorithm on Weekly Cost, for by StdAlgDeviation. | p. 21 ✓ “greater distance from the standard algorithm recommendation is associated with higher weekly cost” |
+| E22 | T2 | T4 vs T4 | O1 | by AI Amendment Weight |  | association |  | Table 4 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm with AI on Weekly Cost, for by AI Amendment Weight. | p. 21 ✓ “In column (2), AIWeight_ict is negative and significant.” |
+| E23 | T2 | C2 vs C2 | O3 | by Downstream Demand |  | association |  | Table 5 | In Beer Game Study 2, Control versus Control on Order Volume, for by Downstream Demand. | p. 23 ✓ “Control participants respond strongly to downstream demand” |
+| E24 | T2 | C2 vs C2 | O3 | by Inventory/Backlog |  | association |  | Table 5 | In Beer Game Study 2, Control versus Control on Order Volume, for by Inventory/Backlog. | p. 23 ✓ “while inventory/backlog has little independent association with order volume.” |
+| E25 | T2 | C2 vs C2 | O3 | by Outstanding Orders |  | association |  | Table 5 | In Beer Game Study 2, Control versus Control on Order Volume, for by Outstanding Orders. | p. 23 ✓ “At the same time, outstanding orders are positively associated with orders placed” |
+| E26 | T2 | T3 vs C2 | O3 | by Outstanding Orders |  | interaction |  | Table 5 | In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for by Outstanding Orders. | p. 23 ✓ “Both recommendation treatments reduce the positive response to outstanding orders: the interaction is negative for Treatment 1” |
+| E27 | T2 | T4 vs C2 | O3 | by Outstanding Orders |  | interaction |  | Table 5 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for by Outstanding Orders. | p. 23 ✓ “and even more negative for Treatment 2” |
+| E28 | T2 | T3 vs C2 | O3 | by Downstream Demand |  | interaction |  | Table 5 | In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for by Downstream Demand. | p. 23 ✓ “Both treatments also increase responsiveness to downstream demand” |
+| E29 | T2 | T4 vs C2 | O3 | by Downstream Demand |  | interaction |  | Table 5 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for by Downstream Demand. | p. 23 ✓ “Both treatments also increase responsiveness to downstream demand” |
+| E30 | T2 | T4 vs T3 | O6 | full sample |  | ai_vs_ai |  | Table 6 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Standard Algorithm Deviation, for full sample. | p. 26 ✓ “These results show that Treatment 2 participants deviate 3.886 fewer units from the displayed benchmark than Treatment 1 participants” |
+| E31 | T1 | T2 vs T1 | O5 | full sample |  | ai_vs_ai |  | Table B2 | In Beer Game Study 1, Quantitative AI versus Qualitative AI on Helpfulness rating, for full sample. | p. 34 ✓ “participants assigned to the quantitative AI condition rated the advisor as significantly more helpful than those assigned to the qualitative AI condition” |
+| E32 | T2 | T3 vs T4 | O5 | full sample |  | ai_vs_ai |  | Table D6 | In Beer Game Study 2, Std. Algorithm versus Std. Algorithm with AI on Helpfulness rating, for full sample. | p. 39 ✓ “The Treatment 1 coefficient is small and statistically insignificant in both specifications, indicating no evidence that adding the AI recommendation reduced perceived helpfulness” |
+| E33 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table B1 | In Beer Game Study 1, Qualitative AI versus Control on Absolute Order Deviation, for full sample. | p. 33 ✓ “Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications” |
+| E34 | T1 | T2 vs C | O4 | full sample |  | ai_vs_no_ai |  | Table B1 | In Beer Game Study 1, Quantitative AI versus Control on Absolute Order Deviation, for full sample. | p. 33 ✓ “Table B1 shows that qualitative AI consistently reduces absolute deviation from the adaptive benchmark across EWMA specifications, whereas quantitative AI does not.” |
+| E35 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Figure 2 | In Beer Game Study 1, Qualitative AI versus Control on Average variance of orders placed (AVPO), for full sample. | p. 10 ✓ “The figure illustrates how advisor format and treatment location correspond to differences in ordering variability across the supply chain.” |
+| E36 | T1 | T2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Figure 2 | In Beer Game Study 1, Quantitative AI versus Control on Average variance of orders placed (AVPO), for full sample. | p. 10 ✓ “The figure illustrates how advisor format and treatment location correspond to differences in ordering variability across the supply chain.” |
+| E37 | T2 | T3 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Figure 4 | In Beer Game Study 2, Std. Algorithm versus Control on Average variance of orders placed (AVPO), for full sample. | p. 21 ✓ “The figure plots the log-transformed mean average variance of orders placed (AVPO) by role and treatment condition.” |
+| E38 | T2 | T4 vs C2 | O2 | full sample |  | ai_vs_no_ai |  | Figure 4 | In Beer Game Study 2, Std. Algorithm with AI versus Control on Average variance of orders placed (AVPO), for full sample. | p. 21 ✓ “The Treatment 2 (Std. Algorithm with AI) condition shows lower mean order variance than the other conditions.” |
+| E39 | T2 | T4 vs T4 | O7 | full sample |  | none |  | Figure 6 | In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm with AI on AI Amendment Weight, for full sample. | p. 26 ✓ “The right panel plots mean AI amendment weight by game phase among observations where the AI differed from the standard algorithm.” |
 
 ## b. The exhibits as printed
 
@@ -478,7 +468,7 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 - p. 13 ✓ “At the same time, the coefficient on outstanding orders is positive, highly significant (0.3445, p < 0.001), and greater than the effect on inventory, indicating a distorted response to pipeline orders consistent with supply-line underweighting.” — control group coefficient on outstanding orders
 - p. 13 ✓ “For the untreated baseline in this specification, the same broad pattern remains: participants respond weakly to inventory/backlog and downstream demand, while continuing to respond positively to outstanding orders (0.3426, p < 0.001).” — untreated baseline response to outstanding orders
 - p. 13 ✓ “The interaction between outstanding orders and qualitative treatment is large and negative (−0.3530, p < 0.001), and the corresponding interaction for quantitative treatment is also negative (−0.2239, p < 0.05), indicating that both advisor types attenuate supply-line underweighting.” — treatment interactions on outstanding orders
-- p. 14 ✓ “qualitative AI: the implied outstanding-orders response under qualitative treatment is approximately zero (0.3426−0.3530≈ −0.0104), whereas the implied response under quantitative treatment remains positive but smaller (0.3426−0.2239≈0.1187” — implied response to outstanding orders under treatment
+- p. 14 ✓ “The effect is strongest for qualitative AI: the implied outstanding-orders response under qualitative treatment is approximately zero (0.3426 − 0.3530 ≈ −0.0104), whereas the implied response under quantitative treatment remains positive but smaller (0.3426 − 0.2239 ≈ 0.1187).” — implied response to outstanding orders under treatment
 - p. 14 ✓ “In addition, the qualitative advisor substantially increases responsiveness to downstream demand: the interaction term is positive and highly significant (0.9657, p < 0.001), implying an overall downstream-demand response under qualitative treatment of roughly 1.03, close to the benchmark value of 1.” — implied downstream demand response under qualitative AI
 - p. 17 ✓ “We recruited 204 undergraduate students from a business school program at a large public university.” — Study 2 sample size
 - p. 17 ✓ “After exclusions, the final dataset includes 4,966 role-week observations from 202 roles across 51 supply chains.” — Study 2 final dataset size
@@ -498,359 +488,364 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 
 ## c. The estimates mapped to the estimands
 
-### S1_E1 — In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for the full sample.
+### E1 — In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E1_est1 | main | Table 1, col (1) DV: Cost, row T1: Qualitative AI | Baseline model without spillover controls |  |  |  |  |  |  | 2858 | −38.72 ** | -38.72 | regression_coefficient | $ | 13.26 |  |  | ** |  |  | p. 12 ✓ “T1: Qualitative AI \| −38.72 ** \| −154.3 *” | p. 11 ✓ “In the baseline model in column (1), qualitative AI assistance is associated with significantly lower weekly costs relative to control (−38.72, p < 0.01)” |
-| S1_E1_est2 | supporting | Table 1, col (2) DV: Cost, row T1: Qualitative AI | Model controlling for local treatment externalities |  |  |  |  |  |  | 2858 | −154.3 * | -154.3 | regression_coefficient | $ | 61.58 |  |  | * |  |  | p. 12 ✓ “T1: Qualitative AI \| −38.72 ** \| −154.3 *” | p. 11 ✓ “Once indirect local treatment externalities are controlled for, the effect of qualitative treatment becomes substantially more negative (−154.3, p < 0.05)” |
+| E1_1 | main | Table 1, col (1) DV: Cost, row T1: Qualitative AI | Baseline fixed-effects model without spillovers |  |  |  |  |  |  | 2858 | −38.72 ** | -38.72 | regression_coefficient | outcome_units | 13.26 |  |  | <0.01 |  |  | p. 12 ✓ “T1: Qualitative AI” | p. 11 ✓ “In the baseline model in column (1), qualitative AI assistance is associated with significantly lower weekly costs relative to control (−38.72, p < 0.01)” |
+| E1_2 | supporting | Table 1, col (2) DV: Cost, row T1: Qualitative AI | Fixed-effects model with treated-neighbor spillover controls |  |  |  |  |  |  | 2858 | −154.3 * | -154.3 | regression_coefficient | outcome_units | 61.58 |  |  | <0.05 |  |  | p. 12 ✓ “T1: Qualitative AI” | p. 11 ✓ “Once indirect local treatment externalities are controlled for, the effect of qualitative treatment becomes substantially more negative (−154.3, p < 0.05)” |
+| E1_3 | robustness | Table B4, col (1) DV: Cost, row T1: Qualitative AI | Interaction model with raw AI engagement |  |  |  |  |  |  | 2858 | −144.5 * | -144.5 | regression_coefficient | outcome_units | 70.68 |  |  | <0.05 |  |  | p. 36 ✓ “T1: Qualitative AI” | p. 35 ✓ “Qualitative AI significantly lowers weekly cost at low engagement levels (−144.5, p < 0.05)” |
 
-*Why S1_E1_est1 is the main estimate:* The first column of the main text table reporting the baseline model.
+*Why E1_1 is the main estimate:* Lead estimate in the baseline model, quoted in the main text.
 
-### S1_E2 — In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E2_est1 | main | Table 1, col (1) DV: Cost, row T2: Quantitative AI | Baseline model without spillover controls |  |  |  |  |  |  | 2858 | 48.42 * | 48.42 | regression_coefficient | $ | 21.51 |  |  | * |  |  | p. 12 ✓ “T2: Quantitative AI \| 48.42 * \| 13.52” | p. 11 ✓ “whereas quantitative AI assistance is associated with significantly higher weekly costs relative to control (48.42, p < 0.05).” |
-| S1_E2_est2 | supporting | Table 1, col (2) DV: Cost, row T2: Quantitative AI | Model controlling for local treatment externalities |  |  |  |  |  |  | 2858 | 13.52 | 13.52 | regression_coefficient | $ | 24.59 |  |  |  |  |  | p. 12 ✓ “T2: Quantitative AI \| 48.42 * \| 13.52” | p. 11 ✓ “while the coefficient on quantitative treatment shrinks in magnitude and becomes statistically insignificant (13.52, n.s.).” |
-
-*Why S1_E2_est1 is the main estimate:* First column of the main text table reporting the baseline model.
-
-### S1_E3 — In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for L1 Qualitative Neighbors.
+### E2 — In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for full sample.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E3_est1 | main | Table 1, col (2) DV: Cost, row L1 Qualitative Neighbors (QualNeighbors (1)) | Spillover effect from L1 Qualitative Neighbors |  |  |  |  |  |  | 2858 | 102.1 * | 102.1 | regression_coefficient | $ | 47.35 |  |  | * |  |  | p. 12 ✓ “L1 Qualitative Neighbors (QualNeighbors (1)) \|  \| 102.1 *” | p. 11 ✓ “Having an immediately adjacent qualitative-treated neighbor increases weekly cost by 102.1 (p < 0.05)” |
+| E2_1 | main | Table 1, col (1) DV: Cost, row T2: Quantitative AI | Baseline fixed-effects model without spillovers |  |  |  |  |  |  | 2858 | 48.42 * | 48.42 | regression_coefficient | outcome_units | 21.51 |  |  | <0.05 |  |  | p. 12 ✓ “T2: Quantitative AI” | p. 11 ✓ “whereas quantitative AI assistance is associated with significantly higher weekly costs relative to control (48.42, p < 0.05).” |
+| E2_2 | supporting | Table 1, col (2) DV: Cost, row T2: Quantitative AI | Fixed-effects model with treated-neighbor spillover controls |  |  |  |  |  |  | 2858 | 13.52 | 13.52 | regression_coefficient | outcome_units | 24.59 |  |  | n.s. |  |  | p. 12 ✓ “T2: Quantitative AI” | p. 11 ✓ “while the coefficient on quantitative treatment shrinks in magnitude and becomes statistically insignificant (13.52, n.s.).” |
+| E2_3 | robustness | Table B4, col (1) DV: Cost, row T2: Quantitative AI | Interaction model with raw AI engagement |  |  |  |  |  |  | 2858 | 46.54 | 46.54 | regression_coefficient | outcome_units | 33.57 |  |  | n.s. |  |  | p. 36 ✓ “T2: Quantitative AI” | p. 35 ✓ “while quantitative AI has a positive but insignificant baseline effect (46.54, n.s.).” |
 
-*Why S1_E3_est1 is the main estimate:* Only estimate provided for this subgroup spillover effect.
+*Why E2_1 is the main estimate:* Lead estimate for quantitative AI in baseline model, quoted in text.
 
-### S1_E4 — In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for L1 Quantitative Neighbors.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E4_est1 | main | Table 1, col (2) DV: Cost, row L1 Quantitative Neighbors (QuantNeighbors (1)) | Spillover effect from L1 Quantitative Neighbors |  |  |  |  |  |  | 2858 | 50.71 * | 50.71 | regression_coefficient | $ | 24.79 |  |  | * |  |  | p. 12 ✓ “L1 Quantitative Neighbors (QuantNeighbors (1)) \|  \| 50.71 *” | p. 11 ✓ “while an immediately adjacent quantitative-treated neighbor increases weekly cost by 50.71 (p < 0.05).” |
-
-*Why S1_E4_est1 is the main estimate:* Only estimate provided for this subgroup spillover effect.
-
-### S1_E5 — In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for L2 Qualitative Neighbors.
+### E3 — In Beer Game Study 1, Control versus Control on Weekly Cost, for by L1 Qualitative Neighbors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E5_est1 | main | Table 1, col (2) DV: Cost, row L2 Qualitative Neighbors (QualNeighbors (2)) | Spillover effect from L2 Qualitative Neighbors |  |  |  |  |  |  | 2858 | −6.842 | -6.842 | regression_coefficient | $ | 17.03 |  |  |  |  |  | p. 12 ✓ “L2 Qualitative Neighbors (QualNeighbors (2)) \|  \| −6.842” |  |
+| E3_1 | main | Table 1, col (2) DV: Cost, row L1 Qualitative Neighbors (QualNeighbors (1)) | Fixed-effects model with treated-neighbor spillover controls |  |  |  |  |  |  | 2858 | 102.1 * | 102.1 | regression_coefficient | outcome_units | 47.35 |  |  | <0.05 |  |  | p. 12 ✓ “L1 Qualitative Neighbors (QualNeighbors (1))” | p. 11 ✓ “Having an immediately adjacent qualitative-treated neighbor increases weekly cost by 102.1 (p < 0.05)” |
 
-*Why S1_E5_est1 is the main estimate:* Only estimate provided for this subgroup spillover effect.
+*Why E3_1 is the main estimate:* Main spillover estimate quoted in text.
 
-### S1_E6 — In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for L2 Quantitative Neighbors.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E6_est1 | main | Table 1, col (2) DV: Cost, row L2 Quantitative Neighbors (QuantNeighbors (2)) | Spillover effect from L2 Quantitative Neighbors |  |  |  |  |  |  | 2858 | −41.16 | -41.16 | regression_coefficient | $ | 26.76 |  |  |  |  |  | p. 12 ✓ “L2 Quantitative Neighbors (QuantNeighbors (2)) \|  \| −41.16” |  |
-
-*Why S1_E6_est1 is the main estimate:* Only estimate provided for this subgroup spillover effect.
-
-### S1_E7 — In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for by AI Engagement.
+### E4 — In Beer Game Study 1, Control versus Control on Weekly Cost, for by L1 Quantitative Neighbors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E7_est1 | main | Table B4, col (1) DV: Cost, row Qualitative AI × AI Engagement | Interaction between qualitative AI treatment and raw AI engagement |  |  |  |  |  |  | 2858 | −0.0708 | -0.0708 | interaction | $ | 0.0795 |  |  |  |  |  | p. 36 ✓ “Qualitative AI × AI Engagement \| −0.0708” |  |
+| E4_1 | main | Table 1, col (2) DV: Cost, row L1 Quantitative Neighbors (QuantNeighbors (1)) | Fixed-effects model with treated-neighbor spillover controls |  |  |  |  |  |  | 2858 | 50.71 * | 50.71 | regression_coefficient | outcome_units | 24.79 |  |  | <0.05 |  |  | p. 12 ✓ “L1 Quantitative Neighbors (QuantNeighbors (1))” | p. 11 ✓ “while an immediately adjacent quantitative-treated neighbor increases weekly cost by 50.71 (p < 0.05).” |
 
-*Why S1_E7_est1 is the main estimate:* Reported in an appendix table for a specific mechanism.
+*Why E4_1 is the main estimate:* Main spillover estimate quoted in text.
 
-### S1_E8 — In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for by AI Engagement.
+### E5 — In Beer Game Study 1, Control versus Control on Weekly Cost, for by L2 Qualitative Neighbors.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E8_est1 | main | Table B4, col (1) DV: Cost, row Quantitative AI × AI Engagement | Interaction between quantitative AI treatment and raw AI engagement |  |  |  |  |  |  | 2858 | −0.3330 . | -0.333 | interaction | $ | 0.1818 |  |  | . |  |  | p. 36 ✓ “Quantitative AI × AI Engagement \| −0.3330 .” | p. 35 ✓ “However, the marginally significant negative interaction for quantitative AI (−0.3330, p < 0.1) suggests that its performance improves with engagement.” |
+| E5_1 | main | Table 1, col (2) DV: Cost, row L2 Qualitative Neighbors (QualNeighbors (2)) | Fixed-effects model with treated-neighbor spillover controls |  |  |  |  |  |  | 2858 | −6.842 | -6.842 | regression_coefficient | outcome_units | 17.03 |  |  |  |  |  | p. 12 ✓ “L2 Qualitative Neighbors (QualNeighbors (2))” |  |
 
-*Why S1_E8_est1 is the main estimate:* Reported in an appendix table for a specific mechanism.
+*Why E5_1 is the main estimate:* Single reported estimate for L2 qualitative neighbors.
 
-### S1_E9 — In Beer Game Study 1, Qualitative AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample.
+### E6 — In Beer Game Study 1, Control versus Control on Weekly Cost, for by L2 Quantitative Neighbors.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E6_1 | main | Table 1, col (2) DV: Cost, row L2 Quantitative Neighbors (QuantNeighbors (2)) | Fixed-effects model with treated-neighbor spillover controls |  |  |  |  |  |  | 2858 | −41.16 | -41.16 | regression_coefficient | outcome_units | 26.76 |  |  |  |  |  | p. 12 ✓ “L2 Quantitative Neighbors (QuantNeighbors (2))” |  |
+
+*Why E6_1 is the main estimate:* Single reported estimate for L2 quantitative neighbors.
+
+### E7 — In Beer Game Study 1, Control versus Control on Order Volume, for by Inventory/Backlog.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E7_1 | main | Table 2, col (1) DV: Order, row Inventory/Backlog | Estimated on Control group only |  |  |  |  |  |  | 1542 | −0.0723 | -0.0723 | regression_coefficient | outcome_units | 0.1142 |  |  |  |  |  | p. 14 ✓ “Inventory/Backlog \| −0.0723 \| −0.0675 \|” | p. 13 ✓ “The coefficient on inventory/backlog is small and statistically insignificant (−0.0723)” |
+| E7_2 | supporting | Table 2, col (2) DV: Order, row Inventory/Backlog | Main effect of covariate representing the omitted reference category (Control group) |  |  |  |  |  |  | 2858 | −0.0675 | -0.0675 | regression_coefficient | outcome_units | 0.1146 |  |  |  |  |  | p. 14 ✓ “Inventory/Backlog \| −0.0723 \| −0.0675 \|” |  |
+
+*Why E7_1 is the main estimate:* Control-group only regression quoted in text.
+
+### E8 — In Beer Game Study 1, Control versus Control on Order Volume, for by Outstanding Orders.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E8_1 | main | Table 2, col (1) DV: Order, row Outstanding Orders | Estimated on Control group only |  |  |  |  |  |  | 1542 | 0.3445 *** | 0.3445 | regression_coefficient | outcome_units | 0.0812 |  |  | <0.001 |  |  | p. 14 ✓ “Outstanding Orders \| 0.3445 *** \| 0.3426 *** \|” | p. 13 ✓ “the coefficient on outstanding orders is positive, highly significant (0.3445, p < 0.001)” |
+| E8_2 | supporting | Table 2, col (2) DV: Order, row Outstanding Orders | Main effect of covariate representing the omitted reference category (Control group) |  |  |  |  |  |  | 2858 | 0.3426 *** | 0.3426 | regression_coefficient | outcome_units | 0.0821 |  |  | <0.001 |  |  | p. 14 ✓ “Outstanding Orders \| 0.3445 *** \| 0.3426 *** \|” | p. 13 ✓ “while continuing to respond positively to outstanding orders (0.3426, p < 0.001).” |
+
+*Why E8_1 is the main estimate:* Control-group only regression quoted in text.
+
+### E9 — In Beer Game Study 1, Control versus Control on Order Volume, for by Downstream Demand.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E9_1 | main | Table 2, col (1) DV: Order, row Downstream Demand | Estimated on Control group only |  |  |  |  |  |  | 1542 | 0.0524 | 0.0524 | regression_coefficient | outcome_units | 0.1618 |  |  |  |  |  | p. 14 ✓ “Downstream Demand \| 0.0524 \| 0.0599 \|” | p. 13 ✓ “while the coefficient on downstream demand is also small (0.0524)” |
+| E9_2 | supporting | Table 2, col (2) DV: Order, row Downstream Demand | Main effect of covariate representing the omitted reference category (Control group) |  |  |  |  |  |  | 2858 | 0.0599 | 0.0599 | regression_coefficient | outcome_units | 0.1589 |  |  |  |  |  | p. 14 ✓ “Downstream Demand \| 0.0524 \| 0.0599 \|” |  |
+
+*Why E9_1 is the main estimate:* Control-group only regression quoted in text.
+
+### E10 — In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Outstanding Orders.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E10_1 | main | Table 2, col (2) DV: Order, row Outstanding Orders × Qualitative | Interaction between outstanding orders and qualitative AI treatment |  |  |  |  |  |  | 2858 | −0.3530 *** | -0.353 | regression_coefficient | outcome_units | 0.0824 |  |  | <0.001 |  |  | p. 14 ✓ “Outstanding Orders × Qualitative \|  \| −0.3530 *** \|” | p. 13 ✓ “The interaction between outstanding orders and qualitative treatment is large and negative (−0.3530, p < 0.001)” |
+
+*Why E10_1 is the main estimate:* Main interaction term quoted in text.
+
+### E11 — In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Outstanding Orders.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E11_1 | main | Table 2, col (2) DV: Order, row Outstanding Orders × Quantitative | Interaction between outstanding orders and quantitative AI treatment |  |  |  |  |  |  | 2858 | −0.2239 * | -0.2239 | regression_coefficient | outcome_units | 0.103 |  |  | <0.05 |  |  | p. 14 ✓ “Outstanding Orders × Quantitative \|  \| −0.2239 * \|” | p. 13 ✓ “and the corresponding interaction for quantitative treatment is also negative (−0.2239, p < 0.05)” |
+
+*Why E11_1 is the main estimate:* Main interaction term quoted in text.
+
+### E12 — In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Downstream Demand.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E12_1 | main | Table 2, col (2) DV: Order, row Downstream Demand × Qualitative | Interaction between downstream demand and qualitative AI treatment |  |  |  |  |  |  | 2858 | 0.9657 *** | 0.9657 | regression_coefficient | outcome_units | 0.2638 |  |  | <0.001 |  |  | p. 14 ✓ “Downstream Demand × Qualitative \|  \| 0.9657 *** \|” | p. 14 ✓ “the interaction term is positive and highly significant (0.9657, p < 0.001)” |
+
+*Why E12_1 is the main estimate:* Main interaction term quoted in text.
+
+### E13 — In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Downstream Demand.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E13_1 | main | Table 2, col (2) DV: Order, row Downstream Demand × Quantitative | Interaction between downstream demand and quantitative AI treatment |  |  |  |  |  |  | 2858 | 0.3449 | 0.3449 | regression_coefficient | outcome_units | 0.3359 |  |  |  |  |  | p. 14 ✓ “Downstream Demand × Quantitative \|  \| 0.3449 \|” |  |
+
+*Why E13_1 is the main estimate:* Main interaction term presented alongside other qualitative interactions.
+
+### E14 — In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for by Inventory/Backlog.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E14_1 | main | Table 2, col (2) DV: Order, row Inventory/Backlog × Qualitative | Interaction between inventory/backlog and qualitative AI treatment |  |  |  |  |  |  | 2858 | 0.1107 | 0.1107 | regression_coefficient | outcome_units | 0.1878 |  |  |  |  |  | p. 14 ✓ “Inventory/Backlog × Qualitative \|  \| 0.1107 \|” |  |
+
+*Why E14_1 is the main estimate:* Main interaction term presented in the table.
+
+### E15 — In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for by Inventory/Backlog.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_1 | main | Table 2, col (2) DV: Order, row Inventory/Backlog × Quantitative | Interaction between inventory/backlog and quantitative AI treatment |  |  |  |  |  |  | 2858 | −0.3018 . | -0.3018 | regression_coefficient | outcome_units | 0.1773 |  |  | <0.1 |  |  | p. 14 ✓ “Inventory/Backlog × Quantitative \|  \| −0.3018 . \|” |  |
+
+*Why E15_1 is the main estimate:* Main interaction term presented in the table.
+
+### E16 — In Beer Game Study 1, Qualitative AI versus Control on Weekly Cost, for by AI Engagement.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_1 | main | Table B4, col (1) DV: Cost, row Qualitative AI × AI Engagement | Interaction of qualitative AI treatment indicator with raw AI engagement level |  |  |  |  |  |  | 2858 | −0.0708 | -0.0708 | regression_coefficient | outcome_units | 0.0795 |  |  |  |  |  | p. 36 ✓ “Qualitative AI × AI Engagement \| −0.0708 \|” |  |
+
+*Why E16_1 is the main estimate:* Sole reported estimate in the engagement interaction model for qualitative AI.
+
+### E17 — In Beer Game Study 1, Quantitative AI versus Control on Weekly Cost, for by AI Engagement.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_1 | main | Table B4, col (1) DV: Cost, row Quantitative AI × AI Engagement | Interaction of quantitative AI treatment indicator with raw AI engagement level |  |  |  |  |  |  | 2858 | −0.3330 . | -0.333 | regression_coefficient | outcome_units | 0.1818 |  |  | <0.1 |  |  | p. 36 ✓ “Quantitative AI × AI Engagement \| −0.3330 . \|” | p. 35 ✓ “However, the marginally significant negative interaction for quantitative AI (−0.3330, p < 0.1) suggests that its performance improves with engagement.” |
+
+*Why E17_1 is the main estimate:* Quoted in text to illustrate the engagement response for quantitative AI.
+
+### E18 — In Beer Game Study 2, Std. Algorithm versus Control on Weekly Cost, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_1 | main | Table 3, col (1) DV: Cost, row T1: Std. Algorithm | Baseline fixed-effects model for Study 2 cost outcomes |  |  |  |  |  |  | 4966 | −5.954 ** | -5.954 | regression_coefficient | outcome_units | 2.036 |  |  | <0.01 |  |  | p. 22 ✓ “T1: Std. Algorithm” | p. 21 ✓ “The standard algorithm recommendation reduces weekly cost by 5.954 (p < 0.01)” |
+
+*Why E18_1 is the main estimate:* Lead estimate for Treatment 1 on cost, quoted in text.
+
+### E19 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Weekly Cost, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_1 | main | Table 3, col (1) DV: Cost, row T2: Std. Algorithm with AI | Baseline fixed-effects model for Study 2 cost outcomes |  |  |  |  |  |  | 4966 | −8.634 *** | -8.634 | regression_coefficient | outcome_units | 1.905 |  |  | <0.001 |  |  | p. 22 ✓ “T2: Std. Algorithm with AI” | p. 21 ✓ “while the standard-algorithm-plus-AI condition reduces weekly cost by 8.634 (p < 0.001).” |
+
+*Why E19_1 is the main estimate:* Lead estimate for Treatment 2 on cost, quoted in text.
+
+### E20 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E20_1 | main | Table 3, col (1) DV: Cost, row T2 − T1 | Difference in coefficients between T2 and T1 in the baseline model |  |  |  |  |  |  | 4966 | −2.680 * | -2.68 | regression_coefficient | outcome_units |  |  | 0.0247 | 0.0247 |  |  | p. 22 ✓ “T2 − T1” | p. 21 ✓ “Treatment 2 lowers weekly cost by an additional 2.680 relative to Treatment 1 (p < 0.05).” |
+| E20_2 | supporting | Table 4, col (1) DV: Weekly Cost, row T2: Std. Algorithm + AI | Model on treated observations controlling for deviation from standard algorithm |  |  |  |  |  |  | 3216 | −1.939 . | -1.939 | regression_coefficient | outcome_units | 1.148 |  |  | <0.1 |  |  | p. 22 ✓ “T2: Std. Algorithm + AI” |  |
+| E20_3 | supporting | Table 4, col (2) DV: Weekly Cost, row T2: Std. Algorithm + AI | Model on treated observations controlling for deviation from standard algorithm and AI Amendment Weight |  |  |  |  |  |  | 3216 | −0.9129 | -0.9129 | regression_coefficient | outcome_units | 1.263 |  |  |  |  |  | p. 22 ✓ “T2: Std. Algorithm + AI” |  |
+
+*Why E20_1 is the main estimate:* Direct test of T2 vs T1 quoted in the text.
+
+### E21 — In Beer Game Study 2, Std. Algorithm versus Std. Algorithm on Weekly Cost, for by StdAlgDeviation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E21_1 | main | Table 4, col (1) DV: Weekly Cost, row Deviation from T1 (StdAlgDeviation ict) | Cost regressed on absolute deviation from standard algorithm |  |  |  |  |  |  | 3216 | 0.1970 ** | 0.197 | regression_coefficient | outcome_units | 0.0737 |  |  | <0.01 |  |  | p. 22 ✓ “Deviation from T1 (StdAlgDeviation ict)” | p. 21 ✓ “each additional unit of StdAlgDeviation ict corresponds to about 0.20 additional weekly cost units.” |
+| E21_2 | supporting | Table 4, col (2) DV: Weekly Cost, row Deviation from T1 (StdAlgDeviation ict) | Cost regressed on absolute deviation from standard algorithm and AI Amendment Weight |  |  |  |  |  |  | 3216 | 0.2050 ** | 0.205 | regression_coefficient | outcome_units | 0.0741 |  |  | <0.01 |  |  | p. 22 ✓ “Deviation from T1 (StdAlgDeviation ict)” |  |
+
+*Why E21_1 is the main estimate:* Main estimate of adherence quoted in text.
+
+### E22 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm with AI on Weekly Cost, for by AI Amendment Weight.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E22_1 | main | Table 4, col (2) DV: Weekly Cost, row AI Amendment Weight (AIWeight ict) | Cost regressed on AI Amendment Weight |  |  |  |  |  |  | 3216 | −5.199 ** | -5.199 | regression_coefficient | outcome_units | 1.579 |  |  | <0.01 |  |  | p. 22 ✓ “AI Amendment Weight (AIWeight ict) \|  \| −5.199 ** \|” | p. 21 ✓ “Moving fully from the standard algorithm recommendation to the AI recommendation is associated with about 5.20 lower weekly cost” |
+
+*Why E22_1 is the main estimate:* Main estimate of cost effect for adhering to the AI recommendation, quoted in text.
+
+### E23 — In Beer Game Study 2, Control versus Control on Order Volume, for by Downstream Demand.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E23_1 | main | Table 5, col (1) DV: Order, row Downstream Demand | Estimated using only the Control group |  |  |  |  |  |  | 1750 | 0.9981 *** | 0.9981 | regression_coefficient | outcome_units | 0.1839 |  |  | <0.001 |  |  | p. 24 ✓ “Downstream Demand \| 0.9981 *** \| 1.004 *** \|” | p. 23 ✓ “Control participants respond strongly to downstream demand (0.9981, p < 0.001)” |
+| E23_2 | supporting | Table 5, col (2) DV: Order, row Downstream Demand | Main effect of covariate representing the omitted Control category |  |  |  |  |  |  | 4966 | 1.004 *** | 1.004 | regression_coefficient | outcome_units | 0.181 |  |  | <0.001 |  |  | p. 24 ✓ “Downstream Demand \| 0.9981 *** \| 1.004 *** \|” |  |
+
+*Why E23_1 is the main estimate:* Control-group only estimate quoted in text.
+
+### E24 — In Beer Game Study 2, Control versus Control on Order Volume, for by Inventory/Backlog.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E24_1 | main | Table 5, col (1) DV: Order, row Inventory/Backlog | Estimated using only the Control group |  |  |  |  |  |  | 1750 | 0.0187 | 0.0187 | regression_coefficient | outcome_units | 0.0353 |  |  |  |  |  | p. 24 ✓ “Inventory/Backlog \| 0.0187 \| 0.0152 \|” |  |
+| E24_2 | supporting | Table 5, col (2) DV: Order, row Inventory/Backlog | Main effect of covariate representing the omitted Control category |  |  |  |  |  |  | 4966 | 0.0152 | 0.0152 | regression_coefficient | outcome_units | 0.0347 |  |  |  |  |  | p. 24 ✓ “Inventory/Backlog \| 0.0187 \| 0.0152 \|” |  |
+
+*Why E24_1 is the main estimate:* Control-group only estimate discussed in text.
+
+### E25 — In Beer Game Study 2, Control versus Control on Order Volume, for by Outstanding Orders.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E25_1 | main | Table 5, col (1) DV: Order, row Outstanding Orders | Estimated using only the Control group |  |  |  |  |  |  | 1750 | 0.1214 *** | 0.1214 | regression_coefficient | outcome_units | 0.0223 |  |  | <0.001 |  |  | p. 24 ✓ “Outstanding Orders \| 0.1214 *** \| 0.1217 *** \|” | p. 23 ✓ “At the same time, outstanding orders are positively associated with orders placed (0.1214, p < 0.001)” |
+| E25_2 | supporting | Table 5, col (2) DV: Order, row Outstanding Orders | Main effect of covariate representing the omitted Control category |  |  |  |  |  |  | 4966 | 0.1217 *** | 0.1217 | regression_coefficient | outcome_units | 0.0219 |  |  | <0.001 |  |  | p. 24 ✓ “Outstanding Orders \| 0.1214 *** \| 0.1217 *** \|” |  |
+
+*Why E25_1 is the main estimate:* Control-group only estimate quoted in text.
+
+### E26 — In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for by Outstanding Orders.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E26_1 | main | Table 5, col (2) DV: Order, row Outstanding Orders × T1 | Interaction between outstanding orders and T1 treatment |  |  |  |  |  |  | 4966 | −0.1424 * | -0.1424 | regression_coefficient | outcome_units | 0.0571 |  |  | <0.05 |  |  | p. 24 ✓ “Outstanding Orders × T1” | p. 23 ✓ “the interaction is negative for Treatment 1 (−0.1424, p < 0.05)” |
+
+*Why E26_1 is the main estimate:* Main interaction estimate for T1 quoted in text.
+
+### E27 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for by Outstanding Orders.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E27_1 | main | Table 5, col (2) DV: Order, row Outstanding Orders × T2 | Interaction between outstanding orders and T2 treatment |  |  |  |  |  |  | 4966 | −0.2156 *** | -0.2156 | regression_coefficient | outcome_units | 0.0452 |  |  | <0.001 |  |  | p. 24 ✓ “Outstanding Orders × T2” | p. 23 ✓ “and even more negative for Treatment 2 (−0.2156, p < 0.001).” |
+
+*Why E27_1 is the main estimate:* Main interaction estimate for T2 quoted in text.
+
+### E28 — In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for by Downstream Demand.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E28_1 | main | Table 5, col (2) DV: Order, row Downstream Demand × T1 | Interaction between downstream demand and T1 treatment |  |  |  |  |  |  | 4966 | 0.8019 * | 0.8019 | regression_coefficient | outcome_units | 0.3447 |  |  | <0.05 |  |  | p. 24 ✓ “Downstream Demand × T1” |  |
+
+*Why E28_1 is the main estimate:* Main interaction term presented in the table.
+
+### E29 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for by Downstream Demand.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E29_1 | main | Table 5, col (2) DV: Order, row Downstream Demand × T2 | Interaction between downstream demand and T2 treatment |  |  |  |  |  |  | 4966 | 0.7978 ** | 0.7978 | regression_coefficient | outcome_units | 0.2424 |  |  | <0.01 |  |  | p. 24 ✓ “Downstream Demand × T2” |  |
+
+*Why E29_1 is the main estimate:* Main interaction term presented in the table.
+
+### E30 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Standard Algorithm Deviation, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E30_1 | main | Table 6, col (1) DV: Benchmark Dev., row T2: Std. Algorithm with AI | Comparison of T2 and T1 on deviation from the benchmark when displayed |  |  |  |  |  |  | 3216 | −3.886 *** | -3.886 | regression_coefficient | outcome_units | 0.6113 |  |  | <0.001 |  |  | p. 25 ✓ “T2: Std. Algorithm with AI” | p. 26 ✓ “These results show that Treatment 2 participants deviate 3.886 fewer units from the displayed benchmark than Treatment 1 participants (p < 0.001)” |
+
+*Why E30_1 is the main estimate:* Main estimate of adherence difference between T2 and T1 quoted in text.
+
+### E31 — In Beer Game Study 1, Quantitative AI versus Qualitative AI on Helpfulness rating, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E31_1 | main | Table B2, col (1) DV: Helpfulness, row Quantitative AI | Comparison of perceived helpfulness between quantitative and qualitative AI |  |  |  |  |  |  | 80 | 0.6441 * | 0.6441 | regression_coefficient | outcome_units | 0.2612 |  |  | <0.05 |  |  | p. 34 ✓ “Quantitative AI \| 0.6441 * \|” | p. 34 ✓ “Table B2 shows that participants assigned to the quantitative AI condition rated the advisor as significantly more helpful than those assigned to the qualitative AI condition (β = 0.644, p < 0.05).” |
+
+*Why E31_1 is the main estimate:* Appendix analysis of subjective helpfulness ratings.
+
+### E32 — In Beer Game Study 2, Std. Algorithm versus Std. Algorithm with AI on Helpfulness rating, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E32_1 | robustness | Table D6, col (1) DV: Helpfulness, row T1: Std. Algorithm | Compares ratings of standard algorithm recommendation across T1 and T2 without role fixed effects |  |  |  |  |  |  | 132 | 0.1011 | 0.1011 | regression_coefficient | outcome_units | 0.161 |  |  |  |  |  | p. 39 ✓ “T1: Std. Algorithm” |  |
+| E32_2 | robustness | Table D6, col (2) DV: Helpfulness, row T1: Std. Algorithm | Compares ratings of standard algorithm recommendation across T1 and T2 with role fixed effects |  |  |  |  |  |  | 132 | 0.1011 | 0.1011 | regression_coefficient | outcome_units | 0.1608 |  |  |  |  |  | p. 39 ✓ “T1: Std. Algorithm” |  |
+| E32_3 | main | Table D6, col (3) DV: Helpfulness, row T2: Std. Algorithm with AI | Within-T2 comparison of AI-adjusted vs standard algorithm ratings |  |  |  |  |  |  | 128 | 0.6250 *** | 0.625 | regression_coefficient | outcome_units | 0.129 |  |  |  |  | participant | p. 39 ✓ “T2: Std. Algorithm with AI” | p. 39 ✓ “participants rated the AI-adjusted recommendation significantly more helpful than the standard algorithm recommendation by about 0.63 points on the rating scale.” |
+
+*Why E32_3 is the main estimate:* Quoted in text to highlight relative helpfulness rating within Treatment 2.
+
+### E33 — In Beer Game Study 1, Qualitative AI versus Control on Absolute Order Deviation, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E33_1 | main | Table B1, col (3), row T1: Qualitative AI | Fixed-effects model for absolute benchmark deviation with smoothing lambda = 0.5 |  |  |  |  |  |  | 2858 | −81.76 * | -81.76 | regression_coefficient | outcome_units | 35.97 |  |  | <0.05 |  |  | p. 33 ✓ “T1: Qualitative AI” |  |
+
+*Why E33_1 is the main estimate:* Appendix robustness check on absolute deviation across EWMA smoothing parameters.
+
+### E34 — In Beer Game Study 1, Quantitative AI versus Control on Absolute Order Deviation, for full sample.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E34_1 | main | Table B1, col (3), row T2: Quantitative AI | Fixed-effects model for absolute benchmark deviation with smoothing lambda = 0.5 |  |  |  |  |  |  | 2858 | −6.187 | -6.187 | regression_coefficient | outcome_units | 34.17 |  |  |  |  |  | p. 33 ✓ “T2: Quantitative AI” |  |
+
+*Why E34_1 is the main estimate:* Appendix robustness check on absolute deviation.
+
+### E35 — In Beer Game Study 1, Qualitative AI versus Control on Average variance of orders placed (AVPO), for full sample.
 
 *No estimate mapped.*
 
-### S1_E10 — In Beer Game Study 1, Quantitative AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample.
+### E36 — In Beer Game Study 1, Quantitative AI versus Control on Average variance of orders placed (AVPO), for full sample.
 
 *No estimate mapped.*
 
-### S1_E11 — In Beer Game Study 1, Qualitative AI versus Control on Order Volume, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E11_est1 | main | Table 2, col (2) DV: Order, row T1: Qualitative AI | Full sample interacting treatment with behavioral covariates |  |  |  |  |  |  | 2858 | 68.71 ** | 68.71 | regression_coefficient | cases | 26.65 |  |  | ** |  |  | p. 14 ✓ “T1: Qualitative AI \|  \| 68.71 **” |  |
-
-*Why S1_E11_est1 is the main estimate:* The main effect in the primary behavioral ordering response model.
-
-### S1_E12 — In Beer Game Study 1, Quantitative AI versus Control on Order Volume, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E12_est1 | main | Table 2, col (2) DV: Order, row T2: Quantitative AI | Full sample interacting treatment with behavioral covariates |  |  |  |  |  |  | 2858 | 76.40 ** | 76.4 | regression_coefficient | cases | 24.59 |  |  | ** |  |  | p. 14 ✓ “T2: Quantitative AI \|  \| 76.40 **” |  |
-
-*Why S1_E12_est1 is the main estimate:* The main effect in the primary behavioral ordering response model.
-
-### S1_E13 — In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Inventory/Backlog, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E13_est1 | main | Table 2, col (2) DV: Order, row Inventory/Backlog × Qualitative | Interaction between inventory/backlog and qualitative treatment |  |  |  |  |  |  | 2858 | 0.1107 | 0.1107 | interaction | coefficient | 0.1878 |  |  |  |  |  | p. 14 ✓ “Inventory/Backlog × Qualitative \|  \| 0.1107” |  |
-
-*Why S1_E13_est1 is the main estimate:* The central test of behavioral mechanism interaction reported in the main text.
-
-### S1_E14 — In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Inventory/Backlog, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E14_est1 | main | Table 2, col (2) DV: Order, row Inventory/Backlog × Quantitative | Interaction between inventory/backlog and quantitative treatment |  |  |  |  |  |  | 2858 | −0.3018 . | -0.3018 | interaction | coefficient | 0.1773 |  |  | . |  |  | p. 14 ✓ “Inventory/Backlog × Quantitative \|  \| −0.3018 .” |  |
-
-*Why S1_E14_est1 is the main estimate:* The central test of behavioral mechanism interaction reported in the main text.
-
-### S1_E15 — In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Outstanding Orders, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E15_est1 | main | Table 2, col (2) DV: Order, row Outstanding Orders × Qualitative | Interaction between outstanding orders and qualitative treatment |  |  |  |  |  |  | 2858 | −0.3530 *** | -0.353 | interaction | coefficient | 0.0824 |  |  | *** |  |  | p. 14 ✓ “Outstanding Orders × Qualitative \|  \| −0.3530 ***” | p. 13 ✓ “The interaction between outstanding orders and qualitative treatment is large and negative (−0.3530, p < 0.001)” |
-
-*Why S1_E15_est1 is the main estimate:* The central test of behavioral mechanism interaction reported in the main text.
-
-### S1_E16 — In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Outstanding Orders, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E16_est1 | main | Table 2, col (2) DV: Order, row Outstanding Orders × Quantitative | Interaction between outstanding orders and quantitative treatment |  |  |  |  |  |  | 2858 | −0.2239 * | -0.2239 | interaction | coefficient | 0.103 |  |  | * |  |  | p. 14 ✓ “Outstanding Orders × Quantitative \|  \| −0.2239 *” | p. 13 ✓ “and the corresponding interaction for quantitative treatment is also negative (−0.2239, p < 0.05)” |
-
-*Why S1_E16_est1 is the main estimate:* The central test of behavioral mechanism interaction reported in the main text.
-
-### S1_E17 — In Beer Game Study 1, Qualitative AI versus Control on Responsiveness to Downstream Demand, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E17_est1 | main | Table 2, col (2) DV: Order, row Downstream Demand × Qualitative | Interaction between downstream demand and qualitative treatment |  |  |  |  |  |  | 2858 | 0.9657 *** | 0.9657 | interaction | coefficient | 0.2638 |  |  | *** |  |  | p. 14 ✓ “Downstream Demand × Qualitative \|  \| 0.9657 ***” | p. 14 ✓ “the qualitative advisor substantially increases responsiveness to downstream demand: the interaction term is positive and highly significant (0.9657, p < 0.001)” |
-
-*Why S1_E17_est1 is the main estimate:* The central test of behavioral mechanism interaction reported in the main text.
-
-### S1_E18 — In Beer Game Study 1, Quantitative AI versus Control on Responsiveness to Downstream Demand, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E18_est1 | main | Table 2, col (2) DV: Order, row Downstream Demand × Quantitative | Interaction between downstream demand and quantitative treatment |  |  |  |  |  |  | 2858 | 0.3449 | 0.3449 | interaction | coefficient | 0.3359 |  |  |  |  |  | p. 14 ✓ “Downstream Demand × Quantitative \|  \| 0.3449” |  |
-
-*Why S1_E18_est1 is the main estimate:* The central test of behavioral mechanism interaction reported in the main text.
-
-### S1_E19 — In Beer Game Study 1, Qualitative AI versus Control on Absolute Order Deviation from Benchmark, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E19_est1 | robustness | Table B1, col (1), row T1: Qualitative AI | Order deviation with EWMA smoothing lambda = 0.1 |  |  |  |  |  |  | 2858 | −62.22 * | -62.22 | regression_coefficient | cases | 25.86 |  |  | * |  |  | p. 33 ✓ “T1: Qualitative AI \| −62.22 * \| −71.02 * \| −81.76 * \| −91.51 * \| −98.14 * \| −99.79 *” |  |
-| S1_E19_est2 | robustness | Table B1, col (2), row T1: Qualitative AI | Order deviation with EWMA smoothing lambda = 0.3 |  |  |  |  |  |  | 2858 | −71.02 * | -71.02 | regression_coefficient | cases | 31.05 |  |  | * |  |  | p. 33 ✓ “T1: Qualitative AI \| −62.22 * \| −71.02 * \| −81.76 * \| −91.51 * \| −98.14 * \| −99.79 *” |  |
-| S1_E19_est3 | robustness | Table B1, col (3), row T1: Qualitative AI | Order deviation with EWMA smoothing lambda = 0.5 |  |  |  |  |  |  | 2858 | −81.76 * | -81.76 | regression_coefficient | cases | 35.97 |  |  | * |  |  | p. 33 ✓ “T1: Qualitative AI \| −62.22 * \| −71.02 * \| −81.76 * \| −91.51 * \| −98.14 * \| −99.79 *” |  |
-| S1_E19_est4 | robustness | Table B1, col (4), row T1: Qualitative AI | Order deviation with EWMA smoothing lambda = 0.7 |  |  |  |  |  |  | 2858 | −91.51 * | -91.51 | regression_coefficient | cases | 40.58 |  |  | * |  |  | p. 33 ✓ “T1: Qualitative AI \| −62.22 * \| −71.02 * \| −81.76 * \| −91.51 * \| −98.14 * \| −99.79 *” |  |
-| S1_E19_est5 | robustness | Table B1, col (5), row T1: Qualitative AI | Order deviation with EWMA smoothing lambda = 0.9 |  |  |  |  |  |  | 2858 | −98.14 * | -98.14 | regression_coefficient | cases | 45.18 |  |  | * |  |  | p. 33 ✓ “T1: Qualitative AI \| −62.22 * \| −71.02 * \| −81.76 * \| −91.51 * \| −98.14 * \| −99.79 *” |  |
-| S1_E19_est6 | robustness | Table B1, col (6), row T1: Qualitative AI | Order deviation with EWMA smoothing lambda = 1.0 |  |  |  |  |  |  | 2858 | −99.79 * | -99.79 | regression_coefficient | cases | 47.65 |  |  | * |  |  | p. 33 ✓ “T1: Qualitative AI \| −62.22 * \| −71.02 * \| −81.76 * \| −91.51 * \| −98.14 * \| −99.79 *” |  |
-
-### S1_E20 — In Beer Game Study 1, Quantitative AI versus Control on Absolute Order Deviation from Benchmark, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E20_est1 | robustness | Table B1, col (1), row T2: Quantitative AI | Order deviation with EWMA smoothing lambda = 0.1 |  |  |  |  |  |  | 2858 | −9.224 | -9.224 | regression_coefficient | cases | 21.25 |  |  |  |  |  | p. 33 ✓ “T2: Quantitative AI \| −9.224 \| −8.318 \| −6.187 \| −8.022 \| −9.868 \| −10.37” |  |
-| S1_E20_est2 | robustness | Table B1, col (2), row T2: Quantitative AI | Order deviation with EWMA smoothing lambda = 0.3 |  |  |  |  |  |  | 2858 | −8.318 | -8.318 | regression_coefficient | cases | 28.14 |  |  |  |  |  | p. 33 ✓ “T2: Quantitative AI \| −9.224 \| −8.318 \| −6.187 \| −8.022 \| −9.868 \| −10.37” |  |
-| S1_E20_est3 | robustness | Table B1, col (3), row T2: Quantitative AI | Order deviation with EWMA smoothing lambda = 0.5 |  |  |  |  |  |  | 2858 | −6.187 | -6.187 | regression_coefficient | cases | 34.17 |  |  |  |  |  | p. 33 ✓ “T2: Quantitative AI \| −9.224 \| −8.318 \| −6.187 \| −8.022 \| −9.868 \| −10.37” |  |
-| S1_E20_est4 | robustness | Table B1, col (4), row T2: Quantitative AI | Order deviation with EWMA smoothing lambda = 0.7 |  |  |  |  |  |  | 2858 | −8.022 | -8.022 | regression_coefficient | cases | 39.05 |  |  |  |  |  | p. 33 ✓ “T2: Quantitative AI \| −9.224 \| −8.318 \| −6.187 \| −8.022 \| −9.868 \| −10.37” |  |
-| S1_E20_est5 | robustness | Table B1, col (5), row T2: Quantitative AI | Order deviation with EWMA smoothing lambda = 0.9 |  |  |  |  |  |  | 2858 | −9.868 | -9.868 | regression_coefficient | cases | 43.62 |  |  |  |  |  | p. 33 ✓ “T2: Quantitative AI \| −9.224 \| −8.318 \| −6.187 \| −8.022 \| −9.868 \| −10.37” |  |
-| S1_E20_est6 | robustness | Table B1, col (6), row T2: Quantitative AI | Order deviation with EWMA smoothing lambda = 1.0 |  |  |  |  |  |  | 2858 | −10.37 | -10.37 | regression_coefficient | cases | 45.99 |  |  |  |  |  | p. 33 ✓ “T2: Quantitative AI \| −9.224 \| −8.318 \| −6.187 \| −8.022 \| −9.868 \| −10.37” |  |
-
-### S1_E21 — In Beer Game Study 1, Quantitative AI versus Qualitative AI on Perceived Helpfulness, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S1_E21_est1 | main | Table B2, col (1) DV: Helpfulness, row Quantitative AI | Model comparing perceived helpfulness ratings among treated participants |  |  |  |  |  |  | 80 | 0.6441 * | 0.6441 | regression_coefficient | 1 to 5 scale | 0.2612 |  |  | * |  |  | p. 34 ✓ “Quantitative AI \| 0.6441 *” | p. 34 ✓ “Table B2 shows that participants assigned to the quantitative AI condition rated the advisor as significantly more helpful than those assigned to the qualitative AI condition (β = 0.644, p < 0.05).” |
-
-*Why S1_E21_est1 is the main estimate:* Secondary outcome analysis reported in an appendix table.
-
-### S2_E1 — In Beer Game Study 2, Std. Algorithm versus Control on Weekly Cost, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E1_est1 | main | Table 3, col (1) DV: Cost, row T1: Std. Algorithm | Baseline model for Study 2 |  |  |  |  |  |  | 4966 | −5.954 ** | -5.954 | regression_coefficient | $ | 2.036 |  |  | ** |  |  | p. 22 ✓ “T1: Std. Algorithm \| −5.954 **” | p. 21 ✓ “The standard algorithm recommendation reduces weekly cost by 5.954 (p < 0.01)” |
-
-*Why S2_E1_est1 is the main estimate:* Main text table reporting the primary treatment effect on cost.
-
-### S2_E2 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Weekly Cost, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E2_est1 | main | Table 3, col (1) DV: Cost, row T2: Std. Algorithm with AI | Baseline model for Study 2 |  |  |  |  |  |  | 4966 | −8.634 *** | -8.634 | regression_coefficient | $ | 1.905 |  |  | *** |  |  | p. 22 ✓ “T2: Std. Algorithm with AI \| −8.634 ***” | p. 21 ✓ “while the standard-algorithm-plus-AI condition reduces weekly cost by 8.634 (p < 0.001).” |
-
-*Why S2_E2_est1 is the main estimate:* Main text table reporting the primary treatment effect on cost.
-
-### S2_E3 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E3_est1 | main | Table 3, col (1) DV: Cost, row T2 − T1 | Test of equality between T1 and T2 coefficients |  |  |  |  |  |  | 4966 | −2.680 * | -2.68 | regression_coefficient | $ |  |  | 0.0247 | * |  |  | p. 22 ✓ “T2 − T1 \| −2.680 *” | p. 21 ✓ “Treatment 2 lowers weekly cost by an additional 2.680 relative to Treatment 1 (p < 0.05).” |
-
-*Why S2_E3_est1 is the main estimate:* The direct statistical test comparing the two treatments on cost.
-
-### S2_E4 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Weekly Cost, for Controlling for recommendation adherence.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E4_est1 | main | Table 4, col (1) DV: Weekly Cost, row T2: Std. Algorithm + AI | Controlling for deviation from the standard algorithm |  |  |  |  |  |  | 3216 | −1.939 . | -1.939 | regression_coefficient | $ | 1.148 |  |  | . |  |  | p. 22 ✓ “T2: Std. Algorithm + AI \| −1.939 . \| −0.9129” |  |
-| S2_E4_est2 | supporting | Table 4, col (2) DV: Weekly Cost, row T2: Std. Algorithm + AI | Controlling for deviation from standard algorithm and AI amendment weight |  |  |  |  |  |  | 3216 | −0.9129 | -0.9129 | regression_coefficient | $ | 1.263 |  |  |  |  |  | p. 22 ✓ “T2: Std. Algorithm + AI \| −1.939 . \| −0.9129” |  |
-
-*Why S2_E4_est1 is the main estimate:* The first column of the main text table exploring recommendation adherence.
-
-### S2_E5 — In Beer Game Study 2, Std. Algorithm versus Control on Average Variance of Placed Orders (AVPO), for the full sample.
+### E37 — In Beer Game Study 2, Std. Algorithm versus Control on Average variance of orders placed (AVPO), for full sample.
 
 *No estimate mapped.*
 
-### S2_E6 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Average Variance of Placed Orders (AVPO), for the full sample.
+### E38 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Average variance of orders placed (AVPO), for full sample.
 
 *No estimate mapped.*
 
-### S2_E7 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Average Variance of Placed Orders (AVPO), for the full sample.
+### E39 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm with AI on AI Amendment Weight, for full sample.
 
 *No estimate mapped.*
-
-### S2_E8 — In Beer Game Study 2, Std. Algorithm versus Control on Order Volume, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E8_est1 | main | Table 5, col (2) DV: Order, row T1: Std. Algorithm | Full sample interacting treatments with behavioral covariates |  |  |  |  |  |  | 4966 | −2.637 | -2.637 | regression_coefficient | cases | 3.916 |  |  |  |  |  | p. 24 ✓ “T1: Std. Algorithm \|  \| −2.637” |  |
-
-*Why S2_E8_est1 is the main estimate:* The main effect of T1 in the behavioral ordering response model.
-
-### S2_E9 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Order Volume, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E9_est1 | main | Table 5, col (2) DV: Order, row T2: Std. Algorithm with AI | Full sample interacting treatments with behavioral covariates |  |  |  |  |  |  | 4966 | 0.0189 | 0.0189 | regression_coefficient | cases | 2.495 |  |  |  |  |  | p. 24 ✓ “T2: Std. Algorithm with AI \|  \| 0.0189” |  |
-
-*Why S2_E9_est1 is the main estimate:* The main effect of T2 in the behavioral ordering response model.
-
-### S2_E10 — In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Inventory/Backlog, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E10_est1 | main | Table 5, col (2) DV: Order, row Inventory/Backlog × T1 | Interaction between inventory/backlog and standard algorithm treatment |  |  |  |  |  |  | 4966 | −0.0598 | -0.0598 | interaction | coefficient | 0.0403 |  |  |  |  |  | p. 24 ✓ “Inventory/Backlog × T1 \|  \| −0.0598” |  |
-
-*Why S2_E10_est1 is the main estimate:* The key behavioral mechanism interaction.
-
-### S2_E11 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Inventory/Backlog, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E11_est1 | main | Table 5, col (2) DV: Order, row Inventory/Backlog × T2 | Interaction between inventory/backlog and AI augmented treatment |  |  |  |  |  |  | 4966 | −0.0687 . | -0.0687 | interaction | coefficient | 0.037 |  |  | . |  |  | p. 24 ✓ “Inventory/Backlog × T2 \|  \| −0.0687 .” |  |
-
-*Why S2_E11_est1 is the main estimate:* The key behavioral mechanism interaction.
-
-### S2_E12 — In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Outstanding Orders, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E12_est1 | main | Table 5, col (2) DV: Order, row Outstanding Orders × T1 | Interaction between outstanding orders and standard algorithm treatment |  |  |  |  |  |  | 4966 | −0.1424 * | -0.1424 | interaction | coefficient | 0.0571 |  |  | * |  |  | p. 24 ✓ “Outstanding Orders × T1 \|  \| −0.1424 *” | p. 23 ✓ “the interaction is negative for Treatment 1 (−0.1424, p < 0.05)” |
-
-*Why S2_E12_est1 is the main estimate:* The key behavioral mechanism interaction reported in the main text.
-
-### S2_E13 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Outstanding Orders, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E13_est1 | main | Table 5, col (2) DV: Order, row Outstanding Orders × T2 | Interaction between outstanding orders and AI augmented treatment |  |  |  |  |  |  | 4966 | −0.2156 *** | -0.2156 | interaction | coefficient | 0.0452 |  |  | *** |  |  | p. 24 ✓ “Outstanding Orders × T2 \|  \| −0.2156 ***” | p. 23 ✓ “and even more negative for Treatment 2 (−0.2156, p < 0.001).” |
-
-*Why S2_E13_est1 is the main estimate:* The key behavioral mechanism interaction reported in the main text.
-
-### S2_E14 — In Beer Game Study 2, Std. Algorithm versus Control on Responsiveness to Downstream Demand, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E14_est1 | main | Table 5, col (2) DV: Order, row Downstream Demand × T1 | Interaction between downstream demand and standard algorithm treatment |  |  |  |  |  |  | 4966 | 0.8019 * | 0.8019 | interaction | coefficient | 0.3447 |  |  | * |  |  | p. 24 ✓ “Downstream Demand × T1 \|  \| 0.8019 *” |  |
-
-*Why S2_E14_est1 is the main estimate:* The key behavioral mechanism interaction.
-
-### S2_E15 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Responsiveness to Downstream Demand, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E15_est1 | main | Table 5, col (2) DV: Order, row Downstream Demand × T2 | Interaction between downstream demand and AI augmented treatment |  |  |  |  |  |  | 4966 | 0.7978 ** | 0.7978 | interaction | coefficient | 0.2424 |  |  | ** |  |  | p. 24 ✓ “Downstream Demand × T2 \|  \| 0.7978 **” |  |
-
-*Why S2_E15_est1 is the main estimate:* The key behavioral mechanism interaction.
-
-### S2_E16 — In Beer Game Study 2, Std. Algorithm versus Control on Standard Algorithm Deviation, at Over time.
-
-*No estimate mapped.*
-
-### S2_E17 — In Beer Game Study 2, Std. Algorithm with AI versus Control on Standard Algorithm Deviation, at Over time.
-
-*No estimate mapped.*
-
-### S2_E18 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Standard Algorithm Deviation, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E18_est1 | main | Table 6, col (1) DV: Benchmark Dev., row T2: Std. Algorithm with AI | Treatment 2 vs Treatment 1 on benchmark deviation |  |  |  |  |  |  | 3216 | −3.886 *** | -3.886 | regression_coefficient | cases | 0.6113 |  |  | *** |  |  | p. 25 ✓ “T2: Std. Algorithm with AI \| −3.886 ***” | p. 26 ✓ “These results show that Treatment 2 participants deviate 3.886 fewer units from the displayed benchmark than Treatment 1 participants (p < 0.001)” |
-
-*Why S2_E18_est1 is the main estimate:* Main text table evaluating treatment differences in benchmark deviation.
-
-### S2_E19 — In Beer Game Study 2, Std. Algorithm with AI versus Std. Algorithm on Perceived Helpfulness, for the full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S2_E19_est1 | robustness | Table D6, col (1) DV: Helpfulness, row T1: Std. Algorithm | Model comparing perceived helpfulness ratings of the standard algorithm between T1 and T2 |  |  |  |  |  |  | 132 | 0.1011 | 0.1011 | regression_coefficient | 1 to 5 scale | 0.161 |  |  |  |  |  | p. 39 ✓ “T1: Std. Algorithm \| 0.1011 \| 0.1011 \|” |  |
-| S2_E19_est2 | robustness | Table D6, col (2) DV: Helpfulness, row T1: Std. Algorithm | Model comparing perceived helpfulness ratings of the standard algorithm between T1 and T2 with role fixed effects |  |  |  |  |  |  | 132 | 0.1011 | 0.1011 | regression_coefficient | 1 to 5 scale | 0.1608 |  |  |  |  |  | p. 39 ✓ “T1: Std. Algorithm \| 0.1011 \| 0.1011 \|” |  |
 
 ### Estimands without a number
 
-- S1_E9: Figure 2 plots AVPO by condition but provides no printed numerical estimates for the treatment effects.
-- S1_E10: Figure 2 plots AVPO by condition but provides no printed numerical estimates for the treatment effects.
-- S2_E5: Figure 4 plots mean AVPO by condition but provides no printed numerical estimates for the treatment effects.
-- S2_E6: Figure 4 plots mean AVPO by condition but provides no printed numerical estimates for the treatment effects.
-- S2_E7: Figure 4 plots mean AVPO by condition but provides no printed numerical estimates for the treatment differences.
-- S2_E16: Figure 5 plots week-specific estimates but provides no overall numerical estimates for T1 vs Control.
-- S2_E17: Figure 5 plots week-specific estimates but provides no overall numerical estimates for T2 vs Control.
+- E35: Figure 2 presents mean AVPO as points without numeric labels.
+- E36: Figure 2 presents mean AVPO as points without numeric labels.
+- E37: Figure 4 presents mean order variance as bars without numeric labels.
+- E38: Figure 4 presents mean order variance as bars without numeric labels.
+- E39: Figure 6 plots average weights as a line graph without numeric labels.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table B4, Row 'T1: Qualitative AI' (-144.5) and 'T2: Quantitative AI' (46.54): Treatment effects evaluated at zero AI engagement
-- Table 4, Rows 'Deviation from T1 (StdAlgDeviation ict)' (0.1970, 0.2050): Association between deviation from the standard algorithm recommendation and cost
-- Table 4, Row 'AI Amendment Weight (AIWeight ict)' (-5.199): Association between adherence to the AI recommendation and cost
-- Table B3, All coefficients: Treatment effects on post-game learning quiz correctness in Study 1
-- Table D7, All coefficients: Treatment effects on post-game quiz correctness in Study 2
-- Table D6, Column (3): Comparison between the AI-adjusted recommendation rating and the standard algorithm rating within Treatment 2
-- Table D5, All coefficients: Week-specific deviation from the standard algorithm recommendation relative to week 1
+- Table 2, Column (2), rows T1: Qualitative AI and T2: Quantitative AI: The main effect of AI treatment on order volume, evaluated at zero levels of covariates.
+- Table 5, Column (2), rows T1: Std. Algorithm and T2: Std. Algorithm with AI: The main effect of recommendations on order volume, evaluated at zero levels of covariates.
+- Table B3, Column (1), rows T1: Qualitative AI and T2: Quantitative AI: The treatment effect of Study 1 AI conditions on post-game quiz correctness (learning outcome).
+- Table D5, Columns (1) to (3), all week-specific rows from Week 2 to Week 25: Time-varying estimates of absolute distance from the standard algorithm recommendation over the course of the game.
+- Table D7, Columns (1) and (2), rows T1: Std. Algorithm and T2: Std. Algorithm with AI: The treatment effect of Study 2 embedded recommendations on post-game quiz correctness (learning outcome).
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
-| research_design | "lab_rct" (p. 2 ✓) |
-| identification_strategy | "random_assignment" (p. 3 ✓) |
+| scale | "micro" (p. 7 ✓) |
+| research_design | "lab_rct" (p. 1 ✓) |
+| identification_strategy | "random_assignment" (p. 2 ✓) |
 | experimental_design | "across_person" (p. 8 ✓) |
 | unit_of_analysis | "individual" (p. 10 ✓) |
-| data_source | ["experimental_data"] (p. 1 ✓) |
+| data_source | ["experimental_data"] (p. 2 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
-| sample_size | 202 (p. 17 ✓) |
+| sample_size | 204 (p. 17 ✓) |
 | preregistered | "yes" (p. 8 ✓) |
-| incentivized | "not_stated" (p. 2 ✓) |
-| focus_topic | "productivity" (p. 1 ✓) |
+| preregistration_id | "https://aspredicted.org/9hz3uv.pdf" (p. 8 ✓) |
+| also_reported_in | null |
+| incentivized | "not_stated" |
+| focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | [] |
-| focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | "The paper does not state the date of the experiment and uses fictional future versions of GPT (GPT-5-mini, GPT-5.4-mini)." |
+| focus_dimension | ["supply"] (p. 6 ✓) |
+| study_notes | "Paper includes two studies, but Study 2 is the largest (N=204). Study 1 assigned players in groups of 1-3 per role, whereas Study 2 had individual players per role." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Beer Game with chat-based AI advisor" |
-| task_label | "other" [proposed: inventory ordering] (p. 6 ✓) |
-| soc_major_group | "13" (p. 6 ✓) |
-| task_structure | "open_ended" (p. 18 ✓) |
+| task_name | "Beer Game simulation" |
+| task_label | "analytical_problem_solving" (p. 6 ✓) |
+| soc_major_group | "11" (p. 1 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 9 ✓) |
-| task_notes | null |
+| task_notes | "Players took part in the Beer Game using a chat-based generative AI advisor." |
 
 **Arm C**
 
@@ -859,17 +854,18 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 | arm_id | "C" |
 | arm_label | "Control" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 8 ✓) |
+| control_type | "no_ai_concurrent" (p. 9 ✓) |
 | sample_population | "undergraduates from a business school program" (p. 8 ✓) |
 | sample_population_type | "students" (p. 8 ✓) |
 | sample_expertise | "intermediate" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "No AI advisor" (p. 8 ✓) |
+| n_arm | null (p. 9 ✓) |
+| arm_description | "no AI advisor" (p. 9 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 8 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -880,17 +876,18 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 | arm_id | "T1" |
 | arm_label | "Qualitative AI" |
 | is_baseline | false |
-| control_type | null (p. 8 ✓) |
+| control_type | null (p. 9 ✓) |
 | sample_population | "undergraduates from a business school program" (p. 8 ✓) |
 | sample_population_type | "students" (p. 8 ✓) |
 | sample_expertise | "intermediate" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "Qualitative AI advisor providing directional guidance without an exact order quantity" (p. 8 ✓) |
+| n_arm | null (p. 9 ✓) |
+| arm_description | "qualitative AI advisor providing directional guidance without an exact order quantity" (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI’s GPT-5-mini" (p. 9 ✓) |
+| ai_model | "OpenAI's GPT-5-mini through a standardized browser-based chat interface" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 9 ✓) |
 
@@ -901,17 +898,18 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 | arm_id | "T2" |
 | arm_label | "Quantitative AI" |
 | is_baseline | false |
-| control_type | null (p. 8 ✓) |
+| control_type | null (p. 9 ✓) |
 | sample_population | "undergraduates from a business school program" (p. 8 ✓) |
 | sample_population_type | "students" (p. 8 ✓) |
 | sample_expertise | "intermediate" (p. 8 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 8 ✓) |
 | countries | ["online, unspecified"] (p. 8 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "Quantitative AI advisor providing explicit numerical ordering guidance" (p. 8 ✓) |
+| n_arm | null (p. 9 ✓) |
+| arm_description | "quantitative AI advisor providing explicit numerical ordering guidance" (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI’s GPT-5-mini" (p. 9 ✓) |
+| ai_model | "OpenAI's GPT-5-mini through a standardized browser-based chat interface" (p. 9 ✓) |
 | ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 9 ✓) |
 
@@ -920,12 +918,12 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Beer Game with embedded order recommendations" |
-| task_label | "other" [proposed: inventory ordering] (p. 17 ✓) |
-| soc_major_group | "13" (p. 17 ✓) |
-| task_structure | "open_ended" (p. 18 ✓) |
+| task_name | "Beer Game simulation with custom interface" |
+| task_label | "analytical_problem_solving" (p. 6 ✓) |
+| soc_major_group | "11" (p. 1 ✓) |
+| task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 17 ✓) |
-| task_notes | null |
+| task_notes | "Participants played via a custom interface displaying algorithmic and generative AI recommendations simultaneously." |
 
 **Arm C2**
 
@@ -941,31 +939,11 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 | sample_representativeness | "non_representative_sample" (p. 17 ✓) |
 | countries | ["online, unspecified"] (p. 17 ✓) |
 | n_arm | null (p. 18 ✓) |
-| arm_description | "No recommendation" (p. 18 ✓) |
+| arm_description | "no order recommendation" (p. 18 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 18 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "Std. Algorithm" |
-| is_baseline | true |
-| control_type | "placebo_tool" (p. 18 ✓) |
-| sample_population | "undergraduate students from a business school program" (p. 17 ✓) |
-| sample_population_type | "students" (p. 17 ✓) |
-| sample_expertise | "intermediate" (p. 17 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 17 ✓) |
-| countries | ["online, unspecified"] (p. 17 ✓) |
-| n_arm | null (p. 18 ✓) |
-| arm_description | "Standard algorithmic order suggestion (non-generative software rule)" (p. 18 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 18 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -974,6 +952,28 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 | field | value |
 |---|---|
 | arm_id | "T3" |
+| arm_label | "Std. Algorithm" |
+| is_baseline | false |
+| control_type | null (p. 18 ✓) |
+| sample_population | "undergraduate students from a business school program" (p. 17 ✓) |
+| sample_population_type | "students" (p. 17 ✓) |
+| sample_expertise | "intermediate" (p. 17 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 17 ✓) |
+| countries | ["online, unspecified"] (p. 17 ✓) |
+| n_arm | null (p. 18 ✓) |
+| arm_description | "standard algorithmic order suggestion based on an adaptive base-stock rule" (p. 18 ✓) |
+| arm_notes | "This arm uses a non-AI algorithm as a baseline placebo tool." |
+| ai_model | null |
+| ai_role | "none" (p. 18 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T4**
+
+| field | value |
+|---|---|
+| arm_id | "T4" |
 | arm_label | "Std. Algorithm with AI" |
 | is_baseline | false |
 | control_type | null (p. 18 ✓) |
@@ -983,168 +983,200 @@ The figure shows an example participant screen from the Std. Algorithm with AI c
 | sample_representativeness | "non_representative_sample" (p. 17 ✓) |
 | countries | ["online, unspecified"] (p. 17 ✓) |
 | n_arm | null (p. 18 ✓) |
-| arm_description | "Generative AI recommendation layered on top of the standard algorithmic recommendation" (p. 18 ✓) |
+| arm_description | "both the standard algorithmic suggestion and an AI-adjusted suggestion" (p. 18 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI’s GPT-5.4-mini model" (p. 19 ✓) |
+| ai_model | "OpenAI's GPT-5.4-mini model" (p. 19 ✓) |
 | ai_role | "ai_advice" (p. 20 ✓) |
-| is_agentic | false (p. 18 ✓) |
+| ai_use_required | "optional" (p. 18 ✓) |
+| is_agentic | false (p. 19 ✓) |
 | ai_measure | "experimental_access" (p. 18 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 6 arm(s), 66 result row(s) (19 reference-arm rows, 49 marked main). Quotes found: 203/203.
+2 task(s), 6 arm(s), 69 result row(s) (20 reference-arm rows, 54 marked main). Quotes found: 211/211.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Weekly Cost | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (1) DV: Cost, row T1: Qualitative AI |
-| T1 | T1 | C | Weekly Cost | Full sample |  | main | ✓ |  |  |  | −38.72 ** | 13.26 | ** | Table 1, col (1) DV: Cost, row T1: Qualitative AI |
-| T1 | T1 | C | Weekly Cost | Full sample |  | supporting |  |  |  |  | −154.3 * | 61.58 | * | Table 1, col (2) DV: Cost, row T1: Qualitative AI |
-| T1 | T2 | C | Weekly Cost | Full sample |  | main | ✓ |  |  |  | 48.42 * | 21.51 | * | Table 1, col (1) DV: Cost, row T2: Quantitative AI |
-| T1 | T2 | C | Weekly Cost | Full sample |  | supporting |  |  |  |  | 13.52 | 24.59 |  | Table 1, col (2) DV: Cost, row T2: Quantitative AI |
-| T1 | C |  | Weekly Cost | L1 Qualitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L1 Qualitative Neighbors (QualNeighbors (1)) |
-| T1 | T1 | C | Weekly Cost | L1 Qualitative Neighbors |  | main | ✓ |  |  |  | 102.1 * | 47.35 | * | Table 1, col (2) DV: Cost, row L1 Qualitative Neighbors (QualNeighbors (1)) |
-| T1 | C |  | Weekly Cost | L1 Quantitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L1 Quantitative Neighbors (QuantNeighbors (1)) |
-| T1 | T2 | C | Weekly Cost | L1 Quantitative Neighbors |  | main | ✓ |  |  |  | 50.71 * | 24.79 | * | Table 1, col (2) DV: Cost, row L1 Quantitative Neighbors (QuantNeighbors (1)) |
-| T1 | C |  | Weekly Cost | L2 Qualitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L2 Qualitative Neighbors (QualNeighbors (2)) |
-| T1 | T1 | C | Weekly Cost | L2 Qualitative Neighbors |  | main | ✓ |  |  |  | −6.842 | 17.03 |  | Table 1, col (2) DV: Cost, row L2 Qualitative Neighbors (QualNeighbors (2)) |
-| T1 | C |  | Weekly Cost | L2 Quantitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L2 Quantitative Neighbors (QuantNeighbors (2)) |
-| T1 | T2 | C | Weekly Cost | L2 Quantitative Neighbors |  | main | ✓ |  |  |  | −41.16 | 26.76 |  | Table 1, col (2) DV: Cost, row L2 Quantitative Neighbors (QuantNeighbors (2)) |
+| T1 | C |  | Weekly Cost | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (1) DV: Cost, row T1: Qualitative AI |
+| T1 | T1 | C | Weekly Cost | full sample |  | main | ✓ |  |  |  | −38.72 ** | 13.26 | <0.01 | Table 1, col (1) DV: Cost, row T1: Qualitative AI |
+| T1 | T1 | C | Weekly Cost | full sample |  | supporting |  |  |  |  | −154.3 * | 61.58 | <0.05 | Table 1, col (2) DV: Cost, row T1: Qualitative AI |
+| T1 | T1 | C | Weekly Cost | full sample |  | robustness |  |  |  |  | −144.5 * | 70.68 | <0.05 | Table B4, col (1) DV: Cost, row T1: Qualitative AI |
+| T1 | T2 | C | Weekly Cost | full sample |  | main | ✓ |  |  |  | 48.42 * | 21.51 | <0.05 | Table 1, col (1) DV: Cost, row T2: Quantitative AI |
+| T1 | T2 | C | Weekly Cost | full sample |  | supporting |  |  |  |  | 13.52 | 24.59 | n.s. | Table 1, col (2) DV: Cost, row T2: Quantitative AI |
+| T1 | T2 | C | Weekly Cost | full sample |  | robustness |  |  |  |  | 46.54 | 33.57 | n.s. | Table B4, col (1) DV: Cost, row T2: Quantitative AI |
+| T1 | C |  | Weekly Cost | by L1 Qualitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L1 Qualitative Neighbors (QualNeighbors (1)) |
+| T1 | C | C | Weekly Cost | by L1 Qualitative Neighbors |  | main | ✓ |  |  |  | 102.1 * | 47.35 | <0.05 | Table 1, col (2) DV: Cost, row L1 Qualitative Neighbors (QualNeighbors (1)) |
+| T1 | C |  | Weekly Cost | by L1 Quantitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L1 Quantitative Neighbors (QuantNeighbors (1)) |
+| T1 | C | C | Weekly Cost | by L1 Quantitative Neighbors |  | main | ✓ |  |  |  | 50.71 * | 24.79 | <0.05 | Table 1, col (2) DV: Cost, row L1 Quantitative Neighbors (QuantNeighbors (1)) |
+| T1 | C |  | Weekly Cost | by L2 Qualitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L2 Qualitative Neighbors (QualNeighbors (2)) |
+| T1 | C | C | Weekly Cost | by L2 Qualitative Neighbors |  | main | ✓ |  |  |  | −6.842 | 17.03 |  | Table 1, col (2) DV: Cost, row L2 Qualitative Neighbors (QualNeighbors (2)) |
+| T1 | C |  | Weekly Cost | by L2 Quantitative Neighbors |  | reference | ✓ |  |  |  |  |  |  | Table 1, col (2) DV: Cost, row L2 Quantitative Neighbors (QuantNeighbors (2)) |
+| T1 | C | C | Weekly Cost | by L2 Quantitative Neighbors |  | main | ✓ |  |  |  | −41.16 | 26.76 |  | Table 1, col (2) DV: Cost, row L2 Quantitative Neighbors (QuantNeighbors (2)) |
+| T1 | C |  | Order Volume | by Inventory/Backlog |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1) DV: Order, row Inventory/Backlog |
+| T1 | C | C | Order Volume | by Inventory/Backlog |  | main | ✓ |  |  |  | −0.0723 | 0.1142 |  | Table 2, col (1) DV: Order, row Inventory/Backlog |
+| T1 | C | C | Order Volume | by Inventory/Backlog |  | supporting |  |  |  |  | −0.0675 | 0.1146 |  | Table 2, col (2) DV: Order, row Inventory/Backlog |
+| T1 | C |  | Order Volume | by Outstanding Orders |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1) DV: Order, row Outstanding Orders |
+| T1 | C | C | Order Volume | by Outstanding Orders |  | main | ✓ |  |  |  | 0.3445 *** | 0.0812 | <0.001 | Table 2, col (1) DV: Order, row Outstanding Orders |
+| T1 | C | C | Order Volume | by Outstanding Orders |  | supporting |  |  |  |  | 0.3426 *** | 0.0821 | <0.001 | Table 2, col (2) DV: Order, row Outstanding Orders |
+| T1 | C |  | Order Volume | by Downstream Demand |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (1) DV: Order, row Downstream Demand |
+| T1 | C | C | Order Volume | by Downstream Demand |  | main | ✓ |  |  |  | 0.0524 | 0.1618 |  | Table 2, col (1) DV: Order, row Downstream Demand |
+| T1 | C | C | Order Volume | by Downstream Demand |  | supporting |  |  |  |  | 0.0599 | 0.1589 |  | Table 2, col (2) DV: Order, row Downstream Demand |
+| T1 | T1 | C | Order Volume | by Outstanding Orders |  | main | ✓ |  |  |  | −0.3530 *** | 0.0824 | <0.001 | Table 2, col (2) DV: Order, row Outstanding Orders × Qualitative |
+| T1 | T2 | C | Order Volume | by Outstanding Orders |  | main | ✓ |  |  |  | −0.2239 * | 0.103 | <0.05 | Table 2, col (2) DV: Order, row Outstanding Orders × Quantitative |
+| T1 | T1 | C | Order Volume | by Downstream Demand |  | main | ✓ |  |  |  | 0.9657 *** | 0.2638 | <0.001 | Table 2, col (2) DV: Order, row Downstream Demand × Qualitative |
+| T1 | T2 | C | Order Volume | by Downstream Demand |  | main | ✓ |  |  |  | 0.3449 | 0.3359 |  | Table 2, col (2) DV: Order, row Downstream Demand × Quantitative |
+| T1 | T1 | C | Order Volume | by Inventory/Backlog |  | main | ✓ |  |  |  | 0.1107 | 0.1878 |  | Table 2, col (2) DV: Order, row Inventory/Backlog × Qualitative |
+| T1 | T2 | C | Order Volume | by Inventory/Backlog |  | main | ✓ |  |  |  | −0.3018 . | 0.1773 | <0.1 | Table 2, col (2) DV: Order, row Inventory/Backlog × Quantitative |
 | T1 | C |  | Weekly Cost | by AI Engagement |  | reference | ✓ |  |  |  |  |  |  | Table B4, col (1) DV: Cost, row Qualitative AI × AI Engagement |
 | T1 | T1 | C | Weekly Cost | by AI Engagement |  | main | ✓ |  |  |  | −0.0708 | 0.0795 |  | Table B4, col (1) DV: Cost, row Qualitative AI × AI Engagement |
-| T1 | T2 | C | Weekly Cost | by AI Engagement |  | main | ✓ |  |  |  | −0.3330 . | 0.1818 | . | Table B4, col (1) DV: Cost, row Quantitative AI × AI Engagement |
-| T1 | C |  | Order Volume | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (2) DV: Order, row T1: Qualitative AI |
-| T1 | T1 | C | Order Volume | Full sample |  | main | ✓ |  |  |  | 68.71 ** | 26.65 | ** | Table 2, col (2) DV: Order, row T1: Qualitative AI |
-| T1 | T2 | C | Order Volume | Full sample |  | main | ✓ |  |  |  | 76.40 ** | 24.59 | ** | Table 2, col (2) DV: Order, row T2: Quantitative AI |
-| T1 | C |  | Responsiveness to Inventory/Backlog | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (2) DV: Order, row Inventory/Backlog × Qualitative |
-| T1 | T1 | C | Responsiveness to Inventory/Backlog | Full sample |  | main | ✓ |  |  |  | 0.1107 | 0.1878 |  | Table 2, col (2) DV: Order, row Inventory/Backlog × Qualitative |
-| T1 | T2 | C | Responsiveness to Inventory/Backlog | Full sample |  | main | ✓ |  |  |  | −0.3018 . | 0.1773 | . | Table 2, col (2) DV: Order, row Inventory/Backlog × Quantitative |
-| T1 | C |  | Responsiveness to Outstanding Orders | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (2) DV: Order, row Outstanding Orders × Qualitative |
-| T1 | T1 | C | Responsiveness to Outstanding Orders | Full sample |  | main | ✓ |  |  |  | −0.3530 *** | 0.0824 | *** | Table 2, col (2) DV: Order, row Outstanding Orders × Qualitative |
-| T1 | T2 | C | Responsiveness to Outstanding Orders | Full sample |  | main | ✓ |  |  |  | −0.2239 * | 0.103 | * | Table 2, col (2) DV: Order, row Outstanding Orders × Quantitative |
-| T1 | C |  | Responsiveness to Downstream Demand | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col (2) DV: Order, row Downstream Demand × Qualitative |
-| T1 | T1 | C | Responsiveness to Downstream Demand | Full sample |  | main | ✓ |  |  |  | 0.9657 *** | 0.2638 | *** | Table 2, col (2) DV: Order, row Downstream Demand × Qualitative |
-| T1 | T2 | C | Responsiveness to Downstream Demand | Full sample |  | main | ✓ |  |  |  | 0.3449 | 0.3359 |  | Table 2, col (2) DV: Order, row Downstream Demand × Quantitative |
-| T1 | T1 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −62.22 * | 25.86 | * | Table B1, col (1), row T1: Qualitative AI |
-| T1 | T1 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −71.02 * | 31.05 | * | Table B1, col (2), row T1: Qualitative AI |
-| T1 | T1 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −81.76 * | 35.97 | * | Table B1, col (3), row T1: Qualitative AI |
-| T1 | T1 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −91.51 * | 40.58 | * | Table B1, col (4), row T1: Qualitative AI |
-| T1 | T1 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −98.14 * | 45.18 | * | Table B1, col (5), row T1: Qualitative AI |
-| T1 | T1 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −99.79 * | 47.65 | * | Table B1, col (6), row T1: Qualitative AI |
-| T1 | T2 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −9.224 | 21.25 |  | Table B1, col (1), row T2: Quantitative AI |
-| T1 | T2 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −8.318 | 28.14 |  | Table B1, col (2), row T2: Quantitative AI |
-| T1 | T2 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −6.187 | 34.17 |  | Table B1, col (3), row T2: Quantitative AI |
-| T1 | T2 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −8.022 | 39.05 |  | Table B1, col (4), row T2: Quantitative AI |
-| T1 | T2 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −9.868 | 43.62 |  | Table B1, col (5), row T2: Quantitative AI |
-| T1 | T2 | C | Absolute Order Deviation from Benchmark | Full sample |  | robustness |  |  |  |  | −10.37 | 45.99 |  | Table B1, col (6), row T2: Quantitative AI |
-| T1 | T1 |  | Perceived Helpfulness | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table B2, col (1) DV: Helpfulness, row Quantitative AI |
-| T1 | T2 | T1 | Perceived Helpfulness | Full sample |  | main | ✓ |  |  |  | 0.6441 * | 0.2612 | * | Table B2, col (1) DV: Helpfulness, row Quantitative AI |
-| T2 | C2 |  | Weekly Cost | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (1) DV: Cost, row T1: Std. Algorithm |
-| T2 | C3 | C2 | Weekly Cost | Full sample |  | main | ✓ |  |  |  | −5.954 ** | 2.036 | ** | Table 3, col (1) DV: Cost, row T1: Std. Algorithm |
-| T2 | T3 | C2 | Weekly Cost | Full sample |  | main | ✓ |  |  |  | −8.634 *** | 1.905 | *** | Table 3, col (1) DV: Cost, row T2: Std. Algorithm with AI |
-| T2 | C3 |  | Weekly Cost | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (1) DV: Cost, row T2 − T1 |
-| T2 | T3 | C3 | Weekly Cost | Full sample |  | main | ✓ |  |  |  | −2.680 * |  | * | Table 3, col (1) DV: Cost, row T2 − T1 |
-| T2 | C3 |  | Weekly Cost | Controlling for recommendation adherence |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) DV: Weekly Cost, row T2: Std. Algorithm + AI |
-| T2 | T3 | C3 | Weekly Cost | Controlling for recommendation adherence |  | main | ✓ |  |  |  | −1.939 . | 1.148 | . | Table 4, col (1) DV: Weekly Cost, row T2: Std. Algorithm + AI |
-| T2 | T3 | C3 | Weekly Cost | Controlling for recommendation adherence |  | supporting |  |  |  |  | −0.9129 | 1.263 |  | Table 4, col (2) DV: Weekly Cost, row T2: Std. Algorithm + AI |
-| T2 | C2 |  | Order Volume | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) DV: Order, row T1: Std. Algorithm |
-| T2 | C3 | C2 | Order Volume | Full sample |  | main | ✓ |  |  |  | −2.637 | 3.916 |  | Table 5, col (2) DV: Order, row T1: Std. Algorithm |
-| T2 | T3 | C2 | Order Volume | Full sample |  | main | ✓ |  |  |  | 0.0189 | 2.495 |  | Table 5, col (2) DV: Order, row T2: Std. Algorithm with AI |
-| T2 | C2 |  | Responsiveness to Inventory/Backlog | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) DV: Order, row Inventory/Backlog × T1 |
-| T2 | C3 | C2 | Responsiveness to Inventory/Backlog | Full sample |  | main | ✓ |  |  |  | −0.0598 | 0.0403 |  | Table 5, col (2) DV: Order, row Inventory/Backlog × T1 |
-| T2 | T3 | C2 | Responsiveness to Inventory/Backlog | Full sample |  | main | ✓ |  |  |  | −0.0687 . | 0.037 | . | Table 5, col (2) DV: Order, row Inventory/Backlog × T2 |
-| T2 | C2 |  | Responsiveness to Outstanding Orders | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) DV: Order, row Outstanding Orders × T1 |
-| T2 | C3 | C2 | Responsiveness to Outstanding Orders | Full sample |  | main | ✓ |  |  |  | −0.1424 * | 0.0571 | * | Table 5, col (2) DV: Order, row Outstanding Orders × T1 |
-| T2 | T3 | C2 | Responsiveness to Outstanding Orders | Full sample |  | main | ✓ |  |  |  | −0.2156 *** | 0.0452 | *** | Table 5, col (2) DV: Order, row Outstanding Orders × T2 |
-| T2 | C2 |  | Responsiveness to Downstream Demand | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (2) DV: Order, row Downstream Demand × T1 |
-| T2 | C3 | C2 | Responsiveness to Downstream Demand | Full sample |  | main | ✓ |  |  |  | 0.8019 * | 0.3447 | * | Table 5, col (2) DV: Order, row Downstream Demand × T1 |
-| T2 | T3 | C2 | Responsiveness to Downstream Demand | Full sample |  | main | ✓ |  |  |  | 0.7978 ** | 0.2424 | ** | Table 5, col (2) DV: Order, row Downstream Demand × T2 |
-| T2 | C3 |  | Standard Algorithm Deviation | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) DV: Benchmark Dev., row T2: Std. Algorithm with AI |
-| T2 | T3 | C3 | Standard Algorithm Deviation | Full sample |  | main | ✓ |  |  |  | −3.886 *** | 0.6113 | *** | Table 6, col (1) DV: Benchmark Dev., row T2: Std. Algorithm with AI |
-| T2 | T3 | C3 | Perceived Helpfulness | Full sample |  | robustness |  |  |  |  | 0.1011 | 0.161 |  | Table D6, col (1) DV: Helpfulness, row T1: Std. Algorithm |
-| T2 | T3 | C3 | Perceived Helpfulness | Full sample |  | robustness |  |  |  |  | 0.1011 | 0.1608 |  | Table D6, col (2) DV: Helpfulness, row T1: Std. Algorithm |
+| T1 | T2 | C | Weekly Cost | by AI Engagement |  | main | ✓ |  |  |  | −0.3330 . | 0.1818 | <0.1 | Table B4, col (1) DV: Cost, row Quantitative AI × AI Engagement |
+| T1 | T1 |  | Helpfulness rating | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B2, col (1) DV: Helpfulness, row Quantitative AI |
+| T1 | T2 | T1 | Helpfulness rating | full sample |  | main | ✓ |  |  |  | 0.6441 * | 0.2612 | <0.05 | Table B2, col (1) DV: Helpfulness, row Quantitative AI |
+| T1 | C |  | Absolute Order Deviation | full sample |  | reference | ✓ |  |  |  |  |  |  | Table B1, col (3), row T1: Qualitative AI |
+| T1 | T1 | C | Absolute Order Deviation | full sample |  | main | ✓ |  |  |  | −81.76 * | 35.97 | <0.05 | Table B1, col (3), row T1: Qualitative AI |
+| T1 | T2 | C | Absolute Order Deviation | full sample |  | main | ✓ |  |  |  | −6.187 | 34.17 |  | Table B1, col (3), row T2: Quantitative AI |
+| T2 | C2 |  | Weekly Cost | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (1) DV: Cost, row T1: Std. Algorithm |
+| T2 | T3 | C2 | Weekly Cost | full sample |  | main | ✓ |  |  |  | −5.954 ** | 2.036 | <0.01 | Table 3, col (1) DV: Cost, row T1: Std. Algorithm |
+| T2 | T4 | C2 | Weekly Cost | full sample |  | main | ✓ |  |  |  | −8.634 *** | 1.905 | <0.001 | Table 3, col (1) DV: Cost, row T2: Std. Algorithm with AI |
+| T2 | T3 |  | Weekly Cost | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col (1) DV: Cost, row T2 − T1 |
+| T2 | T4 | T3 | Weekly Cost | full sample |  | main | ✓ |  |  |  | −2.680 * |  | 0.0247 | Table 3, col (1) DV: Cost, row T2 − T1 |
+| T2 | T4 | T3 | Weekly Cost | full sample |  | supporting |  |  |  |  | −1.939 . | 1.148 | <0.1 | Table 4, col (1) DV: Weekly Cost, row T2: Std. Algorithm + AI |
+| T2 | T4 | T3 | Weekly Cost | full sample |  | supporting |  |  |  |  | −0.9129 | 1.263 |  | Table 4, col (2) DV: Weekly Cost, row T2: Std. Algorithm + AI |
+| T2 | T3 |  | Weekly Cost | by StdAlgDeviation |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (1) DV: Weekly Cost, row Deviation from T1 (StdAlgDeviation ict) |
+| T2 | T3 | T3 | Weekly Cost | by StdAlgDeviation |  | main | ✓ |  |  |  | 0.1970 ** | 0.0737 | <0.01 | Table 4, col (1) DV: Weekly Cost, row Deviation from T1 (StdAlgDeviation ict) |
+| T2 | T3 | T3 | Weekly Cost | by StdAlgDeviation |  | supporting |  |  |  |  | 0.2050 ** | 0.0741 | <0.01 | Table 4, col (2) DV: Weekly Cost, row Deviation from T1 (StdAlgDeviation ict) |
+| T2 | T4 |  | Weekly Cost | by AI Amendment Weight |  | reference | ✓ |  |  |  |  |  |  | Table 4, col (2) DV: Weekly Cost, row AI Amendment Weight (AIWeight ict) |
+| T2 | T4 | T4 | Weekly Cost | by AI Amendment Weight |  | main | ✓ |  |  |  | −5.199 ** | 1.579 | <0.01 | Table 4, col (2) DV: Weekly Cost, row AI Amendment Weight (AIWeight ict) |
+| T2 | C2 |  | Order Volume | by Downstream Demand |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) DV: Order, row Downstream Demand |
+| T2 | C2 | C2 | Order Volume | by Downstream Demand |  | main | ✓ |  |  |  | 0.9981 *** | 0.1839 | <0.001 | Table 5, col (1) DV: Order, row Downstream Demand |
+| T2 | C2 | C2 | Order Volume | by Downstream Demand |  | supporting |  |  |  |  | 1.004 *** | 0.181 | <0.001 | Table 5, col (2) DV: Order, row Downstream Demand |
+| T2 | C2 |  | Order Volume | by Inventory/Backlog |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) DV: Order, row Inventory/Backlog |
+| T2 | C2 | C2 | Order Volume | by Inventory/Backlog |  | main | ✓ |  |  |  | 0.0187 | 0.0353 |  | Table 5, col (1) DV: Order, row Inventory/Backlog |
+| T2 | C2 | C2 | Order Volume | by Inventory/Backlog |  | supporting |  |  |  |  | 0.0152 | 0.0347 |  | Table 5, col (2) DV: Order, row Inventory/Backlog |
+| T2 | C2 |  | Order Volume | by Outstanding Orders |  | reference | ✓ |  |  |  |  |  |  | Table 5, col (1) DV: Order, row Outstanding Orders |
+| T2 | C2 | C2 | Order Volume | by Outstanding Orders |  | main | ✓ |  |  |  | 0.1214 *** | 0.0223 | <0.001 | Table 5, col (1) DV: Order, row Outstanding Orders |
+| T2 | C2 | C2 | Order Volume | by Outstanding Orders |  | supporting |  |  |  |  | 0.1217 *** | 0.0219 | <0.001 | Table 5, col (2) DV: Order, row Outstanding Orders |
+| T2 | T3 | C2 | Order Volume | by Outstanding Orders |  | main | ✓ |  |  |  | −0.1424 * | 0.0571 | <0.05 | Table 5, col (2) DV: Order, row Outstanding Orders × T1 |
+| T2 | T4 | C2 | Order Volume | by Outstanding Orders |  | main | ✓ |  |  |  | −0.2156 *** | 0.0452 | <0.001 | Table 5, col (2) DV: Order, row Outstanding Orders × T2 |
+| T2 | T3 | C2 | Order Volume | by Downstream Demand |  | main | ✓ |  |  |  | 0.8019 * | 0.3447 | <0.05 | Table 5, col (2) DV: Order, row Downstream Demand × T1 |
+| T2 | T4 | C2 | Order Volume | by Downstream Demand |  | main | ✓ |  |  |  | 0.7978 ** | 0.2424 | <0.01 | Table 5, col (2) DV: Order, row Downstream Demand × T2 |
+| T2 | T3 |  | Standard Algorithm Deviation | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 6, col (1) DV: Benchmark Dev., row T2: Std. Algorithm with AI |
+| T2 | T4 | T3 | Standard Algorithm Deviation | full sample |  | main | ✓ |  |  |  | −3.886 *** | 0.6113 | <0.001 | Table 6, col (1) DV: Benchmark Dev., row T2: Std. Algorithm with AI |
+| T2 | T3 | T4 | Helpfulness rating | full sample |  | robustness |  |  |  |  | 0.1011 | 0.161 |  | Table D6, col (1) DV: Helpfulness, row T1: Std. Algorithm |
+| T2 | T3 | T4 | Helpfulness rating | full sample |  | robustness |  |  |  |  | 0.1011 | 0.1608 |  | Table D6, col (2) DV: Helpfulness, row T1: Std. Algorithm |
+| T2 | T4 |  | Helpfulness rating | full sample |  | reference | ✓ |  |  |  |  |  |  | Table D6, col (3) DV: Helpfulness, row T2: Std. Algorithm with AI |
+| T2 | T3 | T4 | Helpfulness rating | full sample |  | main | ✓ |  |  |  | 0.6250 *** | 0.129 |  | Table D6, col (3) DV: Helpfulness, row T2: Std. Algorithm with AI |
 
-### Checks: 0 failing, 121 warnings
+### Checks: 32 failing, 186 warnings
 
+- **fail** `tasks[0].results[12].effect:effect_value` number_not_in_quote: effect_value = -6.842 does not appear in its quote
+- **fail** `tasks[0].results[14].effect:effect_value` number_not_in_quote: effect_value = -41.16 does not appear in its quote
+- **fail** `tasks[0].results[36].effect:effect_value` number_not_in_quote: effect_value = -81.76 does not appear in its quote
+- **fail** `tasks[0].results[37].effect:effect_value` number_not_in_quote: effect_value = -6.187 does not appear in its quote
+- **fail** `tasks[1].results[5].effect:effect_value` number_not_in_quote: effect_value = -1.939 does not appear in its quote
+- **fail** `tasks[1].results[6].effect:effect_value` number_not_in_quote: effect_value = -0.9129 does not appear in its quote
+- **fail** `tasks[1].results[8].effect:effect_value` number_not_in_quote: effect_value = 0.197 does not appear in its quote
+- **fail** `tasks[1].results[9].effect:effect_value` number_not_in_quote: effect_value = 0.205 does not appear in its quote
+- **fail** `tasks[1].results[23].effect:effect_value` number_not_in_quote: effect_value = 0.8019 does not appear in its quote
+- **fail** `tasks[1].results[24].effect:effect_value` number_not_in_quote: effect_value = 0.7978 does not appear in its quote
+- **fail** `tasks[1].results[27].effect:effect_value` number_not_in_quote: effect_value = 0.1011 does not appear in its quote
+- **fail** `tasks[1].results[28].effect:effect_value` number_not_in_quote: effect_value = 0.1011 does not appear in its quote
+- **fail** `tasks[1].results[30].effect:effect_value` number_not_in_quote: effect_value = 0.625 does not appear in its quote
+- **fail** `tasks[0].results[8]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[10]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[12]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[14]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[16]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[17]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[19]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[20]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[22]` vs_self: vs_arm equals arm
+- **fail** `tasks[0].results[23]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[8]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[9]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[11]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[13]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[14]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[16]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[17]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[19]` vs_self: vs_arm equals arm
+- **fail** `tasks[1].results[20]` vs_self: vs_arm equals arm
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 13.26 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:se` number_on_page_not_in_quote: se = 61.58 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 21.51 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 70.68 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 24.59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 21.51 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 24.59 is on the cited page but not in the quote
 - **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 47.35 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:se` number_on_page_not_in_quote: se = 33.57 is on the cited page but not in the quote
 - **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 24.79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:se` number_on_page_not_in_quote: se = 47.35 is on the cited page but not in the quote
 - **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 17.03 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 24.79 is on the cited page but not in the quote
 - **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 26.76 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 17.03 is on the cited page but not in the quote
 - **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.0795 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.1818 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 26.76 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 1542 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.1142 is on the cited page but not in the quote
 - **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 26.65 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 24.59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.1146 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 1542 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.0812 is on the cited page but not in the quote
 - **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.1878 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.1773 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.0821 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 1542 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.1618 is on the cited page but not in the quote
 - **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.0824 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.1589 is on the cited page but not in the quote
 - **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.103 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.0824 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.103 is on the cited page but not in the quote
 - **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
 - **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.2638 is on the cited page but not in the quote
 - **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
 - **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.3359 is on the cited page but not in the quote
 - **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 25.86 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.1878 is on the cited page but not in the quote
 - **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 31.05 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 35.97 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.1773 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 40.58 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:se` number_on_page_not_in_quote: se = 0.0795 is on the cited page but not in the quote
 - **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 45.18 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:se` number_on_page_not_in_quote: se = 47.65 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 21.25 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:se` number_on_page_not_in_quote: se = 28.14 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.1818 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 80 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:se` number_on_page_not_in_quote: se = 0.2612 is on the cited page but not in the quote
 - **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 34.17 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:se` number_on_page_not_in_quote: se = 35.97 is on the cited page but not in the quote
 - **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 39.05 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:se` number_on_page_not_in_quote: se = 43.62 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 2858 is on the cited page but not in the quote
-- **warn** `tasks[0].results[39].effect:se` number_on_page_not_in_quote: se = 45.99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:se` number_on_page_not_in_quote: se = 34.17 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 4966 is on the cited page but not in the quote
+- **warn** `tasks[1].results[1].effect:se` number_on_page_not_in_quote: se = 2.036 is on the cited page but not in the quote
+- **warn** `tasks[1].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 4966 is on the cited page but not in the quote
+- **warn** `tasks[1].results[2].effect:se` number_on_page_not_in_quote: se = 1.905 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 4966 is on the cited page but not in the quote
+- **warn** `tasks[1].results[4].effect:p_value` number_on_page_not_in_quote: p_value = 0.0247 is on the cited page but not in the quote
 - …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 2 of 2 aligned (2 in r2); arms 6 of 6; outcomes 16 of 16
-- estimands: 40 in both runs, 0 only here, 0 only in r2
-- estimates: 47 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 11/14, tasks 8/8, arms 47/48
-- design cells over 0 runs and the primary: 61 agree, 9 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 2 of 2 aligned (2 in r2); arms 6 of 6; outcomes 7 of 7
+- estimands: 39 in both runs, 0 only here, 0 only in r2
+- estimates: 49 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 8/8, arms 45/48
+- design cells over 0 runs and the primary: 62 agree, 5 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.unit_of_analysis`: 'individual' by 2 of 3 readings; also other (1)
-- `study.sample_size`: 202 by 2 of 3 readings; also 204 (1)
-- `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)
-- `tasks[0].soc_major_group`: '13' by 2 of 3 readings; also 11 (1)
+- `study.sample_size`: 204 by 2 of 3 readings; also 202 (1)
+- `tasks[0].soc_major_group`: '11' by 2 of 3 readings; also 13 (1)
 - `tasks[0].task_structure`: 'open_ended' by 2 of 3 readings; also closed (1)
-- `tasks[0].arms[1].ai_role`: 'open_ended_assistance' by 2 of 3 readings; also ai_advice (1)
-- `tasks[0].arms[2].ai_role`: 'open_ended_assistance' by 2 of 3 readings; also ai_advice (1)
-- `tasks[1].soc_major_group`: '13' by 2 of 3 readings; also 11 (1)
+- `tasks[1].soc_major_group`: '11' by 2 of 3 readings; also 13 (1)
 - `tasks[1].task_structure`: 'open_ended' by 2 of 3 readings; also closed (1)

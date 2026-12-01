@@ -4,95 +4,77 @@
    "quote": "Participants completed a 90-minute, auto-graded programming task covering concurrent programming concepts using Java.",
    "page": 2,
    "task_id": "T1",
-   "name": "Divide and Conquer concurrent programming exercise",
-   "description": "A 90-minute, auto-graded programming task covering concurrent programming concepts using Java. Students were evaluated on exercise performance and duration, as well as subjective measures of cognitive load, motivation, and frustration. Post-tests (Knowledge Assessment and Code Comprehension) measured learning without AI and are excluded from outcomes.",
-   "sample": "Students enrolled in an introductory programming (CS1) course at TUM",
+   "name": "Divide and Conquer programming exercise",
+   "description": "Participants completed a 90-minute programming exercise requiring the implementation of parallel sum calculators using Java's concurrency primitives. Knowledge Assessment and Code Comprehension were administered post-intervention as retention tests.",
+   "sample": "students enrolled in a CS1 course at the TUM",
    "check": "page"
   }
  ],
  "arms": [
   {
    "quote": "Students relied on lecture slides and web resources, such as StackOverflow, Google, or YouTube, to complete the exercise.",
-   "page": 7,
+   "page": 6,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "NOAI",
+   "label": "No-AI control group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Traditional web resources such as StackOverflow, Google, or YouTube. Explicitly prohibited from using any AI tools.",
-   "sample": "Students in introductory programming (CS1) course",
+   "treatment": "traditional web resources",
+   "sample": "students",
    "n": 96,
    "n_quote": "NOAI (n = 96)",
    "n_page": 11,
-   "check": "page",
-   "n_check": "empty"
+   "check": "other_page",
+   "n_check": "table_cells"
   },
   {
    "quote": "Students used only Iris (see Section 3) within Artemis based on OpenAI’s GPT-4.0 for the experiment, avoiding the web, ChatGPT, or other AI assistants.",
-   "page": 7,
-   "arm_id": "C2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "IRIS (Reference)",
-   "is_reference": true,
-   "control_type": "other_ai",
-   "treatment": "Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0.",
-   "sample": "Students in introductory programming (CS1) course",
-   "n": 91,
-   "n_quote": "IRIS (n = 91)",
-   "n_page": 11,
-   "check": "page",
-   "n_check": "empty"
-  },
-  {
-   "quote": "Students used only Iris (see Section 3) within Artemis based on OpenAI’s GPT-4.0 for the experiment, avoiding the web, ChatGPT, or other AI assistants.",
-   "page": 7,
+   "page": 6,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "IRIS",
+   "label": "Iris group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0.",
-   "sample": "Students in introductory programming (CS1) course",
+   "treatment": "scaffolded AI support",
+   "sample": "students",
    "n": 91,
    "n_quote": "IRIS (n = 91)",
    "n_page": 11,
-   "check": "page",
-   "n_check": "empty"
+   "check": "other_page",
+   "n_check": "table_cells"
   },
   {
    "quote": "Students used only ChatGPT within Artemis based on OpenAI’s GPT-4.0 for the experiment, excluding the web, Iris, or other AI assistants.",
-   "page": 7,
+   "page": 6,
    "arm_id": "T2",
    "task_ids": [
     "T1"
    ],
-   "label": "GPT",
+   "label": "ChatGPT group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Unrestricted AI assistance via ChatGPT based on OpenAI's GPT-4.0, which follows all requests including full solutions, without access to course context.",
-   "sample": "Students in introductory programming (CS1) course",
+   "treatment": "unrestricted AI assistance",
+   "sample": "students",
    "n": 88,
    "n_quote": "GPT (n = 88)",
    "n_page": 11,
-   "check": "page",
-   "n_check": "empty"
+   "check": "other_page",
+   "n_check": "table_cells"
   }
  ],
  "outcomes": [
   {
-   "quote": "Performance was measured as the percentage of test cases passed (0 %–100 %), while duration represented the elapsed time from exercise start to final submission in minutes.",
+   "quote": "Performance was measured as the percentage of test cases passed (0 %–100 %)",
    "page": 8,
-   "outcome_id": "O_EP",
+   "outcome_id": "O1",
    "measure": "Exercise Performance",
    "unit": "%",
    "direction": "up",
-   "how_measured": "Automatically captured by Artemis learning platform as the percentage of test cases passed (0%–100%).",
+   "how_measured": "percentage of test cases passed",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
@@ -102,13 +84,13 @@
    "check": "page"
   },
   {
-   "quote": "Performance was measured as the percentage of test cases passed (0 %–100 %), while duration represented the elapsed time from exercise start to final submission in minutes.",
-   "page": 8,
-   "outcome_id": "O_ED",
+   "quote": "One important measure was exercise duration, which the analysis calculated by determining the time elapsed between when students started the programming exercise and the last submission.",
+   "page": 9,
+   "outcome_id": "O2",
    "measure": "Exercise Duration",
-   "unit": "minutes",
+   "unit": "min",
    "direction": "down",
-   "how_measured": "Automatically recorded by the learning management system, representing the elapsed time from exercise start to final submission in minutes.",
+   "how_measured": "elapsed time from exercise start to final submission",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -118,13 +100,13 @@
    "check": "page"
   },
   {
-   "quote": "The analysis evaluated this construct using seven items from the well-validated Interest & Enjoyment subscale of the Intrinsic Motivation Inventory",
-   "page": 9,
-   "outcome_id": "O_IM",
-   "measure": "Intrinsic Motivation",
-   "unit": "score",
-   "direction": "up",
-   "how_measured": "Mean of 7 items from the Interest & Enjoyment subscale of the Intrinsic Motivation Inventory using a 5-point Likert scale.",
+   "quote": "Left panel shows FR levels measured on a 5-point scale, with both AI groups demonstrating significantly lower FR than the NOAI group",
+   "page": 14,
+   "outcome_id": "O3",
+   "measure": "Frustration",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -134,13 +116,29 @@
    "check": "page"
   },
   {
-   "quote": "Intrinsic Cognitive Load (ICL) represents the mental effort inherent in the learning material itself",
+   "quote": "The analysis evaluated this construct using seven items from the well-validated Interest & Enjoyment subscale of the Intrinsic Motivation Inventory",
    "page": 9,
-   "outcome_id": "O_ICL",
+   "outcome_id": "O4",
+   "measure": "Intrinsic Motivation",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "7 items from the Interest & Enjoyment subscale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Intrinsic Cognitive Load (ICL) represents the mental effort inherent in the learning material itself and is the answer to the question: How much information must be understood and connected by the learner to comprehend the material.",
+   "page": 9,
+   "outcome_id": "O5",
    "measure": "Intrinsic Cognitive Load",
-   "unit": "score",
-   "direction": "down",
-   "how_measured": "Mean of 2 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high).",
+   "unit": "5-point Likert scale",
+   "direction": "neutral",
+   "how_measured": "2 items on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -152,11 +150,11 @@
   {
    "quote": "Germane Cognitive Load (GCL) reflects the mental effort devoted to processing and constructing knowledge schemas.",
    "page": 9,
-   "outcome_id": "O_GCL",
+   "outcome_id": "O6",
    "measure": "Germane Cognitive Load",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Mean of 2 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high).",
+   "how_measured": "2 items on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -166,13 +164,13 @@
    "check": "page"
   },
   {
-   "quote": "Extraneous Cognitive Load (ECL) refers to the mental effort caused by poor instructional design or irrelevant information",
+   "quote": "Extraneous Cognitive Load (ECL) refers to the mental effort caused by poor instructional design or irrelevant information; thus, it is the load that hinders meaningful learning and should be minimized.",
    "page": 9,
-   "outcome_id": "O_ECL",
+   "outcome_id": "O7",
    "measure": "Extraneous Cognitive Load",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "down",
-   "how_measured": "Mean of 3 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high).",
+   "how_measured": "3 items on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -182,29 +180,13 @@
    "check": "page"
   },
   {
-   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group",
-   "page": 12,
-   "outcome_id": "O_FR",
-   "measure": "Frustration level",
-   "unit": "score",
-   "direction": "down",
-   "how_measured": "Single item using a 5-point Likert scale.",
-   "finding_type": "secondary_outcome",
-   "measure_kind": null,
-   "outcome_class": "subjective",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_EXP",
+   "outcome_id": "O8",
    "measure": "Overall AI experience",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -214,13 +196,13 @@
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_EASE",
-   "measure": "AI was easy to use",
-   "unit": "score",
+   "outcome_id": "O9",
+   "measure": "Ease of use",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -230,13 +212,13 @@
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_TRAD",
+   "outcome_id": "O10",
    "measure": "More effective than traditional",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -246,13 +228,13 @@
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_FEEDBACK",
+   "outcome_id": "O11",
    "measure": "Feedback was helpful",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -262,13 +244,13 @@
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_QUERY",
+   "outcome_id": "O12",
    "measure": "AI understood queries",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -278,13 +260,13 @@
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_RESOLVE",
+   "outcome_id": "O13",
    "measure": "Helped resolve exercise issues",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -294,13 +276,13 @@
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_CONCEPT",
+   "outcome_id": "O14",
    "measure": "Improved concept understanding",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -310,13 +292,13 @@
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions. All measures used 5-point Likert scales",
    "page": 14,
-   "outcome_id": "O_AI_GENHELP",
+   "outcome_id": "O15",
    "measure": "General helpfulness",
-   "unit": "score",
+   "unit": "5-point Likert scale",
    "direction": "up",
-   "how_measured": "Single item using a 5-point Likert scale.",
+   "how_measured": "single item on a 5-point Likert scale",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
@@ -328,13 +310,13 @@
  ],
  "estimands": [
   {
-   "quote": "Tukey HSD test results show that all three groups differed significantly from each other.",
+   "quote": "while IRIS users also significantly outperformed the NOAI group",
    "page": 12,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_EP",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -344,17 +326,17 @@
     "Table 5",
     "Fig 3"
    ],
-   "statement": "In T1, T1 versus C1 on O_EP, for full sample",
+   "statement": "In Divide and Conquer programming exercise, Iris group versus No-AI control group on Exercise Performance.",
    "check": "page"
   },
   {
-   "quote": "GPT users outperformed both IRIS (p = .031) and NOAI (p < .001) groups, while IRIS users also significantly outperformed the NOAI group (p < .001).",
+   "quote": "EP demonstrates the immediate performance advantage of AI assistance, with GPT users achieving 2.4× higher scores than NOAI.",
    "page": 12,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_EP",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -364,35 +346,37 @@
     "Table 5",
     "Fig 3"
    ],
-   "statement": "In T1, T2 versus C1 on O_EP, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Exercise Performance.",
    "check": "page"
   },
   {
-   "quote": "GPT users outperformed both IRIS (p = .031) and NOAI (p < .001) groups, while IRIS users also significantly outperformed the NOAI group (p < .001).",
+   "quote": "GPT users outperformed both IRIS (𝑝 = .031) and NOAI (𝑝 < .001) groups",
    "page": 12,
    "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_EP",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 5"
+    "Table 4",
+    "Table 5",
+    "Fig 3"
    ],
-   "statement": "In T1, T2 versus C2 on O_EP, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Exercise Performance.",
    "check": "page"
   },
   {
-   "quote": "Despite these performance differences, exercise duration remained similar across all three groups, suggesting that AI assistance improved efficiency rather than simply allowing more time on task.",
+   "quote": "Despite these performance differences, exercise duration remained similar across all three groups",
    "page": 12,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_ED",
+   "outcome_id": "O2",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -400,17 +384,17 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T1 versus C1 on O_ED, for full sample",
+   "statement": "In Divide and Conquer programming exercise, Iris group versus No-AI control group on Exercise Duration.",
    "check": "page"
   },
   {
-   "quote": "Despite these performance differences, exercise duration remained similar across all three groups, suggesting that AI assistance improved efficiency rather than simply allowing more time on task.",
+   "quote": "Despite these performance differences, exercise duration remained similar across all three groups",
    "page": 12,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_ED",
+   "outcome_id": "O2",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -418,17 +402,17 @@
    "exhibits": [
     "Table 4"
    ],
-   "statement": "In T1, T2 versus C1 on O_ED, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Exercise Duration.",
    "check": "page"
   },
   {
-   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group",
+   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group, while the two AI groups did not differ from each other",
    "page": 12,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_FR",
+   "outcome_id": "O3",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -438,17 +422,17 @@
     "Table 8",
     "Fig 4"
    ],
-   "statement": "In T1, T1 versus C1 on O_FR, for full sample",
+   "statement": "In Divide and Conquer programming exercise, Iris group versus No-AI control group on Frustration.",
    "check": "page"
   },
   {
-   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group",
+   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group, while the two AI groups did not differ from each other",
    "page": 12,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_FR",
+   "outcome_id": "O3",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -458,25 +442,27 @@
     "Table 8",
     "Fig 4"
    ],
-   "statement": "In T1, T2 versus C1 on O_FR, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Frustration.",
    "check": "page"
   },
   {
-   "quote": "while the two AI groups did not differ from each other (p = .886).",
+   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group, while the two AI groups did not differ from each other",
    "page": 12,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_FR",
+   "vs_arm_id": "T1",
+   "outcome_id": "O3",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 8"
+    "Table 7",
+    "Table 8",
+    "Fig 4"
    ],
-   "statement": "In T1, T2 versus C2 on O_FR, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Frustration.",
    "check": "page"
   },
   {
@@ -486,7 +472,7 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_IM",
+   "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -496,17 +482,17 @@
     "Table 8",
     "Fig 4"
    ],
-   "statement": "In T1, T1 versus C1 on O_IM, for full sample",
+   "statement": "In Divide and Conquer programming exercise, Iris group versus No-AI control group on Intrinsic Motivation.",
    "check": "page"
   },
   {
-   "quote": "while the GPT group showed no motivational advantage over traditional resources (p = .076).",
+   "quote": "while the GPT group showed no motivational advantage over traditional resources",
    "page": 12,
    "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_IM",
+   "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -516,35 +502,37 @@
     "Table 8",
     "Fig 4"
    ],
-   "statement": "In T1, T2 versus C1 on O_IM, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Intrinsic Motivation.",
    "check": "page"
   },
   {
-   "quote": "Effect sizes (Cohen’s d) indicate medium to large practical significance for most comparisons, with FR and extraneous load showing the strongest effects.",
+   "quote": "Table 8 (p. 13): Affective measures and cognitive load: Post-hoc pairwise comparisons.",
    "page": 13,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_IM",
+   "vs_arm_id": "T1",
+   "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 8"
+    "Table 7",
+    "Table 8",
+    "Fig 4"
    ],
-   "statement": "In T1, T2 versus C2 on O_IM, for full sample",
-   "check": "page"
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Intrinsic Motivation.",
+   "check": "near_page"
   },
   {
-   "quote": "ICL showed no significant differences between groups (p = .080), with all three conditions reporting similar task complexity.",
+   "quote": "ICL showed no significant differences between groups (𝑝 = .080), with all three conditions reporting similar task complexity.",
    "page": 12,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_ICL",
+   "outcome_id": "O5",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -553,17 +541,17 @@
     "Table 7",
     "Fig 5"
    ],
-   "statement": "In T1, T1 versus C1 on O_ICL, for full sample",
+   "statement": "In Divide and Conquer programming exercise, Iris group versus No-AI control group on Intrinsic Cognitive Load.",
    "check": "page"
   },
   {
-   "quote": "ICL showed no significant differences between groups (p = .080), with all three conditions reporting similar task complexity.",
+   "quote": "ICL showed no significant differences between groups (𝑝 = .080), with all three conditions reporting similar task complexity.",
    "page": 12,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_ICL",
+   "outcome_id": "O5",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -572,17 +560,17 @@
     "Table 7",
     "Fig 5"
    ],
-   "statement": "In T1, T2 versus C1 on O_ICL, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Intrinsic Cognitive Load.",
    "check": "page"
   },
   {
-   "quote": "For GCL, both AI groups showed significant reductions compared to NOAI (p < .001).",
+   "quote": "For GCL, both AI groups showed significant reductions compared to NOAI",
    "page": 12,
    "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_GCL",
+   "outcome_id": "O6",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -592,17 +580,17 @@
     "Table 8",
     "Fig 5"
    ],
-   "statement": "In T1, T1 versus C1 on O_GCL, for full sample",
+   "statement": "In Divide and Conquer programming exercise, Iris group versus No-AI control group on Germane Cognitive Load.",
    "check": "page"
   },
   {
-   "quote": "For GCL, both AI groups showed significant reductions compared to NOAI (p < .001).",
+   "quote": "For GCL, both AI groups showed significant reductions compared to NOAI",
    "page": 12,
    "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_GCL",
+   "outcome_id": "O6",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -612,35 +600,37 @@
     "Table 8",
     "Fig 5"
    ],
-   "statement": "In T1, T2 versus C1 on O_GCL, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Germane Cognitive Load.",
    "check": "page"
   },
   {
-   "quote": "The GPT group demonstrated the largest reduction (d = -0.77), followed by the IRIS group (d = -0.56)",
+   "quote": "though the difference between AI groups was not significant (𝑝 = .191).",
    "page": 12,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_GCL",
+   "vs_arm_id": "T1",
+   "outcome_id": "O6",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 8"
+    "Table 7",
+    "Table 8",
+    "Fig 5"
    ],
-   "statement": "In T1, T2 versus C2 on O_GCL, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Germane Cognitive Load.",
    "check": "page"
   },
   {
-   "quote": "Similarly, ECL decreased significantly in both AI groups compared to NOAI (p < .001).",
+   "quote": "Similarly, ECL decreased significantly in both AI groups compared to NOAI",
    "page": 12,
    "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O_ECL",
+   "outcome_id": "O7",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -650,17 +640,17 @@
     "Table 8",
     "Fig 5"
    ],
-   "statement": "In T1, T1 versus C1 on O_ECL, for full sample",
+   "statement": "In Divide and Conquer programming exercise, Iris group versus No-AI control group on Extraneous Cognitive Load.",
    "check": "page"
   },
   {
-   "quote": "Similarly, ECL decreased significantly in both AI groups compared to NOAI (p < .001).",
+   "quote": "Similarly, ECL decreased significantly in both AI groups compared to NOAI",
    "page": 12,
    "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O_ECL",
+   "outcome_id": "O7",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -670,35 +660,37 @@
     "Table 8",
     "Fig 5"
    ],
-   "statement": "In T1, T2 versus C1 on O_ECL, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus No-AI control group on Extraneous Cognitive Load.",
    "check": "page"
   },
   {
-   "quote": "The GPT group showed the strongest reduction (d = -0.87) and the IRIS group also demonstrated substantial reduction (d = -0.70)",
+   "quote": "with no significant difference between AI groups (𝑝 = .342).",
    "page": 13,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_ECL",
+   "vs_arm_id": "T1",
+   "outcome_id": "O7",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table 8"
+    "Table 7",
+    "Table 8",
+    "Fig 5"
    ],
-   "statement": "In T1, T2 versus C2 on O_ECL, for full sample",
-   "check": "table_cells"
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Extraneous Cognitive Load.",
+   "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "Differences in overall perceived AI experience favoring Iris approached but did not reach significance",
+   "page": 13,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_EXP",
+   "vs_arm_id": "T1",
+   "outcome_id": "O8",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -706,17 +698,17 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_EXP, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Overall AI experience.",
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "Students perceived ChatGPT as significantly easier to use compared to Iris",
+   "page": 13,
    "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_EASE",
+   "vs_arm_id": "T1",
+   "outcome_id": "O9",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -724,17 +716,17 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_EASE, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Ease of use.",
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "both tools were rated similarly when students compared them to traditional learning methods.",
+   "page": 13,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_TRAD",
+   "vs_arm_id": "T1",
+   "outcome_id": "O10",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -742,17 +734,17 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_TRAD, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on More effective than traditional.",
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "GPT users rated its feedback as more helpful than IRIS users",
+   "page": 13,
    "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_FEEDBACK",
+   "vs_arm_id": "T1",
+   "outcome_id": "O11",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -760,17 +752,17 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_FEEDBACK, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Feedback was helpful.",
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "GPT users also felt the tool better understood their queries",
+   "page": 13,
    "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_QUERY",
+   "vs_arm_id": "T1",
+   "outcome_id": "O12",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -778,17 +770,17 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_QUERY, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on AI understood queries.",
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "and was more effective at helping resolve exercise-related issues",
+   "page": 13,
    "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_RESOLVE",
+   "vs_arm_id": "T1",
+   "outcome_id": "O13",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -796,17 +788,17 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_RESOLVE, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Helped resolve exercise issues.",
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "Additionally, GPT users reported greater perceived improvement in their concept understanding compared to IRIS users",
+   "page": 13,
    "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_CONCEPT",
+   "vs_arm_id": "T1",
+   "outcome_id": "O14",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -814,17 +806,17 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_CONCEPT, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on Improved concept understanding.",
    "check": "page"
   },
   {
-   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
-   "page": 14,
+   "quote": "Perceived general helpfulness for understanding showed no significant difference between the AI tools",
+   "page": 13,
    "estimand_id": "E27",
    "task_id": "T1",
    "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O_AI_GENHELP",
+   "vs_arm_id": "T1",
+   "outcome_id": "O15",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_ai",
@@ -832,8 +824,10 @@
    "exhibits": [
     "Table 9"
    ],
-   "statement": "In T1, T2 versus C2 on O_AI_GENHELP, for full sample",
+   "statement": "In Divide and Conquer programming exercise, ChatGPT group versus Iris group on General helpfulness.",
    "check": "page"
   }
- ]
+ ],
+ "subgroups": [],
+ "horizons": []
 }

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Creative or uncreative partner: Comparing humans and AI in collaborative creative tasks (409d732b51ea)
 
-Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 128,276 input and 89,672 output tokens, about $1.33. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 108,555 input and 62,344 output tokens, about $0.97. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,62 +8,52 @@ Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Alternate Uses Task (AUT) | Participants collaborate in pairs to generate creative uses for everyday objects in a turn-taking format. | US residents from Prolific | p. 3 ✓ “The core experimental session consisted of two trials of the Alternate Uses Task (AUT) and a short story writing task, both utilizing a structured turn-taking format.” |
-| T2 | Creative Short Story Task | Participants collaborate to construct a narrative based on three provided words, contributing one sentence per turn. | US residents from Prolific | p. 4 ✓ “In the creative short story task, participants constructed a narrative based on a given set of three words (“stamp-letter-send”) and alternate with their partner (human or AI)” |
+| T1 | Alternate Uses Task (AUT) | Participants generated as many creative uses as possible for everyday objects (bottle and book) in a structured turn-taking format. | Prolific participants in dyads | p. 4 ✓ “by asking participants to generate as many creative uses as possible for an everyday object” |
+| T2 | Creative Short Story Task | Participants constructed a narrative based on a set of three words, alternating with their partner to develop a coherent story. | Prolific participants in dyads | p. 4 ✓ “In the creative short story task, participants constructed a narrative based on a given set of three words (“stamp-letter-send”) and alternate with their partner” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1, T2 | yes | no_ai_concurrent | Human-Human condition | Participants were paired with another human participant. | US residents from Prolific | 136 | p. 5 ✓ “208 72 136” | p. 3 ✓ “Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.” |
-| T1 | T1, T2 |  |  | Human-AI condition | Participants were paired with ChatGPT-4o. | US residents from Prolific | 72 | p. 5 ✓ “208 72 136” | p. 3 ✓ “Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.” |
+| C | T1, T2 | yes | no_ai_concurrent | Human-Human | Collaborated with another human participant in a structured turn-taking format. | Prolific participants assigned to human-human dyads | 136 | p. 3 ✓ “Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.” | p. 3 ✓ “participants were randomly assigned to either a human-human or human-AI dyad and designated as either Role A (initiator) or Role B (responder).” |
+| T1 | T1, T2 |  |  | Human-AI | Collaborated with ChatGPT-4o in a structured turn-taking format. | Prolific participants assigned to human-AI dyads | 72 | p. 3 ✓ “Upon taking part in the study, participants were randomly assigned to either a human-AI (72 pairs) or human-human (68 pairs) condition.” | p. 3 ✓ “The study used prompt engineering to engage ChatGPT-4o as a creativity collaborator in the human-AI condition, tasking the model with generating original ideas” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | AUT originality score | score | up | performance | rating | productivity_quality | output | Assessed using Cross-Lingual Alternate Uses Scoring (CLAUS) | p. 4 ✓ “Originality of AUT responses was assessed using Cross-Lingual Alternate Uses Scoring (CLAUS) (Patterson et al., 2025), a transformer model fine-tuned to match human ratings” |
-| O2 | Variance of AUT originality scores | variance | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Levene's test for homogeneity of variance on originality scores | p. 7 ✓ “For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance of scores between the two conditions” |
-| O3 | Semantic distance between consecutive AUT responses | semantic distance (1 - cosine similarity) | up | performance | other | output_diversity | output | Pairwise semantic distances using cosine similarity of sentence embeddings from a multilingual sentence transformer model | p. 5 ✓ “similarity between consecutive response embeddings, where higher values indicate greater conceptual divergence” |
-| O4 | Elaboration of AUT responses | words | up | performance | other | productivity_time | output | Word count | p. 5 ✓ “We expected that AI collaborations to yield higher elaboration (word count) in hypothesis 3, as AI can rapidly expand ideas with detailed explanations.” |
-| O5 | Originality of creative short stories | score | up | performance | rating | productivity_quality | output | Assessed using a linear mixed-effects model for originality accuracy | p. 9 ✓ “Following the model indicated in the pre-registration, a linear mixed-effects model was conducted to examine the effects of condition and participant role on originality” |
-| O6 | Diversity contribution score of short stories | score | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Sentence-BERT sentence embeddings calculating mean pairwise cosine dissimilarity | p. 5 ✓ “To assess the unique impact of each text, a diversity contribution score was computed by subtracting the group's diversity score (calculated without that text) from the total diversity score.” |
-| O7 | Semantic distance across sentences in short stories | semantic distance | up | performance | other | output_diversity | output | Forward flow analysis with the sequence of sentences | p. 9 ✓ “Exploratory forward flow analysis with the sequence of sentences in the creative short story task revealed no main effect of running sequence” |
-| O8 | Elaboration of short stories | words | up | performance | other | productivity_time | output | Story word count | p. 9 ✓ “a separate linear mixed-effects model was conducted to examine elaboration, operationalized as story word count, with condition and participant role as predictors” |
+| aut_originality | Originality of AUT responses | CLAUS score | up | performance | rating | productivity_quality | output | Assessed using Cross-Lingual Alternate Uses Scoring (CLAUS), a transformer model fine-tuned to match human ratings. | p. 4 ✓ “Originality of AUT responses was assessed using Cross-Lingual Alternate Uses Scoring (CLAUS)” |
+| aut_diversity_variance | Variance in AUT originality scores | variance | up | performance | dispersion | performance_dispersion | output | Levene's test for the homogeneity of variance in originality scores. | p. 4 ✓ “Levene's test for the variance differences in AUT originality scores, and forward flow (hypothesis 2).” |
+| aut_diversity_flow | Semantic distance between consecutive ideas (forward flow) | cosine distance | up | performance | other | output_diversity | output | Cumulative semantic distance between consecutive responses using cosine similarity of sentence embeddings. | p. 4 ✓ “By measuring the semantic distance between consecutive thoughts, forward flow serves as a proxy for diversity and flexibility” |
+| aut_elaboration | Elaboration of AUT responses | word count | up | performance | other | other | output | Operationalized through word count per response. | p. 5 ✓ “Elaboration is traditionally operationalized through word count or the number of added details, reflecting the degree of persistence and depth” |
+| story_originality | Originality of short stories | DSI score | up | performance | rating | productivity_quality | output | Divergent semantic integration (DSI) based on semantic distance between pairs of words. | p. 4 ✓ “Divergent semantic integration (DSI; Johnson et al., 2022) was used as a calculation of the story's creativity by computing the semantic distance between all pairs of words” |
+| story_diversity_contribution | Diversity contribution score of short stories | score | up | performance | other | output_diversity | output | Subtracting the group's diversity score (calculated without that text) from the total diversity score. | p. 5 ✓ “To assess the unique impact of each text, a diversity contribution score was computed by subtracting the group's diversity score (calculated without that text) from the total diversity score.” |
+| story_diversity_flow | Semantic distance across sentences (forward flow) | cosine distance | up | performance | other | output_diversity | output | Forward flow analysis across the sequence of sentences using sentence embeddings. | p. 8 ✓ “Exploratory forward flow analysis with the sequence of sentences in the creative short story task revealed no main effect of running sequence” |
+| story_elaboration | Elaboration of short stories | word count | up | performance | other | other | output | Operationalized as the total word count of the story. | p. 8 ✓ “a separate linear mixed-effects model was conducted to examine elaboration, operationalized as story word count, with condition and participant role as predictors” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Role A |  | ai_vs_no_ai |  | Table 2 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role A. | p. 5 ✓ “The Human-Human condition showed a negative effect (B = -0.065, SE = 0.007, t = -9.69, p < .001), while participant role B had a small but significant positive effect” |
-| E2 | T1 | T1 vs C | O1 | Role B vs Role A |  | interaction |  | Table 2 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role B vs Role A. | p. 6 ✓ “Additionally, a significant interaction between the Human-Human condition and participant role B was observed (B = -0.021, SE = 0.007, t = -2.87, p = .005)” |
-| E3 | T1 | T1 vs C | O1 | Role A |  | ai_vs_no_ai |  | Table 2 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role A. | p. 6 ✓ “The inclusion of covariates eliminated both the main effect of condition (B = 0.010, SE = 0.008, t = 1.28, p = .201), and the condition × participant role interaction” |
-| E4 | T1 | T1 vs C | O1 | Role B vs Role A |  | interaction |  | Table 2 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role B vs Role A. | p. 6 ✓ “The inclusion of covariates eliminated both the main effect of condition (B = 0.010, SE = 0.008, t = 1.28, p = .201), and the condition × participant role interaction” |
-| E5 | T1 | T1 vs C | O1 | human responses only, Role A |  | ai_vs_no_ai |  | Table 2 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for human responses only, Role A. | p. 6 ✓ “In this restricted sample, the condition effect re-emerged as significant (B = 0.0293, SE = 0.0104, t = 2.83, p = .005), with human-human pairs showing more originality.” |
-| E6 | T1 | T1 vs C | O1 | human responses only, Role B vs Role A |  | interaction |  | Table 2, Fig. 3 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for human responses only, Role B vs Role A. | p. 6 ✓ “However, the condition × participant role interaction remained non-significant (B = 0.0119, SE = 0.0106, t = 1.12, p = .263), suggesting that partner role did not substantially moderate the effect of condition.” |
-| E7 | T1 | T1 vs C | O1 | randomly selected humans only |  | ai_vs_no_ai |  |  | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for randomly selected humans only. | p. 7 ✓ “Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition, B = 0.027, SE = 0.011, t(175.5) = 2.518, p = .013.” |
-| E8 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Fig. 4 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Variance of AUT originality scores, for full sample. | p. 7 ✓ “For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance of scores between the two conditions, F(1, 3036) = 3.72, p = .054.” |
-| E9 | T1 | T1 vs C | O2 | human responses only |  | ai_vs_no_ai |  |  | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Variance of AUT originality scores, for human responses only. | p. 7 ✓ “However, removing the AI's responses indicated no difference, F(1, 2132) = 0.15, p = .70.” |
-| E10 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Fig. 5 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for full sample. | p. 7 ✓ “The model revealed a significant main effect of condition, (B = 0.091, SE = 0.014, t = 6.34, p < .001) and running idea sequence (B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction (p = .50).” |
-| E11 | T1 | T1 vs C | O3 | by sequence position |  | interaction |  |  | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for by sequence position. | p. 7 ✓ “The model revealed a significant main effect of condition, (B = 0.091, SE = 0.014, t = 6.34, p < .001) and running idea sequence (B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction (p = .50).” |
-| E12 | T1 | T1 vs C | O3 | human responses only |  | ai_vs_no_ai |  |  | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for human responses only. | p. 7 ✓ “The model revealed a significant main effect of condition (B = 0.064, SE = 0.024, t = 2.65, p = .008).” |
-| E13 | T1 | T1 vs C | O3 | human responses only, by sequence position |  | interaction |  |  | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for human responses only, by sequence position. | p. 7 ✓ “Running sequence (p = .47) and their interaction (p = .34) were both not significant.” |
-| E14 | T1 | T1 vs C | O4 | Role A |  | ai_vs_no_ai |  | Table 3 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role A. | p. 7 ✓ “The initial model (N = 2970 observations) with condition, participant role, scaled DAT score, and condition x participant role interaction revealed significant effects for all predictors (ps < 0.001)” |
-| E15 | T1 | T1 vs C | O4 | Role B vs Role A |  | interaction |  | Table 3, Fig. 6 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role B vs Role A. | p. 7 ✓ “There were also significant positive effects for the scaled DAT score (B = 2.12, SE = 0.14, t = 14.73, p < .001) and a condition × role interaction (B = -2.44, SE = 0.47, t = -5.20, p < .001) (see Fig. 6).” |
-| E16 | T1 | T1 vs C | O4 | Role A |  | ai_vs_no_ai |  | Table 3 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role A. | p. 7 ✓ “When adding item type and fluency covariates (N = 2970), the model showed comparable effects with significant negative fluency effects (B = -0.31, SE = 0.05, t = -5.88, p < .001)” |
-| E17 | T1 | T1 vs C | O4 | Role B vs Role A |  | interaction |  | Table 3 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role B vs Role A. | p. 7 ✓ “It maintained similar effects for the scaled DAT score (B = 2.09, SE = 0.14, t = 14.78, p < .001) while showing a slightly stronger interaction (B = -2.56, SE = 0.46, t = -5.51, p < .001).” |
-| E18 | T1 | T1 vs C | O4 | human responses only, Role A |  | ai_vs_no_ai |  | Table 3 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for human responses only, Role A. | p. 7 ✓ “The human-only subset model (N = 2066) showed stronger condition × role interaction (B = -3.15, SE = 0.69, t = -4.55, p < .001) and non-significant DAT score effects (p = .956).” |
-| E19 | T1 | T1 vs C | O4 | human responses only, Role B vs Role A |  | interaction |  | Table 3 | In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for human responses only, Role B vs Role A. | p. 7 ✓ “The human-only subset model (N = 2066) showed stronger condition × role interaction (B = -3.15, SE = 0.69, t = -4.55, p < .001) and non-significant DAT score effects (p = .956).” |
-| E20 | T2 | T1 vs C | O5 | Role A |  | ai_vs_no_ai |  |  | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role A. | p. 9 ✓ “No significant main effects were found for condition (B = -0.006, SE = 0.008, t = -0.79, p = .431) or participant role (B = 0.003, SE = 0.007, t = 0.43, p = .667)” |
-| E21 | T2 | T1 vs C | O5 | Role B vs Role A |  | interaction |  |  | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role B vs Role A. | p. 9 ✓ “The interaction between condition and participant role approached significance (B = -0.019, SE = 0.010, t = -1.83, p = .070).” |
-| E22 | T2 | T1 vs C | O5 | Role A |  | ai_vs_no_ai |  |  | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role A. | p. 9 ✓ “while main effects for condition (B = 0.006, SE = 0.008, t = 0.72, p = .472) and participant role (B = 0.006, SE = 0.007, t = 0.86, p = .393) remained non-significant (see Fig. 7).” |
-| E23 | T2 | T1 vs C | O5 | Role B vs Role A |  | interaction |  | Fig. 7 | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role B vs Role A. | p. 9 ✓ “The interaction between condition and participant role also became significant (B = -0.020, SE = 0.010, t = -2.03, p = .045), indicating that the effect of condition on originality accuracy differed significantly” |
-| E24 | T2 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  |  | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Diversity contribution score of short stories, for full sample. | p. 9 ✓ “The Mann-Whitney U test comparing differences in median of diversity contribution scores between Human-AI (n = 72 pairs) and Human-Human (n = 68 pairs) conditions found no significant difference in their central tendencies” |
-| E25 | T2 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Fig. 8 | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Diversity contribution score of short stories, for full sample. | p. 9 ✓ “However, the Kolmogorov-Smirnov test examining overall distributional differences to determine if two independent samples are drawn from the same underlying probability distribution yielded a marginally non-significant result (D = 0.217, p = .061)” |
-| E26 | T2 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  |  | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Semantic distance across sentences in short stories, for full sample. | p. 9 ✓ “The main effect of condition was not significant (B = 0.002, SE = 0.016, t = 0.17, p = .90).” |
-| E27 | T2 | T1 vs C | O7 | by sequence position |  | interaction |  | Fig. 8 | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Semantic distance across sentences in short stories, for by sequence position. | p. 9 ✓ “and a significant interaction between condition and running sequence (B = 0.004, SE = 0.002, t = 2.37, p = .018).” |
-| E28 | T2 | T1 vs C | O8 | Role A |  | ai_vs_no_ai |  |  | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Elaboration of short stories, for Role A. | p. 9 ✓ “A significant main effect of the condition emerged (B = -48.38, SE = 7.68, t = -6.30, p < .001), with human-human interactions producing significantly fewer words compared to the AI condition.” |
-| E29 | T2 | T1 vs C | O8 | Role B vs Role A |  | interaction |  | Fig. 9 | In Creative Short Story Task, Human-AI condition versus Human-Human condition on Elaboration of short stories, for Role B vs Role A. | p. 9 ✓ “However, the interaction between condition and participant role was not significant (B = 7.14, SE = 8.05, t = 0.89, p = .377), indicating that the effect of condition on elaboration did not differ significantly” |
+| aut_orig_full | T1 | T1 vs C | aut_originality | Full sample |  | ai_vs_no_ai |  | Table 2, Fig. 3 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses. | p. 5 ✓ “The base model (Model 1) revealed a significant main effect of condition.” |
+| aut_orig_role | T1 | T1 vs C | aut_originality | Role B vs Role A |  | interaction |  | Table 2, Fig. 3 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A. | p. 6 ✓ “suggesting that the effect of condition varied depending on participant role.” |
+| aut_orig_human | T1 | T1 vs C | aut_originality | Human responses only |  | ai_vs_no_ai |  | Table 2 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Human responses only. | p. 6 ✓ “In this restricted sample, the condition effect re-emerged as significant” |
+| aut_orig_human_role | T1 | T1 vs C | aut_originality | Role B vs Role A among human responses |  | interaction |  | Table 2 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A among human responses. | p. 6 ✓ “However, the condition × participant role interaction remained non-significant” |
+| aut_orig_random_human | T1 | T1 vs C | aut_originality | Randomly selected human responses |  | ai_vs_no_ai |  |  | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Randomly selected human responses. | p. 7 ✓ “Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition” |
+| aut_div_var_full | T1 | T1 vs C | aut_diversity_variance | Full sample |  | ai_vs_no_ai |  | Fig. 4 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores. | p. 7 ✓ “For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance” |
+| aut_div_var_human | T1 | T1 vs C | aut_diversity_variance | Human responses only |  | ai_vs_no_ai |  |  | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores, for Human responses only. | p. 7 ✓ “However, removing the AI's responses indicated no difference” |
+| aut_div_flow_full | T1 | T1 vs C | aut_diversity_flow | Full sample |  | ai_vs_no_ai |  | Fig. 5 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow). | p. 7 ✓ “The model revealed a significant main effect of condition” |
+| aut_div_flow_human | T1 | T1 vs C | aut_diversity_flow | Human responses only |  | ai_vs_no_ai |  |  | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow), for Human responses only. | p. 7 ✓ “The results from the model that focused only on the human ideas were similar to the analysis that included the AI responses” |
+| aut_elab_full | T1 | T1 vs C | aut_elaboration | Full sample |  | ai_vs_no_ai |  | Table 3, Fig. 6 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses. | p. 7 ✓ “The initial model (N = 2970 observations) with condition... revealed significant effects for all predictors” |
+| aut_elab_role | T1 | T1 vs C | aut_elaboration | Role B vs Role A |  | interaction |  | Table 3, Fig. 6 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A. | p. 7 ✓ “There were also significant positive effects for the scaled DAT score... and a condition × role interaction” |
+| aut_elab_human | T1 | T1 vs C | aut_elaboration | Human responses only |  | ai_vs_no_ai |  | Table 3 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Human responses only. | p. 7 ✓ “Results across all three variations of the model remain consistent” |
+| aut_elab_human_role | T1 | T1 vs C | aut_elaboration | Role B vs Role A among human responses |  | interaction |  | Table 3 | In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A among human responses. | p. 7 ✓ “The human-only subset model (N = 2066) showed stronger condition × role interaction” |
+| story_orig_full | T2 | T1 vs C | story_originality | Full sample |  | ai_vs_no_ai |  | Fig. 7 | In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories. | p. 8 ✓ “No significant main effects were found for condition” |
+| story_orig_role | T2 | T1 vs C | story_originality | Role B vs Role A |  | interaction |  | Fig. 7 | In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories, for Role B vs Role A. | p. 8 ✓ “The interaction between condition and participant role also became significant” |
+| story_div_cont_full | T2 | T1 vs C | story_diversity_contribution | Full sample |  | ai_vs_no_ai |  | Fig. 8 | In Creative Short Story Task, Human-AI versus Human-Human on Diversity contribution score of short stories. | p. 8 ✓ “The Mann-Whitney U test comparing differences in median of diversity contribution scores between Human-AI... and Human-Human... conditions found no significant difference” |
+| story_div_flow_full | T2 | T1 vs C | story_diversity_flow | Full sample |  | ai_vs_no_ai |  | Fig. 8 | In Creative Short Story Task, Human-AI versus Human-Human on Semantic distance across sentences (forward flow). | p. 8 ✓ “As shown in Fig. 8b, human participants in Human-AI pairs demonstrated relatively stable semantic distance over the sentence sequence” |
+| story_elab_full | T2 | T1 vs C | story_elaboration | Full sample |  | ai_vs_no_ai |  | Fig. 9 | In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories. | p. 8 ✓ “A significant main effect of the condition emerged” |
+| story_elab_role | T2 | T1 vs C | story_elaboration | Role B vs Role A |  | interaction |  | Fig. 9 | In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories, for Role B vs Role A. | p. 8 ✓ “However, the interaction between condition and participant role was not significant” |
 
 ## b. The exhibits as printed
 
@@ -248,226 +238,168 @@ Chart representing story length (elaboration) by condition and role.
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role A.
+### aut_orig_full — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E1_base | supporting | Table 2, panel Fixed Effects, col Base, row Condition (Human- Human) | Base model |  |  |  |  |  |  | 2970 | 0.065*** | 0.065 | regression_coefficient |  | 0.007 |  |  | *** |  |  | p. 6 ✓ “Condition (Human- Human) \| 0.065*** (0.007) \| 0.010 (0.008) \| 0.029** (0.010)” | p. 6 ✓ “The Human-Human condition showed a negative effect ( B =   0.065, SE = 0.007, t =   9.69, p < .001)” |
-| est_E1_cov | main | Table 2, panel Fixed Effects, col Covariates, row Condition (Human- Human) | Covariates model |  |  |  |  |  |  | 2970 | 0.010 | 0.01 | regression_coefficient |  | 0.008 |  |  |  |  |  | p. 6 ✓ “Condition (Human- Human) \| 0.065*** (0.007) \| 0.010 (0.008) \| 0.029** (0.010)” | p. 6 ✓ “Notably, the inclusion of covariates eliminated both the main effect of condition ( B = 0.010, SE = 0.008, t = 1.28, p = .201)” |
+| aut_orig_full_cov | main | Table 2, col Covariates, row Condition (Human- Human) | Covariates model controlling for item type, fluency, and word count |  |  |  |  | 0.458 |  | 2970 | 0.010 | 0.01 | regression_coefficient | CLAUS score | 0.008 |  |  |  |  | Group ID and Response ID | p. 6 ✓ “Notably, the inclusion of covariates eliminated both the main effect of condition ( B = 0.010, SE = 0.008, t = 1.28, p = .201)” | p. 6 ✓ “Notably, the inclusion of covariates eliminated both the main effect of condition ( B = 0.010, SE = 0.008, t = 1.28, p = .201)” |
+| aut_orig_full_base | supporting | Table 2, col Base, row Condition (Human- Human) | Base model controlling for DAT |  |  |  |  | 0.569 |  | 2970 | 0.065*** | 0.065 | regression_coefficient | CLAUS score | 0.007 |  |  | <.001 |  | Group ID and Response ID | p. 6 ✓ “The Human-Human condition showed a negative effect ( B =   0.065, SE = 0.007, t =   9.69, p < .001)” | p. 6 ✓ “The Human-Human condition showed a negative effect ( B =   0.065, SE = 0.007, t =   9.69, p < .001)” |
 
-*Why est_E1_cov is the main estimate:* Preferred full-sample specification in text that controls for verbosity bias.
+*Why aut_orig_full_cov is the main estimate:* The authors state that the inclusion of covariates substantially improved model fit and eliminated the main effect, indicating it as their preferred specification.
 
-### E2 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role B vs Role A.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_base | supporting | Table 2, panel Fixed Effects, col Base, row Condition × Role B | Base model |  |  |  |  |  |  | 2970 | 0.021** | 0.021 | interaction |  | 0.007 |  |  | ** |  |  | p. 6 ✓ “Condition × Role B \| 0.021** (0.007) \| 0.002 (0.006) \| 0.012 (0.011)” | p. 6 ✓ “Additionally, a significant interaction between the Human-Human condition and participant role B was observed ( B =   0.021, SE = 0.007, t =   2.87, p = .005)” |
-| est_E2_cov | main | Table 2, panel Fixed Effects, col Covariates, row Condition × Role B | Covariates model |  |  |  |  |  |  | 2970 | 0.002 | 0.002 | interaction |  | 0.006 |  |  |  |  |  | p. 6 ✓ “Condition × Role B \| 0.021** (0.007) \| 0.002 (0.006) \| 0.012 (0.011)” | p. 6 ✓ “and the condition × participant role interaction ( B = 0.002, SE = 0.006, t = 0.24, p = .814).” |
-
-*Why est_E2_cov is the main estimate:* Preferred full-sample specification in text.
-
-### E3 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role A.
-
-*No estimate mapped.*
-
-### E4 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for Role B vs Role A.
-
-*No estimate mapped.*
-
-### E5 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for human responses only, Role A.
+### aut_orig_role — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5 | main | Table 2, panel Fixed Effects, col Human-Only, row Condition (Human- Human) | Human-Only model |  |  |  |  |  |  | 2066 | 0.029** | 0.029 | regression_coefficient |  | 0.01 |  |  | ** |  |  | p. 6 ✓ “Condition (Human- Human) \| 0.065*** (0.007) \| 0.010 (0.008) \| 0.029** (0.010)” | p. 6 ✓ “In this restricted sample, the condition effect re- emerged as significant ( B = 0.0293, SE = 0.0104, t = 2.83, p = .005)” |
+| aut_orig_role_cov | main | Table 2, col Covariates, row Condition × Role B | Covariates model interaction term |  |  |  |  |  |  | 2970 | 0.002 | 0.002 | interaction | CLAUS score | 0.006 |  |  |  |  | Group ID and Response ID | p. 6 ✓ “and the condition × participant role interaction ( B = 0.002, SE = 0.006, t = 0.24, p = .814).” | p. 6 ✓ “and the condition × participant role interaction ( B = 0.002, SE = 0.006, t = 0.24, p = .814).” |
+| aut_orig_role_base | supporting | Table 2, col Base, row Condition × Role B | Base model interaction term |  |  |  |  |  |  | 2970 | 0.021** | 0.021 | interaction | CLAUS score | 0.007 |  |  |  |  | Group ID and Response ID | p. 6 ✓ “Additionally, a significant interaction between the Human-Human condition and participant role B was observed ( B =   0.021, SE = 0.007, t =   2.87, p = .005)” | p. 6 ✓ “Additionally, a significant interaction between the Human-Human condition and participant role B was observed ( B =   0.021, SE = 0.007, t =   2.87, p = .005)” |
 
-*Why est_E5 is the main estimate:* The authors highlight this as the key model comparing only human responses.
+*Why aut_orig_role_cov is the main estimate:* Interaction from the preferred covariates model.
 
-### E6 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for human responses only, Role B vs Role A.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6 | main | Table 2, panel Fixed Effects, col Human-Only, row Condition × Role B | Human-Only model |  |  |  |  |  |  | 2066 | 0.012 | 0.012 | interaction |  | 0.011 |  |  |  |  |  | p. 6 ✓ “Condition × Role B \| 0.021** (0.007) \| 0.002 (0.006) \| 0.012 (0.011)” | p. 6 ✓ “However, the condition × participant role interaction remained non-significant ( B = 0.0119, SE = 0.0106, t = 1.12, p = .263)” |
-
-*Why est_E6 is the main estimate:* The authors highlight this as the key model comparing only human responses.
-
-### E7 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on AUT originality score, for randomly selected humans only.
+### aut_orig_human — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Human responses only.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7 | main | text | Randomly selected humans in the human-human condition vs human in the AI condition |  |  |  |  |  |  |  | 0.027 | 0.027 | regression_coefficient |  | 0.011 |  | 0.013 |  | t (175.5) = 2.518 |  | p. 7 ✓ “Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition, B = 0.027, SE = 0.011, t (175.5) = 2.518, p = .013.” |  |
+| aut_orig_human_only | main | Table 2, col Human-Only, row Condition (Human- Human) | Human-Only Model excluding AI-generated responses |  |  |  |  | 0.431 |  | 2066 | 0.029** | 0.029 | regression_coefficient | CLAUS score | 0.01 |  |  |  |  | Group ID and Response ID | p. 6 ✓ “In this restricted sample, the condition effect re- emerged as significant ( B = 0.0293, SE = 0.0104, t = 2.83, p = .005)” | p. 6 ✓ “In this restricted sample, the condition effect re- emerged as significant ( B = 0.0293, SE = 0.0104, t = 2.83, p = .005)” |
 
-*Why est_E7 is the main estimate:* Reported in text as a robustness check for the human-only analysis.
+*Why aut_orig_human_only is the main estimate:* Main estimate restricting the sample to human responses only.
 
-### E8 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Variance of AUT originality scores, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E8 | main | text | Levene's test using the median as the center on all responses |  |  |  |  |  |  |  |  |  | other |  |  |  | 0.054 |  | F (1, 3036) = 3.72 |  | p. 7 ✓ “For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance of scores between the two conditions, F (1, 3036) = 3.72, p = .054.” |  |
-
-*Why est_E8 is the main estimate:* Main test of variance difference between conditions.
-
-### E9 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Variance of AUT originality scores, for human responses only.
+### aut_orig_human_role — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Role B vs Role A among human responses.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E9 | main | text | Levene's test removing the AI's responses |  |  |  |  |  |  |  |  |  | other |  |  |  | 0.7 |  | F(1, 2132) = 0.15 |  | p. 7 ✓ “However, removing the AI's responses indicated no difference, F(1, 2132) = 0.15, p = .70.” |  |
+| aut_orig_human_role_only | main | Table 2, col Human-Only, row Condition × Role B | Human-Only Model interaction excluding AI-generated responses |  |  |  |  |  |  | 2066 | 0.012 | 0.012 | interaction | CLAUS score | 0.011 |  |  |  |  | Group ID and Response ID | p. 6 ✓ “However, the condition × participant role interaction remained non-significant ( B = 0.0119, SE = 0.0106, t = 1.12, p = .263)” | p. 6 ✓ “However, the condition × participant role interaction remained non-significant ( B = 0.0119, SE = 0.0106, t = 1.12, p = .263)” |
 
-*Why est_E9 is the main estimate:* Main test of variance difference for human responses only.
+*Why aut_orig_human_role_only is the main estimate:* Main estimate of interaction restricting the sample to human responses only.
 
-### E10 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10 | main | text | Forward flow analysis, full sample |  |  |  |  |  |  |  | 0.091 | 0.091 | regression_coefficient |  | 0.014 |  |  | < .001 | t = 6.34 |  | p. 7 ✓ “The model revealed a significant main effect of condition, ( B = 0.091, SE = 0.014, t = 6.34, p < .001)” |  |
-
-*Why est_E10 is the main estimate:* Main effect in forward flow analysis.
-
-### E11 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for by sequence position.
+### aut_orig_random_human — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Originality of AUT responses, for Randomly selected human responses.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11 | main | text | Forward flow analysis, full sample interaction with running sequence |  |  |  |  |  |  |  |  |  | interaction |  |  |  | 0.5 |  |  |  | p. 7 ✓ “and running idea sequence ( B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction ( p = .50).” |  |
+| aut_orig_random_human | main | text | Randomly selected humans in the human-human condition compared to the human in the AI partner condition |  |  |  |  |  |  |  | 0.027 | 0.027 | regression_coefficient | CLAUS score | 0.011 |  | 0.013 |  | t (175.5) = 2.518 |  | p. 7 ✓ “Results were largely the same, with humans in the human-human condition scoring higher than the human in the AI partner condition, B = 0.027, SE = 0.011, t (175.5) = 2.518, p = .013.” |  |
 
-*Why est_E11 is the main estimate:* Interaction test in forward flow analysis.
+*Why aut_orig_random_human is the main estimate:* Robustness check with randomly selected human responses to ensure results were not driven by sample size differences.
 
-### E12 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for human responses only.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12 | main | text | Forward flow analysis, human responses only |  |  |  |  |  |  |  | 0.064 | 0.064 | regression_coefficient |  | 0.024 |  | 0.008 |  | t = 2.65 |  | p. 7 ✓ “The model revealed a significant main effect of condition ( B = 0.064, SE = 0.024, t = 2.65, p = .008).” |  |
-
-*Why est_E12 is the main estimate:* Main effect in human-only forward flow analysis.
-
-### E13 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Semantic distance between consecutive AUT responses, for human responses only, by sequence position.
+### aut_div_var_full — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13 | main | text | Forward flow analysis, human responses only interaction with sequence |  |  |  |  |  |  |  |  |  | interaction |  |  |  | 0.34 |  |  |  | p. 7 ✓ “Running sequence ( p = .47) and their interaction ( p = .34) were both not significant.” |  |
+| aut_div_var_full_levene | main | text | Levene's test for homogeneity of variance on all responses |  |  |  |  |  |  |  |  |  | other |  |  |  | 0.054 |  | F (1, 3036) = 3.72 |  | p. 7 ✓ “For the first analysis using the median as the center, Levene's test indicated a marginal significance difference in the variance of scores between the two conditions, F (1, 3036) = 3.72, p = .054.” |  |
 
-*Why est_E13 is the main estimate:* Interaction test in human-only forward flow analysis.
+*Why aut_div_var_full_levene is the main estimate:* Primary test reported for variance differences.
 
-### E14 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role A.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14_base | supporting | Table 3, panel Fixed Effects, col Base, row Condition (Human- Human) | Base model |  |  |  |  |  |  | 2970 | 7.08*** | 7.08 | regression_coefficient |  | 0.55 |  |  | *** |  |  | p. 8 ✓ “Condition (Human- Human) \| 7.08*** (0.55) \| 9.13*** (0.63) \| 5.04*** (0.64)” | p. 7 ✓ “with a negative Human-Human condition effect ( B =   7.08, SE = 0.55, t =   12.79)” |
-| est_E14_cov | main | Table 3, panel Fixed Effects, col Covariates, row Condition (Human- Human) | Covariates model |  |  |  |  |  |  | 2970 | 9.13*** | 9.13 | regression_coefficient |  | 0.63 |  |  | *** |  |  | p. 8 ✓ “Condition (Human- Human) \| 7.08*** (0.55) \| 9.13*** (0.63) \| 5.04*** (0.64)” |  |
-
-*Why est_E14_cov is the main estimate:* Preferred full sample model with covariates.
-
-### E15 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role B vs Role A.
+### aut_div_var_human — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Variance in AUT originality scores, for Human responses only.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15_base | supporting | Table 3, panel Fixed Effects, col Base, row Condition × Role B | Base model |  |  |  |  |  |  | 2970 | 2.44*** | 2.44 | interaction |  | 0.47 |  |  | *** |  |  | p. 8 ✓ “Condition × Role B \| 2.44*** (0.47) \| 2.56*** (0.46) \| 3.15*** (0.69)” | p. 7 ✓ “and a condition × role interaction ( B =   2.44, SE = 0.47, t =   5.20, p < .001)” |
-| est_E15_cov | main | Table 3, panel Fixed Effects, col Covariates, row Condition × Role B | Covariates model |  |  |  |  |  |  | 2970 | 2.56*** | 2.56 | interaction |  | 0.46 |  |  | *** |  |  | p. 8 ✓ “Condition × Role B \| 2.44*** (0.47) \| 2.56*** (0.46) \| 3.15*** (0.69)” | p. 7 ✓ “while showing a slightly stronger interaction ( B =   2.56, SE = 0.46, t =   5.51, p < .001).” |
+| aut_div_var_human_levene | main | text | Levene's test for homogeneity of variance removing AI's responses |  |  |  |  |  |  |  |  |  | other |  |  |  | 0.7 |  | F(1, 2132) = 0.15 |  | p. 7 ✓ “However, removing the AI's responses indicated no difference, F(1, 2132) = 0.15, p = .70.” |  |
 
-*Why est_E15_cov is the main estimate:* Preferred full sample model with covariates.
+*Why aut_div_var_human_levene is the main estimate:* Primary test reported for variance differences restricting to human responses.
 
-### E16 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role A.
-
-*No estimate mapped.*
-
-### E17 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for Role B vs Role A.
-
-*No estimate mapped.*
-
-### E18 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for human responses only, Role A.
+### aut_div_flow_full — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow).
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18 | main | Table 3, panel Fixed Effects, col Human-Only, row Condition (Human- Human) | Human-Only model |  |  |  |  |  |  | 2066 | 5.04*** | 5.04 | regression_coefficient |  | 0.64 |  |  | *** |  |  | p. 8 ✓ “Condition (Human- Human) \| 7.08*** (0.55) \| 9.13*** (0.63) \| 5.04*** (0.64)” |  |
+| aut_div_flow_full_reg | main | text | Linear regression predicting semantic distance over sequence position |  |  |  |  |  |  |  | 0.091 | 0.091 | regression_coefficient | cosine distance | 0.014 |  |  | <.001 | t = 6.34 |  | p. 7 ✓ “The model revealed a significant main effect of condition, ( B = 0.091, SE = 0.014, t = 6.34, p < .001) and running idea sequence ( B = 0.003, SE = 0.001, t = 2.43, p = .015) and no significant interaction ( p = .50).” |  |
 
-*Why est_E18 is the main estimate:* Key model restricting to human responses.
+*Why aut_div_flow_full_reg is the main estimate:* Main effect of condition from forward flow analysis.
 
-### E19 — In Alternate Uses Task (AUT), Human-AI condition versus Human-Human condition on Elaboration of AUT responses, for human responses only, Role B vs Role A.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19 | main | Table 3, panel Fixed Effects, col Human-Only, row Condition × Role B | Human-Only model |  |  |  |  |  |  | 2066 | 3.15*** | 3.15 | interaction |  | 0.69 |  |  | *** |  |  | p. 8 ✓ “Condition × Role B \| 2.44*** (0.47) \| 2.56*** (0.46) \| 3.15*** (0.69)” | p. 7 ✓ “The human-only subset model (N = 2066) showed stronger condition × role interaction ( B =   3.15, SE = 0.69, t =   4.55, p < .001)” |
-
-*Why est_E19 is the main estimate:* Key model restricting to human responses.
-
-### E20 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role A.
+### aut_div_flow_human — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Semantic distance between consecutive ideas (forward flow), for Human responses only.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20_base | supporting | text | Initial model |  |  |  |  |  |  |  | 0.006 | 0.006 | regression_coefficient |  | 0.008 |  | 0.431 |  | t =   0.79 |  | p. 8 ✓ “No significant main effects were found for condition ( B =   0.006, SE = 0.008, t =   0.79, p = .431)” |  |
-| est_E20_cov | main | text | Model with word count |  |  |  |  |  |  |  | 0.006 | 0.006 | regression_coefficient |  | 0.008 |  | 0.472 |  | t = 0.72 |  | p. 8 ✓ “while main effects for condition ( B = 0.006, SE = 0.008, t = 0.72, p = .472) and participant role ( B = 0.006, SE = 0.007, t = 0.86, p = .393) remained non-significant” |  |
+| aut_div_flow_human_reg | main | text | Linear regression focused only on human ideas |  |  |  |  |  |  |  | 0.064 | 0.064 | regression_coefficient | cosine distance | 0.024 |  | 0.008 |  | t = 2.65 |  | p. 7 ✓ “The model revealed a significant main effect of condition ( B = 0.064, SE = 0.024, t = 2.65, p = .008).” |  |
 
-*Why est_E20_cov is the main estimate:* Preferred model controlling for word count.
+*Why aut_div_flow_human_reg is the main estimate:* Main effect of condition from forward flow analysis restricted to human responses.
 
-### E21 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role B vs Role A.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21_base | supporting | text | Initial model |  |  |  |  |  |  |  | 0.019 | 0.019 | interaction |  | 0.01 |  | 0.07 |  | t =   1.83 |  | p. 8 ✓ “The interaction between condition and participant role approached significance ( B =   0.019, SE = 0.010, t =   1.83, p = .070).” |  |
-| est_E21_cov | main | text | Model with word count |  |  |  |  |  |  |  | 0.020 | 0.02 | interaction |  | 0.01 |  | 0.045 |  | t =   2.03 |  | p. 8 ✓ “The interaction between condition and participant role also became significant ( B =   0.020, SE = 0.010, t =   2.03, p = .045)” |  |
-
-*Why est_E21_cov is the main estimate:* Preferred model controlling for word count.
-
-### E22 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role A.
-
-*No estimate mapped.*
-
-### E23 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Originality of creative short stories, for Role B vs Role A.
-
-*No estimate mapped.*
-
-### E24 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Diversity contribution score of short stories, for full sample.
+### aut_elab_full — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E24_mw | main | text | Mann-Whitney U test comparing differences in median | 68 |  |  | 72 |  |  |  |  |  | other |  |  |  | 0.347 |  | U = 2674 |  | p. 8 ✓ “The Mann- Whitney U test comparing differences in median of diversity contribution scores between Human-AI (n = 72 pairs) and Human-Human (n = 68 pairs) conditions found no significant difference in their cen - tral tendencies (U = 2674, p = .347).” |  |
-| est_E24_ks | supporting | text | Kolmogorov-Smirnov test examining overall distributional differences |  |  |  |  |  |  |  |  |  | other |  |  |  | 0.061 |  | D = 0.217 |  | p. 8 ✓ “However, the Kolmogorov- Smirnov test examining overall distributional differences to determine if two independent samples are drawn from the same underlying prob - ability distribution yielded a marginally non-significant result (D = 0.217, p = .061)” |  |
+| aut_elab_full_cov | main | Table 3, col Covariates, row Condition (Human- Human) | Covariates model adding item type and fluency |  | 3.34 |  |  | 12.7 |  | 2970 | 9.13*** | 9.13 | regression_coefficient | word count | 0.63 |  |  |  |  | Group ID and Response ID | p. 8 ✓ “Condition (Human- Human) \| 7.08*** (0.55) \| 9.13*** (0.63)” |  |
+| aut_elab_full_base | supporting | Table 3, col Base, row Condition (Human- Human) | Base Model includes condition, participant role, and DAT as predictors. |  | 3.34 |  |  | 12.7 |  | 2970 | 7.08*** | 7.08 | regression_coefficient | word count | 0.55 |  |  |  |  | Group ID and Response ID | p. 8 ✓ “with a negative Human-Human condition effect ( B =   7.08, SE = 0.55, t =   12.79)” | p. 7 ✓ “with a negative Human-Human condition effect ( B =   7.08, SE = 0.55, t =   12.79)” |
 
-*Why est_E24_mw is the main estimate:* Main test of diversity difference between conditions for short stories.
+*Why aut_elab_full_cov is the main estimate:* Covariates model treated as the primary test for elaboration effect.
 
-### E25 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Diversity contribution score of short stories, for full sample.
-
-*No estimate mapped.*
-
-### E26 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Semantic distance across sentences in short stories, for full sample.
+### aut_elab_role — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E26 | main | text | Exploratory forward flow analysis |  |  |  |  |  |  |  | 0.002 | 0.002 | regression_coefficient |  | 0.016 |  | 0.9 |  | t = 0.17 |  | p. 8 ✓ “The main effect of condition was not significant ( B = 0.002, SE = 0.016, t = 0.17, p = .90).” |  |
+| aut_elab_role_cov | main | Table 3, col Covariates, row Condition × Role B | Covariates model adding item type and fluency |  |  |  |  |  |  | 2970 | 2.56*** | 2.56 | interaction | word count | 0.46 |  |  |  |  | Group ID and Response ID | p. 8 ✓ “while showing a slightly stronger interaction ( B =   2.56, SE = 0.46, t =   5.51, p < .001).” | p. 7 ✓ “while showing a slightly stronger interaction ( B =   2.56, SE = 0.46, t =   5.51, p < .001).” |
+| aut_elab_role_base | supporting | Table 3, col Base, row Condition × Role B | Base Model includes condition, participant role, and DAT as predictors. |  |  |  |  |  |  | 2970 | 2.44*** | 2.44 | interaction | word count | 0.47 |  |  |  |  | Group ID and Response ID | p. 8 ✓ “and a condition × role interaction ( B =   2.44, SE = 0.47, t =   5.20, p < .001)” | p. 7 ✓ “and a condition × role interaction ( B =   2.44, SE = 0.47, t =   5.20, p < .001)” |
 
-*Why est_E26 is the main estimate:* Main effect in short story forward flow analysis.
+*Why aut_elab_role_cov is the main estimate:* Interaction in the preferred covariates model.
 
-### E27 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Semantic distance across sentences in short stories, for by sequence position.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E27 | main | text | Exploratory forward flow analysis interaction with sequence |  |  |  |  |  |  |  | 0.004 | 0.004 | interaction |  | 0.002 |  | 0.018 |  | t = 2.37 |  | p. 8 ✓ “and a significant interaction between condition and running sequence ( B = 0.004, SE = 0.002, t = 2.37, p = .018).” |  |
-
-*Why est_E27 is the main estimate:* Interaction test in short story forward flow analysis.
-
-### E28 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Elaboration of short stories, for Role A.
+### aut_elab_human — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Human responses only.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E28 | main | text | Linear mixed-effects model for word count |  |  |  |  |  |  |  | 48.38 | 48.38 | regression_coefficient |  | 7.68 |  |  | < .001 | t =   6.30 |  | p. 8 ✓ “A significant main effect of the condition emerged ( B =   48.38, SE = 7.68, t =   6.30, p < .001)” |  |
+| aut_elab_human_only | main | Table 3, col Human-Only, row Condition (Human- Human) | Human-Only Model excludes AI-generated responses. |  | 3.34 |  |  | 10.04 |  | 2066 | 5.04*** | 5.04 | regression_coefficient | word count | 0.64 |  |  |  |  | Group ID and Response ID | p. 8 ✓ “Condition (Human- Human) \| 7.08*** (0.55) \| 9.13*** (0.63) \| 5.04*** (0.64)” |  |
 
-*Why est_E28 is the main estimate:* Main effect in short story elaboration analysis.
+*Why aut_elab_human_only is the main estimate:* Main estimate restricting the sample to human responses.
 
-### E29 — In Creative Short Story Task, Human-AI condition versus Human-Human condition on Elaboration of short stories, for Role B vs Role A.
+### aut_elab_human_role — In Alternate Uses Task (AUT), Human-AI versus Human-Human on Elaboration of AUT responses, for Role B vs Role A among human responses.
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E29 | main | text | Linear mixed-effects model for word count interaction |  |  |  |  |  |  |  | 7.14 | 7.14 | interaction |  | 8.05 |  | 0.377 |  | t = 0.89 |  | p. 8 ✓ “However, the interaction between condition and participant role was not significant ( B = 7.14, SE = 8.05, t = 0.89, p = .377)” |  |
+| aut_elab_human_role_only | main | Table 3, col Human-Only, row Condition × Role B | Human-Only Model excludes AI-generated responses. |  |  |  |  |  |  | 2066 | 3.15*** | 3.15 | interaction | word count | 0.69 |  |  |  |  | Group ID and Response ID | p. 8 ✓ “The human-only subset model (N = 2066) showed stronger condition × role interaction ( B =   3.15, SE = 0.69, t =   4.55, p < .001)” | p. 7 ✓ “The human-only subset model (N = 2066) showed stronger condition × role interaction ( B =   3.15, SE = 0.69, t =   4.55, p < .001)” |
 
-*Why est_E29 is the main estimate:* Interaction effect in short story elaboration analysis.
+*Why aut_elab_human_role_only is the main estimate:* Main interaction estimate in the human-only sample.
 
-### Estimands without a number
+### story_orig_full — In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories.
 
-- E3: Duplicate of E1 (multiple model columns mapped as supporting/main for the same estimand).
-- E4: Duplicate of E2 (multiple model columns mapped as supporting/main for the same estimand).
-- E16: Duplicate of E14 (multiple model columns mapped as supporting/main for the same estimand).
-- E17: Duplicate of E15 (multiple model columns mapped as supporting/main for the same estimand).
-- E22: Duplicate of E20 (same comparisons evaluated across multiple tests recorded under E20/E21).
-- E23: Duplicate of E21 (same comparisons evaluated across multiple tests recorded under E20/E21).
-- E25: Fig 8 plotted data for diversity but holds no transcribable numbers.
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| story_orig_full_cov | main | text | Covariates model adding word count |  |  |  |  |  |  |  | 0.006 | 0.006 | regression_coefficient | DSI score | 0.008 |  | 0.472 |  | t = 0.72 | Group ID | p. 8 ✓ “while main effects for condition ( B = 0.006, SE = 0.008, t = 0.72, p = .472) and participant role... remained non-significant” |  |
+| story_orig_full_base | supporting | text | Base model controlling for scaled DAT and accounting for random effects of group ID |  |  |  |  | 0.812 |  |  | 0.006 | 0.006 | regression_coefficient | DSI score | 0.008 |  | 0.431 |  | t =   0.79 | Group ID | p. 8 ✓ “No significant main effects were found for condition ( B =   0.006, SE = 0.008, t =   0.79, p = .431)” |  |
+
+*Why story_orig_full_cov is the main estimate:* Model with word count covariate presented as final analysis.
+
+### story_orig_role — In Creative Short Story Task, Human-AI versus Human-Human on Originality of short stories, for Role B vs Role A.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| story_orig_role_cov | main | text | Model adding word count as a predictor |  |  |  |  |  |  |  | 0.020 | 0.02 | interaction | DSI score | 0.01 |  | 0.045 |  | t =   2.03 | Group ID | p. 8 ✓ “The interaction between condition and participant role also became significant ( B =   0.020, SE = 0.010, t =   2.03, p = .045)” |  |
+| story_orig_role_base | supporting | text | Base model with scaled DAT controlling for random effects of group ID |  |  |  |  |  |  |  | 0.019 | 0.019 | interaction | DSI score | 0.01 |  | 0.07 |  | t =   1.83 | Group ID | p. 8 ✓ “The interaction between condition and participant role approached significance ( B =   0.019, SE = 0.010, t =   1.83, p = .070).” |  |
+
+*Why story_orig_role_cov is the main estimate:* Interaction in the preferred model controlling for word count.
+
+### story_div_cont_full — In Creative Short Story Task, Human-AI versus Human-Human on Diversity contribution score of short stories.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| story_div_cont_full_mw | main | text | Mann-Whitney U test comparing differences in median | 68 |  |  | 72 |  |  |  |  |  | other |  |  |  | 0.347 |  | U = 2674 |  | p. 8 ✓ “The Mann- Whitney U test comparing differences in median of diversity contribution scores between Human-AI (n = 72 pairs) and Human-Human (n = 68 pairs) conditions found no significant difference in their cen - tral tendencies (U = 2674, p = .347).” |  |
+| story_div_cont_full_ks | robustness | text | Kolmogorov-Smirnov test examining overall distributional differences |  |  |  |  |  |  |  |  |  | other |  |  |  | 0.061 |  | D = 0.217 |  | p. 8 ✓ “However, the Kolmogorov- Smirnov test examining overall distributional differences... yielded a marginally non-significant result (D = 0.217, p = .061)” |  |
+
+*Why story_div_cont_full_mw is the main estimate:* Primary non-parametric test comparing central tendencies.
+
+### story_div_flow_full — In Creative Short Story Task, Human-AI versus Human-Human on Semantic distance across sentences (forward flow).
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| story_div_flow_full_reg | main | text | Exploratory forward flow analysis with the sequence of sentences |  |  |  |  |  |  |  | 0.002 | 0.002 | regression_coefficient | cosine distance | 0.016 |  | 0.9 |  | t = 0.17 |  | p. 8 ✓ “The main effect of condition was not significant ( B = 0.002, SE = 0.016, t = 0.17, p = .90).” |  |
+
+*Why story_div_flow_full_reg is the main estimate:* Main effect of condition from story forward flow analysis.
+
+### story_elab_full — In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| story_elab_full_reg | main | text | Linear mixed-effects model examining elaboration (story word count) |  |  |  |  | 133.36 |  |  | 48.38 | 48.38 | regression_coefficient | word count | 7.68 |  |  | <.001 | t =   6.30 | Group ID | p. 8 ✓ “A significant main effect of the condition emerged ( B =   48.38, SE = 7.68, t =   6.30, p < .001), with human-human in - teractions producing significantly fewer words compared to the AI condition.” |  |
+
+*Why story_elab_full_reg is the main estimate:* Only model reported estimating elaboration for creative short stories.
+
+### story_elab_role — In Creative Short Story Task, Human-AI versus Human-Human on Elaboration of short stories, for Role B vs Role A.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| story_elab_role_reg | main | text | Linear mixed-effects model interaction term |  |  |  |  |  |  |  | 7.14 | 7.14 | interaction | word count | 8.05 |  | 0.377 |  | t = 0.89 | Group ID | p. 8 ✓ “However, the interaction between condition and participant role was not significant ( B = 7.14, SE = 8.05, t = 0.89, p = .377)” |  |
+
+*Why story_elab_role_reg is the main estimate:* Only interaction reported estimating elaboration depending on role.
+
+### Effect estimates in the exhibits that belong to no estimand
+
+- text, p. 8: Interaction between condition and running sequence on story semantic distance
 
 ## d. Study, task and arm variables
 
@@ -477,7 +409,7 @@ Chart representing story length (elaboration) by condition and role.
 | research_design | "online_rct" (p. 3 ✓) |
 | identification_strategy | "random_assignment" (p. 3 ✓) |
 | experimental_design | "across_person" (p. 3 ✓) |
-| unit_of_analysis | "individual" (p. 2 ✓) |
+| unit_of_analysis | "individual" (p. 1 ✓) |
 | data_source | ["experimental_data"] (p. 3 ✓) |
 | period_start_year | null |
 | period_start_month | null |
@@ -485,8 +417,10 @@ Chart representing story length (elaboration) by condition and role.
 | period_end_month | null |
 | sample_size | 208 (p. 3 ✓) |
 | preregistered | "yes" (p. 3 ✓) |
+| preregistration_id | "https://osf.io/tveaf/overview" (p. 3 ✓) |
+| also_reported_in | null |
 | incentivized | "no" (p. 3 ✓) |
-| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic | "other" [proposed: creativity] (p. 1 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 1 ✓) |
 | study_notes | null |
@@ -497,7 +431,7 @@ Chart representing story length (elaboration) by condition and role.
 |---|---|
 | task_id | "T1" |
 | task_name | "Alternate Uses Task (AUT)" |
-| task_label | "ideation" (p. 4 ✓) |
+| task_label | "thinking_creatively" (p. 4 ✓) |
 | soc_major_group | "not_applicable" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
@@ -508,19 +442,20 @@ Chart representing story length (elaboration) by condition and role.
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Human-Human condition" |
+| arm_label | "Human-Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "residents of the United States who maintained a minimum Prolific approval rating of 99%" (p. 3 ✓) |
+| sample_population | "Prolific" (p. 3 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 3 ✓) |
 | sample_expertise | "novice" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["United States"] (p. 3 ✓) |
-| n_arm | 136 (p. 5 ✓) |
-| arm_description | "Participants were paired with another human participant." (p. 3 ✓) |
+| n_arm | 136 (p. 3 ✓) |
+| arm_description | "Collaborated with another human participant in a structured turn-taking format." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -529,20 +464,21 @@ Chart representing story length (elaboration) by condition and role.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Human-AI condition" |
+| arm_label | "Human-AI" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "residents of the United States who maintained a minimum Prolific approval rating of 99%" (p. 3 ✓) |
+| sample_population | "Prolific" (p. 3 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 3 ✓) |
 | sample_expertise | "novice" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["United States"] (p. 3 ✓) |
-| n_arm | 72 (p. 5 ✓) |
-| arm_description | "Participants were paired with ChatGPT-4o." (p. 3 ✓) |
+| n_arm | 72 (p. 3 ✓) |
+| arm_description | "Collaborated with ChatGPT-4o in a structured turn-taking format." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT-4o" (p. 3 ✓) |
-| ai_role | "other" [proposed: collaborative partner] (p. 3 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_role | "ai_as_counterpart" (p. 3 ✓) |
+| ai_use_required | "required" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
 ### Task T2
@@ -551,7 +487,7 @@ Chart representing story length (elaboration) by condition and role.
 |---|---|
 | task_id | "T2" |
 | task_name | "Creative Short Story Task" |
-| task_label | "writing" (p. 4 ✓) |
+| task_label | "thinking_creatively" (p. 4 ✓) |
 | soc_major_group | "not_applicable" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 4 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
@@ -562,19 +498,20 @@ Chart representing story length (elaboration) by condition and role.
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Human-Human condition" |
+| arm_label | "Human-Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "residents of the United States who maintained a minimum Prolific approval rating of 99%" (p. 3 ✓) |
+| sample_population | "Prolific" (p. 3 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 3 ✓) |
 | sample_expertise | "novice" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["United States"] (p. 3 ✓) |
-| n_arm | 136 (p. 5 ✓) |
-| arm_description | "Participants were paired with another human participant." (p. 3 ✓) |
+| n_arm | 136 (p. 3 ✓) |
+| arm_description | "Collaborated with another human participant in a structured turn-taking format." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -583,125 +520,143 @@ Chart representing story length (elaboration) by condition and role.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Human-AI condition" |
+| arm_label | "Human-AI" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "residents of the United States who maintained a minimum Prolific approval rating of 99%" (p. 3 ✓) |
+| sample_population | "Prolific" (p. 3 ✓) |
 | sample_population_type | "crowdworkers_online_panel" (p. 3 ✓) |
 | sample_expertise | "novice" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 3 ✓) |
 | countries | ["United States"] (p. 3 ✓) |
-| n_arm | 72 (p. 5 ✓) |
-| arm_description | "Participants were paired with ChatGPT-4o." (p. 3 ✓) |
+| n_arm | 72 (p. 3 ✓) |
+| arm_description | "Collaborated with ChatGPT-4o in a structured turn-taking format." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "ChatGPT-4o" (p. 3 ✓) |
-| ai_role | "other" [proposed: collaborative partner] (p. 3 ✓) |
-| is_agentic | false (p. 4 ✓) |
+| ai_role | "ai_as_counterpart" (p. 3 ✓) |
+| ai_use_required | "required" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
 ## The assembled record and its checks
 
-2 task(s), 4 arm(s), 51 result row(s) (22 reference-arm rows, 44 marked main). Quotes found: 149/149.
+2 task(s), 4 arm(s), 45 result row(s) (19 reference-arm rows, 38 marked main). Quotes found: 143/143.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | T1 | C | AUT originality score | Role A |  | supporting |  |  |  |  | 0.065*** | 0.007 | *** | Table 2, panel Fixed Effects, col Base, row Condition (Human- Human) |
-| T1 | C |  | AUT originality score | Role A |  | reference | ✓ |  |  |  |  |  |  | Table 2, panel Fixed Effects, col Covariates, row Condition (Human- Human) |
-| T1 | T1 | C | AUT originality score | Role A |  | main | ✓ |  |  |  | 0.010 | 0.008 |  | Table 2, panel Fixed Effects, col Covariates, row Condition (Human- Human) |
-| T1 | T1 | C | AUT originality score | Role B vs Role A |  | supporting |  |  |  |  | 0.021** | 0.007 | ** | Table 2, panel Fixed Effects, col Base, row Condition × Role B |
-| T1 | C |  | AUT originality score | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | Table 2, panel Fixed Effects, col Covariates, row Condition × Role B |
-| T1 | T1 | C | AUT originality score | Role B vs Role A |  | main | ✓ |  |  |  | 0.002 | 0.006 |  | Table 2, panel Fixed Effects, col Covariates, row Condition × Role B |
-| T1 | C |  | AUT originality score | human responses only, Role A |  | reference | ✓ |  |  |  |  |  |  | Table 2, panel Fixed Effects, col Human-Only, row Condition (Human- Human) |
-| T1 | T1 | C | AUT originality score | human responses only, Role A |  | main | ✓ |  |  |  | 0.029** | 0.01 | ** | Table 2, panel Fixed Effects, col Human-Only, row Condition (Human- Human) |
-| T1 | C |  | AUT originality score | human responses only, Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | Table 2, panel Fixed Effects, col Human-Only, row Condition × Role B |
-| T1 | T1 | C | AUT originality score | human responses only, Role B vs Role A |  | main | ✓ |  |  |  | 0.012 | 0.011 |  | Table 2, panel Fixed Effects, col Human-Only, row Condition × Role B |
-| T1 | C |  | AUT originality score | randomly selected humans only |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | AUT originality score | randomly selected humans only |  | main | ✓ |  |  |  | 0.027 | 0.011 | 0.013 | text |
-| T1 | C |  | Variance of AUT originality scores | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Variance of AUT originality scores | full sample |  | main | ✓ |  |  |  |  |  | 0.054 | text |
-| T1 | C |  | Variance of AUT originality scores | human responses only |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Variance of AUT originality scores | human responses only |  | main | ✓ |  |  |  |  |  | 0.7 | text |
-| T1 | C |  | Semantic distance between consecutive AUT responses | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Semantic distance between consecutive AUT responses | full sample |  | main | ✓ |  |  |  | 0.091 | 0.014 | < .001 | text |
-| T1 | C |  | Semantic distance between consecutive AUT responses | by sequence position |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Semantic distance between consecutive AUT responses | by sequence position |  | main | ✓ |  |  |  |  |  | 0.5 | text |
-| T1 | C |  | Semantic distance between consecutive AUT responses | human responses only |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Semantic distance between consecutive AUT responses | human responses only |  | main | ✓ |  |  |  | 0.064 | 0.024 | 0.008 | text |
-| T1 | C |  | Semantic distance between consecutive AUT responses | human responses only, by sequence position |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Semantic distance between consecutive AUT responses | human responses only, by sequence position |  | main | ✓ |  |  |  |  |  | 0.34 | text |
-| T1 | T1 | C | Elaboration of AUT responses | Role A |  | supporting |  |  |  |  | 7.08*** | 0.55 | *** | Table 3, panel Fixed Effects, col Base, row Condition (Human- Human) |
-| T1 | C |  | Elaboration of AUT responses | Role A |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Fixed Effects, col Covariates, row Condition (Human- Human) |
-| T1 | T1 | C | Elaboration of AUT responses | Role A |  | main | ✓ |  |  |  | 9.13*** | 0.63 | *** | Table 3, panel Fixed Effects, col Covariates, row Condition (Human- Human) |
-| T1 | T1 | C | Elaboration of AUT responses | Role B vs Role A |  | supporting |  |  |  |  | 2.44*** | 0.47 | *** | Table 3, panel Fixed Effects, col Base, row Condition × Role B |
-| T1 | C |  | Elaboration of AUT responses | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Fixed Effects, col Covariates, row Condition × Role B |
-| T1 | T1 | C | Elaboration of AUT responses | Role B vs Role A |  | main | ✓ |  |  |  | 2.56*** | 0.46 | *** | Table 3, panel Fixed Effects, col Covariates, row Condition × Role B |
-| T1 | C |  | Elaboration of AUT responses | human responses only, Role A |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Fixed Effects, col Human-Only, row Condition (Human- Human) |
-| T1 | T1 | C | Elaboration of AUT responses | human responses only, Role A |  | main | ✓ |  |  |  | 5.04*** | 0.64 | *** | Table 3, panel Fixed Effects, col Human-Only, row Condition (Human- Human) |
-| T1 | C |  | Elaboration of AUT responses | human responses only, Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | Table 3, panel Fixed Effects, col Human-Only, row Condition × Role B |
-| T1 | T1 | C | Elaboration of AUT responses | human responses only, Role B vs Role A |  | main | ✓ |  |  |  | 3.15*** | 0.69 | *** | Table 3, panel Fixed Effects, col Human-Only, row Condition × Role B |
-| T2 | T1 | C | Originality of creative short stories | Role A |  | supporting |  |  |  |  | 0.006 | 0.008 | 0.431 | text |
-| T2 | C |  | Originality of creative short stories | Role A |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T1 | C | Originality of creative short stories | Role A |  | main | ✓ |  |  |  | 0.006 | 0.008 | 0.472 | text |
-| T2 | T1 | C | Originality of creative short stories | Role B vs Role A |  | supporting |  |  |  |  | 0.019 | 0.01 | 0.07 | text |
-| T2 | C |  | Originality of creative short stories | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T1 | C | Originality of creative short stories | Role B vs Role A |  | main | ✓ |  |  |  | 0.020 | 0.01 | 0.045 | text |
-| T2 | C |  | Diversity contribution score of short stories | full sample |  | reference | ✓ | 68 |  |  |  |  |  | text |
-| T2 | T1 | C | Diversity contribution score of short stories | full sample |  | main | ✓ | 72 |  |  |  |  | 0.347 | text |
-| T2 | T1 | C | Diversity contribution score of short stories | full sample |  | supporting |  |  |  |  |  |  | 0.061 | text |
-| T2 | C |  | Semantic distance across sentences in short stories | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T1 | C | Semantic distance across sentences in short stories | full sample |  | main | ✓ |  |  |  | 0.002 | 0.016 | 0.9 | text |
-| T2 | C |  | Semantic distance across sentences in short stories | by sequence position |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T1 | C | Semantic distance across sentences in short stories | by sequence position |  | main | ✓ |  |  |  | 0.004 | 0.002 | 0.018 | text |
-| T2 | C |  | Elaboration of short stories | Role A |  | reference | ✓ |  |  |  |  |  |  | text |
-| T2 | T1 | C | Elaboration of short stories | Role A |  | main | ✓ |  |  |  | 48.38 | 7.68 | < .001 | text |
+| T1 | C |  | Originality of AUT responses | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Covariates, row Condition (Human- Human) |
+| T1 | T1 | C | Originality of AUT responses | Full sample |  | main | ✓ |  | 0.458 |  | 0.010 | 0.008 |  | Table 2, col Covariates, row Condition (Human- Human) |
+| T1 | T1 | C | Originality of AUT responses | Full sample |  | supporting |  |  | 0.569 |  | 0.065*** | 0.007 | <.001 | Table 2, col Base, row Condition (Human- Human) |
+| T1 | C |  | Originality of AUT responses | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Covariates, row Condition × Role B |
+| T1 | T1 | C | Originality of AUT responses | Role B vs Role A |  | main | ✓ |  |  |  | 0.002 | 0.006 |  | Table 2, col Covariates, row Condition × Role B |
+| T1 | T1 | C | Originality of AUT responses | Role B vs Role A |  | supporting |  |  |  |  | 0.021** | 0.007 |  | Table 2, col Base, row Condition × Role B |
+| T1 | C |  | Originality of AUT responses | Human responses only |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Human-Only, row Condition (Human- Human) |
+| T1 | T1 | C | Originality of AUT responses | Human responses only |  | main | ✓ |  | 0.431 |  | 0.029** | 0.01 |  | Table 2, col Human-Only, row Condition (Human- Human) |
+| T1 | C |  | Originality of AUT responses | Role B vs Role A among human responses |  | reference | ✓ |  |  |  |  |  |  | Table 2, col Human-Only, row Condition × Role B |
+| T1 | T1 | C | Originality of AUT responses | Role B vs Role A among human responses |  | main | ✓ |  |  |  | 0.012 | 0.011 |  | Table 2, col Human-Only, row Condition × Role B |
+| T1 | C |  | Originality of AUT responses | Randomly selected human responses |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Originality of AUT responses | Randomly selected human responses |  | main | ✓ |  |  |  | 0.027 | 0.011 | 0.013 | text |
+| T1 | C |  | Variance in AUT originality scores | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Variance in AUT originality scores | Full sample |  | main | ✓ |  |  |  |  |  | 0.054 | text |
+| T1 | C |  | Variance in AUT originality scores | Human responses only |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Variance in AUT originality scores | Human responses only |  | main | ✓ |  |  |  |  |  | 0.7 | text |
+| T1 | C |  | Semantic distance between consecutive ideas (forward flow) | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Semantic distance between consecutive ideas (forward flow) | Full sample |  | main | ✓ |  |  |  | 0.091 | 0.014 | <.001 | text |
+| T1 | C |  | Semantic distance between consecutive ideas (forward flow) | Human responses only |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Semantic distance between consecutive ideas (forward flow) | Human responses only |  | main | ✓ |  |  |  | 0.064 | 0.024 | 0.008 | text |
+| T1 | C |  | Elaboration of AUT responses | Full sample |  | reference | ✓ |  | 3.34 |  |  |  |  | Table 3, col Covariates, row Condition (Human- Human) |
+| T1 | T1 | C | Elaboration of AUT responses | Full sample |  | main | ✓ |  | 12.7 |  | 9.13*** | 0.63 |  | Table 3, col Covariates, row Condition (Human- Human) |
+| T1 | T1 | C | Elaboration of AUT responses | Full sample |  | supporting |  |  | 12.7 |  | 7.08*** | 0.55 |  | Table 3, col Base, row Condition (Human- Human) |
+| T1 | C |  | Elaboration of AUT responses | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Covariates, row Condition × Role B |
+| T1 | T1 | C | Elaboration of AUT responses | Role B vs Role A |  | main | ✓ |  |  |  | 2.56*** | 0.46 |  | Table 3, col Covariates, row Condition × Role B |
+| T1 | T1 | C | Elaboration of AUT responses | Role B vs Role A |  | supporting |  |  |  |  | 2.44*** | 0.47 |  | Table 3, col Base, row Condition × Role B |
+| T1 | C |  | Elaboration of AUT responses | Human responses only |  | reference | ✓ |  | 3.34 |  |  |  |  | Table 3, col Human-Only, row Condition (Human- Human) |
+| T1 | T1 | C | Elaboration of AUT responses | Human responses only |  | main | ✓ |  | 10.04 |  | 5.04*** | 0.64 |  | Table 3, col Human-Only, row Condition (Human- Human) |
+| T1 | C |  | Elaboration of AUT responses | Role B vs Role A among human responses |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Human-Only, row Condition × Role B |
+| T1 | T1 | C | Elaboration of AUT responses | Role B vs Role A among human responses |  | main | ✓ |  |  |  | 3.15*** | 0.69 |  | Table 3, col Human-Only, row Condition × Role B |
+| T2 | C |  | Originality of short stories | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T1 | C | Originality of short stories | Full sample |  | main | ✓ |  |  |  | 0.006 | 0.008 | 0.472 | text |
+| T2 | T1 | C | Originality of short stories | Full sample |  | supporting |  |  | 0.812 |  | 0.006 | 0.008 | 0.431 | text |
+| T2 | C |  | Originality of short stories | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T1 | C | Originality of short stories | Role B vs Role A |  | main | ✓ |  |  |  | 0.020 | 0.01 | 0.045 | text |
+| T2 | T1 | C | Originality of short stories | Role B vs Role A |  | supporting |  |  |  |  | 0.019 | 0.01 | 0.07 | text |
+| T2 | C |  | Diversity contribution score of short stories | Full sample |  | reference | ✓ | 68 |  |  |  |  |  | text |
+| T2 | T1 | C | Diversity contribution score of short stories | Full sample |  | main | ✓ | 72 |  |  |  |  | 0.347 | text |
+| T2 | T1 | C | Diversity contribution score of short stories | Full sample |  | robustness |  |  |  |  |  |  | 0.061 | text |
+| T2 | C |  | Semantic distance across sentences (forward flow) | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T1 | C | Semantic distance across sentences (forward flow) | Full sample |  | main | ✓ |  |  |  | 0.002 | 0.016 | 0.9 | text |
+| T2 | C |  | Elaboration of short stories | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T2 | T1 | C | Elaboration of short stories | Full sample |  | main | ✓ |  | 133.36 |  | 48.38 | 7.68 | <.001 | text |
 | T2 | C |  | Elaboration of short stories | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | text |
 | T2 | T1 | C | Elaboration of short stories | Role B vs Role A |  | main | ✓ |  |  |  | 7.14 | 8.05 | 0.377 | text |
 
-### Checks: 0 failing, 27 warnings
+### Checks: 12 failing, 43 warnings
 
-- **warn** `tasks[0].results[0].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
+- **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 136 does not appear in its quote
+- **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 136 does not appear in its quote
+- **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 0.458 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 0.569 does not appear in its quote
+- **fail** `tasks[0].results[7].stats:mean` number_not_in_quote: mean = 0.431 does not appear in its quote
+- **fail** `tasks[0].results[7].effect:effect_value` number_not_in_quote: effect_value = 0.029 does not appear in its quote
+- **fail** `tasks[0].results[9].effect:effect_value` number_not_in_quote: effect_value = 0.012 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 12.7 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 12.7 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:mean` number_not_in_quote: mean = 10.04 does not appear in its quote
+- **fail** `tasks[1].results[2].stats:mean` number_not_in_quote: mean = 0.812 does not appear in its quote
+- **fail** `tasks[1].results[12].stats:mean` number_not_in_quote: mean = 133.36 does not appear in its quote
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
 - **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
 - **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 2066 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.01 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 2066 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.011 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
 - **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 2066 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 2066 is on the cited page but not in the quote
+- **warn** `estimates[aut_orig_full_cov]` number_not_in_source_row: mean_treat = 0.458 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_orig_full_base]` number_not_in_source_row: mean_treat = 0.569 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_orig_human_only]` number_not_in_source_row: mean_treat = 0.431 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_elab_full_cov]` number_not_in_source_row: mean_ref = 3.34 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_elab_full_cov]` number_not_in_source_row: mean_treat = 12.7 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_elab_full_base]` number_not_in_source_row: mean_ref = 3.34 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_elab_full_base]` number_not_in_source_row: mean_treat = 12.7 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_elab_human_only]` number_not_in_source_row: mean_ref = 3.34 is not in the cited row “Condition (Human- Human)” nor its SE row
+- **warn** `estimates[aut_elab_human_only]` number_not_in_source_row: mean_treat = 10.04 is not in the cited row “Condition (Human- Human)” nor its SE row
 - **warn** `exhibits[Table 2].panels[0].rows[12]` exhibit_row_unreferenced: row “Residual” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].rows[11]` exhibit_row_unreferenced: row “Residual” of Table 3 carries coefficients but no estimate cites it
-- **warn** `estimates[est_E21_cov]` p_se_inconsistent: p = 0.045 but effect/se implies p between 4.13e-05 and 0.194
-- **warn** `estimates[est_E27]` p_se_inconsistent: p = 0.018 but effect/se implies p between 0.0027 and 0.162
-- **warn** `estimates[0]` cell_text_mismatch: cell_as_printed '0.065***' differs from the transcribed cell '  0.065*** (0.007)'
-- **warn** `estimates[1]` cell_text_mismatch: cell_as_printed '0.010' differs from the transcribed cell '0.010 (0.008)'
-- **warn** `estimates[2]` cell_text_mismatch: cell_as_printed '0.021**' differs from the transcribed cell '  0.021** (0.007)'
-- **warn** `estimates[3]` cell_text_mismatch: cell_as_printed '0.002' differs from the transcribed cell '0.002 (0.006)'
-- **warn** `estimates[4]` cell_text_mismatch: cell_as_printed '0.029**' differs from the transcribed cell '0.029** (0.010)'
-- **warn** `estimates[5]` cell_text_mismatch: cell_as_printed '0.012' differs from the transcribed cell '0.012 (0.011)'
-- **warn** `estimates[13]` cell_text_mismatch: cell_as_printed '7.08***' differs from the transcribed cell '  7.08*** (0.55)'
-- **warn** `estimates[14]` cell_text_mismatch: cell_as_printed '9.13***' differs from the transcribed cell '  9.13*** (0.63)'
-- **warn** `estimates[15]` cell_text_mismatch: cell_as_printed '2.44***' differs from the transcribed cell '  2.44*** (0.47)'
-- **warn** `estimates[16]` cell_text_mismatch: cell_as_printed '2.56***' differs from the transcribed cell '  2.56*** (0.46)'
-- **warn** `estimates[17]` cell_text_mismatch: cell_as_printed '5.04***' differs from the transcribed cell '  5.04*** (0.64)'
-- **warn** `estimates[18]` cell_text_mismatch: cell_as_printed '3.15***' differs from the transcribed cell '  3.15*** (0.69)'
+- **warn** `estimates[story_orig_role_cov]` p_se_inconsistent: p = 0.045 but effect/se implies p between 4.13e-05 and 0.194
+- **info** `estimates[aut_orig_full_cov]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[aut_orig_full_base]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[aut_orig_role_cov]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[aut_orig_role_base]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[aut_orig_human_only]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[aut_orig_random_human]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[aut_orig_random_human]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[aut_div_flow_full_reg]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[aut_div_flow_human_reg]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[aut_elab_role_cov]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[aut_elab_role_base]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[story_orig_full_cov]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[story_orig_full_base]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[story_orig_role_cov]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[story_orig_role_base]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[story_div_flow_full_reg]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[story_elab_full_reg]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- **info** `estimates[story_elab_role_reg]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
 
 ## Stability across runs (primary vs r2)
 
 - tasks: 2 of 2 aligned (2 in r2); arms 2 of 2; outcomes 8 of 8
-- estimands: 29 in both runs, 0 only here, 0 only in r2
-- estimates: 29 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 12/14, tasks 8/8, arms 32/32
-- design cells over 0 runs and the primary: 48 agree, 6 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- estimands: 19 in both runs, 0 only here, 0 only in r2
+- estimates: 26 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 13/14, tasks 8/8, arms 32/32
+- design cells over 0 runs and the primary: 53 agree, 0 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic`: 'other' by 2 of 3 readings; also productivity (1)
-- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('substitute_complement',) (1)
-- `tasks[0].arms[0].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
-- `tasks[0].arms[1].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
-- `tasks[1].arms[0].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
-- `tasks[1].arms[1].sample_expertise`: 'novice' by 2 of 3 readings; also not_applicable (1)
+- `study.focus_topic`: 3 readings, no majority: other (1), substitute_complement (1), productivity (1)

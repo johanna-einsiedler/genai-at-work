@@ -1,6 +1,6 @@
 # Split extraction, a trial — Empowering Inclusive Work (884a095bea6c)
 
-Four passes run 2026-11-17 11:47 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 49,820 input and 10,045 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 23:31 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 53,585 input and 12,124 output tokens, about $0.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,141 +8,85 @@ Four passes run 2026-11-17 11:47 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Food delivery work | Workers deliver food orders from restaurants to customers using the Platform app, under either a gig or team model. | Newly registered DHH workers and a random sample of newly registered non-disabled workers | p. 4 ✓ “covering all newly registered DHH workers and a random sample of newly registered non-disabled workers over three years (2021–2023)” |
+| T1 | Food delivery on the Platform | Workers transport food and groceries from restaurants to customers. The platform records administrative data on their work, including time spent at different order stages, customer ratings, hours worked, deliveries completed, attrition, and generated profits. The AI tool's impact is estimated by comparing DHH workers with the tool to non-disabled workers without it over time. | 43,605 newly registered delivery workers (4,284 deaf or hard of hearing and 39,321 non-disabled) | p. 7 ✓ “Delivery workers on the Platform use motorbikes or e-bikes to transport food, groceries, and other items from restaurants, convenience stores, and pharmacies to customers.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Non-disabled workers | Standard food delivery work without disability-focused tools | Random sample of newly registered non-disabled workers | 39321 | p. 53 ✓ “Number of workers 4,284 39,321” | p. 13 ✓ “nearly 40,000 non-disabled workers randomly sampled from the same population.” |
-| C2 | T1 | yes | no_ai_prior | DHH workers (Pre-TTS) | Standard food delivery work without the TTS tool | Newly registered DHH workers prior to the tool's rollout | 4284 | p. 13 ✓ “all 4,284 team or gig workers who report DHH as their only disability” | p. 4 ✓ “Prior to the new tool, DHH workers are slightly slower than non-disabled workers” |
-| T1 | T1 |  |  | DHH workers | Access to the Intelligent Outbound Calling (IOC) TTS tool for customer communication | Newly registered workers who are deaf or hard of hearing (DHH) | 4284 | p. 13 ✓ “all 4,284 team or gig workers who report DHH as their only disability” | p. 4 ✓ “the Platform introduces a modern TTS feature called “Intelligent Outbound Calling” (IOC) to help DHH workers communicate with customers.” |
+| C | T1 | yes | no_ai_concurrent | Non-disabled workers | Standard app interface without the AI text-to-speech calling feature. | Non-disabled food delivery workers | 39321 | p. 53 ✓ “39,321” | p. 23 ✓ “relative to changes over the same period for non-disabled workers, who do not receive access to the tool” |
+| T1 | T1 |  |  | DHH workers with TTS tool | Access to the 'Intelligent Outbound Calling' (IOC) feature, an AI-based text-to-speech system that places automated, natural-sounding voice calls to customers. | Deaf or hard of hearing (DHH) workers | 4284 | p. 53 ✓ “4,284” | p. 21 ✓ “Under the IOC feature, DHH workers make natural-sounding, automated calls to customers. The IOC provides workers with a set of default messages, as well as the option to create and customize messages” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_OAT | Order Acceptance Time | minutes | down | performance | duration | productivity_time | worker | time from customer payment to order acceptance | p. 54 ✓ “Order Acceptance Time: minutes from customer payment to order acceptance” |
-| O_PT | Pickup Time | minutes | down | performance | duration | productivity_time | worker | time from order acceptance to restaurant pickup | p. 54 ✓ “Pickup Time: minutes from order acceptance to restaurant pickup” |
-| O_DT | Delivery Time | minutes | down | performance | duration | productivity_time | worker | time from restaurant pickup to customer delivery | p. 54 ✓ “Delivery Time: minutes from restaurant pickup to customer delivery” |
-| O_LD | Late Deliveries | per 10k orders | down | performance | error_count | productivity_quality | worker | count of late deliveries per 10,000 orders | p. 54 ✓ “Late Deliveries per 10k orders” |
-| O_BR | Bad Ratings | per week | down | performance | error_count | productivity_quality | output | count of bad customer ratings per week | p. 54 ✓ “Bad Ratings per Week” |
-| O_OSH | Orders per Service Hour | orders per hour | up | performance | throughput | productivity_time | worker | calculated as 60 divided by the sum of average minutes in order stages | p. 44 ✓ “Orders per Service Hour measures orders completed per service hour” |
-| O_HO | Hours Online | hours per week | neutral | behaviour |  | other | worker | total hours the worker was online and available for orders | p. 54 ✓ “Hours Online, in hours per week” |
-| O_WD | Work Days | days per week | neutral | behaviour |  | other | worker | number of days the worker was active in that week | p. 54 ✓ “Work Days per week” |
-| O_ATT | Attrition | indicator (0 or 1) | down | labour_market |  | employment_hiring | worker | dummy for exiting the Platform based on having 0 orders for 8 weeks | p. 54 ✓ “Driver attrites from the Platform, 0 or 1” |
-| O_ORD | Total Orders | orders per week | up | performance | output_count | productivity_time | worker | total number of delivery orders completed by a worker in a given week | p. 54 ✓ “Total Orders” |
-| O_INC | Driver Income | CNY per week | up | labour_market |  | wages_earnings | worker | gross earnings per week | p. 54 ✓ “Driver Income, in CNY per week” |
-| O_INCH | Driver Income (hours data sample) | CNY per week | up | labour_market |  | wages_earnings | worker | gross earnings restricted to weeks with hours data | p. 54 ✓ “Driver Income, restrict to weeks with hours data, in CNY per week” |
-| O_HW | Hourly Wage | CNY per hour | up | labour_market |  | wages_earnings | worker | income divided by hours | p. 54 ✓ “Hourly Wage, in CNY per hour” |
-| O_HWP | Hourly Wage excluding penalties | CNY per hour | up | labour_market |  | wages_earnings | worker | income excluding bad rating penalties divided by hours | p. 54 ✓ “Hourly Wage, excluding any bad rating penalties from income, in CNY per hour” |
-| O_PROF | Platform Profits | CNY per week | up | performance |  | other | worker | profit for the Platform calculated from orders, onboarding costs, and bad ratings penalties | p. 54 ✓ “Platform Profits from a driver, in CNY per week” |
-| O_ENT | DHH Worker Entry | count | up | labour_market |  | employment_hiring | worker | group-by-week entry of DHH workers onto the Platform | p. 28 ✓ “E.3 shows that the tool increases entry of DHH workers by 27.5” |
+| o1 | Order Acceptance Time | minutes | down | performance | duration | productivity_time | worker | administrative timestamps from the app | p. 54 ✓ “Order Acceptance Time: minutes from customer payment to order acceptance” |
+| o2 | Pickup Time | minutes | down | performance | duration | productivity_time | worker | administrative timestamps from the app | p. 54 ✓ “Pickup Time: minutes from order acceptance to restaurant pickup” |
+| o3 | Delivery Time | minutes | down | performance | duration | productivity_time | worker | administrative timestamps from the app | p. 54 ✓ “Delivery Time: minutes from restaurant pickup to customer delivery” |
+| o4 | Orders per Service Hour | orders per hour | up | performance | throughput | productivity_time | worker | calculated from the sum of average minutes spent in each stage | p. 42 ✓ “Orders per Service Hour measures orders completed per service hour, and is calculated as 60 /(t1 + t2 + t3)” |
+| o5 | Late Deliveries | count per 10,000 orders | down | performance | error_count | productivity_quality | worker | administrative system flag for deliveries beyond the expected window | p. 54 ✓ “Late Deliveries per 10k orders” |
+| o6 | Bad Ratings | count per week | down | performance | error_count | productivity_quality | worker | customer feedback button in the app | p. 54 ✓ “Bad Ratings per Week” |
+| o7 | Hours Online | hours | neutral | behaviour |  | other | worker | time the worker is logged into the app | p. 54 ✓ “Hours Online, in hours per week” |
+| o8 | Work Days | days | neutral | behaviour |  | other | worker | administrative count of active days per week | p. 54 ✓ “Work Days per week” |
+| o9 | Attrition | indicator | down | labour_market |  | employment_hiring | worker | proxy based on having 0 orders for 8 weeks in a row | p. 54 ✓ “Driver attrites from the Platform, 0 or 1” |
+| o10 | Total Orders | orders per week | up | performance | output_count | productivity_time | worker | administrative count of completed deliveries | p. 54 ✓ “Total Orders” |
+| o11 | Driver Income | CNY per week | up | labour_market |  | wages_earnings | worker | estimated using piece rate and completed orders | p. 54 ✓ “Driver Income, in CNY per week” |
+| o12 | Hourly Wage | CNY per hour | up | labour_market |  | wages_earnings | worker | total income divided by hours online | p. 54 ✓ “Hourly Wage, in CNY per hour” |
+| o13 | Hourly Wage excluding penalties | CNY per hour | up | labour_market |  | wages_earnings | worker | wage constructed without bad rating monetary deductions | p. 54 ✓ “Hourly Wage, excluding any bad rating penalties from income, in CNY per hour” |
+| o14 | Platform Profits | CNY per week | up | performance |  | other | worker | per-order profit times completed orders, minus onboarding and bad ratings cost | p. 54 ✓ “Platform Profits from a driver, in CNY per week” |
+| o15 | DHH worker entry | percent change | up | labour_market |  | employment_hiring | worker | group-by-week design of new registrations | p. 25 ✓ “examine the impact of the tool on entry of DHH workers onto the Platform, using a group-by-week design” |
+| o16 | Worker surplus | percent of pre-TTS earnings | up | labour_market |  | wages_earnings | worker | sufficient-statistic calculation based on changes in wages and hours | p. 55 ✓ “Worker surplus, % of pre-TTS earnings” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O_OAT | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Order Acceptance Time, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E2 | T1 | T1 vs C | O_PT | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Pickup Time, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E3 | T1 | T1 vs C | O_DT | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E4 | T1 | T1 vs C | O_LD | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E5 | T1 | T1 vs C | O_BR | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E6 | T1 | T1 vs C | O_OSH | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E7 | T1 | T1 vs C | O_HO | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E8 | T1 | T1 vs C | O_WD | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E9 | T1 | T1 vs C | O_ATT | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E10 | T1 | T1 vs C | O_ORD | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E11 | T1 | T1 vs C | O_INC | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E12 | T1 | T1 vs C | O_INCH | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income (hours data sample), for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E13 | T1 | T1 vs C | O_HW | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E14 | T1 | T1 vs C | O_HWP | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage excluding penalties, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E15 | T1 | T1 vs C | O_PROF | full sample | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for full sample, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E16 | T1 | T1 vs C | O_ORD | Team workers | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Team workers, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E17 | T1 | T1 vs C | O_ORD | Gig workers | Pre-TTS | ai_vs_no_ai |  | Figure 1 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Gig workers, at Pre-TTS | p. 44 ✓ “figure visually summarizes gaps between DHH and non-disabled workers during the pre-TTS period” |
-| E18 | T1 | T1 vs C | O_OAT | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Order Acceptance Time, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E19 | T1 | T1 vs C | O_PT | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Pickup Time, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E20 | T1 | T1 vs C | O_DT | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E21 | T1 | T1 vs C | O_LD | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E22 | T1 | T1 vs C | O_BR | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E23 | T1 | T1 vs C | O_OSH | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E24 | T1 | T1 vs C | O_HO | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E25 | T1 | T1 vs C | O_WD | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E26 | T1 | T1 vs C | O_ATT | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E27 | T1 | T1 vs C | O_ORD | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E28 | T1 | T1 vs C | O_INC | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E29 | T1 | T1 vs C | O_INCH | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income (hours data sample), for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E30 | T1 | T1 vs C | O_HW | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E31 | T1 | T1 vs C | O_HWP | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage excluding penalties, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E32 | T1 | T1 vs C | O_PROF | full sample | DiD (post vs pre) | ai_vs_no_ai |  | Figure 3 | In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for full sample, at DiD (post vs pre) | p. 46 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
-| E33 | T1 | T1 vs C | O_ORD | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 4 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at event months -6 to +10 | p. 47 ✗ “This figure presents an event study analysis of the introduction of the TTS tool on productivity variables.” |
-| E34 | T1 | T1 vs C | O_DT | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 4 | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at event months -6 to +10 | p. 47 ✗ “This figure presents an event study analysis of the introduction of the TTS tool on productivity variables.” |
-| E35 | T1 | T1 vs C | O_BR | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 4 | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at event months -6 to +10 | p. 47 ✗ “This figure presents an event study analysis of the introduction of the TTS tool on productivity variables.” |
-| E36 | T1 | T1 vs C | O_LD | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 4 | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for full sample, at event months -6 to +10 | p. 47 ✗ “This figure presents an event study analysis of the introduction of the TTS tool on productivity variables.” |
-| E37 | T1 | T1 vs C | O_HO | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 5 | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for full sample, at event months -6 to +10 | p. 48 ✓ “to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online, income, wages, and on Platform profits from DHH workers. All these” |
-| E38 | T1 | T1 vs C | O_INC | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 5 | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for full sample, at event months -6 to +10 | p. 48 ✓ “to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online, income, wages, and on Platform profits from DHH workers. All these” |
-| E39 | T1 | T1 vs C | O_HW | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 5 | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for full sample, at event months -6 to +10 | p. 48 ✓ “to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online, income, wages, and on Platform profits from DHH workers. All these” |
-| E40 | T1 | T1 vs C | O_PROF | full sample | event months -6 to +10 | ai_vs_no_ai |  | Figure 5 | In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for full sample, at event months -6 to +10 | p. 48 ✓ “to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online, income, wages, and on Platform profits from DHH workers. All these” |
-| E41 | T1 | T1 vs C | O_OAT | full sample | tenure months 1 to 12 (pre-TTS) | ai_vs_no_ai |  | Figure 2 | In Food delivery work, DHH workers versus Non-disabled workers on Order Acceptance Time, for full sample, at tenure months 1 to 12 (pre-TTS) | p. 45 ✓ “This figure examines how mean worker speed at different stages of the delivery process varies with worker tenure on the Platform.” |
-| E42 | T1 | T1 vs C | O_PT | full sample | tenure months 1 to 12 (pre-TTS) | ai_vs_no_ai |  | Figure 2 | In Food delivery work, DHH workers versus Non-disabled workers on Pickup Time, for full sample, at tenure months 1 to 12 (pre-TTS) | p. 45 ✓ “This figure examines how mean worker speed at different stages of the delivery process varies with worker tenure on the Platform.” |
-| E43 | T1 | T1 vs C | O_DT | full sample | tenure months 1 to 12 (pre-TTS) | ai_vs_no_ai |  | Figure 2 | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at tenure months 1 to 12 (pre-TTS) | p. 45 ✓ “This figure examines how mean worker speed at different stages of the delivery process varies with worker tenure on the Platform.” |
-| E44 | T1 | T1 vs C | O_ORD | full sample | tenure months 1 to 12 (pre-TTS) | ai_vs_no_ai |  | Figure 6 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at tenure months 1 to 12 (pre-TTS) | p. 49 ✗ “This figure plots the average number of orders completed as a function of months of tenure before and after the introduction of the TTS tool.” |
-| E45 | T1 | T1 vs C | O_ORD | full sample | tenure months 1 to 12 (post-TTS) | ai_vs_no_ai |  | Figure 6 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at tenure months 1 to 12 (post-TTS) | p. 49 ✗ “This figure plots the average number of orders completed as a function of months of tenure before and after the introduction of the TTS tool.” |
-| E46 | T1 | T1 vs C | O_BR | full sample | tenure months 1 to 12 (pre-TTS) | ai_vs_no_ai |  | Figure 7 | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at tenure months 1 to 12 (pre-TTS) | p. 18 ✓ “This figure plots the average bad ratings per 10,000 orders as a function of months of tenure before and after the TTS tool.” |
-| E47 | T1 | T1 vs C | O_BR | full sample | tenure months 1 to 12 (post-TTS) | ai_vs_no_ai |  | Figure 7 | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at tenure months 1 to 12 (post-TTS) | p. 18 ✓ “This figure plots the average bad ratings per 10,000 orders as a function of months of tenure before and after the TTS tool.” |
-| E48 | T1 | T1 vs C | O_ATT | full sample | weeks since registration (pre-TTS) | ai_vs_no_ai |  | Figure 8 | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at weeks since registration (pre-TTS) | p. 51 ✗ “This figure shows survival curves, measuring the fraction of workers remaining active on the Platform over time.” |
-| E49 | T1 | T1 vs C | O_ATT | full sample | weeks since registration (post-TTS) | ai_vs_no_ai |  | Figure 8 | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at weeks since registration (post-TTS) | p. 51 ✗ “This figure shows survival curves, measuring the fraction of workers remaining active on the Platform over time.” |
-| E50 | T1 | T1 vs C | O_ORD | Profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E51 | T1 | T1 vs C | O_BR | Profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E52 | T1 | T1 vs C | O_INC | Profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E53 | T1 | T1 vs C | O_HW | Profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E54 | T1 | T1 vs C | O_ATT | Profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E55 | T1 | T1 vs C | O_DT | Profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E56 | T1 | T1 vs C | O_OSH | Profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for Profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E57 | T1 | T1 vs C | O_ORD | Non-profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Non-profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E58 | T1 | T1 vs C | O_BR | Non-profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Non-profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E59 | T1 | T1 vs C | O_INC | Non-profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Non-profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E60 | T1 | T1 vs C | O_HW | Non-profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Non-profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E61 | T1 | T1 vs C | O_ATT | Non-profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Non-profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E62 | T1 | T1 vs C | O_DT | Non-profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Non-profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E63 | T1 | T1 vs C | O_OSH | Non-profound HL | DiD (post vs pre) | ai_vs_no_ai |  | Figure 9 | In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for Non-profound HL, at DiD (post vs pre) | p. 52 ✗ “This figure examines how impacts of the TTS tool vary according to disability severity, specifically for profound HL vs. non-profound HL workers.” |
-| E64 | T1 | T1 vs C | O_BR | Profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E65 | T1 | T1 vs C | O_LD | Profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E66 | T1 | T1 vs C | O_HO | Profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E67 | T1 | T1 vs C | O_ORD | Profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E68 | T1 | T1 vs C | O_INC | Profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E69 | T1 | T1 vs C | O_PROF | Profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for Profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E70 | T1 | T1 vs C | O_HW | Profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E71 | T1 | T1 vs C | O_BR | Non-profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Non-profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E72 | T1 | T1 vs C | O_LD | Non-profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Non-profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E73 | T1 | T1 vs C | O_HO | Non-profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Non-profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E74 | T1 | T1 vs C | O_ORD | Non-profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Non-profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E75 | T1 | T1 vs C | O_INC | Non-profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Non-profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E76 | T1 | T1 vs C | O_PROF | Non-profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for Non-profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E77 | T1 | T1 vs C | O_HW | Non-profound HL | Pre-TTS | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Non-profound HL, at Pre-TTS | p. 20 ✓ “Figure A.4 presents heterogeneity in pre-TTS outcome differences according to disability severity.” |
-| E78 | T1 | T1 vs C | O_DT | Team workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Team workers, at DiD (post vs pre) | p. 24 ✓ “reductions in delivery time are pronounced and economically similar for both gig workers and team workers.” |
-| E79 | T1 | T1 vs C | O_DT | Gig workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Gig workers, at DiD (post vs pre) | p. 24 ✓ “reductions in delivery time are pronounced and economically similar for both gig workers and team workers.” |
-| E80 | T1 | T1 vs C | O_LD | Team workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Team workers, at DiD (post vs pre) | p. 24 ✓ “Reductions in late deliveries are pronounced for team workers but not statistically significant for gig workers” |
-| E81 | T1 | T1 vs C | O_LD | Gig workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Gig workers, at DiD (post vs pre) | p. 24 ✓ “Reductions in late deliveries are pronounced for team workers but not statistically significant for gig workers” |
-| E82 | T1 | T1 vs C | O_HO | Team workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Team workers, at DiD (post vs pre) | p. 25 ✓ “Effects on labor supply and retention are present in both gig and team workers, as seen in Figure A.5.” |
-| E83 | T1 | T1 vs C | O_HO | Gig workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Gig workers, at DiD (post vs pre) | p. 25 ✓ “Effects on labor supply and retention are present in both gig and team workers, as seen in Figure A.5.” |
-| E84 | T1 | T1 vs C | O_ATT | Team workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Team workers, at DiD (post vs pre) | p. 25 ✓ “Effects on labor supply and retention are present in both gig and team workers, as seen in Figure A.5.” |
-| E85 | T1 | T1 vs C | O_ATT | Gig workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Gig workers, at DiD (post vs pre) | p. 25 ✓ “Effects on labor supply and retention are present in both gig and team workers, as seen in Figure A.5.” |
-| E86 | T1 | T1 vs C | O_ORD | Team workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Team workers, at DiD (post vs pre) | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%)” |
-| E87 | T1 | T1 vs C | O_ORD | Gig workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Gig workers, at DiD (post vs pre) | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%)” |
-| E88 | T1 | T1 vs C | O_HW | Team workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Team workers, at DiD (post vs pre) | p. 26 ✓ “Wage gains tend to be concentrated among team workers; gig workers see smaller hourly wage gains” |
-| E89 | T1 | T1 vs C | O_HW | Gig workers | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Gig workers, at DiD (post vs pre) | p. 26 ✓ “Wage gains tend to be concentrated among team workers; gig workers see smaller hourly wage gains” |
-| E90 | T1 | T1 vs C | O_LD | high unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for high unemployment regions, at DiD (post vs pre) | p. 30 ✓ “The tool has no effect on late deliveries in high unemployment regions, while it reduces DHH late deliveries by 14% in low unemployment regions.” |
-| E91 | T1 | T1 vs C | O_LD | low unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for low unemployment regions, at DiD (post vs pre) | p. 30 ✓ “The tool has no effect on late deliveries in high unemployment regions, while it reduces DHH late deliveries by 14% in low unemployment regions.” |
-| E92 | T1 | T1 vs C | O_HO | high unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for high unemployment regions, at DiD (post vs pre) | p. 30 ✓ “there is no effect of the tool on DHH hours online, work days, or orders in high unemployment regions, but sizable improvements in all these dimensions in low unemployment regions.” |
-| E93 | T1 | T1 vs C | O_HO | low unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for low unemployment regions, at DiD (post vs pre) | p. 30 ✓ “there is no effect of the tool on DHH hours online, work days, or orders in high unemployment regions, but sizable improvements in all these dimensions in low unemployment regions.” |
-| E94 | T1 | T1 vs C | O_WD | high unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for high unemployment regions, at DiD (post vs pre) | p. 30 ✓ “there is no effect of the tool on DHH hours online, work days, or orders in high unemployment regions, but sizable improvements in all these dimensions in low unemployment regions.” |
-| E95 | T1 | T1 vs C | O_WD | low unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for low unemployment regions, at DiD (post vs pre) | p. 30 ✓ “there is no effect of the tool on DHH hours online, work days, or orders in high unemployment regions, but sizable improvements in all these dimensions in low unemployment regions.” |
-| E96 | T1 | T1 vs C | O_ORD | high unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for high unemployment regions, at DiD (post vs pre) | p. 30 ✓ “there is no effect of the tool on DHH hours online, work days, or orders in high unemployment regions, but sizable improvements in all these dimensions in low unemployment regions.” |
-| E97 | T1 | T1 vs C | O_ORD | low unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for low unemployment regions, at DiD (post vs pre) | p. 30 ✓ “there is no effect of the tool on DHH hours online, work days, or orders in high unemployment regions, but sizable improvements in all these dimensions in low unemployment regions.” |
-| E98 | T1 | T1 vs C | O_INC | high unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for high unemployment regions, at DiD (post vs pre) | p. 30 ✓ “DHH driver income increases by 17% in low unemployment regions, but is not significantly affected in high unemployment regions.” |
-| E99 | T1 | T1 vs C | O_INC | low unemployment regions | DiD (post vs pre) | ai_vs_no_ai |  |  | In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for low unemployment regions, at DiD (post vs pre) | p. 30 ✓ “DHH driver income increases by 17% in low unemployment regions, but is not significantly affected in high unemployment regions.” |
-| E100 | T1 | T1 vs C2 | O_ENT | full sample | post vs pre | pre_vs_post |  |  | In Food delivery work, DHH workers versus DHH workers (Pre-TTS) on DHH Worker Entry, for full sample, at post vs pre | p. 28 ✓ “E.3 shows that the tool increases entry of DHH workers by 27.5” |
+| e1 | T1 | T1 vs C | o1 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Order Acceptance Time | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e2 | T1 | T1 vs C | o2 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Pickup Time | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e3 | T1 | T1 vs C | o3 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Delivery Time | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e4 | T1 | T1 vs C | o4 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Orders per Service Hour | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e5 | T1 | T1 vs C | o5 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Late Deliveries | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e6 | T1 | T1 vs C | o6 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Bad Ratings | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e7 | T1 | T1 vs C | o7 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Hours Online | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e8 | T1 | T1 vs C | o8 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Work Days | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e9 | T1 | T1 vs C | o9 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Attrition | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e10 | T1 | T1 vs C | o10 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Total Orders | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e11 | T1 | T1 vs C | o11 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Driver Income | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e12 | T1 | T1 vs C | o12 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Hourly Wage | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e13 | T1 | T1 vs C | o13 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Hourly Wage excluding penalties | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e14 | T1 | T1 vs C | o14 | full sample |  | ai_vs_no_ai |  | Figure 3 | In t1, t1 versus c1 on Platform Profits | p. 44 ✓ “This figure shows DiD estimates of the impact of the TTS tool on DHH workers.” |
+| e15 | T1 | T1 vs C | o15 | full sample |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on DHH worker entry | p. 26 ✓ “the tool increases entry of DHH workers by 27.5%” |
+| e16 | T1 | T1 vs C | o16 | full sample |  | ai_vs_no_ai |  | Table 4 | In t1, t1 versus c1 on Worker surplus | p. 55 ✓ “The table reports the welfare gain to DHH workers from the TTS tool” |
+| e17 | T1 | T1 vs C | o16 | Workers present pre- and post-TTS |  | ai_vs_no_ai |  | Table 4 | In t1, t1 versus c1 on Worker surplus, for Workers present pre- and post-TTS | p. 55 ✓ “The table reports the welfare gain to DHH workers from the TTS tool” |
+| e18 | T1 | T1 vs C | o16 | Profound HL |  | ai_vs_no_ai |  | Table 4 | In t1, t1 versus c1 on Worker surplus, for Profound HL | p. 55 ✓ “The table reports the welfare gain to DHH workers from the TTS tool” |
+| e19 | T1 | T1 vs C | o16 | Non-profound HL |  | ai_vs_no_ai |  | Table 4 | In t1, t1 versus c1 on Worker surplus, for Non-profound HL | p. 55 ✓ “The table reports the welfare gain to DHH workers from the TTS tool” |
+| e20 | T1 | T1 vs C | o10 | Profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Total Orders, for Profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e21 | T1 | T1 vs C | o10 | Non-profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Total Orders, for Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e22 | T1 | T1 vs C | o10 | Profound HL vs Non-profound HL |  | interaction |  | Figure 9 | In t1, t1 versus c1 on Total Orders, for Profound HL vs Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e23 | T1 | T1 vs C | o6 | Profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Bad Ratings, for Profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e24 | T1 | T1 vs C | o6 | Non-profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Bad Ratings, for Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e25 | T1 | T1 vs C | o6 | Profound HL vs Non-profound HL |  | interaction |  | Figure 9 | In t1, t1 versus c1 on Bad Ratings, for Profound HL vs Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e26 | T1 | T1 vs C | o11 | Profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Driver Income, for Profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e27 | T1 | T1 vs C | o11 | Non-profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Driver Income, for Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e28 | T1 | T1 vs C | o11 | Profound HL vs Non-profound HL |  | interaction |  | Figure 9 | In t1, t1 versus c1 on Driver Income, for Profound HL vs Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e29 | T1 | T1 vs C | o12 | Profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Hourly Wage, for Profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e30 | T1 | T1 vs C | o12 | Non-profound HL |  | ai_vs_no_ai |  | Figure 9 | In t1, t1 versus c1 on Hourly Wage, for Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e31 | T1 | T1 vs C | o12 | Profound HL vs Non-profound HL |  | interaction |  | Figure 9 | In t1, t1 versus c1 on Hourly Wage, for Profound HL vs Non-profound HL | p. 50 ✓ “This figure examines how impacts of the TTS tool vary according to disability severity.” |
+| e32 | T1 | T1 vs C | o10 | Team worker |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Total Orders, for Team worker | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%)” |
+| e33 | T1 | T1 vs C | o10 | Gig worker |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Total Orders, for Gig worker | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%)” |
+| e34 | T1 | T1 vs C | o10 | Gig worker vs Team worker |  | interaction |  |  | In t1, t1 versus c1 on Total Orders, for Gig worker vs Team worker | p. 26 ✓ “though the difference by work model is not significant ( p = 0.29).” |
+| e35 | T1 | T1 vs C | o3 | Team worker |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Delivery Time, for Team worker | p. 24 ✓ “reductions in delivery time are pronounced and economically similar for both gig workers and team workers.” |
+| e36 | T1 | T1 vs C | o3 | Gig worker |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Delivery Time, for Gig worker | p. 24 ✓ “reductions in delivery time are pronounced and economically similar for both gig workers and team workers.” |
+| e37 | T1 | T1 vs C | o5 | High unemployment region |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Late Deliveries, for High unemployment region | p. 30 ✓ “The tool has no effect on late deliveries in high unemployment regions, while it reduces DHH late deliveries by 14% in low unemployment regions.” |
+| e38 | T1 | T1 vs C | o5 | Low unemployment region |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Late Deliveries, for Low unemployment region | p. 30 ✓ “The tool has no effect on late deliveries in high unemployment regions, while it reduces DHH late deliveries by 14% in low unemployment regions.” |
+| e39 | T1 | T1 vs C | o5 | Low unemployment region vs High unemployment region |  | interaction |  |  | In t1, t1 versus c1 on Late Deliveries, for Low unemployment region vs High unemployment region | p. 30 ✓ “we observe a significantly more beneficial effect in low unemployment rate regions.” |
+| e40 | T1 | T1 vs C | o10 | Workers present pre- and post-TTS |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Total Orders, for Workers present pre- and post-TTS | p. 32 ✓ “we perform our DiD analysis restricting the sample to a panel of “stayer” workers... weekly orders and income rise by 10%, while bad ratings fall by 20%.” |
+| e41 | T1 | T1 vs C | o11 | Workers present pre- and post-TTS |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Driver Income, for Workers present pre- and post-TTS | p. 32 ✓ “we perform our DiD analysis restricting the sample to a panel of “stayer” workers... weekly orders and income rise by 10%, while bad ratings fall by 20%.” |
+| e42 | T1 | T1 vs C | o6 | Workers present pre- and post-TTS |  | ai_vs_no_ai |  |  | In t1, t1 versus c1 on Bad Ratings, for Workers present pre- and post-TTS | p. 32 ✓ “we perform our DiD analysis restricting the sample to a panel of “stayer” workers... weekly orders and income rise by 10%, while bad ratings fall by 20%.” |
+| e43 | T1 | T1 vs C | o10 | full sample | month 1 | ai_vs_no_ai |  | Figure 4 | In t1, t1 versus c1 on Total Orders, at month 1 | p. 45 ✓ “This figure presents an event study analysis of the introduction of the TTS tool” |
+| e44 | T1 | T1 vs C | o7 | full sample | month 1 | ai_vs_no_ai |  | Figure 5 | In t1, t1 versus c1 on Hours Online, at month 1 | p. 46 ✓ “This figure is similar to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online” |
+| e45 | T1 | T1 vs C | o11 | full sample | month 1 | ai_vs_no_ai |  | Figure 5 | In t1, t1 versus c1 on Driver Income, at month 1 | p. 46 ✓ “This figure is similar to Figure 4, but examines the effects of the TTS tool on DHH workers’ hours online” |
 
 ## b. The exhibits as printed
 
@@ -377,7 +321,7 @@ This figure examines how impacts of the TTS tool vary according to disability se
 - p. 17 ✓ “Overall, DHH workers do 1.9% fewer orders per service hour than non-disabled workers.” — overall efficiency gap for DHH workers
 - p. 17 ✓ “Figure 1 shows that DHH workers have 9% more late deliveries, defined as deliveries beyond the expected window, than non-disabled workers.” — DHH gap in late deliveries
 - p. 17 ✓ “This works out to DHH workers having an extra 33 late deliveries per 10,000 orders.” — absolute difference in late deliveries for DHH
-- p. 20 ✓ “workers receive more bad ratings than non-disabled workers: 0.15 per week versus 0.10, a gap of 47% relative to the non-disabled mean” — DHH gap in bad rating weekly frequency
+- p. 17 ✓ “DHH workers receive more bad ratings than non-disabled workers: 0.15 per week versus 0.10, a gap of 47% relative to the non-disabled mean.” — DHH gap in bad rating weekly frequency
 - p. 18 ✓ “Figure 1 shows that DHH workers work 4.9% more hours per week than non-disabled workers, conditional on controls, equivalent to an extra two hours per week.” — DHH gap in weekly hours online
 - p. 18 ✓ “However, days worked per week—which does not suffer from missing data—points to the same conclusion: DHH workers work 4.3% more days per week (s.e. = 1.0%), equivalent to an extra 0.2 days per week.” — DHH gap in work days per week
 - p. 18 ✓ “Beyond working more hours and days, Figure 1 shows that DHH workers are 41% less likely to quit the Platform than non-disabled workers, conditional on observables, in a linear probability model.” — DHH gap in attrition likelihood
@@ -387,7 +331,7 @@ This figure examines how impacts of the TTS tool vary according to disability se
 - p. 19 ✓ “Among gig drivers, the difference is 0.7% and statistically insignificant.” — DHH order gap among gig drivers
 - p. 19 ✓ “Figure 1 shows that, in line with doing more orders per week, DHH workers earn 5.4% more in weekly gross income relative to non-disabled workers.” — DHH gap in weekly gross income
 - p. 19 ✓ “Not accounting for bad rating penalties, disabled workers earn 9.4% lower hourly wages.” — DHH hourly wage gap without penalty
-- p. 21 ✓ “When penalties from bad ratings are incorporated, the hourly wage gap widens slightly to 27Weekly” — DHH hourly wage gap with penalty
+- p. 19 ✓ “When penalties from bad ratings are incorporated, the hourly wage gap widens slightly to 10.2%.” — DHH hourly wage gap with penalty
 - p. 20 ✓ “These estimates are broadly in line with those in Forth and Jones (2025), who estimate a disability hourly pay gap of 6.8% within firm for a representative sample of firms in England and Wales.” — benchmark disability pay gap
 - p. 20 ✓ “Overall, that DHH workers have more bad ratings only accounts for about one-tenth of the 10% wage gap.” — impact of bad ratings on wage gap
 - p. 20 ✓ “Estimated hourly wage gaps range from 2.4% to 3.9%, with the lower end from column (3), which controls for occupation and industry fixed effects and is thus most analogous to our within-Platform analyses.” — benchmark US disability wage gaps
@@ -411,7 +355,7 @@ This figure examines how impacts of the TTS tool vary according to disability se
 - p. 25 ✓ “The tool increases DHH weekly hours online by 10.6%, roughly tripling the pre-TTS hours gap of 4.9%.” — tool's impact on weekly hours online
 - p. 25 ✓ “The tool increases work days per week by 3.5%, which is significant, but most of the increase in hours comes from an increase in hours per day.” — tool's impact on work days per week
 - p. 25 ✓ “The tool further reduces DHH attrition from the Platform by 21%, further expanding the pre-TTS gap of 41% by half.” — tool's impact on reducing attrition
-- p. 28 ✓ “E.3 shows that the tool increases entry of DHH workers by 27.5” — tool's impact on new DHH worker entry
+- p. 25 ✓ “Appendix E.3 shows that the tool increases entry of DHH workers by 27.5%.” — tool's impact on new DHH worker entry
 - p. 26 ✓ “Figure 3 shows that the tool increases DHH weekly orders by 11%.” — tool's impact on completed orders
 - p. 26 ✓ “Pre-TTS, DHH workers do 5% more orders than non-disabled workers, so the tool extends this initial advantage.” — baseline order advantage vs total impact
 - p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%), though the difference by work model is not significant ( p = 0.29).” — differential order volume effects by work model
@@ -444,667 +388,356 @@ This figure examines how impacts of the TTS tool vary according to disability se
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Food delivery work, DHH workers versus Non-disabled workers on Order Acceptance Time, for full sample, at Pre-TTS
+### e1 — In t1, t1 versus c1 on Order Acceptance Time
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | text | Regression with controls |  |  |  |  |  |  |  | 3.4% | 3.4 | percent_change | percent |  |  |  |  |  | worker | p. 16 ✓ “For the initial stage of order acceptance (i.e., from order initiation by the consumer to order assignment or acceptance by the worker), DHH workers take 3.4% longer than non-disabled workers.” |  |
+| est_e1_1 | main | text | DiD regression |  | 3.37 |  |  |  |  |  | -0.8% | -0.8 | regression_coefficient | percent |  |  |  |  |  | worker | p. 24 ✓ “There is also a small 0.8% reduction in order acceptance time and no meaningful effect on pickup time.” |  |
 
-*Why E1_main is the main estimate:* Main estimate cited in the text for this outcome
+*Why est_e1_1 is the main estimate:* Main result quoted in text
 
-### E2 — In Food delivery work, DHH workers versus Non-disabled workers on Pickup Time, for full sample, at Pre-TTS
+### e2 — In t1, t1 versus c1 on Pickup Time
+
+*No estimate mapped.*
+
+### e3 — In t1, t1 versus c1 on Delivery Time
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | text | Regression with controls |  |  |  |  |  |  |  | 0.6% | -0.6 | percent_change | percent |  |  |  | highly statistically insignificant |  | worker | p. 16 ✓ “For the second stage of pickup (i.e., from order acceptance to picking up the order at the restaurant), there is no difference between DHH and non-disabled workers. DHH workers are actually 0.6% faster, but it is highly statistically insignificant.” |  |
+| est_e3_1 | main | text | DiD regression |  | 14.18 |  |  |  |  |  | -3.5% | -3.5 | regression_coefficient | percent |  |  |  |  |  | worker | p. 24 ✓ “Delivery time decreases by 3.5% for DHH workers, closing roughly 3/4 of the pre-TTS gap of 4.5%.” |  |
+| est_e3_2 | robustness | text | DiD restricted to sample with hours data |  |  |  |  |  |  |  | -2.6% | -2.6 | regression_coefficient | percent |  |  |  |  |  | worker | p. 31 ✓ “In the restricted sample, the tool drives significant improvements: orders per week increase by 13%, weekly income rises by 13%, and delivery time decreases by 2 .6%.” |  |
 
-*Why E2_main is the main estimate:* Main estimate cited in the text for this outcome
+*Why est_e3_1 is the main estimate:* Main result quoted in text
 
-### E3 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_main | main | text | Regression with controls |  |  |  |  |  |  |  | 4.5% | 4.5 | percent_change | percent |  |  |  |  |  | worker | p. 17 ✓ “The largest gap occurs in the final stage, from leaving the restaurant to delivering the order to the customer: DHH workers take 4.5% longer, which is about 40 seconds more.” |  |
-
-*Why E3_main is the main estimate:* Main estimate cited in the text for this outcome
-
-### E4 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for full sample, at Pre-TTS
+### e4 — In t1, t1 versus c1 on Orders per Service Hour
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | text | Regression with controls |  |  |  |  |  |  |  | 9% | 9.0 | percent_change | percent |  |  |  |  |  | worker | p. 17 ✓ “Figure 1 shows that DHH workers have 9% more late deliveries, defined as deliveries beyond the expected window, than non-disabled workers.” |  |
-| E4_supp | supporting | text | Levels |  |  |  |  |  |  |  | 33 | 33.0 | mean_difference | late deliveries |  |  |  |  |  |  | p. 17 ✓ “This works out to DHH workers having an extra 33 late deliveries per 10,000 orders.” |  |
+| est_e4_1 | main | text | DiD regression |  |  |  |  |  |  |  | 1.6% | 1.6 | regression_coefficient | percent |  |  |  |  |  | worker | p. 24 ✓ “Figure 3 shows that the tool led to an improvement in DHH worker speed, with orders per service hour increasing by 1.6%.” |  |
+| est_e4_2 | robustness | text | DiD excluding transition period |  |  |  |  |  |  |  | 2.1% | 2.1 | regression_coefficient | percent |  |  |  |  |  | worker | p. 34 ✓ “The reduction in bad ratings intensifies from 22% to 25%, the increase in output per hour grows from 1.6% to 2.1%, and the increases in weekly orders and income each grow from 11% to 13%.” |  |
 
-*Why E4_main is the main estimate:* Main percent difference representing the exhibit
+*Why est_e4_1 is the main estimate:* Main result quoted in text
 
-### E5 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | text | Regression with controls |  |  |  |  |  |  |  | 31% | 31.0 | percent_change | percent |  |  |  |  |  | worker | p. 24 ✓ “This closes roughly 2/3 of the pre-TTS gap of 31%.” |  |
-| E5_supp | supporting | text | Raw comparison |  | 0.1 |  |  | 0.15 |  |  | 47% | 47.0 | percent_change | percent |  |  |  |  |  |  | p. 20 ✓ “workers receive more bad ratings than non-disabled workers: 0.15 per week versus 0.10, a gap of 47% relative to the non-disabled mean” |  |
-
-*Why E5_main is the main estimate:* Main estimate represented in Figure 1
-
-### E6 — In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for full sample, at Pre-TTS
+### e5 — In t1, t1 versus c1 on Late Deliveries
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | text | Regression with controls |  |  |  |  |  |  |  | 1.9% | -1.9 | percent_change | percent |  |  |  |  |  | worker | p. 17 ✓ “Overall, DHH workers do 1.9% fewer orders per service hour than non-disabled workers.” |  |
+| est_e5_1 | main | text | DiD regression |  | 416.44 |  |  |  |  |  | -11% | -11 | regression_coefficient | percent |  |  |  |  |  | worker | p. 24 ✓ “The impact of the tool on substantially late deliveries is even larger, with an 11% reduction for DHH workers.” |  |
 
-*Why E6_main is the main estimate:* Main estimate cited in the text
+*Why est_e5_1 is the main estimate:* Main result quoted in text
 
-### E7 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for full sample, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | text | Regression with controls |  |  |  |  |  |  |  | 4.9% | 4.9 | percent_change | percent | 4.4 |  |  |  |  | worker | p. 18 ✓ “Figure 1 shows that DHH workers work 4.9% more hours per week than non-disabled workers, conditional on controls, equivalent to an extra two hours per week.” |  |
-
-*Why E7_main is the main estimate:* Main percent difference describing the exhibit
-
-### E8 — In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for full sample, at Pre-TTS
+### e6 — In t1, t1 versus c1 on Bad Ratings
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_main | main | text | Regression with controls |  |  |  |  |  |  |  | 4.3% | 4.3 | percent_change | percent | 1.0 |  |  |  |  | worker | p. 18 ✓ “DHH workers work 4.3% more days per week (s.e. = 1.0%), equivalent to an extra 0.2 days per week.” |  |
+| est_e6_1 | main | text | DiD regression |  | 0.093 |  |  |  |  |  | -22% | -22 | regression_coefficient | percent |  |  |  |  |  | worker | p. 24 ✓ “Figure 3 shows the tool has a large effect on bad ratings, reducing them by 22%.” |  |
+| est_e6_2 | robustness | text | DiD in matched sample |  |  |  |  |  |  |  | -20% | -20 | regression_coefficient | percent |  |  |  |  |  | worker | p. 32 ✓ “Using the resulting sample of 2,354 DHH and 2,354 non-disabled workers, we re-do our DiD in the matched sample. ... We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
+| est_e6_3 | robustness | text | DiD excluding transition period |  |  |  |  |  |  |  | -25% | -25 | regression_coefficient | percent |  |  |  |  |  | worker | p. 34 ✓ “The reduction in bad ratings intensifies from 22% to 25%, the increase in output per hour grows from 1.6% to 2.1%, and the increases in weekly orders and income each grow from 11% to 13%.” |  |
 
-*Why E8_main is the main estimate:* Main percent difference from text
+*Why est_e6_1 is the main estimate:* Main result quoted in text
 
-### E9 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_main | main | text | Linear probability model with controls |  |  |  |  |  |  |  | 41% | -41.0 | percent_change | percent |  |  |  |  |  | worker | p. 18 ✓ “Figure 1 shows that DHH workers are 41% less likely to quit the Platform than non-disabled workers, conditional on observables, in a linear probability model.” |  |
-
-*Why E9_main is the main estimate:* Main estimate cited from Figure 1
-
-### E10 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at Pre-TTS
+### e7 — In t1, t1 versus c1 on Hours Online
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_main | main | text | Regression with controls |  |  |  |  |  |  |  | 5.3% | 5.3 | percent_change | percent |  |  |  |  |  | worker | p. 19 ✓ “DHH workers do 5.3% more orders than non-disabled workers, equivalent to an extra 8 orders per week.” |  |
+| est_e7_1 | main | text | DiD regression |  | 40.42 |  |  |  |  |  | 10.6% | 10.6 | regression_coefficient | percent |  |  |  |  |  | worker | p. 25 ✓ “The tool increases DHH weekly hours online by 10.6%, roughly tripling the pre-TTS hours gap of 4.9%.” |  |
 
-*Why E10_main is the main estimate:* Main percentage estimate from text
+*Why est_e7_1 is the main estimate:* Main result quoted in text
 
-### E11 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for full sample, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_main | main | text | Regression with controls |  |  |  |  |  |  |  | 5.4% | 5.4 | percent_change | percent |  |  |  |  |  | worker | p. 19 ✓ “Figure 1 shows that, in line with doing more orders per week, DHH workers earn 5.4% more in weekly gross income relative to non-disabled workers.” |  |
-
-*Why E11_main is the main estimate:* Main estimate from text describing Figure 1
-
-### E12 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income (hours data sample), for full sample, at Pre-TTS
-
-*No estimate mapped.*
-
-### E13 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for full sample, at Pre-TTS
+### e8 — In t1, t1 versus c1 on Work Days
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | text | Regression with controls |  |  |  |  |  |  |  | 10% | -10.0 | percent_change | percent |  |  |  |  |  | worker | p. 5 ✓ “they earn 10% less per hour than non-disabled workers” |  |
+| est_e8_1 | main | text | DiD regression |  | 5.31 |  |  |  |  |  | 3.5% | 3.5 | regression_coefficient | percent |  |  |  |  |  | worker | p. 25 ✓ “The tool increases work days per week by 3.5%, which is significant, but most of the increase in hours comes from an increase in hours per day.” |  |
 
-*Why E13_main is the main estimate:* Main estimate from text describing Figure 1
+*Why est_e8_1 is the main estimate:* Main result quoted in text
 
-### E14 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage excluding penalties, for full sample, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | text | Regression with controls |  |  |  |  |  |  |  | 9.4% | -9.4 | percent_change | percent |  |  |  |  |  | worker | p. 19 ✓ “Not accounting for bad rating penalties, disabled workers earn 9.4% lower hourly wages.” |  |
-
-*Why E14_main is the main estimate:* Main estimate from text
-
-### E15 — In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for full sample, at Pre-TTS
+### e9 — In t1, t1 versus c1 on Attrition
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | text | Regression with controls |  |  |  |  |  |  |  | 12% | 12.0 | percent_change | percent |  |  |  |  |  | worker | p. 20 ✓ “Turning last to Platform profits, DHH workers generate 12% more profit per week than non-disabled workers.” |  |
+| est_e9_1 | main | text | Linear probability model |  | 0.077 |  |  |  |  |  | -21% | -21 | regression_coefficient | percent |  |  |  |  |  | worker | p. 25 ✓ “The tool further reduces DHH attrition from the Platform by 21%, further expanding the pre-TTS gap of 41% by half.” |  |
 
-*Why E15_main is the main estimate:* Main estimate from text
+*Why est_e9_1 is the main estimate:* Main result quoted in text
 
-### E16 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Team workers, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_main | main | text | Regression with controls for team workers |  |  |  |  |  |  |  | 8.7% | 8.7 | percent_change | percent |  |  |  |  |  | worker | p. 19 ✓ “Among team workers, DHH workers complete 8.7% more orders per week than non-disabled workers, about 18 additional orders.” |  |
-
-*Why E16_main is the main estimate:* Main estimate from text for subgroup
-
-### E17 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Gig workers, at Pre-TTS
+### e10 — In t1, t1 versus c1 on Total Orders
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | text | Regression with controls for gig workers |  |  |  |  |  |  |  | 0.7% | 0.7 | percent_change | percent |  |  |  | statistically insignificant |  | worker | p. 19 ✓ “Among gig drivers, the difference is 0.7% and statistically insignificant.” |  |
+| est_e10_1 | main | text | DiD regression |  | 152.39 |  |  |  |  |  | 11% | 11 | regression_coefficient | percent |  |  |  |  |  | worker | p. 26 ✓ “Figure 3 shows that the tool increases DHH weekly orders by 11%.” |  |
+| est_e10_2 | robustness | text | DiD restricted to sample with hours data |  |  |  |  |  |  |  | 13% | 13 | regression_coefficient | percent |  |  |  |  |  | worker | p. 31 ✓ “In the restricted sample, the tool drives significant improvements: orders per week increase by 13%, weekly income rises by 13%, and delivery time decreases by 2 .6%.” |  |
+| est_e10_3 | robustness | text | DiD in matched sample |  |  |  |  |  |  |  | 10% | 10 | regression_coefficient | percent |  |  |  |  |  | worker | p. 32 ✓ “Using the resulting sample of 2,354 DHH and 2,354 non-disabled workers, we re-do our DiD in the matched sample. ... We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
+| est_e10_4 | robustness | text | DiD excluding transition period |  |  |  |  |  |  |  | 13% | 13 | regression_coefficient | percent |  |  |  |  |  | worker | p. 34 ✓ “The reduction in bad ratings intensifies from 22% to 25%, the increase in output per hour grows from 1.6% to 2.1%, and the increases in weekly orders and income each grow from 11% to 13%.” |  |
 
-*Why E17_main is the main estimate:* Main estimate from text for subgroup
+*Why est_e10_1 is the main estimate:* Main result quoted in text
 
-### E18 — In Food delivery work, DHH workers versus Non-disabled workers on Order Acceptance Time, for full sample, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 0.8% | -0.8 | percent_change | percent |  |  |  |  |  | worker | p. 24 ✓ “There is also a small 0.8% reduction in order acceptance time” |  |
-
-*Why E18_main is the main estimate:* Main difference-in-differences estimate
-
-### E19 — In Food delivery work, DHH workers versus Non-disabled workers on Pickup Time, for full sample, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E20 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at DiD (post vs pre)
+### e11 — In t1, t1 versus c1 on Driver Income
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 3.5% | -3.5 | percent_change | percent |  |  |  |  |  | worker | p. 24 ✓ “Delivery time decreases by 3.5% for DHH workers, closing roughly 3/4 of the pre-TTS gap of 4.5%.” |  |
-| E20_rob1 | robustness | text | Difference-in-differences restricted to sample with hours data |  |  |  |  |  |  |  | 2 .6% | -2.6 | percent_change | percent |  |  |  |  |  | worker | p. 31 ✓ “and delivery time decreases by 2 .6%.” |  |
+| est_e11_1 | main | text | DiD regression |  |  |  |  |  |  |  | 11% | 11 | regression_coefficient | percent |  |  |  |  |  | worker | p. 26 ✓ “Following the introduction of IOC, weekly gross income earned by DHH workers increases by 11% relative to non-disabled workers.” |  |
+| est_e11_2 | robustness | text | DiD restricted to sample with hours data |  |  |  |  |  |  |  | 13% | 13 | regression_coefficient | percent |  |  |  |  |  | worker | p. 31 ✓ “In the restricted sample, the tool drives significant improvements: orders per week increase by 13%, weekly income rises by 13%, and delivery time decreases by 2 .6%.” |  |
+| est_e11_3 | robustness | text | DiD in matched sample |  |  |  |  |  |  |  | 10% | 10 | regression_coefficient | percent |  |  |  |  |  | worker | p. 32 ✓ “Using the resulting sample of 2,354 DHH and 2,354 non-disabled workers, we re-do our DiD in the matched sample. ... We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
+| est_e11_4 | robustness | text | DiD excluding transition period |  |  |  |  |  |  |  | 13% | 13 | regression_coefficient | percent |  |  |  |  |  | worker | p. 34 ✓ “The reduction in bad ratings intensifies from 22% to 25%, the increase in output per hour grows from 1.6% to 2.1%, and the increases in weekly orders and income each grow from 11% to 13%.” |  |
 
-*Why E20_main is the main estimate:* Main difference-in-differences estimate
+*Why est_e11_1 is the main estimate:* Main result quoted in text
 
-### E21 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for full sample, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 11% | -11.0 | percent_change | percent |  |  |  |  |  | worker | p. 24 ✓ “The impact of the tool on substantially late deliveries is even larger, with an 11% reduction for DHH workers.” |  |
-
-*Why E21_main is the main estimate:* Main difference-in-differences estimate
-
-### E22 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at DiD (post vs pre)
+### e12 — In t1, t1 versus c1 on Hourly Wage
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 22% | -22.0 | percent_change | percent |  |  |  |  |  | worker | p. 24 ✓ “Figure 3 shows the tool has a large effect on bad ratings, reducing them by 22%.” |  |
-| E22_rob1 | robustness | text | Difference-in-differences in matched sample |  |  |  |  |  |  |  | 20% | -20.0 | percent_change | percent |  |  |  |  |  | worker | p. 32 ✓ “We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
-| E22_rob2 | robustness | text | Difference-in-differences excluding the transition phase |  |  |  |  |  |  |  | 25% | -25.0 | percent_change | percent |  |  |  |  |  | worker | p. 34 ✓ “The reduction in bad ratings intensifies from 22% to 25%, the increase in output per hour grows from 1.6% to 2.1%, and the increases in weekly orders and income each grow from 11% to 13%.” |  |
+| est_e12_1 | main | text | DiD regression |  |  |  |  |  |  |  | 3.6% | 3.6 | regression_coefficient | percent |  |  |  |  |  | worker | p. 26 ✓ “Hourly wages also rise for DHH workers, though by a more modest magnitude of 3.6%.” |  |
 
-*Why E22_main is the main estimate:* Main difference-in-differences estimate
+*Why est_e12_1 is the main estimate:* Main result quoted in text
 
-### E23 — In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for full sample, at DiD (post vs pre)
+### e13 — In t1, t1 versus c1 on Hourly Wage excluding penalties
+
+*No estimate mapped.*
+
+### e14 — In t1, t1 versus c1 on Platform Profits
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 1.6% | 1.6 | percent_change | percent |  |  |  |  |  | worker | p. 24 ✓ “orders per service hour increasing by 1.6%.” |  |
-| E23_rob1 | robustness | text | Difference-in-differences excluding transition phase |  |  |  |  |  |  |  | 2.1% | 2.1 | percent_change | percent |  |  |  |  |  | worker | p. 34 ✓ “the increase in output per hour grows from 1.6% to 2.1%” |  |
+| est_e14_1 | main | text | DiD regression |  |  |  |  |  |  |  | 17% | 17 | regression_coefficient | percent |  |  |  |  |  | worker | p. 26 ✓ “Net weekly profit generated per DHH worker increases by 17%, a sizable and statistically significant effect.” |  |
 
-*Why E23_main is the main estimate:* Main difference-in-differences estimate
+*Why est_e14_1 is the main estimate:* Main result quoted in text
 
-### E24 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for full sample, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 10.6% | 10.6 | percent_change | percent |  |  |  |  |  | worker | p. 25 ✓ “The tool increases DHH weekly hours online by 10.6%, roughly tripling the pre-TTS hours gap of 4.9%.” |  |
-
-*Why E24_main is the main estimate:* Main difference-in-differences estimate
-
-### E25 — In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for full sample, at DiD (post vs pre)
+### e15 — In t1, t1 versus c1 on DHH worker entry
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 3.5% | 3.5 | percent_change | percent |  |  |  | significant |  | worker | p. 25 ✓ “The tool increases work days per week by 3.5%, which is significant” |  |
+| est_e15_1 | main | text | Group-by-week DiD regression |  |  |  |  |  |  |  | 27.5% | 27.5 | regression_coefficient | percent |  |  |  |  |  | worker | p. 25 ✓ “Appendix E.3 shows that the tool increases entry of DHH workers by 27.5%.” |  |
 
-*Why E25_main is the main estimate:* Main difference-in-differences estimate
+*Why est_e15_1 is the main estimate:* Main result quoted in text
 
-### E26 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 21% | -21.0 | percent_change | percent |  |  |  |  |  |  | p. 25 ✓ “The tool further reduces DHH attrition from the Platform by 21%, further expanding the pre-TTS gap of 41% by half.” |  |
-
-*Why E26_main is the main estimate:* Main difference-in-differences estimate
-
-### E27 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at DiD (post vs pre)
+### e16 — In t1, t1 versus c1 on Worker surplus
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 11% | 11.0 | percent_change | percent |  |  |  |  |  | worker | p. 26 ✓ “Figure 3 shows that the tool increases DHH weekly orders by 11%.” |  |
-| E27_rob1 | robustness | text | Difference-in-differences in sample with hours data |  |  |  |  |  |  |  | 13% | 13.0 | percent_change | percent |  |  |  |  |  | worker | p. 31 ✓ “In the restricted sample, the tool drives significant improvements: orders per week increase by 13%, weekly income rises by 13%, and delivery time decreases by 2 .6%.” |  |
-| E27_rob2 | robustness | text | Difference-in-differences in matched sample |  |  |  |  |  |  |  | 10% | 10.0 | percent_change | percent |  |  |  |  |  | worker | p. 32 ✓ “We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
-| E27_rob3 | robustness | text | Difference-in-differences excluding transition phase |  |  |  |  |  |  |  | 13% | 13.0 | percent_change | percent |  |  |  |  |  | worker | p. 34 ✓ “and the increases in weekly orders and income each grow from 11% to 13%.” |  |
+| est_e16_1 | main | Table 4, panel Panel A: Excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Baseline | Sufficient-statistic welfare calculation |  |  |  |  |  |  |  | 3.9 | 3.9 | other | percent | 1.5 |  |  |  |  |  | p. 55 ✓ “Baseline \| 3.9 (1.5)” |  |
 
-*Why E27_main is the main estimate:* Main difference-in-differences estimate
+*Why est_e16_1 is the main estimate:* Main table cell
 
-### E28 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for full sample, at DiD (post vs pre)
+### e17 — In t1, t1 versus c1 on Worker surplus, for Workers present pre- and post-TTS
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 11% | 11.0 | percent_change | percent |  |  |  |  |  | worker | p. 26 ✓ “Following the introduction of IOC, weekly gross income earned by DHH workers increases by 11% relative to non-disabled workers.” |  |
-| E28_rob1 | robustness | text | Difference-in-differences in sample with hours data |  |  |  |  |  |  |  | 13% | 13.0 | percent_change | percent |  |  |  |  |  | worker | p. 31 ✓ “In the restricted sample, the tool drives significant improvements: orders per week increase by 13%, weekly income rises by 13%, and delivery time decreases by 2 .6%.” |  |
-| E28_rob2 | robustness | text | Difference-in-differences in matched sample |  |  |  |  |  |  |  | 10% | 10.0 | percent_change | percent |  |  |  |  |  | worker | p. 32 ✓ “We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
-| E28_rob3 | robustness | text | Difference-in-differences excluding transition phase |  |  |  |  |  |  |  | 13% | 13.0 | percent_change | percent |  |  |  |  |  | worker | p. 34 ✓ “and the increases in weekly orders and income each grow from 11% to 13%.” |  |
+| est_e17_1 | main | Table 4, panel Panel A: Excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Workers present pre- and post-TTS | Sufficient-statistic welfare calculation |  |  |  |  |  |  |  | 3.6 | 3.6 | other | percent | 1.6 |  |  |  |  |  | p. 55 ✓ “Workers present pre- and post-TTS \| 3.6 (1.6)” |  |
 
-*Why E28_main is the main estimate:* Main difference-in-differences estimate
+*Why est_e17_1 is the main estimate:* Main table cell
 
-### E29 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income (hours data sample), for full sample, at DiD (post vs pre)
+### e18 — In t1, t1 versus c1 on Worker surplus, for Profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_main | main | text | Difference-in-differences in sample with hours data |  |  |  |  |  |  |  | 13% | 13.0 | percent_change | percent |  |  |  |  |  | worker | p. 31 ✓ “weekly income rises by 13%” |  |
+| est_e18_1 | main | Table 4, panel Panel C: By disability severity, excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Profound HL | Sufficient-statistic welfare calculation |  |  |  |  |  |  |  | 7.4 | 7.4 | other | percent | 2.4 |  |  |  |  |  | p. 55 ✓ “Profound HL \| 7.4 (2.4)” |  |
 
-*Why E29_main is the main estimate:* Estimate for restricted sample matching this specific estimand
+*Why est_e18_1 is the main estimate:* Main table cell
 
-### E30 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for full sample, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 3.6% | 3.6 | percent_change | percent |  |  |  |  |  | worker | p. 26 ✓ “Hourly wages also rise for DHH workers, though by a more modest magnitude of 3.6%.” |  |
-
-*Why E30_main is the main estimate:* Main difference-in-differences estimate
-
-### E31 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage excluding penalties, for full sample, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E32 — In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for full sample, at DiD (post vs pre)
+### e19 — In t1, t1 versus c1 on Worker surplus, for Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E32_main | main | text | Difference-in-differences |  |  |  |  |  |  |  | 17% | 17.0 | percent_change | percent |  |  |  | statistically significant |  | worker | p. 26 ✓ “Net weekly profit generated per DHH worker increases by 17%, a sizable and statistically significant effect.” |  |
+| est_e19_1 | main | Table 4, panel Panel C: By disability severity, excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Non-profound HL | Sufficient-statistic welfare calculation |  |  |  |  |  |  |  | 1.3 | 1.3 | other | percent | 1.8 |  |  |  |  |  | p. 55 ✓ “Non-profound HL \| 1.3 (1.8)” |  |
 
-*Why E32_main is the main estimate:* Main difference-in-differences estimate
+*Why est_e19_1 is the main estimate:* Main table cell
 
-### E33 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E34 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E35 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E36 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E37 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E38 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E39 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E40 — In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for full sample, at event months -6 to +10
-
-*No estimate mapped.*
-
-### E41 — In Food delivery work, DHH workers versus Non-disabled workers on Order Acceptance Time, for full sample, at tenure months 1 to 12 (pre-TTS)
-
-*No estimate mapped.*
-
-### E42 — In Food delivery work, DHH workers versus Non-disabled workers on Pickup Time, for full sample, at tenure months 1 to 12 (pre-TTS)
-
-*No estimate mapped.*
-
-### E43 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for full sample, at tenure months 1 to 12 (pre-TTS)
-
-*No estimate mapped.*
-
-### E44 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at tenure months 1 to 12 (pre-TTS)
-
-*No estimate mapped.*
-
-### E45 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for full sample, at tenure months 1 to 12 (post-TTS)
-
-*No estimate mapped.*
-
-### E46 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at tenure months 1 to 12 (pre-TTS)
-
-*No estimate mapped.*
-
-### E47 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for full sample, at tenure months 1 to 12 (post-TTS)
-
-*No estimate mapped.*
-
-### E48 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at weeks since registration (pre-TTS)
-
-*No estimate mapped.*
-
-### E49 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for full sample, at weeks since registration (post-TTS)
-
-*No estimate mapped.*
-
-### E50 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Profound HL, at DiD (post vs pre)
+### e20 — In t1, t1 versus c1 on Total Orders, for Profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E50_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 16% | 16.0 | percent_change | percent |  |  |  |  |  | worker | p. 29 ✓ “Orders per week increase by 6% for non-profound HL workers, but by 16% for profound HL workers” |  |
+| est_e20_1 | main | text | DiD regression for subgroup |  |  |  |  |  |  |  | 16% | 16 | regression_coefficient | percent |  |  |  |  |  | worker | p. 29 ✓ “Orders per week increase by 6% for non-profound HL workers, but by 16% for profound HL workers, with a p-value of 0 .08 on the difference.” |  |
 
-*Why E50_main is the main estimate:* Main difference-in-differences estimate for this subgroup
+*Why est_e20_1 is the main estimate:* Main result quoted in text
 
-### E51 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Profound HL, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E51_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 40% | -40.0 | percent_change | percent |  |  |  |  |  | worker | p. 29 ✓ “Bad ratings decrease by 7% for non-profound HL workers, but decrease by 40% for profound HL workers” |  |
-
-*Why E51_main is the main estimate:* Main difference-in-differences estimate for this subgroup
-
-### E52 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E53 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Profound HL, at DiD (post vs pre)
+### e21 — In t1, t1 versus c1 on Total Orders, for Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E53_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 7% | 7.0 | percent_change | percent |  |  |  |  |  | worker | p. 29 ✓ “wages go up by around 1.3% for non-profound but by 7% for profound HL workers.” |  |
+| est_e21_1 | main | text | DiD regression for subgroup |  |  |  |  |  |  |  | 6% | 6 | regression_coefficient | percent |  |  |  |  |  | worker | p. 29 ✓ “Orders per week increase by 6% for non-profound HL workers, but by 16% for profound HL workers, with a p-value of 0 .08 on the difference.” |  |
 
-*Why E53_main is the main estimate:* Main difference-in-differences estimate for this subgroup
+*Why est_e21_1 is the main estimate:* Main result quoted in text
 
-### E54 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E55 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E56 — In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for Profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E57 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Non-profound HL, at DiD (post vs pre)
+### e22 — In t1, t1 versus c1 on Total Orders, for Profound HL vs Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E57_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 6% | 6.0 | percent_change | percent |  |  |  |  |  | worker | p. 29 ✓ “Orders per week increase by 6% for non-profound HL workers” |  |
+| est_e22_1 | main | text | DiD regression interaction test |  |  |  |  |  |  |  |  |  | regression_coefficient | percent |  |  | 0.08 | 0 .08 |  | worker | p. 29 ✓ “Orders per week increase by 6% for non-profound HL workers, but by 16% for profound HL workers, with a p-value of 0 .08 on the difference.” |  |
 
-*Why E57_main is the main estimate:* Main difference-in-differences estimate for this subgroup
+*Why est_e22_1 is the main estimate:* Main result quoted in text
 
-### E58 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Non-profound HL, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E58_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 7% | -7.0 | percent_change | percent |  |  |  |  |  | worker | p. 29 ✓ “Bad ratings decrease by 7% for non-profound HL workers” |  |
-
-*Why E58_main is the main estimate:* Main difference-in-differences estimate for this subgroup
-
-### E59 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Non-profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E60 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Non-profound HL, at DiD (post vs pre)
+### e23 — In t1, t1 versus c1 on Bad Ratings, for Profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E60_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 1.3% | 1.3 | percent_change | percent |  |  |  |  |  | worker | p. 29 ✓ “wages go up by around 1.3% for non-profound” |  |
+| est_e23_1 | main | text | DiD regression for subgroup |  |  |  |  |  |  |  | -40% | -40 | regression_coefficient | percent |  |  |  |  |  | worker | p. 29 ✓ “Bad ratings decrease by 7% for non-profound HL workers, but decrease by 40% for profound HL workers ( p = 0 .02).” |  |
 
-*Why E60_main is the main estimate:* Main difference-in-differences estimate for this subgroup
+*Why est_e23_1 is the main estimate:* Main result quoted in text
 
-### E61 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Non-profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E62 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Non-profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E63 — In Food delivery work, DHH workers versus Non-disabled workers on Orders per Service Hour, for Non-profound HL, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E64 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Profound HL, at Pre-TTS
+### e24 — In t1, t1 versus c1 on Bad Ratings, for Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E64_main | main | text | Regression with controls for subgroup |  |  |  |  |  |  |  | 48% | 48.0 | percent_change | percent |  |  |  |  |  | worker | p. 20 ✓ “workers receive more bad ratings than non-disabled workers” |  |
+| est_e24_1 | main | text | DiD regression for subgroup |  |  |  |  |  |  |  | -7% | -7 | regression_coefficient | percent |  |  |  |  |  | worker | p. 29 ✓ “Bad ratings decrease by 7% for non-profound HL workers, but decrease by 40% for profound HL workers ( p = 0 .02).” |  |
 
-*Why E64_main is the main estimate:* Main baseline difference for this subgroup
+*Why est_e24_1 is the main estimate:* Main result quoted in text
 
-### E65 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Profound HL, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E65_main | main | text | Regression with controls for subgroup |  |  |  |  |  |  |  | 16% | 16.0 | percent_change | percent |  |  |  |  |  | worker | p. 21 ✓ “profound HL workers have 16% more late deliveries.” |  |
-
-*Why E65_main is the main estimate:* Main baseline difference for this subgroup
-
-### E66 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Profound HL, at Pre-TTS
+### e25 — In t1, t1 versus c1 on Bad Ratings, for Profound HL vs Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E66_main | main | text | Regression with controls for subgroup |  |  |  |  |  |  |  | 12% | -12.0 | percent_change | percent |  |  |  |  |  | worker | p. 21 ✓ “Profound HL workers work 12% fewer hours per week than non-disabled workers.” |  |
+| est_e25_1 | main | text | DiD regression interaction test |  |  |  |  |  |  |  |  |  | regression_coefficient | percent |  |  | 0.02 | 0 .02 |  | worker | p. 29 ✓ “Bad ratings decrease by 7% for non-profound HL workers, but decrease by 40% for profound HL workers ( p = 0 .02).” |  |
 
-*Why E66_main is the main estimate:* Main baseline difference for this subgroup
+*Why est_e25_1 is the main estimate:* Main result quoted in text
 
-### E67 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Profound HL, at Pre-TTS
-
-*No estimate mapped.*
-
-### E68 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Profound HL, at Pre-TTS
+### e26 — In t1, t1 versus c1 on Driver Income, for Profound HL
 
 *No estimate mapped.*
 
-### E69 — In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for Profound HL, at Pre-TTS
+### e27 — In t1, t1 versus c1 on Driver Income, for Non-profound HL
 
 *No estimate mapped.*
 
-### E70 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Profound HL, at Pre-TTS
+### e28 — In t1, t1 versus c1 on Driver Income, for Profound HL vs Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E70_main | main | text | Regression with controls for subgroup |  |  |  |  |  |  |  | 7% | -7.0 | percent_change | percent |  |  |  |  |  | worker | p. 21 ✓ “wage gap is larger for non-profound HL workers (a 13% gap vs. a 7% gap).” |  |
+| est_e28_1 | main | text | DiD regression interaction test |  |  |  |  |  |  |  |  |  | regression_coefficient | percent |  |  | 0.08 | 0.08 |  | worker | p. 29 ✓ “Relative to non-profound HL workers, profound HL workers also see substantially greater gains in income ( p = 0.08) and wages ( p = 0.03).” |  |
 
-*Why E70_main is the main estimate:* Main baseline difference for this subgroup
+*Why est_e28_1 is the main estimate:* Main result quoted in text
 
-### E71 — In Food delivery work, DHH workers versus Non-disabled workers on Bad Ratings, for Non-profound HL, at Pre-TTS
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E71_main | main | text | Regression with controls for subgroup |  |  |  |  |  |  |  | 14% | 14.0 | percent_change | percent |  |  |  |  |  | worker | p. 20 ✓ “whereas non-profound HL DHH workers get 14% more bad ratings than non-disabled workers.” |  |
-
-*Why E71_main is the main estimate:* Main baseline difference for this subgroup
-
-### E72 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Non-profound HL, at Pre-TTS
-
-*No estimate mapped.*
-
-### E73 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Non-profound HL, at Pre-TTS
+### e29 — In t1, t1 versus c1 on Hourly Wage, for Profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E73_main | main | text | Regression with controls for subgroup |  |  |  |  |  |  |  | 17% | 17.0 | percent_change | percent |  |  |  |  |  | worker | p. 21 ✓ “driven by non-profound HL workers, who work 17% more hours per week than non-disabled workers.” |  |
+| est_e29_1 | main | text | DiD regression for subgroup |  |  |  |  |  |  |  | 7% | 7 | regression_coefficient | percent |  |  |  |  |  | worker | p. 29 ✓ “While statistical significance is sometimes borderline on differences, the differences are economically quite sizable, e.g., wages go up by around 1.3% for non-profound but by 7% for profound HL workers.” |  |
 
-*Why E73_main is the main estimate:* Main baseline difference for this subgroup
+*Why est_e29_1 is the main estimate:* Main result quoted in text
 
-### E74 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Non-profound HL, at Pre-TTS
-
-*No estimate mapped.*
-
-### E75 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for Non-profound HL, at Pre-TTS
-
-*No estimate mapped.*
-
-### E76 — In Food delivery work, DHH workers versus Non-disabled workers on Platform Profits, for Non-profound HL, at Pre-TTS
-
-*No estimate mapped.*
-
-### E77 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Non-profound HL, at Pre-TTS
+### e30 — In t1, t1 versus c1 on Hourly Wage, for Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E77_main | main | text | Regression with controls for subgroup |  |  |  |  |  |  |  | 13% | -13.0 | percent_change | percent |  |  |  |  |  | worker | p. 21 ✓ “wage gap is larger for non-profound HL workers (a 13% gap vs. a 7% gap).” |  |
+| est_e30_1 | main | text | DiD regression for subgroup |  |  |  |  |  |  |  | 1.3% | 1.3 | regression_coefficient | percent |  |  |  |  |  | worker | p. 29 ✓ “While statistical significance is sometimes borderline on differences, the differences are economically quite sizable, e.g., wages go up by around 1.3% for non-profound but by 7% for profound HL workers.” |  |
 
-*Why E77_main is the main estimate:* Main baseline difference for this subgroup
+*Why est_e30_1 is the main estimate:* Main result quoted in text
 
-### E78 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Team workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E79 — In Food delivery work, DHH workers versus Non-disabled workers on Delivery Time, for Gig workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E80 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Team workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E81 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for Gig workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E82 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Team workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E83 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for Gig workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E84 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Team workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E85 — In Food delivery work, DHH workers versus Non-disabled workers on Attrition, for Gig workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E86 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Team workers, at DiD (post vs pre)
+### e31 — In t1, t1 versus c1 on Hourly Wage, for Profound HL vs Non-profound HL
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E86_main | main | text | Difference-in-differences for team workers |  |  |  |  |  |  |  | 8% | 8.0 | percent_change | percent |  |  |  |  |  | worker | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%)” |  |
+| est_e31_1 | main | text | DiD regression interaction test |  |  |  |  |  |  |  |  |  | regression_coefficient | percent |  |  | 0.03 | 0.03 |  | worker | p. 29 ✓ “Relative to non-profound HL workers, profound HL workers also see substantially greater gains in income ( p = 0.08) and wages ( p = 0.03).” |  |
 
-*Why E86_main is the main estimate:* Main difference-in-differences estimate for this subgroup
+*Why est_e31_1 is the main estimate:* Main result quoted in text
 
-### E87 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for Gig workers, at DiD (post vs pre)
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E87_main | main | text | Difference-in-differences for gig workers |  |  |  |  |  |  |  | 15% | 15.0 | percent_change | percent |  |  |  |  |  | worker | p. 26 ✓ “especially large for gig workers (+15%)” |  |
-
-*Why E87_main is the main estimate:* Main difference-in-differences estimate for this subgroup
-
-### E88 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Team workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E89 — In Food delivery work, DHH workers versus Non-disabled workers on Hourly Wage, for Gig workers, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E90 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for high unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E91 — In Food delivery work, DHH workers versus Non-disabled workers on Late Deliveries, for low unemployment regions, at DiD (post vs pre)
+### e32 — In t1, t1 versus c1 on Total Orders, for Team worker
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E91_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 14% | -14.0 | percent_change | percent |  |  |  |  |  | region | p. 30 ✓ “reduces DHH late deliveries by 14% in low unemployment regions.” |  |
+| est_e32_1 | main | text | DiD regression for subgroup |  | 212.35 |  |  |  |  |  | 8% | 8 | regression_coefficient | percent |  |  |  |  |  | worker | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%), though the difference by work model is not significant ( p = 0.29).” |  |
 
-*Why E91_main is the main estimate:* Main difference-in-differences estimate for this subgroup
+*Why est_e32_1 is the main estimate:* Main result quoted in text
 
-### E92 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for high unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E93 — In Food delivery work, DHH workers versus Non-disabled workers on Hours Online, for low unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E94 — In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for high unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E95 — In Food delivery work, DHH workers versus Non-disabled workers on Work Days, for low unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E96 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for high unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E97 — In Food delivery work, DHH workers versus Non-disabled workers on Total Orders, for low unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E98 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for high unemployment regions, at DiD (post vs pre)
-
-*No estimate mapped.*
-
-### E99 — In Food delivery work, DHH workers versus Non-disabled workers on Driver Income, for low unemployment regions, at DiD (post vs pre)
+### e33 — In t1, t1 versus c1 on Total Orders, for Gig worker
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E99_main | main | text | Difference-in-differences for subgroup |  |  |  |  |  |  |  | 17% | 17.0 | percent_change | percent |  |  |  |  |  | region | p. 30 ✓ “DHH driver income increases by 17% in low unemployment regions” |  |
+| est_e33_1 | main | text | DiD regression for subgroup |  | 73.35 |  |  |  |  |  | 15% | 15 | regression_coefficient | percent |  |  |  |  |  | worker | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%), though the difference by work model is not significant ( p = 0.29).” |  |
 
-*Why E99_main is the main estimate:* Main difference-in-differences estimate for this subgroup
+*Why est_e33_1 is the main estimate:* Main result quoted in text
 
-### E100 — In Food delivery work, DHH workers versus DHH workers (Pre-TTS) on DHH Worker Entry, for full sample, at post vs pre
+### e34 — In t1, t1 versus c1 on Total Orders, for Gig worker vs Team worker
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E100_main | main | text | Group-by-week difference-in-differences on entry |  |  |  |  |  |  |  | 27.5 | 27.5 | percent_change | percent |  |  |  |  |  |  | p. 28 ✓ “E.3 shows that the tool increases entry of DHH workers by 27.5” |  |
+| est_e34_1 | main | text | DiD regression interaction test |  |  |  |  |  |  |  |  |  | regression_coefficient | percent |  |  | 0.29 | 0.29 |  | worker | p. 26 ✓ “Effects are present for team workers (+8%), but are especially large for gig workers (+15%), though the difference by work model is not significant ( p = 0.29).” |  |
 
-*Why E100_main is the main estimate:* Main estimate from group-by-week design
+*Why est_e34_1 is the main estimate:* Main result quoted in text
+
+### e35 — In t1, t1 versus c1 on Delivery Time, for Team worker
+
+*No estimate mapped.*
+
+### e36 — In t1, t1 versus c1 on Delivery Time, for Gig worker
+
+*No estimate mapped.*
+
+### e37 — In t1, t1 versus c1 on Late Deliveries, for High unemployment region
+
+*No estimate mapped.*
+
+### e38 — In t1, t1 versus c1 on Late Deliveries, for Low unemployment region
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e38_1 | main | text | DiD regression for subgroup |  |  |  |  |  |  |  | -14% | -14 | regression_coefficient | percent |  |  |  |  |  | region | p. 30 ✓ “The tool has no effect on late deliveries in high unemployment regions, while it reduces DHH late deliveries by 14% in low unemployment regions.” |  |
+
+*Why est_e38_1 is the main estimate:* Main result quoted in text
+
+### e39 — In t1, t1 versus c1 on Late Deliveries, for Low unemployment region vs High unemployment region
+
+*No estimate mapped.*
+
+### e40 — In t1, t1 versus c1 on Total Orders, for Workers present pre- and post-TTS
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e40_1 | main | text | DiD regression on stayer sample |  |  |  |  |  |  |  | 10% | 10 | regression_coefficient | percent |  |  |  |  |  | worker | p. 34 ✓ “we perform our DiD analysis restricting the sample to a panel of “stayer” workers, who are observed working at least one week both before and after the introduction of the tool... We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
+
+*Why est_e40_1 is the main estimate:* Main result quoted in text
+
+### e41 — In t1, t1 versus c1 on Driver Income, for Workers present pre- and post-TTS
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e41_1 | main | text | DiD regression on stayer sample |  |  |  |  |  |  |  | 10% | 10 | regression_coefficient | percent |  |  |  |  |  | worker | p. 34 ✓ “we perform our DiD analysis restricting the sample to a panel of “stayer” workers, who are observed working at least one week both before and after the introduction of the tool... We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
+
+*Why est_e41_1 is the main estimate:* Main result quoted in text
+
+### e42 — In t1, t1 versus c1 on Bad Ratings, for Workers present pre- and post-TTS
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_e42_1 | main | text | DiD regression on stayer sample |  |  |  |  |  |  |  | -20% | -20 | regression_coefficient | percent |  |  |  |  |  | worker | p. 34 ✓ “we perform our DiD analysis restricting the sample to a panel of “stayer” workers, who are observed working at least one week both before and after the introduction of the tool... We continue to observe significant improvements across key metrics: weekly orders and income rise by 10%, while bad ratings fall by 20%.” |  |
+
+*Why est_e42_1 is the main estimate:* Main result quoted in text
+
+### e43 — In t1, t1 versus c1 on Total Orders, at month 1
+
+*No estimate mapped.*
+
+### e44 — In t1, t1 versus c1 on Hours Online, at month 1
+
+*No estimate mapped.*
+
+### e45 — In t1, t1 versus c1 on Driver Income, at month 1
+
+*No estimate mapped.*
 
 ### Estimands without a number
 
-- E12: The exhibit visually plots it without numeric labels, and the text has no numeric estimate.
-- E19: The text mentions 'no meaningful effect' without printing a number, and the figure prints no numbers.
-- E31: The exhibit visually plots it without numeric labels, and the text provides no numeric estimate.
-- E33: Figure 4 presents an event study graphically without printing specific point estimates.
-- E34: Figure 4 presents an event study graphically without printing specific point estimates.
-- E35: Figure 4 presents an event study graphically without printing specific point estimates.
-- E36: Figure 4 presents an event study graphically without printing specific point estimates.
-- E37: Figure 5 presents an event study graphically without printing specific point estimates.
-- E38: Figure 5 presents an event study graphically without printing specific point estimates.
-- E39: Figure 5 presents an event study graphically without printing specific point estimates.
-- E40: Figure 5 presents an event study graphically without printing specific point estimates.
-- E41: Figure 2 graphs outcome-tenure curves without printing numbers.
-- E42: Figure 2 graphs outcome-tenure curves without printing numbers.
-- E43: Figure 2 graphs outcome-tenure curves without printing numbers.
-- E44: Figure 6 graphs outcome-tenure curves without printing numbers.
-- E45: Figure 6 graphs outcome-tenure curves without printing numbers.
-- E46: Figure 7 graphs outcome-tenure curves without printing numbers.
-- E47: Figure 7 graphs outcome-tenure curves without printing numbers.
-- E48: Figure 8 graphs survival curves without printing numbers.
-- E49: Figure 8 graphs survival curves without printing numbers.
-- E52: The text states substantially greater gains in income but does not print the numerical estimate.
-- E54: The text mentions similar effects for attrition without printing the numbers.
-- E55: The text mentions larger improvements without giving a numeric estimate.
-- E56: The text mentions larger improvements without giving a numeric estimate.
-- E59: Figure 9 plots the DiD without numerical labels, and the text omits a specific estimate.
-- E61: The text mentions similar effects for attrition without printing the numerical point estimates.
-- E62: Plotted in Figure 9 but no number is printed in the text.
-- E63: Plotted in Figure 9 but no number is printed in the text.
-- E67: The text states the estimate relative to non-profound workers but not to non-disabled workers.
-- E68: No specific baseline estimate is printed for this subgroup in the text.
-- E69: No specific baseline estimate is printed for this subgroup in the text.
-- E72: The text states 'no difference' but prints no numerical point estimate.
-- E74: No specific baseline estimate is printed for this subgroup in the text.
-- E75: No specific baseline estimate is printed for this subgroup in the text.
-- E76: No specific baseline estimate is printed for this subgroup in the text.
-- E78: The text describes effects as pronounced and similar without printing the estimate.
-- E79: No specific estimate is printed in the text for this subgroup.
-- E80: The text says 'pronounced for team workers' without printing the exact number.
-- E81: The text says effects were not statistically significant without printing the number.
-- E82: The text says effects are present without printing a specific number.
-- E83: The text says effects are present without printing a specific number.
-- E84: No specific estimate is printed in the text for this subgroup.
-- E85: No specific estimate is printed in the text for this subgroup.
-- E88: The text says wage gains tend to be concentrated among team workers without a specific number.
-- E89: No specific estimate is printed in the text for this subgroup.
-- E90: The text says 'no effect' without printing the numerical point estimate.
-- E92: The text mentions 'no effect' without a number.
-- E93: The text describes sizable improvements without a specific number.
-- E94: The text mentions 'no effect' without a number.
-- E95: The text describes sizable improvements without a specific number.
-- E96: The text mentions 'no effect' without a number.
-- E97: The text describes sizable improvements without a specific number.
-- E98: The text says 'not significantly affected' without printing the point estimate.
+- e2: Text says 'no meaningful effect on pickup time' but gives no numeric estimate.
+- e13: Figure 3 plots a bar but prints no numbers, and the text does not state the estimate.
+- e26: Text says 'substantially greater gains in income (p = 0.08)' but provides no estimate size for profound HL.
+- e27: Text states comparison for income between profound and non-profound HL workers but provides no exact number for non-profound.
+- e35: Text states effects are economically similar for gig and team workers but prints no specific number.
+- e36: Text states effects are economically similar for gig and team workers but prints no specific number.
+- e37: Text states 'no effect' on late deliveries in high unemployment regions but provides no specific point estimate or zero.
+- e39: Text states effects are more beneficial in low unemployment regions but gives no interaction point estimate or p-value.
+- e43: Event study figure prints no numbers.
+- e44: Event study figure prints no numbers.
+- e45: Event study figure prints no numbers.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 4, Panel A, row 1, column 1: Worker surplus as a percent of pre-TTS earnings, excluding amenity changes
-- Table 3, Panel A, Component Share column: The percentage contribution of specific components to pre-TTS profit differences
-- Table 3, Panel B, Component Share column: The percentage contribution of specific components to the profit impact of the TTS tool
+- text, page 24, 'chance of receiving any bad ratings in a week by around 20%': Impact of TTS tool on probability of any bad ratings
+- Table 4, Panel B, row η = 1: Worker surplus including amenity changes under eta = 1
+- Table 4, Panel B, row η = 1.5: Worker surplus including amenity changes under eta = 1.5
+- Table 4, Panel B, row η = 2: Worker surplus including amenity changes under eta = 2
+- text, page 30, 'DHH driver income increases by 17% in low unemployment regions': Impact of TTS tool on Driver Income in low unemployment regions
+- Table 3, Panel B, row Orders: Contribution of orders to profit impact
+- Table 3, Panel B, row Bad Ratings: Contribution of bad ratings to profit impact
+- Table 3, Panel B, row Onboarding: Contribution of onboarding to profit impact
 
 ## d. Study, task and arm variables
 
@@ -1113,32 +746,34 @@ This figure examines how impacts of the TTS tool vary according to disability se
 | scale | "micro" (p. 4 ✓) |
 | research_design | "natural_experiment" (p. 5 ✓) |
 | identification_strategy | "difference_in_differences" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 25 ✓) |
-| unit_of_analysis | "individual" (p. 13 ✓) |
+| experimental_design | "across_person" (p. 23 ✓) |
+| unit_of_analysis | "individual" (p. 4 ✓) |
 | data_source | ["private_admin_data"] (p. 4 ✓) |
 | period_start_year | 2021 (p. 4 ✓) |
 | period_start_month | null |
 | period_end_year | 2023 (p. 4 ✓) |
 | period_end_month | null |
-| sample_size | 43605 (p. 53 ✓) |
-| preregistered | "not_stated" |
-| incentivized | "yes" (p. 14 ✓) |
-| focus_topic | "productivity" (p. 3 ✓) |
-| focus_topic_secondary | ["inequality"] (p. 5 ✓) |
+| sample_size | 43605 (p. 13 ✓) |
+| preregistered | "not_stated" (p. 4 ✓) |
+| preregistration_id | null (p. 4 ✓) |
+| also_reported_in | null (p. 4 ✓) |
+| incentivized | "yes" (p. 9 ✓) |
+| focus_topic | "inequality" (p. 3 ✓) |
+| focus_topic_secondary | ["productivity"] (p. 3 ✓) |
 | focus_dimension | ["supply"] (p. 4 ✓) |
-| study_notes | "The study evaluates a natural experiment where a text-to-speech tool was rolled out by a food delivery platform specifically to its deaf and hard-of-hearing (DHH) workers." |
+| study_notes | null |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Food delivery work" |
+| task_name | "Food delivery on the Platform" |
 | task_label | "physical_manual_tasks" (p. 7 ✓) |
 | soc_major_group | "53" (p. 7 ✓) |
-| task_structure | "open_ended" (p. 14 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
 | task_embodiment | "physical" (p. 7 ✓) |
-| task_notes | "Participants are newly registered workers on the food delivery platform. Performance is measured across several outcome variables including order delivery speed, bad ratings, total output, and hours worked." |
+| task_notes | "The AI is specifically used for customer interaction, but this is a small step in the broader physical/manual task of food delivery." |
 
 **Arm C**
 
@@ -1147,199 +782,166 @@ This figure examines how impacts of the TTS tool vary according to disability se
 | arm_id | "C" |
 | arm_label | "Non-disabled workers" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 13 ✓) |
-| sample_population | "non-disabled workers randomly sampled from the same population" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "representative_sample" (p. 13 ✓) |
+| control_type | "no_ai_concurrent" (p. 23 ✓) |
+| sample_population | "non-disabled workers" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
+| sample_expertise | "expert" (p. 11 ✓) |
+| sample_representativeness | "population_wide" (p. 4 ✓) |
 | countries | ["China"] (p. 3 ✓) |
 | n_arm | 39321 (p. 53 ✓) |
-| arm_description | "Standard food delivery work without disability-focused tools" (p. 13 ✓) |
-| arm_notes | "Sample consists of a random selection of newly registered non-disabled delivery drivers on the platform." |
-| ai_model | null |
-| ai_role | "none" (p. 25 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "DHH workers (Pre-TTS)" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 4 ✓) |
-| sample_population | "workers who report DHH as their only disability" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "population_wide" (p. 13 ✓) |
-| countries | ["China"] (p. 3 ✓) |
-| n_arm | 4284 (p. 13 ✓) |
-| arm_description | "Standard food delivery work without the TTS tool" (p. 4 ✓) |
-| arm_notes | "Represents the treated population prior to receiving the intervention." |
-| ai_model | null |
+| arm_description | "Standard app interface without the AI text-to-speech calling feature." (p. 23 ✓) |
+| arm_notes | null |
+| ai_model | null (p. 23 ✓) |
 | ai_role | "none" (p. 23 ✓) |
-| is_agentic | null |
-| ai_measure | null |
+| ai_use_required | null (p. 23 ✓) |
+| is_agentic | null (p. 23 ✓) |
+| ai_measure | null (p. 23 ✓) |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "DHH workers" |
+| arm_label | "DHH workers with TTS tool" |
 | is_baseline | false |
-| control_type | null (p. 4 ✓) |
-| sample_population | "workers who report DHH as their only disability" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
-| sample_expertise | "expert" (p. 13 ✓) |
-| sample_representativeness | "population_wide" (p. 13 ✓) |
+| control_type | null (p. 21 ✓) |
+| sample_population | "Deaf or hard of hearing (DHH) workers" (p. 11 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 11 ✓) |
+| sample_expertise | "expert" (p. 11 ✓) |
+| sample_representativeness | "population_wide" (p. 4 ✓) |
 | countries | ["China"] (p. 3 ✓) |
-| n_arm | 4284 (p. 13 ✓) |
-| arm_description | "Access to the Intelligent Outbound Calling (IOC) TTS tool for customer communication" (p. 4 ✓) |
-| arm_notes | "The treatment group represents the DHH workers who received access to the TTS tool during its rollout." |
+| n_arm | 4284 (p. 53 ✓) |
+| arm_description | "Access to the 'Intelligent Outbound Calling' (IOC) feature, an AI-based text-to-speech system that places automated, natural-sounding voice calls to customers." (p. 21 ✓) |
+| arm_notes | null |
 | ai_model | "Intelligent Outbound Calling (IOC)" (p. 4 ✓) |
-| ai_role | "open_ended_assistance" (p. 5 ✓) |
-| is_agentic | false (p. 24 ✓) |
-| ai_measure | "adoption" (p. 13 ✓) |
+| ai_role | "other" [proposed: text_to_speech] (p. 5 ✓) |
+| ai_use_required | "optional" (p. 21 ✓) |
+| is_agentic | false (p. 22 ✓) |
+| ai_measure | "adoption" (p. 5 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 3 arm(s), 106 result row(s) (47 reference-arm rows, 94 marked main). Quotes found: 216/216.
+1 task(s), 2 arm(s), 78 result row(s) (34 reference-arm rows, 68 marked main). Quotes found: 172/172.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Order Acceptance Time | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Order Acceptance Time | full sample | Pre-TTS | main | ✓ |  |  |  | 3.4% |  |  | text |
-| T1 | C |  | Pickup Time | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Pickup Time | full sample | Pre-TTS | main | ✓ |  |  |  | 0.6% |  | highly statistically insignificant | text |
-| T1 | C |  | Delivery Time | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Delivery Time | full sample | Pre-TTS | main | ✓ |  |  |  | 4.5% |  |  | text |
-| T1 | C |  | Late Deliveries | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Late Deliveries | full sample | Pre-TTS | main | ✓ |  |  |  | 9% |  |  | text |
-| T1 | T1 | C | Late Deliveries | full sample | Pre-TTS | supporting |  |  |  |  | 33 |  |  | text |
-| T1 | C |  | Bad Ratings | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Bad Ratings | full sample | Pre-TTS | main | ✓ |  |  |  | 31% |  |  | text |
-| T1 | T1 | C | Bad Ratings | full sample | Pre-TTS | supporting |  |  | 0.15 |  | 47% |  |  | text |
-| T1 | C |  | Orders per Service Hour | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Orders per Service Hour | full sample | Pre-TTS | main | ✓ |  |  |  | 1.9% |  |  | text |
-| T1 | C |  | Hours Online | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hours Online | full sample | Pre-TTS | main | ✓ |  |  |  | 4.9% | 4.4 |  | text |
-| T1 | C |  | Work Days | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Work Days | full sample | Pre-TTS | main | ✓ |  |  |  | 4.3% | 1.0 |  | text |
-| T1 | C |  | Attrition | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Attrition | full sample | Pre-TTS | main | ✓ |  |  |  | 41% |  |  | text |
-| T1 | C |  | Total Orders | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | full sample | Pre-TTS | main | ✓ |  |  |  | 5.3% |  |  | text |
-| T1 | C |  | Driver Income | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Driver Income | full sample | Pre-TTS | main | ✓ |  |  |  | 5.4% |  |  | text |
-| T1 | C |  | Hourly Wage | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hourly Wage | full sample | Pre-TTS | main | ✓ |  |  |  | 10% |  |  | text |
-| T1 | C |  | Hourly Wage excluding penalties | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hourly Wage excluding penalties | full sample | Pre-TTS | main | ✓ |  |  |  | 9.4% |  |  | text |
-| T1 | C |  | Platform Profits | full sample | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Platform Profits | full sample | Pre-TTS | main | ✓ |  |  |  | 12% |  |  | text |
-| T1 | C |  | Total Orders | Team workers | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | Team workers | Pre-TTS | main | ✓ |  |  |  | 8.7% |  |  | text |
-| T1 | C |  | Total Orders | Gig workers | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | Gig workers | Pre-TTS | main | ✓ |  |  |  | 0.7% |  | statistically insignificant | text |
-| T1 | C |  | Order Acceptance Time | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Order Acceptance Time | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 0.8% |  |  | text |
-| T1 | C |  | Delivery Time | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Delivery Time | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 3.5% |  |  | text |
-| T1 | T1 | C | Delivery Time | full sample | DiD (post vs pre) | robustness |  |  |  |  | 2 .6% |  |  | text |
-| T1 | C |  | Late Deliveries | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Late Deliveries | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 11% |  |  | text |
-| T1 | C |  | Bad Ratings | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Bad Ratings | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 22% |  |  | text |
-| T1 | T1 | C | Bad Ratings | full sample | DiD (post vs pre) | robustness |  |  |  |  | 20% |  |  | text |
-| T1 | T1 | C | Bad Ratings | full sample | DiD (post vs pre) | robustness |  |  |  |  | 25% |  |  | text |
-| T1 | C |  | Orders per Service Hour | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Orders per Service Hour | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 1.6% |  |  | text |
-| T1 | T1 | C | Orders per Service Hour | full sample | DiD (post vs pre) | robustness |  |  |  |  | 2.1% |  |  | text |
-| T1 | C |  | Hours Online | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hours Online | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 10.6% |  |  | text |
-| T1 | C |  | Work Days | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Work Days | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 3.5% |  | significant | text |
-| T1 | C |  | Attrition | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Attrition | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 21% |  |  | text |
-| T1 | C |  | Total Orders | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 11% |  |  | text |
-| T1 | T1 | C | Total Orders | full sample | DiD (post vs pre) | robustness |  |  |  |  | 13% |  |  | text |
-| T1 | T1 | C | Total Orders | full sample | DiD (post vs pre) | robustness |  |  |  |  | 10% |  |  | text |
-| T1 | T1 | C | Total Orders | full sample | DiD (post vs pre) | robustness |  |  |  |  | 13% |  |  | text |
-| T1 | C |  | Driver Income | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Driver Income | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 11% |  |  | text |
-| T1 | T1 | C | Driver Income | full sample | DiD (post vs pre) | robustness |  |  |  |  | 13% |  |  | text |
-| T1 | T1 | C | Driver Income | full sample | DiD (post vs pre) | robustness |  |  |  |  | 10% |  |  | text |
-| T1 | T1 | C | Driver Income | full sample | DiD (post vs pre) | robustness |  |  |  |  | 13% |  |  | text |
-| T1 | C |  | Driver Income (hours data sample) | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Driver Income (hours data sample) | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 13% |  |  | text |
-| T1 | C |  | Hourly Wage | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hourly Wage | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 3.6% |  |  | text |
-| T1 | C |  | Platform Profits | full sample | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Platform Profits | full sample | DiD (post vs pre) | main | ✓ |  |  |  | 17% |  | statistically significant | text |
-| T1 | C |  | Total Orders | Profound HL | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | Profound HL | DiD (post vs pre) | main | ✓ |  |  |  | 16% |  |  | text |
-| T1 | C |  | Bad Ratings | Profound HL | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Bad Ratings | Profound HL | DiD (post vs pre) | main | ✓ |  |  |  | 40% |  |  | text |
-| T1 | C |  | Hourly Wage | Profound HL | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hourly Wage | Profound HL | DiD (post vs pre) | main | ✓ |  |  |  | 7% |  |  | text |
-| T1 | C |  | Total Orders | Non-profound HL | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | Non-profound HL | DiD (post vs pre) | main | ✓ |  |  |  | 6% |  |  | text |
-| T1 | C |  | Bad Ratings | Non-profound HL | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Bad Ratings | Non-profound HL | DiD (post vs pre) | main | ✓ |  |  |  | 7% |  |  | text |
-| T1 | C |  | Hourly Wage | Non-profound HL | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hourly Wage | Non-profound HL | DiD (post vs pre) | main | ✓ |  |  |  | 1.3% |  |  | text |
-| T1 | C |  | Bad Ratings | Profound HL | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Bad Ratings | Profound HL | Pre-TTS | main | ✓ |  |  |  | 48% |  |  | text |
-| T1 | C |  | Late Deliveries | Profound HL | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Late Deliveries | Profound HL | Pre-TTS | main | ✓ |  |  |  | 16% |  |  | text |
-| T1 | C |  | Hours Online | Profound HL | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hours Online | Profound HL | Pre-TTS | main | ✓ |  |  |  | 12% |  |  | text |
-| T1 | C |  | Hourly Wage | Profound HL | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hourly Wage | Profound HL | Pre-TTS | main | ✓ |  |  |  | 7% |  |  | text |
-| T1 | C |  | Bad Ratings | Non-profound HL | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Bad Ratings | Non-profound HL | Pre-TTS | main | ✓ |  |  |  | 14% |  |  | text |
-| T1 | C |  | Hours Online | Non-profound HL | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hours Online | Non-profound HL | Pre-TTS | main | ✓ |  |  |  | 17% |  |  | text |
-| T1 | C |  | Hourly Wage | Non-profound HL | Pre-TTS | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Hourly Wage | Non-profound HL | Pre-TTS | main | ✓ |  |  |  | 13% |  |  | text |
-| T1 | C |  | Total Orders | Team workers | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | Team workers | DiD (post vs pre) | main | ✓ |  |  |  | 8% |  |  | text |
-| T1 | C |  | Total Orders | Gig workers | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Total Orders | Gig workers | DiD (post vs pre) | main | ✓ |  |  |  | 15% |  |  | text |
-| T1 | C |  | Late Deliveries | low unemployment regions | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Late Deliveries | low unemployment regions | DiD (post vs pre) | main | ✓ |  |  |  | 14% |  |  | text |
-| T1 | C |  | Driver Income | low unemployment regions | DiD (post vs pre) | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Driver Income | low unemployment regions | DiD (post vs pre) | main | ✓ |  |  |  | 17% |  |  | text |
-| T1 | C2 |  | DHH Worker Entry | full sample | post vs pre | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C2 | DHH Worker Entry | full sample | post vs pre | main | ✓ |  |  |  | 27.5 |  |  | text |
+| T1 | C |  | Order Acceptance Time | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Order Acceptance Time | full sample |  | main | ✓ |  |  |  | -0.8% |  |  | text |
+| T1 | C |  | Delivery Time | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Delivery Time | full sample |  | main | ✓ |  |  |  | -3.5% |  |  | text |
+| T1 | T1 | C | Delivery Time | full sample |  | robustness |  |  |  |  | -2.6% |  |  | text |
+| T1 | C |  | Orders per Service Hour | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Orders per Service Hour | full sample |  | main | ✓ |  |  |  | 1.6% |  |  | text |
+| T1 | T1 | C | Orders per Service Hour | full sample |  | robustness |  |  |  |  | 2.1% |  |  | text |
+| T1 | C |  | Late Deliveries | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Late Deliveries | full sample |  | main | ✓ |  |  |  | -11% |  |  | text |
+| T1 | C |  | Bad Ratings | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Bad Ratings | full sample |  | main | ✓ |  |  |  | -22% |  |  | text |
+| T1 | T1 | C | Bad Ratings | full sample |  | robustness |  |  |  |  | -20% |  |  | text |
+| T1 | T1 | C | Bad Ratings | full sample |  | robustness |  |  |  |  | -25% |  |  | text |
+| T1 | C |  | Hours Online | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Hours Online | full sample |  | main | ✓ |  |  |  | 10.6% |  |  | text |
+| T1 | C |  | Work Days | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Work Days | full sample |  | main | ✓ |  |  |  | 3.5% |  |  | text |
+| T1 | C |  | Attrition | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Attrition | full sample |  | main | ✓ |  |  |  | -21% |  |  | text |
+| T1 | C |  | Total Orders | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | full sample |  | main | ✓ |  |  |  | 11% |  |  | text |
+| T1 | T1 | C | Total Orders | full sample |  | robustness |  |  |  |  | 13% |  |  | text |
+| T1 | T1 | C | Total Orders | full sample |  | robustness |  |  |  |  | 10% |  |  | text |
+| T1 | T1 | C | Total Orders | full sample |  | robustness |  |  |  |  | 13% |  |  | text |
+| T1 | C |  | Driver Income | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Driver Income | full sample |  | main | ✓ |  |  |  | 11% |  |  | text |
+| T1 | T1 | C | Driver Income | full sample |  | robustness |  |  |  |  | 13% |  |  | text |
+| T1 | T1 | C | Driver Income | full sample |  | robustness |  |  |  |  | 10% |  |  | text |
+| T1 | T1 | C | Driver Income | full sample |  | robustness |  |  |  |  | 13% |  |  | text |
+| T1 | C |  | Hourly Wage | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Hourly Wage | full sample |  | main | ✓ |  |  |  | 3.6% |  |  | text |
+| T1 | C |  | Platform Profits | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Platform Profits | full sample |  | main | ✓ |  |  |  | 17% |  |  | text |
+| T1 | C |  | DHH worker entry | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | DHH worker entry | full sample |  | main | ✓ |  |  |  | 27.5% |  |  | text |
+| T1 | C |  | Worker surplus | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Panel A: Excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Baseline |
+| T1 | T1 | C | Worker surplus | full sample |  | main | ✓ |  |  |  | 3.9 | 1.5 |  | Table 4, panel Panel A: Excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Baseline |
+| T1 | C |  | Worker surplus | Workers present pre- and post-TTS |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Panel A: Excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Workers present pre- and post-TTS |
+| T1 | T1 | C | Worker surplus | Workers present pre- and post-TTS |  | main | ✓ |  |  |  | 3.6 | 1.6 |  | Table 4, panel Panel A: Excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Workers present pre- and post-TTS |
+| T1 | C |  | Worker surplus | Profound HL |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Panel C: By disability severity, excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Profound HL |
+| T1 | T1 | C | Worker surplus | Profound HL |  | main | ✓ |  |  |  | 7.4 | 2.4 |  | Table 4, panel Panel C: By disability severity, excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Profound HL |
+| T1 | C |  | Worker surplus | Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Panel C: By disability severity, excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Non-profound HL |
+| T1 | T1 | C | Worker surplus | Non-profound HL |  | main | ✓ |  |  |  | 1.3 | 1.8 |  | Table 4, panel Panel C: By disability severity, excluding amenity changes, col Worker surplus, % of pre-TTS earnings, row Non-profound HL |
+| T1 | C |  | Total Orders | Profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | Profound HL |  | main | ✓ |  |  |  | 16% |  |  | text |
+| T1 | C |  | Total Orders | Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | Non-profound HL |  | main | ✓ |  |  |  | 6% |  |  | text |
+| T1 | C |  | Total Orders | Profound HL vs Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | Profound HL vs Non-profound HL |  | main | ✓ |  |  |  |  |  | 0.08 | text |
+| T1 | C |  | Bad Ratings | Profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Bad Ratings | Profound HL |  | main | ✓ |  |  |  | -40% |  |  | text |
+| T1 | C |  | Bad Ratings | Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Bad Ratings | Non-profound HL |  | main | ✓ |  |  |  | -7% |  |  | text |
+| T1 | C |  | Bad Ratings | Profound HL vs Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Bad Ratings | Profound HL vs Non-profound HL |  | main | ✓ |  |  |  |  |  | 0.02 | text |
+| T1 | C |  | Driver Income | Profound HL vs Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Driver Income | Profound HL vs Non-profound HL |  | main | ✓ |  |  |  |  |  | 0.08 | text |
+| T1 | C |  | Hourly Wage | Profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Hourly Wage | Profound HL |  | main | ✓ |  |  |  | 7% |  |  | text |
+| T1 | C |  | Hourly Wage | Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Hourly Wage | Non-profound HL |  | main | ✓ |  |  |  | 1.3% |  |  | text |
+| T1 | C |  | Hourly Wage | Profound HL vs Non-profound HL |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Hourly Wage | Profound HL vs Non-profound HL |  | main | ✓ |  |  |  |  |  | 0.03 | text |
+| T1 | C |  | Total Orders | Team worker |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | Team worker |  | main | ✓ |  |  |  | 8% |  |  | text |
+| T1 | C |  | Total Orders | Gig worker |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | Gig worker |  | main | ✓ |  |  |  | 15% |  |  | text |
+| T1 | C |  | Total Orders | Gig worker vs Team worker |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | Gig worker vs Team worker |  | main | ✓ |  |  |  |  |  | 0.29 | text |
+| T1 | C |  | Late Deliveries | Low unemployment region |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Late Deliveries | Low unemployment region |  | main | ✓ |  |  |  | -14% |  |  | text |
+| T1 | C |  | Total Orders | Workers present pre- and post-TTS |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Total Orders | Workers present pre- and post-TTS |  | main | ✓ |  |  |  | 10% |  |  | text |
+| T1 | C |  | Driver Income | Workers present pre- and post-TTS |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Driver Income | Workers present pre- and post-TTS |  | main | ✓ |  |  |  | 10% |  |  | text |
+| T1 | C |  | Bad Ratings | Workers present pre- and post-TTS |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Bad Ratings | Workers present pre- and post-TTS |  | main | ✓ |  |  |  | -20% |  |  | text |
 
-### Checks: 5 failing, 18 warnings
+### Checks: 1 failing, 36 warnings
 
-- **fail** `tasks[0].results[15].effect:se` number_not_in_quote: se = 4.4 does not appear in its quote
-- **fail** `tasks[0].results[38].effect:effect_value` number_not_in_quote: effect_value = -2.6 does not appear in its quote
-- **fail** `tasks[0].results[83].effect:effect_value` number_not_in_quote: effect_value = 48.0 does not appear in its quote
-- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 47889 exceeds sample_size 43605
-- **fail** `estimates[E20_rob1]` effect_reported_mismatch: effect_value -2.6 is not in effect_reported “2 .6%”
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_ENT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_OSH
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_ATT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_BR
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_DT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_OAT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_INCH
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_PT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HW
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_INC
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HWP
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_PROF
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_LD
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_ORD
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_WD
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HO
-- **warn** `estimates[E27_rob3]` duplicate_estimate: same numbers as E27_rob1 under estimand E27
-- **warn** `estimates[E28_rob3]` duplicate_estimate: same numbers as E28_rob1 under estimand E28
+- **fail** `tasks[0].results[4].effect:effect_value` number_not_in_quote: effect_value = -2.6 does not appear in its quote
+- **warn** `estimates[est_e10_4]` duplicate_estimate: same numbers as est_e10_2 under estimand e10
+- **warn** `estimates[est_e11_4]` duplicate_estimate: same numbers as est_e11_2 under estimand e11
+- **info** `estimates[est_e1_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e3_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e5_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e6_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e7_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e8_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e9_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e10_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e17_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e18_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e19_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e20_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e21_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e22_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e23_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e24_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e25_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e28_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e29_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e30_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e31_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e32_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e32_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e33_1]` mean_ref_not_outcome_mean: the reference mean is a pooled mean
+- **info** `estimates[est_e33_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e34_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e38_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e40_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e41_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **info** `estimates[est_e42_1]` placement_missing: an estimate for a subgroup or a horizon with no words that place its cell there
+- **warn** `estimates[23]` cell_text_mismatch: cell_as_printed '3.9' differs from the transcribed cell '3.9 (1.5)'
+- **warn** `estimates[24]` cell_text_mismatch: cell_as_printed '3.6' differs from the transcribed cell '3.6 (1.6)'
+- **warn** `estimates[25]` cell_text_mismatch: cell_as_printed '7.4' differs from the transcribed cell '7.4 (2.4)'
+- **warn** `estimates[26]` cell_text_mismatch: cell_as_printed '1.3' differs from the transcribed cell '1.3 (1.8)'

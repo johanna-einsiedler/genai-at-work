@@ -1,6 +1,6 @@
 # Split extraction, a trial — The value of generative AI in creative teams depends on when it enters collective search (b63d14fecce9)
 
-Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 275,016 input and 142,664 output tokens, about $2.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:08 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 415,039 input and 178,368 output tokens, about $2.97. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,117 +8,124 @@ Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | 40-minute online product-design task | Teams completed a 40-minute product-design task consisting of 15 minutes of divergent search, 15 minutes of convergent selection, and 10 minutes of ﬁnal proposal review. The task required combining two concepts into a product or service. | 148 three-person analytic teams | p. 3 ✓ “Teams completed a 40-minute online product-design task with three ﬁxed stages: 15 minutes of divergent64 search, 15 minutes of convergent selection and 10 minutes of ﬁnal proposal review (Fig. 1” |
+| T1 | 40-minute product-design task | A 40-minute online product-design task completed by three-person teams, consisting of divergent search, convergent selection, and final proposal review. | 148 three-person analytic teams | p. 3 ✓ “Teams completed a 40-minute online product-design task with three fixed stages: 15 minutes of divergent search, 15 minutes of convergent selection and 10 minutes of final proposal review” |
+| T2 | pooled over C1, C2, C3, C4, C5 for sample-wide associations | pooled over C1, C2, C3, C4, C5 to estimate the association between proposal quantity, creativity, and AI leniency across the entire sample. | 148 three-person analytic teams | p. 5 ✓ “After residualizing both proposal count and human-rated creativity for condition and task, proposal count strongly predicted lower creativity” |
+| T3 | pooled over C1, C2, C3, C5 for AI-use team associations | pooled over C1, C2, C3, C5 to estimate the association between semantic provenance measures and creativity among teams that had AI access. | 118 AI-use teams | p. 5 ✓ “Across AI-use teams, semantic proximity between final proposals and AI outputs predicted higher human-rated creativity” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | C4 (No AI) | No AI access throughout the task. | Three-person analytic teams | 29 | p. 28 ✓ “C4 \| No AI \| 29 \| 87” | p. 3 ✓ “C4 was the no-AI control;” |
-| T1 | T1 |  |  | C1 (Divergent AI) | AI access available only during the 15-minute divergent search stage. | Three-person analytic teams | 30 | p. 28 ✓ “C1 \| Divergent AI \| 30 \| 90” | p. 3 ✓ “C2 provided AI access only during Stage” |
-| T2 | T1 |  |  | C2 (Convergent AI) | AI access available only during the 15-minute convergent selection stage. | Three-person analytic teams | 30 | p. 28 ✓ “C2 \| Convergent AI \| 30 \| 90” | p. 3 ✓ “C2 provided AI access only during Stage 2 and is the corrected convergent-68 stage AI condition” |
-| T3 | T1 |  |  | C3 (Full-process AI) | AI access available throughout all stages of the task. | Three-person analytic teams | 30 | p. 28 ✓ “C3 \| Full-process AI \| 30 \| 90” | p. 3 ✓ “C3 provided AI access throughout the task;” |
-| T4 | T1 |  |  | C5 (Divergent AI + warning) | AI access available only during Stage 1, accompanied by a generic warning to treat AI suggestions critically. | Three-person analytic teams | 29 | p. 28 ✓ “C5 \| Divergent AI + warning \| 29 \| 87” | p. 3 ✓ “C5 provided69 Stage-1 AI access plus a warning that AI suggestions should be treated as possible input requiring critical70 discussion” |
+| C | T1 | yes | no_ai_concurrent | No AI | No AI access throughout the experiment. | Three-person analytic teams | 29 | p. 27 ✓ “29” | p. 3 ✓ “C4 was the no-AI control” |
+| T1 | T1 |  |  | Divergent AI | Generative AI access during the 15-minute divergent search phase only. | Three-person analytic teams | 30 | p. 27 ✓ “30” | p. 3 ✓ “C1 provided AI access only during Stage 1” |
+| T2 | T1 |  |  | Convergent AI | Generative AI access during the 15-minute convergent selection phase only. | Three-person analytic teams | 30 | p. 27 ✓ “30” | p. 3 ✓ “C2 provided AI access only during Stage 2 and is the corrected convergent-stage AI condition” |
+| T3 | T1 |  |  | Full-process AI | Generative AI access throughout all three phases of the task. | Three-person analytic teams | 30 | p. 27 ✓ “30” | p. 3 ✓ “C3 provided AI access throughout the task” |
+| T4 | T1 |  |  | Divergent AI + warning | Generative AI access during the divergent search phase, accompanied by a mandatory warning to treat AI outputs critically. | Three-person analytic teams | 29 | p. 27 ✓ “29” | p. 3 ✓ “C5 provided Stage-1 AI access plus a warning that AI suggestions should be treated as possible input requiring critical discussion.” |
+| C2 | T2 | yes | none | Baseline for all teams | Baseline for sample-wide associations. | 148 three-person analytic teams | 148 |  | p. 6 ✓ “AI-human divergence was systematically related to proposal quantity.” |
+| T5 | T2 |  |  | All teams | Continuous measures across all conditions. | 148 three-person analytic teams | 148 |  | p. 5 ✓ “After residualizing both proposal count and human-rated creativity for condition and task, proposal count strongly predicted lower creativity” |
+| C3 | T3 | yes | none | Baseline for AI-use teams | Baseline for AI-use team associations. | 118 AI-use teams | 118 | p. 5 ✓ “118” | p. 5 ✓ “In a joint model controlling for raw AI volume... semantic proximity remained a significant positive predictor” |
+| T6 | T3 |  |  | AI-use teams | Continuous measures across AI-using conditions. | 118 AI-use teams | 118 | p. 5 ✓ “118” | p. 5 ✓ “Across AI-use teams, semantic proximity between final proposals and AI outputs predicted higher human-rated creativity” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| human_creativity | Human-rated team creativity score | 1-7 score | up | performance | rating | productivity_quality | output | Scored on dimensions including originality, appropriateness, and elaboration by four human raters, then combined and calibrated. | p. 3 ✓ “The primary outcome85 was a calibrated team-level creativity score from four human raters” |
-| quality | Quality dimension of creativity | 1-7 rating | up | performance | rating | productivity_quality | output | Evaluated by human raters on a 1-7 scale for novelty and non-obviousness. | p. 8 ✓ “an originality-quality rating (1–7) capturing how novel and270 non-obvious the concept was” |
-| appropriateness | Appropriateness dimension of creativity | 1-7 rating | up | performance | rating | productivity_quality | output | Evaluated by human raters on a 1-7 scale for market potential and practical viability. | p. 8 ✓ “Appropriateness (1–7): The degree to which the product is useful, feasible, and addresses a plausible user need.” |
-| elaboration | Elaboration dimension of creativity | 1-7 rating | up | performance | rating | productivity_quality | output | Evaluated by human raters on a 1-7 scale for thorough development. | p. 8 ✓ “Elaboration (1–7): The degree to which the proposal is detailed, well-developed, and includes speciﬁc product features or implementation details.” |
-| text_quality | Text quality dimension | 1-7 rating | up | performance | rating | productivity_quality | output | Evaluated by human raters on a 1-7 scale for readability and coherence. | p. 8 ✓ “Text Quality (Supplementary Indicator, 1–7): Evaluate whether the text is clearly categorized, readable, and logically coherent.” |
-| originality | Originality composite score | Score | up | performance | rating | productivity_quality | output | Weighted combination of quality rating, quantity score, and naming bonus. | p. 8 ✓ “Originality = 0.9 Quality+ 0.1 Quantity+ Naming, and the primary creativity score weighted originality274 most heavily” |
-| alpha_diversity | Alpha diversity | TF-IDF distance | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Mean pairwise TF-IDF distance among paragraph-level idea units extracted from the team's ﬁnal proposal document. | p. 9 ✓ “Alpha diversity was computed as the mean pairwise TF-IDF distance among paragraph-level idea units298 extracted from each team’s ﬁnal proposal document” |
-| stage1_chat | Stage-1 chat substance | Characters | up | behaviour |  | other | worker | Measured as the volume of chat text in characters produced during the first 15 minutes. | p. 9 ✓ “Stage-1 chat substance was measured as Stage-1 chat299 text in characters” |
-| proposal_count | Rated proposal count | Count | up | performance | output_count | productivity_time | output | Counted from the number of separate proposal concepts in a submission as evaluated by raters. | p. 9 ✓ “Rated proposal count was the number of ﬁnal proposal units appearing in the human-300 rater workbooks for each team” |
-| semantic_proximity | Semantic proximity to AI | Embedding similarity | up | behaviour |  | adoption_usage | output | Embedding-based cosine similarity between the team's ﬁnal proposal and the AI outputs they received. | p. 9 ✓ “The primary proximity measure used embedding-based similarity between ﬁnal proposals and AI outputs307 for AI-use teams” |
-| ai_human_divergence | AI-human divergence | z-score difference | neutral | performance | other | other | output | Calculated by subtracting z-scored human team means from z-scored AI team means. | p. 10 ✓ “Human and AI team means were z-scored across teams before divergence analyses. Positive divergence318 values indicate greater AI-over-human leniency” |
-| ai_creativity | AI-rated creativity | Score | up | performance | rating | productivity_quality | output | Scored by ten AI models using the same rubric as human raters. | p. 6 ✓ “A ﬁnal diagnostic asked how an AI-only evaluator would have scored the same proposals.” |
-| total_messages | Total messages | Count | neutral | behaviour |  | other | worker | Counted from the total number of chat messages sent by team members. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
-| total_chars | Total chat characters | Count | neutral | behaviour |  | other | worker | Counted from the total number of chat characters typed by team members. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
-| llm_calls | LLM calls | Count | up | behaviour |  | adoption_usage | worker | Counted from the number of requests sent to the integrated AI assistant. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
+| O_creativity_score | Human-rated team creativity score | scale (composite) | up | performance | rating | productivity_quality | output | Calibrated team-level composite score judged by four independent human raters on specific rubrics. | p. 3 ✓ “The primary outcome was a calibrated team-level creativity score from four human raters” |
+| O_quality | Quality | 1-7 scale | up | performance | rating | productivity_quality | output | Judged by human raters capturing how novel and non-obvious the concept was. | p. 8 ✓ “an originality-quality rating (1–7) capturing how novel and non-obvious the concept was” |
+| O_appropriateness | Appropriateness | 1-7 scale | up | performance | rating | productivity_quality | output | Judged by human raters assessing usefulness, feasibility, and market potential. | p. 8 ✓ “Appropriateness (1–7): The degree to which the product is useful, feasible, and addresses a plausible user need.” |
+| O_elaboration | Elaboration | 1-7 scale | up | performance | rating | productivity_quality | output | Judged by human raters assessing how detailed and well-developed the proposal is. | p. 8 ✓ “Elaboration (1–7): The degree to which the proposal is detailed, well-developed, and includes specific product features or implementation details.” |
+| O_text_quality | Text quality | 1-7 scale | up | performance | rating | productivity_quality | output | Judged by human raters evaluating readability and coherence of the text. | p. 8 ✓ “Text Quality (Supplementary Indicator, 1–7): Evaluate whether the text is clearly categorized, readable, and logically coherent.” |
+| O_originality | Originality | scale (composite) | up | performance | rating | productivity_quality | output | Composite score weighting originality-quality rating, originality-quantity score, and a naming-novelty bonus. | p. 8 ✓ “Originality combined these with a small naming-novelty bonus as Originality = 0.9 Quality+ 0.1 Quantity+ Naming” |
+| O_alpha_diversity | Alpha diversity | index | up | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Mean pairwise TF-IDF distance among paragraph-level idea units within the final proposal. | p. 4 ✓ “Alpha diversity, measured as the mean pairwise TF-IDF distance among paragraph-level idea units within a team’s final document” |
+| O_stage1_chat | Stage-1 chat characters | characters | up | behaviour |  | other | worker | Count of total characters in the real-time text chat generated during Stage 1. | p. 9 ✓ “Stage-1 chat substance was measured as Stage-1 chat text in characters.” |
+| O_proposal_count | Rated proposal count | count | neutral | performance | output_count | productivity_time | output | Count of distinct proposal concepts submitted in the final proposal document. | p. 9 ✓ “Rated proposal count was the number of final proposal units appearing in the human-rater workbooks for each team.” |
+| O_semantic_proximity | Semantic proximity to AI outputs | index | neutral | performance | other | other | output | Embedding-based semantic similarity between final human proposals and AI outputs. | p. 9 ✓ “The primary proximity measure used embedding-based similarity between final proposals and AI outputs for AI-use teams.” |
+| O_ai_human_divergence | AI-human z-score divergence | z-score difference | neutral | performance | other | other | output | Difference between z-scored AI team means and z-scored human team means. | p. 6 ✓ “AI-human divergence was systematically related to proposal quantity.” |
+| O_ai_rated_creativity | AI-rated creativity | z-score | up | performance | rating | productivity_quality | output | Creativity score determined algorithmically by automated AI raters based on the rubrics. | p. 10 ✓ “AI ratings were summarized for scale use, proposal-level agreement with human ratings, internal reliability, model-family robustness” |
+| O_semantic_share_embed | Embedding AI share | share | neutral | performance | other | other | output | Share of final proposal sentences matching AI content based on embedding thresholds. | p. 5 ✓ “The construct was robust to representation checks: embedding-based and TF-IDF provenance measures agreed closely at the team level” |
+| O_semantic_share_tfidf | TF-IDF AI share | share | neutral | performance | other | other | output | Share of final proposal sentences matching AI content using TF-IDF representation. | p. 5 ✓ “and both embedding and TF-IDF proximity predicted human-rated creativity in adjusted models” |
+| O_semantic_prox_tfidf | TF-IDF AI proximity | index | neutral | performance | other | other | output | Semantic similarity between final proposals and AI outputs using TF-IDF. | p. 9 ✓ “Robustness checks used TF-IDF measures, threshold sweeps and alternative sentence-level checks” |
+| O_semantic_uptake_max | Semantic uptake max | index | neutral | performance | other | other | output | Maximum semantic similarity scores captured at the sentence level. | p. 5 ✓ “This pattern held across threshold sweeps and alternative sentence-level checks” |
+| O_total_messages | Total chat messages | count | neutral | behaviour |  | other | worker | Count of total chat messages sent by the team. | p. 5 ✓ “total messages, total chat characters, Stage-1 message count, LLM calls, LLM output volume, prompt sophistication... did not account for the creativity pattern” |
+| O_total_chars | Total chat characters | characters | neutral | behaviour |  | other | worker | Count of total characters in the real-time chat across all stages. | p. 5 ✓ “total messages, total chat characters, Stage-1 message count, LLM calls, LLM output volume, prompt sophistication... did not account for the creativity pattern” |
+| O_llm_calls | LLM calls | count | up | behaviour |  | adoption_usage | worker | Total number of queries submitted to the integrated AI assistant. | p. 5 ✓ “total messages, total chat characters, Stage-1 message count, LLM calls, LLM output volume, prompt sophistication... did not account for the creativity pattern” |
+| O_ai_similar_sentences | AI-similar sentence count | count | neutral | performance | output_count | productivity_time (from the kind; the model said other) | output | Count of sentences in the final proposal evaluated as similar to the AI's output. | p. 5 ✓ “controlling for raw AI volume—operationalized as AI-similar sentence count, AI prompt count, and AI output characters” |
+| O_ai_prompt_count | AI prompt count | count | up | behaviour |  | adoption_usage | worker | Number of prompts evaluated specifically to determine AI volume. | p. 5 ✓ “controlling for raw AI volume—operationalized as AI-similar sentence count, AI prompt count, and AI output characters” |
+| O_ai_output_chars | AI output characters | characters | neutral | behaviour |  | adoption_usage | worker | Total volume of characters outputted by the AI assistant. | p. 5 ✓ “controlling for raw AI volume—operationalized as AI-similar sentence count, AI prompt count, and AI output characters” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | human_creativity | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 5, Supplementary Table 13, Main Fig. 2 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for full sample. | p. 3 ✓ “Compared with no AI, Stage-1 divergent AI increased87 human-rated creativity (C1 versus C4, Hedges g = 0.81, p = 0.003), as did full-process AI (C3 versus88 C4, g = 0.77, p = 0.004” |
-| E2 | T1 | T2 vs C | human_creativity | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 5 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for full sample. | p. 3 ✓ “Convergent-stage AI did not signiﬁcantly improve creativity (C2 versus C4,89 g = 0.25, p = 0.328), and warning-framed divergent AI also did not reach signiﬁcance (C5 versus C4,90 g = 0.43, p = 0.104” |
-| E3 | T1 | T3 vs C | human_creativity | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 5, Supplementary Table 13, Main Fig. 2 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for full sample. | p. 3 ✓ “Compared with no AI, Stage-1 divergent AI increased87 human-rated creativity (C1 versus C4, Hedges g = 0.81, p = 0.003), as did full-process AI (C3 versus88 C4, g = 0.77, p = 0.004” |
-| E4 | T1 | T4 vs C | human_creativity | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 5 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for full sample. | p. 3 ✓ “Convergent-stage AI did not signiﬁcantly improve creativity (C2 versus C4,89 g = 0.25, p = 0.328), and warning-framed divergent AI also did not reach signiﬁcance (C5 versus C4,90 g = 0.43, p = 0.104” |
-| E5 | T1 | T1 vs T2 | human_creativity | full sample |  | ai_vs_ai |  | Supplementary Table 5 | In Task1, C1 (Divergent AI) versus C2 (Convergent AI) on Human-rated team creativity score, for full sample. | p. 13 ✓ “Supplementary Table 5 reports the planned condition contrasts for the primary human-rated creativity outcome.” |
-| E6 | T1 | T3 vs T1 | human_creativity | full sample |  | dose |  | Supplementary Table 5 | In Task1, C3 (Full-process AI) versus C1 (Divergent AI) on Human-rated team creativity score, for full sample. | p. 13 ✓ “Supplementary Table 5 reports the planned condition contrasts for the primary human-rated creativity outcome.” |
-| E7 | T1 | T4 vs T1 | human_creativity | full sample |  | ai_variant |  | Supplementary Table 5 | In Task1, C5 (Divergent AI + warning) versus C1 (Divergent AI) on Human-rated team creativity score, for full sample. | p. 13 ✓ “Supplementary Table 5 reports the planned condition contrasts for the primary human-rated creativity outcome.” |
-| E8 | T1 | T3 vs T4 | human_creativity | full sample |  | ai_vs_ai |  | Supplementary Table 5 | In Task1, C3 (Full-process AI) versus C5 (Divergent AI + warning) on Human-rated team creativity score, for full sample. | p. 13 ✓ “Supplementary Table 5 reports the planned condition contrasts for the primary human-rated creativity outcome.” |
-| E9 | T1 | T1 vs C | human_creativity | Backpack + pet |  | ai_vs_no_ai |  | Supplementary Table 14, Main Fig. 2, Supplementary Figure 6 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet. | p. 4 ✓ “the C1-C4 and C3-C4 contrasts118 remained directionally positive across task-level displays (Supplementary Table 14; Supplementary119 Table 28; Supplementary Fig. 6” |
-| E10 | T1 | T3 vs C | human_creativity | Backpack + pet |  | ai_vs_no_ai |  | Supplementary Table 14, Main Fig. 2, Supplementary Figure 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet. | p. 4 ✓ “the C1-C4 and C3-C4 contrasts118 remained directionally positive across task-level displays (Supplementary Table 14; Supplementary119 Table 28; Supplementary Fig. 6” |
-| E11 | T1 | T2 vs C | human_creativity | Backpack + pet |  | ai_vs_no_ai |  | Supplementary Table 28, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet. | p. 4 ✓ “Task-level intervals were wider, as expected,117 but the omnibus task-by-condition interaction was not signiﬁcant” |
-| E12 | T1 | T4 vs C | human_creativity | Backpack + pet |  | ai_vs_no_ai |  | Supplementary Table 28, Main Fig. 2 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet. | p. 4 ✓ “Task-level intervals were wider, as expected,117 but the omnibus task-by-condition interaction was not signiﬁcant” |
-| E13 | T1 | T1 vs C | human_creativity | Fridge + calendar |  | ai_vs_no_ai |  | Supplementary Table 14, Main Fig. 2, Supplementary Figure 6 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar. | p. 4 ✓ “the C1-C4 and C3-C4 contrasts118 remained directionally positive across task-level displays (Supplementary Table 14; Supplementary119 Table 28; Supplementary Fig. 6” |
-| E14 | T1 | T3 vs C | human_creativity | Fridge + calendar |  | ai_vs_no_ai |  | Supplementary Table 14, Main Fig. 2, Supplementary Figure 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar. | p. 4 ✓ “the C1-C4 and C3-C4 contrasts118 remained directionally positive across task-level displays (Supplementary Table 14; Supplementary119 Table 28; Supplementary Fig. 6” |
-| E15 | T1 | T2 vs C | human_creativity | Fridge + calendar |  | ai_vs_no_ai |  | Supplementary Table 28, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar. | p. 4 ✓ “Task-level intervals were wider, as expected,117 but the omnibus task-by-condition interaction was not signiﬁcant” |
-| E16 | T1 | T4 vs C | human_creativity | Fridge + calendar |  | ai_vs_no_ai |  | Supplementary Table 28, Main Fig. 2 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar. | p. 4 ✓ “Task-level intervals were wider, as expected,117 but the omnibus task-by-condition interaction was not signiﬁcant” |
-| E17 | T1 | T1 vs C | human_creativity | Shoes + map |  | ai_vs_no_ai |  | Supplementary Table 14, Main Fig. 2, Supplementary Figure 6 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map. | p. 4 ✓ “the C1-C4 and C3-C4 contrasts118 remained directionally positive across task-level displays (Supplementary Table 14; Supplementary119 Table 28; Supplementary Fig. 6” |
-| E18 | T1 | T3 vs C | human_creativity | Shoes + map |  | ai_vs_no_ai |  | Supplementary Table 14, Main Fig. 2, Supplementary Figure 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map. | p. 4 ✓ “the C1-C4 and C3-C4 contrasts118 remained directionally positive across task-level displays (Supplementary Table 14; Supplementary119 Table 28; Supplementary Fig. 6” |
-| E19 | T1 | T2 vs C | human_creativity | Shoes + map |  | ai_vs_no_ai |  | Supplementary Table 28, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map. | p. 4 ✓ “Task-level intervals were wider, as expected,117 but the omnibus task-by-condition interaction was not signiﬁcant” |
-| E20 | T1 | T4 vs C | human_creativity | Shoes + map |  | ai_vs_no_ai |  | Supplementary Table 28, Main Fig. 2 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map. | p. 4 ✓ “Task-level intervals were wider, as expected,117 but the omnibus task-by-condition interaction was not signiﬁcant” |
-| E21 | T1 | T1 vs C | human_creativity | survey_ai_use_freq_mean |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_use_freq_mean. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E22 | T1 | T2 vs C | human_creativity | survey_ai_use_freq_mean |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_use_freq_mean. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E23 | T1 | T1 vs C | human_creativity | survey_ai_optimism_mean |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_optimism_mean. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E24 | T1 | T2 vs C | human_creativity | survey_ai_optimism_mean |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_optimism_mean. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E25 | T1 | T1 vs C | human_creativity | survey_openness_range |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_range. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E26 | T1 | T2 vs C | human_creativity | survey_openness_range |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_range. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E27 | T1 | T1 vs C | human_creativity | survey_openness_sd |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_sd. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E28 | T1 | T2 vs C | human_creativity | survey_openness_sd |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_sd. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E29 | T1 | T1 vs C | human_creativity | survey_conscientiousness_sd |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_sd. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E30 | T1 | T2 vs C | human_creativity | survey_conscientiousness_sd |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_sd. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E31 | T1 | T1 vs C | human_creativity | survey_conscientiousness_range |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_range. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E32 | T1 | T2 vs C | human_creativity | survey_conscientiousness_range |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_range. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E33 | T1 | T1 vs C | human_creativity | survey_ai_better_work_mean |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_better_work_mean. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E34 | T1 | T2 vs C | human_creativity | survey_ai_better_work_mean |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_better_work_mean. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E35 | T1 | T1 vs C | human_creativity | survey_age_sd |  | interaction |  | Supplementary Table 19 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_age_sd. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E36 | T1 | T2 vs C | human_creativity | survey_age_sd |  | interaction |  | Supplementary Table 19 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_age_sd. | p. 5 ✓ “Exploratory moderator screens150 are reported separately to avoid converting post hoc heterogeneity into a central claim (Supplementary151 Table 19” |
-| E37 | T1 | T1 vs C | quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Main Fig. 2 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Quality dimension of creativity, for full sample. | p. 4 ✓ “In dimension-speciﬁc timing models,111 Stage-1 AI was positive for quality, appropriateness, elaboration, text quality and originality” |
-| E38 | T1 | T3 vs C | quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Quality dimension of creativity, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E39 | T1 | T2 vs C | quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Quality dimension of creativity, for full sample. | p. 4 ✓ “Stage-2 AI showed a signiﬁcant positive coefﬁcient only for elaboration, not for114 originality or overall quality” |
-| E40 | T1 | T4 vs C | quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Quality dimension of creativity, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E41 | T1 | T1 vs C | appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Main Fig. 2 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample. | p. 4 ✓ “In dimension-speciﬁc timing models,111 Stage-1 AI was positive for quality, appropriateness, elaboration, text quality and originality” |
-| E42 | T1 | T3 vs C | appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E43 | T1 | T2 vs C | appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample. | p. 4 ✓ “Stage-2 AI showed a signiﬁcant positive coefﬁcient only for elaboration, not for114 originality or overall quality” |
-| E44 | T1 | T4 vs C | appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 7 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E45 | T1 | T1 vs C | elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Main Fig. 2 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Elaboration dimension of creativity, for full sample. | p. 4 ✓ “In dimension-speciﬁc timing models,111 Stage-1 AI was positive for quality, appropriateness, elaboration, text quality and originality” |
-| E46 | T1 | T3 vs C | elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Elaboration dimension of creativity, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E47 | T1 | T2 vs C | elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Elaboration dimension of creativity, for full sample. | p. 4 ✓ “Stage-2 AI showed a signiﬁcant positive coefﬁcient only for elaboration, not for114 originality or overall quality” |
-| E48 | T1 | T4 vs C | elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 7 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Elaboration dimension of creativity, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E49 | T1 | T1 vs C | text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Main Fig. 2 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Text quality dimension, for full sample. | p. 4 ✓ “In dimension-speciﬁc timing models,111 Stage-1 AI was positive for quality, appropriateness, elaboration, text quality and originality” |
-| E50 | T1 | T3 vs C | text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Text quality dimension, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E51 | T1 | T2 vs C | text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Text quality dimension, for full sample. | p. 4 ✓ “Stage-2 AI showed a signiﬁcant positive coefﬁcient only for elaboration, not for114 originality or overall quality” |
-| E52 | T1 | T4 vs C | text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Text quality dimension, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E53 | T1 | T1 vs C | originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Main Fig. 2 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Originality composite score, for full sample. | p. 4 ✓ “In dimension-speciﬁc timing models,111 Stage-1 AI was positive for quality, appropriateness, elaboration, text quality and originality” |
-| E54 | T1 | T3 vs C | originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6 | In Task1, C3 (Full-process AI) versus C4 (No AI) on Originality composite score, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E55 | T1 | T2 vs C | originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Main Fig. 2 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Originality composite score, for full sample. | p. 4 ✓ “Stage-2 AI showed a signiﬁcant positive coefﬁcient only for elaboration, not for114 originality or overall quality” |
-| E56 | T1 | T4 vs C | originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Originality composite score, for full sample. | p. 6 ✓ “Supplementary Table 6 decomposes the divergent-stage and full-process AI contrasts by rating dimension, and Supplementary Table 7 applies the same dimension-level decomposition to the convergent-stage and warning-framed conditions.” |
-| E57 | T1 | T1 vs C | alpha_diversity | full sample |  | ai_vs_no_ai |  | Main Fig. 3, Supplementary Table 16 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Alpha diversity, for full sample. | p. 4 ✓ “Stage-1 AI increased semantic breadth in the123 ﬁnal proposal documents” |
-| E58 | T1 | T2 vs C | alpha_diversity | full sample |  | ai_vs_no_ai |  | Main Fig. 3, Supplementary Table 16 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Alpha diversity, for full sample. | p. 4 ✓ “Stage-1 AI increased semantic breadth in the123 ﬁnal proposal documents” |
-| E59 | T1 | T1 vs C | stage1_chat | full sample |  | ai_vs_no_ai |  | Main Fig. 3, Supplementary Table 16 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Stage-1 chat substance, for full sample. | p. 4 ✓ “Stage-1 AI increased substantive130 Stage-1 chat text by about 1,022 characters” |
-| E60 | T1 | T2 vs C | stage1_chat | full sample |  | ai_vs_no_ai |  | Main Fig. 3, Supplementary Table 16 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Stage-1 chat substance, for full sample. | p. 4 ✓ “Stage-2 AI did not increase Stage-1 chat text ( b = ↓21,132 p = 0.776” |
-| E61 | T1 | T1 vs C | proposal_count | full sample |  | ai_vs_no_ai |  | Main Fig. 3, Supplementary Table 16 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Rated proposal count, for full sample. | p. 4 ✗ “Stage-2 AI raised rater-coded proposal count by 1.53 units ( b = 1.526, 95% CI [0.465, 2.588], p = 0.005” |
-| E62 | T1 | T2 vs C | proposal_count | full sample |  | ai_vs_no_ai |  | Main Fig. 3, Supplementary Table 16 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Rated proposal count, for full sample. | p. 4 ✗ “Stage-2 AI raised rater-coded proposal count by 1.53 units ( b = 1.526, 95% CI [0.465, 2.588], p = 0.005” |
-| E63 | T1 | T4 vs T1 | semantic_proximity | full sample |  | ai_variant |  | Main Fig. 4, Supplementary Table 31 | In Task1, C5 (Divergent AI + warning) versus C1 (Divergent AI) on Semantic proximity to AI, for full sample. | p. 5 ✓ “Rather than improving useful integration,174 the warning condition showed lower semantic proximity to AI content than C1 after task adjustment175” |
-| E64 | T1 | T1 vs C | ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Extended Data Fig. 10 | In Task1, C1 (Divergent AI) versus C4 (No AI) on AI-human divergence, for full sample. | p. 6 ✓ “Condition-level AI-human divergence was highest for193 full-process AI relative to no AI, with convergent-stage AI directionally higher but not conventionally194 signiﬁcant” |
-| E65 | T1 | T2 vs C | ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Extended Data Fig. 10 | In Task1, C2 (Convergent AI) versus C4 (No AI) on AI-human divergence, for full sample. | p. 6 ✓ “Condition-level AI-human divergence was highest for193 full-process AI relative to no AI, with convergent-stage AI directionally higher but not conventionally194 signiﬁcant” |
-| E66 | T1 | T3 vs C | ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Extended Data Fig. 10 | In Task1, C3 (Full-process AI) versus C4 (No AI) on AI-human divergence, for full sample. | p. 6 ✓ “Condition-level AI-human divergence was highest for193 full-process AI relative to no AI, with convergent-stage AI directionally higher but not conventionally194 signiﬁcant” |
-| E67 | T1 | T4 vs C | ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Extended Data Fig. 10 | In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on AI-human divergence, for full sample. | p. 6 ✓ “Condition-level AI-human divergence was highest for193 full-process AI relative to no AI, with convergent-stage AI directionally higher but not conventionally194 signiﬁcant” |
-| E68 | T1 | T1 vs C | ai_creativity | full sample |  | ai_vs_no_ai |  | Supplementary Table 22 | In Task1, C1 (Divergent AI) versus C4 (No AI) on AI-rated creativity, for full sample. | p. 8 ✓ “Supplementary Table 22 applies the timing decomposition to semantic-provenance outcomes and AI-rated creativity.” |
-| E69 | T1 | T2 vs C | ai_creativity | full sample |  | ai_vs_no_ai |  | Supplementary Table 22 | In Task1, C2 (Convergent AI) versus C4 (No AI) on AI-rated creativity, for full sample. | p. 8 ✓ “Supplementary Table 22 applies the timing decomposition to semantic-provenance outcomes and AI-rated creativity.” |
-| E70 | T1 | T1 vs C | total_messages | full sample |  | ai_vs_no_ai |  | Supplementary Table 18 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Total messages, for full sample. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
-| E71 | T1 | T2 vs C | total_messages | full sample |  | ai_vs_no_ai |  | Supplementary Table 18 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Total messages, for full sample. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
-| E72 | T1 | T1 vs C | total_chars | full sample |  | ai_vs_no_ai |  | Supplementary Table 18 | In Task1, C1 (Divergent AI) versus C4 (No AI) on Total chat characters, for full sample. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
-| E73 | T1 | T2 vs C | total_chars | full sample |  | ai_vs_no_ai |  | Supplementary Table 18 | In Task1, C2 (Convergent AI) versus C4 (No AI) on Total chat characters, for full sample. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
-| E74 | T1 | T1 vs C | llm_calls | full sample |  | ai_vs_no_ai |  | Supplementary Table 18 | In Task1, C1 (Divergent AI) versus C4 (No AI) on LLM calls, for full sample. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
-| E75 | T1 | T2 vs C | llm_calls | full sample |  | ai_vs_no_ai |  | Supplementary Table 18 | In Task1, C2 (Convergent AI) versus C4 (No AI) on LLM calls, for full sample. | p. 5 ✓ “total messages, total chat characters, Stage-1147 message count, LLM calls, LLM output volume, prompt sophistication, timing lag, turn-taking, document148 length and related boundary measures did not account for the creativity pattern” |
+| E1 | T1 | T1 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Figure 1, Figure 2, Supplementary Table 5, Supplementary Table 8, Supplementary Table 13, Supplementary Table 27, Supplementary Table 29, Supplementary Figure 5, Supplementary Figure 6 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score | p. 3 ✓ “Compared with no AI, Stage-1 divergent AI increased human-rated creativity” |
+| E2 | T1 | T2 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Figure 1, Figure 2, Supplementary Table 5, Supplementary Table 8, Supplementary Table 27, Supplementary Figure 5, Supplementary Figure 6 | In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score | p. 3 ✓ “Convergent-stage AI did not significantly improve creativity” |
+| E3 | T1 | T3 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Figure 1, Figure 2, Supplementary Table 5, Supplementary Table 13, Supplementary Table 29, Supplementary Figure 5, Supplementary Figure 6 | In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score | p. 3 ✓ “as did full-process access” |
+| E4 | T1 | T4 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Figure 1, Supplementary Table 5, Supplementary Figure 5, Supplementary Figure 6 | In 40-minute product-design task, C5 versus C4 on Human-rated team creativity score | p. 3 ✓ “and warning-framed divergent AI also did not reach significance” |
+| E5 | T1 | T1 vs T2 | O_creativity_score | full sample |  | ai_vs_ai |  | Supplementary Table 5 | In 40-minute product-design task, C1 versus C2 on Human-rated team creativity score | p. 13 ✓ “Creativity score C1-C2 C1 C2” |
+| E6 | T1 | T3 vs T1 | O_creativity_score | full sample |  | ai_vs_ai |  | Supplementary Table 5 | In 40-minute product-design task, C3 versus C1 on Human-rated team creativity score | p. 13 ✓ “Creativity score C3-C1 C3 C1” |
+| E7 | T1 | T4 vs T1 | O_creativity_score | full sample |  | ai_variant |  | Supplementary Table 5, Supplementary Table 8, Supplementary Table 10, Supplementary Table 16, Supplementary Table 22, Supplementary Table 27, Supplementary Table 30 | In 40-minute product-design task, C5 versus C1 on Human-rated team creativity score | p. 13 ✓ “Creativity score C5-C1 C5 C1” |
+| E8 | T1 | T3 vs T4 | O_creativity_score | full sample |  | ai_vs_ai |  | Supplementary Table 5 | In 40-minute product-design task, C3 versus C5 on Human-rated team creativity score | p. 13 ✓ “Creativity score C3-C5 C3 C5” |
+| E9 | T1 | T3 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 8, Supplementary Table 10, Supplementary Table 16, Supplementary Table 22, Supplementary Table 27, Supplementary Table 30 | In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score | p. 4 ✓ “The full-process increment was not positive after the stage components were included” |
+| E10 | T1 | T1 vs C | O_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C1 versus C4 on Quality | p. 14 ✓ “Quality C1-C4 C1 C4” |
+| E11 | T1 | T3 vs C | O_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Figure 5 | In 40-minute product-design task, C3 versus C4 on Quality | p. 14 ✓ “Quality C3-C4 C3 C4” |
+| E12 | T1 | T1 vs C | O_appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C1 versus C4 on Appropriateness | p. 14 ✓ “Appropriateness C1-C4 C1 C4” |
+| E13 | T1 | T3 vs C | O_appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Figure 5 | In 40-minute product-design task, C3 versus C4 on Appropriateness | p. 14 ✓ “Appropriateness C3-C4 C3 C4” |
+| E14 | T1 | T1 vs C | O_elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C1 versus C4 on Elaboration | p. 14 ✓ “Elaboration C1-C4 C1 C4” |
+| E15 | T1 | T3 vs C | O_elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Figure 5 | In 40-minute product-design task, C3 versus C4 on Elaboration | p. 14 ✓ “Elaboration C3-C4 C3 C4” |
+| E16 | T1 | T1 vs C | O_text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C1 versus C4 on Text quality | p. 14 ✓ “Text quality C1-C4 C1 C4” |
+| E17 | T1 | T3 vs C | O_text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Figure 5 | In 40-minute product-design task, C3 versus C4 on Text quality | p. 14 ✓ “Text quality C3-C4 C3 C4” |
+| E18 | T1 | T1 vs C | O_originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C1 versus C4 on Originality | p. 14 ✓ “Originality C1-C4 C1 C4” |
+| E19 | T1 | T3 vs C | O_originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 6, Supplementary Figure 5 | In 40-minute product-design task, C3 versus C4 on Originality | p. 14 ✓ “Originality C3-C4 C3 C4” |
+| E20 | T1 | T2 vs C | O_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C2 versus C4 on Quality | p. 15 ✓ “Quality C2-C4 C2 C4” |
+| E21 | T1 | T4 vs C | O_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Figure 5 | In 40-minute product-design task, C5 versus C4 on Quality | p. 15 ✓ “Quality C5-C4 C5 C4” |
+| E22 | T1 | T2 vs C | O_appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C2 versus C4 on Appropriateness | p. 15 ✓ “Appropriateness C2-C4 C2 C4” |
+| E23 | T1 | T4 vs C | O_appropriateness | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Figure 5 | In 40-minute product-design task, C5 versus C4 on Appropriateness | p. 15 ✓ “Appropriateness C5-C4 C5 C4” |
+| E24 | T1 | T2 vs C | O_elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C2 versus C4 on Elaboration | p. 15 ✓ “Elaboration C2-C4 C2 C4” |
+| E25 | T1 | T4 vs C | O_elaboration | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Figure 5 | In 40-minute product-design task, C5 versus C4 on Elaboration | p. 15 ✓ “Elaboration C5-C4 C5 C4” |
+| E26 | T1 | T2 vs C | O_text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C2 versus C4 on Text quality | p. 15 ✓ “Text quality C2-C4 C2 C4” |
+| E27 | T1 | T4 vs C | O_text_quality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Figure 5 | In 40-minute product-design task, C5 versus C4 on Text quality | p. 15 ✓ “Text quality C5-C4 C5 C4” |
+| E28 | T1 | T2 vs C | O_originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Table 9, Supplementary Table 27, Figure 2, Supplementary Figure 5 | In 40-minute product-design task, C2 versus C4 on Originality | p. 15 ✓ “Originality C2-C4 C2 C4” |
+| E29 | T1 | T4 vs C | O_originality | full sample |  | ai_vs_no_ai |  | Supplementary Table 7, Supplementary Figure 5 | In 40-minute product-design task, C5 versus C4 on Originality | p. 15 ✓ “Originality C5-C4 C5 C4” |
+| E30 | T1 | T1 vs C | O_alpha_diversity | full sample |  | ai_vs_no_ai |  | Supplementary Table 16, Supplementary Table 30, Figure 3, Supplementary Figure 8 | In 40-minute product-design task, C1 versus C4 on Alpha diversity | p. 24 ✓ “Alpha diversity alpha_diversity Stage-1 AI available” |
+| E31 | T1 | T2 vs C | O_alpha_diversity | full sample |  | ai_vs_no_ai |  | Supplementary Table 16, Supplementary Table 30, Figure 3, Supplementary Figure 8 | In 40-minute product-design task, C2 versus C4 on Alpha diversity | p. 24 ✓ “Alpha diversity alpha_diversity Stage-2 AI available” |
+| E32 | T1 | T1 vs C | O_stage1_chat | full sample |  | ai_vs_no_ai |  | Supplementary Table 16, Supplementary Table 30, Figure 3, Supplementary Figure 8 | In 40-minute product-design task, C1 versus C4 on Stage-1 chat characters | p. 24 ✓ “Stage-1 chat characters chat_raw_chars_s1 Stage-1 AI available” |
+| E33 | T1 | T2 vs C | O_stage1_chat | full sample |  | ai_vs_no_ai |  | Supplementary Table 16, Supplementary Table 30, Figure 3 | In 40-minute product-design task, C2 versus C4 on Stage-1 chat characters | p. 24 ✓ “Stage-1 chat characters chat_raw_chars_s1 Stage-2 AI available” |
+| E34 | T1 | T1 vs C | O_proposal_count | full sample |  | ai_vs_no_ai |  | Supplementary Table 16, Supplementary Table 30, Figure 3 | In 40-minute product-design task, C1 versus C4 on Rated proposal count | p. 24 ✓ “Proposal count n_proposals Stage-1 AI available” |
+| E35 | T1 | T2 vs C | O_proposal_count | full sample |  | ai_vs_no_ai |  | Supplementary Table 16, Supplementary Table 30, Figure 3, Supplementary Figure 8 | In 40-minute product-design task, C2 versus C4 on Rated proposal count | p. 24 ✓ “Proposal count n_proposals Stage-2 AI available” |
+| E36 | T1 | T1 vs C | O_ai_rated_creativity | full sample |  | ai_vs_no_ai |  | Supplementary Table 22 | In 40-minute product-design task, C1 versus C4 on AI-rated creativity | p. 30 ✓ “AI-rated creativity ai_pool_z_all10 Stage-1 AI available” |
+| E37 | T1 | T2 vs C | O_ai_rated_creativity | full sample |  | ai_vs_no_ai |  | Supplementary Table 22 | In 40-minute product-design task, C2 versus C4 on AI-rated creativity | p. 30 ✓ “AI-rated creativity ai_pool_z_all10 Stage-2 AI available” |
+| E38 | T1 | T3 vs C | O_ai_rated_creativity | full sample |  | ai_vs_no_ai |  | Supplementary Table 22 | In 40-minute product-design task, C3 versus C4 on AI-rated creativity | p. 30 ✓ “AI-rated creativity ai_pool_z_all10 Full-process increment” |
+| E39 | T1 | T4 vs T1 | O_ai_rated_creativity | full sample |  | ai_variant |  | Supplementary Table 22 | In 40-minute product-design task, C5 versus C1 on AI-rated creativity | p. 30 ✓ “AI-rated creativity ai_pool_z_all10 Warning increment” |
+| E40 | T1 | T4 vs T1 | O_semantic_proximity | full sample |  | ai_variant |  | Supplementary Table 22, Supplementary Table 31, Figure 4 | In 40-minute product-design task, C5 versus C1 on Semantic proximity to AI outputs | p. 30 ✓ “Semantic proximity to AI mean_max_ai Warning increment” |
+| E41 | T1 | T1 vs C | O_ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Supplementary Figure 10 | In 40-minute product-design task, C1 versus C4 on AI-human z-score divergence | p. 34 ✓ “AI-human divergence model C1 minus C4” |
+| E42 | T1 | T2 vs C | O_ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Supplementary Figure 10 | In 40-minute product-design task, C2 versus C4 on AI-human z-score divergence | p. 34 ✓ “AI-human divergence model C2 minus C4” |
+| E43 | T1 | T3 vs C | O_ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Supplementary Figure 10 | In 40-minute product-design task, C3 versus C4 on AI-human z-score divergence | p. 34 ✓ “AI-human divergence model C3 minus C4” |
+| E44 | T1 | T4 vs C | O_ai_human_divergence | full sample |  | ai_vs_no_ai |  | Supplementary Table 26, Supplementary Table 34, Supplementary Figure 10 | In 40-minute product-design task, C5 versus C4 on AI-human z-score divergence | p. 34 ✓ “AI-human divergence model C5 minus C4” |
+| E45 | T1 | T1 vs C | O_creativity_score | Task 1: Backpack + pet |  | ai_vs_no_ai |  | Supplementary Table 14, Supplementary Table 28, Supplementary Figure 6 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score, for Task 1: Backpack + pet | p. 22 ✓ “Task-specific contrasts Backpack + pet C1-C4” |
+| E46 | T1 | T3 vs C | O_creativity_score | Task 1: Backpack + pet |  | ai_vs_no_ai |  | Supplementary Table 14, Supplementary Table 28, Supplementary Figure 6 | In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score, for Task 1: Backpack + pet | p. 22 ✓ “Task-specific contrasts Backpack + pet C3-C4” |
+| E47 | T1 | T1 vs C | O_creativity_score | Task 2: Fridge + calendar |  | ai_vs_no_ai |  | Supplementary Table 14, Supplementary Table 28, Supplementary Figure 6 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score, for Task 2: Fridge + calendar | p. 22 ✓ “Task-specific contrasts Fridge + calendar C1-C4” |
+| E48 | T1 | T3 vs C | O_creativity_score | Task 2: Fridge + calendar |  | ai_vs_no_ai |  | Supplementary Table 14, Supplementary Table 28, Supplementary Figure 6 | In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score, for Task 2: Fridge + calendar | p. 22 ✓ “Task-specific contrasts Fridge + calendar C3-C4” |
+| E49 | T1 | T1 vs C | O_creativity_score | Task 3: Shoes + map |  | ai_vs_no_ai |  | Supplementary Table 14, Supplementary Table 28, Supplementary Figure 6 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score, for Task 3: Shoes + map | p. 22 ✓ “Task-specific contrasts Shoes + map C1-C4” |
+| E50 | T1 | T3 vs C | O_creativity_score | Task 3: Shoes + map |  | ai_vs_no_ai |  | Supplementary Table 14, Supplementary Table 28, Supplementary Figure 6 | In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score, for Task 3: Shoes + map | p. 22 ✓ “Task-specific contrasts Shoes + map C3-C4” |
+| E51 | T1 | T1 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 17, Supplementary Table 33, Supplementary Figure 8 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score | p. 25 ✓ “candidate_mechanism_paths stage1_alpha stage1_ai alpha_diversity” |
+| E52 | T1 | T1 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 17, Supplementary Table 33, Supplementary Figure 8 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score | p. 25 ✓ “candidate_mechanism_paths stage1_chat stage1_ai chat_raw_chars_s1” |
+| E53 | T1 | T2 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 17, Supplementary Table 33, Supplementary Figure 8 | In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score | p. 25 ✓ “candidate_mechanism_paths stage2_quantity stage2_ai n_proposals” |
+| E54 | T1 | T1 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 18, Supplementary Table 33, Supplementary Figure 9 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score | p. 26 ✓ “null_total_interaction_paths stage1_total_messages stage1_ai total_messages” |
+| E55 | T1 | T2 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 18, Supplementary Table 33, Supplementary Figure 9 | In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score | p. 26 ✓ “null_total_interaction_paths stage2_total_messages stage2_ai total_messages” |
+| E56 | T1 | T1 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 18, Supplementary Table 33, Supplementary Figure 9 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score | p. 26 ✓ “null_total_interaction_paths stage1_total_chars stage1_ai total_chars” |
+| E57 | T1 | T2 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 18, Supplementary Table 33, Supplementary Figure 9 | In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score | p. 26 ✓ “null_total_interaction_paths stage2_total_chars stage2_ai total_chars” |
+| E58 | T1 | T1 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 18, Supplementary Table 33, Supplementary Figure 9 | In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score | p. 26 ✓ “null_total_interaction_paths stage1_llm_calls stage1_ai llm_n” |
+| E59 | T1 | T2 vs C | O_creativity_score | full sample |  | ai_vs_no_ai |  | Supplementary Table 18, Supplementary Table 33, Supplementary Figure 9 | In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score | p. 26 ✓ “null_total_interaction_paths stage2_llm_calls stage2_ai llm_n” |
+| E60 | T2 | T5 vs C2 | O_creativity_score | full sample |  | association |  | Figure 3, Supplementary Table 30 | In pooled over C1, C2, C3, C4, C5 for sample-wide associations, C_pool_all versus C_pool_all_ref on Human-rated team creativity score | p. 38 ✓ “Quantity trap Creativity residuals on proposal-count residuals Human creativity Rated proposal count” |
+| E61 | T2 | T5 vs C2 | O_ai_human_divergence | full sample |  | association |  | Figure 4, Supplementary Table 26, Supplementary Table 31, Supplementary Table 34 | In pooled over C1, C2, C3, C4, C5 for sample-wide associations, C_pool_all versus C_pool_all_ref on AI-human z-score divergence | p. 34 ✓ “AI-human divergence model Rated proposal count quantity_leniency” |
+| E62 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Figure 4, Supplementary Table 21, Supplementary Table 31, Supplementary Table 32, Supplementary Figure 7 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 29 ✓ “Provenance-creativity model Embedding AI proximity” |
+| E63 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Supplementary Table 21, Supplementary Table 32, Supplementary Figure 7 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 29 ✓ “Provenance-creativity model Embedding AI share” |
+| E64 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Supplementary Table 21, Supplementary Table 32, Supplementary Figure 7 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 29 ✓ “Provenance-creativity model TF-IDF AI share” |
+| E65 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Supplementary Table 21, Supplementary Table 32, Supplementary Figure 7 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 29 ✓ “Provenance-creativity model TF-IDF AI proximity” |
+| E66 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Supplementary Table 21, Supplementary Table 32, Supplementary Figure 7 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 29 ✓ “Provenance-creativity model Semantic uptake max” |
+| E67 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Figure 4, Supplementary Table 31 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 39 ✓ “Integration quality and evaluator bias OLS coefficient model: proximity_plus_volume Human creativity or AI-human leniency AI-similar sentences” |
+| E68 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Figure 4, Supplementary Table 31 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 39 ✓ “Integration quality and evaluator bias OLS coefficient model: proximity_plus_volume Human creativity or AI-human leniency AI prompt count” |
+| E69 | T3 | T6 vs C3 | O_creativity_score | full sample |  | association |  | Figure 4, Supplementary Table 31 | In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score | p. 39 ✓ “Integration quality and evaluator bias OLS coefficient model: proximity_plus_volume Human creativity or AI-human leniency AI output characters” |
 
 ## b. The exhibits as printed
 
@@ -881,683 +888,666 @@ Numbers found on the page: 11/11.
 
 ### Numbers stated in the text
 
-- p. 1 ✓ “We address this through a randomized experiment with9 444 participants across 148 three-person teams completing a 40-minute product-design task” — sample size and task duration
-- p. 2 ✓ “We randomly assigned46 148 three-person analytic teams to one of ﬁve AI-access regimes while they completed a product-design47 task: AI access during divergent ideation only, convergent selection only, all phases, no phase, or divergent48 ideation with a warning” — sample size and experimental arms
-- p. 2 ✓ “The archive links 148 ﬁnal proposal documents, 444 survey rows, 13,32449 chat messages, 2,124 LLM records, 21,354 activity-log rows, 4,806 personal drafts, four human-rater50 workbooks and ten AI-rater workbooks including Claude opus, claude_sonnet, gpt, gemini, deepseek and51 kimi” — multimodal data inventory dimensions
-- p. 3 ✓ “Teams completed a 40-minute online product-design task with three ﬁxed stages: 15 minutes of divergent64 search, 15 minutes of convergent selection and 10 minutes of ﬁnal proposal review (Fig. 1” — task timeline and stages
-- p. 3 ✓ “We used a65 5 ↑ 3 (condition ↑ task) between-team design, randomly assigning 10 teams to each condition-by-task66 combination” — experimental design constraints
-- p. 3 ✓ “Stage-speciﬁc LLM-record totals72 were 448/0/0 for C1, 0/413/0 for C2, 438/319/144 for C3, 0/0/0 for C4 and 362/0/0 for C5 across Stages73 1, 2 and 3 (Fig. 1; Supplementary Table 1; Supplementary Fig. 3” — compliance across stages
-- p. 3 ✓ “Compared with no AI, Stage-1 divergent AI increased87 human-rated creativity (C1 versus C4, Hedges g = 0.81, p = 0.003), as did full-process AI (C3 versus88 C4, g = 0.77, p = 0.004” — effect of divergent AI on creativity
-- p. 3 ✓ “Convergent-stage AI did not signiﬁcantly improve creativity (C2 versus C4,89 g = 0.25, p = 0.328), and warning-framed divergent AI also did not reach signiﬁcance (C5 versus C4,90 g = 0.43, p = 0.104” — effect of convergent and warning AI on creativity
-- p. 3 ✓ “The four-human composite showed moderate average-rater reliability for the creativity93 score (ICC(2,k)=0.421), with dimension-level ICC(2, k) values ranging from 0.349 to 0.512 (Supplemen-94 tary Table 11; Supplementary Fig. 4” — reliability of human ratings
+- p. 1 ✓ “We address this through a randomized experiment with 444 participants across 148 three-person teams completing a 40-minute product-design task.” — sample size and task duration
+- p. 2 ✓ “We randomly assigned 148 three-person analytic teams to one of ﬁve AI-access regimes while they completed a product-design task: AI access during divergent ideation only, convergent selection only, all phases, no phase, or divergent ideation with a warning.” — sample size and experimental arms
+- p. 2 ✓ “The archive links 148 ﬁnal proposal documents, 444 survey rows, 13,324 chat messages, 2,124 LLM records, 21,354 activity-log rows, 4,806 personal drafts, four human-rater workbooks and ten AI-rater workbooks including Claude opus, claude_sonnet, gpt, gemini, deepseek and kimi.” — multimodal data inventory dimensions
+- p. 3 ✓ “Teams completed a 40-minute online product-design task with three ﬁxed stages: 15 minutes of divergent search, 15 minutes of convergent selection and 10 minutes of ﬁnal proposal review (Fig. 1).” — task timeline and stages
+- p. 3 ✓ “We used a 5 ↑ 3 (condition ↑ task) between-team design, randomly assigning 10 teams to each condition-by-task combination.” — experimental design constraints
+- p. 3 ✓ “Stage-speciﬁc LLM-record totals were 448/0/0 for C1, 0/413/0 for C2, 438/319/144 for C3, 0/0/0 for C4 and 362/0/0 for C5 across Stages 1, 2 and 3 (Fig. 1; Supplementary Table 1; Supplementary Fig. 3).” — compliance across stages
+- p. 3 ✓ “Compared with no AI, Stage-1 divergent AI increased human-rated creativity (C1 versus C4, Hedges g = 0.81, p = 0.003), as did full-process AI (C3 versus C4, g = 0.77, p = 0.004).” — effect of divergent AI on creativity
+- p. 3 ✓ “Convergent-stage AI did not signiﬁcantly improve creativity (C2 versus C4, g = 0.25, p = 0.328), and warning-framed divergent AI also did not reach signiﬁcance (C5 versus C4, g = 0.43, p = 0.104).” — effect of convergent and warning AI on creativity
+- p. 3 ✓ “The four-human composite showed moderate average-rater reliability for the creativity score (ICC(2,k)=0.421), with dimension-level ICC(2, k) values ranging from 0.349 to 0.512 (Supplementary Table 11; Supplementary Fig. 4).” — reliability of human ratings
 - p. 3 ✓ “Raters also differed substantially in severity, but rater-severity calibration reduced the spread in rater means from 2.31 points to 0.005 points and left the condition ranking unchanged: C1 and C3 remained the top two conditions and C4 remained last (Supplementary Table 11; Supplementary Table 12; Supplementary Fig. 4).” — calibration of human rater severities
-- p. 4 ✓ “Stage-1 AI availability was positive ( b = 0.491, 95% CI105 [0.194, 0.788], p = 0.001” — stage-1 timing model effect
-- p. 4 ✓ “Stage-2 AI availability was smaller and not signiﬁcant ( b = 0.151, 95% CI106 [↓0.175, 0.477], p = 0.365” — stage-2 timing model effect
-- p. 4 ✓ “The full-process increment was not positive after the stage components were107 included (b = ↓0.187, p = 0.384), indicating that full access did not add beyond its Stage-1 component108 in this speciﬁcation” — full-process increment effect
-- p. 4 ✓ “The warning increment was negative but not signiﬁcant for the composite score109 (b = ↓0.214, p = 0.176” — warning increment effect
-- p. 4 ✓ “Alpha diversity, measured as the mean pairwise TF-IDF distance among paragraph-level idea125 units within a team’s ﬁnal document, was higher under Stage-1 AI ( b = 0.033, 95% CI [0.018, 0.049],126 p < 0.001” — stage-1 effect on alpha diversity
-- p. 4 ✓ “Stage-2 AI also increased alpha diversity ( b = 0.032, p < 0.001), showing that both early127 and late AI introduced more semantic material into proposals” — stage-2 effect on alpha diversity
-- p. 4 ✓ “Stage-1 AI increased substantive130 Stage-1 chat text by about 1,022 characters ( b = 1022, 95% CI [576, 1468], p < 0.001; Fig. 3; Supple-131 mentary Table 16; Supplementary Table 30” — stage-1 effect on chat characters
-- p. 4 ✓ “Stage-2 AI did not increase Stage-1 chat text ( b = ↓21,132 p = 0.776” — stage-2 effect on chat characters
+- p. 4 ✓ “Stage-1 AI availability was positive ( b = 0.491, 95% CI [0.194, 0.788], p = 0.001).” — stage-1 timing model effect
+- p. 4 ✓ “Stage-2 AI availability was smaller and not signiﬁcant ( b = 0.151, 95% CI [↓0.175, 0.477], p = 0.365).” — stage-2 timing model effect
+- p. 4 ✓ “The full-process increment was not positive after the stage components were included (b = ↓0.187, p = 0.384), indicating that full access did not add beyond its Stage-1 component in this speciﬁcation.” — full-process increment effect
+- p. 4 ✓ “The warning increment was negative but not signiﬁcant for the composite score (b = ↓0.214, p = 0.176).” — warning increment effect
+- p. 4 ✓ “Alpha diversity, measured as the mean pairwise TF-IDF distance among paragraph-level idea units within a team’s ﬁnal document, was higher under Stage-1 AI ( b = 0.033, 95% CI [0.018, 0.049], p < 0.001).” — stage-1 effect on alpha diversity
+- p. 4 ✓ “Stage-2 AI also increased alpha diversity ( b = 0.032, p < 0.001), showing that both early and late AI introduced more semantic material into proposals.” — stage-2 effect on alpha diversity
+- p. 4 ✓ “Stage-1 AI increased substantive Stage-1 chat text by about 1,022 characters ( b = 1022, 95% CI [576, 1468], p < 0.001; Fig. 3; Supplementary Table 16; Supplementary Table 30).” — stage-1 effect on chat characters
+- p. 4 ✓ “Stage-2 AI did not increase Stage-1 chat text ( b = ↓21, p = 0.776).” — stage-2 effect on chat characters
 - p. 5 ✓ “proposal count by 1.53 units ( b = 1.526, 95% CI [0.465, 2.588], p = 0.005; Fig. 3; Supplementary138 Table 16; Supplementary Table 30” — stage-2 effect on proposal count
-- p. 5 ✓ “After residualizing both139 proposal count and human-rated creativity for condition and task, proposal count strongly predicted lower140 creativity (b = ↓0.165, 95% CI [↓0.207, ↓0.123], p < 0.001; Fig. 3; Supplementary Table 30” — proposal count and creativity association
-- p. 5 ✓ “Across AI-use teams, semantic proximity between157 ﬁnal proposals and AI outputs predicted higher human-rated creativity after condition and task adjustment158 (b = 0.346, 95% CI [0.122, 0.570], p = 0.002, n = 118; Fig. 4; Supplementary Table 20; Supplementary159 Table 21; Supplementary Table 31” — semantic proximity and creativity association
-- p. 5 ✓ “construct was robust to representation checks: embedding-based160 and TF-IDF provenance measures agreed closely at the team level ( r = 0.91, p < 0.001), and both161 embedding and TF-IDF proximity predicted human-rated creativity in adjusted models (Supplementary162 Table 21; Supplementary Table 32; Supplementary Fig. 7” — robustness of semantic proximity measurement
-- p. 5 ✓ “a joint model165 controlling for raw AI volume—operationalized as AI-similar sentence count, AI prompt count, and AI166 output characters—alongside condition and task ﬁxed effects, semantic proximity remained a signiﬁcant167 positive predictor (b = 0.415, p < 0.001; Fig. 4; Supplementary Table 31” — semantic proximity controlling for volume
+- p. 5 ✓ “After residualizing both proposal count and human-rated creativity for condition and task, proposal count strongly predicted lower creativity (b = ↓0.165, 95% CI [↓0.207, ↓0.123], p < 0.001; Fig. 3; Supplementary Table 30).” — proposal count and creativity association
+- p. 5 ✓ “Across AI-use teams, semantic proximity between ﬁnal proposals and AI outputs predicted higher human-rated creativity after condition and task adjustment (b = 0.346, 95% CI [0.122, 0.570], p = 0.002, n = 118; Fig. 4; Supplementary Table 20; Supplementary Table 21; Supplementary Table 31).” — semantic proximity and creativity association
+- p. 5 ✓ “The construct was robust to representation checks: embedding-based and TF-IDF provenance measures agreed closely at the team level ( r = 0.91, p < 0.001), and both embedding and TF-IDF proximity predicted human-rated creativity in adjusted models (Supplementary Table 21; Supplementary Table 32; Supplementary Fig. 7).” — robustness of semantic proximity measurement
+- p. 5 ✓ “In a joint model controlling for raw AI volume—operationalized as AI-similar sentence count, AI prompt count, and AI output characters—alongside condition and task ﬁxed effects, semantic proximity remained a signiﬁcant positive predictor (b = 0.415, p < 0.001; Fig. 4; Supplementary Table 31).” — semantic proximity controlling for volume
 - p. 5 ✓ “Rather than improving useful integration, the warning condition showed lower semantic proximity to AI content than C1 after task adjustment (b = ↓0.064, 95% CI [↓0.109, ↓0.019], p = 0.005; Fig. 4; Supplementary Table 31).” — warning condition effect on semantic proximity
-- p. 6 ✓ “Using the182 ten AI-rater workbooks as a diagnostic layer rather than a replacement for human ratings, we ﬁrst183 conﬁrmed that AI raters were internally reliable: the 10-rater AI pool had a pooled ICC(2, k) of 0.85,184 compared with 0.39 for the four-human pool in the same AI-rater comparison table, and excluding one185 DeepSeek rater increased the AI pooled ICC to 0.88 (Supplementary Table 23; Supplementary Table 25;186 Supplementary” — AI rater pool reliability
-- p. 6 ✓ “Proposal-187 level AI-human correlations were positive but moderate, ranging from Pearson r = 0.21 to 0.41 across AI188 raters (Supplementary Table 24” — AI-human agreement correlations
-- p. 6 ✓ “After z-scoring human and AI team190 means across teams and residualizing for condition and task, rater-coded proposal count predicted greater191 AI-over-human leniency (b = 0.200, 95% CI [0.111, 0.289], p < 0.001; Fig. 4; Supplementary Table 26;192 Supplementary Table 34; Supplementary Fig. 10” — proposal count predicting evaluator leniency
+- p. 6 ✓ “Using the ten AI-rater workbooks as a diagnostic layer rather than a replacement for human ratings, we ﬁrst conﬁrmed that AI raters were internally reliable: the 10-rater AI pool had a pooled ICC(2, k) of 0.85, compared with 0.39 for the four-human pool in the same AI-rater comparison table, and excluding one DeepSeek rater increased the AI pooled ICC to 0.88 (Supplementary Table 23; Supplementary Table 25; Supplementary Fig. 10).” — AI rater pool reliability
+- p. 6 ✓ “Proposal-level AI-human correlations were positive but moderate, ranging from Pearson r = 0.21 to 0.41 across AI raters (Supplementary Table 24).” — AI-human agreement correlations
+- p. 6 ✓ “After z-scoring human and AI team means across teams and residualizing for condition and task, rater-coded proposal count predicted greater AI-over-human leniency (b = 0.200, 95% CI [0.111, 0.289], p < 0.001; Fig. 4; Supplementary Table 26; Supplementary Table 34; Supplementary Fig. 10).” — proposal count predicting evaluator leniency
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for full sample.
+### E1 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_main | main | Supplementary Table 5, row Creativity score, C1-C4 | Welch-style condition comparison | 29 | 4.35 |  | 30 | 4.86 |  | 59 | g=0.81 | 0.81 | standardized_difference | SDs |  | [0.28, 1.34] | 0.003 | 0.003 |  |  | p. 32 ✓ “Creativity score \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.86 \| 4.35 \| 0.509 \| [0.192, 0.826] \| g=0.81” |  |
+| E1_1 | main | Supplementary Table 5, col Mean difference, row Creativity score, C1-C4 | Raw difference of means | 29 | 4.35 |  | 30 | 4.86 |  | 59 | 0.509 | 0.509 | mean_difference | points |  | [0.192, 0.826] | 0.003 |  |  |  | p. 32 ✓ “Creativity score \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.86 \| 4.35 \| 0.509 \| [0.192, 0.826]” | p. 3 ✓ “Compared with no AI, Stage-1 divergent AI increased human-rated creativity (C1 versus C4, Hedges g = 0.81, p = 0.003)” |
+| E1_2 | main | Supplementary Table 5, col Hedges g, row Creativity score, C1-C4 | Standardized effect size (Hedges g) | 29 | 4.35 |  | 30 | 4.86 |  | 59 | g=0.81 | 0.81 | standardized_difference | SDs |  | [0.28, 1.34] | 0.003 | p=0.00265 |  |  | p. 32 ✓ “g=0.81 \| [0.28, 1.34]; p=0.00265 \| 0.003” | p. 3 ✓ “Compared with no AI, Stage-1 divergent AI increased human-rated creativity (C1 versus C4, Hedges g = 0.81, p = 0.003)” |
+| E1_3 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Leave-one-rater-out | Leave-one-rater-out check |  |  |  |  |  |  |  | 0.760 | 0.76 | standardized_difference | SDs |  | [0.121, 1.558] |  |  |  |  | p. 40 ✓ “Headline robustness \| C1 vs C4 \| Leave-one-rater-out \| Hedges g range \| 0.760 \| 0.121 \| 1.558” | p. 3 ✗ “The two headline effects further survived all four leave-one-rater-out checks” |
+| E1_4 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Expert-only | Expert-only ratings |  |  |  |  |  |  |  | 0.926 | 0.926 | standardized_difference | SDs |  | [0.419, 1.543] |  |  |  |  | p. 40 ✓ “Headline robustness \| C1 vs C4 \| Expert-only \| Hedges g \| 0.926 \| 0.419 \| 1.543” |  |
+| E1_5 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Mixed model | Mixed model |  |  |  |  |  |  |  | 0.507 | 0.507 | regression_coefficient | points |  | [0.314, 0.7] | 0.001 | <0.001 |  |  | p. 40 ✓ “Headline robustness \| C1 vs C4 \| Mixed model \| score-point b \| 0.507 \| 0.314 \| 0.700 \| <0.001” |  |
+| E1_6 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Bootstrap | Bootstrap resampling |  |  |  |  |  |  |  | 0.811 | 0.811 | standardized_difference | SDs |  | [0.339, 1.423] |  |  |  |  | p. 40 ✓ “Headline robustness \| C1 vs C4 \| Bootstrap \| Hedges g \| 0.811 \| 0.339 \| 1.423” |  |
 
-*Why E1_main is the main estimate:* Main specification from the planned contrasts.
+*Why E1_1 is the main estimate:* Primary planned contrast for human-rated creativity highlighted in the main text.
 
-### E2 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for full sample.
+### E2 — In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_main | main | Supplementary Table 5, row Creativity score, C2-C4 | Welch-style condition comparison | 29 | 4.35 |  | 30 | 4.51 |  | 59 | g=0.25 | 0.25 | standardized_difference | SDs |  | [-0.26, 0.77] | 0.328 | 0.328 |  |  | p. 32 ✓ “Creativity score \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.51 \| 4.35 \| 0.164 \| [-0.162, 0.489] \| g=0.25” |  |
+| E2_1 | main | Supplementary Table 5, col Mean difference, row Creativity score, C2-C4 | Raw difference of means | 29 | 4.35 |  | 30 | 4.51 |  | 59 | 0.164 | 0.164 | mean_difference | points |  | [-0.162, 0.489] | 0.328 |  |  |  | p. 32 ✓ “Creativity score \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.51 \| 4.35 \| 0.164 \| [-0.162, 0.489]” | p. 3 ✓ “Convergent-stage AI did not signícantly improve creativity (C2 versus C4, g = 0.25, p = 0.328)” |
+| E2_2 | main | Supplementary Table 5, col Hedges g, row Creativity score, C2-C4 | Standardized effect size (Hedges g) | 29 | 4.35 |  | 30 | 4.51 |  | 59 | g=0.25 | 0.25 | standardized_difference | SDs |  | [-0.26, 0.77] | 0.328 | p=0.328 |  |  | p. 32 ✓ “g=0.25 \| [-0.26, 0.77]; p=0.328 \| 0.328” | p. 3 ✓ “Convergent-stage AI did not signícantly improve creativity (C2 versus C4, g = 0.25, p = 0.328)” |
 
-*Why E2_main is the main estimate:* Main specification from the planned contrasts.
+*Why E2_1 is the main estimate:* Primary planned contrast for convergent AI highlighted in the text.
 
-### E3 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for full sample.
+### E3 — In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_main | main | Supplementary Table 5, row Creativity score, C3-C4 | Welch-style condition comparison | 29 | 4.35 |  | 30 | 4.81 |  | 59 | g=0.77 | 0.77 | standardized_difference | SDs |  | [0.24, 1.3] | 0.004 | 0.004 |  |  | p. 32 ✓ “Creativity score \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.81 \| 4.35 \| 0.465 \| [0.160, 0.770] \| g=0.77” |  |
+| E3_1 | main | Supplementary Table 5, col Mean difference, row Creativity score, C3-C4 | Raw difference of means | 29 | 4.35 |  | 30 | 4.81 |  | 59 | 0.465 | 0.465 | mean_difference | points |  | [0.16, 0.77] | 0.004 |  |  |  | p. 32 ✓ “Creativity score \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.81 \| 4.35 \| 0.465 \| [0.160, 0.770]” | p. 3 ✓ “full-process AI (C3 versus C4, g = 0.77, p = 0.004)” |
+| E3_2 | main | Supplementary Table 5, col Hedges g, row Creativity score, C3-C4 | Standardized effect size (Hedges g) | 29 | 4.35 |  | 30 | 4.81 |  | 59 | g=0.77 | 0.77 | standardized_difference | SDs |  | [0.24, 1.3] | 0.004 | p=0.00424 |  |  | p. 32 ✓ “g=0.77 \| [0.24, 1.30]; p=0.00424 \| 0.004” | p. 3 ✓ “full-process AI (C3 versus C4, g = 0.77, p = 0.004)” |
+| E3_3 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Leave-one-rater-out | Leave-one-rater-out check |  |  |  |  |  |  |  | 0.734 | 0.734 | standardized_difference | SDs |  | [0.084, 1.522] |  |  |  |  | p. 40 ✓ “Headline robustness \| C3 vs C4 \| Leave-one-rater-out \| Hedges g range \| 0.734 \| 0.084 \| 1.522” |  |
+| E3_4 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Expert-only | Expert-only ratings |  |  |  |  |  |  |  | 0.836 | 0.836 | standardized_difference | SDs |  | [0.34, 1.485] |  |  |  |  | p. 40 ✓ “Headline robustness \| C3 vs C4 \| Expert-only \| Hedges g \| 0.836 \| 0.340 \| 1.485” |  |
+| E3_5 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Mixed model | Mixed model |  |  |  |  |  |  |  | 0.453 | 0.453 | regression_coefficient | points |  | [0.257, 0.65] | 0.001 | <0.001 |  |  | p. 40 ✓ “Headline robustness \| C3 vs C4 \| Mixed model \| score-point b \| 0.453 \| 0.257 \| 0.650 \| <0.001” |  |
+| E3_6 | robustness | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Bootstrap | Bootstrap resampling |  |  |  |  |  |  |  | 0.771 | 0.771 | standardized_difference | SDs |  | [0.305, 1.342] |  |  |  |  | p. 40 ✓ “Headline robustness \| C3 vs C4 \| Bootstrap \| Hedges g \| 0.771 \| 0.305 \| 1.342” |  |
 
-*Why E3_main is the main estimate:* Main specification from the planned contrasts.
+*Why E3_1 is the main estimate:* Primary planned contrast for full-process AI highlighted in the text.
 
-### E4 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for full sample.
+### E4 — In 40-minute product-design task, C5 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_main | main | Supplementary Table 5, row Creativity score, C5-C4 | Welch-style condition comparison | 29 | 4.35 |  | 29 | 4.64 |  | 58 | g=0.43 | 0.43 | standardized_difference | SDs |  | [-0.09, 0.95] | 0.104 | 0.104 |  |  | p. 32 ✓ “Creativity score \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.64 \| 4.35 \| 0.296 \| [-0.055, 0.648] \| g=0.43” |  |
+| E4_1 | main | Supplementary Table 5, col Mean difference, row Creativity score, C5-C4 | Raw difference of means | 29 | 4.35 |  | 29 | 4.64 |  | 58 | 0.296 | 0.296 | mean_difference | points |  | [-0.055, 0.648] | 0.104 |  |  |  | p. 32 ✓ “Creativity score \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.64 \| 4.35 \| 0.296 \| [-0.055, 0.648]” | p. 3 ✓ “warning-framed divergent AI also did not reach signícance (C5 versus C4, g = 0.43, p = 0.104)” |
+| E4_2 | main | Supplementary Table 5, col Hedges g, row Creativity score, C5-C4 | Standardized effect size (Hedges g) | 29 | 4.35 |  | 29 | 4.64 |  | 58 | g=0.43 | 0.43 | standardized_difference | SDs |  | [-0.09, 0.95] | 0.104 | p=0.104 |  |  | p. 32 ✓ “g=0.43 \| [-0.09, 0.95]; p=0.104 \| 0.104” | p. 3 ✓ “warning-framed divergent AI also did not reach signícance (C5 versus C4, g = 0.43, p = 0.104)” |
 
-*Why E4_main is the main estimate:* Main specification from the planned contrasts.
+*Why E4_1 is the main estimate:* Primary planned contrast for warning AI highlighted in the text.
 
-### E5 — In Task1, C1 (Divergent AI) versus C2 (Convergent AI) on Human-rated team creativity score, for full sample.
+### E5 — In 40-minute product-design task, C1 versus C2 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_main | main | Supplementary Table 5, row Creativity score, C1-C2 | Welch-style condition comparison | 30 | 4.51 |  | 30 | 4.86 |  | 60 | g=0.58 | 0.58 | standardized_difference | SDs |  | [0.06, 1.1] | 0.027 | 0.027 |  |  | p. 32 ✓ “Creativity score \| C1-C2 \| C1 \| C2 \| 30 \| 30 \| 4.86 \| 4.51 \| 0.345 \| [0.048, 0.643] \| g=0.58” |  |
+| E5_1 | supporting | Supplementary Table 5, col Mean difference, row Creativity score, C1-C2 | Raw difference of means | 30 | 4.51 |  | 30 | 4.86 |  | 60 | 0.345 | 0.345 | mean_difference | points |  | [0.048, 0.643] | 0.027 |  |  |  | p. 32 ✓ “Creativity score \| C1-C2 \| C1 \| C2 \| 30 \| 30 \| 4.86 \| 4.51 \| 0.345 \| [0.048, 0.643]” |  |
+| E5_2 | supporting | Supplementary Table 5, col Hedges g, row Creativity score, C1-C2 | Standardized effect size (Hedges g) | 30 | 4.51 |  | 30 | 4.86 |  | 60 | g=0.58 | 0.58 | standardized_difference | SDs |  | [0.06, 1.1] | 0.027 | p=0.0265 |  |  | p. 32 ✓ “g=0.58 \| [0.06, 1.10]; p=0.0265 \| 0.027” |  |
 
-*Why E5_main is the main estimate:* Main specification from the planned contrasts.
+### E6 — In 40-minute product-design task, C3 versus C1 on Human-rated team creativity score
 
-### E6 — In Task1, C3 (Full-process AI) versus C1 (Divergent AI) on Human-rated team creativity score, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_main | main | Supplementary Table 5, row Creativity score, C3-C1 | Welch-style condition comparison | 30 | 4.86 |  | 30 | 4.81 |  | 60 | g=-0.08 | -0.08 | standardized_difference | SDs |  | [-0.59, 0.43] | 0.756 | 0.756 |  |  | p. 32 ✓ “Creativity score \| C3-C1 \| C3 \| C1 \| 30 \| 30 \| 4.81 \| 4.86 \| -0.044 \| [-0.319, 0.231] \| g=-0.08” |  |
-
-*Why E6_main is the main estimate:* Main specification from the planned contrasts.
-
-### E7 — In Task1, C5 (Divergent AI + warning) versus C1 (Divergent AI) on Human-rated team creativity score, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_main | main | Supplementary Table 5, row Creativity score, C5-C1 | Welch-style condition comparison | 30 | 4.86 |  | 29 | 4.64 |  | 59 | g=-0.33 | -0.33 | standardized_difference | SDs |  | [-0.84, 0.18] | 0.206 | 0.206 |  |  | p. 32 ✓ “Creativity score \| C5-C1 \| C5 \| C1 \| 29 \| 30 \| 4.64 \| 4.86 \| -0.213 \| [-0.538, 0.113] \| g=-0.33” |  |
-
-*Why E7_main is the main estimate:* Main specification from the planned contrasts.
-
-### E8 — In Task1, C3 (Full-process AI) versus C5 (Divergent AI + warning) on Human-rated team creativity score, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_main | main | Supplementary Table 5, row Creativity score, C3-C5 | Welch-style condition comparison | 29 | 4.64 |  | 30 | 4.81 |  | 59 | g=0.27 | 0.27 | standardized_difference | SDs |  | [-0.24, 0.78] | 0.297 | 0.297 |  |  | p. 32 ✓ “Creativity score \| C3-C5 \| C3 \| C5 \| 30 \| 29 \| 4.81 \| 4.64 \| 0.169 \| [-0.145, 0.483] \| g=0.27” |  |
-
-*Why E8_main is the main estimate:* Main specification from the planned contrasts.
-
-### E9 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_main | main | Supplementary Table 14, panel Task-speciﬁc contrasts, row Backpack + pet, C1-C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 1.113 | 1.113 | standardized_difference | SDs |  | [0.193, 2.033] | 0.016 | 0.016 |  |  | p. 41 ✓ “Task-speciﬁc contrasts \| Backpack + pet \| C1-C4 \| Hedges g \| 1.113 \| 0.193 \| 2.033 \| 0.016” |  |
-
-*Why E9_main is the main estimate:* Main specification for task subgroup.
-
-### E10 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_main | main | Supplementary Table 14, panel Task-speciﬁc contrasts, row Backpack + pet, C3-C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 1.282 | 1.282 | standardized_difference | SDs |  | [0.32, 2.245] | 0.008 | 0.008 |  |  | p. 41 ✓ “Task-speciﬁc contrasts \| Backpack + pet \| C3-C4 \| Hedges g \| 1.282 \| 0.320 \| 2.245 \| 0.008” |  |
-
-*Why E10_main is the main estimate:* Main specification for task subgroup.
-
-### E11 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_main | main | Supplementary Table 28, panel c, row C2_vs_C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 0.501 | 0.501 | mean_difference | score |  | [-0.145, 1.147] | 0.151 | 0.151 |  |  | p. 55 ✓ “Main Fig. 2 \| c \| Task-level condition effects \| Task-speciﬁc treatment-control contrast \| Human creativity \| C2_vs_C4 \| 0.501 [-0.145, 1.147]; p=0.151” |  |
-
-*Why E11_main is the main estimate:* Main specification for task subgroup.
+| E6_1 | supporting | Supplementary Table 5, col Mean difference, row Creativity score, C3-C1 | Raw difference of means | 30 | 4.86 |  | 30 | 4.81 |  | 60 | -0.044 | -0.044 | mean_difference | points |  | [-0.319, 0.231] | 0.756 |  |  |  | p. 32 ✓ “Creativity score \| C3-C1 \| C3 \| C1 \| 30 \| 30 \| 4.81 \| 4.86 \| -0.044 \| [-0.319, 0.231]” |  |
+| E6_2 | supporting | Supplementary Table 5, col Hedges g, row Creativity score, C3-C1 | Standardized effect size (Hedges g) | 30 | 4.86 |  | 30 | 4.81 |  | 60 | g=-0.08 | -0.08 | standardized_difference | SDs |  | [-0.59, 0.43] | 0.756 | p=0.756 |  |  | p. 32 ✓ “g=-0.08 \| [-0.59, 0.43]; p=0.756 \| 0.756” |  |
 
-### E12 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for Backpack + pet.
+### E7 — In 40-minute product-design task, C5 versus C1 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_main | main | Supplementary Table 28, panel c, row C5_vs_C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 0.262 | 0.262 | mean_difference | score |  | [-0.276, 0.799] | 0.354 | 0.354 |  |  | p. 55 ✓ “Main Fig. 2 \| c \| Task-level condition effects \| Task-speciﬁc treatment-control contrast \| Human creativity \| C5_vs_C4 \| 0.262 [-0.276, 0.799]; p=0.354” |  |
+| E7_1 | supporting | Supplementary Table 5, col Mean difference, row Creativity score, C5-C1 | Raw difference of means | 30 | 4.86 |  | 29 | 4.64 |  | 59 | -0.213 | -0.213 | mean_difference | points |  | [-0.538, 0.113] | 0.206 |  |  |  | p. 32 ✓ “Creativity score \| C5-C1 \| C5 \| C1 \| 29 \| 30 \| 4.64 \| 4.86 \| -0.213 \| [-0.538, 0.113]” |  |
+| E7_2 | supporting | Supplementary Table 5, col Hedges g, row Creativity score, C5-C1 | Standardized effect size (Hedges g) | 30 | 4.86 |  | 29 | 4.64 |  | 59 | g=-0.33 | -0.33 | standardized_difference | SDs |  | [-0.84, 0.18] | 0.206 | p=0.206 |  |  | p. 32 ✓ “g=-0.33 \| [-0.84, 0.18]; p=0.206 \| 0.206” |  |
 
-*Why E12_main is the main estimate:* Main specification for task subgroup.
+### E8 — In 40-minute product-design task, C3 versus C5 on Human-rated team creativity score
 
-### E13 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_main | main | Supplementary Table 14, panel Task-speciﬁc contrasts, row Fridge + calendar, C1-C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 0.403 | 0.403 | standardized_difference | SDs |  | [-0.506, 1.313] | 0.374 | 0.374 |  |  | p. 41 ✓ “Task-speciﬁc contrasts \| Fridge + calendar \| C1-C4 \| Hedges g \| 0.403 \| -0.506 \| 1.313 \| 0.374” |  |
-
-*Why E13_main is the main estimate:* Main specification for task subgroup.
-
-### E14 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar.
+| E8_1 | supporting | Supplementary Table 5, col Mean difference, row Creativity score, C3-C5 | Raw difference of means | 29 | 4.64 |  | 30 | 4.81 |  | 59 | 0.169 | 0.169 | mean_difference | points |  | [-0.145, 0.483] | 0.297 |  |  |  | p. 32 ✓ “Creativity score \| C3-C5 \| C3 \| C5 \| 30 \| 29 \| 4.81 \| 4.64 \| 0.169 \| [-0.145, 0.483]” |  |
+| E8_2 | supporting | Supplementary Table 5, col Hedges g, row Creativity score, C3-C5 | Standardized effect size (Hedges g) | 29 | 4.64 |  | 30 | 4.81 |  | 59 | g=0.27 | 0.27 | standardized_difference | SDs |  | [-0.24, 0.78] | 0.297 | p=0.297 |  |  | p. 32 ✓ “g=0.27 \| [-0.24, 0.78]; p=0.297 \| 0.297” |  |
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_main | main | Supplementary Table 14, panel Task-speciﬁc contrasts, row Fridge + calendar, C3-C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 0.217 | 0.217 | standardized_difference | SDs |  | [-0.687, 1.12] | 0.629 | 0.629 |  |  | p. 41 ✓ “Task-speciﬁc contrasts \| Fridge + calendar \| C3-C4 \| Hedges g \| 0.217 \| -0.687 \| 1.120 \| 0.629” |  |
+### E9 — In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score
 
-*Why E14_main is the main estimate:* Main specification for task subgroup.
+*No estimate mapped.*
 
-### E15 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar.
+### E10 — In 40-minute product-design task, C1 versus C4 on Quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_main | main | Supplementary Table 28, panel c, row C2_vs_C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | -0.404 | -0.404 | mean_difference | score |  | [-0.911, 0.102] | 0.143 | 0.143 |  |  | p. 55 ✓ “Main Fig. 2 \| c \| Task-level condition effects \| Task-speciﬁc treatment-control contrast \| Human creativity \| C2_vs_C4 \| -0.404 [-0.911, 0.102]; p=0.143” |  |
-
-*Why E15_main is the main estimate:* Main specification for task subgroup.
+| E10_1 | supporting | Supplementary Table 6, col Mean difference, row Quality, C1-C4 | Raw difference of means | 29 | 4.06 |  | 30 | 4.59 |  | 59 | 0.522 | 0.522 | mean_difference | points |  | [0.182, 0.863] | 0.004 |  |  |  | p. 33 ✓ “Quality \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.59 \| 4.06 \| 0.522 \| [0.182, 0.863]” |  |
+| E10_2 | supporting | Supplementary Table 6, col Hedges g, row Quality, C1-C4 | Standardized effect size (Hedges g) | 29 | 4.06 |  | 30 | 4.59 |  | 59 | g=0.77 | 0.77 | standardized_difference | SDs |  | [0.24, 1.3] | 0.004 | p=0.00398 |  |  | p. 33 ✓ “g=0.77 \| [0.24, 1.30]; p=0.00398 \| 0.004” |  |
 
-### E16 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for Fridge + calendar.
+### E11 — In 40-minute product-design task, C3 versus C4 on Quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_main | main | Supplementary Table 28, panel c, row C5_vs_C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 0.228 | 0.228 | mean_difference | score |  | [-0.428, 0.884] | 0.505 | 0.505 |  |  | p. 55 ✓ “Main Fig. 2 \| c \| Task-level condition effects \| Task-speciﬁc treatment-control contrast \| Human creativity \| C5_vs_C4 \| 0.228 [-0.428, 0.884]; p=0.505” |  |
+| E11_1 | supporting | Supplementary Table 6, col Mean difference, row Quality, C3-C4 | Raw difference of means | 29 | 4.06 |  | 30 | 4.56 |  | 59 | 0.496 | 0.496 | mean_difference | points |  | [0.187, 0.804] | 0.003 |  |  |  | p. 33 ✓ “Quality \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.56 \| 4.06 \| 0.496 \| [0.187, 0.804]” |  |
+| E11_2 | supporting | Supplementary Table 6, col Hedges g, row Quality, C3-C4 | Standardized effect size (Hedges g) | 29 | 4.06 |  | 30 | 4.56 |  | 59 | g=0.81 | 0.81 | standardized_difference | SDs |  | [0.28, 1.35] | 0.003 | p=0.00279 |  |  | p. 33 ✓ “g=0.81 \| [0.28, 1.35]; p=0.00279 \| 0.003” |  |
 
-*Why E16_main is the main estimate:* Main specification for task subgroup.
+### E12 — In 40-minute product-design task, C1 versus C4 on Appropriateness
 
-### E17 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_main | main | Supplementary Table 14, panel Task-speciﬁc contrasts, row Shoes + map, C1-C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 1.022 | 1.022 | standardized_difference | SDs |  | [0.065, 1.98] | 0.031 | 0.031 |  |  | p. 41 ✓ “Task-speciﬁc contrasts \| Shoes + map \| C1-C4 \| Hedges g \| 1.022 \| 0.065 \| 1.980 \| 0.031” |  |
+| E12_1 | supporting | Supplementary Table 6, col Mean difference, row Appropriateness, C1-C4 | Raw difference of means | 29 | 4.47 |  | 30 | 5.02 |  | 59 | 0.555 | 0.555 | mean_difference | points |  | [0.286, 0.825] | 0.001 | <0.001 |  |  | p. 33 ✓ “Appropriateness \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 5.02 \| 4.47 \| 0.555 \| [0.286, 0.825]” |  |
+| E12_2 | supporting | Supplementary Table 6, col Hedges g, row Appropriateness, C1-C4 | Standardized effect size (Hedges g) | 29 | 4.47 |  | 30 | 5.02 |  | 59 | g=1.04 | 1.04 | standardized_difference | SDs |  | [0.5, 1.58] | 0.001 | p=0.000168 |  |  | p. 33 ✓ “g=1.04 \| [0.50, 1.58]; p=0.000168 \| <0.001” |  |
 
-*Why E17_main is the main estimate:* Main specification for task subgroup.
+### E13 — In 40-minute product-design task, C3 versus C4 on Appropriateness
 
-### E18 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E18_main | main | Supplementary Table 14, panel Task-speciﬁc contrasts, row Shoes + map, C3-C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 1.069 | 1.069 | standardized_difference | SDs |  | [0.132, 2.006] | 0.024 | 0.024 |  |  | p. 41 ✓ “Task-speciﬁc contrasts \| Shoes + map \| C3-C4 \| Hedges g \| 1.069 \| 0.132 \| 2.006 \| 0.024” |  |
-
-*Why E18_main is the main estimate:* Main specification for task subgroup.
+| E13_1 | supporting | Supplementary Table 6, col Mean difference, row Appropriateness, C3-C4 | Raw difference of means | 29 | 4.47 |  | 30 | 4.94 |  | 59 | 0.476 | 0.476 | mean_difference | points |  | [0.203, 0.749] | 0.001 |  |  |  | p. 33 ✓ “Appropriateness \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.94 \| 4.47 \| 0.476 \| [0.203, 0.749]” |  |
+| E13_2 | supporting | Supplementary Table 6, col Hedges g, row Appropriateness, C3-C4 | Standardized effect size (Hedges g) | 29 | 4.47 |  | 30 | 4.94 |  | 59 | g=0.88 | 0.88 | standardized_difference | SDs |  | [0.34, 1.41] | 0.001 | p=0.00121 |  |  | p. 33 ✓ “g=0.88 \| [0.34, 1.41]; p=0.00121 \| 0.001” |  |
 
-### E19 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map.
+### E14 — In 40-minute product-design task, C1 versus C4 on Elaboration
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_main | main | Supplementary Table 28, panel c, row C2_vs_C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 0.333 | 0.333 | mean_difference | score |  | [-0.109, 0.774] | 0.159 | 0.159 |  |  | p. 55 ✓ “Main Fig. 2 \| c \| Task-level condition effects \| Task-speciﬁc treatment-control contrast \| Human creativity \| C2_vs_C4 \| 0.333 [-0.109, 0.774]; p=0.159” |  |
+| E14_1 | supporting | Supplementary Table 6, col Mean difference, row Elaboration, C1-C4 | Raw difference of means | 29 | 3.69 |  | 30 | 4.56 |  | 59 | 0.871 | 0.871 | mean_difference | points |  | [0.549, 1.194] | 0.001 | <0.001 |  |  | p. 33 ✓ “Elaboration \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.56 \| 3.69 \| 0.871 \| [0.549, 1.194]” |  |
+| E14_2 | supporting | Supplementary Table 6, col Hedges g, row Elaboration, C1-C4 | Standardized effect size (Hedges g) | 29 | 3.69 |  | 30 | 4.56 |  | 59 | g=1.35 | 1.35 | standardized_difference | SDs |  | [0.79, 1.92] | 0.001 | p=2e-06 |  |  | p. 33 ✓ “g=1.35 \| [0.79, 1.92]; p=2e-06 \| <0.001” |  |
 
-*Why E19_main is the main estimate:* Main specification for task subgroup.
+### E15 — In 40-minute product-design task, C3 versus C4 on Elaboration
 
-### E20 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Human-rated team creativity score, for Shoes + map.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_main | main | Supplementary Table 28, panel c, row C5_vs_C4 | Task-speciﬁc contrast |  |  |  |  |  |  |  | 0.315 | 0.315 | mean_difference | score |  | [-0.09, 0.719] | 0.15 | 0.15 |  |  | p. 55 ✓ “Main Fig. 2 \| c \| Task-level condition effects \| Task-speciﬁc treatment-control contrast \| Human creativity \| C5_vs_C4 \| 0.315 [-0.090, 0.719]; p=0.15” |  |
+| E15_1 | supporting | Supplementary Table 6, col Mean difference, row Elaboration, C3-C4 | Raw difference of means | 29 | 3.69 |  | 30 | 4.35 |  | 59 | 0.659 | 0.659 | mean_difference | points |  | [0.326, 0.993] | 0.001 | <0.001 |  |  | p. 33 ✓ “Elaboration \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.35 \| 3.69 \| 0.659 \| [0.326, 0.993]” |  |
+| E15_2 | supporting | Supplementary Table 6, col Hedges g, row Elaboration, C3-C4 | Standardized effect size (Hedges g) | 29 | 3.69 |  | 30 | 4.35 |  | 59 | g=0.99 | 0.99 | standardized_difference | SDs |  | [0.45, 1.53] | 0.001 | p=0.000294 |  |  | p. 33 ✓ “g=0.99 \| [0.45, 1.53]; p=0.000294 \| <0.001” |  |
 
-*Why E20_main is the main estimate:* Main specification for task subgroup.
+### E16 — In 40-minute product-design task, C1 versus C4 on Text quality
 
-### E21 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_use_freq_mean.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_use_freq_mean | Interaction model |  |  |  |  |  |  | 148 | -0.024 | -0.024 | interaction | score |  |  | 0.829 | 0.829 |  |  | p. 46 ✓ “survey_ai_use_freq_mean \| - \| Minimum interaction p \| 0.003 \| - \| Stage1 b=-0.024, p=0.829” |  |
-
-*Why E21_main is the main estimate:* Main interaction specification.
+| E16_1 | supporting | Supplementary Table 6, col Mean difference, row Text quality, C1-C4 | Raw difference of means | 29 | 3.84 |  | 30 | 4.46 |  | 59 | 0.616 | 0.616 | mean_difference | points |  | [0.318, 0.913] | 0.001 | <0.001 |  |  | p. 33 ✓ “Text quality \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.46 \| 3.84 \| 0.616 \| [0.318, 0.913]” |  |
+| E16_2 | supporting | Supplementary Table 6, col Hedges g, row Text quality, C1-C4 | Standardized effect size (Hedges g) | 29 | 3.84 |  | 30 | 4.46 |  | 59 | g=1.04 | 1.04 | standardized_difference | SDs |  | [0.49, 1.58] | 0.001 | p=0.000165 |  |  | p. 33 ✓ “g=1.04 \| [0.49, 1.58]; p=0.000165 \| <0.001” |  |
 
-### E22 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_use_freq_mean.
+### E17 — In 40-minute product-design task, C3 versus C4 on Text quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_use_freq_mean | Interaction model |  |  |  |  |  |  | 148 | 0.310 | 0.31 | interaction | score |  |  | 0.00335 | 0.00335 |  |  | p. 46 ✓ “Stage1 b=-0.024, p=0.829; Stage2 b=0.310, p=0.00335” |  |
+| E17_1 | supporting | Supplementary Table 6, col Mean difference, row Text quality, C3-C4 | Raw difference of means | 29 | 3.84 |  | 30 | 4.29 |  | 59 | 0.451 | 0.451 | mean_difference | points |  | [0.12, 0.781] | 0.01 |  |  |  | p. 33 ✓ “Text quality \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.29 \| 3.84 \| 0.451 \| [0.120, 0.781]” |  |
+| E17_2 | supporting | Supplementary Table 6, col Hedges g, row Text quality, C3-C4 | Standardized effect size (Hedges g) | 29 | 3.84 |  | 30 | 4.29 |  | 59 | g=0.68 | 0.68 | standardized_difference | SDs |  | [0.16, 1.21] | 0.01 | p=0.0103 |  |  | p. 33 ✓ “g=0.68 \| [0.16, 1.21]; p=0.0103 \| 0.010” |  |
 
-*Why E22_main is the main estimate:* Main interaction specification.
+### E18 — In 40-minute product-design task, C1 versus C4 on Originality
 
-### E23 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_optimism_mean.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_optimism_mean | Interaction model |  |  |  |  |  |  | 148 | -0.059 | -0.059 | interaction | score |  |  | 0.528 | 0.528 |  |  | p. 46 ✓ “survey_ai_optimism_mean \| - \| Minimum interaction p \| 0.021 \| - \| Stage1 b=-0.059, p=0.528” |  |
+| E18_1 | supporting | Supplementary Table 6, col Mean difference, row Originality, C1-C4 | Raw difference of means | 29 | 4.46 |  | 30 | 4.88 |  | 59 | 0.422 | 0.422 | mean_difference | points |  | [0.051, 0.792] | 0.03 |  |  |  | p. 33 ✓ “Originality \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.88 \| 4.46 \| 0.422 \| [0.051, 0.792]” |  |
+| E18_2 | supporting | Supplementary Table 6, col Hedges g, row Originality, C1-C4 | Standardized effect size (Hedges g) | 29 | 4.46 |  | 30 | 4.88 |  | 59 | g=0.58 | 0.58 | standardized_difference | SDs |  | [0.05, 1.1] | 0.03 | p=0.0299 |  |  | p. 33 ✓ “g=0.58 \| [0.05, 1.10]; p=0.0299 \| 0.030” |  |
 
-*Why E23_main is the main estimate:* Main interaction specification.
+### E19 — In 40-minute product-design task, C3 versus C4 on Originality
 
-### E24 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_optimism_mean.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_optimism_mean | Interaction model |  |  |  |  |  |  | 148 | 0.214 | 0.214 | interaction | score |  |  | 0.0207 | 0.0207 |  |  | p. 46 ✓ “Stage1 b=-0.059, p=0.528; Stage2 b=0.214, p=0.0207” |  |
-
-*Why E24_main is the main estimate:* Main interaction specification.
+| E19_1 | supporting | Supplementary Table 6, col Mean difference, row Originality, C3-C4 | Raw difference of means | 29 | 4.46 |  | 30 | 4.88 |  | 59 | 0.421 | 0.421 | mean_difference | points |  | [0.074, 0.768] | 0.021 |  |  |  | p. 33 ✓ “Originality \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.88 \| 4.46 \| 0.421 \| [0.074, 0.768]” |  |
+| E19_2 | supporting | Supplementary Table 6, col Hedges g, row Originality, C3-C4 | Standardized effect size (Hedges g) | 29 | 4.46 |  | 30 | 4.88 |  | 59 | g=0.62 | 0.62 | standardized_difference | SDs |  | [0.09, 1.14] | 0.021 | p=0.0213 |  |  | p. 33 ✓ “g=0.62 \| [0.09, 1.14]; p=0.0213 \| 0.021” |  |
 
-### E25 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_range.
+### E20 — In 40-minute product-design task, C2 versus C4 on Quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_range | Interaction model |  |  |  |  |  |  | 148 | -0.024 | -0.024 | interaction | score |  |  | 0.823 | 0.823 |  |  | p. 46 ✓ “survey_openness_range \| - \| Minimum interaction p \| 0.028 \| - \| Stage1 b=-0.024, p=0.823” |  |
+| E20_1 | supporting | Supplementary Table 7, col Mean difference, row Quality, C2-C4 | Raw difference of means | 29 | 4.06 |  | 30 | 4.23 |  | 59 | 0.167 | 0.167 | mean_difference | points |  | [-0.164, 0.498] | 0.326 |  |  |  | p. 34 ✓ “Quality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.23 \| 4.06 \| 0.167 \| [-0.164, 0.498]” |  |
+| E20_2 | supporting | Supplementary Table 7, col Hedges g, row Quality, C2-C4 | Standardized effect size (Hedges g) | 29 | 4.06 |  | 30 | 4.23 |  | 59 | g=0.26 | 0.26 | standardized_difference | SDs |  | [-0.26, 0.77] | 0.326 | p=0.326 |  |  | p. 34 ✓ “g=0.26 \| [-0.26, 0.77]; p=0.326 \| 0.326” |  |
 
-*Why E25_main is the main estimate:* Main interaction specification.
+### E21 — In 40-minute product-design task, C5 versus C4 on Quality
 
-### E26 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_range.
-
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E26_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_range | Interaction model |  |  |  |  |  |  | 148 | 0.233 | 0.233 | interaction | score |  |  | 0.028 | 0.028 |  |  | p. 46 ✓ “Stage1 b=-0.024, p=0.823; Stage2 b=0.233, p=0.028” |  |
+| E21_ST7_MD | main | Supplementary Table 7, col Mean difference, row Quality | Welch-style condition comparison | 29 | 4.06 |  | 29 | 4.38 |  |  | 0.317 | 0.317 | mean_difference | points |  | [-0.039, 0.673] | 0.0865 |  |  |  | p. 34 ✓ “Quality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.38 \| 4.06 \| 0.317 \| [-0.039, 0.673] \| g=0.45 \| [-0.07, 0.97]; p=0.0865 \| 0.086” |  |
+| E21_ST7_g | supporting | Supplementary Table 7, col Hedges g, row Quality | Standardized mean difference (Hedges g) | 29 | 4.06 |  | 29 | 4.38 |  |  | g=0.45 | 0.45 | standardized_difference | SDs |  | [-0.07, 0.97] | 0.0865 |  |  |  | p. 34 ✓ “Quality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.38 \| 4.06 \| 0.317 \| [-0.039, 0.673] \| g=0.45 \| [-0.07, 0.97]; p=0.0865 \| 0.086” |  |
 
-*Why E26_main is the main estimate:* Main interaction specification.
+*Why E21_ST7_MD is the main estimate:* The sole estimate of the raw unadjusted difference for this outcome and comparison.
 
-### E27 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_sd.
+### E22 — In 40-minute product-design task, C2 versus C4 on Appropriateness
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E27_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_sd | Interaction model |  |  |  |  |  |  | 148 | -0.032 | -0.032 | interaction | score |  |  | 0.765 | 0.765 |  |  | p. 46 ✓ “survey_openness_sd \| - \| Minimum interaction p \| 0.031 \| - \| Stage1 b=-0.032, p=0.765” |  |
+| E22_ST9 | main | Supplementary Table 9, col Estimate, row Appropriateness (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  | 4.47 |  |  |  |  | 148 | 0.219 | 0.219 | regression_coefficient | points | 0.135 | [-0.047, 0.484] | 0.106 |  |  |  | p. 36 ✓ “Appropriateness \| appropriateness_mean \| Stage-2 AI available \| 0.219 \| 0.135 \| 0.219 [-0.047, 0.484]; p=0.106 \| 148 \| 0.120” |  |
+| E22_ST7_MD | supporting | Supplementary Table 7, col Mean difference, row Appropriateness | Welch-style condition comparison | 29 | 4.47 |  | 30 | 4.69 |  |  | 0.223 | 0.223 | mean_difference | points |  | [-0.042, 0.489] | 0.105 |  |  |  | p. 34 ✓ “Appropriateness \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.69 \| 4.47 \| 0.223 \| [-0.042, 0.489] \| g=0.43 \| [-0.09, 0.94]; p=0.105 \| 0.105” |  |
+| E22_ST7_g | robustness | Supplementary Table 7, col Hedges g, row Appropriateness | Standardized mean difference (Hedges g) | 29 | 4.47 |  | 30 | 4.69 |  |  | g=0.43 | 0.43 | standardized_difference | SDs |  | [-0.09, 0.94] | 0.105 |  |  |  | p. 34 ✓ “Appropriateness \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.69 \| 4.47 \| 0.223 \| [-0.042, 0.489] \| g=0.43 \| [-0.09, 0.94]; p=0.105 \| 0.105” |  |
 
-*Why E27_main is the main estimate:* Main interaction specification.
+*Why E22_ST9 is the main estimate:* The timing model is the paper's main specification for separating the effects of AI across specific task phases.
 
-### E28 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_openness_sd.
+### E23 — In 40-minute product-design task, C5 versus C4 on Appropriateness
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E28_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_sd | Interaction model |  |  |  |  |  |  | 148 | 0.233 | 0.233 | interaction | score |  |  | 0.0306 | 0.0306 |  |  | p. 46 ✓ “Stage1 b=-0.032, p=0.765; Stage2 b=0.233, p=0.0306” |  |
+| E23_ST7_MD | main | Supplementary Table 7, col Mean difference, row Appropriateness | Welch-style condition comparison | 29 | 4.47 |  | 29 | 4.7 |  |  | 0.227 | 0.227 | mean_difference | points |  | [-0.076, 0.531] | 0.148 |  |  |  | p. 34 ✓ “Appropriateness \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.70 \| 4.47 \| 0.227 \| [-0.076, 0.531] \| g=0.38 \| [-0.14, 0.90]; p=0.148 \| 0.148” |  |
+| E23_ST7_g | supporting | Supplementary Table 7, col Hedges g, row Appropriateness | Standardized mean difference (Hedges g) | 29 | 4.47 |  | 29 | 4.7 |  |  | g=0.38 | 0.38 | standardized_difference | SDs |  | [-0.14, 0.9] | 0.148 |  |  |  | p. 34 ✓ “Appropriateness \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.70 \| 4.47 \| 0.227 \| [-0.076, 0.531] \| g=0.38 \| [-0.14, 0.90]; p=0.148 \| 0.148” |  |
 
-*Why E28_main is the main estimate:* Main interaction specification.
+*Why E23_ST7_MD is the main estimate:* The sole estimate of the raw unadjusted difference for this outcome and comparison.
 
-### E29 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_sd.
+### E24 — In 40-minute product-design task, C2 versus C4 on Elaboration
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E29_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_sd | Interaction model |  |  |  |  |  |  | 148 | 0.081 | 0.081 | interaction | score |  |  | 0.493 | 0.493 |  |  | p. 46 ✓ “survey_conscientiousness_sd \| - \| Minimum interaction p \| 0.042 \| - \| Stage1 b=0.081, p=0.493” |  |
+| E24_ST9 | main | Supplementary Table 9, col Estimate, row Elaboration (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  | 3.69 |  |  |  |  | 148 | 0.377 | 0.377 | regression_coefficient | points | 0.176 | [0.033, 0.721] | 0.0318 |  |  |  | p. 36 ✓ “Elaboration \| elaboration_mean \| Stage-2 AI available \| 0.377 \| 0.176 \| 0.377 [0.033, 0.721]; p=0.0318 \| 148 \| 0.145” |  |
+| E24_ST7_MD | supporting | Supplementary Table 7, col Mean difference, row Elaboration | Welch-style condition comparison | 29 | 3.69 |  | 30 | 4.07 |  |  | 0.382 | 0.382 | mean_difference | points |  | [0.045, 0.718] | 0.0305 |  |  |  | p. 34 ✓ “Elaboration \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.07 \| 3.69 \| 0.382 \| [0.045, 0.718] \| g=0.57 \| [0.05, 1.09]; p=0.0305 \| 0.030” |  |
+| E24_ST7_g | robustness | Supplementary Table 7, col Hedges g, row Elaboration | Standardized mean difference (Hedges g) | 29 | 3.69 |  | 30 | 4.07 |  |  | g=0.57 | 0.57 | standardized_difference | SDs |  | [0.05, 1.09] | 0.0305 |  |  |  | p. 34 ✓ “Elaboration \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.07 \| 3.69 \| 0.382 \| [0.045, 0.718] \| g=0.57 \| [0.05, 1.09]; p=0.0305 \| 0.030” |  |
 
-*Why E29_main is the main estimate:* Main interaction specification.
+*Why E24_ST9 is the main estimate:* The timing model is the paper's main specification for separating the effects of AI across specific task phases.
 
-### E30 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_sd.
+### E25 — In 40-minute product-design task, C5 versus C4 on Elaboration
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E30_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_sd | Interaction model |  |  |  |  |  |  | 148 | -0.108 | -0.108 | interaction | score |  |  | 0.338 | 0.338 |  |  | p. 46 ✓ “Stage1 b=0.081, p=0.493; Stage2 b=-0.108, p=0.338” |  |
+| E25_ST7_MD | main | Supplementary Table 7, col Mean difference, row Elaboration | Welch-style condition comparison | 29 | 3.69 |  | 29 | 4.11 |  |  | 0.417 | 0.417 | mean_difference | points |  | [0.081, 0.753] | 0.0184 |  |  |  | p. 34 ✓ “Elaboration \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.11 \| 3.69 \| 0.417 \| [0.081, 0.753] \| g=0.63 \| [0.10, 1.16]; p=0.0184 \| 0.018” |  |
+| E25_ST7_g | supporting | Supplementary Table 7, col Hedges g, row Elaboration | Standardized mean difference (Hedges g) | 29 | 3.69 |  | 29 | 4.11 |  |  | g=0.63 | 0.63 | standardized_difference | SDs |  | [0.1, 1.16] | 0.0184 |  |  |  | p. 34 ✓ “Elaboration \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.11 \| 3.69 \| 0.417 \| [0.081, 0.753] \| g=0.63 \| [0.10, 1.16]; p=0.0184 \| 0.018” |  |
 
-*Why E30_main is the main estimate:* Main interaction specification.
+*Why E25_ST7_MD is the main estimate:* The sole estimate of the raw unadjusted difference for this outcome and comparison.
 
-### E31 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_range.
+### E26 — In 40-minute product-design task, C2 versus C4 on Text quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E31_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_range | Interaction model |  |  |  |  |  |  | 148 | 0.081 | 0.081 | interaction | score |  |  | 0.485 | 0.485 |  |  | p. 46 ✓ “survey_conscientiousness_range \| - \| Minimum interaction p \| 0.043 \| - \| Stage1 b=0.081, p=0.485” |  |
+| E26_ST9 | main | Supplementary Table 9, col Estimate, row Text quality (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  | 3.84 |  |  |  |  | 148 | 0.120 | 0.12 | regression_coefficient | points | 0.141 | [-0.157, 0.397] | 0.396 |  |  |  | p. 36 ✓ “Text quality \| text_quality_mean \| Stage-2 AI available \| 0.120 \| 0.141 \| 0.120 [-0.157, 0.397]; p=0.396 \| 148 \| 0.110” |  |
+| E26_ST7_MD | supporting | Supplementary Table 7, col Mean difference, row Text quality | Welch-style condition comparison | 29 | 3.84 |  | 30 | 3.97 |  |  | 0.122 | 0.122 | mean_difference | points |  | [-0.152, 0.396] | 0.386 |  |  |  | p. 34 ✓ “Text quality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 3.97 \| 3.84 \| 0.122 \| [-0.152, 0.396] \| g=0.22 \| [-0.29, 0.74]; p=0.386 \| 0.386” |  |
+| E26_ST7_g | robustness | Supplementary Table 7, col Hedges g, row Text quality | Standardized mean difference (Hedges g) | 29 | 3.84 |  | 30 | 3.97 |  |  | g=0.22 | 0.22 | standardized_difference | SDs |  | [-0.29, 0.74] | 0.386 |  |  |  | p. 34 ✓ “Text quality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 3.97 \| 3.84 \| 0.122 \| [-0.152, 0.396] \| g=0.22 \| [-0.29, 0.74]; p=0.386 \| 0.386” |  |
 
-*Why E31_main is the main estimate:* Main interaction specification.
+*Why E26_ST9 is the main estimate:* The timing model is the paper's main specification for separating the effects of AI across specific task phases.
 
-### E32 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_conscientiousness_range.
+### E27 — In 40-minute product-design task, C5 versus C4 on Text quality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E32_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_range | Interaction model |  |  |  |  |  |  | 148 | -0.112 | -0.112 | interaction | score |  |  | 0.31 | 0.31 |  |  | p. 46 ✓ “Stage1 b=0.081, p=0.485; Stage2 b=-0.112, p=0.31” |  |
+| E27_ST7_MD | main | Supplementary Table 7, col Mean difference, row Text quality | Welch-style condition comparison | 29 | 3.84 |  | 29 | 4.22 |  |  | 0.375 | 0.375 | mean_difference | points |  | [0.08, 0.671] | 0.0161 |  |  |  | p. 34 ✓ “Text quality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.22 \| 3.84 \| 0.375 \| [0.080, 0.671] \| g=0.64 \| [0.12, 1.17]; p=0.0161 \| 0.016” |  |
+| E27_ST7_g | supporting | Supplementary Table 7, col Hedges g, row Text quality | Standardized mean difference (Hedges g) | 29 | 3.84 |  | 29 | 4.22 |  |  | g=0.64 | 0.64 | standardized_difference | SDs |  | [0.12, 1.17] | 0.0161 |  |  |  | p. 34 ✓ “Text quality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.22 \| 3.84 \| 0.375 \| [0.080, 0.671] \| g=0.64 \| [0.12, 1.17]; p=0.0161 \| 0.016” |  |
 
-*Why E32_main is the main estimate:* Main interaction specification.
+*Why E27_ST7_MD is the main estimate:* The sole estimate of the raw unadjusted difference for this outcome and comparison.
 
-### E33 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_better_work_mean.
+### E28 — In 40-minute product-design task, C2 versus C4 on Originality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E33_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_better_work_mean | Interaction model |  |  |  |  |  |  | 148 | -0.249 | -0.249 | interaction | score |  |  | 0.0461 | 0.0461 |  |  | p. 46 ✓ “survey_ai_better_work_mean \| - \| Minimum interaction p \| 0.046 \| - \| Stage1 b=-0.249, p=0.0461” |  |
+| E28_ST9 | main | Supplementary Table 9, col Estimate, row Originality (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  | 4.46 |  |  |  |  | 148 | 0.093 | 0.093 | regression_coefficient | points | 0.193 | [-0.285, 0.471] | 0.631 |  |  |  | p. 36 ✓ “Originality \| originality_total_mean \| Stage-2 AI available \| 0.093 \| 0.193 \| 0.093 [-0.285, 0.471]; p=0.631 \| 148 \| 0.141” |  |
+| E28_ST7_MD | supporting | Supplementary Table 7, col Mean difference, row Originality | Welch-style condition comparison | 29 | 4.46 |  | 30 | 4.57 |  |  | 0.104 | 0.104 | mean_difference | points |  | [-0.273, 0.481] | 0.59 |  |  |  | p. 34 ✓ “Originality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.57 \| 4.46 \| 0.104 \| [-0.273, 0.481] \| g=0.14 \| [-0.37, 0.65]; p=0.59 \| 0.590” |  |
+| E28_ST7_g | robustness | Supplementary Table 7, col Hedges g, row Originality | Standardized mean difference (Hedges g) | 29 | 4.46 |  | 30 | 4.57 |  |  | g=0.14 | 0.14 | standardized_difference | SDs |  | [-0.37, 0.65] | 0.59 |  |  |  | p. 34 ✓ “Originality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.57 \| 4.46 \| 0.104 \| [-0.273, 0.481] \| g=0.14 \| [-0.37, 0.65]; p=0.59 \| 0.590” |  |
 
-*Why E33_main is the main estimate:* Main interaction specification.
+*Why E28_ST9 is the main estimate:* The timing model is the paper's main specification for separating the effects of AI across specific task phases.
 
-### E34 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_ai_better_work_mean.
+### E29 — In 40-minute product-design task, C5 versus C4 on Originality
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E34_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_better_work_mean | Interaction model |  |  |  |  |  |  | 148 | 0.168 | 0.168 | interaction | score |  |  | 0.17 | 0.17 |  |  | p. 46 ✓ “Stage1 b=-0.249, p=0.0461; Stage2 b=0.168, p=0.17” |  |
+| E29_ST7_MD | main | Supplementary Table 7, col Mean difference, row Originality | Welch-style condition comparison | 29 | 4.46 |  | 29 | 4.76 |  |  | 0.300 | 0.3 | mean_difference | points |  | [-0.098, 0.698] | 0.145 |  |  |  | p. 34 ✓ “Originality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.76 \| 4.46 \| 0.300 \| [-0.098, 0.698] \| g=0.38 \| [-0.14, 0.90]; p=0.145 \| 0.145” |  |
+| E29_ST7_g | supporting | Supplementary Table 7, col Hedges g, row Originality | Standardized mean difference (Hedges g) | 29 | 4.46 |  | 29 | 4.76 |  |  | g=0.38 | 0.38 | standardized_difference | SDs |  | [-0.14, 0.9] | 0.145 |  |  |  | p. 34 ✓ “Originality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.76 \| 4.46 \| 0.300 \| [-0.098, 0.698] \| g=0.38 \| [-0.14, 0.90]; p=0.145 \| 0.145” |  |
 
-*Why E34_main is the main estimate:* Main interaction specification.
+*Why E29_ST7_MD is the main estimate:* The sole estimate of the raw unadjusted difference for this outcome and comparison.
 
-### E35 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_age_sd.
+### E30 — In 40-minute product-design task, C1 versus C4 on Alpha diversity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E35_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_age_sd | Interaction model |  |  |  |  |  |  | 148 | 0.234 | 0.234 | interaction | score |  |  | 0.052 | 0.052 |  |  | p. 46 ✓ “survey_age_sd \| - \| Minimum interaction p \| 0.052 \| - \| Stage1 b=0.234, p=0.052” |  |
+| E30_ST16 | main | Supplementary Table 16, col Estimate, row Alpha diversity (Stage-1 AI available) | OLS timing model with task controls and robust standard errors |  | 0.916 | 0.038 |  | 0.95 | 0.019 | 148 | 0.033 | 0.033 | regression_coefficient | index | 0.008 | [0.018, 0.049] | 3.6e-05 |  |  |  | p. 43 ✓ “Alpha diversity \| alpha_diversity \| Stage-1 AI available \| 0.033 \| 0.008 \| 0.033 [0.018, 0.049]; p=3.6e-05 \| 148 \| 0.181” | p. 4 ✓ “Alpha diversity, measured as the mean pairwise TF-IDF distance among paragraph-level idea units within a team’s final document, was higher under Stage-1 AI ( b = 0.033, 95% CI [0.018, 0.049], p < 0.001).” |
 
-*Why E35_main is the main estimate:* Main interaction specification.
+*Why E30_ST16 is the main estimate:* The timing model is presented as the primary test for mechanism variables, isolating the effect of Phase-1 AI.
 
-### E36 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Human-rated team creativity score, for survey_age_sd.
+### E31 — In 40-minute product-design task, C2 versus C4 on Alpha diversity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E36_main | main | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_age_sd | Interaction model |  |  |  |  |  |  | 148 | -0.048 | -0.048 | interaction | score |  |  | 0.688 | 0.688 |  |  | p. 46 ✓ “Stage1 b=0.234, p=0.052; Stage2 b=-0.048, p=0.688” |  |
+| E31_ST16 | main | Supplementary Table 16, col Estimate, row Alpha diversity (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  | 0.916 | 0.038 |  | 0.948 | 0.026 | 148 | 0.032 | 0.032 | regression_coefficient | index | 0.009 | [0.015, 0.049] | 0.00027 |  |  |  | p. 43 ✓ “Alpha diversity \| alpha_diversity \| Stage-2 AI available \| 0.032 \| 0.009 \| 0.032 [0.015, 0.049]; p=0.00027 \| 148 \| 0.181” | p. 4 ✓ “Stage-2 AI also increased alpha diversity ( b = 0.032, p < 0.001)” |
 
-*Why E36_main is the main estimate:* Main interaction specification.
+*Why E31_ST16 is the main estimate:* The timing model is presented as the primary test for mechanism variables, isolating the effect of Phase-2 AI.
 
-### E37 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Quality dimension of creativity, for full sample.
+### E32 — In 40-minute product-design task, C1 versus C4 on Stage-1 chat characters
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E37_main | main | Supplementary Table 6, row Quality, C1-C4 | Welch-style condition comparison | 29 | 4.06 |  | 30 | 4.59 |  | 59 | g=0.77 | 0.77 | standardized_difference | SDs |  | [0.24, 1.3] | 0.004 | 0.004 |  |  | p. 33 ✓ “Quality \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.59 \| 4.06 \| 0.522 \| [0.182, 0.863] \| g=0.77” |  |
+| E32_ST16 | main | Supplementary Table 16, col Estimate, row Stage-1 chat characters (Stage-1 AI available) | OLS timing model with task controls and robust standard errors |  | 602.828 | 198.707 |  | 1619.067 | 1202.227 | 148 | 1022.171 | 1022.171 | regression_coefficient | characters | 227.392 | [576.492, 1467.85] | 7e-06 |  |  |  | p. 43 ✓ “Stage-1 chat characters \| chat_raw_chars_s1 \| Stage-1 AI available \| 1022.171 \| 227.392 \| 1022.171 [576.492, 1467.850]; p=7e-06 \| 148 \| 0.230” | p. 4 ✓ “Stage-1 AI increased substantive Stage-1 chat text by about 1,022 characters ( b = 1022, 95% CI [576, 1468], p < 0.001; Fig. 3; Supplementary Table 16; Supplementary Table 30).” |
 
-*Why E37_main is the main estimate:* Main specification from the planned contrasts.
+*Why E32_ST16 is the main estimate:* The timing model is presented as the primary test for mechanism variables, isolating the effect of Phase-1 AI.
 
-### E38 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Quality dimension of creativity, for full sample.
+### E33 — In 40-minute product-design task, C2 versus C4 on Stage-1 chat characters
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E38_main | main | Supplementary Table 6, row Quality, C3-C4 | Welch-style condition comparison | 29 | 4.06 |  | 30 | 4.56 |  | 59 | g=0.81 | 0.81 | standardized_difference | SDs |  | [0.28, 1.35] | 0.003 | 0.003 |  |  | p. 33 ✓ “Quality \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.56 \| 4.06 \| 0.496 \| [0.187, 0.804] \| g=0.81” |  |
+| E33_ST16 | main | Supplementary Table 16, col Estimate, row Stage-1 chat characters (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  | 602.828 | 198.707 |  | 577.867 | 324.839 | 148 | -21.480 | -21.48 | regression_coefficient | characters | 75.645 | [-169.741, 126.781] | 0.776 |  |  |  | p. 43 ✓ “Stage-1 chat characters \| chat_raw_chars_s1 \| Stage-2 AI available \| -21.480 \| 75.645 \| -21.480 [-169.741, 126.781]; p=0.776 \| 148 \| 0.230” | p. 4 ✓ “Stage-2 AI did not increase Stage-1 chat text ( b = ↓21, p = 0.776).” |
 
-*Why E38_main is the main estimate:* Main specification from the planned contrasts.
+*Why E33_ST16 is the main estimate:* The timing model is presented as the primary test for mechanism variables, isolating the effect of Phase-2 AI.
 
-### E39 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Quality dimension of creativity, for full sample.
+### E34 — In 40-minute product-design task, C1 versus C4 on Rated proposal count
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E39_main | main | Supplementary Table 7, row Quality, C2-C4 | Welch-style condition comparison | 29 | 4.06 |  | 30 | 4.23 |  | 59 | g=0.26 | 0.26 | standardized_difference | SDs |  | [-0.26, 0.77] | 0.326 | 0.326 |  |  | p. 34 ✓ “Quality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.23 \| 4.06 \| 0.167 \| [-0.164, 0.498] \| g=0.26” |  |
+| E34_ST16 | main | Supplementary Table 16, col Estimate, row Proposal count (Stage-1 AI available) | OLS timing model with task controls and robust standard errors |  | 2.103 | 1.263 |  | 2.867 | 1.925 | 148 | 0.742 | 0.742 | regression_coefficient | count | 0.426 | [-0.092, 1.576] | 0.0812 |  |  |  | p. 43 ✓ “Proposal count \| n_proposals \| Stage-1 AI available \| 0.742 \| 0.426 \| 0.742 [-0.092, 1.576]; p=0.0812 \| 148 \| 0.049” |  |
 
-*Why E39_main is the main estimate:* Main specification from the planned contrasts.
+*Why E34_ST16 is the main estimate:* The timing model is presented as the primary test for mechanism variables, isolating the effect of Phase-1 AI.
 
-### E40 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Quality dimension of creativity, for full sample.
+### E35 — In 40-minute product-design task, C2 versus C4 on Rated proposal count
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E40_main | main | Supplementary Table 7, row Quality, C5-C4 | Welch-style condition comparison | 29 | 4.06 |  | 29 | 4.38 |  | 58 | g=0.45 | 0.45 | standardized_difference | SDs |  | [-0.07, 0.97] | 0.086 | 0.086 |  |  | p. 34 ✓ “Quality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.38 \| 4.06 \| 0.317 \| [-0.039, 0.673] \| g=0.45” |  |
+| E35_ST16 | main | Supplementary Table 16, col Estimate, row Proposal count (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  | 2.103 | 1.263 |  | 3.633 | 2.58 | 148 | 1.526 | 1.526 | regression_coefficient | count | 0.542 | [0.465, 2.588] | 0.00484 |  |  |  | p. 43 ✓ “Proposal count \| n_proposals \| Stage-2 AI available \| 1.526 \| 0.542 \| 1.526 [0.465, 2.588]; p=0.00484 \| 148 \| 0.049” | p. 5 ✓ “proposal count by 1.53 units ( b = 1.526, 95% CI [0.465, 2.588], p = 0.005; Fig. 3; Supplementary138 Table 16; Supplementary Table 30” |
 
-*Why E40_main is the main estimate:* Main specification from the planned contrasts.
+*Why E35_ST16 is the main estimate:* The timing model is presented as the primary test for mechanism variables, isolating the effect of Phase-2 AI.
 
-### E41 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample.
+### E36 — In 40-minute product-design task, C1 versus C4 on AI-rated creativity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E41_main | main | Supplementary Table 6, row Appropriateness, C1-C4 | Welch-style condition comparison | 29 | 4.47 |  | 30 | 5.02 |  | 59 | g=1.04 | 1.04 | standardized_difference | SDs |  | [0.5, 1.58] | 0.001 | <0.001 |  |  | p. 33 ✓ “Appropriateness \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 5.02 \| 4.47 \| 0.555 \| [0.286, 0.825] \| g=1.04” |  |
+| E36_ST22 | main | Supplementary Table 22, col Estimate, row AI-rated creativity (Stage-1 AI available) | OLS timing model with task controls and robust standard errors |  |  |  |  |  |  | 148 | 0.528 | 0.528 | regression_coefficient | z-score | 0.122 | [0.289, 0.767] | 1.5e-05 |  |  |  | p. 49 ✓ “AI-rated creativity \| ai_pool_z_all10 \| Stage-1 AI available \| 0.528 \| 0.122 \| 0.528 [0.289, 0.767]; p=1.5e-05 \| 148 \| 0.243” |  |
 
-*Why E41_main is the main estimate:* Main specification from the planned contrasts.
+*Why E36_ST22 is the main estimate:* The timing model links the experimental manipulation to AI-rated outcomes.
 
-### E42 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample.
+### E37 — In 40-minute product-design task, C2 versus C4 on AI-rated creativity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E42_main | main | Supplementary Table 6, row Appropriateness, C3-C4 | Welch-style condition comparison | 29 | 4.47 |  | 30 | 4.94 |  | 59 | g=0.88 | 0.88 | standardized_difference | SDs |  | [0.34, 1.41] | 0.001 | 0.001 |  |  | p. 33 ✓ “Appropriateness \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.94 \| 4.47 \| 0.476 \| [0.203, 0.749] \| g=0.88” |  |
+| E37_ST22 | main | Supplementary Table 22, col Estimate, row AI-rated creativity (Stage-2 AI available) | OLS timing model with task controls and robust standard errors |  |  |  |  |  |  | 148 | 0.491 | 0.491 | regression_coefficient | z-score | 0.132 | [0.232, 0.75] | 0.000204 |  |  |  | p. 49 ✓ “AI-rated creativity \| ai_pool_z_all10 \| Stage-2 AI available \| 0.491 \| 0.132 \| 0.491 [0.232, 0.750]; p=0.000204 \| 148 \| 0.243” |  |
 
-*Why E42_main is the main estimate:* Main specification from the planned contrasts.
+*Why E37_ST22 is the main estimate:* The timing model links the experimental manipulation to AI-rated outcomes.
 
-### E43 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E43_main | main | Supplementary Table 7, row Appropriateness, C2-C4 | Welch-style condition comparison | 29 | 4.47 |  | 30 | 4.69 |  | 59 | g=0.43 | 0.43 | standardized_difference | SDs |  | [-0.09, 0.94] | 0.105 | 0.105 |  |  | p. 34 ✓ “Appropriateness \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.69 \| 4.47 \| 0.223 \| [-0.042, 0.489] \| g=0.43” |  |
+### E38 — In 40-minute product-design task, C3 versus C4 on AI-rated creativity
 
-*Why E43_main is the main estimate:* Main specification from the planned contrasts.
+*No estimate mapped.*
 
-### E44 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Appropriateness dimension of creativity, for full sample.
+### E39 — In 40-minute product-design task, C5 versus C1 on AI-rated creativity
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E44_main | main | Supplementary Table 7, row Appropriateness, C5-C4 | Welch-style condition comparison | 29 | 4.47 |  | 29 | 4.7 |  | 58 | g=0.38 | 0.38 | standardized_difference | SDs |  | [-0.14, 0.9] | 0.148 | 0.148 |  |  | p. 34 ✓ “Appropriateness \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.70 \| 4.47 \| 0.227 \| [-0.076, 0.531] \| g=0.38” |  |
+| E39_ST22 | main | Supplementary Table 22, col Estimate, row AI-rated creativity (Warning increment) | OLS timing model with task controls and robust standard errors |  |  |  |  |  |  | 148 | -0.186 | -0.186 | regression_coefficient | z-score | 0.127 | [-0.434, 0.062] | 0.142 |  |  |  | p. 49 ✓ “AI-rated creativity \| ai_pool_z_all10 \| Warning increment \| -0.186 \| 0.127 \| -0.186 [-0.434, 0.062]; p=0.142 \| 148 \| 0.243” |  |
 
-*Why E44_main is the main estimate:* Main specification from the planned contrasts.
+*Why E39_ST22 is the main estimate:* The timing model isolates the effect of the warning manipulation on the outcome.
 
-### E45 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Elaboration dimension of creativity, for full sample.
+### E40 — In 40-minute product-design task, C5 versus C1 on Semantic proximity to AI outputs
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E45_main | main | Supplementary Table 6, row Elaboration, C1-C4 | Welch-style condition comparison | 29 | 3.69 |  | 30 | 4.56 |  | 59 | g=1.35 | 1.35 | standardized_difference | SDs |  | [0.79, 1.92] | 0.001 | <0.001 |  |  | p. 33 ✓ “Elaboration \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.56 \| 3.69 \| 0.871 \| [0.549, 1.194] \| g=1.35” |  |
+| E40_ST31 | main | Supplementary Table 31, panel c, col Estimate [95% CI], row Human creativity or AI-human leniency (C5 minus C1) | OLS coefficient model: warning_C5_vs_C1 |  |  |  |  |  |  | 58 | -0.064 | -0.064 | regression_coefficient | index |  | [-0.109, -0.019] | 0.00539 |  |  |  | p. 39 ✓ “Main Fig. 4 \| c \| Integration quality and evaluator bias \| OLS coefﬁcient model: warning_C5_vs_C1 \| Human creativity or AI-human leniency \| C5 minus C1 \| -0.064 [-0.109, -0.019]; p=0.00539 \| 58 \| 0.091” | p. 5 ✓ “Rather than improving useful integration, the warning condition showed lower semantic proximity to AI content than C1 after task adjustment (b = ↓0.064, 95% CI [↓0.109, ↓0.019], p = 0.005; Fig. 4; Supplementary Table 31).” |
+| E40_ST22 | supporting | Supplementary Table 22, col Estimate, row Semantic proximity to AI (Warning increment) | OLS timing model with task controls and robust standard errors |  |  |  |  |  |  | 118 | -0.064 | -0.064 | regression_coefficient | index | 0.023 | [-0.109, -0.02] | 0.00452 |  |  |  | p. 30 ✓ “Semantic proximity to AI \| mean_max_ai \| Warning increment \| -0.064 \| 0.023 \| -0.064 [-0.109, -0.020]; p=0.00452 \| 118 \| 0.363” |  |
 
-*Why E45_main is the main estimate:* Main specification from the planned contrasts.
+*Why E40_ST31 is the main estimate:* This model focuses specifically on the warning contrast directly predicting semantic proximity as quoted in the text.
 
-### E46 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Elaboration dimension of creativity, for full sample.
+### E41 — In 40-minute product-design task, C1 versus C4 on AI-human z-score divergence
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E46_main | main | Supplementary Table 6, row Elaboration, C3-C4 | Welch-style condition comparison | 29 | 3.69 |  | 30 | 4.35 |  | 59 | g=0.99 | 0.99 | standardized_difference | SDs |  | [0.45, 1.53] | 0.001 | <0.001 |  |  | p. 33 ✓ “Elaboration \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.35 \| 3.69 \| 0.659 \| [0.326, 0.993] \| g=0.99” |  |
+| E41_1 | main | Supplementary Table 26, col Estimate, row C1 minus C4 | OLS model for AI-human divergence on condition indicators |  |  |  |  |  |  | 148 | 0.192 | 0.192 | mean_difference | z-score |  | [-0.475, 0.858] | 0.573 | 0.573 |  |  | p. 53 ✓ “0.192 [-0.475, 0.858]; p=0.573” |  |
+| E41_2 | supporting | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C1 minus C4 | OLS model for AI-human divergence |  |  |  |  |  |  | 148 | 0.192 | 0.192 | mean_difference | z-score |  | [-0.475, 0.858] | 0.573 | 0.573 |  |  | p. 61 ✓ “0.192 [-0.475, 0.858]; p=0.573” |  |
 
-*Why E46_main is the main estimate:* Main specification from the planned contrasts.
+*Why E41_1 is the main estimate:* Main table estimating divergence.
 
-### E47 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Elaboration dimension of creativity, for full sample.
+### E42 — In 40-minute product-design task, C2 versus C4 on AI-human z-score divergence
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E47_main | main | Supplementary Table 7, row Elaboration, C2-C4 | Welch-style condition comparison | 29 | 3.69 |  | 30 | 4.07 |  | 59 | g=0.57 | 0.57 | standardized_difference | SDs |  | [0.05, 1.09] | 0.03 | 0.030 |  |  | p. 34 ✓ “Elaboration \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.07 \| 3.69 \| 0.382 \| [0.045, 0.718] \| g=0.57” |  |
+| E42_1 | main | Supplementary Table 26, col Estimate, row C2 minus C4 | OLS model for AI-human divergence on condition indicators |  |  |  |  |  |  | 148 | 0.668 | 0.668 | mean_difference | z-score |  | [-0.023, 1.359] | 0.058 | 0.0582 |  |  | p. 53 ✓ “0.668 [-0.023, 1.359]; p=0.0582” |  |
+| E42_2 | supporting | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C2 minus C4 | OLS model for AI-human divergence |  |  |  |  |  |  | 148 | 0.668 | 0.668 | mean_difference | z-score |  | [-0.023, 1.359] | 0.058 | 0.0582 |  |  | p. 61 ✓ “0.668 [-0.023, 1.359]; p=0.0582” |  |
 
-*Why E47_main is the main estimate:* Main specification from the planned contrasts.
+*Why E42_1 is the main estimate:* Main table estimating divergence.
 
-### E48 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Elaboration dimension of creativity, for full sample.
+### E43 — In 40-minute product-design task, C3 versus C4 on AI-human z-score divergence
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E48_main | main | Supplementary Table 7, row Elaboration, C5-C4 | Welch-style condition comparison | 29 | 3.69 |  | 29 | 4.11 |  | 58 | g=0.63 | 0.63 | standardized_difference | SDs |  | [0.1, 1.16] | 0.018 | 0.018 |  |  | p. 34 ✓ “Elaboration \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.11 \| 3.69 \| 0.417 \| [0.081, 0.753] \| g=0.63” |  |
+| E43_1 | main | Supplementary Table 26, col Estimate, row C3 minus C4 | OLS model for AI-human divergence on condition indicators |  |  |  |  |  |  | 148 | 0.799 | 0.799 | mean_difference | z-score |  | [0.148, 1.449] | 0.016 | 0.0161 |  |  | p. 53 ✓ “0.799 [0.148, 1.449]; p=0.0161” | p. 6 ✗ “C3 divergence adjusted: b=+0.80, p = 0.02” |
+| E43_2 | supporting | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C3 minus C4 | OLS model for AI-human divergence |  |  |  |  |  |  | 148 | 0.799 | 0.799 | mean_difference | z-score |  | [0.148, 1.449] | 0.016 | 0.0161 |  |  | p. 61 ✓ “0.799 [0.148, 1.449]; p=0.0161” |  |
 
-*Why E48_main is the main estimate:* Main specification from the planned contrasts.
+*Why E43_1 is the main estimate:* Main table estimating divergence.
 
-### E49 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Text quality dimension, for full sample.
+### E44 — In 40-minute product-design task, C5 versus C4 on AI-human z-score divergence
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E49_main | main | Supplementary Table 6, row Text quality, C1-C4 | Welch-style condition comparison | 29 | 3.84 |  | 30 | 4.46 |  | 59 | g=1.04 | 1.04 | standardized_difference | SDs |  | [0.49, 1.58] | 0.001 | <0.001 |  |  | p. 33 ✓ “Text quality \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.46 \| 3.84 \| 0.616 \| [0.318, 0.913] \| g=1.04” |  |
+| E44_1 | main | Supplementary Table 26, col Estimate, row C5 minus C4 | OLS model for AI-human divergence on condition indicators |  |  |  |  |  |  | 148 | 0.154 | 0.154 | mean_difference | z-score |  | [-0.548, 0.857] | 0.667 | 0.667 |  |  | p. 53 ✓ “0.154 [-0.548, 0.857]; p=0.667” |  |
+| E44_2 | supporting | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C5 minus C4 | OLS model for AI-human divergence |  |  |  |  |  |  | 148 | 0.154 | 0.154 | mean_difference | z-score |  | [-0.548, 0.857] | 0.667 | 0.667 |  |  | p. 61 ✓ “0.154 [-0.548, 0.857]; p=0.667” |  |
 
-*Why E49_main is the main estimate:* Main specification from the planned contrasts.
+*Why E44_1 is the main estimate:* Main table estimating divergence.
 
-### E50 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Text quality dimension, for full sample.
+### E45 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score, for Task 1: Backpack + pet
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E50_main | main | Supplementary Table 6, row Text quality, C3-C4 | Welch-style condition comparison | 29 | 3.84 |  | 30 | 4.29 |  | 59 | g=0.68 | 0.68 | standardized_difference | SDs |  | [0.16, 1.21] | 0.01 | 0.010 |  |  | p. 33 ✓ “Text quality \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.29 \| 3.84 \| 0.451 \| [0.120, 0.781] \| g=0.68” |  |
+| E45_1 | main | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 | Task-specific condition contrast |  |  |  |  |  |  |  | 1.113 | 1.113 | standardized_difference | SDs |  | [0.193, 2.033] | 0.016 | 0.016 |  |  | p. 41 ✓ “1.113 0.193 2.033 0.016” |  |
+| E45_2 | supporting | Supplementary Table 28, panel c, col Estimate [95% CI], row C1_vs_C4 | Task-specific condition contrast on raw scores |  |  |  |  |  |  |  | 0.589 | 0.589 | mean_difference | points |  | [0.155, 1.023] | 0.016 | 0.0155 |  |  | p. 55 ✓ “0.589 [0.155, 1.023]; p=0.0155” |  |
 
-*Why E50_main is the main estimate:* Main specification from the planned contrasts.
+*Why E45_1 is the main estimate:* Main table testing task heterogeneity using standardized effect sizes.
 
-### E51 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Text quality dimension, for full sample.
+### E46 — In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score, for Task 1: Backpack + pet
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E51_main | main | Supplementary Table 7, row Text quality, C2-C4 | Welch-style condition comparison | 29 | 3.84 |  | 30 | 3.97 |  | 59 | g=0.22 | 0.22 | standardized_difference | SDs |  | [-0.29, 0.74] | 0.386 | 0.386 |  |  | p. 34 ✓ “Text quality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 3.97 \| 3.84 \| 0.122 \| [-0.152, 0.396] \| g=0.22” |  |
+| E46_1 | main | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C3-C4 | Task-specific condition contrast |  |  |  |  |  |  |  | 1.282 | 1.282 | standardized_difference | SDs |  | [0.32, 2.245] | 0.008 | 0.008 |  |  | p. 41 ✓ “1.282 0.320 2.245 0.008” |  |
+| E46_2 | supporting | Supplementary Table 28, panel c, col Estimate [95% CI], row C3_vs_C4 | Task-specific condition contrast on raw scores |  |  |  |  |  |  |  | 0.646 | 0.646 | mean_difference | points |  | [0.223, 1.068] | 0.008 | 0.00782 |  |  | p. 55 ✓ “0.646 [0.223, 1.068]; p=0.00782” |  |
 
-*Why E51_main is the main estimate:* Main specification from the planned contrasts.
+*Why E46_1 is the main estimate:* Main table testing task heterogeneity using standardized effect sizes.
 
-### E52 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Text quality dimension, for full sample.
+### E47 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score, for Task 2: Fridge + calendar
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E52_main | main | Supplementary Table 7, row Text quality, C5-C4 | Welch-style condition comparison | 29 | 3.84 |  | 29 | 4.22 |  | 58 | g=0.64 | 0.64 | standardized_difference | SDs |  | [0.12, 1.17] | 0.016 | 0.016 |  |  | p. 34 ✓ “Text quality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.22 \| 3.84 \| 0.375 \| [0.080, 0.671] \| g=0.64” |  |
+| E47_1 | main | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 | Task-specific condition contrast |  |  |  |  |  |  |  | 0.403 | 0.403 | standardized_difference | SDs |  | [-0.506, 1.313] | 0.374 | 0.374 |  |  | p. 41 ✓ “0.403 -0.506 1.313 0.374” |  |
+| E47_2 | supporting | Supplementary Table 28, panel c, col Estimate [95% CI], row C1_vs_C4 | Task-specific condition contrast on raw scores |  |  |  |  |  |  |  | 0.278 | 0.278 | mean_difference | points |  | [-0.317, 0.873] | 0.374 | 0.374 |  |  | p. 55 ✓ “0.278 [-0.317, 0.873]; p=0.374” |  |
 
-*Why E52_main is the main estimate:* Main specification from the planned contrasts.
+*Why E47_1 is the main estimate:* Main table testing task heterogeneity using standardized effect sizes.
 
-### E53 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Originality composite score, for full sample.
+### E48 — In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score, for Task 2: Fridge + calendar
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E53_main | main | Supplementary Table 6, row Originality, C1-C4 | Welch-style condition comparison | 29 | 4.46 |  | 30 | 4.88 |  | 59 | g=0.58 | 0.58 | standardized_difference | SDs |  | [0.05, 1.1] | 0.03 | 0.030 |  |  | p. 33 ✓ “Originality \| C1-C4 \| C1 \| C4 \| 30 \| 29 \| 4.88 \| 4.46 \| 0.422 \| [0.051, 0.792] \| g=0.58” |  |
+| E48_1 | main | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C3-C4 | Task-specific condition contrast |  |  |  |  |  |  |  | 0.217 | 0.217 | standardized_difference | SDs |  | [-0.687, 1.12] | 0.629 | 0.629 |  |  | p. 41 ✓ “0.217 -0.687 1.120 0.629” |  |
+| E48_2 | supporting | Supplementary Table 28, panel c, col Estimate [95% CI], row C3_vs_C4 | Task-specific condition contrast on raw scores |  |  |  |  |  |  |  | 0.151 | 0.151 | mean_difference | points |  | [-0.452, 0.755] | 0.629 | 0.629 |  |  | p. 55 ✓ “0.151 [-0.452, 0.755]; p=0.629” |  |
 
-*Why E53_main is the main estimate:* Main specification from the planned contrasts.
+*Why E48_1 is the main estimate:* Main table testing task heterogeneity using standardized effect sizes.
 
-### E54 — In Task1, C3 (Full-process AI) versus C4 (No AI) on Originality composite score, for full sample.
+### E49 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score, for Task 3: Shoes + map
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E54_main | main | Supplementary Table 6, row Originality, C3-C4 | Welch-style condition comparison | 29 | 4.46 |  | 30 | 4.88 |  | 59 | g=0.62 | 0.62 | standardized_difference | SDs |  | [0.09, 1.14] | 0.021 | 0.021 |  |  | p. 33 ✓ “Originality \| C3-C4 \| C3 \| C4 \| 30 \| 29 \| 4.88 \| 4.46 \| 0.421 \| [0.074, 0.768] \| g=0.62” |  |
+| E49_1 | main | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 | Task-specific condition contrast |  |  |  |  |  |  |  | 1.022 | 1.022 | standardized_difference | SDs |  | [0.065, 1.98] | 0.031 | 0.031 |  |  | p. 41 ✓ “1.022 0.065 1.980 0.031” |  |
+| E49_2 | supporting | Supplementary Table 28, panel c, col Estimate [95% CI], row C1_vs_C4 | Task-specific condition contrast on raw scores |  |  |  |  |  |  |  | 0.587 | 0.587 | mean_difference | points |  | [0.096, 1.077] | 0.032 | 0.0315 |  |  | p. 55 ✓ “0.587 [0.096, 1.077]; p=0.0315” |  |
 
-*Why E54_main is the main estimate:* Main specification from the planned contrasts.
+*Why E49_1 is the main estimate:* Main table testing task heterogeneity using standardized effect sizes.
 
-### E55 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Originality composite score, for full sample.
+### E50 — In 40-minute product-design task, C3 versus C4 on Human-rated team creativity score, for Task 3: Shoes + map
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E55_main | main | Supplementary Table 7, row Originality, C2-C4 | Welch-style condition comparison | 29 | 4.46 |  | 30 | 4.57 |  | 59 | g=0.14 | 0.14 | standardized_difference | SDs |  | [-0.37, 0.65] | 0.59 | 0.590 |  |  | p. 34 ✓ “Originality \| C2-C4 \| C2 \| C4 \| 30 \| 29 \| 4.57 \| 4.46 \| 0.104 \| [-0.273, 0.481] \| g=0.14” |  |
+| E50_1 | main | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C3-C4 | Task-specific condition contrast |  |  |  |  |  |  |  | 1.069 | 1.069 | standardized_difference | SDs |  | [0.132, 2.006] | 0.024 | 0.024 |  |  | p. 41 ✓ “1.069 0.132 2.006 0.024” |  |
+| E50_2 | supporting | Supplementary Table 28, panel c, col Estimate [95% CI], row C3_vs_C4 | Task-specific condition contrast on raw scores |  |  |  |  |  |  |  | 0.543 | 0.543 | mean_difference | points |  | [0.117, 0.97] | 0.024 | 0.0244 |  |  | p. 55 ✓ “0.543 [0.117, 0.970]; p=0.0244” |  |
 
-*Why E55_main is the main estimate:* Main specification from the planned contrasts.
+*Why E50_1 is the main estimate:* Main table testing task heterogeneity using standardized effect sizes.
 
-### E56 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on Originality composite score, for full sample.
+### E51 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E56_main | main | Supplementary Table 7, row Originality, C5-C4 | Welch-style condition comparison | 29 | 4.46 |  | 29 | 4.76 |  | 58 | g=0.38 | 0.38 | standardized_difference | SDs |  | [-0.14, 0.9] | 0.145 | 0.145 |  |  | p. 34 ✓ “Originality \| C5-C4 \| C5 \| C4 \| 29 \| 29 \| 4.76 \| 4.46 \| 0.300 \| [-0.098, 0.698] \| g=0.38” |  |
+| E51_1 | main | Supplementary Table 17, panel candidate_mechanism_paths, col Indirect, row stage1_alpha | Bootstrap indirect effect via Alpha diversity |  |  |  |  |  |  | 148 | 0.134 | 0.134 | other | score |  | [0.011, 0.264] |  |  |  |  | p. 44 ✓ “0.134 0.011 0.264 True 0.134 [0.011, 0.264]” |  |
+| E51_2 | supporting | Supplementary Table 33, panel c, col Estimate [95% CI], row Alpha diversity | Bootstrap indirect effect via Alpha diversity |  |  |  |  |  |  | 148 | 0.134 | 0.134 | other | score |  | [0.011, 0.264] |  |  |  |  | p. 60 ✓ “0.134 [0.011, 0.264]” |  |
 
-*Why E56_main is the main estimate:* Main specification from the planned contrasts.
+*Why E51_1 is the main estimate:* Main table for indirect mediation paths.
 
-### E57 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Alpha diversity, for full sample.
+### E52 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E57_main | main | Supplementary Table 16, row Alpha diversity, Stage-1 AI available | OLS timing model |  |  |  |  |  |  | 148 | 0.033 | 0.033 | mean_difference | TF-IDF distance | 0.008 | [0.018, 0.049] | 3.6e-05 | 3.6e-05 |  |  | p. 24 ✓ “Alpha diversity \| alpha_diversity \| Stage-1 AI available \| 0.033 \| 0.008 \| 0.033 [0.018, 0.049]; p=3.6e-05” |  |
+| E52_1 | main | Supplementary Table 17, panel candidate_mechanism_paths, col Indirect, row stage1_chat | Bootstrap indirect effect via Stage-1 chat text |  |  |  |  |  |  | 148 | 0.105 | 0.105 | other | score |  | [0.008, 0.239] |  |  |  |  | p. 44 ✓ “0.105 0.008 0.239 True 0.105 [0.008, 0.239]” |  |
+| E52_2 | supporting | Supplementary Table 33, panel c, col Estimate [95% CI], row Stage-1 chat text | Bootstrap indirect effect via Stage-1 chat text |  |  |  |  |  |  | 148 | 0.105 | 0.105 | other | score |  | [0.008, 0.239] |  |  |  |  | p. 60 ✓ “0.105 [0.008, 0.239]” |  |
 
-*Why E57_main is the main estimate:* Main specification for the mechanism timing model.
+*Why E52_1 is the main estimate:* Main table for indirect mediation paths.
 
-### E58 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Alpha diversity, for full sample.
+### E53 — In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E58_main | main | Supplementary Table 16, row Alpha diversity, Stage-2 AI available | OLS timing model |  |  |  |  |  |  | 148 | 0.032 | 0.032 | mean_difference | TF-IDF distance | 0.009 | [0.015, 0.049] | 0.00027 | 0.00027 |  |  | p. 24 ✓ “Alpha diversity \| alpha_diversity \| Stage-2 AI available \| 0.032 \| 0.009 \| 0.032 [0.015, 0.049]; p=0.00027” |  |
+| E53_1 | main | Supplementary Table 17, panel candidate_mechanism_paths, col Indirect, row stage2_quantity | Bootstrap indirect effect via Rated proposal count |  |  |  |  |  |  | 148 | -0.252 | -0.252 | other | score |  | [-0.432, -0.089] |  |  |  |  | p. 44 ✓ “-0.252 -0.432 -0.089 True -0.252 [-0.432, -0.089]” |  |
+| E53_2 | supporting | Supplementary Table 33, panel c, col Estimate [95% CI], row Rated proposal count | Bootstrap indirect effect via Rated proposal count |  |  |  |  |  |  | 148 | -0.252 | -0.252 | other | score |  | [-0.432, -0.089] |  |  |  |  | p. 60 ✓ “-0.252 [-0.432, -0.089]” |  |
 
-*Why E58_main is the main estimate:* Main specification for the mechanism timing model.
+*Why E53_1 is the main estimate:* Main table for indirect mediation paths.
 
-### E59 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Stage-1 chat substance, for full sample.
+### E54 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E59_main | main | Supplementary Table 16, row Stage-1 chat characters, Stage-1 AI available | OLS timing model |  |  |  |  |  |  | 148 | 1022.171 | 1022.171 | mean_difference | characters | 227.392 | [576.492, 1467.85] | 7e-06 | 7e-06 |  |  | p. 24 ✓ “Stage-1 chat characters \| chat_raw_chars_s1 \| Stage-1 AI available \| 1022.171 \| 227.392” |  |
+| E54_1 | main | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage1_total_messages | Bootstrap indirect effect via Stage-1 total messages |  |  |  |  |  |  | 148 | -0.008 | -0.008 | other | score |  | [-0.06, 0.034] |  |  |  |  | p. 45 ✓ “-0.008 -0.060 0.034 False -0.008 [-0.060, 0.034]” |  |
+| E54_2 | supporting | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-1 AI -> total messages | Bootstrap indirect effect via Stage-1 total messages |  |  |  |  |  |  | 148 | -0.008 | -0.008 | other | score |  | [-0.06, 0.034] |  |  |  |  | p. 60 ✓ “-0.008 [-0.060, 0.034]” |  |
 
-*Why E59_main is the main estimate:* Main specification for the mechanism timing model.
+*Why E54_1 is the main estimate:* Main table for null indirect mediation paths.
 
-### E60 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Stage-1 chat substance, for full sample.
+### E55 — In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E60_main | main | Supplementary Table 16, row Stage-1 chat characters, Stage-2 AI available | OLS timing model |  |  |  |  |  |  | 148 | -21.480 | -21.48 | mean_difference | characters | 75.645 | [-169.741, 126.781] | 0.776 | 0.776 |  |  | p. 24 ✓ “Stage-1 chat characters \| chat_raw_chars_s1 \| Stage-2 AI available \| -21.480 \| 75.645” |  |
+| E55_1 | main | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage2_total_messages | Bootstrap indirect effect via Stage-2 total messages |  |  |  |  |  |  | 148 | -0.007 | -0.007 | other | score |  | [-0.056, 0.033] |  |  |  |  | p. 45 ✓ “-0.007 -0.056 0.033 False -0.007 [-0.056, 0.033]” |  |
+| E55_2 | supporting | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-2 AI -> total messages | Bootstrap indirect effect via Stage-2 total messages |  |  |  |  |  |  | 148 | -0.007 | -0.007 | other | score |  | [-0.056, 0.033] |  |  |  |  | p. 60 ✓ “-0.007 [-0.056, 0.033]” |  |
 
-*Why E60_main is the main estimate:* Main specification for the mechanism timing model.
+*Why E55_1 is the main estimate:* Main table for null indirect mediation paths.
 
-### E61 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Rated proposal count, for full sample.
+### E56 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E61_main | main | Supplementary Table 16, row Proposal count, Stage-1 AI available | OLS timing model |  |  |  |  |  |  | 148 | 0.742 | 0.742 | mean_difference | count | 0.426 | [-0.092, 1.576] | 0.0812 | 0.0812 |  |  | p. 24 ✓ “Proposal count \| n_proposals \| Stage-1 AI available \| 0.742 \| 0.426 \| 0.742 [-0.092, 1.576]; p=0.0812” |  |
+| E56_1 | main | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage1_total_chars | Bootstrap indirect effect via Stage-1 total chars |  |  |  |  |  |  | 148 | 0.060 | 0.06 | other | score |  | [-0.039, 0.188] |  |  |  |  | p. 45 ✓ “0.060 -0.039 0.188 False 0.060 [-0.039, 0.188]” |  |
+| E56_2 | supporting | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-1 AI -> total chars | Bootstrap indirect effect via Stage-1 total chars |  |  |  |  |  |  | 148 | 0.060 | 0.06 | other | score |  | [-0.039, 0.188] |  |  |  |  | p. 60 ✓ “0.060 [-0.039, 0.188]” |  |
 
-*Why E61_main is the main estimate:* Main specification for the mechanism timing model.
+*Why E56_1 is the main estimate:* Main table for null indirect mediation paths.
 
-### E62 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Rated proposal count, for full sample.
+### E57 — In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E62_main | main | Supplementary Table 16, row Proposal count, Stage-2 AI available | OLS timing model |  |  |  |  |  |  | 148 | 1.526 | 1.526 | mean_difference | count | 0.542 | [0.465, 2.588] | 0.00484 | 0.00484 |  |  | p. 24 ✓ “Proposal count \| n_proposals \| Stage-2 AI available \| 1.526 \| 0.542 \| 1.526 [0.465, 2.588]; p=0.00484” |  |
+| E57_1 | main | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage2_total_chars | Bootstrap indirect effect via Stage-2 total chars |  |  |  |  |  |  | 148 | 0.053 | 0.053 | other | score |  | [-0.033, 0.181] |  |  |  |  | p. 45 ✓ “0.053 -0.033 0.181 False 0.053 [-0.033, 0.181]” |  |
+| E57_2 | supporting | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-2 AI -> total chars | Bootstrap indirect effect via Stage-2 total chars |  |  |  |  |  |  | 148 | 0.053 | 0.053 | other | score |  | [-0.033, 0.181] |  |  |  |  | p. 60 ✓ “0.053 [-0.033, 0.181]” |  |
 
-*Why E62_main is the main estimate:* Main specification for the mechanism timing model.
+*Why E57_1 is the main estimate:* Main table for null indirect mediation paths.
 
-### E63 — In Task1, C5 (Divergent AI + warning) versus C1 (Divergent AI) on Semantic proximity to AI, for full sample.
+### E58 — In 40-minute product-design task, C1 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E63_main | main | Supplementary Table 31, panel c, row C5 minus C1 | OLS model |  |  |  |  |  |  | 58 | -0.064 | -0.064 | mean_difference | score |  | [-0.109, -0.019] | 0.00539 | 0.00539 |  |  | p. 39 ✓ “Main Fig. 4 \| c \| Integration quality and evaluator bias \| OLS coefﬁcient model: warning_C5_vs_C1 \| Human creativity or AI-human leniency \| C5 minus C1 \| -0.064” |  |
+| E58_1 | main | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage1_llm_calls | Bootstrap indirect effect via Stage-1 LLM calls |  |  |  |  |  |  | 118 | 0.080 | 0.08 | other | score |  | [-0.045, 0.208] |  |  |  |  | p. 45 ✓ “0.080 -0.045 0.208 False 0.080 [-0.045, 0.208]” |  |
+| E58_2 | supporting | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-1 AI -> LLM calls | Bootstrap indirect effect via Stage-1 LLM calls |  |  |  |  |  |  | 118 | 0.080 | 0.08 | other | score |  | [-0.045, 0.208] |  |  |  |  | p. 60 ✓ “0.080 [-0.045, 0.208]” |  |
 
-*Why E63_main is the main estimate:* Main specification from the integration quality models.
+*Why E58_1 is the main estimate:* Main table for null indirect mediation paths.
 
-### E64 — In Task1, C1 (Divergent AI) versus C4 (No AI) on AI-human divergence, for full sample.
+### E59 — In 40-minute product-design task, C2 versus C4 on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E64_main | main | Supplementary Table 26, row C1 minus C4 | OLS divergence model |  |  |  |  |  |  | 148 | 0.192 | 0.192 | mean_difference | z-score difference |  | [-0.475, 0.858] | 0.573 | 0.573 |  |  | p. 34 ✓ “AI-human divergence model \| C1 minus C4 \| rater_divergence_condition \| 148 \| Coefﬁcient \| 0.192” |  |
+| E59_1 | main | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage2_llm_calls | Bootstrap indirect effect via Stage-2 LLM calls |  |  |  |  |  |  | 118 | 0.068 | 0.068 | other | score |  | [-0.037, 0.184] |  |  |  |  | p. 45 ✓ “0.068 -0.037 0.184 False 0.068 [-0.037, 0.184]” |  |
+| E59_2 | supporting | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-2 AI -> LLM calls | Bootstrap indirect effect via Stage-2 LLM calls |  |  |  |  |  |  | 118 | 0.068 | 0.068 | other | score |  | [-0.037, 0.184] |  |  |  |  | p. 60 ✓ “0.068 [-0.037, 0.184]” |  |
 
-*Why E64_main is the main estimate:* Main specification for AI-human divergence model.
+*Why E59_1 is the main estimate:* Main table for null indirect mediation paths.
 
-### E65 — In Task1, C2 (Convergent AI) versus C4 (No AI) on AI-human divergence, for full sample.
+### E60 — In pooled over C1, C2, C3, C4, C5 for sample-wide associations, C_pool_all versus C_pool_all_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E65_main | main | Supplementary Table 26, row C2 minus C4 | OLS divergence model |  |  |  |  |  |  | 148 | 0.668 | 0.668 | mean_difference | z-score difference |  | [-0.023, 1.359] | 0.0582 | 0.0582 |  |  | p. 34 ✓ “AI-human divergence model \| C2 minus C4 \| rater_divergence_condition \| 148 \| Coefﬁcient \| 0.668” |  |
+| E60_1 | main | Supplementary Table 30, panel d, col Estimate [95% CI], row Rated proposal count | Residualized association between proposal count and creativity controlling for condition and task |  |  |  |  |  |  | 148 | -0.165 | -0.165 | regression_coefficient | score |  | [-0.207, -0.123] | 0.0 | 0 |  |  | p. 57 ✓ “-0.165 [-0.207, -0.123]; p=0” | p. 5 ✓ “After residualizing both proposal count and human-rated creativity for condition and task, proposal count strongly predicted lower creativity (b = ↓0.165, 95% CI [↓0.207, ↓0.123], p < 0.001; Fig. 3; Supplementary Table 30).” |
 
-*Why E65_main is the main estimate:* Main specification for AI-human divergence model.
+*Why E60_1 is the main estimate:* The table explicitly reporting the residualized regression slope featured in the text and figure.
 
-### E66 — In Task1, C3 (Full-process AI) versus C4 (No AI) on AI-human divergence, for full sample.
+### E61 — In pooled over C1, C2, C3, C4, C5 for sample-wide associations, C_pool_all versus C_pool_all_ref on AI-human z-score divergence
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E66_main | main | Supplementary Table 26, row C3 minus C4 | OLS divergence model |  |  |  |  |  |  | 148 | 0.799 | 0.799 | mean_difference | z-score difference |  | [0.148, 1.449] | 0.0161 | 0.0161 |  |  | p. 34 ✓ “AI-human divergence model \| C3 minus C4 \| rater_divergence_condition \| 148 \| Coefﬁcient \| 0.799” |  |
+| E61_1 | main | Supplementary Table 26, panel AI-human divergence model, col Estimate, row Rated proposal count | OLS model predicting AI-human divergence from proposal count |  |  |  |  |  |  | 148 | 0.200 | 0.2 | regression_coefficient | z-score |  | [0.111, 0.289] | 1.1e-05 | 1.1e-05 |  |  | p. 53 ✓ “0.200 [0.111, 0.289]; p=1.1e-05” | p. 6 ✓ “rater-coded proposal count predicted greater AI-over-human leniency (b = 0.200, 95% CI [0.111, 0.289], p < 0.001; Fig. 4; Supplementary Table 26; Supplementary Table 34; Supplementary Fig. 10).” |
+| E61_2 | supporting | Supplementary Table 31, panel d, col Estimate [95% CI], row Rated proposal count | OLS coefficient model: quantity_leniency |  |  |  |  |  |  | 148 | 0.200 | 0.2 | regression_coefficient | z-score |  | [0.111, 0.289] | 1.1e-05 | 1.1e-05 |  |  | p. 58 ✓ “0.200 [0.111, 0.289]; p=1.1e-05” |  |
+| E61_3 | supporting | Supplementary Table 34, panel d-e, col Estimate [95% CI], row Rated proposal count | AI-human divergence OLS model: quantity_leniency |  |  |  |  |  |  | 148 | 0.200 | 0.2 | regression_coefficient | z-score |  | [0.111, 0.289] | 1.1e-05 | 1.1e-05 |  |  | p. 61 ✓ “0.200 [0.111, 0.289]; p=1.1e-05” |  |
 
-*Why E66_main is the main estimate:* Main specification for AI-human divergence model.
+*Why E61_1 is the main estimate:* Main table for AI-human divergence predicting evaluators' leniency from proposal quantity.
 
-### E67 — In Task1, C5 (Divergent AI + warning) versus C4 (No AI) on AI-human divergence, for full sample.
+### E62 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E67_main | main | Supplementary Table 26, row C5 minus C4 | OLS divergence model |  |  |  |  |  |  | 148 | 0.154 | 0.154 | mean_difference | z-score difference |  | [-0.548, 0.857] | 0.667 | 0.667 |  |  | p. 34 ✓ “AI-human divergence model \| C5 minus C4 \| rater_divergence_condition \| 148 \| Coefﬁcient \| 0.154” |  |
+| E62_1 | main | Supplementary Table 31, panel a, col Estimate [95% CI], row Semantic proximity | OLS coefficient model: proximity_to_creativity |  |  |  |  |  |  | 118 | 0.346 | 0.346 | regression_coefficient | score |  | [0.122, 0.57] | 0.00249 | 0.00249 |  |  | p. 58 ✓ “0.346 [0.122, 0.570]; p=0.00249” | p. 5 ✓ “Across AI-use teams, semantic proximity between ﬁnal proposals and AI outputs predicted higher human-rated creativity after condition and task adjustment (b = 0.346, 95% CI [0.122, 0.570], p = 0.002, n = 118; Fig. 4; Supplementary Table 20; Supplementary Table 21; Supplementary Table 31).” |
+| E62_2 | robustness | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row Embedding AI proximity | Provenance-creativity model using Embedding AI proximity |  |  |  |  |  |  | 118 | 0.208 | 0.208 | regression_coefficient | score |  | [0.073, 0.343] | 0.002 | 0.002 |  |  | p. 48 ✓ “0.208 [0.073, 0.343]; p=0.00249” |  |
+| E62_3 | robustness | Supplementary Table 32, panel c, col Estimate [95% CI], row Embedding AI proximity | Provenance-creativity model using Embedding AI proximity |  |  |  |  |  |  | 118 | 0.208 | 0.208 | regression_coefficient | score |  | [0.073, 0.343] | 0.00249 | 0.00249 |  |  | p. 59 ✓ “0.208 [0.073, 0.343]; p=0.00249” |  |
 
-*Why E67_main is the main estimate:* Main specification for AI-human divergence model.
+*Why E62_1 is the main estimate:* Main table reporting the specific semantic proximity finding quoted in text.
 
-### E68 — In Task1, C1 (Divergent AI) versus C4 (No AI) on AI-rated creativity, for full sample.
+### E63 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E68_main | main | Supplementary Table 22, row Stage-1 AI available | OLS timing model |  |  |  |  |  |  | 148 | 0.528 | 0.528 | mean_difference | score | 0.122 | [0.289, 0.767] | 1.5e-05 | 1.5e-05 |  |  | p. 30 ✓ “AI-rated creativity \| ai_pool_z_all10 \| Stage-1 AI available \| 0.528 \| 0.122 \| 0.528 [0.289, 0.767]; p=1.5e-05” |  |
+| E63_1 | main | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row TF-IDF AI proximity | Provenance-creativity model using TF-IDF AI proximity |  |  |  |  |  |  | 118 | 0.207 | 0.207 | regression_coefficient | score |  | [0.072, 0.342] | 0.003 | 0.003 |  |  | p. 48 ✓ “0.207 [0.072, 0.342]; p=0.00269” |  |
+| E63_2 | supporting | Supplementary Table 32, panel c, col Estimate [95% CI], row TF-IDF AI proximity | Provenance-creativity model using TF-IDF AI proximity |  |  |  |  |  |  | 118 | 0.207 | 0.207 | regression_coefficient | score |  | [0.072, 0.342] | 0.00269 | 0.00269 |  |  | p. 59 ✓ “0.207 [0.072, 0.342]; p=0.00269” |  |
 
-*Why E68_main is the main estimate:* Main specification from the timing model for AI-rated creativity.
+*Why E63_1 is the main estimate:* Main table comparing alternative semantic provenance models.
 
-### E69 — In Task1, C2 (Convergent AI) versus C4 (No AI) on AI-rated creativity, for full sample.
+### E64 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E69_main | main | Supplementary Table 22, row Stage-2 AI available | OLS timing model |  |  |  |  |  |  | 148 | 0.491 | 0.491 | mean_difference | score | 0.132 | [0.232, 0.75] | 0.000204 | 0.000204 |  |  | p. 30 ✓ “AI-rated creativity \| ai_pool_z_all10 \| Stage-2 AI available \| 0.491 \| 0.132 \| 0.491 [0.232, 0.750]; p=0.000204” |  |
+| E64_1 | main | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row Semantic uptake max | Provenance-creativity model using Semantic uptake max |  |  |  |  |  |  | 118 | 0.187 | 0.187 | regression_coefficient | score |  | [0.082, 0.293] | 0.001 | <0.001 |  |  | p. 48 ✓ “0.187 [0.082, 0.293]; p=0.000518” |  |
+| E64_2 | supporting | Supplementary Table 32, panel c, col Estimate [95% CI], row Semantic uptake max | Provenance-creativity model using Semantic uptake max |  |  |  |  |  |  | 118 | 0.187 | 0.187 | regression_coefficient | score |  | [0.082, 0.293] | 0.000518 | 0.000518 |  |  | p. 59 ✓ “0.187 [0.082, 0.293]; p=0.000518” |  |
 
-*Why E69_main is the main estimate:* Main specification from the timing model for AI-rated creativity.
+*Why E64_1 is the main estimate:* Main table comparing alternative semantic provenance models.
 
-### E70 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Total messages, for full sample.
+### E65 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E70_main | main | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> total messages | Mediation model A path |  |  |  |  |  |  | 148 | -15.933 | -15.933 | mean_difference | messages |  |  | 0.109 | 0.109 |  |  | p. 26 ✓ “null_total_interaction_paths \| stage1_total_messages \| stage1_ai \| total_messages \| Stage-1 AI -> total messages \| 148 \| -15.933” |  |
+| E65_1 | main | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row Embedding AI share | Provenance-creativity model using Embedding AI share |  |  |  |  |  |  | 148 | -0.052 | -0.052 | regression_coefficient | score |  | [-0.161, 0.057] | 0.347 | 0.347 |  |  | p. 48 ✓ “-0.052 [-0.161, 0.057]; p=0.347” |  |
+| E65_2 | supporting | Supplementary Table 32, panel c, col Estimate [95% CI], row Embedding AI share | Provenance-creativity model using Embedding AI share |  |  |  |  |  |  | 148 | -0.052 | -0.052 | regression_coefficient | score |  | [-0.161, 0.057] | 0.347 | 0.347 |  |  | p. 59 ✓ “-0.052 [-0.161, 0.057]; p=0.347” |  |
 
-*Why E70_main is the main estimate:* Main mechanism indirect path diagnostic.
+*Why E65_1 is the main estimate:* Main table comparing alternative semantic provenance models.
 
-### E71 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Total messages, for full sample.
+### E66 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E71_main | main | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-2 AI -> total messages | Mediation model A path |  |  |  |  |  |  | 148 | -13.275 | -13.275 | mean_difference | messages |  |  | 0.242 | 0.242 |  |  | p. 26 ✓ “null_total_interaction_paths \| stage2_total_messages \| stage2_ai \| total_messages \| Stage-2 AI -> total messages \| 148 \| -13.275” |  |
+| E66_1 | main | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row TF-IDF AI share | Provenance-creativity model using TF-IDF AI share |  |  |  |  |  |  | 148 | -0.053 | -0.053 | regression_coefficient | score |  | [-0.155, 0.049] | 0.307 | 0.307 |  |  | p. 48 ✓ “-0.053 [-0.155, 0.049]; p=0.307” |  |
+| E66_2 | supporting | Supplementary Table 32, panel c, col Estimate [95% CI], row TF-IDF AI share | Provenance-creativity model using TF-IDF AI share |  |  |  |  |  |  | 148 | -0.053 | -0.053 | regression_coefficient | score |  | [-0.155, 0.049] | 0.307 | 0.307 |  |  | p. 59 ✓ “-0.053 [-0.155, 0.049]; p=0.307” |  |
 
-*Why E71_main is the main estimate:* Main mechanism indirect path diagnostic.
+*Why E66_1 is the main estimate:* Main table comparing alternative semantic provenance models.
 
-### E72 — In Task1, C1 (Divergent AI) versus C4 (No AI) on Total chat characters, for full sample.
+### E67 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E72_main | main | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> total chars | Mediation model A path |  |  |  |  |  |  | 148 | 2036.773 | 2036.773 | mean_difference | characters |  |  | 0.001 | <0.001 |  |  | p. 26 ✓ “null_total_interaction_paths \| stage1_total_chars \| stage1_ai \| total_chars \| Stage-1 AI -> total chars \| 148 \| 2036.773 \| <0.001” |  |
+| E67_1 | main | Supplementary Table 31, panel b, col Estimate [95% CI], row Semantic proximity | OLS coefficient model: proximity_plus_volume (joint model) |  |  |  |  |  |  | 118 | 0.415 | 0.415 | regression_coefficient | score |  | [0.177, 0.652] | 0.00063 | 0.00063 |  |  | p. 58 ✓ “0.415 [0.177, 0.652]; p=0.00063” | p. 5 ✓ “In a joint model controlling for raw AI volume—operationalized as AI-similar sentence count, AI prompt count, and AI output characters—alongside condition and task ﬁxed effects, semantic proximity remained a signiﬁcant positive predictor (b = 0.415, p < 0.001; Fig. 4; Supplementary Table 31).” |
 
-*Why E72_main is the main estimate:* Main mechanism indirect path diagnostic.
+*Why E67_1 is the main estimate:* Main table explicitly reporting the joint model finding from text.
 
-### E73 — In Task1, C2 (Convergent AI) versus C4 (No AI) on Total chat characters, for full sample.
+### E68 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E73_main | main | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-2 AI -> total chars | Mediation model A path |  |  |  |  |  |  | 148 | 1801.890 | 1801.89 | mean_difference | characters |  |  | 0.001 | <0.001 |  |  | p. 26 ✓ “null_total_interaction_paths \| stage2_total_chars \| stage2_ai \| total_chars \| Stage-2 AI -> total chars \| 148 \| 1801.890 \| <0.001” |  |
+| E68_1 | main | Supplementary Table 31, panel b, col Estimate [95% CI], row AI-similar sentences | OLS coefficient model: proximity_plus_volume (joint model) |  |  |  |  |  |  | 118 | -0.182 | -0.182 | regression_coefficient | score |  | [-0.431, 0.066] | 0.15 | 0.15 |  |  | p. 58 ✓ “-0.182 [-0.431, 0.066]; p=0.15” |  |
 
-*Why E73_main is the main estimate:* Main mechanism indirect path diagnostic.
+*Why E68_1 is the main estimate:* Main table displaying the raw volume controls included in the joint model.
 
-### E74 — In Task1, C1 (Divergent AI) versus C4 (No AI) on LLM calls, for full sample.
+### E69 — In pooled over C1, C2, C3, C5 for AI-use team associations, C_pool_ai versus C_pool_ai_ref on Human-rated team creativity score
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E74_main | main | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> LLM calls | Mediation model A path |  |  |  |  |  |  | 118 | 7.956 | 7.956 | mean_difference | calls |  |  | 0.001 | <0.001 |  |  | p. 26 ✓ “null_total_interaction_paths \| stage1_llm_calls \| stage1_ai \| llm_n \| Stage-1 AI -> LLM calls \| 118 \| 7.956 \| <0.001” |  |
-
-*Why E74_main is the main estimate:* Main mechanism indirect path diagnostic.
+| E69_1 | main | Supplementary Table 31, panel b, col Estimate [95% CI], row AI prompt count | OLS coefficient model: proximity_plus_volume (joint model) - AI prompt count |  |  |  |  |  |  | 118 | 0.150 | 0.15 | regression_coefficient | score |  | [-0.337, 0.637] | 0.547 | 0.547 |  |  | p. 58 ✓ “0.150 [-0.337, 0.637]; p=0.547” |  |
+| E69_2 | main | Supplementary Table 31, panel b, col Estimate [95% CI], row AI output characters | OLS coefficient model: proximity_plus_volume (joint model) - AI output characters |  |  |  |  |  |  | 118 | -0.055 | -0.055 | regression_coefficient | score |  | [-0.517, 0.407] | 0.815 | 0.815 |  |  | p. 58 ✓ “-0.055 [-0.517, 0.407]; p=0.815” |  |
 
-### E75 — In Task1, C2 (Convergent AI) versus C4 (No AI) on LLM calls, for full sample.
+*Why E69_1 is the main estimate:* One of the two volume controls included in the joint model.
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E75_main | main | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-2 AI -> LLM calls | Mediation model A path |  |  |  |  |  |  | 118 | 6.731 | 6.731 | mean_difference | calls |  |  | 0.001 | <0.001 |  |  | p. 26 ✓ “null_total_interaction_paths \| stage2_llm_calls \| stage2_ai \| llm_n \| Stage-2 AI -> LLM calls \| 118 \| 6.731 \| <0.001” |  |
+### Estimands without a number
 
-*Why E75_main is the main estimate:* Main mechanism indirect path diagnostic.
+- E9: The specified exhibits report OLS timing models with a coefficient for 'Full-process increment', which tests the interaction of phases, rather than the simple C3 vs C4 contrast defined by the estimand.
+- E38: Supplementary Table 22 reports a 'full-process increment' relative to the base components (Stage-1 and Stage-2 access), rather than a direct raw or conditional estimate of C3 vs C4.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Supplementary Table 8, Corrected timing model OLS coefficients for cs_adj_mean: Timing effects for Human creativity beyond simple planned contrasts.
-- Supplementary Table 9, Dimension timing models for Stage-1 and Stage-2 AI availability: Phase-specific effects on creativity dimensions beyond planned contrasts.
-- Supplementary Table 10, Dimension timing models for full-process and warning increments: Increment effects of full-process and warning on creativity dimensions.
-- Supplementary Table 17, Indirect paths through mechanism variables: Mediation indirect effects for diversity, stage-1 chat, and proposal count.
-- Supplementary Table 21, Provenance-creativity models and method agreement: Associations between AI content integration and creativity.
-- Supplementary Table 22, Full-process and warning increments for semantic provenance and AI-rated creativity: Increment timing effects on AI-rated outcomes.
-- Supplementary Table 27, Regression details for timing and dimension panels: Crosswalk tables corresponding to previously reported timing model coefficients.
-- Supplementary Table 29, Regression details for robustness checks: Crosswalk tables corresponding to robustness bounds and specifications.
-- Supplementary Table 30, Regression details for mechanism panels: Crosswalk tables corresponding to mechanism timing model coefficients.
-- Supplementary Table 31, Regression details for integration and evaluator-bias models: Crosswalk tables corresponding to warning, integration, and leniency models.
-- Supplementary Table 32, Regression details for semantic-provenance robustness: Crosswalk tables corresponding to provenance measure associations.
-- Supplementary Table 33, Regression details for mechanism robustness: Crosswalk tables corresponding to bootstrap indirect effects.
-- Supplementary Table 34, Regression details for AI-rater divergence diagnostics: Crosswalk tables corresponding to divergence timing model coefficients.
+- Supplementary Table 8, Row 'Human creativity, Stage-1 AI available': Pooled effect of being in a condition with Stage-1 AI (C1, C3, C5) on human creativity
+- Supplementary Table 8, Row 'Human creativity, Full-process increment': Additional effect of having full-process AI (C3) over having only Stage-1 and Stage-2 AI
+- Supplementary Table 16, Row 'Alpha diversity, Stage-1 AI available': Pooled effect of Stage-1 AI on alpha diversity
+- Supplementary Table 30, Row 'Human creativity, Rated proposal count': Association between rated proposal count and human creativity after residualizing condition and task
+
+*Pass c was asked in 3 request(s) of 20, 20, 29 estimands.*
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
 | scale | "micro" (p. 1 ✓) |
-| research_design | "online_rct" (p. 3 ✓) |
+| research_design | "lab_rct" (p. 22 ✓) |
 | identification_strategy | "random_assignment" (p. 2 ✓) |
-| experimental_design | "across_person" (p. 8 ✓) |
+| experimental_design | "across_person" (p. 3 ✓) |
 | unit_of_analysis | "team" (p. 21 ✓) |
-| data_source | ["experimental_data"] (p. 21 ✓) |
+| data_source | ["experimental_data"] (p. 1 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 444 (p. 1 ✓) |
 | preregistered | "yes" (p. 21 ✓) |
+| preregistration_id | "#275284" (p. 21 ✓) |
+| also_reported_in | null |
 | incentivized | "yes" (p. 21 ✓) |
 | focus_topic | "productivity" (p. 2 ✓) |
 | focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 2 ✓) |
-| study_notes | null |
+| study_notes | "The study randomizes three-person teams into different AI timing conditions." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "40-minute online product-design task" |
-| task_label | "ideation" (p. 21 ✓) |
+| task_name | "40-minute product-design task" |
+| task_label | "thinking_creatively" (p. 21 ✓) |
 | soc_major_group | "27" (p. 21 ✓) |
-| task_structure | "open_ended" (p. 8 ✓) |
+| task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 3 ✓) |
 | task_notes | null |
 
@@ -1566,19 +1556,20 @@ Numbers found on the page: 11/11.
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "C4 (No AI)" |
+| arm_label | "No AI" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "three-person teams" (p. 1 ✓) |
+| sample_population | "three-person analytic teams" (p. 2 ✓) |
 | sample_population_type | "students" (p. 22 ✓) |
 | sample_expertise | "novice" (p. 22 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 22 ✓) |
-| countries | ["China"] (p. 1 ✓) |
-| n_arm | 29 (p. 28 ✓) |
-| arm_description | "No AI access throughout the task." (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 29 (p. 27 ✓) |
+| arm_description | "No AI access throughout the experiment." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 3 ✓) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -1587,19 +1578,20 @@ Numbers found on the page: 11/11.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "C1 (Divergent AI)" |
+| arm_label | "Divergent AI" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "three-person teams" (p. 1 ✓) |
+| sample_population | "three-person analytic teams" (p. 2 ✓) |
 | sample_population_type | "students" (p. 22 ✓) |
 | sample_expertise | "novice" (p. 22 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 22 ✓) |
-| countries | ["China"] (p. 1 ✓) |
-| n_arm | 30 (p. 28 ✓) |
-| arm_description | "AI access available only during the 15-minute divergent search stage." (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 30 (p. 27 ✓) |
+| arm_description | "Generative AI access during the 15-minute divergent search phase only." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "DeepSeek V3.2" (p. 22 ✓) |
 | ai_role | "open_ended_assistance" (p. 22 ✓) |
+| ai_use_required | "optional" (p. 22 ✓) |
 | is_agentic | false (p. 22 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
@@ -1608,19 +1600,20 @@ Numbers found on the page: 11/11.
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "C2 (Convergent AI)" |
+| arm_label | "Convergent AI" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "three-person teams" (p. 1 ✓) |
+| sample_population | "three-person analytic teams" (p. 2 ✓) |
 | sample_population_type | "students" (p. 22 ✓) |
 | sample_expertise | "novice" (p. 22 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 22 ✓) |
-| countries | ["China"] (p. 1 ✓) |
-| n_arm | 30 (p. 28 ✓) |
-| arm_description | "AI access available only during the 15-minute convergent selection stage." (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 30 (p. 27 ✓) |
+| arm_description | "Generative AI access during the 15-minute convergent selection phase only." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "DeepSeek V3.2" (p. 22 ✓) |
 | ai_role | "open_ended_assistance" (p. 22 ✓) |
+| ai_use_required | "optional" (p. 22 ✓) |
 | is_agentic | false (p. 22 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
@@ -1629,19 +1622,20 @@ Numbers found on the page: 11/11.
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "C3 (Full-process AI)" |
+| arm_label | "Full-process AI" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "three-person teams" (p. 1 ✓) |
+| sample_population | "three-person analytic teams" (p. 2 ✓) |
 | sample_population_type | "students" (p. 22 ✓) |
 | sample_expertise | "novice" (p. 22 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 22 ✓) |
-| countries | ["China"] (p. 1 ✓) |
-| n_arm | 30 (p. 28 ✓) |
-| arm_description | "AI access available throughout all stages of the task." (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 30 (p. 27 ✓) |
+| arm_description | "Generative AI access throughout all three phases of the task." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "DeepSeek V3.2" (p. 22 ✓) |
 | ai_role | "open_ended_assistance" (p. 22 ✓) |
+| ai_use_required | "optional" (p. 22 ✓) |
 | is_agentic | false (p. 22 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
@@ -1650,216 +1644,526 @@ Numbers found on the page: 11/11.
 | field | value |
 |---|---|
 | arm_id | "T4" |
-| arm_label | "C5 (Divergent AI + warning)" |
+| arm_label | "Divergent AI + warning" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "three-person teams" (p. 1 ✓) |
+| sample_population | "three-person analytic teams" (p. 2 ✓) |
 | sample_population_type | "students" (p. 22 ✓) |
 | sample_expertise | "novice" (p. 22 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 22 ✓) |
-| countries | ["China"] (p. 1 ✓) |
-| n_arm | 29 (p. 28 ✓) |
-| arm_description | "AI access available only during Stage 1, accompanied by a generic warning to treat AI suggestions critically." (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 29 (p. 27 ✓) |
+| arm_description | "Generative AI access during the divergent search phase, accompanied by a mandatory warning to treat AI outputs critically." (p. 3 ✓) |
 | arm_notes | null |
 | ai_model | "DeepSeek V3.2" (p. 22 ✓) |
 | ai_role | "open_ended_assistance" (p. 22 ✓) |
+| ai_use_required | "optional" (p. 22 ✓) |
 | is_agentic | false (p. 22 ✓) |
 | ai_measure | "experimental_access" (p. 3 ✓) |
 
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "pooled over C1, C2, C3, C4, C5 for sample-wide associations" |
+| task_label | null (p. 5 ✓) |
+| soc_major_group | null (p. 5 ✓) |
+| task_structure | null (p. 5 ✓) |
+| task_embodiment | null (p. 5 ✓) |
+| task_notes | "Pooled analysis over all conditions." |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Baseline for all teams" |
+| is_baseline | true |
+| control_type | "none" (p. 6 ✓) |
+| sample_population | "analytic teams" (p. 2 ✓) |
+| sample_population_type | "students" (p. 22 ✓) |
+| sample_expertise | "novice" (p. 22 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 148 (p. 6 ✓) |
+| arm_description | "Baseline for sample-wide associations." (p. 6 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T5**
+
+| field | value |
+|---|---|
+| arm_id | "T5" |
+| arm_label | "All teams" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "analytic teams" (p. 2 ✓) |
+| sample_population_type | "students" (p. 22 ✓) |
+| sample_expertise | "novice" (p. 22 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 148 (p. 5 ✓) |
+| arm_description | "Continuous measures across all conditions." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+### Task T3
+
+| field | value |
+|---|---|
+| task_id | "T3" |
+| task_name | "pooled over C1, C2, C3, C5 for AI-use team associations" |
+| task_label | null (p. 5 ✓) |
+| soc_major_group | null (p. 5 ✓) |
+| task_structure | null (p. 5 ✓) |
+| task_embodiment | null (p. 5 ✓) |
+| task_notes | "Pooled analysis over all AI-use conditions." |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "Baseline for AI-use teams" |
+| is_baseline | true |
+| control_type | "none" (p. 5 ✓) |
+| sample_population | "AI-use teams" (p. 5 ✓) |
+| sample_population_type | "students" (p. 22 ✓) |
+| sample_expertise | "novice" (p. 22 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 118 (p. 5 ✓) |
+| arm_description | "Baseline for AI-use team associations." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T6**
+
+| field | value |
+|---|---|
+| arm_id | "T6" |
+| arm_label | "AI-use teams" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "AI-use teams" (p. 5 ✓) |
+| sample_population_type | "students" (p. 22 ✓) |
+| sample_expertise | "novice" (p. 22 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 1 ✓) |
+| countries | ["China"] (p. 21 ✓) |
+| n_arm | 118 (p. 5 ✓) |
+| arm_description | "Continuous measures across AI-using conditions." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| ai_use_required | null |
+| is_agentic | null |
+| ai_measure | null |
+
 ## The assembled record and its checks
 
-1 task(s), 5 arm(s), 104 result row(s) (29 reference-arm rows, 104 marked main). Quotes found: 254/255.
+3 task(s), 9 arm(s), 158 result row(s) (22 reference-arm rows, 71 marked main). Quotes found: 425/427.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Human-rated team creativity score | full sample |  | reference | ✓ | 29 | 4.35 |  |  |  |  | Supplementary Table 5, row Creativity score, C1-C4 |
-| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.86 |  | g=0.81 |  | 0.003 | Supplementary Table 5, row Creativity score, C1-C4 |
-| T1 | T2 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.51 |  | g=0.25 |  | 0.328 | Supplementary Table 5, row Creativity score, C2-C4 |
-| T1 | T3 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.81 |  | g=0.77 |  | 0.004 | Supplementary Table 5, row Creativity score, C3-C4 |
-| T1 | T4 | C | Human-rated team creativity score | full sample |  | main | ✓ | 29 | 4.64 |  | g=0.43 |  | 0.104 | Supplementary Table 5, row Creativity score, C5-C4 |
-| T1 | T2 |  | Human-rated team creativity score | full sample |  | reference | ✓ | 30 | 4.51 |  |  |  |  | Supplementary Table 5, row Creativity score, C1-C2 |
-| T1 | T1 | T2 | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.86 |  | g=0.58 |  | 0.027 | Supplementary Table 5, row Creativity score, C1-C2 |
-| T1 | T1 |  | Human-rated team creativity score | full sample |  | reference | ✓ | 30 | 4.86 |  |  |  |  | Supplementary Table 5, row Creativity score, C3-C1 |
-| T1 | T3 | T1 | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.81 |  | g=-0.08 |  | 0.756 | Supplementary Table 5, row Creativity score, C3-C1 |
-| T1 | T4 | T1 | Human-rated team creativity score | full sample |  | main | ✓ | 29 | 4.64 |  | g=-0.33 |  | 0.206 | Supplementary Table 5, row Creativity score, C5-C1 |
-| T1 | T4 |  | Human-rated team creativity score | full sample |  | reference | ✓ | 29 | 4.64 |  |  |  |  | Supplementary Table 5, row Creativity score, C3-C5 |
-| T1 | T3 | T4 | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.81 |  | g=0.27 |  | 0.297 | Supplementary Table 5, row Creativity score, C3-C5 |
-| T1 | C |  | Human-rated team creativity score | Backpack + pet |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 14, panel Task-speciﬁc contrasts, row Backpack + pet, C1-C4 |
-| T1 | T1 | C | Human-rated team creativity score | Backpack + pet |  | main | ✓ |  |  |  | 1.113 |  | 0.016 | Supplementary Table 14, panel Task-speciﬁc contrasts, row Backpack + pet, C1-C4 |
-| T1 | T3 | C | Human-rated team creativity score | Backpack + pet |  | main | ✓ |  |  |  | 1.282 |  | 0.008 | Supplementary Table 14, panel Task-speciﬁc contrasts, row Backpack + pet, C3-C4 |
-| T1 | T2 | C | Human-rated team creativity score | Backpack + pet |  | main | ✓ |  |  |  | 0.501 |  | 0.151 | Supplementary Table 28, panel c, row C2_vs_C4 |
-| T1 | T4 | C | Human-rated team creativity score | Backpack + pet |  | main | ✓ |  |  |  | 0.262 |  | 0.354 | Supplementary Table 28, panel c, row C5_vs_C4 |
-| T1 | C |  | Human-rated team creativity score | Fridge + calendar |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 14, panel Task-speciﬁc contrasts, row Fridge + calendar, C1-C4 |
-| T1 | T1 | C | Human-rated team creativity score | Fridge + calendar |  | main | ✓ |  |  |  | 0.403 |  | 0.374 | Supplementary Table 14, panel Task-speciﬁc contrasts, row Fridge + calendar, C1-C4 |
-| T1 | T3 | C | Human-rated team creativity score | Fridge + calendar |  | main | ✓ |  |  |  | 0.217 |  | 0.629 | Supplementary Table 14, panel Task-speciﬁc contrasts, row Fridge + calendar, C3-C4 |
-| T1 | T2 | C | Human-rated team creativity score | Fridge + calendar |  | main | ✓ |  |  |  | -0.404 |  | 0.143 | Supplementary Table 28, panel c, row C2_vs_C4 |
-| T1 | T4 | C | Human-rated team creativity score | Fridge + calendar |  | main | ✓ |  |  |  | 0.228 |  | 0.505 | Supplementary Table 28, panel c, row C5_vs_C4 |
-| T1 | C |  | Human-rated team creativity score | Shoes + map |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 14, panel Task-speciﬁc contrasts, row Shoes + map, C1-C4 |
-| T1 | T1 | C | Human-rated team creativity score | Shoes + map |  | main | ✓ |  |  |  | 1.022 |  | 0.031 | Supplementary Table 14, panel Task-speciﬁc contrasts, row Shoes + map, C1-C4 |
-| T1 | T3 | C | Human-rated team creativity score | Shoes + map |  | main | ✓ |  |  |  | 1.069 |  | 0.024 | Supplementary Table 14, panel Task-speciﬁc contrasts, row Shoes + map, C3-C4 |
-| T1 | T2 | C | Human-rated team creativity score | Shoes + map |  | main | ✓ |  |  |  | 0.333 |  | 0.159 | Supplementary Table 28, panel c, row C2_vs_C4 |
-| T1 | T4 | C | Human-rated team creativity score | Shoes + map |  | main | ✓ |  |  |  | 0.315 |  | 0.15 | Supplementary Table 28, panel c, row C5_vs_C4 |
-| T1 | C |  | Human-rated team creativity score | survey_ai_use_freq_mean |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_use_freq_mean |
-| T1 | T1 | C | Human-rated team creativity score | survey_ai_use_freq_mean |  | main | ✓ |  |  |  | -0.024 |  | 0.829 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_use_freq_mean |
-| T1 | T2 | C | Human-rated team creativity score | survey_ai_use_freq_mean |  | main | ✓ |  |  |  | 0.310 |  | 0.00335 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_use_freq_mean |
-| T1 | C |  | Human-rated team creativity score | survey_ai_optimism_mean |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_optimism_mean |
-| T1 | T1 | C | Human-rated team creativity score | survey_ai_optimism_mean |  | main | ✓ |  |  |  | -0.059 |  | 0.528 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_optimism_mean |
-| T1 | T2 | C | Human-rated team creativity score | survey_ai_optimism_mean |  | main | ✓ |  |  |  | 0.214 |  | 0.0207 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_optimism_mean |
-| T1 | C |  | Human-rated team creativity score | survey_openness_range |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_range |
-| T1 | T1 | C | Human-rated team creativity score | survey_openness_range |  | main | ✓ |  |  |  | -0.024 |  | 0.823 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_range |
-| T1 | T2 | C | Human-rated team creativity score | survey_openness_range |  | main | ✓ |  |  |  | 0.233 |  | 0.028 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_range |
-| T1 | C |  | Human-rated team creativity score | survey_openness_sd |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_sd |
-| T1 | T1 | C | Human-rated team creativity score | survey_openness_sd |  | main | ✓ |  |  |  | -0.032 |  | 0.765 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_sd |
-| T1 | T2 | C | Human-rated team creativity score | survey_openness_sd |  | main | ✓ |  |  |  | 0.233 |  | 0.0306 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_openness_sd |
-| T1 | C |  | Human-rated team creativity score | survey_conscientiousness_sd |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_sd |
-| T1 | T1 | C | Human-rated team creativity score | survey_conscientiousness_sd |  | main | ✓ |  |  |  | 0.081 |  | 0.493 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_sd |
-| T1 | T2 | C | Human-rated team creativity score | survey_conscientiousness_sd |  | main | ✓ |  |  |  | -0.108 |  | 0.338 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_sd |
-| T1 | C |  | Human-rated team creativity score | survey_conscientiousness_range |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_range |
-| T1 | T1 | C | Human-rated team creativity score | survey_conscientiousness_range |  | main | ✓ |  |  |  | 0.081 |  | 0.485 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_range |
-| T1 | T2 | C | Human-rated team creativity score | survey_conscientiousness_range |  | main | ✓ |  |  |  | -0.112 |  | 0.31 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_conscientiousness_range |
-| T1 | C |  | Human-rated team creativity score | survey_ai_better_work_mean |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_better_work_mean |
-| T1 | T1 | C | Human-rated team creativity score | survey_ai_better_work_mean |  | main | ✓ |  |  |  | -0.249 |  | 0.0461 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_better_work_mean |
-| T1 | T2 | C | Human-rated team creativity score | survey_ai_better_work_mean |  | main | ✓ |  |  |  | 0.168 |  | 0.17 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_ai_better_work_mean |
-| T1 | C |  | Human-rated team creativity score | survey_age_sd |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_age_sd |
-| T1 | T1 | C | Human-rated team creativity score | survey_age_sd |  | main | ✓ |  |  |  | 0.234 |  | 0.052 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_age_sd |
-| T1 | T2 | C | Human-rated team creativity score | survey_age_sd |  | main | ✓ |  |  |  | -0.048 |  | 0.688 | Supplementary Table 19, panel Exploratory moderator screen, col Note, row survey_age_sd |
-| T1 | C |  | Quality dimension of creativity | full sample |  | reference | ✓ | 29 | 4.06 |  |  |  |  | Supplementary Table 6, row Quality, C1-C4 |
-| T1 | T1 | C | Quality dimension of creativity | full sample |  | main | ✓ | 30 | 4.59 |  | g=0.77 |  | 0.004 | Supplementary Table 6, row Quality, C1-C4 |
-| T1 | T3 | C | Quality dimension of creativity | full sample |  | main | ✓ | 30 | 4.56 |  | g=0.81 |  | 0.003 | Supplementary Table 6, row Quality, C3-C4 |
-| T1 | T2 | C | Quality dimension of creativity | full sample |  | main | ✓ | 30 | 4.23 |  | g=0.26 |  | 0.326 | Supplementary Table 7, row Quality, C2-C4 |
-| T1 | T4 | C | Quality dimension of creativity | full sample |  | main | ✓ | 29 | 4.38 |  | g=0.45 |  | 0.086 | Supplementary Table 7, row Quality, C5-C4 |
-| T1 | C |  | Appropriateness dimension of creativity | full sample |  | reference | ✓ | 29 | 4.47 |  |  |  |  | Supplementary Table 6, row Appropriateness, C1-C4 |
-| T1 | T1 | C | Appropriateness dimension of creativity | full sample |  | main | ✓ | 30 | 5.02 |  | g=1.04 |  | <0.001 | Supplementary Table 6, row Appropriateness, C1-C4 |
-| T1 | T3 | C | Appropriateness dimension of creativity | full sample |  | main | ✓ | 30 | 4.94 |  | g=0.88 |  | 0.001 | Supplementary Table 6, row Appropriateness, C3-C4 |
-| T1 | T2 | C | Appropriateness dimension of creativity | full sample |  | main | ✓ | 30 | 4.69 |  | g=0.43 |  | 0.105 | Supplementary Table 7, row Appropriateness, C2-C4 |
-| T1 | T4 | C | Appropriateness dimension of creativity | full sample |  | main | ✓ | 29 | 4.7 |  | g=0.38 |  | 0.148 | Supplementary Table 7, row Appropriateness, C5-C4 |
-| T1 | C |  | Elaboration dimension of creativity | full sample |  | reference | ✓ | 29 | 3.69 |  |  |  |  | Supplementary Table 6, row Elaboration, C1-C4 |
-| T1 | T1 | C | Elaboration dimension of creativity | full sample |  | main | ✓ | 30 | 4.56 |  | g=1.35 |  | <0.001 | Supplementary Table 6, row Elaboration, C1-C4 |
-| T1 | T3 | C | Elaboration dimension of creativity | full sample |  | main | ✓ | 30 | 4.35 |  | g=0.99 |  | <0.001 | Supplementary Table 6, row Elaboration, C3-C4 |
-| T1 | T2 | C | Elaboration dimension of creativity | full sample |  | main | ✓ | 30 | 4.07 |  | g=0.57 |  | 0.03 | Supplementary Table 7, row Elaboration, C2-C4 |
-| T1 | T4 | C | Elaboration dimension of creativity | full sample |  | main | ✓ | 29 | 4.11 |  | g=0.63 |  | 0.018 | Supplementary Table 7, row Elaboration, C5-C4 |
-| T1 | C |  | Text quality dimension | full sample |  | reference | ✓ | 29 | 3.84 |  |  |  |  | Supplementary Table 6, row Text quality, C1-C4 |
-| T1 | T1 | C | Text quality dimension | full sample |  | main | ✓ | 30 | 4.46 |  | g=1.04 |  | <0.001 | Supplementary Table 6, row Text quality, C1-C4 |
-| T1 | T3 | C | Text quality dimension | full sample |  | main | ✓ | 30 | 4.29 |  | g=0.68 |  | 0.01 | Supplementary Table 6, row Text quality, C3-C4 |
-| T1 | T2 | C | Text quality dimension | full sample |  | main | ✓ | 30 | 3.97 |  | g=0.22 |  | 0.386 | Supplementary Table 7, row Text quality, C2-C4 |
-| T1 | T4 | C | Text quality dimension | full sample |  | main | ✓ | 29 | 4.22 |  | g=0.64 |  | 0.016 | Supplementary Table 7, row Text quality, C5-C4 |
-| T1 | C |  | Originality composite score | full sample |  | reference | ✓ | 29 | 4.46 |  |  |  |  | Supplementary Table 6, row Originality, C1-C4 |
-| T1 | T1 | C | Originality composite score | full sample |  | main | ✓ | 30 | 4.88 |  | g=0.58 |  | 0.03 | Supplementary Table 6, row Originality, C1-C4 |
-| T1 | T3 | C | Originality composite score | full sample |  | main | ✓ | 30 | 4.88 |  | g=0.62 |  | 0.021 | Supplementary Table 6, row Originality, C3-C4 |
-| T1 | T2 | C | Originality composite score | full sample |  | main | ✓ | 30 | 4.57 |  | g=0.14 |  | 0.59 | Supplementary Table 7, row Originality, C2-C4 |
-| T1 | T4 | C | Originality composite score | full sample |  | main | ✓ | 29 | 4.76 |  | g=0.38 |  | 0.145 | Supplementary Table 7, row Originality, C5-C4 |
-| T1 | C |  | Alpha diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 16, row Alpha diversity, Stage-1 AI available |
-| T1 | T1 | C | Alpha diversity | full sample |  | main | ✓ |  |  |  | 0.033 | 0.008 | 3.6e-05 | Supplementary Table 16, row Alpha diversity, Stage-1 AI available |
-| T1 | T2 | C | Alpha diversity | full sample |  | main | ✓ |  |  |  | 0.032 | 0.009 | 0.00027 | Supplementary Table 16, row Alpha diversity, Stage-2 AI available |
-| T1 | C |  | Stage-1 chat substance | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 16, row Stage-1 chat characters, Stage-1 AI available |
-| T1 | T1 | C | Stage-1 chat substance | full sample |  | main | ✓ |  |  |  | 1022.171 | 227.392 | 7e-06 | Supplementary Table 16, row Stage-1 chat characters, Stage-1 AI available |
-| T1 | T2 | C | Stage-1 chat substance | full sample |  | main | ✓ |  |  |  | -21.480 | 75.645 | 0.776 | Supplementary Table 16, row Stage-1 chat characters, Stage-2 AI available |
-| T1 | C |  | Rated proposal count | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 16, row Proposal count, Stage-1 AI available |
-| T1 | T1 | C | Rated proposal count | full sample |  | main | ✓ |  |  |  | 0.742 | 0.426 | 0.0812 | Supplementary Table 16, row Proposal count, Stage-1 AI available |
-| T1 | T2 | C | Rated proposal count | full sample |  | main | ✓ |  |  |  | 1.526 | 0.542 | 0.00484 | Supplementary Table 16, row Proposal count, Stage-2 AI available |
-| T1 | T1 |  | Semantic proximity to AI | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 31, panel c, row C5 minus C1 |
-| T1 | T4 | T1 | Semantic proximity to AI | full sample |  | main | ✓ |  |  |  | -0.064 |  | 0.00539 | Supplementary Table 31, panel c, row C5 minus C1 |
-| T1 | C |  | AI-human divergence | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 26, row C1 minus C4 |
-| T1 | T1 | C | AI-human divergence | full sample |  | main | ✓ |  |  |  | 0.192 |  | 0.573 | Supplementary Table 26, row C1 minus C4 |
-| T1 | T2 | C | AI-human divergence | full sample |  | main | ✓ |  |  |  | 0.668 |  | 0.0582 | Supplementary Table 26, row C2 minus C4 |
-| T1 | T3 | C | AI-human divergence | full sample |  | main | ✓ |  |  |  | 0.799 |  | 0.0161 | Supplementary Table 26, row C3 minus C4 |
-| T1 | T4 | C | AI-human divergence | full sample |  | main | ✓ |  |  |  | 0.154 |  | 0.667 | Supplementary Table 26, row C5 minus C4 |
-| T1 | C |  | AI-rated creativity | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 22, row Stage-1 AI available |
-| T1 | T1 | C | AI-rated creativity | full sample |  | main | ✓ |  |  |  | 0.528 | 0.122 | 1.5e-05 | Supplementary Table 22, row Stage-1 AI available |
-| T1 | T2 | C | AI-rated creativity | full sample |  | main | ✓ |  |  |  | 0.491 | 0.132 | 0.000204 | Supplementary Table 22, row Stage-2 AI available |
-| T1 | C |  | Total messages | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> total messages |
-| T1 | T1 | C | Total messages | full sample |  | main | ✓ |  |  |  | -15.933 |  | 0.109 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> total messages |
-| T1 | T2 | C | Total messages | full sample |  | main | ✓ |  |  |  | -13.275 |  | 0.242 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-2 AI -> total messages |
-| T1 | C |  | Total chat characters | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> total chars |
-| T1 | T1 | C | Total chat characters | full sample |  | main | ✓ |  |  |  | 2036.773 |  | <0.001 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> total chars |
-| T1 | T2 | C | Total chat characters | full sample |  | main | ✓ |  |  |  | 1801.890 |  | <0.001 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-2 AI -> total chars |
-| T1 | C |  | LLM calls | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> LLM calls |
-| T1 | T1 | C | LLM calls | full sample |  | main | ✓ |  |  |  | 7.956 |  | <0.001 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> LLM calls |
-| T1 | T2 | C | LLM calls | full sample |  | main | ✓ |  |  |  | 6.731 |  | <0.001 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-2 AI -> LLM calls |
+| T1 | C |  | Human-rated team creativity score | full sample |  | reference | ✓ | 29 | 4.35 |  |  |  |  | Supplementary Table 5, col Mean difference, row Creativity score, C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.86 |  | 0.509 |  | 0.003 | Supplementary Table 5, col Mean difference, row Creativity score, C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.86 |  | g=0.81 |  | 0.003 | Supplementary Table 5, col Hedges g, row Creativity score, C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.760 |  |  | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Leave-one-rater-out |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.926 |  |  | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Expert-only |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.507 |  | <0.001 | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Mixed model |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.811 |  |  | Supplementary Table 13, col Estimate, row Headline robustness, C1 vs C4, Bootstrap |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.51 |  | 0.164 |  | 0.328 | Supplementary Table 5, col Mean difference, row Creativity score, C2-C4 |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.51 |  | g=0.25 |  | 0.328 | Supplementary Table 5, col Hedges g, row Creativity score, C2-C4 |
+| T1 | T3 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.81 |  | 0.465 |  | 0.004 | Supplementary Table 5, col Mean difference, row Creativity score, C3-C4 |
+| T1 | T3 | C | Human-rated team creativity score | full sample |  | main | ✓ | 30 | 4.81 |  | g=0.77 |  | 0.004 | Supplementary Table 5, col Hedges g, row Creativity score, C3-C4 |
+| T1 | T3 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.734 |  |  | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Leave-one-rater-out |
+| T1 | T3 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.836 |  |  | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Expert-only |
+| T1 | T3 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.453 |  | <0.001 | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Mixed model |
+| T1 | T3 | C | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.771 |  |  | Supplementary Table 13, col Estimate, row Headline robustness, C3 vs C4, Bootstrap |
+| T1 | T4 | C | Human-rated team creativity score | full sample |  | main | ✓ | 29 | 4.64 |  | 0.296 |  | 0.104 | Supplementary Table 5, col Mean difference, row Creativity score, C5-C4 |
+| T1 | T4 | C | Human-rated team creativity score | full sample |  | main | ✓ | 29 | 4.64 |  | g=0.43 |  | 0.104 | Supplementary Table 5, col Hedges g, row Creativity score, C5-C4 |
+| T1 | T2 |  | Human-rated team creativity score | full sample |  | reference |  | 30 | 4.51 |  |  |  |  | Supplementary Table 5, col Mean difference, row Creativity score, C1-C2 |
+| T1 | T1 | T2 | Human-rated team creativity score | full sample |  | supporting |  | 30 | 4.86 |  | 0.345 |  | 0.027 | Supplementary Table 5, col Mean difference, row Creativity score, C1-C2 |
+| T1 | T1 | T2 | Human-rated team creativity score | full sample |  | supporting |  | 30 | 4.86 |  | g=0.58 |  | 0.027 | Supplementary Table 5, col Hedges g, row Creativity score, C1-C2 |
+| T1 | T1 |  | Human-rated team creativity score | full sample |  | reference |  | 30 | 4.86 |  |  |  |  | Supplementary Table 5, col Mean difference, row Creativity score, C3-C1 |
+| T1 | T3 | T1 | Human-rated team creativity score | full sample |  | supporting |  | 30 | 4.81 |  | -0.044 |  | 0.756 | Supplementary Table 5, col Mean difference, row Creativity score, C3-C1 |
+| T1 | T3 | T1 | Human-rated team creativity score | full sample |  | supporting |  | 30 | 4.81 |  | g=-0.08 |  | 0.756 | Supplementary Table 5, col Hedges g, row Creativity score, C3-C1 |
+| T1 | T4 | T1 | Human-rated team creativity score | full sample |  | supporting |  | 29 | 4.64 |  | -0.213 |  | 0.206 | Supplementary Table 5, col Mean difference, row Creativity score, C5-C1 |
+| T1 | T4 | T1 | Human-rated team creativity score | full sample |  | supporting |  | 29 | 4.64 |  | g=-0.33 |  | 0.206 | Supplementary Table 5, col Hedges g, row Creativity score, C5-C1 |
+| T1 | T4 |  | Human-rated team creativity score | full sample |  | reference |  | 29 | 4.64 |  |  |  |  | Supplementary Table 5, col Mean difference, row Creativity score, C3-C5 |
+| T1 | T3 | T4 | Human-rated team creativity score | full sample |  | supporting |  | 30 | 4.81 |  | 0.169 |  | 0.297 | Supplementary Table 5, col Mean difference, row Creativity score, C3-C5 |
+| T1 | T3 | T4 | Human-rated team creativity score | full sample |  | supporting |  | 30 | 4.81 |  | g=0.27 |  | 0.297 | Supplementary Table 5, col Hedges g, row Creativity score, C3-C5 |
+| T1 | C |  | Quality | full sample |  | reference |  | 29 | 4.06 |  |  |  |  | Supplementary Table 6, col Mean difference, row Quality, C1-C4 |
+| T1 | T1 | C | Quality | full sample |  | supporting |  | 30 | 4.59 |  | 0.522 |  | 0.004 | Supplementary Table 6, col Mean difference, row Quality, C1-C4 |
+| T1 | T1 | C | Quality | full sample |  | supporting |  | 30 | 4.59 |  | g=0.77 |  | 0.004 | Supplementary Table 6, col Hedges g, row Quality, C1-C4 |
+| T1 | T3 | C | Quality | full sample |  | supporting |  | 30 | 4.56 |  | 0.496 |  | 0.003 | Supplementary Table 6, col Mean difference, row Quality, C3-C4 |
+| T1 | T3 | C | Quality | full sample |  | supporting |  | 30 | 4.56 |  | g=0.81 |  | 0.003 | Supplementary Table 6, col Hedges g, row Quality, C3-C4 |
+| T1 | C |  | Appropriateness | full sample |  | reference |  | 29 | 4.47 |  |  |  |  | Supplementary Table 6, col Mean difference, row Appropriateness, C1-C4 |
+| T1 | T1 | C | Appropriateness | full sample |  | supporting |  | 30 | 5.02 |  | 0.555 |  | <0.001 | Supplementary Table 6, col Mean difference, row Appropriateness, C1-C4 |
+| T1 | T1 | C | Appropriateness | full sample |  | supporting |  | 30 | 5.02 |  | g=1.04 |  | 0.001 | Supplementary Table 6, col Hedges g, row Appropriateness, C1-C4 |
+| T1 | T3 | C | Appropriateness | full sample |  | supporting |  | 30 | 4.94 |  | 0.476 |  | 0.001 | Supplementary Table 6, col Mean difference, row Appropriateness, C3-C4 |
+| T1 | T3 | C | Appropriateness | full sample |  | supporting |  | 30 | 4.94 |  | g=0.88 |  | 0.001 | Supplementary Table 6, col Hedges g, row Appropriateness, C3-C4 |
+| T1 | C |  | Elaboration | full sample |  | reference |  | 29 | 3.69 |  |  |  |  | Supplementary Table 6, col Mean difference, row Elaboration, C1-C4 |
+| T1 | T1 | C | Elaboration | full sample |  | supporting |  | 30 | 4.56 |  | 0.871 |  | <0.001 | Supplementary Table 6, col Mean difference, row Elaboration, C1-C4 |
+| T1 | T1 | C | Elaboration | full sample |  | supporting |  | 30 | 4.56 |  | g=1.35 |  | 0.001 | Supplementary Table 6, col Hedges g, row Elaboration, C1-C4 |
+| T1 | T3 | C | Elaboration | full sample |  | supporting |  | 30 | 4.35 |  | 0.659 |  | <0.001 | Supplementary Table 6, col Mean difference, row Elaboration, C3-C4 |
+| T1 | T3 | C | Elaboration | full sample |  | supporting |  | 30 | 4.35 |  | g=0.99 |  | 0.001 | Supplementary Table 6, col Hedges g, row Elaboration, C3-C4 |
+| T1 | C |  | Text quality | full sample |  | reference |  | 29 | 3.84 |  |  |  |  | Supplementary Table 6, col Mean difference, row Text quality, C1-C4 |
+| T1 | T1 | C | Text quality | full sample |  | supporting |  | 30 | 4.46 |  | 0.616 |  | <0.001 | Supplementary Table 6, col Mean difference, row Text quality, C1-C4 |
+| T1 | T1 | C | Text quality | full sample |  | supporting |  | 30 | 4.46 |  | g=1.04 |  | 0.001 | Supplementary Table 6, col Hedges g, row Text quality, C1-C4 |
+| T1 | T3 | C | Text quality | full sample |  | supporting |  | 30 | 4.29 |  | 0.451 |  | 0.01 | Supplementary Table 6, col Mean difference, row Text quality, C3-C4 |
+| T1 | T3 | C | Text quality | full sample |  | supporting |  | 30 | 4.29 |  | g=0.68 |  | 0.01 | Supplementary Table 6, col Hedges g, row Text quality, C3-C4 |
+| T1 | C |  | Originality | full sample |  | reference |  | 29 | 4.46 |  |  |  |  | Supplementary Table 6, col Mean difference, row Originality, C1-C4 |
+| T1 | T1 | C | Originality | full sample |  | supporting |  | 30 | 4.88 |  | 0.422 |  | 0.03 | Supplementary Table 6, col Mean difference, row Originality, C1-C4 |
+| T1 | T1 | C | Originality | full sample |  | supporting |  | 30 | 4.88 |  | g=0.58 |  | 0.03 | Supplementary Table 6, col Hedges g, row Originality, C1-C4 |
+| T1 | T3 | C | Originality | full sample |  | supporting |  | 30 | 4.88 |  | 0.421 |  | 0.021 | Supplementary Table 6, col Mean difference, row Originality, C3-C4 |
+| T1 | T3 | C | Originality | full sample |  | supporting |  | 30 | 4.88 |  | g=0.62 |  | 0.021 | Supplementary Table 6, col Hedges g, row Originality, C3-C4 |
+| T1 | T2 | C | Quality | full sample |  | supporting |  | 30 | 4.23 |  | 0.167 |  | 0.326 | Supplementary Table 7, col Mean difference, row Quality, C2-C4 |
+| T1 | T2 | C | Quality | full sample |  | supporting |  | 30 | 4.23 |  | g=0.26 |  | 0.326 | Supplementary Table 7, col Hedges g, row Quality, C2-C4 |
+| T1 | T4 | C | Quality | full sample |  | main | ✓ | 29 | 4.38 |  | 0.317 |  | 0.0865 | Supplementary Table 7, col Mean difference, row Quality |
+| T1 | T4 | C | Quality | full sample |  | supporting |  | 29 | 4.38 |  | g=0.45 |  | 0.0865 | Supplementary Table 7, col Hedges g, row Quality |
+| T1 | T2 | C | Appropriateness | full sample |  | main | ✓ |  |  |  | 0.219 | 0.135 | 0.106 | Supplementary Table 9, col Estimate, row Appropriateness (Stage-2 AI available) |
+| T1 | T2 | C | Appropriateness | full sample |  | supporting |  | 30 | 4.69 |  | 0.223 |  | 0.105 | Supplementary Table 7, col Mean difference, row Appropriateness |
+| T1 | T2 | C | Appropriateness | full sample |  | robustness |  | 30 | 4.69 |  | g=0.43 |  | 0.105 | Supplementary Table 7, col Hedges g, row Appropriateness |
+| T1 | T4 | C | Appropriateness | full sample |  | main | ✓ | 29 | 4.7 |  | 0.227 |  | 0.148 | Supplementary Table 7, col Mean difference, row Appropriateness |
+| T1 | T4 | C | Appropriateness | full sample |  | supporting |  | 29 | 4.7 |  | g=0.38 |  | 0.148 | Supplementary Table 7, col Hedges g, row Appropriateness |
+| T1 | T2 | C | Elaboration | full sample |  | main | ✓ |  |  |  | 0.377 | 0.176 | 0.0318 | Supplementary Table 9, col Estimate, row Elaboration (Stage-2 AI available) |
+| T1 | T2 | C | Elaboration | full sample |  | supporting |  | 30 | 4.07 |  | 0.382 |  | 0.0305 | Supplementary Table 7, col Mean difference, row Elaboration |
+| T1 | T2 | C | Elaboration | full sample |  | robustness |  | 30 | 4.07 |  | g=0.57 |  | 0.0305 | Supplementary Table 7, col Hedges g, row Elaboration |
+| T1 | T4 | C | Elaboration | full sample |  | main | ✓ | 29 | 4.11 |  | 0.417 |  | 0.0184 | Supplementary Table 7, col Mean difference, row Elaboration |
+| T1 | T4 | C | Elaboration | full sample |  | supporting |  | 29 | 4.11 |  | g=0.63 |  | 0.0184 | Supplementary Table 7, col Hedges g, row Elaboration |
+| T1 | T2 | C | Text quality | full sample |  | main | ✓ |  |  |  | 0.120 | 0.141 | 0.396 | Supplementary Table 9, col Estimate, row Text quality (Stage-2 AI available) |
+| T1 | T2 | C | Text quality | full sample |  | supporting |  | 30 | 3.97 |  | 0.122 |  | 0.386 | Supplementary Table 7, col Mean difference, row Text quality |
+| T1 | T2 | C | Text quality | full sample |  | robustness |  | 30 | 3.97 |  | g=0.22 |  | 0.386 | Supplementary Table 7, col Hedges g, row Text quality |
+| T1 | T4 | C | Text quality | full sample |  | main | ✓ | 29 | 4.22 |  | 0.375 |  | 0.0161 | Supplementary Table 7, col Mean difference, row Text quality |
+| T1 | T4 | C | Text quality | full sample |  | supporting |  | 29 | 4.22 |  | g=0.64 |  | 0.0161 | Supplementary Table 7, col Hedges g, row Text quality |
+| T1 | T2 | C | Originality | full sample |  | main | ✓ |  |  |  | 0.093 | 0.193 | 0.631 | Supplementary Table 9, col Estimate, row Originality (Stage-2 AI available) |
+| T1 | T2 | C | Originality | full sample |  | supporting |  | 30 | 4.57 |  | 0.104 |  | 0.59 | Supplementary Table 7, col Mean difference, row Originality |
+| T1 | T2 | C | Originality | full sample |  | robustness |  | 30 | 4.57 |  | g=0.14 |  | 0.59 | Supplementary Table 7, col Hedges g, row Originality |
+| T1 | T4 | C | Originality | full sample |  | main | ✓ | 29 | 4.76 |  | 0.300 |  | 0.145 | Supplementary Table 7, col Mean difference, row Originality |
+| T1 | T4 | C | Originality | full sample |  | supporting |  | 29 | 4.76 |  | g=0.38 |  | 0.145 | Supplementary Table 7, col Hedges g, row Originality |
+| T1 | C |  | Alpha diversity | full sample |  | reference | ✓ |  | 0.916 | 0.038 |  |  |  | Supplementary Table 16, col Estimate, row Alpha diversity (Stage-1 AI available) |
+| T1 | T1 | C | Alpha diversity | full sample |  | main | ✓ |  | 0.95 | 0.019 | 0.033 | 0.008 | 3.6e-05 | Supplementary Table 16, col Estimate, row Alpha diversity (Stage-1 AI available) |
+| T1 | T2 | C | Alpha diversity | full sample |  | main | ✓ |  | 0.948 | 0.026 | 0.032 | 0.009 | 0.00027 | Supplementary Table 16, col Estimate, row Alpha diversity (Stage-2 AI available) |
+| T1 | C |  | Stage-1 chat characters | full sample |  | reference | ✓ |  | 602.828 | 198.707 |  |  |  | Supplementary Table 16, col Estimate, row Stage-1 chat characters (Stage-1 AI available) |
+| T1 | T1 | C | Stage-1 chat characters | full sample |  | main | ✓ |  | 1619.067 | 1202.227 | 1022.171 | 227.392 | 7e-06 | Supplementary Table 16, col Estimate, row Stage-1 chat characters (Stage-1 AI available) |
+| T1 | T2 | C | Stage-1 chat characters | full sample |  | main | ✓ |  | 577.867 | 324.839 | -21.480 | 75.645 | 0.776 | Supplementary Table 16, col Estimate, row Stage-1 chat characters (Stage-2 AI available) |
+| T1 | C |  | Rated proposal count | full sample |  | reference | ✓ |  | 2.103 | 1.263 |  |  |  | Supplementary Table 16, col Estimate, row Proposal count (Stage-1 AI available) |
+| T1 | T1 | C | Rated proposal count | full sample |  | main | ✓ |  | 2.867 | 1.925 | 0.742 | 0.426 | 0.0812 | Supplementary Table 16, col Estimate, row Proposal count (Stage-1 AI available) |
+| T1 | T2 | C | Rated proposal count | full sample |  | main | ✓ |  | 3.633 | 2.58 | 1.526 | 0.542 | 0.00484 | Supplementary Table 16, col Estimate, row Proposal count (Stage-2 AI available) |
+| T1 | C |  | AI-rated creativity | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 22, col Estimate, row AI-rated creativity (Stage-1 AI available) |
+| T1 | T1 | C | AI-rated creativity | full sample |  | main | ✓ |  |  |  | 0.528 | 0.122 | 1.5e-05 | Supplementary Table 22, col Estimate, row AI-rated creativity (Stage-1 AI available) |
+| T1 | T2 | C | AI-rated creativity | full sample |  | main | ✓ |  |  |  | 0.491 | 0.132 | 0.000204 | Supplementary Table 22, col Estimate, row AI-rated creativity (Stage-2 AI available) |
+| T1 | T1 |  | AI-rated creativity | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 22, col Estimate, row AI-rated creativity (Warning increment) |
+| T1 | T4 | T1 | AI-rated creativity | full sample |  | main | ✓ |  |  |  | -0.186 | 0.127 | 0.142 | Supplementary Table 22, col Estimate, row AI-rated creativity (Warning increment) |
+| T1 | T1 |  | Semantic proximity to AI outputs | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 31, panel c, col Estimate [95% CI], row Human creativity or AI-human leniency (C5 minus C1) |
+| T1 | T4 | T1 | Semantic proximity to AI outputs | full sample |  | main | ✓ |  |  |  | -0.064 |  | 0.00539 | Supplementary Table 31, panel c, col Estimate [95% CI], row Human creativity or AI-human leniency (C5 minus C1) |
+| T1 | T4 | T1 | Semantic proximity to AI outputs | full sample |  | supporting |  |  |  |  | -0.064 | 0.023 | 0.00452 | Supplementary Table 22, col Estimate, row Semantic proximity to AI (Warning increment) |
+| T1 | C |  | AI-human z-score divergence | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 26, col Estimate, row C1 minus C4 |
+| T1 | T1 | C | AI-human z-score divergence | full sample |  | main | ✓ |  |  |  | 0.192 |  | 0.573 | Supplementary Table 26, col Estimate, row C1 minus C4 |
+| T1 | T1 | C | AI-human z-score divergence | full sample |  | supporting |  |  |  |  | 0.192 |  | 0.573 | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C1 minus C4 |
+| T1 | T2 | C | AI-human z-score divergence | full sample |  | main | ✓ |  |  |  | 0.668 |  | 0.058 | Supplementary Table 26, col Estimate, row C2 minus C4 |
+| T1 | T2 | C | AI-human z-score divergence | full sample |  | supporting |  |  |  |  | 0.668 |  | 0.058 | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C2 minus C4 |
+| T1 | T3 | C | AI-human z-score divergence | full sample |  | main | ✓ |  |  |  | 0.799 |  | 0.016 | Supplementary Table 26, col Estimate, row C3 minus C4 |
+| T1 | T3 | C | AI-human z-score divergence | full sample |  | supporting |  |  |  |  | 0.799 |  | 0.016 | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C3 minus C4 |
+| T1 | T4 | C | AI-human z-score divergence | full sample |  | main | ✓ |  |  |  | 0.154 |  | 0.667 | Supplementary Table 26, col Estimate, row C5 minus C4 |
+| T1 | T4 | C | AI-human z-score divergence | full sample |  | supporting |  |  |  |  | 0.154 |  | 0.667 | Supplementary Table 34, panel d-e, col Estimate [95% CI], row C5 minus C4 |
+| T1 | C |  | Human-rated team creativity score | Task 1: Backpack + pet |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | Task 1: Backpack + pet |  | main | ✓ |  |  |  | 1.113 |  | 0.016 | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | Task 1: Backpack + pet |  | supporting |  |  |  |  | 0.589 |  | 0.016 | Supplementary Table 28, panel c, col Estimate [95% CI], row C1_vs_C4 |
+| T1 | T3 | C | Human-rated team creativity score | Task 1: Backpack + pet |  | main | ✓ |  |  |  | 1.282 |  | 0.008 | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C3-C4 |
+| T1 | T3 | C | Human-rated team creativity score | Task 1: Backpack + pet |  | supporting |  |  |  |  | 0.646 |  | 0.008 | Supplementary Table 28, panel c, col Estimate [95% CI], row C3_vs_C4 |
+| T1 | C |  | Human-rated team creativity score | Task 2: Fridge + calendar |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | Task 2: Fridge + calendar |  | main | ✓ |  |  |  | 0.403 |  | 0.374 | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | Task 2: Fridge + calendar |  | supporting |  |  |  |  | 0.278 |  | 0.374 | Supplementary Table 28, panel c, col Estimate [95% CI], row C1_vs_C4 |
+| T1 | T3 | C | Human-rated team creativity score | Task 2: Fridge + calendar |  | main | ✓ |  |  |  | 0.217 |  | 0.629 | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C3-C4 |
+| T1 | T3 | C | Human-rated team creativity score | Task 2: Fridge + calendar |  | supporting |  |  |  |  | 0.151 |  | 0.629 | Supplementary Table 28, panel c, col Estimate [95% CI], row C3_vs_C4 |
+| T1 | C |  | Human-rated team creativity score | Task 3: Shoes + map |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | Task 3: Shoes + map |  | main | ✓ |  |  |  | 1.022 |  | 0.031 | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C1-C4 |
+| T1 | T1 | C | Human-rated team creativity score | Task 3: Shoes + map |  | supporting |  |  |  |  | 0.587 |  | 0.032 | Supplementary Table 28, panel c, col Estimate [95% CI], row C1_vs_C4 |
+| T1 | T3 | C | Human-rated team creativity score | Task 3: Shoes + map |  | main | ✓ |  |  |  | 1.069 |  | 0.024 | Supplementary Table 14, panel Task-speciﬁc contrasts, col Estimate, row C3-C4 |
+| T1 | T3 | C | Human-rated team creativity score | Task 3: Shoes + map |  | supporting |  |  |  |  | 0.543 |  | 0.024 | Supplementary Table 28, panel c, col Estimate [95% CI], row C3_vs_C4 |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.134 |  |  | Supplementary Table 17, panel candidate_mechanism_paths, col Indirect, row stage1_alpha |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.134 |  |  | Supplementary Table 33, panel c, col Estimate [95% CI], row Alpha diversity |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.105 |  |  | Supplementary Table 17, panel candidate_mechanism_paths, col Indirect, row stage1_chat |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.105 |  |  | Supplementary Table 33, panel c, col Estimate [95% CI], row Stage-1 chat text |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.252 |  |  | Supplementary Table 17, panel candidate_mechanism_paths, col Indirect, row stage2_quantity |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | -0.252 |  |  | Supplementary Table 33, panel c, col Estimate [95% CI], row Rated proposal count |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.008 |  |  | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage1_total_messages |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | -0.008 |  |  | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-1 AI -> total messages |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.007 |  |  | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage2_total_messages |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | -0.007 |  |  | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-2 AI -> total messages |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.060 |  |  | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage1_total_chars |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.060 |  |  | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-1 AI -> total chars |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.053 |  |  | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage2_total_chars |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.053 |  |  | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-2 AI -> total chars |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.080 |  |  | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage1_llm_calls |
+| T1 | T1 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.080 |  |  | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-1 AI -> LLM calls |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.068 |  |  | Supplementary Table 18, panel null_total_interaction_paths, col Indirect, row stage2_llm_calls |
+| T1 | T2 | C | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.068 |  |  | Supplementary Table 33, panel d, col Estimate [95% CI], row Stage-2 AI -> LLM calls |
+| T2 | C2 |  | Human-rated team creativity score | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 30, panel d, col Estimate [95% CI], row Rated proposal count |
+| T2 | T5 | C2 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.165 |  | 0.0 | Supplementary Table 30, panel d, col Estimate [95% CI], row Rated proposal count |
+| T2 | C2 |  | AI-human z-score divergence | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 26, panel AI-human divergence model, col Estimate, row Rated proposal count |
+| T2 | T5 | C2 | AI-human z-score divergence | full sample |  | main | ✓ |  |  |  | 0.200 |  | 1.1e-05 | Supplementary Table 26, panel AI-human divergence model, col Estimate, row Rated proposal count |
+| T2 | T5 | C2 | AI-human z-score divergence | full sample |  | supporting |  |  |  |  | 0.200 |  | 1.1e-05 | Supplementary Table 31, panel d, col Estimate [95% CI], row Rated proposal count |
+| T2 | T5 | C2 | AI-human z-score divergence | full sample |  | supporting |  |  |  |  | 0.200 |  | 1.1e-05 | Supplementary Table 34, panel d-e, col Estimate [95% CI], row Rated proposal count |
+| T3 | C3 |  | Human-rated team creativity score | full sample |  | reference | ✓ |  |  |  |  |  |  | Supplementary Table 31, panel a, col Estimate [95% CI], row Semantic proximity |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.346 |  | 0.00249 | Supplementary Table 31, panel a, col Estimate [95% CI], row Semantic proximity |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.208 |  | 0.002 | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row Embedding AI proximity |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | robustness |  |  |  |  | 0.208 |  | 0.00249 | Supplementary Table 32, panel c, col Estimate [95% CI], row Embedding AI proximity |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.207 |  | 0.003 | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row TF-IDF AI proximity |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.207 |  | 0.00269 | Supplementary Table 32, panel c, col Estimate [95% CI], row TF-IDF AI proximity |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.187 |  | <0.001 | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row Semantic uptake max |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | 0.187 |  | 0.000518 | Supplementary Table 32, panel c, col Estimate [95% CI], row Semantic uptake max |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.052 |  | 0.347 | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row Embedding AI share |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | -0.052 |  | 0.347 | Supplementary Table 32, panel c, col Estimate [95% CI], row Embedding AI share |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.053 |  | 0.307 | Supplementary Table 21, panel Provenance-creativity model, col Estimate, row TF-IDF AI share |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | supporting |  |  |  |  | -0.053 |  | 0.307 | Supplementary Table 32, panel c, col Estimate [95% CI], row TF-IDF AI share |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.415 |  | 0.00063 | Supplementary Table 31, panel b, col Estimate [95% CI], row Semantic proximity |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.182 |  | 0.15 | Supplementary Table 31, panel b, col Estimate [95% CI], row AI-similar sentences |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | 0.150 |  | 0.547 | Supplementary Table 31, panel b, col Estimate [95% CI], row AI prompt count |
+| T3 | T6 | C3 | Human-rated team creativity score | full sample |  | main | ✓ |  |  |  | -0.055 |  | 0.815 | Supplementary Table 31, panel b, col Estimate [95% CI], row AI output characters |
 
-### Checks: 7 failing, 369 warnings
+### Checks: 143 failing, 627 warnings
 
-- **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 15): "combining two concepts into a product or service"
-- **fail** `tasks[0].results[80].effect:ci_low` number_not_in_quote: ci_low = 576.492 does not appear in its quote
-- **fail** `tasks[0].results[80].effect:ci_high` number_not_in_quote: ci_high = 1467.85 does not appear in its quote
-- **fail** `tasks[0].results[80].effect:p_value` number_not_in_quote: p_value = 7e-06 does not appear in its quote
-- **fail** `tasks[0].results[81].effect:ci_low` number_not_in_quote: ci_low = -169.741 does not appear in its quote
-- **fail** `tasks[0].results[81].effect:ci_high` number_not_in_quote: ci_high = 126.781 does not appear in its quote
-- **fail** `tasks[0].results[81].effect:p_value` number_not_in_quote: p_value = 0.776 does not appear in its quote
+- **fail** `tasks[0].results[99].stats` quote_not_found: quote not found in the PDF text (p. 53): "0.799 [0.148, 1.449]; p=0.0161 | C3 divergence adjusted: b=+0.80, p = 0.02"
+- **fail** `tasks[0].results[99].effect` quote_not_found: quote not found in the PDF text (p. 53): "0.799 [0.148, 1.449]; p=0.0161 | C3 divergence adjusted: b=+0.80, p = 0.02"
+- **fail** `tasks[1].arms[0].n_arm` number_not_in_quote: n_arm = 148 does not appear in its quote
+- **fail** `tasks[1].arms[1].n_arm` number_not_in_quote: n_arm = 148 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 4.86 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:mean` number_not_in_quote: mean = 4.51 does not appear in its quote
+- **fail** `tasks[0].results[10].stats:mean` number_not_in_quote: mean = 4.81 does not appear in its quote
+- **fail** `tasks[0].results[16].stats:mean` number_not_in_quote: mean = 4.64 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:mean` number_not_in_quote: mean = 4.86 does not appear in its quote
+- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 4.81 does not appear in its quote
+- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 4.64 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:mean` number_not_in_quote: mean = 4.81 does not appear in its quote
+- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 4.59 does not appear in its quote
+- **fail** `tasks[0].results[32].stats:mean` number_not_in_quote: mean = 4.56 does not appear in its quote
+- **fail** `tasks[0].results[35].stats:mean` number_not_in_quote: mean = 5.02 does not appear in its quote
+- **fail** `tasks[0].results[37].stats:mean` number_not_in_quote: mean = 4.94 does not appear in its quote
+- **fail** `tasks[0].results[40].stats:mean` number_not_in_quote: mean = 4.56 does not appear in its quote
+- **fail** `tasks[0].results[42].stats:mean` number_not_in_quote: mean = 4.35 does not appear in its quote
+- **fail** `tasks[0].results[45].stats:mean` number_not_in_quote: mean = 4.46 does not appear in its quote
+- **fail** `tasks[0].results[47].stats:mean` number_not_in_quote: mean = 4.29 does not appear in its quote
+- **fail** `tasks[0].results[50].stats:mean` number_not_in_quote: mean = 4.88 does not appear in its quote
+- **fail** `tasks[0].results[52].stats:mean` number_not_in_quote: mean = 4.88 does not appear in its quote
+- **fail** `tasks[0].results[54].stats:mean` number_not_in_quote: mean = 4.23 does not appear in its quote
+- **fail** `tasks[0].results[77].stats:mean` number_not_in_quote: mean = 0.916 does not appear in its quote
+- **fail** `tasks[0].results[77].stats:sd` number_not_in_quote: sd = 0.038 does not appear in its quote
+- **fail** `tasks[0].results[78].stats:sd` number_not_in_quote: sd = 0.019 does not appear in its quote
+- **fail** `tasks[0].results[79].stats:mean` number_not_in_quote: mean = 0.948 does not appear in its quote
+- **fail** `tasks[0].results[79].stats:sd` number_not_in_quote: sd = 0.026 does not appear in its quote
+- **fail** `tasks[0].results[80].stats:mean` number_not_in_quote: mean = 602.828 does not appear in its quote
+- **fail** `tasks[0].results[80].stats:sd` number_not_in_quote: sd = 198.707 does not appear in its quote
+- **fail** `tasks[0].results[81].stats:mean` number_not_in_quote: mean = 1619.067 does not appear in its quote
+- **fail** `tasks[0].results[81].stats:sd` number_not_in_quote: sd = 1202.227 does not appear in its quote
+- **fail** `tasks[0].results[82].stats:mean` number_not_in_quote: mean = 577.867 does not appear in its quote
+- **fail** `tasks[0].results[82].stats:sd` number_not_in_quote: sd = 324.839 does not appear in its quote
+- **fail** `tasks[0].results[83].stats:mean` number_not_in_quote: mean = 2.103 does not appear in its quote
+- **fail** `tasks[0].results[83].stats:sd` number_not_in_quote: sd = 1.263 does not appear in its quote
+- **fail** `tasks[0].results[84].stats:mean` number_not_in_quote: mean = 2.867 does not appear in its quote
+- **fail** `tasks[0].results[84].stats:sd` number_not_in_quote: sd = 1.925 does not appear in its quote
+- **fail** `tasks[0].results[85].stats:mean` number_not_in_quote: mean = 3.633 does not appear in its quote
+- **fail** `tasks[0].results[85].stats:sd` number_not_in_quote: sd = 2.58 does not appear in its quote
+- **fail** `tasks[0].results[98].effect:p_value` number_not_in_quote: p_value = 0.058 does not appear in its quote
+- **fail** `tasks[0].results[100].effect:p_value` number_not_in_quote: p_value = 0.016 does not appear in its quote
+- **fail** `tasks[0].results[105].effect:p_value` number_not_in_quote: p_value = 0.016 does not appear in its quote
+- **fail** `tasks[0].results[117].effect:p_value` number_not_in_quote: p_value = 0.024 does not appear in its quote
+- **fail** `tasks[0].results[2]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[8]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[10]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[16]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[118]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[120]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[122]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[124]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[126]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[128]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[130]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[132]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[0].results[134]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[4]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[6]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[8]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[10]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[12]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[13]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[14]` duplicate_main: a second main row for the same estimand
+- **fail** `tasks[2].results[15]` duplicate_main: a second main row for the same estimand
+- **fail** `estimates[E1_4]` source_cell_mismatch: effect 0.926 is not printed in the cited cell “0.760” (Supplementary Table 13, row “Headline robustness”, column “Estimate”)
+- **fail** `estimates[E1_5]` source_cell_mismatch: effect 0.507 is not printed in the cited cell “0.760” (Supplementary Table 13, row “Headline robustness”, column “Estimate”)
+- **fail** `estimates[E1_6]` source_cell_mismatch: effect 0.811 is not printed in the cited cell “0.760” (Supplementary Table 13, row “Headline robustness”, column “Estimate”)
+- **fail** `estimates[E2_1]` source_cell_mismatch: effect 0.164 is not printed in the cited cell “0.509” (Supplementary Table 5, row “Creativity score”, column “Mean difference”)
+- **fail** `estimates[E2_2]` source_cell_mismatch: effect 0.25 is not printed in the cited cell “g=0.81” (Supplementary Table 5, row “Creativity score”, column “Hedges g”)
+- **fail** `estimates[E3_1]` source_cell_mismatch: effect 0.465 is not printed in the cited cell “0.509” (Supplementary Table 5, row “Creativity score”, column “Mean difference”)
+- **fail** `estimates[E3_2]` source_cell_mismatch: effect 0.77 is not printed in the cited cell “g=0.81” (Supplementary Table 5, row “Creativity score”, column “Hedges g”)
+- **fail** `estimates[E3_3]` source_cell_mismatch: effect 0.734 is not printed in the cited cell “0.760” (Supplementary Table 13, row “Headline robustness”, column “Estimate”)
+- **fail** `estimates[E3_4]` source_cell_mismatch: effect 0.836 is not printed in the cited cell “0.760” (Supplementary Table 13, row “Headline robustness”, column “Estimate”)
+- **fail** `estimates[E3_5]` source_cell_mismatch: effect 0.453 is not printed in the cited cell “0.760” (Supplementary Table 13, row “Headline robustness”, column “Estimate”)
+- **fail** `estimates[E3_6]` source_cell_mismatch: effect 0.771 is not printed in the cited cell “0.760” (Supplementary Table 13, row “Headline robustness”, column “Estimate”)
+- **fail** `estimates[E4_1]` source_cell_mismatch: effect 0.296 is not printed in the cited cell “0.509” (Supplementary Table 5, row “Creativity score”, column “Mean difference”)
+- **fail** `estimates[E4_2]` source_cell_mismatch: effect 0.43 is not printed in the cited cell “g=0.81” (Supplementary Table 5, row “Creativity score”, column “Hedges g”)
+- **fail** `estimates[E5_1]` source_cell_mismatch: effect 0.345 is not printed in the cited cell “0.509” (Supplementary Table 5, row “Creativity score”, column “Mean difference”)
+- **fail** `estimates[E5_2]` source_cell_mismatch: effect 0.58 is not printed in the cited cell “g=0.81” (Supplementary Table 5, row “Creativity score”, column “Hedges g”)
+- **fail** `estimates[E6_1]` source_cell_mismatch: effect -0.044 is not printed in the cited cell “0.509” (Supplementary Table 5, row “Creativity score”, column “Mean difference”)
+- **fail** `estimates[E6_2]` source_cell_mismatch: effect -0.08 is not printed in the cited cell “g=0.81” (Supplementary Table 5, row “Creativity score”, column “Hedges g”)
+- **fail** `estimates[E7_1]` source_cell_mismatch: effect -0.213 is not printed in the cited cell “0.509” (Supplementary Table 5, row “Creativity score”, column “Mean difference”)
+- **fail** `estimates[E7_2]` source_cell_mismatch: effect -0.33 is not printed in the cited cell “g=0.81” (Supplementary Table 5, row “Creativity score”, column “Hedges g”)
+- **fail** `estimates[E8_1]` source_cell_mismatch: effect 0.169 is not printed in the cited cell “0.509” (Supplementary Table 5, row “Creativity score”, column “Mean difference”)
+- **fail** `estimates[E8_2]` source_cell_mismatch: effect 0.27 is not printed in the cited cell “g=0.81” (Supplementary Table 5, row “Creativity score”, column “Hedges g”)
+- **fail** `estimates[E11_1]` source_cell_mismatch: effect 0.496 is not printed in the cited cell “0.522” (Supplementary Table 6, row “Quality”, column “Mean difference”)
+- **fail** `estimates[E11_2]` source_cell_mismatch: effect 0.81 is not printed in the cited cell “g=0.77” (Supplementary Table 6, row “Quality”, column “Hedges g”)
+- **fail** `estimates[E13_1]` source_cell_mismatch: effect 0.476 is not printed in the cited cell “0.555” (Supplementary Table 6, row “Appropriateness”, column “Mean difference”)
+- **fail** `estimates[E13_2]` source_cell_mismatch: effect 0.88 is not printed in the cited cell “g=1.04” (Supplementary Table 6, row “Appropriateness”, column “Hedges g”)
+- **fail** `estimates[E15_1]` source_cell_mismatch: effect 0.659 is not printed in the cited cell “0.871” (Supplementary Table 6, row “Elaboration”, column “Mean difference”)
+- **fail** `estimates[E15_2]` source_cell_mismatch: effect 0.99 is not printed in the cited cell “g=1.35” (Supplementary Table 6, row “Elaboration”, column “Hedges g”)
+- **fail** `estimates[E16_1]` source_cell_mismatch: effect 0.616 is not printed in the cited cell “0.522” (Supplementary Table 6, row “Quality”, column “Mean difference”)
+- **fail** `estimates[E16_2]` source_cell_mismatch: effect 1.04 is not printed in the cited cell “g=0.77” (Supplementary Table 6, row “Quality”, column “Hedges g”)
+- **fail** `estimates[E17_1]` source_cell_mismatch: effect 0.451 is not printed in the cited cell “0.522” (Supplementary Table 6, row “Quality”, column “Mean difference”)
+- **fail** `estimates[E17_2]` source_cell_mismatch: effect 0.68 is not printed in the cited cell “g=0.77” (Supplementary Table 6, row “Quality”, column “Hedges g”)
+- **fail** `estimates[E19_1]` source_cell_mismatch: effect 0.421 is not printed in the cited cell “0.422” (Supplementary Table 6, row “Originality”, column “Mean difference”)
+- **fail** `estimates[E19_2]` source_cell_mismatch: effect 0.62 is not printed in the cited cell “g=0.58” (Supplementary Table 6, row “Originality”, column “Hedges g”)
+- **fail** `estimates[E21_ST7_MD]` source_cell_mismatch: effect 0.317 is not printed in the cited cell “0.167” (Supplementary Table 7, row “Quality”, column “Mean difference”)
+- **fail** `estimates[E21_ST7_g]` source_cell_mismatch: effect 0.45 is not printed in the cited cell “g=0.26” (Supplementary Table 7, row “Quality”, column “Hedges g”)
+- **fail** `estimates[E22_ST9]` source_cell_mismatch: effect 0.219 is not printed in the cited cell “0.549” (Supplementary Table 9, row “Appropriateness”, column “Estimate”)
+- **fail** `estimates[E23_ST7_MD]` source_cell_mismatch: effect 0.227 is not printed in the cited cell “0.223” (Supplementary Table 7, row “Appropriateness”, column “Mean difference”)
+- **fail** `estimates[E23_ST7_g]` source_cell_mismatch: effect 0.38 is not printed in the cited cell “g=0.43” (Supplementary Table 7, row “Appropriateness”, column “Hedges g”)
+- **fail** `estimates[E24_ST9]` source_cell_mismatch: effect 0.377 is not printed in the cited cell “0.859” (Supplementary Table 9, row “Elaboration”, column “Estimate”)
+- **fail** `estimates[E25_ST7_MD]` source_cell_mismatch: effect 0.417 is not printed in the cited cell “0.382” (Supplementary Table 7, row “Elaboration”, column “Mean difference”)
+- **fail** `estimates[E25_ST7_g]` source_cell_mismatch: effect 0.63 is not printed in the cited cell “g=0.57” (Supplementary Table 7, row “Elaboration”, column “Hedges g”)
+- **fail** `estimates[E26_ST9]` source_cell_mismatch: effect 0.12 is not printed in the cited cell “0.521” (Supplementary Table 9, row “Quality”, column “Estimate”)
+- **fail** `estimates[E27_ST7_MD]` source_cell_mismatch: effect 0.375 is not printed in the cited cell “0.122” (Supplementary Table 7, row “Text quality”, column “Mean difference”)
+- **fail** `estimates[E27_ST7_g]` source_cell_mismatch: effect 0.64 is not printed in the cited cell “g=0.22” (Supplementary Table 7, row “Text quality”, column “Hedges g”)
+- **fail** `estimates[E28_ST9]` source_cell_mismatch: effect 0.093 is not printed in the cited cell “0.409” (Supplementary Table 9, row “Originality”, column “Estimate”)
+- **fail** `estimates[E29_ST7_MD]` source_cell_mismatch: effect 0.3 is not printed in the cited cell “0.104” (Supplementary Table 7, row “Originality”, column “Mean difference”)
+- **fail** `estimates[E29_ST7_g]` source_cell_mismatch: effect 0.38 is not printed in the cited cell “g=0.14” (Supplementary Table 7, row “Originality”, column “Hedges g”)
+- **fail** `estimates[E31_ST16]` source_cell_mismatch: effect 0.032 is not printed in the cited cell “0.033” (Supplementary Table 16, row “Alpha diversity”, column “Estimate”)
+- **fail** `estimates[E33_ST16]` source_cell_mismatch: effect -21.48 is not printed in the cited cell “1022.171” (Supplementary Table 16, row “Stage-1 chat characters”, column “Estimate”)
+- **fail** `estimates[E35_ST16]` source_cell_mismatch: effect 1.526 is not printed in the cited cell “0.742” (Supplementary Table 16, row “Proposal count”, column “Estimate”)
+- **fail** `estimates[E37_ST22]` source_cell_mismatch: effect 0.491 is not printed in the cited cell “0.528” (Supplementary Table 22, row “AI-rated creativity”, column “Estimate”)
+- **fail** `estimates[E39_ST22]` source_cell_mismatch: effect -0.186 is not printed in the cited cell “0.528” (Supplementary Table 22, row “AI-rated creativity”, column “Estimate”)
+- **fail** `estimates[E40_ST22]` source_cell_mismatch: effect -0.064 is not printed in the cited cell “0.205” (Supplementary Table 22, row “Semantic proximity to AI”, column “Estimate”)
+- **fail** `estimates[E1_1]` duplicate_source_cell: 8 estimates cite the same cell (Supplementary Table 5, row 0, column 8): E1_1, E2_1, E3_1, E4_1, E5_1, E6_1, E7_1, E8_1
+- **fail** `estimates[E1_2]` duplicate_source_cell: 8 estimates cite the same cell (Supplementary Table 5, row 0, column 10): E1_2, E2_2, E3_2, E4_2, E5_2, E6_2, E7_2, E8_2
+- **fail** `estimates[E1_3]` duplicate_source_cell: 8 estimates cite the same cell (Supplementary Table 13, row 0, column 4): E1_3, E1_4, E1_5, E1_6, E3_3, E3_4, E3_5, E3_6
+- **fail** `estimates[E10_1]` duplicate_source_cell: 4 estimates cite the same cell (Supplementary Table 6, row 0, column 8): E10_1, E11_1, E16_1, E17_1
+- **fail** `estimates[E10_2]` duplicate_source_cell: 4 estimates cite the same cell (Supplementary Table 6, row 0, column 10): E10_2, E11_2, E16_2, E17_2
+- **fail** `estimates[E12_1]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 6, row 2, column 8): E12_1, E13_1
+- **fail** `estimates[E12_2]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 6, row 2, column 10): E12_2, E13_2
+- **fail** `estimates[E14_1]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 6, row 4, column 8): E14_1, E15_1
+- **fail** `estimates[E14_2]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 6, row 4, column 10): E14_2, E15_2
+- **fail** `estimates[E18_1]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 6, row 8, column 8): E18_1, E19_1
+- **fail** `estimates[E18_2]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 6, row 8, column 10): E18_2, E19_2
+- **fail** `estimates[E20_1]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 0, column 8): E20_1, E21_ST7_MD
+- **fail** `estimates[E20_2]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 0, column 10): E20_2, E21_ST7_g
+- **fail** `estimates[E22_ST7_MD]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 2, column 8): E22_ST7_MD, E23_ST7_MD
+- **fail** `estimates[E22_ST7_g]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 2, column 10): E22_ST7_g, E23_ST7_g
+- **fail** `estimates[E24_ST7_MD]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 4, column 8): E24_ST7_MD, E25_ST7_MD
+- **fail** `estimates[E24_ST7_g]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 4, column 10): E24_ST7_g, E25_ST7_g
+- **fail** `estimates[E26_ST7_MD]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 6, column 8): E26_ST7_MD, E27_ST7_MD
+- **fail** `estimates[E26_ST7_g]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 6, column 10): E26_ST7_g, E27_ST7_g
+- **fail** `estimates[E28_ST7_MD]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 8, column 8): E28_ST7_MD, E29_ST7_MD
+- **fail** `estimates[E28_ST7_g]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 7, row 8, column 10): E28_ST7_g, E29_ST7_g
+- **fail** `estimates[E30_ST16]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 16, row 0, column 3): E30_ST16, E31_ST16
+- **fail** `estimates[E32_ST16]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 16, row 4, column 3): E32_ST16, E33_ST16
+- **fail** `estimates[E34_ST16]` duplicate_source_cell: 2 estimates cite the same cell (Supplementary Table 16, row 8, column 3): E34_ST16, E35_ST16
+- **fail** `estimates[E36_ST22]` duplicate_source_cell: 3 estimates cite the same cell (Supplementary Table 22, row 0, column 3): E36_ST22, E37_ST22, E39_ST22
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.28 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.34 is on the cited page but not in the quote
-- **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.26 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.77 is on the cited page but not in the quote
-- **warn** `tasks[0].results[2].effect:p_value` number_on_page_not_in_quote: p_value = 0.328 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.24 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.3 is on the cited page but not in the quote
-- **warn** `tasks[0].results[3].effect:p_value` number_on_page_not_in_quote: p_value = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 58 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.09 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.95 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:p_value` number_on_page_not_in_quote: p_value = 0.104 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 60 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.06 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.1 is on the cited page but not in the quote
-- **warn** `tasks[0].results[6].effect:p_value` number_on_page_not_in_quote: p_value = 0.027 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 60 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.43 is on the cited page but not in the quote
-- **warn** `tasks[0].results[8].effect:p_value` number_on_page_not_in_quote: p_value = 0.756 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
 - **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.84 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.18 is on the cited page but not in the quote
-- **warn** `tasks[0].results[9].effect:p_value` number_on_page_not_in_quote: p_value = 0.206 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:ci_low` number_on_page_not_in_quote: ci_low = -0.24 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.78 is on the cited page but not in the quote
-- **warn** `tasks[0].results[11].effect:p_value` number_on_page_not_in_quote: p_value = 0.297 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[38].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[43].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[46].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[50].effect:n_obs` number_on_page_not_in_quote: n_obs = 148 is on the cited page but not in the quote
-- **warn** `tasks[0].results[52].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[52].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.24 is on the cited page but not in the quote
-- **warn** `tasks[0].results[52].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.3 is on the cited page but not in the quote
-- **warn** `tasks[0].results[52].effect:p_value` number_on_page_not_in_quote: p_value = 0.004 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:ci_low` number_on_page_not_in_quote: ci_low = 0.28 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:ci_high` number_on_page_not_in_quote: ci_high = 1.35 is on the cited page but not in the quote
-- **warn** `tasks[0].results[53].effect:p_value` number_on_page_not_in_quote: p_value = 0.003 is on the cited page but not in the quote
-- **warn** `tasks[0].results[54].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
-- **warn** `tasks[0].results[54].effect:ci_high` number_on_page_not_in_quote: ci_high = 0.77 is on the cited page but not in the quote
-- **warn** `tasks[0].results[54].effect:p_value` number_on_page_not_in_quote: p_value = 0.326 is on the cited page but not in the quote
-- **warn** `tasks[0].results[55].effect:n_obs` number_on_page_not_in_quote: n_obs = 58 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 58 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].stats:n` number_on_page_not_in_quote: n = 29 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 58 is on the cited page but not in the quote
+- **warn** `tasks[0].results[18].effect:n_obs` n_not_in_quote: n_obs = 60 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[18].effect:p_value` number_on_page_not_in_quote: p_value = 0.027 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` n_not_in_quote: n_obs = 60 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[21].effect:n_obs` n_not_in_quote: n_obs = 60 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[21].effect:p_value` number_on_page_not_in_quote: p_value = 0.756 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].effect:n_obs` n_not_in_quote: n_obs = 60 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:p_value` number_on_page_not_in_quote: p_value = 0.206 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].stats:n` number_on_page_not_in_quote: n = 29 is on the cited page but not in the quote
+- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].effect:p_value` number_on_page_not_in_quote: p_value = 0.297 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:p_value` number_on_page_not_in_quote: p_value = 0.004 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[31].effect:p_value` number_on_page_not_in_quote: p_value = 0.003 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].effect:p_value` number_on_page_not_in_quote: p_value = 0.001 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[40].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[41].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[42].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[44].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[45].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect:p_value` number_on_page_not_in_quote: p_value = 0.01 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[47].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
+- **warn** `tasks[0].results[49].effect:p_value` number_on_page_not_in_quote: p_value = 0.03 is on the cited page but not in the quote
+- **warn** `tasks[0].results[50].stats:n` number_on_page_not_in_quote: n = 30 is on the cited page but not in the quote
+- **warn** `tasks[0].results[50].effect:n_obs` number_on_page_not_in_quote: n_obs = 59 is on the cited page but not in the quote
 - …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 5 of 5; outcomes 15 of 15
-- estimands: 75 in both runs, 0 only here, 0 only in r2
-- estimates: 75 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 11/14, tasks 4/4, arms 40/40
-- design cells over 0 runs and the primary: 55 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 3 of 3 aligned (3 in r2); arms 9 of 9; outcomes 22 of 22
+- estimands: 69 in both runs, 0 only here, 0 only in r2
+- estimates: 136 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 12/12, arms 68/72
+- design cells over 0 runs and the primary: 86 agree, 8 settled by a majority (uncertainty marker), 2 unsettled (for a coder)
 
 Disagreements:
 
-- `study.research_design`: 'lab_rct' by 2 of 3 readings; also online_rct (1)
-- `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)
-- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('productivity',) (1)
+- `tasks[1].soc_major_group`: None by 2 of 3 readings; also not_applicable (1)
+- `tasks[1].arms[0].ai_role`: 'none' by 2 of 3 readings; also None (1)
+- `tasks[1].arms[1].ai_role`: 3 readings, no majority: none (1), None (1), open_ended_assistance (1)
+- `tasks[1].arms[1].is_agentic`: None by 2 of 3 readings; also False (1)
+- `tasks[1].arms[1].ai_measure`: None by 2 of 3 readings; also observed_usage (1)
+- `tasks[2].soc_major_group`: None by 2 of 3 readings; also not_applicable (1)
+- `tasks[2].arms[0].ai_role`: 'none' by 2 of 3 readings; also None (1)
+- `tasks[2].arms[1].ai_role`: 3 readings, no majority: none (1), None (1), open_ended_assistance (1)
+- `tasks[2].arms[1].is_agentic`: None by 2 of 3 readings; also False (1)
+- `tasks[2].arms[1].ai_measure`: None by 2 of 3 readings; also observed_usage (1)

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment (4c7d93af3d88)
 
-Four passes run 2026-11-18 00:50 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 232,386 input and 91,336 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 190,481 input and 49,752 output tokens, about $0.98. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,58 +8,55 @@ Four passes run 2026-11-18 00:50 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Business problem-solving task | Participants receive an email from their boss and must analyze several sources of information to write a reply that diagnoses the problem and proposes a solution. Follow-up non-AI-assisted questions were asked immediately after. | Adults aged 25-45 from Argentina, recruited online | p. 3 ✓ “In our preregistered online experiment, 1,174 individuals aged 25 to 45 from Argentina were recruited to complete a workplace-relevant task with randomized access to an AI assistant.” |
+| T1 | Business problem-solving task | Participants receive an email from their boss, analyze sources of information (text, figure, table), and write a reply diagnosing the problem and proposing a solution. Immediately after submitting the task, participants completed an incentivized follow-up module without access to the assistant, including an open-ended question to articulate the root cause and recall questions about the task content. | 1,174 adults aged 25–45 from Argentina (low and high education) | p. 3 ✓ “The task involves solving a realistic hypothetical business scenario: participants receive an email from their boss, and to answer it they must analyze several sources of information.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control | Completed the task without access to the AI assistant. | Low- and high-education adults aged 25-45 | 612 | p. 37 ✓ “Observations; 612; 562” | p. 8 ✓ “The main difference is that those in the treatment group had accesstoanAIassistanttocompletethetask,whilethoseinthecontrolgroupcompleted 6We preregistered the design of the experiment” |
-| T1 | T1 |  |  | Treatment | Had access to a GPT-4.1-based AI assistant through a chat window embedded into the experimental platform. | Low- and high-education adults aged 25-45 | 562 | p. 37 ✓ “Observations; 612; 562” | p. 9 ✓ “Treated participants interacted with an OpenAI’s GPT-4.1-based AI assistant through a chat window embedded into the experimental platform, and all exchanges were recorded for subsequent analysis.” |
+| C | T1 | yes | no_ai_concurrent | Control | Completed the task without access to the AI assistant. | Low- and high-education adults in Argentina | 612 |  | p. 8 ✓ “The main difference is that those in the treatment group had accesstoanAIassistanttocompletethetask,whilethoseinthecontrolgroupcompleted 6We preregistered the design of the experiment” |
+| T1 | T1 |  |  | Treatment | Access to a GPT-4.1-based AI assistant while completing the task. | Low- and high-education adults in Argentina | 562 |  | p. 9 ✓ “Treated participants interacted with an OpenAI’s GPT-4.1-based AI assistant through a chat window embedded into the experimental platform, and all exchanges were recorded for subsequent analysis.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1 | Overall task score | z-score | up | performance | rating | productivity_quality | output | graded by AI models against a rubric on a 0 to 10 scale and standardized | p. 10 ✓ “The main performance measure is an overall score, calculated as a weighted average of the two components (two thirds content, one third writing).” |
-| O2 | Writing score | z-score | up | performance | rating | productivity_quality | output | graded by AI models against a rubric on a 0 to 10 scale and standardized | p. 10 ✓ “For writing, we preregistered a 10-point scale divided into spelling and grammar (2 points), clarity (3 points), organization (4 points), and tone (1 point).” |
-| O3 | Content score | z-score | up | performance | rating | productivity_quality | output | graded by AI models against a rubric and standardized | p. 10 ✓ “For content, our preregistration indicates that participants receive up to 6 points for diagnosing the problem... and 4 points for proposing a solution” |
-| O4 | Detected root cause | 0/1 | up | performance | pass_rate | productivity_quality | output | graded by AI models on whether the response correctly addresses the root cause | p. 10 ✓ “...and construct an indicator variable for whether the participant correctly identified the root cause of the problem.” |
-| O5 | Task completion time | minutes | down | performance | duration | productivity_time | worker | time measured by the experimental platform | p. 11 ✓ “We also examine effects on task completion time, which is measured in minutes and top-coded at 20.” |
-| O6 | Perceived task difficulty | percentage | down | subjective |  | secondary_outcome | worker | self-reported likelihood of finding the task very easy or easy | p. 11 ✓ “Finally, we preregistered as a secondary outcome participants’ perceived difficulty of the task, measured by means of a five-point Likert scale question.” |
-| O7 | Experiment completion rate | share | up | behaviour |  | employment_hiring | worker | measured by tracking who finished the experiment modules | p. 12 ✓ “Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373) and are also balanced between treatment and control within each education group” |
-| O8 | Share that used AI in task | share | up | behaviour |  | adoption_usage | worker | tracked interactions with assistant for treated, and inferred external AI use via snapshot changes and direct evidence for control | p. 14 ✓ “implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” |
-| O9 | Left the experimental page during the task | share | down | behaviour |  | other | worker | the platform recorded whether participants navigated away from the page | p. 13 ✓ “In the control group, 31% of participants left the page during the task (vs. 19% in the treatment group).” |
+| Out_Overall | Overall task score | z-score | up | performance | rating | productivity_quality | output | Graded using an AI-assisted scoring procedure (GPT-5-mini) based on content and writing, averaged across 10 iterations, and standardized. | p. 10 ✓ “The main performance measure is an overall score, calculated as a weighted average of the two components (two thirds content, one third writing).” |
+| Out_Writing | Writing score | z-score | up | performance | rating | productivity_quality | output | Graded based on spelling, grammar, clarity, organization, and tone using an AI-assisted rubric, standardized. | p. 10 ✓ “For writing, we preregistered a 10-point scale divided into spelling and grammar (2 points), clarity (3 points), organization (4 points), and tone (1 point).” |
+| Out_Content | Content score | z-score | up | performance | rating | productivity_quality | output | Graded based on accurate problem diagnosis and the proposed solution using an AI-assisted rubric, standardized. | p. 10 ✓ “participants receive up to 6 points for diagnosing the problem (up to 2 points for each of the questions posed in the email), and 4 points for proposing a solution” |
+| Out_RootCause | Detected root cause | indicator | up | performance | pass_rate | productivity_quality | output | A binary indicator for correctly identifying the root cause of the problem, scored by the AI grader. | p. 10 ✓ “In addition to the overall score, our main outcome variable, we also analyze each dimension (content and writing) separately, and construct an indicator variable for whether the participant correctly identified the root cause of the problem.” |
+| Out_Duration | Task completion time | minutes | down | performance | duration | productivity_time | worker | Time spent on the task measured in minutes on the platform, top-coded at 20. | p. 11 ✓ “We also examine effects on task completion time, which is measured in minutes and top-coded at 20.” |
+| Out_Difficulty | Perceived task difficulty | Likert scale | down | subjective |  | secondary_outcome | worker | Self-reported perceived difficulty of the task on a five-point Likert scale. | p. 11 ✓ “Finally, we preregistered as a secondary outcome participants’ perceived difficulty of the task, measured by means of a five-point Likert scale question.” |
+| Out_Completion | Experiment completion rate | percentage | up | behaviour |  | other | worker | The share of participants assigned to the condition who fully finished the experiment. | p. 12 ✓ “Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373) and are also balanced between treatment and control” |
+| Out_AIUse | AI use | indicator | up | behaviour |  | adoption_usage | worker | Indicator for interaction with the assigned tool (treated) or detected external AI use via word count spikes and text evidence (control). | p. 13 ✓ “we detected potential AI use for 6% of control-group participants based on direct evidence and an additional 7% based on abrupt word-count changes.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | Low education |  | ai_vs_no_ai |  | Table 1, Figure 1, Figure 2, Figure A.6, Figure A.7, Figure A.8 | In Business problem-solving task, Treatment versus Control on Overall task score, for Low education | p. 3 ✓ “Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals” |
-| E2 | T1 | T1 vs C | O1 | High education |  | ai_vs_no_ai |  | Table 1, Figure 1, Figure 2, Figure A.6, Figure A.7, Figure A.8 | In Business problem-solving task, Treatment versus Control on Overall task score, for High education | p. 3 ✓ “...and by 0.834 SD for high-education individuals.” |
-| E3 | T1 | T1 vs C | O1 | High vs. Low education |  | interaction |  | Table 1, Figure 1, Figure A.6, Figure A.7, Figure A.8 | In Business problem-solving task, Treatment versus Control on Overall task score, for High vs. Low education | p. 15 ✓ “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.” |
-| E4 | T1 | T1 vs C | O2 | Low education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Writing score, for Low education | p. 17 ✓ “The two main components of the overall score are content and writing. As shown in the respective columns in Table 1, high-education participants in the control group perform significantly better” |
-| E5 | T1 | T1 vs C | O2 | High education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Writing score, for High education | p. 17 ✓ “The two main components of the overall score are content and writing. As shown in the respective columns in Table 1, high-education participants in the control group perform significantly better” |
-| E6 | T1 | T1 vs C | O2 | High vs. Low education |  | interaction |  | Table 1 | In Business problem-solving task, Treatment versus Control on Writing score, for High vs. Low education | p. 21 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant” |
-| E7 | T1 | T1 vs C | O3 | Low education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Content score, for Low education | p. 17 ✓ “The two main components of the overall score are content and writing. As shown in the respective columns in Table 1, high-education participants in the control group perform significantly better” |
-| E8 | T1 | T1 vs C | O3 | High education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Content score, for High education | p. 17 ✓ “The two main components of the overall score are content and writing. As shown in the respective columns in Table 1, high-education participants in the control group perform significantly better” |
-| E9 | T1 | T1 vs C | O3 | High vs. Low education |  | interaction |  | Table 1 | In Business problem-solving task, Treatment versus Control on Content score, for High vs. Low education | p. 21 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant” |
-| E10 | T1 | T1 vs C | O4 | Low education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Detected root cause, for Low education | p. 17 ✓ “Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants” |
-| E11 | T1 | T1 vs C | O4 | High education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Detected root cause, for High education | p. 17 ✓ “Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants” |
-| E12 | T1 | T1 vs C | O4 | High vs. Low education |  | interaction |  | Table 1 | In Business problem-solving task, Treatment versus Control on Detected root cause, for High vs. Low education | p. 21 ✓ “the difference in treatment effects across education groups is -11.2 percentage points, statistically significant at the 5% level.” |
-| E13 | T1 | T1 vs C | O5 | Low education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Task completion time, for Low education | p. 17 ✓ “Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes (significant at the 10% level).” |
-| E14 | T1 | T1 vs C | O5 | High education |  | ai_vs_no_ai |  | Table 1 | In Business problem-solving task, Treatment versus Control on Task completion time, for High education | p. 17 ✓ “Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes” |
-| E15 | T1 | T1 vs C | O5 | High vs. Low education |  | interaction |  | Table 1 | In Business problem-solving task, Treatment versus Control on Task completion time, for High vs. Low education | p. 18 ✓ “the difference in treatment effects across groups is not statistically significant” |
-| E16 | T1 | T1 vs C | O6 | Low education |  | ai_vs_no_ai |  | Figure A.1 | In Business problem-solving task, Treatment versus Control on Perceived task difficulty, for Low education | p. 18 ✓ “treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level)” |
-| E17 | T1 | T1 vs C | O6 | High education |  | ai_vs_no_ai |  | Figure A.1 | In Business problem-solving task, Treatment versus Control on Perceived task difficulty, for High education | p. 18 ✓ “treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level)” |
-| E18 | T1 | T1 vs C | O6 | High vs. Low education |  | interaction |  |  | In Business problem-solving task, Treatment versus Control on Perceived task difficulty, for High vs. Low education | p. 18 ✓ “treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.” |
-| E19 | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  |  | In Business problem-solving task, Treatment versus Control on Experiment completion rate, for Full sample | p. 12 ✓ “Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373)” |
-| E20 | T1 | T1 vs C | O7 | Low education |  | ai_vs_no_ai |  | Figure A.3 | In Business problem-solving task, Treatment versus Control on Experiment completion rate, for Low education | p. 12 ✓ “In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.” |
-| E21 | T1 | T1 vs C | O7 | High education |  | ai_vs_no_ai |  | Figure A.3 | In Business problem-solving task, Treatment versus Control on Experiment completion rate, for High education | p. 12 ✓ “In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.” |
-| E22 | T1 | T1 vs C | O7 | High vs. Low education |  | interaction |  | Figure A.3 | In Business problem-solving task, Treatment versus Control on Experiment completion rate, for High vs. Low education | p. 12 ✓ “We also cannot reject equality of completion rates across all four treatment-by-education cells (p-value=0.531).” |
-| E23 | T1 | T1 vs C | O8 | Low education |  | ai_vs_no_ai |  | Figure A.5 | In Business problem-solving task, Treatment versus Control on Share that used AI in task, for Low education | p. 14 ✓ “implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively (Appendix Figure A.5).” |
-| E24 | T1 | T1 vs C | O8 | High education |  | ai_vs_no_ai |  | Figure A.5 | In Business problem-solving task, Treatment versus Control on Share that used AI in task, for High education | p. 14 ✓ “implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively (Appendix Figure A.5).” |
-| E25 | T1 | T1 vs C | O9 | Full sample |  | ai_vs_no_ai |  |  | In Business problem-solving task, Treatment versus Control on Left the experimental page during the task, for Full sample | p. 13 ✓ “In the control group, 31% of participants left the page during the task (vs. 19% in the treatment group).” |
+| Est_Overall_Low | T1 | T1 vs C | Out_Overall | Low education |  | ai_vs_no_ai |  | Table 1, Figure 1, Figure 2, Figure A.6, Figure A.7, Figure A.8 | In Task_1, Treatment versus Control on Overall task score, for Low education | p. 15 ✓ “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.” |
+| Est_Overall_High | T1 | T1 vs C | Out_Overall | High education |  | ai_vs_no_ai |  | Table 1, Figure 1, Figure 2, Figure A.6, Figure A.7, Figure A.8 | In Task_1, Treatment versus Control on Overall task score, for High education | p. 15 ✓ “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.” |
+| Est_Overall_HighVsLow | T1 | T1 vs C | Out_Overall | High education vs Low education |  | interaction |  | Table 1, Figure 1, Figure A.6, Figure A.7, Figure A.8 | In Task_1, Treatment versus Control on Overall task score, for High education vs Low education | p. 15 ✓ “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.” |
+| Est_Writing_Low | T1 | T1 vs C | Out_Writing | Low education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Writing score, for Low education | p. 20 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.” |
+| Est_Writing_High | T1 | T1 vs C | Out_Writing | High education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Writing score, for High education | p. 20 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.” |
+| Est_Writing_HighVsLow | T1 | T1 vs C | Out_Writing | High education vs Low education |  | interaction |  | Table 1 | In Task_1, Treatment versus Control on Writing score, for High education vs Low education | p. 20 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.” |
+| Est_Content_Low | T1 | T1 vs C | Out_Content | Low education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Content score, for Low education | p. 20 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.” |
+| Est_Content_High | T1 | T1 vs C | Out_Content | High education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Content score, for High education | p. 20 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.” |
+| Est_Content_HighVsLow | T1 | T1 vs C | Out_Content | High education vs Low education |  | interaction |  | Table 1 | In Task_1, Treatment versus Control on Content score, for High education vs Low education | p. 20 ✓ “the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant at the 1% level.” |
+| Est_RootCause_Low | T1 | T1 vs C | Out_RootCause | Low education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Detected root cause, for Low education | p. 16 ✓ “Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants” |
+| Est_RootCause_High | T1 | T1 vs C | Out_RootCause | High education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Detected root cause, for High education | p. 16 ✓ “Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants” |
+| Est_RootCause_HighVsLow | T1 | T1 vs C | Out_RootCause | High education vs Low education |  | interaction |  | Table 1 | In Task_1, Treatment versus Control on Detected root cause, for High education vs Low education | p. 20 ✓ “the difference in treatment effects across education groups is -11.2 percentage points, statistically significant at the 5% level.” |
+| Est_Duration_Low | T1 | T1 vs C | Out_Duration | Low education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Task completion time, for Low education | p. 16 ✓ “Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes” |
+| Est_Duration_High | T1 | T1 vs C | Out_Duration | High education |  | ai_vs_no_ai |  | Table 1 | In Task_1, Treatment versus Control on Task completion time, for High education | p. 16 ✓ “Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes” |
+| Est_Duration_HighVsLow | T1 | T1 vs C | Out_Duration | High education vs Low education |  | interaction |  | Table 1 | In Task_1, Treatment versus Control on Task completion time, for High education vs Low education | p. 16 ✓ “However, the difference in treatment effects across groups is not statistically significant.” |
+| Est_Difficulty_Low | T1 | T1 vs C | Out_Difficulty | Low education |  | ai_vs_no_ai |  | Figure A.1 | In Task_1, Treatment versus Control on Perceived task difficulty, for Low education | p. 17 ✓ “treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.” |
+| Est_Difficulty_High | T1 | T1 vs C | Out_Difficulty | High education |  | ai_vs_no_ai |  | Figure A.1 | In Task_1, Treatment versus Control on Perceived task difficulty, for High education | p. 17 ✓ “treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.” |
+| Est_Difficulty_HighVsLow | T1 | T1 vs C | Out_Difficulty | High education vs Low education |  | interaction |  | Figure A.1 | In Task_1, Treatment versus Control on Perceived task difficulty, for High education vs Low education | p. 17 ✓ “treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.” |
+| Est_Completion_Low | T1 | T1 vs C | Out_Completion | Low education |  | ai_vs_no_ai |  | Figure A.3 | In Task_1, Treatment versus Control on Experiment completion rate, for Low education | p. 11 ✓ “In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points” |
+| Est_Completion_High | T1 | T1 vs C | Out_Completion | High education |  | ai_vs_no_ai |  | Figure A.3 | In Task_1, Treatment versus Control on Experiment completion rate, for High education | p. 11 ✓ “in the high-education group it is 3.681 percentage points.” |
+| Est_Completion_HighVsLow | T1 | T1 vs C | Out_Completion | High education vs Low education |  | interaction |  | Figure A.3 | In Task_1, Treatment versus Control on Experiment completion rate, for High education vs Low education | p. 11 ✓ “We also cannot reject equality of completion rates across all four treatment-by-education cells (p-value=0.531).” |
+| Est_AIUse_Low | T1 | T1 vs C | Out_AIUse | Low education |  | ai_vs_no_ai |  | Figure A.5 | In Task_1, Treatment versus Control on AI use, for Low education | p. 14 ✓ “implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” |
+| Est_AIUse_High | T1 | T1 vs C | Out_AIUse | High education |  | ai_vs_no_ai |  | Figure A.5 | In Task_1, Treatment versus Control on AI use, for High education | p. 14 ✓ “implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” |
 
 ## b. The exhibits as printed
 
@@ -593,7 +590,7 @@ Notes: This figure plots the scores obtained by the independent researcher using
 - p. 13 ✓ “In the control group, 31% of participants left the page during the task (vs. 19% in the treatment group).” — Rates of leaving the task page.
 - p. 14 ✓ “Using these two methods, we detected potential AI use for 6% of control-group participants based on direct evidence and an additional 7% based on abrupt word-count changes.” — Rates of suspected AI usage in the control group.
 - p. 14 ✓ “Overall, we estimate that 13% of the control-group participants were noncompliant (11% among low-education and 15% among high-education participants), implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” — Overall noncompliance estimates.
-- p. 15 ✓ “their high-education counterparts perform 0.548 standard deviations (SD) higher in the overall score,16 with the gap reflecting differences in both the content and writing subcomponents (see Section 4.2” — Control gap in overall score.
+- p. 14 ✓ “...their high-education counterparts perform 0.548 standard deviations (SD) higher in the overall score, with the gap reflecting differences in both the content and writing subcomponents (see Section 4.2).” — Control gap in overall score.
 - p. 14 ✓ “The overall score increases by 1.242 SD for those in the low-education group, whereas the impact of the assistant for high-education subjects is 0.834 SD (both estimates are statistically significant at the 1% level).” — Treatment effects on overall score.
 - p. 14 ✓ “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.” — Difference in treatment effects.
 - p. 15 ✓ “High-education individuals with access to the AI assistant still outperform their low-education counterparts by 0.139 SD, a large and economically meaningful difference (although marginally insignificant, with p-value=0.110).” — Remaining performance gap.
@@ -628,216 +625,191 @@ Notes: This figure plots the scores obtained by the independent researcher using
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Business problem-solving task, Treatment versus Control on Overall task score, for Low education
+### Est_Overall_Low — In Task_1, Treatment versus Control on Overall task score, for Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E1_Table1 | main | Table 1, panel Low education, col Overall (z-score), row Y^T_L - Y^C_L | Mean comparison |  | 0.0 |  |  | 1.242 |  | 1174 | 1.242*** | 1.242 | mean_difference | SDs | 0.088 |  |  | *** |  |  | p. 31 ✓ “Y^T_L - Y^C_L \| 1.242*** \| 1.201*** \| 1.166*** \| 0.346*** \| -0.961* \| 0.171**” | p. 14 ✓ “The overall score increases by 1.242 SD for those in the low-education group” |
-| E1_Figure1 | supporting | Figure 1, row Low education | Mean comparison |  |  |  |  |  |  |  | Δ=1.242 | 1.242 | mean_difference | SDs |  |  |  | pv<0.01 |  |  | p. 34 ✓ “Low education: Δ=1.242 pv<0.01” |  |
+| est_overall_low_main | main | Table 1, panel Low education, col Overall (z-score), row Y^T_L - Y^C_L | Difference in means |  | 0.0 |  |  | 1.242 |  | 1174 | 1.242*** | 1.242 | mean_difference | SDs | 0.088 |  |  | *** |  |  | p. 31 ✓ “1.242***” | p. 3 ✓ “Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.” |
 
-*Why E1_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_overall_low_main is the main estimate:* Main result table for the primary outcome.
 
-### E2 — In Business problem-solving task, Treatment versus Control on Overall task score, for High education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E2_Table1 | main | Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H | Mean comparison |  | 0.548 |  |  | 1.382 |  | 1174 | 0.834*** | 0.834 | mean_difference | SDs | 0.084 |  |  | *** |  |  | p. 31 ✓ “Y^T_H - Y^C_H \| 0.834*** \| 0.820*** \| 0.777*** \| 0.234*** \| -1.514*** \| 0.071” | p. 14 ✓ “whereas the impact of the assistant for high-education subjects is 0.834 SD” |
-| E2_Figure1 | supporting | Figure 1, row High education | Mean comparison |  |  |  |  |  |  |  | Δ=0.834 | 0.834 | mean_difference | SDs |  |  |  | pv<0.01 |  |  | p. 41 ✓ “High education 𝑌 𝐶 𝐻 0.300” |  |
-
-*Why E2_Table1 is the main estimate:* Preferred specification in the main results table
-
-### E3 — In Business problem-solving task, Treatment versus Control on Overall task score, for High vs. Low education
+### Est_Overall_High — In Task_1, Treatment versus Control on Overall task score, for High education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E3_Table1 | main | Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.408*** | -0.408 | difference_in_differences | SDs | 0.122 |  |  | *** |  |  | p. 31 ✓ “(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) \| -0.408*** \| -0.382*** \| -0.389*** \| -0.112** \| -0.553 \| -0.100” | p. 14 ✓ “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.” |
-| E3_Figure1 | supporting | Figure 1, row Treatment effects (in SD) | Difference in differences |  |  |  |  |  |  |  | Δ=-0.408 | -0.408 | difference_in_differences | SDs |  |  |  | pv<0.01 |  |  | p. 34 ✓ “Treatment effects (in SD): Δ=-0.408 pv<0.01” |  |
+| est_overall_high_main | main | Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H | Difference in means |  | 0.548 |  |  | 1.382 |  | 1174 | 0.834*** | 0.834 | mean_difference | SDs | 0.084 |  |  | *** |  |  | p. 31 ✓ “0.834***” | p. 3 ✓ “Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.” |
 
-*Why E3_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_overall_high_main is the main estimate:* Main result table for the primary outcome.
 
-### E4 — In Business problem-solving task, Treatment versus Control on Writing score, for Low education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E4_Table1 | main | Table 1, panel Low education, col Writing (z-score), row Y^T_L - Y^C_L | Mean comparison |  | 0.0 |  |  | 1.201 |  | 1174 | 1.201*** | 1.201 | mean_difference | SDs | 0.084 |  |  | *** |  |  | p. 31 ✓ “Y^T_L - Y^C_L \| 1.242*** \| 1.201*** \| 1.166*** \| 0.346*** \| -0.961* \| 0.171**” |  |
-
-*Why E4_Table1 is the main estimate:* Preferred specification in the main results table
-
-### E5 — In Business problem-solving task, Treatment versus Control on Writing score, for High education
+### Est_Overall_HighVsLow — In Task_1, Treatment versus Control on Overall task score, for High education vs Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E5_Table1 | main | Table 1, panel High education, col Writing (z-score), row Y^T_H - Y^C_H | Mean comparison |  | 0.503 |  |  | 1.323 |  | 1174 | 0.820*** | 0.82 | mean_difference | SDs | 0.078 |  |  | *** |  |  | p. 31 ✓ “Y^T_H - Y^C_H \| 0.834*** \| 0.820*** \| 0.777*** \| 0.234*** \| -1.514*** \| 0.071” |  |
+| est_overall_highvslow_main | main | Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.408*** | -0.408 | difference_in_differences | SDs | 0.122 |  |  | *** |  |  | p. 31 ✓ “-0.408***” | p. 14 ✓ “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.” |
 
-*Why E5_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_overall_highvslow_main is the main estimate:* Main result table for the primary outcome.
 
-### E6 — In Business problem-solving task, Treatment versus Control on Writing score, for High vs. Low education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E6_Table1 | main | Table 1, panel High vs. Low education, col Writing (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.382*** | -0.382 | difference_in_differences | SDs | 0.114 |  |  | *** |  |  | p. 31 ✓ “(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) \| -0.408*** \| -0.382*** \| -0.389*** \| -0.112** \| -0.553 \| -0.100” |  |
-
-*Why E6_Table1 is the main estimate:* Preferred specification in the main results table
-
-### E7 — In Business problem-solving task, Treatment versus Control on Content score, for Low education
+### Est_Writing_Low — In Task_1, Treatment versus Control on Writing score, for Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E7_Table1 | main | Table 1, panel Low education, col Content (z-score), row Y^T_L - Y^C_L | Mean comparison |  | 0.0 |  |  | 1.166 |  | 1174 | 1.166*** | 1.166 | mean_difference | SDs | 0.089 |  |  | *** |  |  | p. 31 ✓ “Y^T_L - Y^C_L \| 1.242*** \| 1.201*** \| 1.166*** \| 0.346*** \| -0.961* \| 0.171**” |  |
+| est_writing_low_main | main | Table 1, panel Low education, col Writing (z-score), row Y^T_L - Y^C_L | Difference in means |  | 0.0 |  |  | 1.201 |  | 1174 | 1.201*** | 1.201 | mean_difference | SDs | 0.084 |  |  | *** |  |  | p. 31 ✓ “1.201***” |  |
 
-*Why E7_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_writing_low_main is the main estimate:* Main result table.
 
-### E8 — In Business problem-solving task, Treatment versus Control on Content score, for High education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E8_Table1 | main | Table 1, panel High education, col Content (z-score), row Y^T_H - Y^C_H | Mean comparison |  | 0.525 |  |  | 1.302 |  | 1174 | 0.777*** | 0.777 | mean_difference | SDs | 0.085 |  |  | *** |  |  | p. 31 ✓ “Y^T_H - Y^C_H \| 0.834*** \| 0.820*** \| 0.777*** \| 0.234*** \| -1.514*** \| 0.071” |  |
-
-*Why E8_Table1 is the main estimate:* Preferred specification in the main results table
-
-### E9 — In Business problem-solving task, Treatment versus Control on Content score, for High vs. Low education
+### Est_Writing_High — In Task_1, Treatment versus Control on Writing score, for High education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E9_Table1 | main | Table 1, panel High vs. Low education, col Content (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.389*** | -0.389 | difference_in_differences | SDs | 0.123 |  |  | *** |  |  | p. 31 ✓ “(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) \| -0.408*** \| -0.382*** \| -0.389*** \| -0.112** \| -0.553 \| -0.100” |  |
+| est_writing_high_main | main | Table 1, panel High education, col Writing (z-score), row Y^T_H - Y^C_H | Difference in means |  | 0.503 |  |  | 1.323 |  | 1174 | 0.820*** | 0.82 | mean_difference | SDs | 0.078 |  |  | *** |  |  | p. 31 ✓ “0.820***” |  |
 
-*Why E9_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_writing_high_main is the main estimate:* Main result table.
 
-### E10 — In Business problem-solving task, Treatment versus Control on Detected root cause, for Low education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E10_Table1 | main | Table 1, panel Low education, col Detected root cause (0/1), row Y^T_L - Y^C_L | Mean comparison |  | 0.495 |  |  | 0.841 |  | 1174 | 0.346*** | 0.346 | mean_difference |  | 0.036 |  |  | *** |  |  | p. 31 ✓ “Y^T_L - Y^C_L \| 1.242*** \| 1.201*** \| 1.166*** \| 0.346*** \| -0.961* \| 0.171**” |  |
-
-*Why E10_Table1 is the main estimate:* Preferred specification in the main results table
-
-### E11 — In Business problem-solving task, Treatment versus Control on Detected root cause, for High education
+### Est_Writing_HighVsLow — In Task_1, Treatment versus Control on Writing score, for High education vs Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E11_Table1 | main | Table 1, panel High education, col Detected root cause (0/1), row Y^T_H - Y^C_H | Mean comparison |  | 0.647 |  |  | 0.881 |  | 1174 | 0.234*** | 0.234 | mean_difference |  | 0.031 |  |  | *** |  |  | p. 31 ✓ “Y^T_H - Y^C_H \| 0.834*** \| 0.820*** \| 0.777*** \| 0.234*** \| -1.514*** \| 0.071” |  |
+| est_writing_highvslow_main | main | Table 1, panel High vs. Low education, col Writing (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.382*** | -0.382 | difference_in_differences | SDs | 0.114 |  |  | *** |  |  | p. 31 ✓ “-0.382***” |  |
 
-*Why E11_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_writing_highvslow_main is the main estimate:* Main result table.
 
-### E12 — In Business problem-solving task, Treatment versus Control on Detected root cause, for High vs. Low education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E12_Table1 | main | Table 1, panel High vs. Low education, col Detected root cause (0/1), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.112** | -0.112 | difference_in_differences |  | 0.048 |  |  | ** |  |  | p. 31 ✓ “(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) \| -0.408*** \| -0.382*** \| -0.389*** \| -0.112** \| -0.553 \| -0.100” |  |
-
-*Why E12_Table1 is the main estimate:* Preferred specification in the main results table
-
-### E13 — In Business problem-solving task, Treatment versus Control on Task completion time, for Low education
+### Est_Content_Low — In Task_1, Treatment versus Control on Content score, for Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E13_Table1 | main | Table 1, panel Low education, col Duration (minutes), row Y^T_L - Y^C_L | Mean comparison |  | 10.697 |  |  | 9.736 |  | 1174 | -0.961* | -0.961 | mean_difference | minutes | 0.541 |  |  | * |  |  | p. 31 ✓ “Y^T_L - Y^C_L \| 1.242*** \| 1.201*** \| 1.166*** \| 0.346*** \| -0.961* \| 0.171**” | p. 16 ✓ “Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes” |
+| est_content_low_main | main | Table 1, panel Low education, col Content (z-score), row Y^T_L - Y^C_L | Difference in means |  | 0.0 |  |  | 1.166 |  | 1174 | 1.166*** | 1.166 | mean_difference | SDs | 0.089 |  |  | *** |  |  | p. 31 ✓ “1.166***” |  |
 
-*Why E13_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_content_low_main is the main estimate:* Main result table.
 
-### E14 — In Business problem-solving task, Treatment versus Control on Task completion time, for High education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E14_Table1 | main | Table 1, panel High education, col Duration (minutes), row Y^T_H - Y^C_H | Mean comparison |  | 10.423 |  |  | 8.909 |  | 1174 | -1.514*** | -1.514 | mean_difference | minutes | 0.465 |  |  | *** |  |  | p. 31 ✓ “Y^T_H - Y^C_H \| 0.834*** \| 0.820*** \| 0.777*** \| 0.234*** \| -1.514*** \| 0.071” | p. 16 ✓ “Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes” |
-
-*Why E14_Table1 is the main estimate:* Preferred specification in the main results table
-
-### E15 — In Business problem-solving task, Treatment versus Control on Task completion time, for High vs. Low education
+### Est_Content_High — In Task_1, Treatment versus Control on Content score, for High education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E15_Table1 | main | Table 1, panel High vs. Low education, col Duration (minutes), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.553 | -0.553 | difference_in_differences | minutes | 0.713 |  |  |  |  |  | p. 31 ✓ “(Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) \| -0.408*** \| -0.382*** \| -0.389*** \| -0.112** \| -0.553 \| -0.100” |  |
+| est_content_high_main | main | Table 1, panel High education, col Content (z-score), row Y^T_H - Y^C_H | Difference in means |  | 0.525 |  |  | 1.302 |  | 1174 | 0.777*** | 0.777 | mean_difference | SDs | 0.085 |  |  | *** |  |  | p. 31 ✓ “0.777***” |  |
 
-*Why E15_Table1 is the main estimate:* Preferred specification in the main results table
+*Why est_content_high_main is the main estimate:* Main result table.
 
-### E16 — In Business problem-solving task, Treatment versus Control on Perceived task difficulty, for Low education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E16_text | main | text | Mean comparison |  |  |  |  |  |  |  | 7 percentage points | 7.0 | mean_difference | percentage points |  |  |  | 10% |  |  | p. 17 ✓ “As seen in Panels A and B of Appendix Figure A.1, treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level)” |  |
-
-*Why E16_text is the main estimate:* Only estimate reported, presented in text
-
-### E17 — In Business problem-solving task, Treatment versus Control on Perceived task difficulty, for High education
+### Est_Content_HighVsLow — In Task_1, Treatment versus Control on Content score, for High education vs Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E17_text | main | text | Mean comparison |  |  |  |  |  |  |  | 7 percentage points | 7.0 | mean_difference | percentage points |  |  |  | 10% |  |  | p. 17 ✓ “As seen in Panels A and B of Appendix Figure A.1, treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level)” |  |
+| est_content_highvslow_main | main | Table 1, panel High vs. Low education, col Content (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.389*** | -0.389 | difference_in_differences | SDs | 0.123 |  |  | *** |  |  | p. 31 ✓ “-0.389***” |  |
 
-*Why E17_text is the main estimate:* Only estimate reported, presented in text
+*Why est_content_highvslow_main is the main estimate:* Main result table.
 
-### E18 — In Business problem-solving task, Treatment versus Control on Perceived task difficulty, for High vs. Low education
+### Est_RootCause_Low — In Task_1, Treatment versus Control on Detected root cause, for Low education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_rootcause_low_main | main | Table 1, panel Low education, col Detected root cause (0/1), row Y^T_L - Y^C_L | Difference in means |  | 0.495 |  |  | 0.841 |  | 1174 | 0.346*** | 0.346 | mean_difference | indicator | 0.036 |  |  | *** |  |  | p. 31 ✓ “0.346***” |  |
+
+*Why est_rootcause_low_main is the main estimate:* Main result table.
+
+### Est_RootCause_High — In Task_1, Treatment versus Control on Detected root cause, for High education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_rootcause_high_main | main | Table 1, panel High education, col Detected root cause (0/1), row Y^T_H - Y^C_H | Difference in means |  | 0.647 |  |  | 0.881 |  | 1174 | 0.234*** | 0.234 | mean_difference | indicator | 0.031 |  |  | *** |  |  | p. 31 ✓ “0.234***” |  |
+
+*Why est_rootcause_high_main is the main estimate:* Main result table.
+
+### Est_RootCause_HighVsLow — In Task_1, Treatment versus Control on Detected root cause, for High education vs Low education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_rootcause_highvslow_main | main | Table 1, panel High vs. Low education, col Detected root cause (0/1), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.112** | -0.112 | difference_in_differences | indicator | 0.048 |  |  | ** |  |  | p. 31 ✓ “-0.112**” |  |
+
+*Why est_rootcause_highvslow_main is the main estimate:* Main result table.
+
+### Est_Duration_Low — In Task_1, Treatment versus Control on Task completion time, for Low education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_duration_low_main | main | Table 1, panel Low education, col Duration (minutes), row Y^T_L - Y^C_L | Difference in means |  | 10.697 |  |  | 9.736 |  | 1174 | -0.961* | -0.961 | mean_difference | minutes | 0.541 |  |  | * |  |  | p. 31 ✓ “-0.961*” | p. 16 ✓ “Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes (significant at the 10% level).” |
+
+*Why est_duration_low_main is the main estimate:* Main result table.
+
+### Est_Duration_High — In Task_1, Treatment versus Control on Task completion time, for High education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_duration_high_main | main | Table 1, panel High education, col Duration (minutes), row Y^T_H - Y^C_H | Difference in means |  | 10.423 |  |  | 8.909 |  | 1174 | -1.514*** | -1.514 | mean_difference | minutes | 0.465 |  |  | *** |  |  | p. 31 ✓ “-1.514***” | p. 16 ✓ “Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes (significant at the 1% level).” |
+
+*Why est_duration_high_main is the main estimate:* Main result table.
+
+### Est_Duration_HighVsLow — In Task_1, Treatment versus Control on Task completion time, for High education vs Low education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_duration_highvslow_main | main | Table 1, panel High vs. Low education, col Duration (minutes), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) | Difference in differences |  |  |  |  |  |  | 1174 | -0.553 | -0.553 | difference_in_differences | minutes | 0.713 |  |  |  |  |  | p. 31 ✓ “-0.553” |  |
+
+*Why est_duration_highvslow_main is the main estimate:* Main result table.
+
+### Est_Difficulty_Low — In Task_1, Treatment versus Control on Perceived task difficulty, for Low education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_difficulty_low_main | main | text | Difference in proportions |  |  |  |  |  |  |  | 7 | 7.0 | mean_difference | percentage points |  |  |  | at the 10% level |  |  | p. 17 ✓ “As seen in Panels A and B of Appendix Figure A.1, treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.” |  |
+
+*Why est_difficulty_low_main is the main estimate:* Sole reported effect estimate for this estimand, provided in the text.
+
+### Est_Difficulty_High — In Task_1, Treatment versus Control on Perceived task difficulty, for High education
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_difficulty_high_main | main | text | Difference in proportions |  |  |  |  |  |  |  | 7 | 7.0 | mean_difference | percentage points |  |  |  | at the 10% level |  |  | p. 17 ✓ “As seen in Panels A and B of Appendix Figure A.1, treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.” |  |
+
+*Why est_difficulty_high_main is the main estimate:* Sole reported effect estimate for this estimand, provided in the text.
+
+### Est_Difficulty_HighVsLow — In Task_1, Treatment versus Control on Perceived task difficulty, for High education vs Low education
 
 *No estimate mapped.*
 
-### E19 — In Business problem-solving task, Treatment versus Control on Experiment completion rate, for Full sample
+### Est_Completion_Low — In Task_1, Treatment versus Control on Experiment completion rate, for Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E19_text | main | text | Mean comparison |  | 66.0 |  |  | 64.0 |  |  |  |  | mean_difference | percent |  |  | 0.373 |  |  |  | p. 11 ✓ “Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373)” |  |
+| est_completion_low_main | main | text | Difference in proportions |  |  |  |  |  |  |  | 0.321 | 0.321 | mean_difference | percentage points |  |  | 0.925 |  |  |  | p. 11 ✓ “In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.” |  |
 
-*Why E19_text is the main estimate:* Only estimate reported, presented in text
+*Why est_completion_low_main is the main estimate:* Sole reported effect estimate for this estimand, provided in the text.
 
-### E20 — In Business problem-solving task, Treatment versus Control on Experiment completion rate, for Low education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E20_FigureA3 | main | Figure A.3 | Mean comparison |  |  |  |  |  |  |  | 0.321 | 0.321 | mean_difference | percentage points |  |  | 0.925 |  |  |  | p. 45 ✓ “Low education pv: pv=0.925” | p. 11 ✓ “In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; ... The corresponding p-values are 0.925” |
-
-*Why E20_FigureA3 is the main estimate:* Estimate reported in figure and text
-
-### E21 — In Business problem-solving task, Treatment versus Control on Experiment completion rate, for High education
+### Est_Completion_High — In Task_1, Treatment versus Control on Experiment completion rate, for High education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E21_FigureA3 | main | Figure A.3 | Mean comparison |  |  |  |  |  |  |  | 3.681 | 3.681 | mean_difference | percentage points |  |  | 0.221 |  |  |  | p. 10 ✓ “high education). 2” | p. 12 ✓ “in the high-education group it is 3.681 percentage points” |
+| est_completion_high_main | main | text | Difference in proportions |  |  |  |  |  |  |  | 3.681 | 3.681 | mean_difference | percentage points |  |  | 0.221 |  |  |  | p. 11 ✓ “In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.” |  |
 
-*Why E21_FigureA3 is the main estimate:* Estimate reported in figure and text
+*Why est_completion_high_main is the main estimate:* Sole reported effect estimate for this estimand, provided in the text.
 
-### E22 — In Business problem-solving task, Treatment versus Control on Experiment completion rate, for High vs. Low education
+### Est_Completion_HighVsLow — In Task_1, Treatment versus Control on Experiment completion rate, for High education vs Low education
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E22_FigureA3 | main | Figure A.3 | Difference in differences |  |  |  |  |  |  |  |  |  | difference_in_differences |  |  |  | 0.53 |  |  |  | p. 45 ✓ “F-test of equality of completion rate across groups: p-value=0.530” | p. 11 ✓ “We also cannot reject equality of completion rates across all four treatment-by-education cells (p-value=0.531).” |
+*No estimate mapped.*
 
-*Why E22_FigureA3 is the main estimate:* Estimate reported in figure and text
-
-### E23 — In Business problem-solving task, Treatment versus Control on Share that used AI in task, for Low education
+### Est_AIUse_Low — In Task_1, Treatment versus Control on AI use, for Low education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E23_FigA5 | main | Figure A.5, row Low education | Mean comparison |  | 0.11 |  |  | 0.81 |  |  | 70 | 70.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 47 ✓ “- Low education Control: 0.11  - Low education Treatment: 0.81” | p. 14 ✓ “implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” |
+| est_aiuse_low_main | main | text | Difference in proportions |  | 11.0 |  |  |  |  |  | 70 | 70.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 14 ✓ “Overall, we estimate that 13% of the control-group participants were noncompliant (11% among low-education and 15% among high-education participants), implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” |  |
 
-*Why E23_FigA5 is the main estimate:* Estimate reported in figure and text
+*Why est_aiuse_low_main is the main estimate:* Sole reported effect estimate for this estimand, provided in the text.
 
-### E24 — In Business problem-solving task, Treatment versus Control on Share that used AI in task, for High education
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E24_FigA5 | main | Figure A.5, row High education | Mean comparison |  | 0.15 |  |  | 0.86 |  |  | 71 | 71.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 47 ✓ “- High education Control: 0.15  - High education Treatment: 0.86” | p. 14 ✓ “implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” |
-
-*Why E24_FigA5 is the main estimate:* Estimate reported in figure and text
-
-### E25 — In Business problem-solving task, Treatment versus Control on Left the experimental page during the task, for Full sample
+### Est_AIUse_High — In Task_1, Treatment versus Control on AI use, for High education
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| E25_text | main | text | Mean comparison |  | 31.0 |  |  | 19.0 |  |  |  |  | mean_difference | percent |  |  |  |  |  |  | p. 13 ✓ “In the control group, 31% of participants left the page during the task (vs. 19% in the treatment group).” |  |
+| est_aiuse_high_main | main | text | Difference in proportions |  | 15.0 |  |  |  |  |  | 71 | 71.0 | mean_difference | percentage points |  |  |  |  |  |  | p. 14 ✓ “Overall, we estimate that 13% of the control-group participants were noncompliant (11% among low-education and 15% among high-education participants), implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively” |  |
 
-*Why E25_text is the main estimate:* Only estimate reported, presented in text
+*Why est_aiuse_high_main is the main estimate:* Sole reported effect estimate for this estimand, provided in the text.
 
 ### Estimands without a number
 
-- E18: The text mentions 'no differential effect by education' but prints no number for the interaction.
+- Est_Difficulty_HighVsLow: Text mentions 'no differential effect by education' but provides no numerical estimate for the interaction.
+- Est_Completion_HighVsLow: Figure A.3 notes provide a p-value for equality of completion rates across groups (0.530), but no corresponding effect size estimate is reported.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 1, Follow-up (z-score) column: Treatment effect on follow-up scores
-- Table 1, High vs. Low education panel, rows Y^C_H - Y^C_L and Y^T_H - Y^T_L: Differences between education groups within control and treatment arms
-- Table 2, All rows and columns: Relationship between task scores, AI assistance and task engagement
-- Table A.5, All panels and columns: Treatment effect on follow-up scores
-- Figure 1, High vs low education (control) and (treatment) values: Performance gap between education groups
+- Table 1, Column Follow-up (z-score), panels Low education, High education, and High vs. Low education: Treatment effect on follow-up scores
+- Table A.5, Columns Open ended (z-score) and Multiple choice (z-score): Treatment effect on subcomponents of follow-up scores
 
 ## d. Study, task and arm variables
 
@@ -846,16 +818,18 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | scale | "micro" (p. 3 ✓) |
 | research_design | "online_rct" (p. 2 ✓) |
 | identification_strategy | "random_assignment" (p. 2 ✓) |
-| experimental_design | "across_person" (p. 7 ✓) |
-| unit_of_analysis | "individual" (p. 13 ✓) |
-| data_source | ["experimental_data"] (p. 6 ✓) |
-| period_start_year | 2025 (p. 6 ✓) |
+| experimental_design | "across_person" (p. 8 ✓) |
+| unit_of_analysis | "individual" (p. 14 ✓) |
+| data_source | ["experimental_data"] (p. 7 ✓) |
+| period_start_year | 2025 (p. 7 ✓) |
 | period_start_month | 9 |
-| period_end_year | 2025 (p. 6 ✓) |
+| period_end_year | 2025 (p. 7 ✓) |
 | period_end_month | 11 |
-| sample_size | 1174 (p. 3 ✓) |
+| sample_size | 1174 (p. 11 ✓) |
 | preregistered | "yes" (p. 3 ✓) |
-| incentivized | "yes" (p. 6 ✓) |
+| preregistration_id | "0016607" (p. 1 ✓) |
+| also_reported_in | null |
+| incentivized | "yes" (p. 7 ✓) |
 | focus_topic | "inequality" (p. 2 ✓) |
 | focus_topic_secondary | ["productivity"] (p. 2 ✓) |
 | focus_dimension | ["supply"] (p. 2 ✓) |
@@ -867,11 +841,11 @@ Notes: This figure plots the scores obtained by the independent researcher using
 |---|---|
 | task_id | "T1" |
 | task_name | "Business problem-solving task" |
-| task_label | "problem_solving_reasoning" (p. 3 ✓) |
+| task_label | "analytical_problem_solving" (p. 3 ✓) |
 | soc_major_group | "11" (p. 45 ✓) |
 | task_structure | "open_ended" (p. 9 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | "Immediate non-AI-assisted follow-up questions were asked afterwards." |
+| task_embodiment | "remote" (p. 8 ✓) |
+| task_notes | null |
 
 **Arm C**
 
@@ -881,16 +855,17 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 8 ✓) |
-| sample_population | "low- and high-education individuals aged 25 to 45" (p. 7 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
-| sample_expertise | "novice" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["Argentina"] (p. 3 ✓) |
-| n_arm | 612 (p. 37 ✓) |
+| sample_population | "Low- and high-education adults in Argentina" (p. 3 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["Argentina"] (p. 7 ✓) |
+| n_arm | 612 (p. 8 ✓) |
 | arm_description | "Completed the task without access to the AI assistant." (p. 8 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "none" (p. 9 ✓) |
+| ai_role | "none" (p. 8 ✗) |
+| ai_use_required | null |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -902,22 +877,23 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | arm_label | "Treatment" |
 | is_baseline | false |
 | control_type | null (p. 9 ✓) |
-| sample_population | "low- and high-education individuals aged 25 to 45" (p. 7 ✓) |
-| sample_population_type | "crowdworkers_online_panel" (p. 6 ✓) |
-| sample_expertise | "novice" (p. 8 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["Argentina"] (p. 3 ✓) |
-| n_arm | 562 (p. 37 ✓) |
-| arm_description | "Had access to a GPT-4.1-based AI assistant through a chat window embedded into the experimental platform." (p. 9 ✓) |
+| sample_population | "Low- and high-education adults in Argentina" (p. 3 ✓) |
+| sample_population_type | "crowdworkers_online_panel" (p. 7 ✓) |
+| sample_expertise | "novice" (p. 7 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["Argentina"] (p. 7 ✓) |
+| n_arm | 562 (p. 9 ✓) |
+| arm_description | "Access to a GPT-4.1-based AI assistant while completing the task." (p. 9 ✓) |
 | arm_notes | null |
-| ai_model | "OpenAI’s GPT-4.1-based AI assistant" (p. 8 ✓) |
-| ai_role | "open_ended_assistance" (p. 8 ✓) |
-| is_agentic | false (p. 8 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_model | "OpenAI’s GPT-4.1 model" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 9 ✓) |
+| ai_use_required | "optional" (p. 12 ✓) |
+| is_agentic | false (p. 9 ✓) |
+| ai_measure | "experimental_access" (p. 9 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 51 result row(s) (24 reference-arm rows, 48 marked main). Quotes found: 121/121.
+1 task(s), 2 arm(s), 42 result row(s) (21 reference-arm rows, 42 marked main). Quotes found: 107/108.
 
 ### Result rows
 
@@ -925,139 +901,138 @@ Notes: This figure plots the scores obtained by the independent researcher using
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T1 | C |  | Overall task score | Low education |  | reference | ✓ |  | 0.0 |  |  |  |  | Table 1, panel Low education, col Overall (z-score), row Y^T_L - Y^C_L |
 | T1 | T1 | C | Overall task score | Low education |  | main | ✓ |  | 1.242 |  | 1.242*** | 0.088 | *** | Table 1, panel Low education, col Overall (z-score), row Y^T_L - Y^C_L |
-| T1 | T1 | C | Overall task score | Low education |  | supporting |  |  |  |  | Δ=1.242 |  | pv<0.01 | Figure 1, row Low education |
 | T1 | C |  | Overall task score | High education |  | reference | ✓ |  | 0.548 |  |  |  |  | Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H |
 | T1 | T1 | C | Overall task score | High education |  | main | ✓ |  | 1.382 |  | 0.834*** | 0.084 | *** | Table 1, panel High education, col Overall (z-score), row Y^T_H - Y^C_H |
-| T1 | T1 | C | Overall task score | High education |  | supporting |  |  |  |  | Δ=0.834 |  | pv<0.01 | Figure 1, row High education |
-| T1 | C |  | Overall task score | High vs. Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
-| T1 | T1 | C | Overall task score | High vs. Low education |  | main | ✓ |  |  |  | -0.408*** | 0.122 | *** | Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
-| T1 | T1 | C | Overall task score | High vs. Low education |  | supporting |  |  |  |  | Δ=-0.408 |  | pv<0.01 | Figure 1, row Treatment effects (in SD) |
+| T1 | C |  | Overall task score | High education vs Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | T1 | C | Overall task score | High education vs Low education |  | main | ✓ |  |  |  | -0.408*** | 0.122 | *** | Table 1, panel High vs. Low education, col Overall (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
 | T1 | C |  | Writing score | Low education |  | reference | ✓ |  | 0.0 |  |  |  |  | Table 1, panel Low education, col Writing (z-score), row Y^T_L - Y^C_L |
 | T1 | T1 | C | Writing score | Low education |  | main | ✓ |  | 1.201 |  | 1.201*** | 0.084 | *** | Table 1, panel Low education, col Writing (z-score), row Y^T_L - Y^C_L |
 | T1 | C |  | Writing score | High education |  | reference | ✓ |  | 0.503 |  |  |  |  | Table 1, panel High education, col Writing (z-score), row Y^T_H - Y^C_H |
 | T1 | T1 | C | Writing score | High education |  | main | ✓ |  | 1.323 |  | 0.820*** | 0.078 | *** | Table 1, panel High education, col Writing (z-score), row Y^T_H - Y^C_H |
-| T1 | C |  | Writing score | High vs. Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Writing (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
-| T1 | T1 | C | Writing score | High vs. Low education |  | main | ✓ |  |  |  | -0.382*** | 0.114 | *** | Table 1, panel High vs. Low education, col Writing (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | C |  | Writing score | High education vs Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Writing (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | T1 | C | Writing score | High education vs Low education |  | main | ✓ |  |  |  | -0.382*** | 0.114 | *** | Table 1, panel High vs. Low education, col Writing (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
 | T1 | C |  | Content score | Low education |  | reference | ✓ |  | 0.0 |  |  |  |  | Table 1, panel Low education, col Content (z-score), row Y^T_L - Y^C_L |
 | T1 | T1 | C | Content score | Low education |  | main | ✓ |  | 1.166 |  | 1.166*** | 0.089 | *** | Table 1, panel Low education, col Content (z-score), row Y^T_L - Y^C_L |
 | T1 | C |  | Content score | High education |  | reference | ✓ |  | 0.525 |  |  |  |  | Table 1, panel High education, col Content (z-score), row Y^T_H - Y^C_H |
 | T1 | T1 | C | Content score | High education |  | main | ✓ |  | 1.302 |  | 0.777*** | 0.085 | *** | Table 1, panel High education, col Content (z-score), row Y^T_H - Y^C_H |
-| T1 | C |  | Content score | High vs. Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Content (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
-| T1 | T1 | C | Content score | High vs. Low education |  | main | ✓ |  |  |  | -0.389*** | 0.123 | *** | Table 1, panel High vs. Low education, col Content (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | C |  | Content score | High education vs Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Content (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | T1 | C | Content score | High education vs Low education |  | main | ✓ |  |  |  | -0.389*** | 0.123 | *** | Table 1, panel High vs. Low education, col Content (z-score), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
 | T1 | C |  | Detected root cause | Low education |  | reference | ✓ |  | 0.495 |  |  |  |  | Table 1, panel Low education, col Detected root cause (0/1), row Y^T_L - Y^C_L |
 | T1 | T1 | C | Detected root cause | Low education |  | main | ✓ |  | 0.841 |  | 0.346*** | 0.036 | *** | Table 1, panel Low education, col Detected root cause (0/1), row Y^T_L - Y^C_L |
 | T1 | C |  | Detected root cause | High education |  | reference | ✓ |  | 0.647 |  |  |  |  | Table 1, panel High education, col Detected root cause (0/1), row Y^T_H - Y^C_H |
 | T1 | T1 | C | Detected root cause | High education |  | main | ✓ |  | 0.881 |  | 0.234*** | 0.031 | *** | Table 1, panel High education, col Detected root cause (0/1), row Y^T_H - Y^C_H |
-| T1 | C |  | Detected root cause | High vs. Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Detected root cause (0/1), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
-| T1 | T1 | C | Detected root cause | High vs. Low education |  | main | ✓ |  |  |  | -0.112** | 0.048 | ** | Table 1, panel High vs. Low education, col Detected root cause (0/1), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | C |  | Detected root cause | High education vs Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Detected root cause (0/1), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | T1 | C | Detected root cause | High education vs Low education |  | main | ✓ |  |  |  | -0.112** | 0.048 | ** | Table 1, panel High vs. Low education, col Detected root cause (0/1), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
 | T1 | C |  | Task completion time | Low education |  | reference | ✓ |  | 10.697 |  |  |  |  | Table 1, panel Low education, col Duration (minutes), row Y^T_L - Y^C_L |
 | T1 | T1 | C | Task completion time | Low education |  | main | ✓ |  | 9.736 |  | -0.961* | 0.541 | * | Table 1, panel Low education, col Duration (minutes), row Y^T_L - Y^C_L |
 | T1 | C |  | Task completion time | High education |  | reference | ✓ |  | 10.423 |  |  |  |  | Table 1, panel High education, col Duration (minutes), row Y^T_H - Y^C_H |
 | T1 | T1 | C | Task completion time | High education |  | main | ✓ |  | 8.909 |  | -1.514*** | 0.465 | *** | Table 1, panel High education, col Duration (minutes), row Y^T_H - Y^C_H |
-| T1 | C |  | Task completion time | High vs. Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Duration (minutes), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
-| T1 | T1 | C | Task completion time | High vs. Low education |  | main | ✓ |  |  |  | -0.553 | 0.713 |  | Table 1, panel High vs. Low education, col Duration (minutes), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | C |  | Task completion time | High education vs Low education |  | reference | ✓ |  |  |  |  |  |  | Table 1, panel High vs. Low education, col Duration (minutes), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
+| T1 | T1 | C | Task completion time | High education vs Low education |  | main | ✓ |  |  |  | -0.553 | 0.713 |  | Table 1, panel High vs. Low education, col Duration (minutes), row (Y^T_H - Y^C_H) - (Y^T_L - Y^C_L) |
 | T1 | C |  | Perceived task difficulty | Low education |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived task difficulty | Low education |  | main | ✓ |  |  |  | 7 percentage points |  | 10% | text |
+| T1 | T1 | C | Perceived task difficulty | Low education |  | main | ✓ |  |  |  | 7 |  | at the 10% level | text |
 | T1 | C |  | Perceived task difficulty | High education |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Perceived task difficulty | High education |  | main | ✓ |  |  |  | 7 percentage points |  | 10% | text |
-| T1 | C |  | Experiment completion rate | Full sample |  | reference | ✓ |  | 66.0 |  |  |  |  | text |
-| T1 | T1 | C | Experiment completion rate | Full sample |  | main | ✓ |  | 64.0 |  |  |  | 0.373 | text |
-| T1 | C |  | Experiment completion rate | Low education |  | reference | ✓ |  |  |  |  |  |  | Figure A.3 |
-| T1 | T1 | C | Experiment completion rate | Low education |  | main | ✓ |  |  |  | 0.321 |  | 0.925 | Figure A.3 |
-| T1 | C |  | Experiment completion rate | High education |  | reference | ✓ |  |  |  |  |  |  | Figure A.3 |
-| T1 | T1 | C | Experiment completion rate | High education |  | main | ✓ |  |  |  | 3.681 |  | 0.221 | Figure A.3 |
-| T1 | C |  | Experiment completion rate | High vs. Low education |  | reference | ✓ |  |  |  |  |  |  | Figure A.3 |
-| T1 | T1 | C | Experiment completion rate | High vs. Low education |  | main | ✓ |  |  |  |  |  | 0.53 | Figure A.3 |
-| T1 | C |  | Share that used AI in task | Low education |  | reference | ✓ |  | 0.11 |  |  |  |  | Figure A.5, row Low education |
-| T1 | T1 | C | Share that used AI in task | Low education |  | main | ✓ |  | 0.81 |  | 70 |  |  | Figure A.5, row Low education |
-| T1 | C |  | Share that used AI in task | High education |  | reference | ✓ |  | 0.15 |  |  |  |  | Figure A.5, row High education |
-| T1 | T1 | C | Share that used AI in task | High education |  | main | ✓ |  | 0.86 |  | 71 |  |  | Figure A.5, row High education |
-| T1 | C |  | Left the experimental page during the task | Full sample |  | reference | ✓ |  | 31.0 |  |  |  |  | text |
-| T1 | T1 | C | Left the experimental page during the task | Full sample |  | main | ✓ |  | 19.0 |  |  |  |  | text |
+| T1 | T1 | C | Perceived task difficulty | High education |  | main | ✓ |  |  |  | 7 |  | at the 10% level | text |
+| T1 | C |  | Experiment completion rate | Low education |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Experiment completion rate | Low education |  | main | ✓ |  |  |  | 0.321 |  | 0.925 | text |
+| T1 | C |  | Experiment completion rate | High education |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Experiment completion rate | High education |  | main | ✓ |  |  |  | 3.681 |  | 0.221 | text |
+| T1 | C |  | AI use | Low education |  | reference | ✓ |  | 11.0 |  |  |  |  | text |
+| T1 | T1 | C | AI use | Low education |  | main | ✓ |  |  |  | 70 |  |  | text |
+| T1 | C |  | AI use | High education |  | reference | ✓ |  | 15.0 |  |  |  |  | text |
+| T1 | T1 | C | AI use | High education |  | main | ✓ |  |  |  | 71 |  |  | text |
 
-### Checks: 12 failing, 56 warnings
+### Checks: 18 failing, 71 warnings
 
-- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 0.548 does not appear in its quote
-- **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 1.382 does not appear in its quote
-- **fail** `tasks[0].results[11].stats:mean` number_not_in_quote: mean = 0.503 does not appear in its quote
-- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 1.323 does not appear in its quote
-- **fail** `tasks[0].results[17].stats:mean` number_not_in_quote: mean = 0.525 does not appear in its quote
-- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 1.302 does not appear in its quote
-- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 0.495 does not appear in its quote
-- **fail** `tasks[0].results[22].stats:mean` number_not_in_quote: mean = 0.841 does not appear in its quote
-- **fail** `tasks[0].results[23].stats:mean` number_not_in_quote: mean = 0.647 does not appear in its quote
-- **fail** `tasks[0].results[24].stats:mean` number_not_in_quote: mean = 0.881 does not appear in its quote
-- **fail** `tasks[0].results[28].stats:mean` number_not_in_quote: mean = 9.736 does not appear in its quote
-- **fail** `tasks[0].results[30].stats:mean` number_not_in_quote: mean = 8.909 does not appear in its quote
+- **fail** `tasks[0].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 8): "those in the control group completed the same task without access to the assistant."
+- **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 612 does not appear in its quote
+- **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 562 does not appear in its quote
+- **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **fail** `tasks[0].results[2].stats:mean` number_not_in_quote: mean = 0.548 does not appear in its quote
+- **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 1.382 does not appear in its quote
+- **fail** `tasks[0].results[6].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **fail** `tasks[0].results[8].stats:mean` number_not_in_quote: mean = 0.503 does not appear in its quote
+- **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 1.323 does not appear in its quote
+- **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 0.0 does not appear in its quote
+- **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 0.525 does not appear in its quote
+- **fail** `tasks[0].results[15].stats:mean` number_not_in_quote: mean = 1.302 does not appear in its quote
+- **fail** `tasks[0].results[18].stats:mean` number_not_in_quote: mean = 0.495 does not appear in its quote
+- **fail** `tasks[0].results[19].stats:mean` number_not_in_quote: mean = 0.841 does not appear in its quote
+- **fail** `tasks[0].results[20].stats:mean` number_not_in_quote: mean = 0.647 does not appear in its quote
+- **fail** `tasks[0].results[21].stats:mean` number_not_in_quote: mean = 0.881 does not appear in its quote
+- **fail** `tasks[0].results[25].stats:mean` number_not_in_quote: mean = 9.736 does not appear in its quote
+- **fail** `tasks[0].results[27].stats:mean` number_not_in_quote: mean = 8.909 does not appear in its quote
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.088 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[4].effect:se` number_on_page_not_in_quote: se = 0.084 is on the cited page but not in the quote
-- **warn** `tasks[0].results[7].effect:n_obs` n_not_in_quote: n_obs = 1174 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.122 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[10].effect:se` number_on_page_not_in_quote: se = 0.084 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[12].effect:se` number_on_page_not_in_quote: se = 0.078 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[14].effect:se` number_on_page_not_in_quote: se = 0.114 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[16].effect:se` number_on_page_not_in_quote: se = 0.089 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[18].effect:se` number_on_page_not_in_quote: se = 0.085 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[20].effect:se` number_on_page_not_in_quote: se = 0.123 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:se` number_on_page_not_in_quote: se = 0.036 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[24].effect:se` number_on_page_not_in_quote: se = 0.031 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:se` number_on_page_not_in_quote: se = 0.048 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:n_obs` n_not_in_quote: n_obs = 1174 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[28].effect:se` number_on_page_not_in_quote: se = 0.541 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:n_obs` n_not_in_quote: n_obs = 1174 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.465 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.713 is on the cited page but not in the quote
-- **warn** `tasks[0].results[46].effect_value` effect_vs_means: a raw difference of 70.0 but the means 0.81 vs 0.11 differ by 0.7
-- **warn** `tasks[0].results[48].effect_value` effect_vs_means: a raw difference of 71.0 but the means 0.86 vs 0.15 differ by 0.71
-- **warn** `estimates[E2_Table1]` number_not_in_source_row: mean_ref = 0.548 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E2_Table1]` number_not_in_source_row: mean_treat = 1.382 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E5_Table1]` number_not_in_source_row: mean_ref = 0.503 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E5_Table1]` number_not_in_source_row: mean_treat = 1.323 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E8_Table1]` number_not_in_source_row: mean_ref = 0.525 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E8_Table1]` number_not_in_source_row: mean_treat = 1.302 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E10_Table1]` number_not_in_source_row: mean_ref = 0.495 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
-- **warn** `estimates[E10_Table1]` number_not_in_source_row: mean_treat = 0.841 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
-- **warn** `estimates[E11_Table1]` number_not_in_source_row: mean_ref = 0.647 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E11_Table1]` number_not_in_source_row: mean_treat = 0.881 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E13_Table1]` number_not_in_source_row: mean_ref = 10.697 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
-- **warn** `estimates[E13_Table1]` number_not_in_source_row: mean_treat = 9.736 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
-- **warn** `estimates[E14_Table1]` number_not_in_source_row: mean_ref = 10.423 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **warn** `estimates[E14_Table1]` number_not_in_source_row: mean_treat = 8.909 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
-- **info** `exhibits[Table 1].panels[0].rows[0]` exhibit_row_unreferenced: row “Y^C_L” of Table 1 Low education carries coefficients but no estimate cites it
-- **info** `exhibits[Table 1].panels[0].rows[2]` exhibit_row_unreferenced: row “Y^T_L” of Table 1 Low education carries coefficients but no estimate cites it
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:se` number_on_page_not_in_quote: se = 0.084 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:se` number_on_page_not_in_quote: se = 0.122 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:se` number_on_page_not_in_quote: se = 0.084 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:se` number_on_page_not_in_quote: se = 0.078 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:se` number_on_page_not_in_quote: se = 0.114 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:se` number_on_page_not_in_quote: se = 0.089 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:se` number_on_page_not_in_quote: se = 0.085 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:se` number_on_page_not_in_quote: se = 0.123 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[19].effect:se` number_on_page_not_in_quote: se = 0.036 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].effect:se` number_on_page_not_in_quote: se = 0.031 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].effect:se` number_on_page_not_in_quote: se = 0.048 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[25].effect:se` number_on_page_not_in_quote: se = 0.541 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].effect:se` number_on_page_not_in_quote: se = 0.465 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].effect:se` number_on_page_not_in_quote: se = 0.713 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].effect:p_value` number_on_page_not_in_quote: p_value = 0.925 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].effect:p_value` number_on_page_not_in_quote: p_value = 0.221 is on the cited page but not in the quote
+- **warn** `estimates[est_overall_low_main]` number_not_in_source_row: mean_ref = 0.0 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
+- **warn** `estimates[est_overall_high_main]` number_not_in_source_row: mean_ref = 0.548 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_overall_high_main]` number_not_in_source_row: mean_treat = 1.382 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_writing_low_main]` number_not_in_source_row: mean_ref = 0.0 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
+- **warn** `estimates[est_writing_high_main]` number_not_in_source_row: mean_ref = 0.503 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_writing_high_main]` number_not_in_source_row: mean_treat = 1.323 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_content_low_main]` number_not_in_source_row: mean_ref = 0.0 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
+- **warn** `estimates[est_content_high_main]` number_not_in_source_row: mean_ref = 0.525 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_content_high_main]` number_not_in_source_row: mean_treat = 1.302 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_rootcause_low_main]` number_not_in_source_row: mean_ref = 0.495 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
+- **warn** `estimates[est_rootcause_low_main]` number_not_in_source_row: mean_treat = 0.841 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
+- **warn** `estimates[est_rootcause_high_main]` number_not_in_source_row: mean_ref = 0.647 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_rootcause_high_main]` number_not_in_source_row: mean_treat = 0.881 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_duration_low_main]` number_not_in_source_row: mean_ref = 10.697 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
+- **warn** `estimates[est_duration_low_main]` number_not_in_source_row: mean_treat = 9.736 is not in the cited row “Y^T_L - Y^C_L” nor its SE row
+- **warn** `estimates[est_duration_high_main]` number_not_in_source_row: mean_ref = 10.423 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `estimates[est_duration_high_main]` number_not_in_source_row: mean_treat = 8.909 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
+- **warn** `exhibits[Table 1].panels[0].rows[0]` exhibit_row_unreferenced: row “Y^C_L” of Table 1 Low education carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[0].rows[2]` exhibit_row_unreferenced: row “Y^T_L” of Table 1 Low education carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 1].panels[0].header[6]` exhibit_column_unreferenced: column “Follow-up (z-score)” of Table 1 Low education is never cited although the panel is in use
-- **info** `exhibits[Table 1].panels[1].rows[0]` exhibit_row_unreferenced: row “Y^C_H” of Table 1 High education carries coefficients but no estimate cites it
-- **info** `exhibits[Table 1].panels[1].rows[2]` exhibit_row_unreferenced: row “Y^T_H” of Table 1 High education carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[1].rows[0]` exhibit_row_unreferenced: row “Y^C_H” of Table 1 High education carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[1].rows[2]` exhibit_row_unreferenced: row “Y^T_H” of Table 1 High education carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 1].panels[1].header[6]` exhibit_column_unreferenced: column “Follow-up (z-score)” of Table 1 High education is never cited although the panel is in use
-- **info** `exhibits[Table 1].panels[2].rows[0]` exhibit_row_unreferenced: row “Y^C_H - Y^C_L” of Table 1 High vs. Low education carries coefficients but no estimate cites it
-- **info** `exhibits[Table 1].panels[2].rows[2]` exhibit_row_unreferenced: row “Y^T_H - Y^T_L” of Table 1 High vs. Low education carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[2].rows[0]` exhibit_row_unreferenced: row “Y^C_H - Y^C_L” of Table 1 High vs. Low education carries coefficients but no estimate cites it
+- **warn** `exhibits[Table 1].panels[2].rows[2]` exhibit_row_unreferenced: row “Y^T_H - Y^T_L” of Table 1 High vs. Low education carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 1].panels[2].header[6]` exhibit_column_unreferenced: column “Follow-up (z-score)” of Table 1 High vs. Low education is never cited although the panel is in use
-- **warn** `estimates[E3_Table1]` sign_vs_text: effect -0.408 but the sentence says it went up: “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group wi”
+- **warn** `estimates[est_overall_highvslow_main]` sign_vs_text: effect -0.408 but the sentence says it went up: “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group wi”
+- **info** `estimates[est_rootcause_highvslow_main]` no_reference_mean: a difference in the outcome's units with no reference mean printed: no relative change can be read from it
+- …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 9
-- estimands: 24 in both runs, 1 only here, 12 only in r2
-- estimates: 15 stable, 3 with a differing field, 9 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 4/4, arms 13/16
-- design cells over 0 runs and the primary: 32 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+- tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 8 of 8
+- estimands: 23 in both runs, 0 only here, 0 only in r2
+- estimates: 21 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 4/4, arms 15/16
+- design cells over 0 runs and the primary: 31 agree, 2 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[38]`: estimate E19_text: run r2 gives mean_ref=0.66, mean_treat=0.64
-- `tasks[0].results[46]`: estimate E23_FigA5: run r2 gives mean_ref=None, mean_treat=None
-- `tasks[0].results[48]`: estimate E24_FigA5: run r2 gives mean_ref=None, mean_treat=None
-- `tasks[0].arms[0].sample_population_type`: 'general_population' by 2 of 3 readings; also crowdworkers_online_panel (1)
-- `tasks[0].arms[1].sample_population_type`: 'general_population' by 2 of 3 readings; also crowdworkers_online_panel (1)
+- `tasks[0].arms[0].sample_population_type`: 'crowdworkers_online_panel' by 2 of 3 readings; also general_population (1)
+- `tasks[0].arms[1].sample_population_type`: 'crowdworkers_online_panel' by 2 of 3 readings; also general_population (1)

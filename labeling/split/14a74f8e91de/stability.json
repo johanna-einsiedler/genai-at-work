@@ -8,18 +8,18 @@
   "arms_matched": 2,
   "outcomes_primary": 35,
   "outcomes_matched": 35,
-  "estimands_both": 137,
+  "estimands_both": 101,
   "estimands_only_primary": 0,
   "estimands_only_run": 0,
-  "estimates_primary": 153,
-  "estimates_stable": 153,
+  "estimates_primary": 121,
+  "estimates_stable": 121,
   "estimates_differ": 0,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    11,
+    12,
     14
    ],
    "tasks": [
@@ -35,9 +35,8 @@
   "estimands_model_paired": 0,
   "estimands_run_only_missed": 0,
   "design_majority": {
-   "agree": 30,
-   "unsettled": 2,
-   "settled": 2
+   "agree": 31,
+   "settled": 3
   }
  },
  "alignment": {
@@ -49,1101 +48,873 @@
    "T1": "T1"
   },
   "oid_map": {
-   "O_Nbr_Bids": "O_Nbr_Bids",
-   "O_Win_Prob": "O_Win_Prob",
-   "O_Fixed_Percent": "O_Fixed_Percent",
-   "O_Bid_Price": "O_Bid_Price",
-   "O_Completion_Time": "O_Completion_Time",
-   "O_Median_Bid": "O_Median_Bid",
-   "O_Relative_Bid": "O_Relative_Bid",
-   "O_Hourly_Rate": "O_Hourly_Rate",
-   "O_Norm_Monthly_Earnings": "O_Norm_Monthly_Earnings",
-   "O_Overall_Rating_Share": "O_Overall_Rating_Share",
-   "O_Hourly_Rating_Share": "O_Hourly_Rating_Share",
-   "O_Num_Fixed_Proposals": "O_Num_Fixed_Proposals",
-   "O_Fixed_Hiring_Success": "O_Fixed_Hiring_Success",
-   "O_Hourly_Hiring_Success": "O_Hourly_Hiring_Success",
-   "O_Num_New_Jobs": "O_Num_New_Jobs",
-   "O_Num_New_Fixed_Jobs": "O_Num_New_Fixed_Jobs",
-   "O_Num_New_Hourly_Jobs": "O_Num_New_Hourly_Jobs",
-   "O_Monthly_Earnings": "O_Monthly_Earnings",
-   "O_Fixed_Job_Earnings": "O_Fixed_Job_Earnings",
-   "O_Norm_Fixed_Job_Earnings": "O_Norm_Fixed_Job_Earnings",
-   "O_Norm_Hourly_Job_Earnings": "O_Norm_Hourly_Job_Earnings",
-   "O_Median_Completion_Time_Fixed": "O_Median_Completion_Time_Fixed",
-   "O_Relative_Fixed_Completion_Time_Bid": "O_Relative_Fixed_Completion_Time_Bid",
-   "O_Overall_Ratings": "O_Overall_Ratings",
-   "O_Fixed_Job_Ratings": "O_Fixed_Job_Ratings",
-   "O_Share_Fixed_Price_Ratings": "O_Share_Fixed_Price_Ratings",
-   "O_Hourly_Job_Rating": "O_Hourly_Job_Rating",
-   "O_Log_Nbr_Bids": "O_Log_Nbr_Bids",
-   "O_Log_Fixed_Bid_Price": "O_Log_Fixed_Bid_Price",
-   "O_Log_Hourly_Bid_Price": "O_Log_Hourly_Bid_Price",
-   "O_If_Rating": "O_If_Rating",
-   "O_If_Hourly_Rating": "O_If_Hourly_Rating",
-   "O_If_Fixed_Rating": "O_If_Fixed_Rating",
-   "O_Copilot_Usage": "O_Copilot_Usage",
-   "O_Other_AI_Usage": "O_Other_AI_Usage"
+   "O1": "O1",
+   "O2": "O2",
+   "O3": "O3",
+   "O4": "O4",
+   "O5": "O5",
+   "O6": "O6",
+   "O7": "O7",
+   "O8": "O8",
+   "O9": "O9",
+   "O10": "O10",
+   "O11": "O11",
+   "O12": "O12",
+   "O13": "O13",
+   "O14": "O14",
+   "O15": "O15",
+   "O16": "O16",
+   "O17": "O17",
+   "O18": "O18",
+   "O19": "O19",
+   "O20": "O20",
+   "O21": "O21",
+   "O22": "O22",
+   "O23": "O23",
+   "O24": "O24",
+   "O25": "O25",
+   "O26": "O26",
+   "O27": "O27",
+   "O28": "O28",
+   "O29": "O29",
+   "O30": "O30",
+   "O31": "O31",
+   "O32": "O32",
+   "O33": "O33",
+   "O34": "O34",
+   "O35": "O35"
   },
   "estimands": {
-   "E_Monthly_Earnings_All": "E_Monthly_Earnings_All",
-   "E_Monthly_Earnings_Top25": "E_Monthly_Earnings_Top25",
-   "E_Monthly_Earnings_Bot75": "E_Monthly_Earnings_Bot75",
-   "E_Share_Fixed_Price_Ratings_All": "E_Share_Fixed_Price_Ratings_All",
-   "E_Share_Fixed_Price_Ratings_Top25": "E_Share_Fixed_Price_Ratings_Top25",
-   "E_Share_Fixed_Price_Ratings_Bot75": "E_Share_Fixed_Price_Ratings_Bot75",
-   "E_Fixed_Hiring_Success_All": "E_Fixed_Hiring_Success_All",
-   "E_Fixed_Hiring_Success_Top25": "E_Fixed_Hiring_Success_Top25",
-   "E_Fixed_Hiring_Success_Bot75": "E_Fixed_Hiring_Success_Bot75",
-   "E_Log_Hourly_Bid_Price_All": "E_Log_Hourly_Bid_Price_All",
-   "E_Log_Hourly_Bid_Price_Top25": "E_Log_Hourly_Bid_Price_Top25",
-   "E_Log_Hourly_Bid_Price_Bot75": "E_Log_Hourly_Bid_Price_Bot75",
-   "E_Num_New_Fixed_Jobs_All": "E_Num_New_Fixed_Jobs_All",
-   "E_Num_New_Fixed_Jobs_Top25": "E_Num_New_Fixed_Jobs_Top25",
-   "E_Num_New_Fixed_Jobs_Bot75": "E_Num_New_Fixed_Jobs_Bot75",
-   "E_Nbr_Bids_All": "E_Nbr_Bids_All",
-   "E_Nbr_Bids_Top25": "E_Nbr_Bids_Top25",
-   "E_Nbr_Bids_Bot75": "E_Nbr_Bids_Bot75",
-   "E_Overall_Rating_Share_All": "E_Overall_Rating_Share_All",
-   "E_Overall_Rating_Share_Top25": "E_Overall_Rating_Share_Top25",
-   "E_Overall_Rating_Share_Bot75": "E_Overall_Rating_Share_Bot75",
-   "E_A3_RatingShare_PreEarnings": "E_A3_RatingShare_PreEarnings",
-   "E_A3_RatingShare_PreExpertise": "E_A3_RatingShare_PreExpertise",
-   "E_A3_RatingShare_PreFixedJobPct": "E_A3_RatingShare_PreFixedJobPct",
-   "E_A3_RatingShare_PreWordFreq": "E_A3_RatingShare_PreWordFreq",
-   "E_A3_RatingShare_PreAIProf": "E_A3_RatingShare_PreAIProf",
-   "E_A3_RatingShare_PreAIFreq": "E_A3_RatingShare_PreAIFreq",
-   "E_A3_RatingShare_PreUpworkMembership": "E_A3_RatingShare_PreUpworkMembership",
-   "E_A3_RatingShare_PreProfileHourlyRate": "E_A3_RatingShare_PreProfileHourlyRate",
-   "E_A3_RatingShare_PreTenure": "E_A3_RatingShare_PreTenure",
-   "E_A3_RatingShare_PreNbrJobs": "E_A3_RatingShare_PreNbrJobs",
-   "E_A3_RatingShare_PreHourlyAvgDuration": "E_A3_RatingShare_PreHourlyAvgDuration",
-   "E_A3_RatingShare_PreWinProb": "E_A3_RatingShare_PreWinProb",
-   "E_Fixed_Percent_All": "E_Fixed_Percent_All",
-   "E_Fixed_Percent_Top25": "E_Fixed_Percent_Top25",
-   "E_Fixed_Percent_Bot75": "E_Fixed_Percent_Bot75",
-   "E_Overall_Ratings_All": "E_Overall_Ratings_All",
-   "E_Overall_Ratings_Top25": "E_Overall_Ratings_Top25",
-   "E_Overall_Ratings_Bot75": "E_Overall_Ratings_Bot75",
-   "E_Median_Completion_Time_Fixed_All": "E_Median_Completion_Time_Fixed_All",
-   "E_Median_Completion_Time_Fixed_Top25": "E_Median_Completion_Time_Fixed_Top25",
-   "E_Median_Completion_Time_Fixed_Bot75": "E_Median_Completion_Time_Fixed_Bot75",
-   "E_Hourly_Rate_All": "E_Hourly_Rate_All",
-   "E_Hourly_Rate_Top25": "E_Hourly_Rate_Top25",
-   "E_Hourly_Rate_Bot75": "E_Hourly_Rate_Bot75",
-   "E_A3_Hourly_PreEarnings": "E_A3_Hourly_PreEarnings",
-   "E_A3_Hourly_PreExpertise": "E_A3_Hourly_PreExpertise",
-   "E_A3_Hourly_PreFixedJobPct": "E_A3_Hourly_PreFixedJobPct",
-   "E_A3_Hourly_PreWordFreq": "E_A3_Hourly_PreWordFreq",
-   "E_A3_Hourly_PreAIProf": "E_A3_Hourly_PreAIProf",
-   "E_A3_Hourly_PreAIFreq": "E_A3_Hourly_PreAIFreq",
-   "E_A3_Hourly_PreUpworkMembership": "E_A3_Hourly_PreUpworkMembership",
-   "E_A3_Hourly_PreProfileHourlyRate": "E_A3_Hourly_PreProfileHourlyRate",
-   "E_A3_Hourly_PreTenure": "E_A3_Hourly_PreTenure",
-   "E_A3_Hourly_PreNbrJobs": "E_A3_Hourly_PreNbrJobs",
-   "E_A3_Hourly_PreHourlyAvgDuration": "E_A3_Hourly_PreHourlyAvgDuration",
-   "E_A3_Hourly_PreWinProb": "E_A3_Hourly_PreWinProb",
-   "E_Bid_Price_All": "E_Bid_Price_All",
-   "E_Bid_Price_Top25": "E_Bid_Price_Top25",
-   "E_Bid_Price_Bot75": "E_Bid_Price_Bot75",
-   "E_Relative_Bid_All": "E_Relative_Bid_All",
-   "E_Relative_Bid_Top25": "E_Relative_Bid_Top25",
-   "E_Relative_Bid_Bot75": "E_Relative_Bid_Bot75",
-   "E_A3_Relative_PreEarnings": "E_A3_Relative_PreEarnings",
-   "E_A3_Relative_PreExpertise": "E_A3_Relative_PreExpertise",
-   "E_A3_Relative_PreFixedJobPct": "E_A3_Relative_PreFixedJobPct",
-   "E_A3_Relative_PreWordFreq": "E_A3_Relative_PreWordFreq",
-   "E_A3_Relative_PreAIProf": "E_A3_Relative_PreAIProf",
-   "E_A3_Relative_PreAIFreq": "E_A3_Relative_PreAIFreq",
-   "E_A3_Relative_PreUpworkMembership": "E_A3_Relative_PreUpworkMembership",
-   "E_A3_Relative_PreProfileHourlyRate": "E_A3_Relative_PreProfileHourlyRate",
-   "E_A3_Relative_PreTenure": "E_A3_Relative_PreTenure",
-   "E_A3_Relative_PreNbrJobs": "E_A3_Relative_PreNbrJobs",
-   "E_A3_Relative_PreHourlyAvgDuration": "E_A3_Relative_PreHourlyAvgDuration",
-   "E_A3_Relative_PreWinProb": "E_A3_Relative_PreWinProb",
-   "E_If_Hourly_Rating_All": "E_If_Hourly_Rating_All",
-   "E_If_Hourly_Rating_Top25": "E_If_Hourly_Rating_Top25",
-   "E_If_Hourly_Rating_Bot75": "E_If_Hourly_Rating_Bot75",
-   "E_Num_New_Hourly_Jobs_All": "E_Num_New_Hourly_Jobs_All",
-   "E_Num_New_Hourly_Jobs_Top25": "E_Num_New_Hourly_Jobs_Top25",
-   "E_Num_New_Hourly_Jobs_Bot75": "E_Num_New_Hourly_Jobs_Bot75",
-   "E_Copilot_Usage_All": "E_Copilot_Usage_All",
-   "E_Norm_Monthly_Earnings_All": "E_Norm_Monthly_Earnings_All",
-   "E_Norm_Monthly_Earnings_Top25": "E_Norm_Monthly_Earnings_Top25",
-   "E_Norm_Monthly_Earnings_Bot75": "E_Norm_Monthly_Earnings_Bot75",
-   "E_If_Rating_All": "E_If_Rating_All",
-   "E_If_Rating_Top25": "E_If_Rating_Top25",
-   "E_If_Rating_Bot75": "E_If_Rating_Bot75",
-   "E_Hourly_Hiring_Success_All": "E_Hourly_Hiring_Success_All",
-   "E_Hourly_Hiring_Success_Top25": "E_Hourly_Hiring_Success_Top25",
-   "E_Hourly_Hiring_Success_Bot75": "E_Hourly_Hiring_Success_Bot75",
-   "E_Num_Fixed_Proposals_All": "E_Num_Fixed_Proposals_All",
-   "E_Num_Fixed_Proposals_Top25": "E_Num_Fixed_Proposals_Top25",
-   "E_Num_Fixed_Proposals_Bot75": "E_Num_Fixed_Proposals_Bot75",
-   "E_Norm_Hourly_Job_Earnings_All": "E_Norm_Hourly_Job_Earnings_All",
-   "E_Norm_Hourly_Job_Earnings_Top25": "E_Norm_Hourly_Job_Earnings_Top25",
-   "E_Norm_Hourly_Job_Earnings_Bot75": "E_Norm_Hourly_Job_Earnings_Bot75",
-   "E_Relative_Fixed_Completion_Time_Bid_All": "E_Relative_Fixed_Completion_Time_Bid_All",
-   "E_Relative_Fixed_Completion_Time_Bid_Top25": "E_Relative_Fixed_Completion_Time_Bid_Top25",
-   "E_Relative_Fixed_Completion_Time_Bid_Bot75": "E_Relative_Fixed_Completion_Time_Bid_Bot75",
-   "E_Other_AI_Usage_All": "E_Other_AI_Usage_All",
-   "E_Completion_Time_All": "E_Completion_Time_All",
-   "E_Completion_Time_Top25": "E_Completion_Time_Top25",
-   "E_Completion_Time_Bot75": "E_Completion_Time_Bot75",
-   "E_Fixed_Job_Ratings_All": "E_Fixed_Job_Ratings_All",
-   "E_Fixed_Job_Ratings_Top25": "E_Fixed_Job_Ratings_Top25",
-   "E_Fixed_Job_Ratings_Bot75": "E_Fixed_Job_Ratings_Bot75",
-   "E_Num_New_Jobs_All": "E_Num_New_Jobs_All",
-   "E_Num_New_Jobs_Top25": "E_Num_New_Jobs_Top25",
-   "E_Num_New_Jobs_Bot75": "E_Num_New_Jobs_Bot75",
-   "E_Hourly_Job_Rating_All": "E_Hourly_Job_Rating_All",
-   "E_Hourly_Job_Rating_Top25": "E_Hourly_Job_Rating_Top25",
-   "E_Hourly_Job_Rating_Bot75": "E_Hourly_Job_Rating_Bot75",
-   "E_Win_Prob_All": "E_Win_Prob_All",
-   "E_Win_Prob_Top25": "E_Win_Prob_Top25",
-   "E_Win_Prob_Bot75": "E_Win_Prob_Bot75",
-   "E_Log_Fixed_Bid_Price_All": "E_Log_Fixed_Bid_Price_All",
-   "E_Log_Fixed_Bid_Price_Top25": "E_Log_Fixed_Bid_Price_Top25",
-   "E_Log_Fixed_Bid_Price_Bot75": "E_Log_Fixed_Bid_Price_Bot75",
-   "E_Log_Nbr_Bids_All": "E_Log_Nbr_Bids_All",
-   "E_Log_Nbr_Bids_Top25": "E_Log_Nbr_Bids_Top25",
-   "E_Log_Nbr_Bids_Bot75": "E_Log_Nbr_Bids_Bot75",
-   "E_Fixed_Job_Earnings_All": "E_Fixed_Job_Earnings_All",
-   "E_Fixed_Job_Earnings_Top25": "E_Fixed_Job_Earnings_Top25",
-   "E_Fixed_Job_Earnings_Bot75": "E_Fixed_Job_Earnings_Bot75",
-   "E_If_Fixed_Rating_All": "E_If_Fixed_Rating_All",
-   "E_If_Fixed_Rating_Top25": "E_If_Fixed_Rating_Top25",
-   "E_If_Fixed_Rating_Bot75": "E_If_Fixed_Rating_Bot75",
-   "E_Hourly_Rating_Share_All": "E_Hourly_Rating_Share_All",
-   "E_Hourly_Rating_Share_Top25": "E_Hourly_Rating_Share_Top25",
-   "E_Hourly_Rating_Share_Bot75": "E_Hourly_Rating_Share_Bot75",
-   "E_Norm_Fixed_Job_Earnings_All": "E_Norm_Fixed_Job_Earnings_All",
-   "E_Norm_Fixed_Job_Earnings_Top25": "E_Norm_Fixed_Job_Earnings_Top25",
-   "E_Norm_Fixed_Job_Earnings_Bot75": "E_Norm_Fixed_Job_Earnings_Bot75",
-   "E_Median_Bid_All": "E_Median_Bid_All",
-   "E_Median_Bid_Top25": "E_Median_Bid_Top25",
-   "E_Median_Bid_Bot75": "E_Median_Bid_Bot75"
+   "E25": "E25",
+   "E26": "E26",
+   "E27": "E27",
+   "E82": "E82",
+   "E83": "E83",
+   "E84": "E84",
+   "E28": "E28",
+   "E29": "E29",
+   "E30": "E30",
+   "E61": "E61",
+   "E62": "E62",
+   "E63": "E63",
+   "E37": "E37",
+   "E38": "E38",
+   "E39": "E39",
+   "E16": "E16",
+   "E17": "E17",
+   "E18": "E18",
+   "E1": "E1",
+   "E2": "E2",
+   "E3": "E3",
+   "E97": "E97",
+   "E98": "E98",
+   "E99": "E99",
+   "E58": "E58",
+   "E59": "E59",
+   "E60": "E60",
+   "E67": "E67",
+   "E68": "E68",
+   "E69": "E69",
+   "E79": "E79",
+   "E80": "E80",
+   "E81": "E81",
+   "E22": "E22",
+   "E23": "E23",
+   "E24": "E24",
+   "E52": "E52",
+   "E53": "E53",
+   "E54": "E54",
+   "E13": "E13",
+   "E14": "E14",
+   "E15": "E15",
+   "E40": "E40",
+   "E41": "E41",
+   "E42": "E42",
+   "E19": "E19",
+   "E20": "E20",
+   "E21": "E21",
+   "E34": "E34",
+   "E35": "E35",
+   "E36": "E36",
+   "E10": "E10",
+   "E11": "E11",
+   "E12": "E12",
+   "E76": "E76",
+   "E77": "E77",
+   "E78": "E78",
+   "E31": "E31",
+   "E32": "E32",
+   "E33": "E33",
+   "E101": "E101",
+   "E70": "E70",
+   "E71": "E71",
+   "E72": "E72",
+   "E46": "E46",
+   "E47": "E47",
+   "E48": "E48",
+   "E85": "E85",
+   "E86": "E86",
+   "E87": "E87",
+   "E100": "E100",
+   "E94": "E94",
+   "E95": "E95",
+   "E96": "E96",
+   "E73": "E73",
+   "E74": "E74",
+   "E75": "E75",
+   "E7": "E7",
+   "E8": "E8",
+   "E9": "E9",
+   "E4": "E4",
+   "E5": "E5",
+   "E6": "E6",
+   "E91": "E91",
+   "E92": "E92",
+   "E93": "E93",
+   "E55": "E55",
+   "E56": "E56",
+   "E57": "E57",
+   "E43": "E43",
+   "E44": "E44",
+   "E45": "E45",
+   "E88": "E88",
+   "E89": "E89",
+   "E90": "E90",
+   "E64": "E64",
+   "E65": "E65",
+   "E66": "E66",
+   "E49": "E49",
+   "E50": "E50",
+   "E51": "E51"
   },
   "estimands_only_primary": [],
   "estimands_only_run": []
  },
  "estimates": {
-  "est_E_Nbr_Bids_All": {
+  "E1_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Nbr_Bids_All",
+   "run_estimate": "E1_1",
    "other_estimand": false
   },
-  "est_E_Nbr_Bids_Top25": {
+  "E2_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Nbr_Bids_Top25",
+   "run_estimate": "E2_1",
    "other_estimand": false
   },
-  "est_E_Nbr_Bids_Bot75": {
+  "E3_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Nbr_Bids_Bot75",
+   "run_estimate": "E3_1",
    "other_estimand": false
   },
-  "est_E_Win_Prob_All": {
+  "E4_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Win_Prob_All",
+   "run_estimate": "E4_1",
    "other_estimand": false
   },
-  "est_E_Win_Prob_Top25": {
+  "E5_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Win_Prob_Top25",
+   "run_estimate": "E5_1",
    "other_estimand": false
   },
-  "est_E_Win_Prob_Bot75": {
+  "E6_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Win_Prob_Bot75",
+   "run_estimate": "E6_1",
    "other_estimand": false
   },
-  "est_E_Fixed_Percent_All_main": {
+  "E7_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Percent_All_main",
+   "run_estimate": "E7_1",
    "other_estimand": false
   },
-  "est_E_Fixed_Percent_All_rob": {
+  "E7_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Percent_All_rob",
+   "run_estimate": "E7_2",
    "other_estimand": false
   },
-  "est_E_Fixed_Percent_Top25_main": {
+  "E8_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Percent_Top25_main",
+   "run_estimate": "E8_1",
    "other_estimand": false
   },
-  "est_E_Fixed_Percent_Top25_rob": {
+  "E8_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Percent_Top25_rob",
+   "run_estimate": "E8_2",
    "other_estimand": false
   },
-  "est_E_Fixed_Percent_Bot75_main": {
+  "E9_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Percent_Bot75_main",
+   "run_estimate": "E9_1",
    "other_estimand": false
   },
-  "est_E_Fixed_Percent_Bot75_rob": {
+  "E9_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Percent_Bot75_rob",
+   "run_estimate": "E9_2",
    "other_estimand": false
   },
-  "est_E_Bid_Price_All": {
+  "E10_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Bid_Price_All",
+   "run_estimate": "E10_1",
    "other_estimand": false
   },
-  "est_E_Bid_Price_Top25": {
+  "E11_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Bid_Price_Top25",
+   "run_estimate": "E11_1",
    "other_estimand": false
   },
-  "est_E_Bid_Price_Bot75": {
+  "E12_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Bid_Price_Bot75",
+   "run_estimate": "E12_1",
    "other_estimand": false
   },
-  "est_E_Completion_Time_All_main": {
+  "E13_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Completion_Time_All_main",
+   "run_estimate": "E13_1",
    "other_estimand": false
   },
-  "est_E_Completion_Time_All_rob": {
+  "E13_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Completion_Time_All_rob",
+   "run_estimate": "E13_2",
    "other_estimand": false
   },
-  "est_E_Completion_Time_Top25_main": {
+  "E14_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Completion_Time_Top25_main",
+   "run_estimate": "E14_1",
    "other_estimand": false
   },
-  "est_E_Completion_Time_Top25_rob": {
+  "E14_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Completion_Time_Top25_rob",
+   "run_estimate": "E14_2",
    "other_estimand": false
   },
-  "est_E_Completion_Time_Bot75_main": {
+  "E15_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Completion_Time_Bot75_main",
+   "run_estimate": "E15_1",
    "other_estimand": false
   },
-  "est_E_Completion_Time_Bot75_rob": {
+  "E15_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Completion_Time_Bot75_rob",
+   "run_estimate": "E15_2",
    "other_estimand": false
   },
-  "est_E_Median_Bid_All_main": {
+  "E16_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Median_Bid_All_main",
+   "run_estimate": "E16_1",
    "other_estimand": false
   },
-  "est_E_Median_Bid_All_rob": {
+  "E16_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Median_Bid_All_rob",
+   "run_estimate": "E16_2",
    "other_estimand": false
   },
-  "est_E_Median_Bid_Top25_main": {
+  "E17_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Median_Bid_Top25_main",
+   "run_estimate": "E17_1",
    "other_estimand": false
   },
-  "est_E_Median_Bid_Top25_rob": {
+  "E17_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Median_Bid_Top25_rob",
+   "run_estimate": "E17_2",
    "other_estimand": false
   },
-  "est_E_Median_Bid_Bot75_main": {
+  "E18_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Median_Bid_Bot75_main",
+   "run_estimate": "E18_1",
    "other_estimand": false
   },
-  "est_E_Median_Bid_Bot75_rob": {
+  "E18_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Median_Bid_Bot75_rob",
+   "run_estimate": "E18_2",
    "other_estimand": false
   },
-  "est_E_Relative_Bid_All_main": {
+  "E19_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Relative_Bid_All_main",
+   "run_estimate": "E19_1",
    "other_estimand": false
   },
-  "est_E_Relative_Bid_All_rob": {
+  "E19_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Relative_Bid_All_rob",
+   "run_estimate": "E19_2",
    "other_estimand": false
   },
-  "est_E_Relative_Bid_Top25_main": {
+  "E20_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Relative_Bid_Top25_main",
+   "run_estimate": "E20_1",
    "other_estimand": false
   },
-  "est_E_Relative_Bid_Top25_rob": {
+  "E20_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Relative_Bid_Top25_rob",
+   "run_estimate": "E20_2",
    "other_estimand": false
   },
-  "est_E_Relative_Bid_Bot75_main": {
+  "E21_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Relative_Bid_Bot75_main",
+   "run_estimate": "E21_1",
    "other_estimand": false
   },
-  "est_E_Relative_Bid_Bot75_rob": {
+  "E21_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Relative_Bid_Bot75_rob",
+   "run_estimate": "E21_2",
    "other_estimand": false
   },
-  "est_E_Hourly_Rate_All_main": {
+  "E22_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rate_All_main",
+   "run_estimate": "E22_1",
    "other_estimand": false
   },
-  "est_E_Hourly_Rate_All_rob": {
+  "E22_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rate_All_rob",
+   "run_estimate": "E22_2",
    "other_estimand": false
   },
-  "est_E_Hourly_Rate_Top25_main": {
+  "E23_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rate_Top25_main",
+   "run_estimate": "E23_1",
    "other_estimand": false
   },
-  "est_E_Hourly_Rate_Top25_rob": {
+  "E23_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rate_Top25_rob",
+   "run_estimate": "E23_2",
    "other_estimand": false
   },
-  "est_E_Hourly_Rate_Bot75_main": {
+  "E24_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rate_Bot75_main",
+   "run_estimate": "E24_1",
    "other_estimand": false
   },
-  "est_E_Hourly_Rate_Bot75_rob": {
+  "E24_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rate_Bot75_rob",
+   "run_estimate": "E24_2",
    "other_estimand": false
   },
-  "est_E_Norm_Monthly_Earnings_All": {
+  "E25_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Norm_Monthly_Earnings_All",
+   "run_estimate": "E25_1",
    "other_estimand": false
   },
-  "est_E_Norm_Monthly_Earnings_Top25": {
+  "E25_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Norm_Monthly_Earnings_Top25",
+   "run_estimate": "E25_2",
    "other_estimand": false
   },
-  "est_E_Norm_Monthly_Earnings_Bot75": {
+  "E26_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Norm_Monthly_Earnings_Bot75",
+   "run_estimate": "E26_1",
    "other_estimand": false
   },
-  "est_E_Overall_Rating_Share_All_main": {
+  "E26_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Overall_Rating_Share_All_main",
+   "run_estimate": "E26_2",
    "other_estimand": false
   },
-  "est_E_Overall_Rating_Share_All_rob": {
+  "E27_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Overall_Rating_Share_All_rob",
+   "run_estimate": "E27_1",
    "other_estimand": false
   },
-  "est_E_Overall_Rating_Share_Top25_main": {
+  "E27_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Overall_Rating_Share_Top25_main",
+   "run_estimate": "E27_2",
    "other_estimand": false
   },
-  "est_E_Overall_Rating_Share_Top25_rob": {
+  "E28_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Overall_Rating_Share_Top25_rob",
+   "run_estimate": "E28_1",
    "other_estimand": false
   },
-  "est_E_Overall_Rating_Share_Bot75_main": {
+  "E28_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Overall_Rating_Share_Bot75_main",
+   "run_estimate": "E28_2",
    "other_estimand": false
   },
-  "est_E_Overall_Rating_Share_Bot75_rob": {
+  "E29_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Overall_Rating_Share_Bot75_rob",
+   "run_estimate": "E29_1",
    "other_estimand": false
   },
-  "est_E_Hourly_Rating_Share_All": {
+  "E29_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rating_Share_All",
+   "run_estimate": "E29_2",
    "other_estimand": false
   },
-  "est_E_Hourly_Rating_Share_Top25": {
+  "E30_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rating_Share_Top25",
+   "run_estimate": "E30_1",
    "other_estimand": false
   },
-  "est_E_Hourly_Rating_Share_Bot75": {
+  "E30_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Rating_Share_Bot75",
+   "run_estimate": "E30_2",
    "other_estimand": false
   },
-  "est_E_Num_Fixed_Proposals_All": {
+  "E31_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Num_Fixed_Proposals_All",
+   "run_estimate": "E31_1",
    "other_estimand": false
   },
-  "est_E_Num_Fixed_Proposals_Top25": {
+  "E32_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Num_Fixed_Proposals_Top25",
+   "run_estimate": "E32_1",
    "other_estimand": false
   },
-  "est_E_Num_Fixed_Proposals_Bot75": {
+  "E33_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Num_Fixed_Proposals_Bot75",
+   "run_estimate": "E33_1",
    "other_estimand": false
   },
-  "est_E_Fixed_Hiring_Success_All": {
+  "E34_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Hiring_Success_All",
+   "run_estimate": "E34_1",
    "other_estimand": false
   },
-  "est_E_Fixed_Hiring_Success_Top25": {
+  "E35_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Hiring_Success_Top25",
+   "run_estimate": "E35_1",
    "other_estimand": false
   },
-  "est_E_Fixed_Hiring_Success_Bot75": {
+  "E36_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Fixed_Hiring_Success_Bot75",
+   "run_estimate": "E36_1",
    "other_estimand": false
   },
-  "est_E_Hourly_Hiring_Success_All": {
+  "E37_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E_Hourly_Hiring_Success_All",
+   "run_estimate": "E37_1",
    "other_estimand": false
   },
-  "est_hourly_hiring_success_top25": {
+  "E38_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_hourly_hiring_success_top25",
+   "run_estimate": "E38_1",
    "other_estimand": false
   },
-  "est_hourly_hiring_success_bot75": {
+  "E39_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_hourly_hiring_success_bot75",
+   "run_estimate": "E39_1",
    "other_estimand": false
   },
-  "est_num_new_jobs_all": {
+  "E40_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_jobs_all",
+   "run_estimate": "E40_1",
    "other_estimand": false
   },
-  "est_num_new_jobs_top25": {
+  "est_E41_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_jobs_top25",
+   "run_estimate": "est_E41_1",
    "other_estimand": false
   },
-  "est_num_new_jobs_bot75": {
+  "est_E42_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_jobs_bot75",
+   "run_estimate": "est_E42_1",
    "other_estimand": false
   },
-  "est_num_new_fixed_jobs_all": {
+  "est_E43_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_fixed_jobs_all",
+   "run_estimate": "est_E43_1",
    "other_estimand": false
   },
-  "est_num_new_fixed_jobs_top25": {
+  "est_E44_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_fixed_jobs_top25",
+   "run_estimate": "est_E44_1",
    "other_estimand": false
   },
-  "est_num_new_fixed_jobs_bot75": {
+  "est_E45_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_fixed_jobs_bot75",
+   "run_estimate": "est_E45_1",
    "other_estimand": false
   },
-  "est_num_new_hourly_jobs_all": {
+  "est_E46_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_hourly_jobs_all",
+   "run_estimate": "est_E46_1",
    "other_estimand": false
   },
-  "est_num_new_hourly_jobs_top25": {
+  "est_E47_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_hourly_jobs_top25",
+   "run_estimate": "est_E47_1",
    "other_estimand": false
   },
-  "est_num_new_hourly_jobs_bot75": {
+  "est_E48_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_num_new_hourly_jobs_bot75",
+   "run_estimate": "est_E48_1",
    "other_estimand": false
   },
-  "est_monthly_earnings_all": {
+  "est_E49_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_monthly_earnings_all",
+   "run_estimate": "est_E49_1",
    "other_estimand": false
   },
-  "est_monthly_earnings_top25": {
+  "est_E50_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_monthly_earnings_top25",
+   "run_estimate": "est_E50_1",
    "other_estimand": false
   },
-  "est_monthly_earnings_bot75": {
+  "est_E51_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_monthly_earnings_bot75",
+   "run_estimate": "est_E51_1",
    "other_estimand": false
   },
-  "est_fixed_job_earnings_all": {
+  "est_E52_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_fixed_job_earnings_all",
+   "run_estimate": "est_E52_1",
    "other_estimand": false
   },
-  "est_fixed_job_earnings_top25": {
+  "est_E53_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_fixed_job_earnings_top25",
+   "run_estimate": "est_E53_1",
    "other_estimand": false
   },
-  "est_fixed_job_earnings_bot75": {
+  "est_E54_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_fixed_job_earnings_bot75",
+   "run_estimate": "est_E54_1",
    "other_estimand": false
   },
-  "est_norm_fixed_job_earnings_all": {
+  "est_E55_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_norm_fixed_job_earnings_all",
+   "run_estimate": "est_E55_1",
    "other_estimand": false
   },
-  "est_norm_fixed_job_earnings_top25": {
+  "est_E56_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_norm_fixed_job_earnings_top25",
+   "run_estimate": "est_E56_1",
    "other_estimand": false
   },
-  "est_norm_fixed_job_earnings_bot75": {
+  "est_E57_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_norm_fixed_job_earnings_bot75",
+   "run_estimate": "est_E57_1",
    "other_estimand": false
   },
-  "est_norm_hourly_job_earnings_all": {
+  "est_E58_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_norm_hourly_job_earnings_all",
+   "run_estimate": "est_E58_1",
    "other_estimand": false
   },
-  "est_norm_hourly_job_earnings_top25": {
+  "est_E59_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_norm_hourly_job_earnings_top25",
+   "run_estimate": "est_E59_1",
    "other_estimand": false
   },
-  "est_norm_hourly_job_earnings_bot75": {
+  "est_E60_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_norm_hourly_job_earnings_bot75",
+   "run_estimate": "est_E60_1",
    "other_estimand": false
   },
-  "est_median_completion_time_fixed_all": {
+  "est_E61_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_median_completion_time_fixed_all",
+   "run_estimate": "est_E61_1",
    "other_estimand": false
   },
-  "est_median_completion_time_fixed_top25": {
+  "est_E62_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_median_completion_time_fixed_top25",
+   "run_estimate": "est_E62_1",
    "other_estimand": false
   },
-  "est_median_completion_time_fixed_bot75": {
+  "est_E63_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_median_completion_time_fixed_bot75",
+   "run_estimate": "est_E63_1",
    "other_estimand": false
   },
-  "est_relative_fixed_completion_time_bid_all": {
+  "est_E64_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_relative_fixed_completion_time_bid_all",
+   "run_estimate": "est_E64_1",
    "other_estimand": false
   },
-  "est_relative_fixed_completion_time_bid_top25": {
+  "est_E65_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_relative_fixed_completion_time_bid_top25",
+   "run_estimate": "est_E65_1",
    "other_estimand": false
   },
-  "est_relative_fixed_completion_time_bid_bot75": {
+  "est_E66_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_relative_fixed_completion_time_bid_bot75",
+   "run_estimate": "est_E66_1",
    "other_estimand": false
   },
-  "est_overall_ratings_all": {
+  "est_E67_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_overall_ratings_all",
+   "run_estimate": "est_E67_1",
    "other_estimand": false
   },
-  "est_overall_ratings_top25": {
+  "est_E68_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_overall_ratings_top25",
+   "run_estimate": "est_E68_1",
    "other_estimand": false
   },
-  "est_overall_ratings_bot75": {
+  "est_E69_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_overall_ratings_bot75",
+   "run_estimate": "est_E69_1",
    "other_estimand": false
   },
-  "est_fixed_job_ratings_all": {
+  "est_E70_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_fixed_job_ratings_all",
+   "run_estimate": "est_E70_1",
    "other_estimand": false
   },
-  "est_fixed_job_ratings_top25": {
+  "est_E71_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_fixed_job_ratings_top25",
+   "run_estimate": "est_E71_1",
    "other_estimand": false
   },
-  "est_fixed_job_ratings_bot75": {
+  "est_E72_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_fixed_job_ratings_bot75",
+   "run_estimate": "est_E72_1",
    "other_estimand": false
   },
-  "est_share_fixed_price_ratings_all": {
+  "est_E73_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_share_fixed_price_ratings_all",
+   "run_estimate": "est_E73_1",
    "other_estimand": false
   },
-  "est_share_fixed_price_ratings_top25": {
+  "est_E74_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_share_fixed_price_ratings_top25",
+   "run_estimate": "est_E74_1",
    "other_estimand": false
   },
-  "est_share_fixed_price_ratings_bot75": {
+  "est_E75_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_share_fixed_price_ratings_bot75",
+   "run_estimate": "est_E75_1",
    "other_estimand": false
   },
-  "est_hourly_job_rating_all": {
+  "est_E76_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_hourly_job_rating_all",
+   "run_estimate": "est_E76_1",
    "other_estimand": false
   },
-  "est_hourly_job_rating_top25": {
+  "est_E77_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_hourly_job_rating_top25",
+   "run_estimate": "est_E77_1",
    "other_estimand": false
   },
-  "est_A6_Hourly_Bot75": {
+  "est_E78_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A6_Hourly_Bot75",
+   "run_estimate": "est_E78_1",
    "other_estimand": false
   },
-  "est_A7_NbrBids_All": {
+  "est_E79_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_NbrBids_All",
+   "run_estimate": "est_E79_1",
    "other_estimand": false
   },
-  "est_A7_NbrBids_Top25": {
+  "est_E80_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_NbrBids_Top25",
+   "run_estimate": "est_E80_1",
    "other_estimand": false
   },
-  "est_A7_NbrBids_Bot75": {
+  "est_E81_A6": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_NbrBids_Bot75",
+   "run_estimate": "est_E81_A6",
    "other_estimand": false
   },
-  "est_A7_FixedBid_All": {
+  "est_E82_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_FixedBid_All",
+   "run_estimate": "est_E82_A7",
    "other_estimand": false
   },
-  "est_A7_FixedBid_Top25": {
+  "est_E83_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_FixedBid_Top25",
+   "run_estimate": "est_E83_A7",
    "other_estimand": false
   },
-  "est_A7_FixedBid_Bot75": {
+  "est_E84_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_FixedBid_Bot75",
+   "run_estimate": "est_E84_A7",
    "other_estimand": false
   },
-  "est_A7_HourlyBid_All": {
+  "est_E85_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_HourlyBid_All",
+   "run_estimate": "est_E85_A7",
    "other_estimand": false
   },
-  "est_A7_HourlyBid_Top25": {
+  "est_E86_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_HourlyBid_Top25",
+   "run_estimate": "est_E86_A7",
    "other_estimand": false
   },
-  "est_A7_HourlyBid_Bot75": {
+  "est_E87_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A7_HourlyBid_Bot75",
+   "run_estimate": "est_E87_A7",
    "other_estimand": false
   },
-  "est_A8_IfRating_All": {
+  "est_E88_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfRating_All",
+   "run_estimate": "est_E88_A7",
    "other_estimand": false
   },
-  "est_A8_IfRating_Top25": {
+  "est_E89_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfRating_Top25",
+   "run_estimate": "est_E89_A7",
    "other_estimand": false
   },
-  "est_A8_IfRating_Bot75": {
+  "est_E90_A7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfRating_Bot75",
+   "run_estimate": "est_E90_A7",
    "other_estimand": false
   },
-  "est_A8_IfHourlyRating_All": {
+  "est_E91_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfHourlyRating_All",
+   "run_estimate": "est_E91_A8",
    "other_estimand": false
   },
-  "est_A8_IfHourlyRating_Top25": {
+  "est_E92_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfHourlyRating_Top25",
+   "run_estimate": "est_E92_A8",
    "other_estimand": false
   },
-  "est_A8_IfHourlyRating_Bot75": {
+  "est_E93_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfHourlyRating_Bot75",
+   "run_estimate": "est_E93_A8",
    "other_estimand": false
   },
-  "est_A8_IfFixedRating_All": {
+  "est_E94_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfFixedRating_All",
+   "run_estimate": "est_E94_A8",
    "other_estimand": false
   },
-  "est_A8_IfFixedRating_Top25": {
+  "est_E95_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfFixedRating_Top25",
+   "run_estimate": "est_E95_A8",
    "other_estimand": false
   },
-  "est_A8_IfFixedRating_Bot75": {
+  "est_E96_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A8_IfFixedRating_Bot75",
+   "run_estimate": "est_E96_A8",
    "other_estimand": false
   },
-  "est_A3_Hourly_PreEarnings": {
+  "est_E97_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A3_Hourly_PreEarnings",
+   "run_estimate": "est_E97_A8",
    "other_estimand": false
   },
-  "est_A3_Relative_PreEarnings": {
+  "est_E98_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A3_Relative_PreEarnings",
+   "run_estimate": "est_E98_A8",
    "other_estimand": false
   },
-  "est_A3_RatingShare_PreEarnings": {
+  "est_E99_A8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreEarnings",
+   "run_estimate": "est_E99_A8",
    "other_estimand": false
   },
-  "est_A3_Hourly_PreExpertise": {
+  "est_E101_text": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_A3_Hourly_PreExpertise",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreExpertise": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreExpertise",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreExpertise": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreExpertise",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreFixedJobPct": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreFixedJobPct",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreFixedJobPct": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreFixedJobPct",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreFixedJobPct": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreFixedJobPct",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreWordFreq": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreWordFreq",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreWordFreq": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreWordFreq",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreWordFreq": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreWordFreq",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreAIProf": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreAIProf",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreAIProf": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreAIProf",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreAIProf": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreAIProf",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreAIFreq": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreAIFreq",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreAIFreq": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreAIFreq",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreAIFreq": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreAIFreq",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreUpworkMembership": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreUpworkMembership",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreUpworkMembership": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreUpworkMembership",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreUpworkMembership": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreUpworkMembership",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreProfileHourlyRate": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreProfileHourlyRate",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreProfileHourlyRate": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreProfileHourlyRate",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreProfileHourlyRate": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreProfileHourlyRate",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreTenure": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreTenure",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreTenure": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreTenure",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreTenure": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreTenure",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreNbrJobs": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreNbrJobs",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreNbrJobs": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreNbrJobs",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreNbrJobs": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreNbrJobs",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreHourlyAvgDuration": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreHourlyAvgDuration",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreHourlyAvgDuration": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreHourlyAvgDuration",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreHourlyAvgDuration": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreHourlyAvgDuration",
-   "other_estimand": false
-  },
-  "est_A3_Hourly_PreWinProb": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Hourly_PreWinProb",
-   "other_estimand": false
-  },
-  "est_A3_Relative_PreWinProb": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_Relative_PreWinProb",
-   "other_estimand": false
-  },
-  "est_A3_RatingShare_PreWinProb": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "est_A3_RatingShare_PreWinProb",
+   "run_estimate": "est_E101_text",
    "other_estimand": false
   }
  },
@@ -1172,10 +943,10 @@
    "data_source": [
     [
      "experimental_data",
-     "online_freelancing_data"
+     "online_freelancing_data",
+     "worker_household_survey"
     ],
     [
-     "experimental_data",
      "online_freelancing_data",
      "worker_household_survey"
     ]
@@ -1201,7 +972,7 @@
     "yes"
    ],
    "focus_topic": [
-    "productivity",
+    "other",
     "other"
    ],
    "focus_topic_secondary": [
@@ -1224,8 +995,8 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "writing",
-     "writing"
+     null,
+     null
     ],
     "soc_major_group": [
      "not_applicable",
@@ -1317,8 +1088,7 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 30,
-  "unsettled": 2,
-  "settled": 2
+  "agree": 31,
+  "settled": 3
  }
 }
