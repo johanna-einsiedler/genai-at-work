@@ -1,0 +1,709 @@
+{
+ "release": "dashboard-pilot-fac17111-v3",
+ "n_studies": 109,
+ "rows": [
+  "headline",
+  "main",
+  "all"
+ ],
+ "measures": {
+  "percent": [
+   "strip",
+   "table"
+  ],
+  "direction": [
+   "direction",
+   "table"
+  ],
+  "studies": [
+   "bars",
+   "table"
+  ]
+ },
+ "examples": [
+  {
+   "q": "What does the AI change, by kind of outcome?",
+   "request": {
+    "measure": "percent",
+    "group_by": "outcome_kind"
+   }
+  },
+  {
+   "q": "In how many studies does the AI save time?",
+   "request": {
+    "measure": "direction",
+    "outcome": "productivity_time",
+    "group_by": "task_label"
+   }
+  },
+  {
+   "q": "Is the time saved different for experts and novices?",
+   "request": {
+    "measure": "percent",
+    "outcome": "productivity_time",
+    "group_by": "sample_expertise"
+   }
+  },
+  {
+   "q": "Does output quality improve more in randomised studies?",
+   "request": {
+    "measure": "direction",
+    "outcome": "productivity_quality",
+    "group_by": "research_design"
+   }
+  },
+  {
+   "q": "How many studies were preregistered?",
+   "request": {
+    "measure": "studies",
+    "group_by": "preregistered"
+   }
+  },
+  {
+   "q": "Time saved when the AI acts as an agent",
+   "request": {
+    "measure": "percent",
+    "outcome": "productivity_time",
+    "where": [
+     {
+      "field": "is_agentic",
+      "in": [
+       "agentic"
+      ]
+     }
+    ],
+    "group_by": "task_label"
+   }
+  }
+ ],
+ "fields": {
+  "outcome_kind": {
+   "label": "Kind of outcome",
+   "level": "outcome",
+   "values": [
+    {
+     "v": "productivity_quality",
+     "label": "Output quality",
+     "studies": 80
+    },
+    {
+     "v": "productivity_time",
+     "label": "Time saved",
+     "studies": 72
+    },
+    {
+     "v": "secondary_outcome",
+     "label": "Secondary outcome",
+     "studies": 38
+    },
+    {
+     "v": "adoption_usage",
+     "label": "Adoption or usage of the AI",
+     "studies": 13
+    },
+    {
+     "v": "performance_dispersion",
+     "label": "Performance dispersion",
+     "studies": 9
+    },
+    {
+     "v": "output_diversity",
+     "label": "Output diversity",
+     "studies": 4
+    },
+    {
+     "v": "employment_hiring",
+     "label": "Employment or hiring",
+     "studies": 3
+    },
+    {
+     "v": "wages_earnings",
+     "label": "Wages or earnings",
+     "studies": 3
+    },
+    {
+     "v": "application_volume",
+     "label": "Application volume",
+     "studies": 1
+    },
+    {
+     "v": "attention received",
+     "label": "Attention received",
+     "studies": 1
+    },
+    {
+     "v": "attrition",
+     "label": "Attrition",
+     "studies": 1
+    },
+    {
+     "v": "centrality",
+     "label": "Centrality",
+     "studies": 1
+    },
+    {
+     "v": "collaboration volume",
+     "label": "Collaboration volume",
+     "studies": 1
+    },
+    {
+     "v": "cost",
+     "label": "Cost",
+     "studies": 1
+    },
+    {
+     "v": "cost-per-click",
+     "label": "Cost-per-click",
+     "studies": 1
+    },
+    {
+     "v": "creativity",
+     "label": "Creativity",
+     "studies": 1
+    },
+    {
+     "v": "efficiency",
+     "label": "Efficiency",
+     "studies": 1
+    },
+    {
+     "v": "elaboration",
+     "label": "Elaboration",
+     "studies": 1
+    },
+    {
+     "v": "engagement",
+     "label": "Engagement",
+     "studies": 1
+    },
+    {
+     "v": "experimental attrition",
+     "label": "Experimental attrition",
+     "studies": 1
+    },
+    {
+     "v": "exploration",
+     "label": "Exploration",
+     "studies": 1
+    },
+    {
+     "v": "feedback received",
+     "label": "Feedback received",
+     "studies": 1
+    },
+    {
+     "v": "innovative work behaviour",
+     "label": "Innovative work behaviour",
+     "studies": 1
+    },
+    {
+     "v": "interaction quality",
+     "label": "Interaction quality",
+     "studies": 1
+    },
+    {
+     "v": "interaction quantity",
+     "label": "Interaction quantity",
+     "studies": 1
+    },
+    {
+     "v": "market_breadth",
+     "label": "Market breadth",
+     "studies": 1
+    },
+    {
+     "v": "matching accuracy",
+     "label": "Matching accuracy",
+     "studies": 1
+    },
+    {
+     "v": "metadata completeness",
+     "label": "Metadata completeness",
+     "studies": 1
+    },
+    {
+     "v": "network centrality",
+     "label": "Network centrality",
+     "studies": 1
+    },
+    {
+     "v": "participation",
+     "label": "Participation",
+     "studies": 1
+    },
+    {
+     "v": "perceived relevance",
+     "label": "Perceived relevance",
+     "studies": 1
+    },
+    {
+     "v": "profit",
+     "label": "Profit",
+     "studies": 1
+    },
+    {
+     "v": "proposed_duration",
+     "label": "Proposed duration",
+     "studies": 1
+    },
+    {
+     "v": "self-assessed performance",
+     "label": "Self-assessed performance",
+     "studies": 1
+    },
+    {
+     "v": "task_related_content",
+     "label": "Task related content",
+     "studies": 1
+    },
+    {
+     "v": "task_shift",
+     "label": "Task shift",
+     "studies": 1
+    },
+    {
+     "v": "text complexity",
+     "label": "Text complexity",
+     "studies": 1
+    },
+    {
+     "v": "trading_decision",
+     "label": "Trading decision",
+     "studies": 1
+    },
+    {
+     "v": "trading_volume",
+     "label": "Trading volume",
+     "studies": 1
+    },
+    {
+     "v": "trust behavior",
+     "label": "Trust behavior",
+     "studies": 1
+    },
+    {
+     "v": "work adaptability",
+     "label": "Work adaptability",
+     "studies": 1
+    },
+    {
+     "v": "work characteristics",
+     "label": "Work characteristics",
+     "studies": 1
+    }
+   ]
+  },
+  "task_label": {
+   "label": "Task",
+   "level": "task",
+   "values": [
+    {
+     "v": "thinking_creatively",
+     "label": "Thinking creatively",
+     "studies": 22
+    },
+    {
+     "v": "writing_editing",
+     "label": "Writing & editing",
+     "studies": 22
+    },
+    {
+     "v": "analytical_problem_solving",
+     "label": "Analytical problem solving",
+     "studies": 15
+    },
+    {
+     "v": "bundle",
+     "label": "Bundle of tasks",
+     "studies": 14
+    },
+    {
+     "v": "general_work",
+     "label": "General work",
+     "studies": 13
+    },
+    {
+     "v": "programming",
+     "label": "Programming",
+     "studies": 13
+    },
+    {
+     "v": "evaluating_classifying",
+     "label": "Evaluating & classifying",
+     "studies": 5
+    },
+    {
+     "v": "finding_information",
+     "label": "Finding information",
+     "studies": 5
+    },
+    {
+     "v": "other",
+     "label": "Other",
+     "studies": 4
+    },
+    {
+     "v": "planning",
+     "label": "Planning",
+     "studies": 4
+    },
+    {
+     "v": "customer_interaction",
+     "label": "Customer interaction",
+     "studies": 3
+    },
+    {
+     "v": "translation",
+     "label": "Translation",
+     "studies": 3
+    },
+    {
+     "v": "data_analysis",
+     "label": "Data analysis",
+     "studies": 1
+    },
+    {
+     "v": "physical_manual_tasks",
+     "label": "Physical & manual tasks",
+     "studies": 1
+    }
+   ]
+  },
+  "ai_role": {
+   "label": "AI role",
+   "level": "arm",
+   "values": [
+    {
+     "v": "open_ended_assistance",
+     "label": "Open-ended assistance",
+     "studies": 71
+    },
+    {
+     "v": "human_review",
+     "label": "Human review",
+     "studies": 17
+    },
+    {
+     "v": "ai_advice",
+     "label": "AI advice",
+     "studies": 8
+    },
+    {
+     "v": "ai_prepares_inputs",
+     "label": "AI prepares the inputs",
+     "studies": 6
+    },
+    {
+     "v": "ai_as_counterpart",
+     "label": "AI as the other party",
+     "studies": 5
+    },
+    {
+     "v": "ai_review",
+     "label": "AI review",
+     "studies": 5
+    },
+    {
+     "v": "ai_acts_human_oversees",
+     "label": "AI acts, the person oversees",
+     "studies": 4
+    },
+    {
+     "v": "adaptive scaffolding",
+     "label": "Adaptive scaffolding",
+     "studies": 1
+    },
+    {
+     "v": "guided AI functions",
+     "label": "Guided AI functions",
+     "studies": 1
+    },
+    {
+     "v": "other",
+     "label": "Other",
+     "studies": 1
+    },
+    {
+     "v": "pooled across roles",
+     "label": "Pooled across roles",
+     "studies": 1
+    },
+    {
+     "v": "pooled assistance types",
+     "label": "Pooled assistance types",
+     "studies": 1
+    },
+    {
+     "v": "VR-based simulation counterpart",
+     "label": "VR-based simulation counterpart",
+     "studies": 1
+    }
+   ]
+  },
+  "sample_population_type": {
+   "label": "Who did the tasks",
+   "level": "arm",
+   "values": [
+    {
+     "v": "professionals_in_domain",
+     "label": "Professionals, in-domain",
+     "studies": 50
+    },
+    {
+     "v": "students",
+     "label": "Students",
+     "studies": 26
+    },
+    {
+     "v": "crowdworkers_online_panel",
+     "label": "Crowdworkers/online panel",
+     "studies": 22
+    },
+    {
+     "v": "general_population",
+     "label": "General population",
+     "studies": 11
+    },
+    {
+     "v": "other",
+     "label": "Other",
+     "studies": 1
+    },
+    {
+     "v": "professionals_out_of_domain",
+     "label": "Professionals, out-of-domain",
+     "studies": 1
+    },
+    {
+     "v": "recipients",
+     "label": "Recipients of the work",
+     "studies": 1
+    }
+   ]
+  },
+  "sample_expertise": {
+   "label": "Expertise",
+   "level": "arm",
+   "values": [
+    {
+     "v": "expert",
+     "label": "Expert",
+     "studies": 48
+    },
+    {
+     "v": "novice",
+     "label": "Novice",
+     "studies": 36
+    },
+    {
+     "v": "intermediate",
+     "label": "Intermediate",
+     "studies": 18
+    },
+    {
+     "v": "mixed",
+     "label": "Mixed",
+     "studies": 6
+    },
+    {
+     "v": "not_applicable",
+     "label": "Not applicable",
+     "studies": 2
+    },
+    {
+     "v": "not_stated",
+     "label": "Not stated",
+     "studies": 1
+    }
+   ]
+  },
+  "research_design": {
+   "label": "Research design",
+   "level": "study",
+   "values": [
+    {
+     "v": "online_rct",
+     "label": "Online RCT",
+     "studies": 35
+    },
+    {
+     "v": "field_rct",
+     "label": "Field RCT",
+     "studies": 22
+    },
+    {
+     "v": "natural_experiment",
+     "label": "Natural experiment",
+     "studies": 15
+    },
+    {
+     "v": "lab_rct",
+     "label": "Lab RCT",
+     "studies": 14
+    },
+    {
+     "v": "quasi_experiment",
+     "label": "Quasi experiment",
+     "studies": 13
+    },
+    {
+     "v": "observational",
+     "label": "Observational",
+     "studies": 5
+    },
+    {
+     "v": "randomized experiment",
+     "label": "Randomized experiment",
+     "studies": 1
+    }
+   ]
+  },
+  "scale": {
+   "label": "Scale",
+   "level": "study",
+   "values": [
+    {
+     "v": "micro",
+     "label": "Micro",
+     "studies": 105
+    }
+   ]
+  },
+  "peer_reviewed": {
+   "label": "Peer review",
+   "level": "study",
+   "values": [
+    {
+     "v": "no",
+     "label": "Not peer reviewed",
+     "studies": 55
+    },
+    {
+     "v": "yes",
+     "label": "Peer reviewed",
+     "studies": 51
+    }
+   ]
+  },
+  "is_agentic": {
+   "label": "Agentic AI",
+   "level": "arm",
+   "values": [
+    {
+     "v": "not agentic",
+     "label": "not agentic",
+     "studies": 100
+    },
+    {
+     "v": "agentic",
+     "label": "agentic",
+     "studies": 6
+    }
+   ]
+  },
+  "preregistered": {
+   "label": "Preregistered",
+   "level": "study",
+   "values": [
+    {
+     "v": "not_stated",
+     "label": "Not stated",
+     "studies": 56
+    },
+    {
+     "v": "yes",
+     "label": "Yes",
+     "studies": 44
+    },
+    {
+     "v": "no",
+     "label": "No",
+     "studies": 6
+    }
+   ]
+  },
+  "incentivized": {
+   "label": "Performance incentives",
+   "level": "study",
+   "values": [
+    {
+     "v": "not_stated",
+     "label": "Not stated",
+     "studies": 53
+    },
+    {
+     "v": "yes",
+     "label": "Yes",
+     "studies": 34
+    },
+    {
+     "v": "no",
+     "label": "No",
+     "studies": 18
+    }
+   ]
+  },
+  "vendor_affiliated": {
+   "label": "Vendor affiliated",
+   "level": "study",
+   "values": []
+  },
+  "unit_of_analysis": {
+   "label": "Unit of analysis",
+   "level": "study",
+   "values": [
+    {
+     "v": "individual",
+     "label": "Individual",
+     "studies": 96
+    },
+    {
+     "v": "team",
+     "label": "Team",
+     "studies": 6
+    },
+    {
+     "v": "patient encounter",
+     "label": "Patient encounter",
+     "studies": 1
+    },
+    {
+     "v": "producer-video level",
+     "label": "Producer-video level",
+     "studies": 1
+    },
+    {
+     "v": "solution generated",
+     "label": "Solution generated",
+     "studies": 1
+    }
+   ]
+  },
+  "year": {
+   "label": "Year of the paper",
+   "level": "study",
+   "values": [
+    {
+     "v": "2026",
+     "label": "2026",
+     "studies": 64
+    },
+    {
+     "v": "2025",
+     "label": "2025",
+     "studies": 26
+    },
+    {
+     "v": "2024",
+     "label": "2024",
+     "studies": 13
+    },
+    {
+     "v": "2023",
+     "label": "2023",
+     "studies": 4
+    }
+   ]
+  }
+ }
+}
