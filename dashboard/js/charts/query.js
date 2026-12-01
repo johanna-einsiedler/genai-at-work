@@ -99,3 +99,53 @@ export function drawQuery(root, data, onPick) {
     + display.map((r) => `<tr>${r.map((v, j) => `<td${typeof rows[0][j] === "number" ? ' class="n"' : ""}>${esc(plain(v))}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
   body.appendChild(det);
 }
+
+// ── the figure as a PNG file ──────────────────────────────────────────────────────────────────────────────────────────
+// The SVG as drawn, with its computed styles written into it (the stylesheet does not travel with a picture), under the
+// figure's title and legend and above a line that says where it comes from; drawn onto a canvas at twice the size and
+// handed to the browser as a download. The page's two typefaces are embedded when their files can be fetched; otherwise
+// the picture uses the fallbacks.
+const STYLE = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-opacity", "opacity", "font-family", "font-size", "font-weight", "font-style", "text-anchor", "dominant-baseline", "letter-spacing"];
+let fontCss = null;
+async function embeddedFonts() {
+  if (fontCss !== null) return fontCss;
+  fontCss = "";
+  try {
+    const link = [...document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')][0]; if (!link) return fontCss;
+    const css = await (await fetch(link.href)).text();
+    const blocks = css.split("/*").map((b) => b.split("*/")).filter((b) => b.length === 2 && /^\s*latin\s*$/.test(b[0])).map((b) => b[1]);
+    for (const b of blocks) {
+      const url = (/url\((https:[^)]+\.woff2)\)/.exec(b) || [])[1]; if (!url) continue;
+      const buf = new Uint8Array(await (await fetch(url)).arrayBuffer()); let bin = ""; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+      fontCss += b.replace(url, `data:font/woff2;base64,${btoa(bin)}`);
+    }
+  } catch (e) { fontCss = ""; }
+  return fontCss;
+}
+const xml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// root: the card drawQuery drew into; data: the service's answer; source: a few words for the bottom line (the release)
+export async function savePng(root, data, source = "") {
+  const svg = root.querySelector("svg.fig"); if (!svg) return;
+  const vb = svg.viewBox.baseVal, W = vb && vb.width ? vb.width : svg.clientWidth, H = vb && vb.height ? vb.height : svg.clientHeight;
+  const clone = svg.cloneNode(true), from = svg.querySelectorAll("*"), to = clone.querySelectorAll("*");
+  from.forEach((el, i) => { const cs = getComputedStyle(el); to[i].setAttribute("style", STYLE.map((p) => `${p}:${cs.getPropertyValue(p)}`).join(";")); to[i].removeAttribute("class"); to[i].removeAttribute("tabindex"); });
+  const body = getComputedStyle(document.body), h3 = getComputedStyle(root.querySelector("h3")), ink = body.color || "#1f1f1f";
+  const legend = [...root.querySelectorAll(".legend > span")].map((s) => ({ label: s.textContent.trim(), colour: getComputedStyle(s.querySelector(".sw")).backgroundColor }));
+  const pad = 28, titleH = 46, legH = legend.length ? 30 : 0, footH = 40, FW = W + 2 * pad, FH = titleH + legH + H + footH + pad;
+  let lx = pad;
+  const leg = legend.map((it) => { const g = `<rect x="${lx}" y="${titleH + 4}" width="12" height="12" rx="2" fill="${it.colour}" stroke="#4a4a4a" stroke-width="1"/><text x="${lx + 18}" y="${titleH + 15}" font-family="${xml(h3.fontFamily)}" font-size="14" fill="${ink}">${xml(it.label)}</text>`; lx += 30 + it.label.length * 7.4; return g; }).join("");
+  const when = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${FW}" height="${FH}" viewBox="0 0 ${FW} ${FH}"><style>${await embeddedFonts()}</style>`
+    + `<rect width="100%" height="100%" fill="#ffffff"/><text x="${pad}" y="32" font-family="${xml(h3.fontFamily)}" font-size="21" fill="${ink}">${xml(data.title || "")}</text>${leg}`
+    + `<g transform="translate(${pad},${titleH + legH})">${new XMLSerializer().serializeToString(clone).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</g>`
+    + `<text x="${pad}" y="${FH - 16}" font-family="${xml(body.fontFamily)}" font-size="11.5" fill="#5f6368">${xml(`Generative AI at Work, a living review${source ? ` (${source})` : ""}. Computed from a query on ${data.selected.estimates.toLocaleString("en")} estimates of ${data.selected.studies} studies, ${when}.`)}</text></svg>`;
+  const img = new Image(), url = URL.createObjectURL(new Blob([out], { type: "image/svg+xml;charset=utf-8" }));
+  await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("the figure could not be turned into a picture")); img.src = url; });
+  const k = 2, canvas = document.createElement("canvas"); canvas.width = FW * k; canvas.height = FH * k;
+  const cx = canvas.getContext("2d"); cx.scale(k, k); cx.drawImage(img, 0, 0, FW, FH); URL.revokeObjectURL(url);
+  const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `${(data.title || "figure").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "figure"}.png`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}

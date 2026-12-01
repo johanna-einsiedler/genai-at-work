@@ -5,7 +5,8 @@
 // (charts/query.js), the papers and the passages behind it, and the query itself. None of the dashboard's other figures is
 // used here.
 import { esc } from "../lib/metalens-dash.js";
-import { drawQuery } from "./charts/query.js";
+import { drawQuery, savePng } from "./charts/query.js";
+import { showWaiting } from "./explore/wait.js";
 
 const $ = (s) => document.querySelector(s);
 const LOCAL = /^(127\.0\.0\.1|localhost)$/;
@@ -45,8 +46,8 @@ async function main() {
   async function ask(question) {
     question = question.replace(/\s+/g, " ").trim();
     if (!meta || busy || question.length < 3) return null;
-    busy = true; go.disabled = true; clear();
-    say("Working: the question becomes a query, the query runs on the data, and the answer is written and checked. This takes about ten seconds.");
+    busy = true; go.disabled = box.disabled = true; ex.querySelectorAll("button").forEach((b) => { b.disabled = true; }); clear(); say("");
+    const done = showWaiting($("#ex-wait"));                         // the small wheel and "Working on your query", with a game to pass the ten seconds
     let data = null;
     try {
       const r = await fetch(`${api}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, turnstile: await token() }) });
@@ -55,9 +56,10 @@ async function main() {
       if (!data.answerable) {
         say(esc(data.cannot || "The data cannot answer this question.") + ((data.try_instead || []).length ? " Try instead: " + data.try_instead.map((t) => `<button type="button" class="seg try">${esc(t)}</button>`).join(" ") : ""));
         msg.querySelectorAll("button.try").forEach((b) => b.addEventListener("click", () => { box.value = b.textContent; ask(b.textContent); }));
-      } else { say(""); render(data); }
-    } catch (e) { say(`No answer: ${esc(e.message)}.`, "err"); data = null; }
-    busy = false; go.disabled = false;
+      } else { done(); render(data); }
+      done();
+    } catch (e) { done(); say(`No answer: ${esc(e.message)}.`, "err"); data = null; }
+    busy = false; go.disabled = box.disabled = false; ex.querySelectorAll("button").forEach((b) => { b.disabled = false; });
     return data;
   }
   $("#ask").addEventListener("submit", (e) => { e.preventDefault(); ask(box.value); });
@@ -82,6 +84,15 @@ async function main() {
     const xi = d.columns.findIndex((c) => c.name === d.chart.x), si = d.columns.findIndex((c) => c.name === d.chart.series);
     drawQuery(fig, d, (k) => { const ids = (d.row_evidence || [])[k] || []; if (!ids.length) return;
       showEvidence(new Set(ids.map((x) => x.split(":")[0])), [xi >= 0 ? plain(d.display[k][xi]) : "", si >= 0 ? plain(d.display[k][si]) : ""].filter(Boolean).join(" · "), new Set(ids)); });
+    if (d.chart.type !== "table" && fig.querySelector("svg.fig")) {     // the figure as a picture file (the user, 2 Dec 2026)
+      const row = document.createElement("div"); row.className = "controls ex-save";
+      row.innerHTML = `<button type="button" class="seg">Save the figure as PNG</button>`;
+      const b = row.querySelector("button");
+      b.addEventListener("click", async () => { b.disabled = true; const t = b.textContent; b.textContent = "Preparing the picture…";
+        try { await savePng(fig, d, `release v${meta.release_number ?? ""}`); } catch (e) { console.error(e); say("The picture could not be made in this browser.", "err"); }
+        b.disabled = false; b.textContent = t; });
+      fig.appendChild(row);
+    }
     const p = document.createElement("p"); p.className = "count";
     p.textContent = `${d.selected.estimates.toLocaleString("en")} estimates from ${d.selected.studies} studies are in the selection` + (d.chart.type === "table" ? "." : "; hover a mark for its values, click it to list the studies behind it.");
     fig.appendChild(p);

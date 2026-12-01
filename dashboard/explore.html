@@ -18,23 +18,27 @@
 <header class="hero small">
   <div class="wrap">
     <div class="eyebrow">A Living Literature Review · AI and Work</div>
-    <h1>Explore.</h1>
+    <h1>Explore. <span class="beta big">Beta</span></h1>
     <p class="lede">Ask a question about the evidence. A query runs on the review's data; you get a short answer, a figure or table, and the papers and passages behind it.</p>
     <div class="status" id="status"></div>
   </div>
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="explore.html">Explore</a><a href="methods.html">Methods</a><a href="suggest.html">Feedback</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a href="suggest.html">Feedback</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
   <section id="explore"><div class="wrap">
+    <div class="ex-try" id="ex-examples"><span class="ctllab">Try a question</span><div class="controls"></div></div>
     <form class="ask" id="ask" autocomplete="off">
-      <label class="ctllab" for="q">Your question</label>
-      <div class="askrow"><input id="q" name="q" type="text" maxlength="400" placeholder="e.g. Does the AI save more time for novices than for experts?" aria-describedby="ask-note"><button class="seg on" type="submit" id="ask-go">Ask</button></div>
+      <label class="asklab" for="q">Or ask your own</label>
+      <div class="askrow"><input id="q" name="q" type="text" maxlength="400" placeholder="Does the AI save more time for novices than for experts?" aria-describedby="ask-note"><button class="askgo" type="submit" id="ask-go">Ask</button></div>
       <p class="meta" id="ask-note"></p>
+      <details class="about" id="ask-stored"><summary>What is stored when you ask</summary>
+        <p>Your question is stored together with the query it was turned into, the result of the checks and the time, so that we can see what people ask and where the tool fails. No name or account is stored with it, and the service's log of questions does not hold your internet address; the address is used only to limit the number of questions per hour. To answer, the question is sent to a language model run by Google, and a check by Cloudflare confirms that a person is asking. Stored questions are deleted after 90 days. Please do not put personal details into a question.</p>
+      </details>
     </form>
-    <div class="ctlrow" id="ex-examples"><span class="ctllab">Try</span><div class="controls"></div></div>
+    <div class="waiting" id="ex-wait" hidden aria-live="polite"></div>
     <p class="note" id="ex-msg" hidden></p>
     <div class="synth" id="ex-answer" hidden></div>
     <div class="card" id="ex-figure" hidden></div>
