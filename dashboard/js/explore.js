@@ -1,141 +1,121 @@
-// explore.js — the Exploratory tab (explore.html; the user, 1 Dec 2026). A question becomes a request (explore/spec.js): the
-// examples below carry theirs, a typed question gets one from the planner behind the proxy (explore/api.js, when one is
-// configured). The page checks the request, computes it with its own rules (calc/explore.js) and draws it with its own
-// figures (charts/explore.js). No number on this page comes from a language model.
-import { createTips, esc, day } from "../lib/metalens-dash.js";
-import { loadAll, statusLine } from "./load.js";
-import { colourScale, tidyAbout } from "./charts/shared.js";
-import { fieldsOf, valuesOf, validate, inWords } from "./explore/spec.js";
-import { runRequest, ROWS, MEASURES } from "./calc/explore.js";
-import { drawExplore } from "./charts/explore.js";
-import { traceHint, tapNearest } from "./trace.js";
-import { apiBase, plan, write } from "./explore/api.js";
-import { checkAnswer } from "./explore/check.js";
-import { drawAnswer } from "./explore/write.js";
+// explore.js — the Exploratory tab (explore.html; the user, 1 and 2 Dec 2026). A visitor asks a question; the service
+// (explore_service/, on Google Cloud Run; a developer's machine runs it locally) has a language model write a query, runs
+// it on tables exported from this dashboard's own computed rows, has the model write a short answer from the result and
+// checks that answer. The page draws what comes back and computes nothing: the answer with its marks, the figure or table
+// (charts/query.js), the papers and the passages behind it, and the query itself. None of the dashboard's other figures is
+// used here.
+import { esc } from "../lib/metalens-dash.js";
+import { drawQuery } from "./charts/query.js";
 
 const $ = (s) => document.querySelector(s);
-
-// questions the building blocks answer, each with its request; the first two are figures of the analysis page, so their
-// numbers must be that page's (scripts/dashboard/snapshot.py compares them)
-export const EXAMPLES = [
-  { q: "What does the AI change, by kind of outcome?", request: { measure: "percent", group_by: "outcome_kind" } },
-  { q: "In how many studies does the AI save time?", request: { measure: "direction", outcome: "productivity_time", group_by: "task_label" } },
-  { q: "Is the time saved different for experts and novices?", request: { measure: "percent", outcome: "productivity_time", group_by: "sample_expertise" } },
-  { q: "Does output quality improve more in randomised studies?", request: { measure: "direction", outcome: "productivity_quality", group_by: "research_design" } },
-  { q: "How many studies were preregistered?", request: { measure: "studies", group_by: "preregistered" } },
-  { q: "Time saved when the AI acts as an agent", request: { measure: "percent", outcome: "productivity_time", where: [{ field: "is_agentic", in: ["agentic"] }], group_by: "task_label" } },
-];
+const LOCAL = /^(127\.0\.0\.1|localhost)$/;
+const EXAMPLES = ["What does the AI change, by kind of outcome?", "Does AI help beginners more than experts when it comes to speed?", "How often does the AI make the quality of work worse?",
+  "Which task types show the largest time savings?", "Has the share of randomised studies changed over the years?"];
+const plain = (v) => String(v ?? "").replace(/_/g, " ");
+const pctText = (v) => (v == null ? "" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`);
 
 async function main() {
-  const ctx = await loadAll();
-  const { release, meta, tables, model, labelOf } = ctx;
-  const { cred, rel, ds, dsUrl } = statusLine(ctx);
-  $("#status").innerHTML = `<span class="badge ${esc(cred.tier || "")}">${esc(cred.label || "extracted by a model")}</span>
-    <span>release v${rel.number}${rel.created_at ? ` · ${esc(day(rel.created_at))}` : ""} · ${meta.n_papers} papers</span>
-    ${dsUrl ? `<a href="${esc(dsUrl)}">the dataset on Metalens</a>` : ""}`;
-  const F = fieldsOf(ctx), values = valuesOf(model, F);
-  const colour = colourScale(model.rows.filter((d) => d.role !== "reference").map((d) => d.taskLabel || "other"));
-  const taskLabel = (k) => labelOf(tables.entries, "task_label", k);
-  const tips = createTips({ release, panel: "#ex-panel" });
-  const fig = $("#ex-figure"), how = $("#ex-how"), msg = $("#ex-msg"), answer = $("#ex-answer");
-  let pages = new Set();
+  const cfg = await fetch(new URL("../data/config.json", import.meta.url), { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
+  // where the service is: data/config.json explore_api; a page served locally may name a local one with ?api=
+  const q = new URLSearchParams(location.search).get("api");
+  const api = q && LOCAL.test(location.hostname) && /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(q) ? q : cfg.explore_api || null;
+  const msg = $("#ex-msg"), answer = $("#ex-answer"), fig = $("#ex-figure"), evid = $("#ex-evidence"), how = $("#ex-how"), go = $("#ask-go"), box = $("#q");
+  const say = (html, kind = "note") => { msg.hidden = !html; msg.className = kind; msg.innerHTML = html || ""; };
+  const clear = () => { for (const el of [answer, fig, evid, how]) { el.hidden = true; } };
+  let meta = null, pages = new Set();
+  if (api) meta = await fetch(`${api}/meta`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   try { const pr = await fetch(new URL("../papers/pages.json", import.meta.url), { cache: "no-cache" }); if (pr.ok) { const j = await pr.json(); pages = new Set(Array.isArray(j) ? j : Object.keys(j)); } } catch (e) { /* no study pages */ }
-  const say = (text, kind = "err") => { msg.hidden = !text; msg.className = kind; msg.textContent = text || ""; };
+  $("#status").innerHTML = meta ? `<span>release v${esc(String(meta.release_number ?? ""))} · ${meta.studies} studies · ${meta.estimates.toLocaleString("en")} estimates of people with the AI against people without it</span>` : "";
+  $("#ask-note").textContent = meta ? "A language model writes a query and a short answer; the numbers come from the query, run on this review's data. Questions are stored to improve this tool: do not enter personal details."
+    : "The question box is not connected: the service that answers questions cannot be reached from this page.";
+  box.disabled = go.disabled = !meta;
+  const ex = $("#ex-examples .controls");
+  ex.innerHTML = EXAMPLES.map((t) => `<button type="button" class="seg">${esc(t)}</button>`).join("");
+  ex.querySelectorAll("button").forEach((b) => { b.disabled = !meta; b.addEventListener("click", () => { box.value = b.textContent; ask(b.textContent); }); });
 
-  // a request, checked, computed and drawn; returns what the figure registered (its paragraph and numbers), or null
-  function show(question, request) {
-    const v = validate(request, F, values);
-    answer.hidden = true; answer.innerHTML = "";
-    if (!v.ok) { fig.hidden = how.hidden = true; say(`This request cannot be computed: ${v.errors.join("; ")}.`); return null; }
-    say("");
-    const result = runRequest(model, v.request, F);
-    fig.hidden = false;
-    const out = drawExplore(fig, model, result, { tips, tables, colour, F, taskLabel });
-    how.hidden = false;
-    how.querySelector(".how-body").innerHTML = (question ? `<p class="meta">Question: ${esc(question)}</p>` : "")
-      + `<p>${esc(inWords(v.request, F))}</p><ul>${result.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
-      + `<p class="meta">The request, as the page ran it:</p><pre class="req">${esc(JSON.stringify(v.request, null, 1))}</pre>`
-      + `<p class="meta">Computed in your browser from release v${esc(String(rel.number))} of the dataset${rel.content_sha ? ` (sha256 ${esc(rel.content_sha.slice(0, 12))})` : ""}; no language model computed or wrote any number above.</p>`;
-    tidyAbout(fig);
-    return { request: v.request, result, registered: out, shows: `${inWords(v.request, F)} ${result.notes.join(" ")}` };
+  // the bot check, where the service asks for one (Cloudflare Turnstile; the site key is public)
+  let token = () => Promise.resolve(null);
+  if (meta && meta.bot_check && cfg.explore_turnstile_sitekey) {
+    await new Promise((res) => { const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    const holder = document.createElement("div"); holder.id = "ex-turnstile"; $("#ask").appendChild(holder);
+    token = () => new Promise((res) => { if (!window.turnstile) { res(null); return; } holder.innerHTML = ""; window.turnstile.render(holder, { sitekey: cfg.explore_turnstile_sitekey, callback: res, "error-callback": () => res(null) }); });
   }
 
-  // the model's answer under a figure: written from what the figure registered, checked by the page, shown with its marks
-  let turn = 0;
-  async function answerFor(question, shown) {
-    if (!api || !shown || !shown.registered) return null;
-    const mine = ++turn, reg = shown.registered;
-    answer.hidden = false; answer.innerHTML = `<p class="kicker">The model's answer</p><p class="status">Writing…</p>`;
-    try {
-      const ans = await write(api, { question, shows: shown.shows, text: reg.html.replace(/<[^>]+>/g, ""), data: reg.data });
-      if (mine !== turn) return null;                                 // another question was asked meanwhile
-      const checked = checkAnswer(ans.sentences, { text: reg.html.replace(/<[^>]+>/g, ""), data: reg.data }, shown.shows);
-      drawAnswer(answer, checked, { model, tables, tips, pages, meta: ans });
-      return checked;
-    } catch (e) {
-      if (mine === turn) answer.innerHTML = `<p class="kicker">The model's answer</p><p class="status">No answer was written (${esc(e.message)}); the figure and its paragraph stand on their own.</p>`;
-      return null;
-    }
-  }
-
-  const exBox = $("#ex-examples .controls");
-  exBox.innerHTML = EXAMPLES.map((e, i) => `<button type="button" class="seg" data-i="${i}">${esc(e.q)}</button>`).join("");
-  exBox.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-    exBox.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-    const e = EXAMPLES[+b.dataset.i]; $("#q").value = e.q; const shown = show(e.q, e.request);
-    fig.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    answerFor(e.q, shown);
-  }));
-  // the question box: connected once a proxy is configured (data/config.json explore_api); until then the examples
-  const api = apiBase(ctx.cfg);
-  $("#ask-note").textContent = api ? "A language model turns your question into a request; the page computes the figure. Questions are stored to improve this tool: do not enter personal details."
-    : "The question box is not connected in this build. Choose one of the questions below; each is computed live from the data.";
-  $("#q").disabled = !api; $("#ask-go").disabled = !api;
-  // a typed question: the planner returns a request or says what the data lack; a request the page cannot compute goes back
-  // once with the reasons
   let busy = false;
   async function ask(question) {
     question = question.replace(/\s+/g, " ").trim();
-    if (!api || busy || question.length < 3) return null;
-    busy = true; $("#ask-go").disabled = true; exBox.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
-    say("Reading the question…", "note");
-    let out = null;
+    if (!meta || busy || question.length < 3) return null;
+    busy = true; go.disabled = true; clear();
+    say("Working: the question becomes a query, the query runs on the data, and the answer is written and checked. This takes about ten seconds.");
+    let data = null;
     try {
-      let ans = await plan(api, question);
-      if (ans.answerable) {
-        const v = validate(ans.request, F, values);
-        if (!v.ok) ans = await plan(api, question, { previous: ans.request, errors: v.errors });
-      }
-      if (!ans.answerable) {
-        fig.hidden = how.hidden = answer.hidden = true;
-        msg.hidden = false; msg.className = "note";
-        msg.innerHTML = esc(ans.cannot || "The data cannot answer this question.") + ((ans.try_instead || []).length ? " Try instead: " + ans.try_instead.map((t) => `<button type="button" class="seg try">${esc(t)}</button>`).join(" ") : "");
-        msg.querySelectorAll("button.try").forEach((b) => b.addEventListener("click", () => { $("#q").value = b.textContent; ask(b.textContent); }));
-        out = { answerable: false, cannot: ans.cannot };
-      } else {
-        out = show(question, ans.request);
-        if (out) { fig.scrollIntoView({ behavior: "smooth", block: "nearest" }); out.answer = await answerFor(question, out); }
-      }
-    } catch (e) { say(`The question could not be read: ${e.message}.`); }
-    busy = false; $("#ask-go").disabled = false;
-    return out;
+      const r = await fetch(`${api}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, turnstile: await token() }) });
+      data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || `the service answered ${r.status}`);
+      if (!data.answerable) {
+        say(esc(data.cannot || "The data cannot answer this question.") + ((data.try_instead || []).length ? " Try instead: " + data.try_instead.map((t) => `<button type="button" class="seg try">${esc(t)}</button>`).join(" ") : ""));
+        msg.querySelectorAll("button.try").forEach((b) => b.addEventListener("click", () => { box.value = b.textContent; ask(b.textContent); }));
+      } else { say(""); render(data); }
+    } catch (e) { say(`No answer: ${esc(e.message)}.`, "err"); data = null; }
+    busy = false; go.disabled = false;
+    return data;
   }
-  $("#ask").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
+  $("#ask").addEventListener("submit", (e) => { e.preventDefault(); ask(box.value); });
 
-  // the pinned passage: beside the figure on a wide screen, under it on a narrow one (as on the analysis page)
-  const side = $("#ex-panel"), narrow = () => window.matchMedia("(max-width: 900px)").matches;
-  new MutationObserver(() => {
-    document.body.classList.toggle("side-open", side.childElementCount > 0);
-    if (narrow() && side.childElementCount && fig.nextElementSibling !== side) { fig.after(side); side.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
-  }).observe(side, { childList: true });
+  function render(d) {
+    // 1 · the answer: the model's sentences, each with what it cites; a sentence a check did not confirm is marked with the reason
+    const studyOf = new Map(d.evidence.map((s) => [s.rid, s.study]));
+    const chip = (id) => { const rid = id.split(":")[0]; if (id === "result" || !studyOf.has(rid)) return ""; return `<button type="button" class="cite${id.includes(":") ? " est" : ""}" data-rid="${esc(rid)}">${esc(studyOf.get(rid))}</button>`; };
+    if (d.answer) {
+      const t = d.answer.tally;
+      answer.innerHTML = `<p class="kicker">Answer</p><p class="text">` + d.answer.sentences.map((s) => `<span class="s${s.flags.length ? " unconfirmed" : ""}">${esc(s.text)}${[...new Set(s.cites)].map(chip).join("")}`
+        + (s.flags.length ? ` <span class="flag" role="note">Not confirmed: ${esc(s.flags.join("; "))}.</span>` : "") + `</span>`).join(" ") + `</p>`
+        + `<p class="status">Written by a language model (${esc(d.meta.model)}) from the query's result below. Checked: ${t.numbers_ok} of ${t.numbers} numbers are the result's`
+        + (t.grounded == null ? `; the grounding check did not run (${esc(t.grounding)})` : `; Google's grounding check supports ${t.grounded} of ${t.sentences} sentences`)
+        + (t.flagged ? `. <b>${t.flagged} sentence${t.flagged === 1 ? "" : "s"} not confirmed</b>, marked above.` : ". Nothing is marked.") + `</p>`;
+    } else answer.innerHTML = `<p class="kicker">Answer</p><p class="status">No answer was written; the result below stands on its own.</p>`;
+    answer.hidden = false;
+    answer.querySelectorAll("button.cite").forEach((b) => b.addEventListener("click", () => showEvidence(new Set([b.dataset.rid]), studyOf.get(b.dataset.rid))));
 
-  $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” with D3 and the Metalens dev kit.`;
-  traceHint($("#ex-figure")); tapNearest($("main"));
-  window.__model = model;
-  // what a request may name, as plain data: scripts/dashboard/explore_prompt.py reads it to build the planner's prompt
-  const dictionary = () => ({ release: ctx.cfg.release, n_studies: model.papers.length, rows: Object.keys(ROWS), measures: MEASURES, examples: EXAMPLES,
-    fields: Object.fromEntries(Object.entries(F).map(([k, f]) => [k, { label: f.label, level: f.level, values: values[k] }])) });
-  window.__explore = { F, values, show, ask, examples: EXAMPLES, dictionary };     // for the headless checks (snapshot.py), the prompt build and the console
+    // 2 · the figure or table, drawn from the result; a mark lists the estimates behind its row
+    fig.hidden = false;
+    const xi = d.columns.findIndex((c) => c.name === d.chart.x), si = d.columns.findIndex((c) => c.name === d.chart.series);
+    drawQuery(fig, d, (k) => { const ids = (d.row_evidence || [])[k] || []; if (!ids.length) return;
+      showEvidence(new Set(ids.map((x) => x.split(":")[0])), [xi >= 0 ? plain(d.display[k][xi]) : "", si >= 0 ? plain(d.display[k][si]) : ""].filter(Boolean).join(" · "), new Set(ids)); });
+    const p = document.createElement("p"); p.className = "count";
+    p.textContent = `${d.selected.estimates.toLocaleString("en")} estimates from ${d.selected.studies} studies are in the selection` + (d.chart.type === "table" ? "." : "; hover a mark for its values, click it to list the studies behind it.");
+    fig.appendChild(p);
+
+    // 3 · the papers and the evidence
+    const estLine = (e) => `<li><span class="ev-what">${esc(e.measure || "")}${e.task ? ` · ${esc(e.task)}` : ""}${e.subgroup ? ` · ${esc(e.subgroup)}` : ""}${e.horizon ? ` · ${esc(e.horizon)}` : ""}</span> `
+      + `<span class="ev-val">${[e.pct != null ? `<b>${pctText(e.pct)}</b> vs the no-AI arm` : "", e.as_reported ? `as reported ${esc(e.as_reported)}` : "", e.direction ? esc(plain(e.direction)) : "", e.p ? `p ${esc(e.p)}` : ""].filter(Boolean).join(" · ")}</span>`
+      + (e.passages || []).map((q) => `<blockquote>“${esc(q.text)}${q.text && q.text.length >= 200 ? "…" : ""}”<cite>${esc([q.source, q.page != null ? `p. ${q.page}` : ""].filter(Boolean).join(", "))}</cite></blockquote>`).join("") + `</li>`;
+    function showEvidence(rids, label, ids) {
+      const list = d.evidence.filter((s) => !rids || rids.has(s.rid)), nEst = d3sum(list, (s) => s.n);
+      evid.hidden = false;
+      evid.innerHTML = `<summary>Papers and evidence: ${list.length} stud${list.length === 1 ? "y" : "ies"}, ${nEst.toLocaleString("en")} estimate${nEst === 1 ? "" : "s"}${label ? ` behind “${esc(label)}”` : " behind this result"}</summary>`
+        + (rids ? `<p class="meta"><button type="button" class="seg" id="ev-all">Show all ${d.evidence.length} studies</button></p>` : "")
+        + `<ul class="ev-studies">` + list.map((s) => {
+          const shown = ids ? s.estimates.filter((e) => ids.has(e.est_id)) : s.estimates, es = shown.length ? shown : s.estimates;
+          return `<li><details${rids && list.length <= 3 ? " open" : ""}><summary><b>${esc(s.study)}</b>${s.venue ? ` · ${esc(s.venue)}` : ""} · ${s.n} estimate${s.n === 1 ? "" : "s"}</summary>`
+            + `<p class="ev-title">${esc(s.title || "")} ${pages.has(s.rid) ? `<a href="papers/${esc(s.rid)}.html">the study's page</a>` : ""}${s.doi ? ` · <a href="https://doi.org/${esc(String(s.doi).replace(/^https?:\/\/doi\.org\//, ""))}" rel="noopener">DOI</a>` : ""}</p>`
+            + `<ul class="ev-est">${es.map(estLine).join("")}</ul>` + (s.n > es.length ? `<p class="meta">${s.n - es.length} more estimate${s.n - es.length === 1 ? "" : "s"} of this study are in the selection; the study's page has them all.</p>` : "") + `</details></li>`;
+        }).join("") + `</ul><p class="meta">Passages are cut to 200 characters (publishers' text-mining terms).</p>`;
+      const all = evid.querySelector("#ev-all"); if (all) all.addEventListener("click", () => { showEvidence(null); evid.open = true; });
+      if (rids) { evid.open = true; evid.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    }
+    const d3sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
+    evid.open = false; showEvidence(null);
+
+    // 4 · how it was computed: the query itself
+    how.hidden = false;
+    how.querySelector(".how-body").innerHTML = `<p>${esc(d.explanation)}</p><p class="meta">The selection (which estimates):</p><pre class="req">${esc(d.where || "")}</pre>`
+      + `<p class="meta">The query, as the service ran it (DuckDB):</p><pre class="req">${esc(d.sql || "")}</pre>`
+      + `<p class="meta">Run on release ${esc(d.meta.release)} in ${esc(String(d.meta.seconds))} seconds. A language model (${esc(d.meta.model)}) wrote the query; the service allows one read-only query over the review's tables and nothing else. `
+      + `<code>sel</code> is the selection; <code>sel_units</code> counts it once per study and task type.</p>`;
+    answer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  window.__explore = { ask, api, meta };
 }
 
-main().catch((e) => { console.error(e); $("#status").innerHTML = `<span class="err">Could not load the release: ${esc(e.message)}.</span>`; });
+main().catch((e) => { console.error(e); const m = document.querySelector("#ex-msg"); if (m) { m.hidden = false; m.className = "err"; m.textContent = `The page could not start: ${e.message}`; } });
