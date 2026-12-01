@@ -16,6 +16,10 @@ keeps, so that the choice between keeping, widening and dropping the design bloc
     python3 -m scripts.screening.no_design_sample --screen --set wider [--submit-only | --no-wait]
     python3 -m scripts.screening.no_design_sample --score --set wider
 
+    python3 -m scripts.screening.no_design_sample --draw --set wide_sample [--n 300]   # a random sample of what T1.wide adds
+    python3 -m scripts.screening.no_design_sample --screen --set wide_sample
+    python3 -m scripts.screening.no_design_sample --score --set wide_sample
+
 Strata: `wider`, the records a wider design block would catch (a bare "experiment" or "trial", quasi-experimental
 vocabulary, or a stated estimate in percent; WIDER below), and `rest`. Half the sample from each; the overall rate
 weights the strata by their size. Records without an abstract cannot be screened and are counted apart.
@@ -178,6 +182,74 @@ def draw_wider(a):
     return 0
 
 
+def draw_wide_sample(a):
+    """A simple random sample of what the T1.wide runs add beyond the no-design frame (records with an abstract), to learn
+    how many of them the abstract screener keeps before all of them are screened (the user, 1 Dec 2026)."""
+    recs, _ = frame()
+    rs = sorted((r for r in recs if r["run"] == "wide" and len(r["abstract"]) >= 200), key=lambda r: r["record_id"])
+    picked = random.Random(a.seed).sample(rs, min(a.n, len(rs)))
+    with (SCOPE / "wide_sample.jsonl").open("w", encoding="utf-8") as f:
+        for r in picked:
+            f.write(json.dumps({**r, "stratum": "wide", "retrieved_by": ["T1"], "matched": {"T1": None}, "abstract_source": "search"}, ensure_ascii=False) + "\n")
+    (SCOPE / "wide_sample_ids.txt").write_text("\n".join(r["record_id"] for r in picked) + "\n")
+    meta = {"seed": a.seed, "frame": len(rs), "frame_by_source": dict(Counter(r["source"] for r in rs).most_common()), "sampled": len(picked),
+            "sampled_by_source": dict(Counter(r["source"] for r in picked).most_common())}
+    (SCOPE / "wide_sample_frame.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    print(json.dumps(meta, indent=1))
+    return 0
+
+
+def score_wide_sample(a):
+    """The sample of the T1.wide records as screened: the share kept, with its interval, and what that means for the frame;
+    split by whether the original query (the primary design terms) returns the record, by source, and by year."""
+    from . import evaluate as E
+    from .llm_screen import MODEL, request_hash, schema_for
+    from .prompts import load_prompt
+    from ..search.localfilter import refine
+    from ..search.render import load_blocks, variant_groups
+    pool = sample("wide_sample")
+    meta = json.loads((SCOPE / "wide_sample_frame.json").read_text())
+    prompt = load_prompt(PROMPT, check=False)
+    store = SCOPE / "llm" / f"{request_hash(prompt['text'], schema_for(prompt.get('tiers')))}_{MODEL}_default"
+    dec = E.load_decisions(store)
+    primary = {r["record_id"] for r in refine(list(pool.values()), variant_groups("T1.primary", load_blocks()))[0]}
+    rows = []
+    for rid, r in pool.items():
+        d = dec.get(rid)
+        if not d:
+            continue
+        v = d["decision"]["verdicts"].get("T1")
+        rows.append({"record_id": rid, "source": r["source"], "original_query": int(rid in primary), "wider": "; ".join(r["wider"]), "verdict": v,
+                     "kept": int(not d["decision"]["excluded"]), "reason": (d["decision"]["reasons"] or {}).get("T1") or "", "t1_n": d.get("t1_n"),
+                     "date": r.get("date") or "", "doi": r.get("doi") or "", "title": r["title"]})
+    if not rows:
+        print("nothing screened yet"); return 1
+    with (SCOPE / "wide_sample_results.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(sorted(rows, key=lambda r: (-r["kept"], r["verdict"] or "", r["title"])))
+    N_frame, n = meta["frame"], len(rows)
+
+    def part(rs):
+        k, inc = sum(r["kept"] for r in rs), sum(r["verdict"] == "include" for r in rs)
+        lo, hi = wilson(k, len(rs)); ilo, ihi = wilson(inc, len(rs))
+        return {"screened": len(rs), "kept": k, "kept_share": k / len(rs) if rs else None, "kept_interval": [lo, hi],
+                "all_criteria_met": inc, "all_criteria_met_share": inc / len(rs) if rs else None, "all_criteria_met_interval": [ilo, ihi]}
+    allp = part(rows)
+    out = {"prompt": PROMPT, "frame": N_frame, "sampled": meta["sampled"], **allp,
+           "expected_kept_in_frame": allp["kept_share"] * N_frame, "expected_kept_interval": [x * N_frame for x in allp["kept_interval"]],
+           "expected_all_criteria_met_in_frame": allp["all_criteria_met_share"] * N_frame,
+           "expected_all_criteria_met_interval": [x * N_frame for x in allp["all_criteria_met_interval"]],
+           "excluded_for": dict(Counter(r["reason"] for r in rows if not r["kept"]).most_common()),
+           "by_original_query": {name: part([r for r in rows if r["original_query"] == flag]) for name, flag in (("returned by the original query", 1), ("only by the wider terms", 0))},
+           "by_source": {s: part([r for r in rows if r["source"] == s]) for s in sorted({r["source"] for r in rows})},
+           "by_year": {y: part([r for r in rows if str(r["date"])[:4] == y]) for y in sorted({str(r["date"])[:4] for r in rows})}}
+    (SCOPE / "wide_sample_summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(json.dumps(out, indent=1))
+    for r in rows:
+        if r["kept"]:
+            print(f"   kept {r['verdict']:9s} [{r['source']}{', original query' if r['original_query'] else ''}] n {r['t1_n']} | {r['title'][:105]}")
+    return 0
+
+
 def sample(name="sample"):
     return {json.loads(l)["record_id"]: json.loads(l) for l in (SCOPE / f"{name}.jsonl").open(encoding="utf-8")}
 
@@ -287,15 +359,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draw", action="store_true"); ap.add_argument("--screen", action="store_true"); ap.add_argument("--score", action="store_true")
     ap.add_argument("--n", type=int, default=300); ap.add_argument("--seed", type=int, default=20261130); ap.add_argument("--live", action="store_true")
-    ap.add_argument("--set", choices=["sample", "wider"], default="sample", help="the stratified sample, or every record of the wider-terms stratum")
+    ap.add_argument("--set", choices=["sample", "wider", "wide_sample"], default="sample",
+                    help="the stratified sample, every record of the wider-terms stratum, or a random sample of what the T1.wide runs add")
     ap.add_argument("--submit-only", action="store_true"); ap.add_argument("--no-wait", action="store_true"); ap.add_argument("--estimate", action="store_true")
     a = ap.parse_args()
     if a.draw:
-        return draw_wider(a) if a.set == "wider" else draw(a)
+        return draw_wide_sample(a) if a.set == "wide_sample" else draw_wider(a) if a.set == "wider" else draw(a)
     if a.screen:
         return screen(a)
     if a.score:
-        return score_wider(a) if a.set == "wider" else score(a)
+        return score_wide_sample(a) if a.set == "wide_sample" else score_wider(a) if a.set == "wider" else score(a)
     ap.print_help()
     return 0
 
