@@ -161,9 +161,13 @@ per source, the de-duplication counts) for the Search fold. Every funnel step an
 paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
 under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
 These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
-`suggest.html` (the "Feedback" page in the navigation, renamed from "Suggest a paper" on 23 Nov 2026) embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
-notifications in the form's Responses tab). The last item of every navigation, "Sign up for updates" (`a.nav-cta`),
-opens the mailing-list Google Form in a new tab; `paper_pages.py` and `taxonomy_page.py` write the same navigation.
+The navigation since 2 Dec 2026 (the user): Home, Analysis, Adoption, Studies, About, Methods, and as its last item "Sign up for
+updates" (`a.nav-cta`), which opens the mailing-list Google Form in a new tab; `paper_pages.py` writes the same navigation
+into the study pages. Two tabs left it that day. **Taxonomies** is the last section of the Methods page (`methods.html#taxonomies`):
+the tree is `js/taxonomy.js`, the three tables are the fragment `taxonomy_tables.html` that `taxonomy_page.py` writes and the
+section fetches when its fold is opened; `taxonomy.html` only sends old links there. **Feedback** (`suggest.html`, the Google
+Form for suggesting a paper, "Suggest a paper" until 23 Nov 2026) is no longer linked: one joint form for updates and feedback
+is to take its place and that of the sign-up form; the page stays at its address until then.
 Every page shares the navigation and the password curtain.
 
 ## Pooled estimates

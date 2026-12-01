@@ -18,12 +18,12 @@
   <div class="wrap">
     <div class="eyebrow">A Living Literature Review · AI and Work</div>
     <h1>Methods.</h1>
-    <p class="lede">How papers get onto these pages: the search, the screening against the inclusion criteria, and the extraction of every reported result.</p>
+    <p class="lede">How papers get onto these pages: the search, the screening against the inclusion criteria, the extraction of every reported result, and the taxonomies the figures use.</p>
   </div>
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="suggest.html">Feedback</a><a href="#screening" class="sub">Screening</a><a href="#extraction" class="sub">Extraction</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption</a><a href="papers.html">Studies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="#screening" class="sub">Screening</a><a href="#extraction" class="sub">Extraction</a><a href="#taxonomies" class="sub">Taxonomies</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
   <section id="search"><div class="wrap">
@@ -164,7 +164,21 @@
       </ul>
     </div>
   </div></section>
+
+  <!-- the taxonomies, a page of their own until 2 Dec 2026 (the user): the terms as extracted, under the categories the figures use.
+       The tree is js/taxonomy.js over data/<release>/taxonomy.json; the three tables are written by scripts/dashboard/taxonomy_page.py
+       into taxonomy_tables.html and fetched when the fold is opened -->
+  <section id="taxonomies" class="tax"><div class="wrap">
+    <h2>Taxonomies</h2>
+    <p class="lead">How the terms the extraction took from the papers map to the categories the figures use: outcomes, tasks and subgroups.</p>
+    <div class="controls" id="tax-controls"><button class="seg on" data-tax="outcomes">Outcomes</button><button class="seg" data-tax="tasks">Tasks</button><button class="seg" data-tax="subgroups">Subgroups</button></div>
+    <p class="lead" id="tax-lead"></p>
+    <div class="card" id="tree"></div>
+    <details class="table" id="tax-tables"><summary>The three mappings as tables</summary><div class="tax-tables-body"><p class="meta">Loading the tables…</p></div></details>
+  </div></section>
 </main>
+<script src="lib/d3.v7.min.js"></script>
 <script type="module" src="js/methods.js"></script>
+<script type="module" src="js/taxonomy.js"></script>
 </body>
 </html>

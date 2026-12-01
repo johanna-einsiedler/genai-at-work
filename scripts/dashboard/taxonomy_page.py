@@ -7,7 +7,8 @@ Three mappings, each from the current release (dashboard/data/<config.release>):
 papers name them (outcome_name) to the outcome category (finding type) and the measure kind; (b) tasks
 as the papers describe them (task_name) to the task label of the taxonomy; (c) subgroup strings of the
 result rows to the subgroup categories of scripts/extraction/subgroups.py (labeling/taxonomy/subgroups.json).
-Writes dashboard/taxonomy.html, a static page with one table per mapping.
+Writes dashboard/taxonomy_tables.html, one table per mapping, which the last section of the Methods page fetches when its fold
+is opened (the taxonomies were a page of their own until 2 Dec 2026); dashboard/taxonomy.html only sends old links there.
 """
 import html
 import json
@@ -45,7 +46,7 @@ def cut(s, n):
 
 def section(title, lead, head, rows):
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return (f"<h2>{E(title)}</h2><p class='lead'>{lead}</p><div class='tablewrap'><table><thead><tr>"
+    return (f"<h3>{E(title)}</h3><p class='lead'>{lead}</p><div class='tablewrap'><table><thead><tr>"
             + "".join(f"<th>{E(h)}</th>" for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div>")
 
 
@@ -169,50 +170,22 @@ def main() -> int:
             for x in c["children"]:
                 x.pop("_studies", None)
     (rel / "taxonomy.json").write_text(json.dumps(tree, ensure_ascii=False), encoding="utf-8")
-    page = f"""<!doctype html>
+    # the three tables as a fragment the Methods page fetches (js/taxonomy.js); the old address sends its readers there
+    (DASH / "taxonomy_tables.html").write_text(f"<p class='meta'>From release {E(cfg['release'])}.</p>\n{sec_a}\n{sec_b}\n{sec_c}\n", encoding="utf-8")
+    page = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url=methods.html#taxonomies">
 <title>Taxonomies — Generative AI at Work</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/gate.js"></script>
-<style>.tax h2{{margin:36px 0 8px}} .tax table{{font-size:13px}} .tax td{{max-width:38ch}} .tax details.table{{margin-top:18px}} .tax .node text{{font:12.5px var(--sans);fill:var(--ink)}} .tax .node.cat text{{font-weight:600;cursor:pointer}} .tax .link{{fill:none;stroke:var(--line);stroke-width:1.2}} .tax .node circle{{stroke:var(--stroke);stroke-width:1}} .tax .leaf-tip{{position:absolute;z-index:30;width:min(430px,86vw);background:var(--paper);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:13px}} .tax .leaf-tip ul{{margin:6px 0 0;padding-left:16px}} .tax .leaf-tip li{{margin:4px 0}} .tax .lt-name{{font-weight:600}} .tax .lt-detail{{color:var(--muted)}} .tax .lt-q{{color:var(--muted);font-style:italic}} .tax .lt-p{{font-style:normal}} .tax .lt-hint{{color:var(--muted);font-size:11.5px;margin-top:6px}}</style>
+<link rel="canonical" href="methods.html#taxonomies">
 </head>
-<body class="tax">
-<header class="hero small">
-  <div class="wrap">
-    <div class="eyebrow">A Living Literature Review · AI and Work</div>
-    <h1>Taxonomies.</h1>
-    <p class="lede">How the terms the extraction took from the papers map to the categories the figures use: outcomes, tasks and subgroups. From release {E(cfg['release'])}.</p>
-  </div>
-</header>
-<nav class="topnav wrap" aria-label="Pages">
-  <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="suggest.html">Feedback</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
-</nav>
-<main><section><div class="wrap">
-<div class="controls" id="tax-controls"><button class="seg on" data-tax="outcomes">Outcomes</button><button class="seg" data-tax="tasks">Tasks</button><button class="seg" data-tax="subgroups">Subgroups</button></div>
-<p class="lead" id="tax-lead"></p>
-<div class="card" id="tree"></div>
-<details class="table"><summary>The three mappings as tables</summary>
-{sec_a}
-{sec_b}
-{sec_c}
-</details>
-</div></section></main>
-<script src="lib/d3.v7.min.js"></script>
-<script type="module" src="js/taxonomy.js"></script>
-</body>
+<body><p>The taxonomies are now the last section of the <a href="methods.html#taxonomies">Methods page</a>.</p></body>
 </html>
 """
     (DASH / "taxonomy.html").write_text(page, encoding="utf-8")
-    print(f"taxonomy.html: {len(a)} outcome names, {len(ents)} tasks under {len(b)} labels, {len(sub)} subgroup strings")
+    print(f"taxonomy_tables.html: {len(a)} outcome names, {len(ents)} tasks under {len(b)} labels, {len(sub)} subgroup strings")
     return 0
 
 
