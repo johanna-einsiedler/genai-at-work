@@ -33,8 +33,12 @@ The widened block as a search (1 Dec 2026): blocks.json holds it as T1_D_design_
 variant with the design row widened), run through 1 Dec 2026 on every scripted source, OpenAlex among them, and written
 as strings for Scopus and Web of Science (data/search/manual/README_T1_wide.md, exports under exports/T1_wide/). The frame
 reads those runs after the no-design ones; `--draw --set wider` then holds the 5,371 screened on 30 Nov and what the
-T1.wide runs add (12,356 with an abstract on 1 Dec, 733 of them returned by the original query: 423 dated after the
-pool's window, which ended on 4 Oct 2026). Not drawn or screened until the user says so (about $343).
+T1.wide runs add. With the two exports (Scopus 10,098 records after the exact filter, Web of Science 6,425; 531 and 59
+of them new) that is 12,946 records with an abstract, all screened on 1 Dec 2026 after a random sample of 300
+(`--set wide_sample`: 16 kept, 6 with every criterion met): 733 kept at the abstract, 153 with every criterion met.
+Of the 12,946, 740 are returned by the original query too (80 kept), 423 of them dated after the pool's window, which
+ended on 4 Oct 2026. The whole set: 18,317 screened, 1,120 kept (wider_kept.jsonl), 279 with every criterion met;
+16 of the kept are another version of a pool record or of another kept record (wider_kept_versions.csv).
 
 Everything lives under screening/scopes/no_design/: the frame's counts and the sample (sample.jsonl), the screener's
 runs (llm/), the result (results.csv, summary.json). The sample's records are not in the pool: the screener is handed
@@ -82,6 +86,7 @@ def ax(r):
 
 
 WIDE_VARIANT = "T1.wide"                                           # blocks.json: the primary variant with its design row widened
+MANUAL_SOURCES = ("scopus", "wos")                                 # hand exports (import_manual), read after the scripted sources
 BY_TERMS = "the search's design terms"                             # a record of a T1.wide run that none of the patterns above matches
 
 
@@ -113,7 +118,7 @@ def frame():
         latest = {}
         for f in sorted(RESULTS.glob(f"*_{variant}_*.json")):
             latest[f.name.split("_T1.")[0]] = f
-        runs += [(kind, src, f) for src, f in sorted(latest.items())]
+        runs += [(kind, src, f) for src, f in sorted(latest.items(), key=lambda x: (x[0] in MANUAL_SOURCES, x[0]))]   # exports last: ids stay
     seen_d, seen_a, seen_t, out, returned = set(), set(), set(), [], Counter()
     for kind, src, f in runs:
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -275,6 +280,42 @@ def wilson(k, n, z=1.959964):
     return ((c - h) / d, (c + h) / d)
 
 
+def kept_versions(kept_recs, overlap=0.5):
+    """Kept records that are another version of a record of the pool or of another kept record: the frame matches on DOI,
+    arXiv id and title, so a preprint and its publication under a changed title both pass. Here two records are one work
+    when their abstracts share at least half of their six-word sequences; a version whose abstract was rewritten is not
+    caught and is left to the full-text stage. Written to wider_kept_versions.csv; nothing is removed."""
+    tok = lambda t: re.findall(r"[a-z0-9]+", (t or "").lower())
+
+    def shingles(text, k=6):
+        t = tok(text)
+        return {hash(" ".join(t[i:i + k])) for i in range(max(len(t) - k + 1, 0))}
+    items = [("kept", r["record_id"], r["title"], r["abstract"]) for r in kept_recs]
+    f = POOLS / "pool.jsonl"
+    if f.exists():
+        for line in f.open(encoding="utf-8"):
+            r = json.loads(line)
+            if "T1" in (r.get("retrieved_by") or []) and len(r.get("abstract") or "") >= 200:
+                items.append(("pool", r["record_id"], r.get("title") or "", r["abstract"]))
+    sh = [shingles(x[3]) for x in items]
+    index = {}
+    for i, hs in enumerate(sh):
+        for h in hs:
+            index.setdefault(h, []).append(i)
+    n, rows = len(kept_recs), []
+    for i in range(n):
+        cnt = Counter(j for h in sh[i] for j in index[h] if j != i)
+        for j, c in cnt.items():
+            jac = c / max(len(sh[i] | sh[j]), 1)
+            if jac >= overlap and (j >= n or j > i):
+                a_, b_ = (i, j) if j >= n else (j, i)                # of two kept records the later one is listed as the version
+                rows.append([items[a_][1], items[a_][2], items[b_][0], items[b_][1], items[b_][2], round(jac, 3)])
+    with (SCOPE / "wider_kept_versions.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh); w.writerow(["record_id", "title", "same_abstract_as", "other_record_id", "other_title", "abstract_overlap"])
+        w.writerows(sorted(rows))
+    return {r[0] for r in rows}
+
+
 def score_wider(a):
     """The whole wider stratum as screened: a count, not an estimate. Kept records go to wider_kept.jsonl for the full text."""
     from . import evaluate as E
@@ -303,8 +344,12 @@ def score_wider(a):
     with (SCOPE / "wider_kept.jsonl").open("w", encoding="utf-8") as f:
         for r in sorted(kept_recs, key=lambda r: r["record_id"]):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    (SCOPE / "wider_kept_ids.txt").write_text("\n".join(sorted(r["record_id"] for r in kept_recs)) + "\n")
+    versions = kept_versions(sorted(kept_recs, key=lambda r: r["record_id"]))
     out = {"prompt": PROMPT, "in_stratum": len(pool), "screened": c["screened"], "not_screened": c["not screened"], "kept": c["kept"],
            "kept_all_criteria_met": c["include"], "excluded": c["screened"] - c["kept"],
+           "kept_another_version_of_a_pool_or_kept_record": len(versions),
+           "kept_another_version_with_all_criteria_met": sum(1 for r in kept_recs if r["record_id"] in versions and r["verdict"] == "include"),
            "excluded_for": dict(Counter(r["reason"] for r in rows if not r["kept"]).most_common()),
            "kept_by_source": dict(Counter(r["source"] for r in rows if r["kept"]).most_common()),
            "kept_by_wider_term": {k: sum(1 for r in rows if r["kept"] and k in r["wider"]) for k in (*WIDER, BY_TERMS)},
