@@ -12,7 +12,7 @@ import { ALL } from "../calc/explore.js";
 
 const d3 = window.d3;
 const stud = (n) => `${n} stud${n === 1 ? "y" : "ies"}`;
-const MAX_ROWS = 80;                                              // the rows a writer is given, at most
+const MAX_ROWS = 40;                                              // the rows a writer is given, at most
 const DIR_WORD = { improved: "better (p < 0.05)", null: "no clear or mixed effect", worse: "worse (p < 0.05)" };
 
 // the conditions of a request in words: ", where research design is field RCT or online RCT"

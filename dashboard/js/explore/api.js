@@ -22,3 +22,6 @@ async function post(base, route, body) {
 // a question -> { answerable, request } or { answerable: false, cannot, try_instead }; retry = { previous, errors } when the
 // page could not compute the first request
 export const plan = (base, question, retry) => post(base, "plan", { question, ...(retry || {}) });
+
+// the figure's own paragraph and numbers -> { sentences: [{ text, cites, numbers, kind, claim? }], model, prompt }
+export const write = (base, body) => post(base, "write", body);

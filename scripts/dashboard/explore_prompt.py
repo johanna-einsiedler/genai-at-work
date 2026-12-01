@@ -32,31 +32,54 @@ BUNDLE = DASH / "explore" / "bundle.json"
 GATE_KEY = "gate:ack:937b7aab297a"                       # the password curtain's session acknowledgement (js/gate.js)
 # the model: gemini-4-hydrogen answered the planner prompt in about 4 s on 1 Dec 2026, gemini-3.1-pro-preview in about 5 s,
 # gemini-3.8-flash in 17 to 95 s that evening (thinking off made no difference); a live tab needs the first kind
-PLAN = {"version": "plan_v1", "model": "gemini-4-hydrogen", "max_tokens": 8000}
+PLAN = {"version": "plan_v1", "model": "gemini-4-hydrogen", "max_tokens": 4000, "thinking_budget": 512}
+WRITE = {"version": "write_v1", "model": "gemini-4-hydrogen", "max_tokens": 6000, "thinking_budget": 1024}
+RELATIONS = ["higher", "lower", "equal", "positive", "negative", "majority_better", "majority_not_better"]
+STR_LIST = {"type": "array", "items": {"type": "string"}}
+WRITE_SCHEMA = {"type": "object", "properties": {"sentences": {"type": "array", "items": {"type": "object", "properties": {
+    "text": {"type": "string"}, "cites": STR_LIST, "numbers": STR_LIST, "kind": {"type": "string", "enum": ["aggregate", "study", "caveat"]},
+    "claim": {"type": "object", "properties": {"a": {"type": "string"}, "b": {"type": "string"}, "measure": {"type": "string"}, "relation": {"type": "string", "enum": RELATIONS}},
+              "required": ["a", "b", "measure", "relation"]}},
+    "required": ["text", "cites", "numbers", "kind"]}}}, "required": ["sentences"]}
 MAX_VALUES = 16                                          # values listed per field; the rest are named as a count
 MIN_KIND_STUDIES = 2                                     # a kind of outcome a request may name has at least this many studies
 
 
-def dictionary(release=None):
-    """What the page says a request may name, read from window.__explore."""
+def dictionary(release=None, url=None):
+    """What the page says a request may name, read from window.__explore. url: a server that already serves dashboard/
+    (http://127.0.0.1:8899); without one a server is started for the read."""
     from playwright.sync_api import sync_playwright
     import socket
-    s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "-d", str(DASH)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = None
+    if not url:
+        s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
+        srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1", "-d", str(DASH)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        url = f"http://127.0.0.1:{port}"
     try:
-        time.sleep(0.8)
+        port = int(url.rsplit(":", 1)[1])
+        for _ in range(60):                                  # until the server answers (a busy machine takes longer than a fixed wait)
+            try:
+                socket.create_connection(("127.0.0.1", port), timeout=1).close(); break
+            except OSError:
+                time.sleep(0.25)
         with sync_playwright() as p:
             b = p.chromium.launch()
             pg = b.new_page(viewport={"width": 1400, "height": 1000})
             pg.add_init_script(f"try{{sessionStorage.setItem('{GATE_KEY}','ok')}}catch(e){{}}")
             pg.route("**/*", lambda r: r.abort() if "fonts.g" in r.request.url else r.continue_())
-            pg.goto(f"http://127.0.0.1:{port}/explore.html" + (f"?release={release}" if release else ""), wait_until="networkidle", timeout=180000)
-            pg.wait_for_function("window.__explore && window.__explore.dictionary", timeout=120000, polling=300)
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300])); pg.on("requestfailed", lambda r: errs.append(f"failed: {r.url[-80:]}") if "fonts.g" not in r.url else None)
+            pg.goto(f"{url}/explore.html" + (f"?release={release}" if release else ""), wait_until="domcontentloaded", timeout=180000)
+            try:
+                pg.wait_for_function("window.__explore && window.__explore.dictionary", timeout=180000, polling=300)
+            except Exception:
+                raise SystemExit(f"the page did not finish loading: {errs[:5] or 'no error reported'}")
             d = pg.evaluate("window.__explore.dictionary()")
             b.close()
         return d
     finally:
-        srv.terminate()
+        if srv:
+            srv.terminate()
 
 
 def plan_schema(d):
@@ -97,26 +120,31 @@ def plan_prompt(d):
     return t.replace("{{N_STUDIES}}", str(d["n_studies"])).replace("{{OUTCOMES}}", outcomes).replace("{{FIELDS}}", "\n".join(blocks)).replace("{{EXAMPLES}}", ex)
 
 
-def build(release=None):
-    d = dictionary(release)
+def build(release=None, url=None):
+    d = dictionary(release, url)
     out = DASH / "data" / d["release"] / "explore.json"
     out.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     system, schema = plan_prompt(d), plan_schema(d)
     h = hashlib.sha256((system + json.dumps(schema, sort_keys=True)).encode()).hexdigest()[:10]
+    wsys = (PROMPTS / f"{WRITE['version']}.md").read_text(encoding="utf-8")
+    wh = hashlib.sha256((wsys + json.dumps(WRITE_SCHEMA, sort_keys=True)).encode()).hexdigest()[:10]
     bundle = {"release": d["release"], "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-              "plan": {**PLAN, "hash": h, "system": system, "schema": schema}}
+              "plan": {**PLAN, "hash": h, "system": system, "schema": schema},
+              "write": {**WRITE, "hash": wh, "system": wsys, "schema": WRITE_SCHEMA}}
     BUNDLE.write_text(json.dumps(bundle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{out.relative_to(ROOT)}: {len(d['fields'])} fields, {sum(len(f['values']) for f in d['fields'].values())} values, {len(d['examples'])} examples")
-    print(f"{BUNDLE.relative_to(ROOT)}: plan prompt {PLAN['version']} {h}, {len(system):,} characters (about {len(system) // 4:,} tokens), model {PLAN['model']}")
+    print(f"{BUNDLE.relative_to(ROOT)}: plan prompt {PLAN['version']} {h}, {len(system):,} characters (about {len(system) // 4:,} tokens), model {PLAN['model']}; "
+          f"write prompt {WRITE['version']} {wh}, {len(wsys):,} characters, model {WRITE['model']}")
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--build", action="store_true"); ap.add_argument("--release")
+    ap.add_argument("--url", help="a server that already serves dashboard/, e.g. http://127.0.0.1:8899")
     a = ap.parse_args()
     if a.build:
-        return build(a.release)
+        return build(a.release, a.url)
     ap.print_help()
     return 0
 

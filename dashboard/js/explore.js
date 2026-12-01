@@ -9,7 +9,9 @@ import { fieldsOf, valuesOf, validate, inWords } from "./explore/spec.js";
 import { runRequest, ROWS, MEASURES } from "./calc/explore.js";
 import { drawExplore } from "./charts/explore.js";
 import { traceHint, tapNearest } from "./trace.js";
-import { apiBase, plan } from "./explore/api.js";
+import { apiBase, plan, write } from "./explore/api.js";
+import { checkAnswer } from "./explore/check.js";
+import { drawAnswer } from "./explore/write.js";
 
 const $ = (s) => document.querySelector(s);
 
@@ -35,12 +37,15 @@ async function main() {
   const colour = colourScale(model.rows.filter((d) => d.role !== "reference").map((d) => d.taskLabel || "other"));
   const taskLabel = (k) => labelOf(tables.entries, "task_label", k);
   const tips = createTips({ release, panel: "#ex-panel" });
-  const fig = $("#ex-figure"), how = $("#ex-how"), msg = $("#ex-msg");
+  const fig = $("#ex-figure"), how = $("#ex-how"), msg = $("#ex-msg"), answer = $("#ex-answer");
+  let pages = new Set();
+  try { const pr = await fetch(new URL("../papers/pages.json", import.meta.url), { cache: "no-cache" }); if (pr.ok) { const j = await pr.json(); pages = new Set(Array.isArray(j) ? j : Object.keys(j)); } } catch (e) { /* no study pages */ }
   const say = (text, kind = "err") => { msg.hidden = !text; msg.className = kind; msg.textContent = text || ""; };
 
   // a request, checked, computed and drawn; returns what the figure registered (its paragraph and numbers), or null
   function show(question, request) {
     const v = validate(request, F, values);
+    answer.hidden = true; answer.innerHTML = "";
     if (!v.ok) { fig.hidden = how.hidden = true; say(`This request cannot be computed: ${v.errors.join("; ")}.`); return null; }
     say("");
     const result = runRequest(model, v.request, F);
@@ -52,15 +57,34 @@ async function main() {
       + `<p class="meta">The request, as the page ran it:</p><pre class="req">${esc(JSON.stringify(v.request, null, 1))}</pre>`
       + `<p class="meta">Computed in your browser from release v${esc(String(rel.number))} of the dataset${rel.content_sha ? ` (sha256 ${esc(rel.content_sha.slice(0, 12))})` : ""}; no language model computed or wrote any number above.</p>`;
     tidyAbout(fig);
-    return { request: v.request, result, registered: out };
+    return { request: v.request, result, registered: out, shows: `${inWords(v.request, F)} ${result.notes.join(" ")}` };
+  }
+
+  // the model's answer under a figure: written from what the figure registered, checked by the page, shown with its marks
+  let turn = 0;
+  async function answerFor(question, shown) {
+    if (!api || !shown || !shown.registered) return null;
+    const mine = ++turn, reg = shown.registered;
+    answer.hidden = false; answer.innerHTML = `<p class="kicker">The model's answer</p><p class="status">Writing…</p>`;
+    try {
+      const ans = await write(api, { question, shows: shown.shows, text: reg.html.replace(/<[^>]+>/g, ""), data: reg.data });
+      if (mine !== turn) return null;                                 // another question was asked meanwhile
+      const checked = checkAnswer(ans.sentences, { text: reg.html.replace(/<[^>]+>/g, ""), data: reg.data }, shown.shows);
+      drawAnswer(answer, checked, { model, tables, tips, pages, meta: ans });
+      return checked;
+    } catch (e) {
+      if (mine === turn) answer.innerHTML = `<p class="kicker">The model's answer</p><p class="status">No answer was written (${esc(e.message)}); the figure and its paragraph stand on their own.</p>`;
+      return null;
+    }
   }
 
   const exBox = $("#ex-examples .controls");
   exBox.innerHTML = EXAMPLES.map((e, i) => `<button type="button" class="seg" data-i="${i}">${esc(e.q)}</button>`).join("");
   exBox.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     exBox.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-    const e = EXAMPLES[+b.dataset.i]; $("#q").value = e.q; show(e.q, e.request);
+    const e = EXAMPLES[+b.dataset.i]; $("#q").value = e.q; const shown = show(e.q, e.request);
     fig.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    answerFor(e.q, shown);
   }));
   // the question box: connected once a proxy is configured (data/config.json explore_api); until then the examples
   const api = apiBase(ctx.cfg);
@@ -83,14 +107,14 @@ async function main() {
         if (!v.ok) ans = await plan(api, question, { previous: ans.request, errors: v.errors });
       }
       if (!ans.answerable) {
-        fig.hidden = how.hidden = true;
+        fig.hidden = how.hidden = answer.hidden = true;
         msg.hidden = false; msg.className = "note";
         msg.innerHTML = esc(ans.cannot || "The data cannot answer this question.") + ((ans.try_instead || []).length ? " Try instead: " + ans.try_instead.map((t) => `<button type="button" class="seg try">${esc(t)}</button>`).join(" ") : "");
         msg.querySelectorAll("button.try").forEach((b) => b.addEventListener("click", () => { $("#q").value = b.textContent; ask(b.textContent); }));
         out = { answerable: false, cannot: ans.cannot };
       } else {
         out = show(question, ans.request);
-        if (out) fig.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (out) { fig.scrollIntoView({ behavior: "smooth", block: "nearest" }); out.answer = await answerFor(question, out); }
       }
     } catch (e) { say(`The question could not be read: ${e.message}.`); }
     busy = false; $("#ask-go").disabled = false;
