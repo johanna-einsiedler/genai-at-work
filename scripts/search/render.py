@@ -79,6 +79,14 @@ def variant_groups(variant_id, blocks):
     return groups
 
 
+def manual_key(variant_id):
+    """Folder and kit name of a variant's hand-searched exports: the tier for a tier's primary variant (T1, T2, T3, as
+    before), otherwise the variant itself (T1.wide -> T1_wide), so that a second string for a tier never reads or
+    overwrites the first one's exports."""
+    tier, _, rest = variant_id.partition(".")
+    return tier if rest == "primary" else variant_id.replace(".", "_")
+
+
 def frozen_window(variant_id, blocks):
     """(date_from, date_to) of a frozen variant's search window, or None."""
     fz = frozen_entry(variant_id, blocks)

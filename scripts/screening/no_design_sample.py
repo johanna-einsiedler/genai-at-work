@@ -25,6 +25,13 @@ The sample decided the question (30 Nov 2026): 11 of 150 kept in the wider strat
 record of the wider stratum through the same screener (wider.jsonl, wider_results.csv, wider_summary.json, and
 wider_kept.jsonl for the full-text stage). The sample's 150 runs are reused, the store being the same.
 
+The widened block as a search (1 Dec 2026): blocks.json holds it as T1_D_design_wide and the variant T1.wide (the primary
+variant with the design row widened), run through 1 Dec 2026 on every scripted source, OpenAlex among them, and written
+as strings for Scopus and Web of Science (data/search/manual/README_T1_wide.md, exports under exports/T1_wide/). The frame
+reads those runs after the no-design ones; `--draw --set wider` then holds the 5,371 screened on 30 Nov and what the
+T1.wide runs add (12,356 with an abstract on 1 Dec, 733 of them returned by the original query: 423 dated after the
+pool's window, which ended on 4 Oct 2026). Not drawn or screened until the user says so (about $343).
+
 Everything lives under screening/scopes/no_design/: the frame's counts and the sample (sample.jsonl), the screener's
 runs (llm/), the result (results.csv, summary.json). The sample's records are not in the pool: the screener is handed
 them directly, and nothing is written to decisions.jsonl, the queues or the pool. The decision rule is the pool's
@@ -70,9 +77,18 @@ def ax(r):
     return m.group(1) if m else ""
 
 
+WIDE_VARIANT = "T1.wide"                                           # blocks.json: the primary variant with its design row widened
+BY_TERMS = "the search's design terms"                             # a record of a T1.wide run that none of the patterns above matches
+
+
 def frame():
-    """The unique records the no-design runs return that the Work experiments pool does not hold (by DOI, arXiv id or title),
-    each with the wider terms it matches; and how many each source's latest no-design run returned."""
+    """The unique records the no-design runs and the runs of the widened variant return that the Work experiments pool does
+    not hold (by DOI, arXiv id or title), each with the wider terms it matches; and how many each source's latest run of
+    either kind returned. The no-design runs come first, so a record screened on 30 Nov 2026 keeps its id and its stratum;
+    a run of T1.wide (1 Dec 2026: every scripted source through that day, and the Scopus and Web of Science exports) adds
+    what it alone returns. Its records matched the widened design row in the search, so all of them belong to the wider
+    stratum: one that no pattern matches was found through the primary design terms (published after the pool's window,
+    or indexed since) and is marked as such."""
     have_d, have_a, have_t = set(), set(), set()
     for name in ("pool.jsonl", "pool_dropped.jsonl", "pool_excluded.jsonl", "pool_no_abstract.jsonl"):
         f = POOLS / name
@@ -88,30 +104,40 @@ def frame():
             if ax(r):
                 have_a.add(ax(r))
             have_t.add(nt(r.get("title")))
-    latest = {}
-    for f in sorted(RESULTS.glob("*_T1.sens_noD_*.json")):
-        latest[f.name.split("_T1.")[0]] = f
+    runs = []
+    for kind, variant in (("no_design", "T1.sens_noD"), ("wide", WIDE_VARIANT)):
+        latest = {}
+        for f in sorted(RESULTS.glob(f"*_{variant}_*.json")):
+            latest[f.name.split("_T1.")[0]] = f
+        runs += [(kind, src, f) for src, f in sorted(latest.items())]
     seen_d, seen_a, seen_t, out, returned = set(), set(), set(), [], Counter()
-    for src, f in sorted(latest.items()):
+    for kind, src, f in runs:
         d = json.loads(f.read_text(encoding="utf-8"))
         for r in d["records"] + d.get("unverified", []):
-            returned[src] += 1
+            returned[src if kind == "no_design" else f"{src} (widened)"] += 1
             t, dd, a = nt(r.get("title")), nd(r.get("doi")), ax(r)
+            if not t and kind == "wide":                            # a title in another script leaves no key: the title itself, so that
+                t = "raw:" + " ".join((r.get("title") or "").lower().split())   # such records do not all share one id (1 Dec 2026)
             if (dd and dd in have_d) or (a and a in have_a) or (t and t in have_t):
                 continue
             if (dd and dd in seen_d) or (a and a in seen_a) or (t and t in seen_t):
                 continue
             seen_d.add(dd) if dd else None; seen_a.add(a) if a else None; seen_t.add(t) if t else None
             text = f"{r.get('title') or ''} {r.get('abstract') or ''}"
-            out.append({"record_id": "nd" + hashlib.sha1((dd or a or t).encode()).hexdigest()[:10], "source": src, "title": r.get("title") or "",
+            wider = [k for k, p in WIDER.items() if re.search(p, text, re.I)]
+            if kind == "wide" and not wider and (r.get("abstract") or "").strip():
+                wider = [BY_TERMS]
+            out.append({"record_id": "nd" + hashlib.sha1((dd or a or t).encode()).hexdigest()[:10], "source": src, "run": kind, "title": r.get("title") or "",
                         "abstract": " ".join((r.get("abstract") or "").split()), "doi": r.get("doi") if str(r.get("doi")) != "None" else None,
                         "arxiv_id": a or None, "date": str(r.get("date") or r.get("published") or r.get("year") or ""),
-                        "wider": [k for k, p in WIDER.items() if re.search(p, text, re.I)]})
+                        "wider": wider})
     return out, dict(returned)
 
 
 def draw(a):
     recs, returned = frame()
+    recs = [r for r in recs if r["run"] == "no_design"]             # the sample of 30 Nov 2026 is of the no-design runs alone
+    returned = {k: v for k, v in returned.items() if not k.endswith("(widened)")}
     with_ab = [r for r in recs if len(r["abstract"]) >= 200]
     strata = {"wider": [r for r in with_ab if r["wider"]], "rest": [r for r in with_ab if not r["wider"]]}
     rng = random.Random(a.seed)
@@ -147,7 +173,8 @@ def draw_wider(a):
         for r in rs:
             f.write(json.dumps({**r, "stratum": "wider", "retrieved_by": ["T1"], "matched": {"T1": None}, "abstract_source": "search"}, ensure_ascii=False) + "\n")
     (SCOPE / "wider_ids.txt").write_text("\n".join(r["record_id"] for r in rs) + "\n")
-    print(f"{len(rs):,} records in the wider-terms stratum -> {SCOPE / 'wider.jsonl'}; by source {dict(Counter(r['source'] for r in rs))}")
+    print(f"{len(rs):,} records in the wider-terms stratum -> {SCOPE / 'wider.jsonl'}; by source {dict(Counter(r['source'] for r in rs))}; "
+          f"by run {dict(Counter(r['run'] for r in rs))}")
     return 0
 
 
@@ -194,7 +221,7 @@ def score_wider(a):
         c["screened"] += 1; c["kept"] += kept; c["include"] += v == "include"; c["runs"] += d.get("n_runs") or 0
         if kept:
             kept_recs.append({**r, "verdict": v, "t1_n": d.get("t1_n")})
-        rows.append({"record_id": rid, "wider": "; ".join(r["wider"]), "source": r["source"], "verdict": v, "kept": int(kept),
+        rows.append({"record_id": rid, "wider": "; ".join(r["wider"]), "source": r["source"], "run": r.get("run") or "no_design", "verdict": v, "kept": int(kept),
                      "reason": (d["decision"]["reasons"] or {}).get("T1") or "", "t1_n": d.get("t1_n"), "doi": r.get("doi") or "", "arxiv_id": r.get("arxiv_id") or "",
                      "date": r.get("date") or "", "title": r["title"]})
     if not rows:
@@ -208,8 +235,9 @@ def score_wider(a):
            "kept_all_criteria_met": c["include"], "excluded": c["screened"] - c["kept"],
            "excluded_for": dict(Counter(r["reason"] for r in rows if not r["kept"]).most_common()),
            "kept_by_source": dict(Counter(r["source"] for r in rows if r["kept"]).most_common()),
-           "kept_by_wider_term": {k: sum(1 for r in rows if r["kept"] and k in r["wider"]) for k in WIDER},
-           "screened_by_wider_term": {k: sum(1 for r in rows if k in r["wider"]) for k in WIDER}}
+           "kept_by_wider_term": {k: sum(1 for r in rows if r["kept"] and k in r["wider"]) for k in (*WIDER, BY_TERMS)},
+           "screened_by_wider_term": {k: sum(1 for r in rows if k in r["wider"]) for k in (*WIDER, BY_TERMS)},
+           "screened_by_run": dict(Counter(r["run"] for r in rows)), "kept_by_run": dict(Counter(r["run"] for r in rows if r["kept"]))}
     (SCOPE / "wider_summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))
     return 0
