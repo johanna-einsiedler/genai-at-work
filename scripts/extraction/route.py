@@ -30,6 +30,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.extraction"
 
 from .checks import value_of  # noqa: E402
+from . import taxonomy as T  # noqa: E402
 from .same_study import OUT_OF_ANALYSIS as DUPLICATES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,11 +54,20 @@ def noai_reference(a):
     return value_of(a.get("is_baseline")) is True and (ct in NO_AI or (ct not in ("other_ai", "ai_alone") and value_of(a.get("ai_role")) == "none"))
 
 
+def noai_compared(a):
+    """An arm in which people worked without the AI that is not the reference: the group a ban or a withdrawal took the AI
+    from, set against a group that kept it (the user, 1 Dec 2026: such a comparison is an effect of the AI read the other way
+    round, scripts/dashboard/estimates.reversed_contrast)."""
+    return value_of(a.get("is_baseline")) is not True and value_of(a.get("ai_role")) == "none" and value_of(a.get("control_type")) not in ("other_ai", "ai_alone") \
+        and not T.ai_alone_arm(a)
+
+
 def both_arms_ai(rec):
-    """True when the record has arms and none of them is a no-AI reference: criterion 1 is not met when both arms use AI
-    (screening/criteria.md). The automatic filter of 27 Nov 2026 (the user): such a paper leaves the analysis, listed as pending review."""
+    """True when the record has arms and none of them is a group of people working without the AI (a no-AI reference, or the
+    arm that lost the AI): criterion 1 is not met when both arms use AI (screening/criteria.md). The automatic filter of
+    27 Nov 2026 (the user): such a paper leaves the analysis, listed as pending review."""
     arms = [a for t in (rec.get("tasks") or []) for a in (t.get("arms") or [])]
-    return bool(arms) and not any(noai_reference(a) for a in arms)
+    return bool(arms) and not any(noai_reference(a) or noai_compared(a) for a in arms)
 
 
 def criteria(rec, es=None):

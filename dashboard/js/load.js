@@ -109,13 +109,19 @@ export const TASK_GROUPS = { bundle: "Bundle of tasks", general_work: "General w
 function applyTaskTypes(model, tables, tt) {
   if (!tt || !tt.tasks) return;
   const types = new Set(tt.task_types || ["single_task", "bundle", "general_work"]);
+  // the label an entry answers with. A pooled entry (the paper's results over all its tasks) is no task, except for the kinds
+  // of outcome the paper has no task-level estimate of (counts_for, scripts/dashboard/task_types.py): there it counts as a
+  // bundle of the paper's tasks. kind = the row's finding type; a row without one (an entry, an arm) follows the entry.
+  const labelOf = (x, kind) => x.task_label || (x.entry_type === "bundle" || x.entry_type === "general_work" ? x.entry_type
+    : x.entry_type === "pooled" && (x.counts_for || []).length && (kind == null || x.counts_for.includes(kind)) ? "bundle"
+    : types.has(x.entry_type) ? "other" : "not_a_task");
   for (const p of model.papers) {
     if (!p.rid) continue;
     for (const d of p.rows) {
       const t = tt.tasks[`${p.rid}|${d.task}`];
       if (!t || !t.entry_type) continue;
       d.entryType = t.entry_type; d.taskComponents = t.components || [];
-      d.taskLabel = t.task_label || (t.entry_type === "bundle" || t.entry_type === "general_work" ? t.entry_type : types.has(t.entry_type) ? "other" : "not_a_task");
+      d.taskLabel = labelOf(t, d.findingType || "other");
     }
   }
   // the release rows themselves answer the new label, so that every page reading task_label from a row (the study list, the study
@@ -126,7 +132,8 @@ function applyTaskTypes(model, tables, tt) {
     for (const r of t.rows) {
       const x = tt.tasks[`${ridOf.get(r.get("_title"))}|${r.get("task_id")}`];
       if (!x || !x.entry_type) continue;
-      const code = x.task_label || (x.entry_type === "bundle" || x.entry_type === "general_work" ? x.entry_type : types.has(x.entry_type) ? "other" : "not_a_task");
+      const kind = t.col("finding_type") ? (String(r.get("finding_type") || "").replace(/^other:\s*/, "").trim() || "other") : null;
+      const code = labelOf(x, kind);
       const g = r.get; r.get = (n) => (n === "task_label" ? code : n === "entry_type" ? x.entry_type : g(n));
     }
   }

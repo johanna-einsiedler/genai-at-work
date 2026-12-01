@@ -176,6 +176,30 @@ def is_ai_vs_no_ai(r, no_ai, without=frozenset()):
     return ct in AI_VS_NO_AI or (ct == "interaction" and (r["rec"], r["get"]("vs_arm")) in no_ai)
 
 
+NOT_THE_ARMS = {"interaction", "association", "dose", "vs_benchmark", "human_ai_vs_ai"}   # contrasts that do not set the two arms against each other
+
+
+def reversed_contrast(r, no_ai, without, alone, roles, printed_sign, has_effect):
+    """People without the AI set against people with it (the user, 1 Dec 2026): a ban or a withdrawal whose treated group is the
+    one that lost the AI, a no-AI group compared with the AI group as the reference. The row's own arm had no AI, its reference
+    arm had it, and no arm is the AI alone. It counts as an effect of the AI, read the other way round. Which way round the
+    printed number is, pass 3 says (`effect_of_removal`: turned round; `effect_of_ai`: as printed); a row that gives the two
+    arms' levels and no effect needs no such word. A row with an effect and no word on its sign is not counted: pass 3 leaves
+    the word out where the comparison is not with a no-AI arm (the weeks after a ban was lifted).
+    Returns None, "turn" or "keep"."""
+    g = r["get"]
+    arm, vs = (r["rec"], g("arm")), (r["rec"], g("vs_arm"))
+    if not g("vs_arm") or arm in alone or vs in alone or code(g("contrast_type")) in NOT_THE_ARMS:
+        return None
+    if not (arm in no_ai or arm in without) or vs in no_ai or vs in without or roles.get(vs) in (None, "", "none"):
+        return None
+    if printed_sign == "effect_of_ai":
+        return "keep"
+    if printed_sign == "effect_of_removal" or not has_effect:
+        return "turn"
+    return None
+
+
 # ------------------------------------------------------------------ the sidecars a row is joined to
 def headline_sidecar(folder):
     """{title: (headline estimate ids, the ids of components a composite headline aggregates)} from headlines.json."""
@@ -212,18 +236,30 @@ def printed_tests(folder):
     return out
 
 
-def printed_scales(folder):
-    """{(title, estimate id): pass 3's code for what the effect is measured in} from labeling/split/<rid>/estimates.json. The release
-    row carries the scale only as its units, and "percent" there is both a relative change (the code `percent`) and an outcome
-    that is itself a percentage (the code `outcome_units`), so the code is read where it was written."""
+def pass_codes(folder):
+    """{(title, estimate id): (pass 3's code for what the effect is measured in, its code for what the printed sign means)} from
+    labeling/split/<rid>/estimates.json. The release row carries the scale only as its units, and "percent" there is both a
+    relative change (the code `percent`) and an outcome that is itself a percentage (the code `outcome_units`), so the code is
+    read where it was written. The sign's code (`effect_of_ai`, `effect_of_removal`) says which way round a comparison with a
+    no-AI arm is printed; the release rows do not carry it."""
     out = {}
     for rid, st in read(folder, "studies.json").get("studies", {}).items():
         f = SPLIT / rid / "estimates.json"
         if not f.exists():
             continue
         for e in json.loads(f.read_text(encoding="utf-8")).get("estimates") or []:
-            if e.get("effect_scale"):
-                out[(st.get("title"), str(e.get("estimate_id")))] = e["effect_scale"]
+            if e.get("effect_scale") or e.get("sign_as_printed"):
+                out[(st.get("title"), str(e.get("estimate_id")))] = (e.get("effect_scale"), e.get("sign_as_printed"))
+    # a recorded hand correction of the sign's code (labeling/split/fixes.jsonl, a row fix that sets sign_as_printed) stands
+    # in place of pass 3's
+    fixes = SPLIT / "fixes.jsonl"
+    titles = {rid: st.get("title") for rid, st in read(folder, "studies.json").get("studies", {}).items()}
+    for line in (fixes.read_text(encoding="utf-8").splitlines() if fixes.exists() else []):
+        f = json.loads(line) if line.strip() and not line.startswith("#") else {}
+        word = (f.get("set") or {}).get("sign_as_printed") if f.get("kind") == "row" else None
+        if word and f.get("rid") in titles:
+            k = (titles[f["rid"]], str(f.get("estimate_id")))
+            out[k] = ((out.get(k) or (None, None))[0], word)
     return out
 
 
@@ -237,7 +273,7 @@ def task_types(folder):
     for title, rid in rid_of.items():
         for k, t in (tt.get("tasks") or {}).items():
             if k.startswith(f"{rid}|") and t.get("entry_type"):
-                tasks[(title, k.split("|", 1)[1])] = (t["entry_type"], t.get("task_label"))
+                tasks[(title, k.split("|", 1)[1])] = (t["entry_type"], t.get("task_label"), set(t.get("counts_for") or ()))
     gone = {v.get("title") for d in ("dropped", "auto") for v in (ex.get(d) or {}).values()}
     return tasks, types, gone
 
@@ -346,7 +382,7 @@ def difference_scale(eff_units, unit):
     return "units"
 
 
-def derive(g, ref, side, test, sib_mean=None, scale_code=None):
+def derive(g, ref, side, test, sib_mean=None, scale_code=None, reverse=None):
     """Everything derived from one contrast row. g: the row's getter; ref: the record's reference row (or None); side: the
     targeted pass's reference mean for this row (or None); test: the printed |t| or |z| (or None); sib_mean: the treated arm's
     mean from another row of the same comparison, where this row has none (for the checks against the means only);
@@ -354,7 +390,12 @@ def derive(g, ref, side, test, sib_mean=None, scale_code=None):
 
     A coefficient or a difference whose scale is `percent` is a relative change in percent of the reference level (a paper
     that prints its estimates as percent of the control mean): it is read as a percent change, never divided by a mean again
-    (1 Dec 2026: 208 estimates of 9 papers under the current prompt).
+    (1 Dec 2026: 208 estimates of 9 papers under the current prompt). A difference the pass coded as a `ratio` (an incidence
+    rate ratio under a difference-in-differences) is a ratio whose null is one.
+
+    reverse (reversed_contrast): the row sets people without the AI against people with it. The two arms change places (the
+    row's own level is the reference level, the reference row's the level with the AI), and with "turn" the effect is turned
+    round: a difference changes sign, a ratio becomes its reciprocal, a percent change is turned on the ratio.
 
     Since 30 Nov 2026 (the review of this file) an effect is held against the two arms' means where the record has both:
     its sign (a difference printed as a magnitude takes the sign of the means; a coefficient or a ratio that contradicts them
@@ -373,6 +414,9 @@ def derive(g, ref, side, test, sib_mean=None, scale_code=None):
         ref_from = "baseline"                                           # the record's mean is the outcome before the treatment
     if rm is None and side:
         rm, rsd, rn, ref_from = float(side["mean"]), num(side.get("sd")), num(side.get("n")), "pass"
+    if reverse:                                                          # the row's own arm is the one without the AI
+        mean, sd, n, rm, rsd, rn = rm, rsd, rn, mean, sd, n
+        ref_from, sib_mean = ("record" if rm is not None else ""), None
     unit, measure, eff_units = str(g("measure_unit") or ""), str(g("measure") or ""), str(g("effect_units") or "")
     plain = lambda t: SHARE_POINTS.sub(" ", LOG_UNITS.sub(" ", t))       # a log is dealt with by the ladder, a share's points are a ratio scale
     countable = not NOT_RATIO.search(plain(unit)) and not NOT_RATIO.search(plain(measure)) and code(g("measure_kind")) != "rating" and not CLOCK.search(measure)
@@ -398,7 +442,10 @@ def derive(g, ref, side, test, sib_mean=None, scale_code=None):
             scale, log_how = "log", "of a count model, a difference of logs: exp(b) − 1"
         elif INDEX_MODEL.search(spec) and not marginal:
             scale = "odds"
-    is_ratio = bool(RATIO_TYPE.search(et))
+    ratio_coded = scale_code == "ratio" and et in DIFFERENCE             # an incidence rate ratio printed for a difference-in-differences
+    if ratio_coded:
+        scale = "ratio"
+    is_ratio = bool(RATIO_TYPE.search(et)) or ratio_coded
     if is_ratio and ev is not None and ev < 0 and re.search(r"sign reversed", str(g("result_notes") or ""), re.I):
         # the paper reports the effect of losing the AI, and the record turned the printed ratio round by negating it (records
         # built before 30 Nov 2026; scripts/extraction/split.py now takes the reciprocal): the effect of having the AI is the
@@ -406,7 +453,25 @@ def derive(g, ref, side, test, sib_mean=None, scale_code=None):
         printed = -ev
         ev, se = 1 / printed, (se / printed ** 2 if se is not None else None)
         lo, hi = (1 / -lo if lo is not None and lo < 0 else None), (1 / -hi if hi is not None and hi < 0 else None)
-    response_ratio = bool(RESPONSE_RATIO.match(et)) and not (ODDS.search(eff_units) or ODDS.search(unit))
+    response_ratio = (bool(RESPONSE_RATIO.match(et)) or (ratio_coded and bool(COUNT_MODEL.search(spec)))) and not (ODDS.search(eff_units) or ODDS.search(unit))
+    if reverse == "turn" and ev is not None and not unsigned:
+        if is_ratio:                                                    # the ratio the other way round is its reciprocal
+            if ev > 0:
+                printed = ev
+                ev, se = 1 / printed, (se / printed ** 2 if se is not None else None)
+                lo, hi = (1 / hi if hi is not None and hi > 0 else None), (1 / lo if lo is not None and lo > 0 else None)
+            else:
+                sign_ok = False
+        elif relative or PROPORTIONAL.match(et):                        # −20% on losing the AI is +25% on having it
+            one = 100.0 if relative else 1.0
+            if ev > -one:
+                turn = lambda v: None if v is None or v <= -one else -one * v / (one + v)
+                se = se * one ** 2 / (one + ev) ** 2 if se is not None else None
+                ev, lo, hi = turn(ev), turn(hi), turn(lo)
+            else:
+                sign_ok = False
+        else:                                                           # a difference, a coefficient, a difference of logs, a standardised difference
+            ev, lo, hi = -ev, (-hi if hi is not None else None), (-lo if lo is not None else None)
     zero = 1.0 if is_ratio else 0.0
     out = {"ref_from": ref_from, "ref_mean": rm}
     if neutral:
@@ -493,18 +558,21 @@ def derive(g, ref, side, test, sib_mean=None, scale_code=None):
         how = "the two arms' means (the reference mean read from the paper's text by the targeted pass)" if ref_from == "pass" else "the two arms' means"
         pct = ((mean - rm) / rm * 100, None, None)
         b, var_of, cols, ref_cols = mean - rm, (lambda s_: (s_ / rm) ** 2 / rr ** 2), ["mean"], ([] if ref_from == "pass" else ["mean"])
+    turned = " (the paper sets people without the AI against people with it; read the other way round)" if reverse else ""
+    if reverse:
+        out["reversed"] = True
     if pct:
-        out["pct"] = {"v": pct[0], "lo": pct[1], "hi": pct[2], "how": how, "cols": cols, "ref_cols": ref_cols, "via": via}
+        out["pct"] = {"v": pct[0], "lo": pct[1], "hi": pct[2], "how": how + turned, "cols": cols, "ref_cols": ref_cols, "via": via}
 
     # a standardised difference: reported; Hedges' g from both arms' mean, SD and n; a difference or a coefficient in SD units
     hg = hedges_g(mean, rm, sd, rsd, n, rn)
     if et == "standardized_difference" and ev is not None and sign_ok:
-        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": "reported as a standardised difference" + (" (its sign from the two arms' means)" if out.get("sign_from") else ""),
+        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": "reported as a standardised difference" + (" (its sign from the two arms' means)" if out.get("sign_from") else "") + turned,
                     "cols": ["effect_value", "ci_low", "ci_high"]}
     elif hg:
-        out["g"] = {**hg, "how": "Hedges' g from the two arms' mean, SD and n", "cols": ["mean", "sd", "n"], "ref_cols": ([] if ref_from == "pass" else ["mean", "sd", "n"])}
+        out["g"] = {**hg, "how": "Hedges' g from the two arms' mean, SD and n" + turned, "cols": ["mean", "sd", "n"], "ref_cols": ([] if ref_from == "pass" else ["mean", "sd", "n"])}
     elif et in DIFFERENCE and scale == "sd" and ev is not None and sign_ok:
-        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": f"{DIFFERENCE[et]} in SD units", "cols": ["effect_value", "ci_low", "ci_high"]}
+        out["g"] = {"v": ev, "lo": lo, "hi": hi, "how": f"{DIFFERENCE[et]} in SD units" + turned, "cols": ["effect_value", "ci_low", "ci_high"]}
     for k in ("pct", "g"):                                               # positive = the AI arm did better (an outcome with no better direction: as printed)
         x = out.get(k)
         if not x:
@@ -552,7 +620,9 @@ def rows(folder):
     folder = Path(folder)
     _, results = table(folder, "results")
     alone, no_ai, without = ai_alone_keys(folder), no_ai_arms(folder), no_role_arms(folder)
-    heads, side, tests, scales = headline_sidecar(folder), ref_means_sidecar(folder), printed_tests(folder), printed_scales(folder)
+    heads, side, tests, codes = headline_sidecar(folder), ref_means_sidecar(folder), printed_tests(folder), pass_codes(folder)
+    _, arm_rows = table(folder, "arms")
+    roles = {(a["rec"], a["get"]("arm_id")): code(a["get"]("ai_role")) for a in arm_rows}
     tasks, types, gone = task_types(folder)
     # one trial reported twice (exclusions.json same_trial): the member report counts under the primary's title, as on the page
     trial = {v.get("title"): v.get("primary_title") for v in (read(folder, "exclusions.json").get("same_trial") or {}).values() if v.get("title") and v.get("primary_title")}
@@ -581,19 +651,24 @@ def rows(folder):
         title, est = str(g("_title") or ""), str(g("estimate") or "")
         s = side.get("|".join([title, str(g("task_id") or ""), str(g("vs_arm") or ""), norm_s(g("measure")), norm_s(g("subgroup") or "full sample"), norm_s(g("horizon"))]))
         ms = sib.get(key(r, g("arm")) + (g("vs_arm"),), ())
-        d = derive(g, refs.get(key(r, g("vs_arm"))), s, tests.get((title, est)), sib_mean=next(iter(ms)) if len(ms) == 1 else None, scale_code=scales.get((title, est)))
+        scale_code, printed_sign = codes.get((title, est)) or (None, None)
+        rev = reversed_contrast(r, no_ai, without, alone, roles, printed_sign, num(g("effect_value")) is not None)
+        d = derive(g, refs.get(key(r, g("vs_arm"))), s, tests.get((title, est)), sib_mean=next(iter(ms)) if len(ms) == 1 else None, scale_code=scale_code, reverse=rev)
         hl = heads.get(title)
         t = tasks.get((title, str(g("task_id") or "")))
+        kind_of_outcome = code(g("finding_type")) or "other"
+        # a work task, or a pooled entry for a kind of outcome no task of the paper has an estimate of (task_types.py)
+        counts = bool(t) and (t[0] in types or (t[0] == "pooled" and kind_of_outcome in t[2]))
         d.update({
             "i": r["i"], "rec": r["rec"], "title": title, "label": str(g("_study") or ""), "estimate": est, "role": role,
             "trial": trial.get(title, title), "trial_label": unique(label_of.get(trial.get(title, title), str(g("_study") or "")), trial.get(title, title)),
-            "ai_alone": (r["rec"], g("arm")) in alone or (r["rec"], g("vs_arm")) in alone, "vs": is_ai_vs_no_ai(r, no_ai, without),
+            "ai_alone": (r["rec"], g("arm")) in alone or (r["rec"], g("vs_arm")) in alone, "vs": bool(rev) or is_ai_vs_no_ai(r, no_ai, without),
             "full": bool(FULL.match(str(g("subgroup") or "").strip())),
             "headline": (est in hl[0]) if hl else None, "component": bool(hl and est in hl[1]),
-            "dropped": title in gone, "entry_type": t[0] if t else None, "is_task": (t[0] in types) if t else True,
+            "dropped": title in gone, "entry_type": t[0] if t else None, "is_task": counts if t else True,
             "task": g("task_id"), "task_name": str(g("task_name") or ""),
-            "task_label": (t[1] or (t[0] if t[0] in ("bundle", "general_work") else "other")) if t and t[0] in types else (code(g("task_label")) or "other"),
-            "outcome": code(g("finding_type")) or "other", "kind": code(g("measure_kind")), "dir_code": code(g("direction")),
+            "task_label": ("bundle" if t[0] == "pooled" else t[1] or (t[0] if t[0] in ("bundle", "general_work") else "other")) if counts else (code(g("task_label")) or "other"),
+            "outcome": kind_of_outcome, "kind": code(g("measure_kind")), "dir_code": code(g("direction")),
             "horizon": str(g("horizon") or ""), "arm": str(g("arm") or ""), "vs_arm": str(g("vs_arm") or ""), "measure": str(g("measure") or ""),
             "outcome_id": str(g("outcome") or ""), "sign_unverified": bool(d.get("sign_conflict")) or bool(re.search(r"sign unverified", str(g("result_notes") or ""), re.I)),
         })
@@ -601,7 +676,7 @@ def rows(folder):
     return out
 
 
-PAGE_KEYS = ("role", "vs", "full", "sign_unverified", "neutral", "ref_from", "ref_mean", "native", "sig", "dir", "pct", "g")
+PAGE_KEYS = ("role", "vs", "reversed", "full", "sign_unverified", "neutral", "ref_from", "ref_mean", "native", "sig", "dir", "pct", "g")
 
 
 def main() -> int:

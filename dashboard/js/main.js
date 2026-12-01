@@ -10,7 +10,7 @@ import { drawOverTime } from "./charts/over-time.js";
 import { drawDirection } from "./charts/direction.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/corpus.js";
 import { drawPooled } from "./charts/pooled.js";
-import { drawPilot } from "./charts/pilot.js";                   // static pilot figures (the user, 30 Nov 2026)
+import { drawExpertise } from "./charts/expertise.js";           // expertise within a study and across studies (a static pilot on 30 Nov 2026; a figure since 1 Dec 2026)
 import { drawBelief } from "./charts/belief.js";                // a visitor's prior against the pooled evidence (the user, 29 Nov 2026; shown again 30 Nov 2026)
 // parked, not drawn: charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
@@ -41,7 +41,7 @@ async function main() {
     return { ...model, rows, papers: model.papers.filter((p) => keep.has(p.title)) };
   };
   const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" }),
-    tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" });
+    tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" }), tipsEx = createTips({ release, panel: "#expertise-panel" });
   const controls = $("#fx-controls");
   // which estimates (the subgroup-and-robustness option is gone, the user, 25 Nov 2026), and, set apart, the comparison of two groups
   controls.innerHTML = `<div class="ctlrow"><span class="ctllab">Estimates</span><div class="controls"><button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all main-specification estimates</button></div></div>`;
@@ -133,6 +133,7 @@ async function main() {
     fig("#fx-pct", (el) => drawPercent(el, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
     fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsTime, tables, classLabel, labelOf, split: null, state: own }));
     fig("#sub", (el) => drawWhoBenefits(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
+    fig("#fx-expertise", (el) => drawExpertise(el, core, { tips: tipsEx, tables, subgroups, classLabel }));
     tidyAbout();
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
@@ -151,7 +152,6 @@ async function main() {
   redraw();
   drawPooled($("#fx-meta"), ctx);
   { const el = $("#fx-belief"); if (el) drawBelief(el, ctx).catch((e) => { console.error("#fx-belief:", e); el.remove(); }); }
-  { const el = $("#pilot-figs"); if (el) drawPilot(el, ctx).catch((e) => console.error("#pilot-figs:", e)); }
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
     { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });

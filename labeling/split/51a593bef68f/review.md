@@ -1,6 +1,6 @@
 # Split extraction, a trial — Beyond Code: The Multidimensional Impacts of Large Language Models in Software Development (51a593bef68f)
 
-Four passes run 2026-11-30 20:07 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 271,632 input and 161,021 output tokens, about $2.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-12-01 03:00 with gemini-3.1-pro-preview, prompt version db533ee319+884c340cb8; 271,632 input and 161,021 output tokens, about $2.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1763,7 +1763,7 @@ Graph of Google search trends.
 | T1 | C |  | Skill Acquisition | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
 | T1 | T1 | C | Skill Acquisition | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.077 | 0.111 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
 
-### Checks: 60 failing, 386 warnings
+### Checks: 60 failing, 382 warnings
 
 - **fail** `tasks[0].arms[0].n_arm` quote_not_found: quote not found in the PDF text (p. 56): "Count France | Count Portugal"
 - **fail** `tasks[0].arms[1].n_arm` quote_not_found: quote not found in the PDF text (p. 56): "Count Italy"

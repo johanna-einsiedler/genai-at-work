@@ -96,13 +96,24 @@ reference mean that is the outcome before the treatment is the denominator of a 
 only in a before-and-after comparison. `scripts/dashboard/descriptions.py` writes `descriptions.json` (the tooltips' task
 and outcome descriptions, from pass 2); `build.py` runs it.
 
+Two rules of 1 Dec 2026 (the user). A comparison whose own arm had no AI and whose reference arm had it (a ban, a
+withdrawal, a no-AI group set against the AI group) counts as AI against no AI, read the other way round
+(`estimates.reversed_contrast`; the row carries `reversed`, the page lets the two arms change places): turned round where
+pass 3 says the printed number is the effect of removal, as printed where it says the effect of the AI, by the two arms'
+levels where the row has no effect of its own; a row with an effect and no word on its sign is not counted. A hand
+correction can supply the word or an arm's AI role (`labeling/split/fixes.jsonl`, kinds `row` and `arm`). A pooled entry
+counts, as a bundle of the paper's tasks, for the kinds of outcome no task entry of the paper has an estimate of
+(`task_types.json` `counts_for`, written by `task_types.py`, read by `estimates.py` and `js/load.js`).
+
 A study's peer-review status is a study field of `studies.json` (`fields.peer_reviewed`, written by
 `scripts/dashboard/peer_reviewed.py` from the pool record's venues and document types; `build.py` runs it after the
 sidecar): it feeds the comparison "peer reviewed vs not peer reviewed" and the sample chart of that name.
 
-The section "Pilot figure" shows a static image (`img/pilot_aggregate.png`) with the paragraph of `img/pilot.json`, both written by
-`python3 -m scripts.analysis.expertise_pilot`, which opens the page headless and calls its calculation modules, so the
-pictures carry the page's own numbers. Run it again after `estimates.py` whenever the release or a rule changes.
+The section "Expertise" (a static pilot picture on 30 Nov 2026, a figure of the page since 1 Dec 2026) asks one question two
+ways: within a study, the effect of the AI for the lower- and the higher-skilled group of the same sample, each as a share of
+the study's larger effect; across studies, the percent change in studies with expert samples against studies with
+non-expert samples, for time saved and output quality. One mark per comparison or unit, a large marker at each row's median;
+hovering a mark of the first strip joins it to the same study's other group.
 
 **One figure.** What a figure counts or summarises over the estimates is in one calculation module, apart from its drawing:
 
@@ -114,6 +125,7 @@ pictures carry the page's own numbers. Run it again after `estimates.py` wheneve
 | Change against the reference arm, in percent | `js/calc/percent.js` | `js/charts/percent.js`, `forest.js` |
 | Studies by direction of the effect, as they appeared | `js/calc/over-time.js` | `js/charts/over-time.js` |
 | Who benefits (skill and experience, occupation, other splits) | `js/calc/who-benefits.js` | `js/charts/who-benefits.js` |
+| Expertise and the AI: within a study and across studies | `js/calc/expertise.js` (over `who-benefits.js` and `direction.js`) | `js/charts/expertise.js` |
 | Task complexity and the effect of the AI | `js/calc/complexity.js`; positions from `scripts/dashboard/complexity_data.py` → `complexity.json` | `js/charts/complexity.js` |
 
 `js/calc/common.js` holds the rules several figures share: which estimates are the headline ones, the direction of a

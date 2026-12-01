@@ -553,7 +553,7 @@ def sign_issue(e, path, ev):
     ctx = " ".join(str(e.get(k) or "") for k in ("effect_units",)) + " " + " ".join(str((e.get("source") or {}).get(k) or "") for k in ("row", "column"))
     if up == down or NEGATION.search(tq) or UP_WORDS.search(ctx) or DOWN_WORDS.search(ctx):
         return None
-    sign = (ev - 1) if et == "ratio" else ev
+    sign = (ev - 1) if et == "ratio" or e.get("effect_scale") == "ratio" else ev      # an incidence rate ratio under a difference-in-differences
     if (sign > 0 and down) or (sign < 0 and up):
         return issue("warn", path, "sign_vs_text", f"effect {ev:g} but the sentence says it went {'down' if down else 'up'}: “{tq[:100]}”")
     return None

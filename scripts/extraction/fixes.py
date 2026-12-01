@@ -6,7 +6,11 @@ note in the row's result_notes) and read by headlines.py for the units that get 
     python3 -m scripts.extraction.fixes --apply [--rid RID]      # apply the row fixes to the records
     python3 -m scripts.extraction.fixes --status                 # list the fixes and whether each is applied
 
-Two kinds of line:
+Three kinds of line:
+  {"kind": "arm", "rid", "arm", ["task"], "set": {field: value, …}, "quote", "page", "why", "by", "at"}
+      sets the fields of one arm (in every task that has it, or in `task` alone): what a design pass got wrong about who
+      had the AI. `quote` and `page` are the passage that says so, checked against the text layer and stored as the
+      evidence of every field set. (1 Dec 2026: the arm of a ban study that lost the AI, coded as having it.)
   {"kind": "row", "rid", "estimate_id", "role", "set": {field: value, …}, "source", "quote", "page", "why", "by", "at"}
       sets the fields of one result row (a reference arm's mean, SD and n read from a printed table the extraction
       cited but did not transcribe; a contrast type); `quote` and `page` are the passage the values come from,
@@ -75,10 +79,36 @@ def apply_row(rec, f, pages, rpages):
     return "no such row"
 
 
+def apply_arm(rec, f, pages, rpages):
+    """Returns 'applied', 'already' or 'no such arm'."""
+    from .split import check_passage
+    val = lambda x: x.get("value") if isinstance(x, dict) and "value" in x else x
+    obj = check_passage({"quote": f["quote"], "page": f.get("page")}, pages, rpages) if f.get("quote") else None
+    st = "no such arm"
+    for t in rec.get("tasks") or []:
+        if f.get("task") and val(t.get("task_id")) != f["task"]:
+            continue
+        for a in t.get("arms") or []:
+            if val(a.get("arm_id")) != f["arm"]:
+                continue
+            if marker(f) in (a.get("_fixes") or []):
+                st = "already" if st != "applied" else st
+                continue
+            for k, v in (f.get("set") or {}).items():
+                cur = a.get(k)
+                cell = {**cur, "value": v} if isinstance(cur, dict) and "value" in cur else v
+                if obj and isinstance(cell, dict):                  # the passage the correction rests on, in place of the pass's
+                    cell.update({"quote": obj["quote"], "page": obj["page"], "_check": obj["check"]})
+                a[k] = cell
+            a["_fixes"] = (a.get("_fixes") or []) + [marker(f)]
+            st = "applied"
+    return st + (f" quote {obj['check']}" if obj and st == "applied" else "")
+
+
 def apply(rid=None):
     by_rid = {}
     for f in load(rid):
-        if f.get("kind") == "row":
+        if f.get("kind") in ("row", "arm"):
             by_rid.setdefault(f["rid"], []).append(f)
     for r, fixes in by_rid.items():
         p = SPLIT / r / "record.json"
@@ -90,6 +120,11 @@ def apply(rid=None):
         _, rpages = raw_pages(r)
         done = []
         for f in fixes:
+            if f.get("kind") == "arm":
+                st = apply_arm(rec, f, pages, rpages)
+                done.append(st.split()[0])
+                print(f"  {r} arm {f['arm']:10} {st}  {json.dumps(f.get('set'))}")
+                continue
             st = apply_row(rec, f, pages, rpages)
             done.append(st)
             chk = ""
@@ -106,10 +141,11 @@ def apply(rid=None):
 
 def status():
     for f in load():
-        if f.get("kind") == "row":
+        if f.get("kind") in ("row", "arm"):
             p = SPLIT / f["rid"] / "record.json"
-            applied = p.exists() and marker(f) in p.read_text(encoding="utf-8")
-            print(f"row  {f['rid']} {f['estimate_id']:14} {f.get('role', ''):10} {'applied' if applied else 'pending'}  {f.get('why', '')[:80]}")
+            applied = p.exists() and json.dumps(marker(f), ensure_ascii=False)[1:-1] in p.read_text(encoding="utf-8")
+            what = f"arm {f['arm']}" if f["kind"] == "arm" else f"{f['estimate_id']:14} {f.get('role', ''):10}"
+            print(f"{f['kind']:4} {f['rid']} {what} {'applied' if applied else 'pending'}  {f.get('why', '')[:80]}")
         else:
             print(f"unit {f['rid']} {f['task']} {f['arm']} vs {f['vs_arm']}  {f.get('why', '')[:80]}")
 
