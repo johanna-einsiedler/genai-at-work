@@ -437,6 +437,12 @@ def write_lists(recs, pdf_dir, log_file, out_dir):
     return have, miss
 
 
+def log_url(url):
+    """The URL as it goes into the log: no API key, and a bot-check redirect (whose query carries the client's address) cut to its host."""
+    u = re.sub(r"([?&]api_key=)[^&]+", r"\1***", str(url))
+    return re.sub(r"^(https?://validate\.perfdrive\.com/)\?.*$", r"\1 (bot check; query removed)", u)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ids", help="file of record ids")
@@ -488,7 +494,7 @@ def main() -> int:
             for rid, route, url, result, nbytes in rows:
                 if result == "have" and rid in tried:
                     continue                                      # already logged when it was fetched
-                w.writerow({"record_id": rid, "route": route, "url": re.sub(r"([?&]api_key=)[^&]+", r"\1***", str(url)), "result": result, "bytes": nbytes,
+                w.writerow({"record_id": rid, "route": route, "url": log_url(url), "result": result, "bytes": nbytes,
                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
             f.flush()
             ok = next((r for r in rows if r[3] in ("ok", "have")), None)

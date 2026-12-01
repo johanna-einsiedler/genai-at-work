@@ -12,9 +12,18 @@ keeps, so that the choice between keeping, widening and dropping the design bloc
     python3 -m scripts.screening.no_design_sample --screen [--live]       # five runs each, batch by default (half price)
     python3 -m scripts.screening.no_design_sample --score
 
+    python3 -m scripts.screening.no_design_sample --draw --set wider      # every record of the wider-terms stratum
+    python3 -m scripts.screening.no_design_sample --screen --set wider [--submit-only | --no-wait]
+    python3 -m scripts.screening.no_design_sample --score --set wider
+
 Strata: `wider`, the records a wider design block would catch (a bare "experiment" or "trial", quasi-experimental
 vocabulary, or a stated estimate in percent; WIDER below), and `rest`. Half the sample from each; the overall rate
 weights the strata by their size. Records without an abstract cannot be screened and are counted apart.
+
+The sample decided the question (30 Nov 2026): 11 of 150 kept in the wider stratum, 5 of them with every criterion met;
+4 of 150 in the rest, none with every criterion met. The design block is widened, not dropped: `--set wider` takes every
+record of the wider stratum through the same screener (wider.jsonl, wider_results.csv, wider_summary.json, and
+wider_kept.jsonl for the full-text stage). The sample's 150 runs are reused, the store being the same.
 
 Everything lives under screening/scopes/no_design/: the frame's counts and the sample (sample.jsonl), the screener's
 runs (llm/), the result (results.csv, summary.json). The sample's records are not in the pool: the screener is handed
@@ -129,17 +138,33 @@ def draw(a):
     return 0
 
 
-def sample():
-    return {json.loads(l)["record_id"]: json.loads(l) for l in (SCOPE / "sample.jsonl").open(encoding="utf-8")}
+def draw_wider(a):
+    """Every record of the wider-terms stratum with an abstract: the set the widened design block adds to the search."""
+    recs, _ = frame()
+    rs = sorted((r for r in recs if len(r["abstract"]) >= 200 and r["wider"]), key=lambda r: r["record_id"])
+    assert len({r["record_id"] for r in rs}) == len(rs)
+    with (SCOPE / "wider.jsonl").open("w", encoding="utf-8") as f:
+        for r in rs:
+            f.write(json.dumps({**r, "stratum": "wider", "retrieved_by": ["T1"], "matched": {"T1": None}, "abstract_source": "search"}, ensure_ascii=False) + "\n")
+    (SCOPE / "wider_ids.txt").write_text("\n".join(r["record_id"] for r in rs) + "\n")
+    print(f"{len(rs):,} records in the wider-terms stratum -> {SCOPE / 'wider.jsonl'}; by source {dict(Counter(r['source'] for r in rs))}")
+    return 0
+
+
+def sample(name="sample"):
+    return {json.loads(l)["record_id"]: json.loads(l) for l in (SCOPE / f"{name}.jsonl").open(encoding="utf-8")}
 
 
 def screen(a):
     from . import llm_screen as L
-    pool = sample()
-    L.load_pool = lambda path=None: pool                           # the sample's records stand in for the pool
-    argv = ["llm_screen", "--prompt", PROMPT, "--ids", str(SCOPE / "sample_ids.txt"), "--runs", "5", "--effort", "default", "--no-check", "--yes"]
+    pool = sample(a.set)
+    L.load_pool = lambda path=None: pool                           # the set's records stand in for the pool
+    argv = ["llm_screen", "--prompt", PROMPT, "--ids", str(SCOPE / f"{a.set}_ids.txt"), "--runs", "5", "--effort", "default", "--no-check", "--yes"]
     if not a.live:
         argv.append("--batch")
+    for flag in ("submit_only", "no_wait", "estimate"):
+        if getattr(a, flag):
+            argv.append("--" + flag.replace("_", "-"))
     sys.argv = argv
     return L.main()
 
@@ -149,6 +174,45 @@ def wilson(k, n, z=1.959964):
         return (None, None)
     p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
     return ((c - h) / d, (c + h) / d)
+
+
+def score_wider(a):
+    """The whole wider stratum as screened: a count, not an estimate. Kept records go to wider_kept.jsonl for the full text."""
+    from . import evaluate as E
+    from .llm_screen import MODEL, request_hash, schema_for
+    from .prompts import load_prompt
+    pool = sample("wider")
+    prompt = load_prompt(PROMPT, check=False)
+    store = SCOPE / "llm" / f"{request_hash(prompt['text'], schema_for(prompt.get('tiers')))}_{MODEL}_default"
+    dec = E.load_decisions(store)
+    rows, c, kept_recs = [], Counter(), []
+    for rid, r in pool.items():
+        d = dec.get(rid)
+        if not d:
+            c["not screened"] += 1; continue
+        v = d["decision"]["verdicts"].get("T1"); kept = not d["decision"]["excluded"]
+        c["screened"] += 1; c["kept"] += kept; c["include"] += v == "include"; c["runs"] += d.get("n_runs") or 0
+        if kept:
+            kept_recs.append({**r, "verdict": v, "t1_n": d.get("t1_n")})
+        rows.append({"record_id": rid, "wider": "; ".join(r["wider"]), "source": r["source"], "verdict": v, "kept": int(kept),
+                     "reason": (d["decision"]["reasons"] or {}).get("T1") or "", "t1_n": d.get("t1_n"), "doi": r.get("doi") or "", "arxiv_id": r.get("arxiv_id") or "",
+                     "date": r.get("date") or "", "title": r["title"]})
+    if not rows:
+        print("nothing screened yet"); return 1
+    with (SCOPE / "wider_results.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(sorted(rows, key=lambda r: (-r["kept"], r["verdict"] or "", r["title"])))
+    with (SCOPE / "wider_kept.jsonl").open("w", encoding="utf-8") as f:
+        for r in sorted(kept_recs, key=lambda r: r["record_id"]):
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    out = {"prompt": PROMPT, "in_stratum": len(pool), "screened": c["screened"], "not_screened": c["not screened"], "kept": c["kept"],
+           "kept_all_criteria_met": c["include"], "excluded": c["screened"] - c["kept"],
+           "excluded_for": dict(Counter(r["reason"] for r in rows if not r["kept"]).most_common()),
+           "kept_by_source": dict(Counter(r["source"] for r in rows if r["kept"]).most_common()),
+           "kept_by_wider_term": {k: sum(1 for r in rows if r["kept"] and k in r["wider"]) for k in WIDER},
+           "screened_by_wider_term": {k: sum(1 for r in rows if k in r["wider"]) for k in WIDER}}
+    (SCOPE / "wider_summary.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(json.dumps(out, indent=1))
+    return 0
 
 
 def score(a):
@@ -195,13 +259,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draw", action="store_true"); ap.add_argument("--screen", action="store_true"); ap.add_argument("--score", action="store_true")
     ap.add_argument("--n", type=int, default=300); ap.add_argument("--seed", type=int, default=20261130); ap.add_argument("--live", action="store_true")
+    ap.add_argument("--set", choices=["sample", "wider"], default="sample", help="the stratified sample, or every record of the wider-terms stratum")
+    ap.add_argument("--submit-only", action="store_true"); ap.add_argument("--no-wait", action="store_true"); ap.add_argument("--estimate", action="store_true")
     a = ap.parse_args()
     if a.draw:
-        return draw(a)
+        return draw_wider(a) if a.set == "wider" else draw(a)
     if a.screen:
         return screen(a)
     if a.score:
-        return score(a)
+        return score_wider(a) if a.set == "wider" else score(a)
     ap.print_help()
     return 0
 
