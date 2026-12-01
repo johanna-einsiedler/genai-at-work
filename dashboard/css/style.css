@@ -475,21 +475,21 @@ select.seg { font: 13px var(--sans); padding: 6px 10px; border: 1px solid var(--
 @media (max-width: 900px) { li, td, th, dd, dt { font-size: max(13.5px, 1em); } }
 @media (pointer: coarse) { button { min-height: 36px; } }
 
-/* the pinned evidence panel (the user, 25 Nov 2026): fixed at the left of a wide screen, level with the reader, the page moving over
-   while it is open; on a phone it sits in the flow right under the figure that was clicked (main.js moves it there) */
+/* the pinned evidence panel (the user, 25 Nov 2026; at the right since 1 Dec 2026, the section rail has the left): fixed at the right
+   of a wide screen, level with the reader, the page moving over while it is open; on a phone it sits in the flow right under the figure that was clicked (main.js moves it there) */
 .side:empty { display: none; }
-/* light grey, black text, its right edge 14px left of the content's left border (the user, 25 Nov 2026) */
+/* light grey, black text, its left edge 14px right of the content's right border (the user, 25 Nov 2026) */
 .side .ml-panel { background: #f1f3f4; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
 .side .ml-panel a { color: var(--blue-text); }
 .side .ml-panel .ml-where, .side .ml-panel .ml-hint { color: var(--muted); opacity: 1; }
 @media (min-width: 1800px) {
-  .side { position: fixed; top: 76px; width: 320px; left: calc((100vw - var(--w)) / 2 - 318px); max-height: calc(100vh - 92px); overflow: auto; z-index: 40; }
+  .side { position: fixed; top: 76px; width: 320px; right: calc((100vw - var(--w)) / 2 - 318px); max-height: calc(100vh - 92px); overflow: auto; z-index: 40; }
   .side .ml-panel { margin-top: 0; }
 }
 @media (min-width: 901px) and (max-width: 1799px) {
-  .side { position: fixed; top: 76px; width: 320px; left: 34px; max-height: calc(100vh - 92px); overflow: auto; z-index: 40; }
+  .side { position: fixed; top: 76px; width: 320px; right: 34px; max-height: calc(100vh - 92px); overflow: auto; z-index: 40; }
   .side .ml-panel { margin-top: 0; }
-  body.side-open main section > .wrap { margin-left: 352px; margin-right: auto; }
+  body.side-open main section > .wrap { margin-right: 352px; margin-left: auto; }
 }
 @media (max-width: 900px) { .side { position: static; margin: 8px 0 16px; } }
 /* labelled control rows, set apart; the comparison of two groups in its own box */
@@ -582,15 +582,15 @@ details.cx-full .cx-defs { margin-top: 10px; }
 .belief-legend .ln.prior { border-top: 1.4px dashed var(--muted); }
 .belief-legend .ln.evidence { border-top: 1.4px solid var(--blue-text); }
 
-/* ── the section rail (1 Dec 2026): the numbered sections at the right edge of a wide window ─────────────────────────────
-   Next to the content, never over it: shown only where the window leaves a margin, and not while the pinned passage has
-   pushed the content to the right. js/rail.js builds it and sets .show, .on, .done and the fill's height. */
+/* ── the section rail (1 Dec 2026): the numbered sections at the left edge of a wide window ──────────────────────────────
+   Next to the content, never over it: shown only where the window leaves a margin; while the pinned passage (at the right)
+   has pushed the content over, the content keeps a margin for it and the rail follows the content's left border. js/rail.js builds it and sets .show, .on, .done and the fill's height. */
 .rail { display: none; }
 @media (min-width: 1300px) {
-  .rail { display: flex; flex-direction: column; position: fixed; z-index: 30; top: 50%; right: max(14px, calc((100vw - var(--w)) / 2 - 78px));
+  .rail { display: flex; flex-direction: column; position: fixed; z-index: 30; top: 50%; left: max(14px, calc((100vw - var(--w)) / 2 - 78px));
     transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   .rail.show { opacity: 1; pointer-events: auto; }
-  .rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 9px; height: 34px; color: var(--muted); text-decoration: none; font: 12px/1 var(--mono); letter-spacing: .02em; }
+  .rail a { position: relative; display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 9px; height: 34px; color: var(--muted); text-decoration: none; font: 12px/1 var(--mono); letter-spacing: .02em; }
   .rail a[hidden] { display: none; }
   .rail a i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--grey-deep); background: var(--paper); position: relative; z-index: 1; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
   .rail a.done i { background: var(--blue-text); border-color: var(--blue-text); }
@@ -598,14 +598,17 @@ details.cx-full .cx-defs { margin-top: 10px; }
   .rail a.on i { background: var(--blue-text); border-color: var(--blue-text); transform: scale(1.35); }
   .rail a:hover, .rail a:focus-visible { color: var(--ink); }
   .rail a:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 3px; border-radius: 4px; }
-  /* the section's name, on hover or focus, to the left of its number */
-  .rail .rail-name { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 12.5px/1 var(--sans); letter-spacing: 0; color: var(--ink);
+  /* the section's name, on hover or focus, to the right of its number */
+  .rail .rail-name { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 12.5px/1 var(--sans); letter-spacing: 0; color: var(--ink);
     background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; opacity: 0; pointer-events: none; transition: opacity .15s ease; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
   .rail a:hover .rail-name, .rail a:focus-visible .rail-name { opacity: 1; }
-  .rail-track { position: absolute; right: 4px; top: 17px; width: 1.5px; background: var(--line); }
+  .rail-track { position: absolute; left: 4px; top: 17px; width: 1.5px; background: var(--line); }
   .rail-fill { display: block; width: 100%; background: var(--blue-text); transition: height .12s linear; }
 }
-@media (min-width: 1300px) and (max-width: 1799px) { body.side-open .rail { display: none; } }
+@media (min-width: 1300px) and (max-width: 1799px) {
+  body.side-open main section > .wrap { margin-left: max(48px, calc(100vw - 352px - var(--w))); }
+  body.side-open .rail { left: max(14px, calc(100vw - 352px - var(--w) - 78px)); }
+}
 @media (prefers-reduced-motion: reduce) { .rail, .rail a i, .rail-fill { transition: none; } }
 @media print { .rail, .trace-hint { display: none; } }
 main > section[id] { scroll-margin-top: 14px; }

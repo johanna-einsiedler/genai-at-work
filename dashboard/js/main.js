@@ -11,7 +11,6 @@ import { drawDirection } from "./charts/direction.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/corpus.js";
 import { drawPooled } from "./charts/pooled.js";
 import { drawExpertise } from "./charts/expertise.js";           // expertise within a study and across studies (a static pilot on 30 Nov 2026; a figure since 1 Dec 2026)
-import { drawBelief } from "./charts/belief.js";                // a visitor's prior against the pooled evidence (the user, 29 Nov 2026; shown again 30 Nov 2026)
 // parked, not drawn: charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
@@ -153,7 +152,6 @@ async function main() {
   }
   redraw();
   drawPooled($("#fx-meta"), ctx);
-  { const el = $("#fx-belief"); if (el) drawBelief(el, ctx).catch((e) => { console.error("#fx-belief:", e); el.remove(); }); }
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
     { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });

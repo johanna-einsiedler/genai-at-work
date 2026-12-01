@@ -1,4 +1,4 @@
-// rail.js — a thin index of the page's numbered sections at the right edge of a wide window (the user, 1 Dec 2026): 01 to 06
+// rail.js — a thin index of the page's numbered sections at the left edge of a wide window (the user, 1 Dec 2026): 01 to 06
 // beside the headings they repeat, the section being read marked, the track between them filling in as the reader scrolls.
 // Built from the page's own headings (main > section[id] with a numbered h2), so it follows the markup; a hidden section has
 // no entry. It appears once the first section is reached, and not on a phone or where the window leaves it no margin

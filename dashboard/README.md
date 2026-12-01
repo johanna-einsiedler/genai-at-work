@@ -134,8 +134,8 @@ findings paragraph). Parked figures, not on the page but kept running: `js/chart
 are not AI against no AI) and `js/charts/belief.js` (a visitor's prior against the pooled evidence).
 
 Three aids of 1 Dec 2026 (the user), none of which computes a number. `js/rail.js`: an index of the numbered sections at the
-right edge of a window of 1300 px or more (hidden on a phone, and while the pinned passage has pushed the content right), built
-from the page's own headings, the section being read marked and the track filling in with the scroll. `js/charts/motion.js`:
+left edge of a window of 1300 px or more (hidden on a phone; the pinned passage has the right edge, and where it pushes the
+content over, the rail follows the content's left border), built from the page's own headings, the section being read marked and the track filling in with the scroll. `js/charts/motion.js`:
 when the percent strip is regrouped (kinds of outcome, task types, another kind), every dot travels from where it stood to its
 new line, new dots fade in and those that left fade out; nothing moves under `prefers-reduced-motion`. `js/trace.js`: one line
 above the figures saying that a mark is traceable (hover and click, or tap on a touch screen, where the floating tooltip is off
