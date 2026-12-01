@@ -3,6 +3,7 @@
 import { svgIn, widthOf, hash01, legend, block, countLine, pctText, gText, describeEstimate, esc, findings, andList, lc, ridOf, round1, rowOut } from "./shared.js";
 import { percentFigure } from "../calc/percent.js";
 import { drawForest } from "./forest.js";
+import { capture, settle } from "./motion.js";
 
 const d3 = window.d3;
 
@@ -63,6 +64,7 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
 }
 
 let pctBy = "kind", pctKind = null;   // the rows: kinds of outcome, or task types within one kind (the user, 29 Nov 2026)
+let moving = null;                    // where the dots stood when the reader regrouped the figure (motion.js), until it is drawn again
 
 export function drawPercent(root, model, opts) {
   const { tips, tables, colour, classLabel, state } = opts;
@@ -86,8 +88,9 @@ export function drawPercent(root, model, opts) {
     const row = document.createElement("div"); row.className = "ctlrow";
     row.innerHTML = `<span class="ctllab">Rows</span><div class="controls"><button class="seg${pctBy === "kind" ? " on" : ""}" data-by="kind">kinds of outcome</button><button class="seg${pctBy === "type" ? " on" : ""}" data-by="type">task types, for one kind</button></div>`
       + (byType ? `<span class="ctllab">Outcome</span><div class="controls">${fig.top.map((x) => `<button class="seg${x.k === fig.kind ? " on" : ""}" data-kind="${esc(x.k)}">${esc(classLabel(x.k))} (${x.studies})</button>`).join("")}</div>` : "");
-    row.querySelectorAll("button[data-by]").forEach((b) => b.addEventListener("click", () => { pctBy = b.dataset.by; drawPercent(root, model, opts); }));
-    row.querySelectorAll("button[data-kind]").forEach((b) => b.addEventListener("click", () => { pctKind = b.dataset.kind; drawPercent(root, model, opts); }));
+    // a regrouping keeps every dot in the reader's eye: each travels from where it stood to its new line (the user, 1 Dec 2026)
+    row.querySelectorAll("button[data-by]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.by === pctBy) return; moving = capture(root); pctBy = b.dataset.by; drawPercent(root, model, opts); }));
+    row.querySelectorAll("button[data-kind]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.kind === pctKind) return; moving = capture(root); pctKind = b.dataset.kind; drawPercent(root, model, opts); }));
     const body = root.querySelector(".body"); if (body) body.prepend(row); else root.appendChild(row);
   }
   const items = colour.keys.map((k) => ({ label: k === "other" ? "other" : (taskLabel(k) || k), colour: colour.of(k), round: true }));
@@ -110,4 +113,5 @@ export function drawPercent(root, model, opts) {
   }
   const skipped = fig.all.length - rs.length;
   countLine(root, `${rs.length} of ${fig.all.length} ${what} on this scale${skipped ? `; ${skipped} are in other units and appear on the paper cards` : ""}.`);
+  if (moving) { const from = moving; moving = null; settle(root, from); }
 }

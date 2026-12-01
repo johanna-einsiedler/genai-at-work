@@ -581,3 +581,38 @@ details.cx-full .cx-defs { margin-top: 10px; }
 .belief-legend .ln { display: inline-block; width: 24px; height: 0; border-top: 2.2px solid var(--ink); vertical-align: middle; margin-right: 6px; }
 .belief-legend .ln.prior { border-top: 1.4px dashed var(--muted); }
 .belief-legend .ln.evidence { border-top: 1.4px solid var(--blue-text); }
+
+/* ── the section rail (1 Dec 2026): the numbered sections at the right edge of a wide window ─────────────────────────────
+   Next to the content, never over it: shown only where the window leaves a margin, and not while the pinned passage has
+   pushed the content to the right. js/rail.js builds it and sets .show, .on, .done and the fill's height. */
+.rail { display: none; }
+@media (min-width: 1300px) {
+  .rail { display: flex; flex-direction: column; position: fixed; z-index: 30; top: 50%; right: max(14px, calc((100vw - var(--w)) / 2 - 78px));
+    transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .rail.show { opacity: 1; pointer-events: auto; }
+  .rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 9px; height: 34px; color: var(--muted); text-decoration: none; font: 12px/1 var(--mono); letter-spacing: .02em; }
+  .rail a[hidden] { display: none; }
+  .rail a i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--grey-deep); background: var(--paper); position: relative; z-index: 1; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+  .rail a.done i { background: var(--blue-text); border-color: var(--blue-text); }
+  .rail a.on { color: var(--ink); font-weight: 600; }
+  .rail a.on i { background: var(--blue-text); border-color: var(--blue-text); transform: scale(1.35); }
+  .rail a:hover, .rail a:focus-visible { color: var(--ink); }
+  .rail a:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 3px; border-radius: 4px; }
+  /* the section's name, on hover or focus, to the left of its number */
+  .rail .rail-name { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 12.5px/1 var(--sans); letter-spacing: 0; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; opacity: 0; pointer-events: none; transition: opacity .15s ease; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .rail a:hover .rail-name, .rail a:focus-visible .rail-name { opacity: 1; }
+  .rail-track { position: absolute; right: 4px; top: 17px; width: 1.5px; background: var(--line); }
+  .rail-fill { display: block; width: 100%; background: var(--blue-text); transition: height .12s linear; }
+}
+@media (min-width: 1300px) and (max-width: 1799px) { body.side-open .rail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rail, .rail a i, .rail-fill { transition: none; } }
+@media print { .rail, .trace-hint { display: none; } }
+main > section[id] { scroll-margin-top: 14px; }
+
+/* ── the line that says a mark is traceable (1 Dec 2026): hover and click with a mouse, tap on a touch screen ───────── */
+.trace-hint { display: flex; align-items: baseline; gap: 9px; font-size: 13.5px; color: var(--text-secondary); margin-top: 14px; margin-bottom: 0; }
+.trace-hint i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c1d); border: 1px solid var(--stroke); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--grey-deep); transform: translateY(-1px); margin: 0 4px; }
+.trace-hint .by-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .trace-hint .by-mouse { display: none; } .trace-hint .by-touch { display: inline; } }
+

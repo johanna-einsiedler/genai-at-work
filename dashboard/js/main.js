@@ -15,6 +15,8 @@ import { drawBelief } from "./charts/belief.js";                // a visitor's p
 // parked, not drawn: charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
+import { sectionRail } from "./rail.js";                         // the index of the numbered sections at the window's edge (1 Dec 2026)
+import { traceHint, tapNearest } from "./trace.js";               // the line that says a mark is traceable; taps that go to the nearest dot
 
 const $ = (s) => document.querySelector(s);
 
@@ -159,6 +161,7 @@ async function main() {
   drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, subgroups: tipsSub } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;
+  traceHint($("main")); tapNearest($("main")); sectionRail($("main"));
 }
 
 main().catch((e) => { console.error(e); $("#status").innerHTML = `<span class="err">Could not load the release: ${esc(e.message)}. The page needs an http server (python3 -m http.server) and data/config.json.</span>`; });
