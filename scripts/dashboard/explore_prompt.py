@@ -30,7 +30,9 @@ DASH = ROOT / "dashboard"
 PROMPTS = DASH / "explore" / "prompts"
 BUNDLE = DASH / "explore" / "bundle.json"
 GATE_KEY = "gate:ack:937b7aab297a"                       # the password curtain's session acknowledgement (js/gate.js)
-PLAN = {"version": "plan_v1", "model": "gemini-3.8-flash", "max_tokens": 8000}
+# the model: gemini-4-hydrogen answered the planner prompt in about 4 s on 1 Dec 2026, gemini-3.1-pro-preview in about 5 s,
+# gemini-3.8-flash in 17 to 95 s that evening (thinking off made no difference); a live tab needs the first kind
+PLAN = {"version": "plan_v1", "model": "gemini-4-hydrogen", "max_tokens": 8000}
 MAX_VALUES = 16                                          # values listed per field; the rest are named as a count
 MIN_KIND_STUDIES = 2                                     # a kind of outcome a request may name has at least this many studies
 
