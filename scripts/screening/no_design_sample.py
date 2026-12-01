@@ -48,12 +48,14 @@ them directly, and nothing is written to decisions.jsonl, the queues or the pool
 import argparse
 import csv
 import hashlib
+import html
 import json
 import math
 import os
 import random
 import re
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -119,7 +121,11 @@ def frame():
         for f in sorted(RESULTS.glob(f"*_{variant}_*.json")):
             latest[f.name.split("_T1.")[0]] = f
         runs += [(kind, src, f) for src, f in sorted(latest.items(), key=lambda x: (x[0] in MANUAL_SOURCES, x[0]))]   # exports last: ids stay
-    seen_d, seen_a, seen_t, out, returned = set(), set(), set(), [], Counter()
+    seen_d, seen_a, seen_t, out, returned = {}, {}, {}, [], Counter()   # key -> position in `out` of the record first seen under it
+
+    def stratum(text, kind):
+        wider = [k for k, p in WIDER.items() if re.search(p, text, re.I)]
+        return wider or ([BY_TERMS] if kind == "wide" else [])
     for kind, src, f in runs:
         d = json.loads(f.read_text(encoding="utf-8"))
         for r in d["records"] + d.get("unverified", []):
@@ -129,18 +135,174 @@ def frame():
                 t = "raw:" + " ".join((r.get("title") or "").lower().split())   # such records do not all share one id (1 Dec 2026)
             if (dd and dd in have_d) or (a and a in have_a) or (t and t in have_t):
                 continue
-            if (dd and dd in seen_d) or (a and a in seen_a) or (t and t in seen_t):
+            ab = " ".join((r.get("abstract") or "").split())
+            first = seen_d.get(dd) if dd else None
+            first = first if first is not None else (seen_a.get(a) if a else None)
+            first = first if first is not None else (seen_t.get(t) if t else None)
+            if first is not None:                                   # the same work from another source: it may hold the abstract
+                o = out[first]                                      # the first one lacks (1 Dec 2026); the id stays the first one's
+                if len(o["abstract"]) < 200 <= len(ab):
+                    o.update(abstract=ab, abstract_from=f"{src} ({'widened' if kind == 'wide' else 'no design'})",
+                             wider=stratum(f"{o['title']} {ab}", kind))
                 continue
-            seen_d.add(dd) if dd else None; seen_a.add(a) if a else None; seen_t.add(t) if t else None
-            text = f"{r.get('title') or ''} {r.get('abstract') or ''}"
-            wider = [k for k, p in WIDER.items() if re.search(p, text, re.I)]
-            if kind == "wide" and not wider and (r.get("abstract") or "").strip():
-                wider = [BY_TERMS]
+            for key, table in ((dd, seen_d), (a, seen_a), (t, seen_t)):
+                if key:
+                    table[key] = len(out)
             out.append({"record_id": "nd" + hashlib.sha1((dd or a or t).encode()).hexdigest()[:10], "source": src, "run": kind, "title": r.get("title") or "",
-                        "abstract": " ".join((r.get("abstract") or "").split()), "doi": r.get("doi") if str(r.get("doi")) != "None" else None,
+                        "abstract": ab, "doi": r.get("doi") if str(r.get("doi")) != "None" else None,
                         "arxiv_id": a or None, "date": str(r.get("date") or r.get("published") or r.get("year") or ""),
-                        "wider": wider})
+                        "wider": stratum(f"{r.get('title') or ''} {ab}", kind) if (ab.strip() or kind == "no_design") else []})
+    apply_recovered(out)
     return out, dict(returned)
+
+
+BACKFILL = SCOPE / "abstract_backfill.json"                        # this scope's answers; the pool's cache is read, never written
+
+
+def backfill_keys(r):
+    """The keys a record's recovered abstract is stored under: its DOI, then its title (as the pool builder's cache)."""
+    from .build_pool import norm_title
+    return [k for k in (nd(r.get("doi")), "title:" + norm_title(r["title"]) if norm_title(r["title"]) else "") if k]
+
+
+def recovered_cache():
+    cache = {}
+    for f in (POOLS / "abstract_backfill.json", BACKFILL):          # the scope's own answer wins
+        if f.exists():
+            for k, v in json.loads(f.read_text(encoding="utf-8")).items():
+                if (v or {}).get("abstract") or k not in cache:
+                    cache[k] = v
+    return cache
+
+
+def apply_recovered(out):
+    """Give a record without an abstract the one recovered for it (--backfill), if title and abstract then satisfy the
+    widened variant exactly: such a record belongs to the wider stratum. One whose recovered abstract fails the terms is
+    not a result of the search; it is marked and stays unscreened."""
+    cache = recovered_cache()
+    cand = []
+    for r in out:
+        if len(r["abstract"]) >= 200:
+            continue
+        hit = next((cache[k] for k in backfill_keys(r) if (cache.get(k) or {}).get("abstract") and len(cache[k]["abstract"]) >= 200), None)
+        if hit:
+            cand.append((r, hit))
+    if not cand:
+        return
+    from ..search.localfilter import refine
+    from ..search.render import load_blocks, variant_groups
+    groups = variant_groups(WIDE_VARIANT, load_blocks())
+    passed = {x["record_id"] for x in refine([{"record_id": r["record_id"], "title": r["title"], "abstract": h["abstract"]} for r, h in cand], groups)[0]}
+    for r, h in cand:
+        if r["record_id"] in passed:
+            ab = " ".join(h["abstract"].split())
+            wider = [k for k, p in WIDER.items() if re.search(p, f"{r['title']} {ab}", re.I)] or [BY_TERMS]
+            r.update(abstract=ab, abstract_from=f"recovered ({h.get('via')})", wider=wider)
+        else:
+            r["recovered_abstract_fails_terms"] = True
+
+
+def backfill(a):
+    """Recover abstracts for the frame's records that have none (the user, 1 Dec 2026), by the routes the pool builder used:
+    Semantic Scholar by DOI (500 a request), Crossref by DOI, the DOI's landing page (its citation_abstract or description
+    tag; through fetch_pdfs.get, so a host's robots.txt is honoured and SSRN, CEPR and Brookings are not asked), and a
+    near-identical title match on Semantic Scholar. Every answer, a miss too, is kept in abstract_backfill.json under the
+    scope; --routes picks the routes, and a rerun asks only what has no answer yet for that route."""
+    import urllib.error
+    import urllib.request
+    from datetime import datetime, timezone
+    from . import build_pool as B
+    from . import fetch_pdfs as F
+    routes = [x.strip() for x in a.routes.split(",") if x.strip()]
+    recs, _ = frame()
+    todo = [r for r in recs if len(r["abstract"]) < 200 and not r.get("recovered_abstract_fails_terms")]
+    own = json.loads(BACKFILL.read_text(encoding="utf-8")) if BACKFILL.exists() else {}
+    print(f"{len(todo):,} records without a usable abstract; {sum(1 for r in todo if r.get('doi')):,} with a DOI; routes: {routes}")
+
+    def entry(key):
+        return own.setdefault(key, {"abstract": None, "via": None, "status": [], "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+
+    def tried(key, route):
+        return any(x.startswith(route + ":") for x in (own.get(key) or {}).get("status", []))
+
+    def done(key):
+        return bool((own.get(key) or {}).get("abstract"))
+
+    def save():                                                     # in one step, so that a frame read meanwhile never sees half a file
+        tmp = BACKFILL.with_suffix(".tmp")
+        tmp.write_text(json.dumps(own, indent=1, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, BACKFILL)
+    dois = sorted({nd(r["doi"]) for r in todo if r.get("doi")})
+    if "s2_doi" in routes:
+        ask = [d for d in dois if not done(d) and not tried(d, "s2_doi_batch")]
+        for i in range(0, len(ask), 500):
+            chunk, res = ask[i:i + 500], None
+            for attempt in range(6):
+                try:
+                    req = urllib.request.Request("https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,abstract", method="POST",
+                                                 data=json.dumps({"ids": [f"DOI:{d}" for d in chunk]}).encode(),
+                                                 headers={"User-Agent": B.UA, "Content-Type": "application/json"})
+                    res = json.loads(urllib.request.urlopen(req, timeout=120).read()); break
+                except urllib.error.HTTPError as e:
+                    if e.code != 429 or attempt == 5:
+                        print(f"   s2 DOI batch: HTTP {e.code}; {len(chunk)} DOIs not asked"); break
+                    time.sleep(30)
+                except Exception as e:  # noqa: BLE001
+                    print(f"   s2 DOI batch: {type(e).__name__}; {len(chunk)} DOIs not asked"); break
+            if res is None:
+                continue
+            hits = 0
+            for d, x in zip(chunk, res):
+                ab = " ".join(((x or {}).get("abstract") or "").split())
+                e = entry(d); e["status"].append(f"s2_doi_batch:{'hit' if ab else 'none'}")
+                if ab:
+                    e.update(abstract=ab, via="s2_doi_batch"); hits += 1
+            print(f"   s2 DOI batch: {hits} of {len(chunk)} filled", flush=True); save(); time.sleep(3)
+    for route, fn in (("crossref", B._crossref), ("landing_meta", None)):
+        if route not in routes:
+            continue
+        ask = [d for d in dois if not done(d) and not tried(d, route) and not (route == "landing_meta" and d.startswith(F.BLOCKED_DOI))]
+        hits = 0
+        for i, d in enumerate(ask, 1):
+            e = entry(d)
+            try:
+                if route == "crossref":
+                    ab = fn(d); time.sleep(0.15)
+                else:
+                    body = F.get("https://doi.org/" + d, accept="text/html")[0].decode("utf-8", "replace")
+                    ab = next((html.unescape(" ".join(m.group(1).split())) for m in (re.search(p, body, re.I | re.S) for p in B.META) if m), None)
+                e["status"].append(f"{route}:{'hit' if ab else 'none'}")
+                if ab:
+                    e.update(abstract=ab, via=route); hits += 1
+            except F.Refused as ex:
+                e["status"].append(f"{route}:refused {ex}")
+            except Exception as ex:  # noqa: BLE001 — record and move on
+                e["status"].append(f"{route}:{getattr(ex, 'code', type(ex).__name__)}")
+            if i % 100 == 0:
+                save(); print(f"   {route}: {i:,}/{len(ask):,}, {hits:,} filled", flush=True)
+        save(); print(f"   {route}: {hits:,} of {len(ask):,} filled", flush=True)
+    if "s2_title" in routes:
+        ask = [r for r in todo if not any(done(k) for k in backfill_keys(r)) and B.norm_title(r["title"]) and not tried("title:" + B.norm_title(r["title"]), "s2_title_match")]
+        hits = 0
+        for i, r in enumerate(ask, 1):
+            e = entry("title:" + B.norm_title(r["title"]))
+            try:
+                ab = B._s2_title(r["title"])
+                e["status"].append(f"s2_title_match:{'hit' if ab else 'none'}")
+                if ab:
+                    e.update(abstract=ab, via="s2_title_match"); hits += 1
+            except Exception as ex:  # noqa: BLE001
+                e["status"].append(f"s2_title_match:{getattr(ex, 'code', type(ex).__name__)}")
+            time.sleep(1.5)
+            if i % 50 == 0:
+                save(); print(f"   s2 title match: {i:,}/{len(ask):,}, {hits:,} filled", flush=True)
+        save(); print(f"   s2 title match: {hits:,} of {len(ask):,} filled", flush=True)
+    recs, _ = frame()
+    got = [r for r in recs if str(r.get("abstract_from", "")).startswith("recovered")]
+    print(f"recovered and satisfying the widened terms: {len(got):,} ({dict(Counter(r['abstract_from'] for r in got))}); "
+          f"recovered but failing the terms: {sum(1 for r in recs if r.get('recovered_abstract_fails_terms')):,}; "
+          f"still without an abstract: {sum(1 for r in recs if len(r['abstract']) < 200 and not r.get('recovered_abstract_fails_terms')):,}")
+    return 0
 
 
 def draw(a):
@@ -403,11 +565,15 @@ def score(a):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draw", action="store_true"); ap.add_argument("--screen", action="store_true"); ap.add_argument("--score", action="store_true")
+    ap.add_argument("--backfill", action="store_true", help="recover abstracts for the frame's records that have none")
+    ap.add_argument("--routes", default="s2_doi,crossref,landing_meta,s2_title", help="the recovery routes of --backfill, in this order")
     ap.add_argument("--n", type=int, default=300); ap.add_argument("--seed", type=int, default=20261130); ap.add_argument("--live", action="store_true")
     ap.add_argument("--set", choices=["sample", "wider", "wide_sample"], default="sample",
                     help="the stratified sample, every record of the wider-terms stratum, or a random sample of what the T1.wide runs add")
     ap.add_argument("--submit-only", action="store_true"); ap.add_argument("--no-wait", action="store_true"); ap.add_argument("--estimate", action="store_true")
     a = ap.parse_args()
+    if a.backfill:
+        return backfill(a)
     if a.draw:
         return draw_wide_sample(a) if a.set == "wide_sample" else draw_wider(a) if a.set == "wider" else draw(a)
     if a.screen:
