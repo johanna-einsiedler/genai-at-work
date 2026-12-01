@@ -36,7 +36,7 @@ STATES += [("sub-occupation", ["#sub button[data-tab=occupation]"]), ("sub-other
 STATES += [(f"pooled-{e}", [f"#fx-meta button[data-est={e}]"]) for e in ("re", "fe", "unweighted")] + [("pooled-by-task", ["#fx-meta button[data-by=task]"])]
 STATES += [(f"cx-quad-{i}", [["#cx-quad button.seg", i]]) for i in range(0, 12)]
 STATES += [(f"bars-click-{i}", [["#bars svg rect.mark, #bars svg rect[class*=bar]", i]]) for i in (0, 5)]
-PAGES = ["index.html", "papers.html", "methods.html", "taxonomy.html"]
+PAGES = ["index.html", "papers.html", "methods.html"]          # the taxonomies are a section of the Methods page since 2 Dec 2026
 
 
 def snap(out, url=URL):
