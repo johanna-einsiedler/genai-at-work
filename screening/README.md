@@ -30,6 +30,13 @@ terms, 27 were new to the pool; 20 were excluded at the abstract and 7 kept; 2 o
 the sample-size gate (564 developers; 673 apprentices) and the judge (0.998 on every criterion), so they are included
 reports, extracted on 30 Nov 2026 under the current prompt (`2fc52b42c59c`, `d1205a48b31d`); the other 5 are on `pdf_missing.csv`.
 
+Not yet in these counts (2 Dec 2026): 13 kept records whose PDF was found by hand on 1 and 2 Dec went through both
+full-text passes. 8 are excluded at the sample-size gate, 1 by the judge (the design), and 4 are included reports that
+are not extracted yet (`152b48e9f627`, `1fd911f05b37`, `beb1302beb6c`, `df9c612f13d8`); 68 kept records remain without
+a PDF (`missing_pdfs_20261202.csv`). The files below hold these results, so the next rebuild of the tables moves the
+counts. The records the widened search kept (`scopes/no_design/`, 1,264 at the abstract) are not in the pool or in this
+flow; their full-text passes are `scripts/screening/no_design_fulltext.py`.
+
 These counts come from the files below. `python3 -m scripts.search.paper_tables --tex overleaf/02_methodology.tex`
 rebuilds Figure 1 and the screening tables from them.
 
