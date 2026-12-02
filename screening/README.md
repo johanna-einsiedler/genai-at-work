@@ -67,8 +67,14 @@ answers at half price (`extraction/llm.spent`).
 external drive, not in the repository; `--text` writes their text to `data/pdfs/txt/T3/`) with the judge under the
 four T3 criteria (`FULLTEXT_TIER=T3`, criteria verbatim from t3v1; T3 has no sample-size rule, so no gate).
 `text_status.csv` says which file each record was read from; `fulltext_scores.*` are the judge's scores and flags;
-`fulltext_decisions.csv` lists them per record in score bands. No decision rule is set for T3 at full text yet: the
-bands are not decisions.
+`fulltext_decisions.csv` lists them per record in bands of the quantity the T1 pool cuts on (the lowest criterion's
+mean over the five judgements). No decision rule is set for T3 at full text yet: the bands are not decisions.
+
+First run, 2 Dec 2026: of the 1,688 kept records 873 have a PDF, 869 with a text layer. Their lowest criterion's mean is
+0.5 or more for 496 (390 without a flag), between 0.05 and 0.5 for 141, and under 0.05 for 232 (130 on quantitative
+evidence from data, 76 on the labour-market outcome, 26 on AI as the treatment or exposure). 227 are flagged (188 did
+not converge, 41 a quote not found, 20 the title not on the first pages). $85.22 as batch jobs. 4 PDFs are scans and
+815 kept records have no PDF (`abstract/T3/pdfs/missing_pdf_20261202.csv`).
 
 ## One layout for every stage
 

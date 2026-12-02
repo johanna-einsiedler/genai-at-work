@@ -22,9 +22,18 @@ mean over the five of the lowest criterion's probability. T3 has no sample-size 
 Prompt, model, store (screening/fulltext/T3/llm/) and score files (fulltext/T3/fulltext_scores.*) are the judge's own.
 
 No decision rule is set for T3 at full text: the judge writes scores and flags, and --status lists them
-(fulltext/T3/fulltext_decisions.csv) in the bands the T1 pass uses (under 0.05, 0.05 to 0.5, 0.5 and over) without
-calling any band a decision. A paper is flagged for a reader as in T1: the record's title not found on the file's
+(fulltext/T3/fulltext_decisions.csv) in bands of the quantity the T1 pool cuts on, the lowest criterion's mean over the
+five judgements (under 0.05, 0.05 to 0.5, 0.5 and over), without calling any band a decision. A paper is flagged for a reader as in T1: the record's title not found on the file's
 first pages, a quote not found in the text, or reader and judge not converging.
+
+First run (2 Dec 2026, night): 873 of the 1,688 kept records have a PDF (603 fetched, 270 downloaded by hand); 869 have
+a text layer, 4 are scans (44744419257a, 5473eb7e45b2, 737150e76657, f194f7bed185). The 869 as batch jobs in seven
+rounds (35 minutes, $85.22; 17 first readings were in the store from October). Lowest criterion's mean: 0.5 and over
+496 (390 without a flag), 0.05 to 0.5 141, under 0.05 232 (130 on quantitative evidence from data, 76 on the
+labour-market outcome, 26 on AI as the treatment or exposure). Of the 470 with every criterion met at the abstract, 384
+are at 0.5 and over and 40 under 0.05; of the 399 kept for the full text to decide, 112 and 192. Flagged 227: 188 did
+not converge in three readings, 41 with a quote not found, 20 with the title not on the first pages (14 fetched files,
+6 downloaded by hand). 815 kept records have no PDF.
 """
 import argparse
 import csv
@@ -164,8 +173,9 @@ def status(a):
         else:
             state = "judged"
         low = min(j["judge"], key=j["judge"].get) if done else ""
+        lowest = j["judge"][low] if done else None                 # the quantity the T1 pool cuts on (paper_tables.py): the lowest criterion's mean over the five judgements
         rows.append({"record_id": rid, "state": state, "abstract_verdict": "every criterion met" if "T3" in (q.get("included_tiers") or "") else "full text to decide",
-                     "score": round(j["score"], 3) if done else "", "score_band": band(j["score"]) if done else "", "lowest_criterion": J.LABEL.get(low, low),
+                     "lowest_mean": lowest if done else "", "band": band(lowest) if done else "", "lowest_criterion": J.LABEL.get(low, low), "score": round(j["score"], 3) if done else "",
                      **{c: (j["judge"][c] if done else "") for c in J.CRITS},
                      "flagged_for_a_reader": (j or {}).get("human_review_why", "") if done else "", "title_match": (j or {}).get("title_match", "") if done else "",
                      "file": t["file"], "source": t["source"], "matched_by": t["matched_by"], "doi": q.get("doi") or "", "title": q.get("title", "")})
@@ -175,11 +185,11 @@ def status(a):
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     jd = [r for r in rows if r["state"] == "judged"]
     out = {"kept_at_the_abstract": len(k), "with_a_pdf": len(rows), "by_state": dict(Counter(r["state"] for r in rows).most_common()),
-           "judged_by_score_band": dict(Counter(r["score_band"] for r in jd).most_common()),
-           "score_band_by_abstract_verdict": {v: dict(Counter(r["score_band"] for r in jd if r["abstract_verdict"] == v).most_common()) for v in ("every criterion met", "full text to decide")},
-           "lowest_criterion_of_those_under_0.05": dict(Counter(r["lowest_criterion"] for r in jd if r["score_band"] == "under 0.05").most_common()),
+           "judged_by_band_of_the_lowest_criterion_mean": dict(Counter(r["band"] for r in jd).most_common()),
+           "band_by_abstract_verdict": {v: dict(Counter(r["band"] for r in jd if r["abstract_verdict"] == v).most_common()) for v in ("every criterion met", "full text to decide")},
+           "lowest_criterion_of_those_under_0.05": dict(Counter(r["lowest_criterion"] for r in jd if r["band"] == "under 0.05").most_common()),
            "flagged_for_a_reader": sum(1 for r in jd if r["flagged_for_a_reader"]),
-           "flagged_among_0.05_and_over": sum(1 for r in jd if r["flagged_for_a_reader"] and r["score_band"] != "under 0.05")}
+           "flagged_among_0.05_and_over": sum(1 for r in jd if r["flagged_for_a_reader"] and r["band"] != "under 0.05")}
     (FT / "fulltext_summary.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
     return 0
