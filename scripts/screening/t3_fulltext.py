@@ -21,10 +21,13 @@ check, the blind judge, a second and third reading where reader and judge differ
 mean over the five of the lowest criterion's probability. T3 has no sample-size rule, so there is no gate before it.
 Prompt, model, store (screening/fulltext/T3/llm/) and score files (fulltext/T3/fulltext_scores.*) are the judge's own.
 
-No decision rule is set for T3 at full text: the judge writes scores and flags, and --status lists them
-(fulltext/T3/fulltext_decisions.csv) in bands of the quantity the T1 pool cuts on, the lowest criterion's mean over the
-five judgements (under 0.05, 0.05 to 0.5, 0.5 and over), without calling any band a decision. A paper is flagged for a reader as in T1: the record's title not found on the file's
-first pages, a quote not found in the text, or reader and judge not converging.
+The decision rule is the T1 pool's, adopted for T3 by the user on 2 Dec 2026: a paper is excluded when its lowest
+criterion's mean over the five judgements is under 0.05 (CUT), and included otherwise. The exclusions are automatic
+and read by no one. The cut was fixed on T1's calibration sample and its error rate measured on T1's exclusions; for
+T3 neither has been checked against a human reading. --status writes the decision per record
+(fulltext/T3/fulltext_decisions.csv) with the band of the same quantity (under 0.05, 0.05 to 0.5, 0.5 and over). A
+paper is flagged as in T1: the record's title not found on the file's first pages, a quote not found in the text, or
+reader and judge not converging; the flag changes no decision.
 
 First run (2 Dec 2026, night): 873 of the 1,688 kept records have a PDF (603 fetched, 270 downloaded by hand); 869 have
 a text layer, 4 are scans (44744419257a, 5473eb7e45b2, 737150e76657, f194f7bed185). The 869 as batch jobs in seven
@@ -52,6 +55,7 @@ QUEUE = ROOT / "screening" / "abstract" / "T3" / "queues" / "fulltext_queue.csv"
 FT = ROOT / "screening" / "fulltext" / "T3"
 TXT = ROOT / "data" / "pdfs" / "txt" / "T3"
 DRIVE = "/Volumes/J/genai_at_work_T3_pdfs/pdf"
+CUT = 0.05                                                         # the T1 pool's cut, adopted for T3 (the user, 2 Dec 2026)
 STATUS_COLS = ["record_id", "file", "source", "matched_by", "title_words", "pages", "chars", "chars_per_page", "text_ok", "note"]
 
 
@@ -174,7 +178,8 @@ def status(a):
             state = "judged"
         low = min(j["judge"], key=j["judge"].get) if done else ""
         lowest = j["judge"][low] if done else None                 # the quantity the T1 pool cuts on (paper_tables.py): the lowest criterion's mean over the five judgements
-        rows.append({"record_id": rid, "state": state, "abstract_verdict": "every criterion met" if "T3" in (q.get("included_tiers") or "") else "full text to decide",
+        dec = "" if not done else ("excluded: " + J.LABEL.get(low, low) if lowest < CUT else "included" + (", flagged" if (j or {}).get("human_review") else ""))
+        rows.append({"record_id": rid, "state": state, "decision": dec, "abstract_verdict": "every criterion met" if "T3" in (q.get("included_tiers") or "") else "full text to decide",
                      "lowest_mean": lowest if done else "", "band": band(lowest) if done else "", "lowest_criterion": J.LABEL.get(low, low), "score": round(j["score"], 3) if done else "",
                      **{c: (j["judge"][c] if done else "") for c in J.CRITS},
                      "flagged_for_a_reader": (j or {}).get("human_review_why", "") if done else "", "title_match": (j or {}).get("title_match", "") if done else "",
@@ -185,6 +190,9 @@ def status(a):
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     jd = [r for r in rows if r["state"] == "judged"]
     out = {"kept_at_the_abstract": len(k), "with_a_pdf": len(rows), "by_state": dict(Counter(r["state"] for r in rows).most_common()),
+           "decision_at_the_cut_of_0.05": {"included": sum(1 for r in jd if r["decision"].startswith("included")), "included_without_a_flag": sum(1 for r in jd if r["decision"] == "included"),
+                                           "excluded": sum(1 for r in jd if r["decision"].startswith("excluded")),
+                                           "excluded_for": dict(Counter(r["decision"][10:] for r in jd if r["decision"].startswith("excluded")).most_common())},
            "judged_by_band_of_the_lowest_criterion_mean": dict(Counter(r["band"] for r in jd).most_common()),
            "band_by_abstract_verdict": {v: dict(Counter(r["band"] for r in jd if r["abstract_verdict"] == v).most_common()) for v in ("every criterion met", "full text to decide")},
            "lowest_criterion_of_those_under_0.05": dict(Counter(r["lowest_criterion"] for r in jd if r["band"] == "under 0.05").most_common()),
