@@ -49,7 +49,7 @@ const COVERAGE_PLATFORMS = [
         region: "US", cls: "us",
         geo: ["National + 51 states", "Monthly US national series plus quarterly US state/DC usage rankings and state-by-topic shares."],
         occDet: ["795 detailed (crosswalked)", "No native SOC column; derived by crosswalking 165 quarterly O*NET IWAs to 795 civilian 6-digit SOCs weighted by US BLS OEWS employment (rolling up additively to broad and major SOCs)."],
-        occMaj: ["22 major (crosswalked)", "Aggregated to 22 civilian 2-digit SOC major groups from the 438 crosswalked broad SOCs."],
+        occMaj: ["22 major (crosswalked)", "Aggregated to 22 civilian 2-digit SOC major groups from the crosswalked 6-digit SOCs (official SOC 2018 hierarchy)."],
         tasks: ["165 O*NET IWAs", "Quarterly work-related message shares across 165 O*NET Intermediate Work Activities (US national; no state-level IWA split)."],
         usage: ["Ask, Do & Express", "Classifies ChatGPT messages by user intent: Ask (seeking information or advice to inform decisions), Do (producing outputs such as drafting, coding, or editing), and Express (personal reflection, play, or creative expression). Reported monthly by work status, plus plan type."],
         leisure: ["Work, non-work & school", "Classifies messages as work-related vs. non-work (and separately identifies schoolwork), alongside coarse everyday topics such as writing, practical guidance, and self-expression."],
@@ -707,9 +707,11 @@ function drawTimeTrends(trends) {
     const mgs = trends.openai_occ.top8;
     const seriesMap = state.trendOaiGeo === "us" ? trends.openai_occ.us : trends.openai_occ.global;
     const x = d3.scaleLinear().domain([0, qLabels.length - 1]).range([padL, W - padR]);
-    const y = d3.scaleLinear().domain([0, 18]).range([H - padB, padT]);
+    const oaiMax = d3.max(mgs.flatMap(mg => seriesMap[mg] || [])) || 15;
+    const yTop = Math.ceil((oaiMax * 1.08) / 5) * 5;
+    const y = d3.scaleLinear().domain([0, yTop]).range([H - padB, padT]);
 
-    for (const v of [0, 5, 10, 15]) {
+    for (const v of d3.range(0, yTop + 0.001, 5)) {
       svg.append("line").attr("x1", padL).attr("x2", W - padR).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "var(--grid)");
       svg.append("text").attr("x", padL - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("class", "axistitle").text(`${v}%`);
     }

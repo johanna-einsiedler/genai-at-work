@@ -18,6 +18,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
@@ -128,7 +129,42 @@ def _rollup_major(soc6_map: Dict[str, float]) -> Dict[str, float]:
     return dict(out)
 
 
+def recompute_anthropic_broad(ad: dict, spine: TaxonomySpine, aei_csv: Path) -> int:
+    """Re-aggregate Anthropic AEI R6 broad shares (anth_us / anth_global) from the raw O*NET-SOC rows
+    using the official SOC 2018 hierarchy, so all 13 Physician specialties (incl. 29-1221..29-1229)
+    roll into 29-1210 Physicians. Mean over the release's months, matching the original build."""
+    raw: Dict[Tuple[str, str], Dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    months = set()
+    with open(aei_csv, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if (r["category_name"] == "soc_occupation" and r["metric_id"] == "pct"
+                    and r["hierarchy_level"] == "0" and r["geo_id"] in ("USA", "GLOBAL")):
+                months.add(r["date_start"])
+                raw[(r["geo_id"], r["date_start"])][r["node_external_id"]] += float(r["value"])
+    if not months:
+        return 0
+    changed = 0
+    for geo, key, nd in (("USA", "anth_us", 3), ("GLOBAL", "anth_global", 3)):
+        agg: Dict[str, float] = defaultdict(float)
+        for m in months:
+            for code, v in raw[(geo, m)].items():
+                c6 = code[:7]
+                agg[spine.soc2018_to_broad.get(c6, c6[:6] + "0")] += v / len(months)
+        for o in ad["occupations"]:
+            b = o["broad_soc"]
+            if b in agg and abs(o.get(key, 0.0) - agg[b]) > 0.006:
+                o[key] = round(agg[b], nd)
+                changed += 1
+    return changed
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--aei", type=Path, default=None,
+                    help="Optional Anthropic AEI R6 aei_claude_ai_*.csv to re-aggregate Anthropic broad shares "
+                         "with the official SOC 2018 hierarchy.")
+    args = ap.parse_args()
+
     spine, w_prof, by_q = compute_openai_all_quarters()
 
     # Cross-section quarter aligned with Anthropic R6 & Google ATLAS (Q2 2026)
@@ -202,6 +238,9 @@ def main() -> None:
 
     # Occupations (302 broad)
     occs = ad["occupations"]
+    if args.aei is not None and args.aei.exists():
+        n_fix = recompute_anthropic_broad(ad, spine, args.aei)
+        print(f"adoption.json: Anthropic broad shares re-aggregated with official SOC 2018 hierarchy ({n_fix} values changed)")
     for o in occs:
         o.pop("ms", None)
         b = o["broad_soc"]

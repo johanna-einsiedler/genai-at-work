@@ -292,7 +292,8 @@ function drawExposureHeadline(expData) {
 }
 
 function hydrateHomeCounts(adData, expData) {
-  const nCountries = (adData?.countries || []).length;
+  const nCountries = Object.values(adData?.countries || {})
+    .filter(c => c.anth_aui != null || c.oai_rank != null || c.atlas_q != null).length;
   const nExp = (expData?.meta?.measures || []).filter(m => m.category !== "observed").length;
   const counts = expData?.meta?.counts || {};
   const nSoc = counts.soc2018_detailed ?? (expData?.detailed_soc || []).length;

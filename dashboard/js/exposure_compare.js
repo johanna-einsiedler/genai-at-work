@@ -214,12 +214,12 @@ export function renderExposureComparison(expData, netData, iscoNetData) {
     return tax === "isco08" ? "isco08_1d" : "major_soc";
   }
 
-  const counts = panel.meta.counts || {};
-  const nSoc6 = counts.soc2018_detailed ?? panel.detailed_soc.length;
-  const nBroad = counts.soc2018_broad ?? panel.broad_soc.length;
-  const nIsco4 = counts.isco08_4digit ?? panel.isco08.length;
-  const nSocMaj = counts.soc2018_major ?? panel.major_soc.length;
-  const nIscoMaj = counts.isco08_1digit ?? panel.isco08_major.length;
+  const counts = expData.meta?.counts || {};
+  const nSoc6 = counts.soc2018_detailed ?? (expData.detailed_soc || []).length;
+  const nBroad = counts.soc2018_broad ?? (expData.broad_soc || []).length;
+  const nIsco4 = counts.isco08_4digit ?? (expData.isco08 || []).length;
+  const nSocMaj = counts.soc2018_major ?? (expData.major_soc || []).length;
+  const nIscoMaj = counts.isco08_1digit ?? (expData.isco08_major || []).length;
 
   function taxLabel(tax) {
     if (tax === "soc2018") return `Detailed 6-digit SOC (${nSoc6} civilian)`;

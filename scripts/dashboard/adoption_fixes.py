@@ -65,7 +65,8 @@ def fix_network(aei):
     by6, byb = defaultdict(list), defaultdict(list)
     for code, m in occ.items():
         by6[code[:7]].append(m)
-        byb[code[:6] + "0"].append(m)
+        # Official SOC 2018 hierarchy: Physicians 29-1221..29-1229 belong to broad group 29-1210 (no 29-1220 exists)
+        byb["29-1210" if code.startswith("29-122") else code[:6] + "0"].append(m)
     changed = defaultdict(int)
     for n in net["detailed"]["nodes"]:                     # only the 6-digit occupations made of several sub-occupations
         if len(by6.get(n["id"], [])) > 1:
