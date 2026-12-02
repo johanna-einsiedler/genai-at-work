@@ -351,6 +351,7 @@ def ask():
     cost = sum(u.get("cost") or 0 for u in usages); spend(cost)
     cols = res["columns"]
     out = {"answerable": True, "title": chart["title"], "explanation": str(ans.get("explanation") or "")[:600], "where": ans.get("where"), "sql": ans.get("sql"), "chart": chart,
+           "steps": [tidy(x, 400) for x in (ans.get("steps") or []) if isinstance(x, str) and tidy(x, 400)][:6],       # the query read out in plain words, by the model that wrote it
            "columns": [{"name": c, "label": label(c)} for c in cols], "rows": res["rows"], "display": [[show(c, v, percent=yfmt(c, chart)) for c, v in zip(cols, r)] for r in res["rows"]],
            "row_evidence": res["est_ids"], "truncated": res["truncated"], "selected": {"estimates": len(res["selected"]), "studies": studies_of(res["selected"]), "shown": len(est)},
            "evidence": evidence_of(est),

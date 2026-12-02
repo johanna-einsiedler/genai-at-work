@@ -13,12 +13,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MODEL = os.environ.get("EXPLORE_MODEL", "gemini-4-hydrogen")    # answers in seconds; gemini-3.8-flash took 17 to 95 s on 1 Dec 2026
 PRICE = {"gemini-4-hydrogen": (1.5, 7.5), "gemini-3.1-pro-preview": (2.0, 12.0), "gemini-3.8-flash": (0.75, 3.75)}   # $ per million tokens in, out
-PLAN = {"version": "plan_sql_v3", "max_tokens": 4000, "thinking": 1024}   # v3 (2 Dec 2026): the task types as the default rows of a figure; v2 (follow-up questions) and v1 stay in prompts/ as the records
+PLAN = {"version": "plan_sql_v4", "max_tokens": 4000, "thinking": 1024}   # v4 (2 Dec 2026): `steps`, the query read out in plain words; v3 (the task types as the default rows), v2 (follow-up questions) and v1 stay in prompts/ as the records
 WRITE = {"version": "write_sql_v1", "max_tokens": 4000, "thinking": 1024}
 STR = {"type": "string"}
 PLAN_SCHEMA = {"type": "object", "properties": {
     "answerable": {"type": "boolean"}, "cannot": STR, "try_instead": {"type": "array", "items": STR},
-    "standalone": STR, "where": STR, "sql": STR, "explanation": STR,
+    "standalone": STR, "where": STR, "sql": STR, "explanation": STR, "steps": {"type": "array", "items": STR},
     "chart": {"type": "object", "properties": {"type": {"type": "string", "enum": ["bar", "dots", "line", "table"]}, "x": STR, "y": STR, "series": STR,
                                                "y_format": {"type": "string", "enum": ["percent", "share", "count", "number"]}, "title": STR, "x_label": STR, "y_label": STR},
               "required": ["type", "x", "y", "series", "y_format", "title", "x_label", "y_label"]},

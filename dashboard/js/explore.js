@@ -149,9 +149,11 @@ async function main() {
     evid.open = false; showEvidence(null);
 
     // 4 · how it was computed: the query itself
-    how.querySelector(".how-body").innerHTML = `<p>${esc(d.explanation)}</p><p class="meta">The selection (which estimates):</p><pre class="req">${esc(d.where || "")}</pre>`
+    // the query read out in plain words (the model's own reading of what it wrote), then the query itself, which is what ran
+    const steps = (d.steps || []).length ? `<p class="meta">The query in plain words:</p><ol class="how-steps">${d.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : "";
+    how.querySelector(".how-body").innerHTML = `<p>${esc(d.explanation)}</p>${steps}<p class="meta">The selection (which estimates):</p><pre class="req">${esc(d.where || "")}</pre>`
       + `<p class="meta">The query, as the service ran it (DuckDB):</p><pre class="req">${esc(d.sql || "")}</pre>`
-      + `<p class="meta">Run on release ${esc(d.meta.release)} in ${esc(String(d.meta.seconds))} seconds. A language model (${esc(d.meta.model)}) wrote the query; the service allows one read-only query over the review's tables and nothing else. `
+      + `<p class="meta">Run on release ${esc(d.meta.release)} in ${esc(String(d.meta.seconds))} seconds. A language model (${esc(d.meta.model)}) wrote the query${steps ? " and its reading in plain words; the query is what ran" : ""}; the service allows one read-only query over the review's tables and nothing else. `
       + `<code>sel</code> is the selection; <code>sel_units</code> counts it once per study and task type.</p>`;
     // 5 · what to ask next: the planner's two suggestions, under the newest turn only
     if ((d.follow_ups || []).length) {
